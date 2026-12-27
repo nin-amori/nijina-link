@@ -265,6 +265,7 @@
   waveId: sanbaka
   unitIds:
     - sanbaka
+    - nornis
   summaryJa: さんばかのケルベロス。圧倒的な歌唱力と関西弁の親しみやすいトークが魅力。
   summaryEn: Cerberus of Sanbaka celebrated for powerhouse vocals and warm Kansai banter.
   avatarUrl: https://yt3.googleusercontent.com/mAVvYycYugOwsRena2BMCbGTYN7Saf3gv5Q9t38eqv_abA7djd-0WEPfRlqrzl8T4QWduoWtgA=s176-c-k-c0x00ffffff-no-rj
@@ -1358,3 +1359,312 @@
   summaryEn: Cheerful knight of Mayfu lighting up variety streams, collabs, and
     tournaments.
   avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kY5Q-Wbbkj21heUheTG1mBKz7h0lqbXa2zxFau7dkFwA=s176-c-k-c0x00ffffff-no-rj
+- id: riko-shiga
+  slug: riko-shiga
+  nameJa: 司賀りこ
+  nameEn: Riko Shiga
+  aliases:
+    - りこちゃん
+    - しがりこ
+    - Riko
+  branch: JP
+  status: active
+  debutDate: 2024-06-19
+  birthday: 01-19
+  colorHex: "#FFE36C"
+  oshiMark: 📒
+  youtubeChannelId: UCzsCWYuvPUky3-DKzphYbEw
+  xHandle: Shigariko_
+  waveId: ayakaki
+  unitIds:
+    - ayakaki
+  summaryJa: いずれ菖蒲か杜若（あやかき）所属。明るいリアクションと歌・ダンス・ゲーム配信でフレッシュな魅力を放つ。
+  summaryEn: Bright Ayakaki member energizing streams with vocals, dance, and gaming.
+  avatarUrl: https://yt3.googleusercontent.com/S3axkbeG1B8GY-YAJVUDxHd3ccJNEJga8gBkWt3S5DpQ1pIBxk4HrfLCio4CkqT9j1x6Cmc1YwM=s176-c-k-c0x00ffffff-no-rj
+- id: nana-tamanoi
+  slug: nana-tamanoi
+  nameJa: 珠乃井ナナ
+  nameEn: Nana Tamanoi
+  aliases:
+    - ナナちゃん
+    - たまのい
+    - Nana
+  branch: JP
+  status: active
+  debutDate: 2024-06-19
+  birthday: 04-24
+  colorHex: "#63AED9"
+  oshiMark: 🛼
+  youtubeChannelId: UCkhViRjLUKgIcVpar9JiNrw
+  xHandle: 7_tamanoi
+  waveId: ayakaki
+  unitIds:
+    - ayakaki
+  summaryJa: いずれ菖蒲か杜若（あやかき）所属。元気いっぱいの歌声と前向きなトークで愛されるパフォーマー。
+  summaryEn: Cheerful Ayakaki vocalist and entertainer known for lively singing streams.
+  avatarUrl: https://yt3.googleusercontent.com/w-zj-LtVLKlWMy1zPPUh1e0alK24yF1cnM8SmuvohQkDYpXNk6aQDiqPMB9Z9OZ3ss3Kx1BuFj8=s176-c-k-c0x00ffffff-no-rj
+- id: kisara
+  slug: kisara
+  nameJa: 綺沙良
+  nameEn: Kisara
+  aliases:
+    - きさら
+    - 綺沙良様
+    - Kisara
+  branch: JP
+  status: active
+  debutDate: 2024-06-19
+  birthday: 05-29
+  colorHex: "#846FC7"
+  oshiMark: 🪞
+  youtubeChannelId: UCiJ_Um3KbfF19NzkDYLzZVQ
+  xHandle: Kisara_2434
+  waveId: ayakaki
+  unitIds:
+    - ayakaki
+  summaryJa: いずれ菖蒲か杜若（あやかき）所属。気品ある雰囲気と親しみやすいユーモアのギャップで人気。
+  summaryEn: Poised Ayakaki liver loved for her blend of elegance and warm humor.
+  avatarUrl: https://yt3.googleusercontent.com/2JXV_c9_Fw9_19LZykzhdohREdfh9fAG73y_P0YW3nbzbjdDKhDh97N3z5kHdhFFaer0H2bk=s176-c-k-c0x00ffffff-no-rj
+- id: mone-kozue
+  slug: mone-kozue
+  nameJa: 梢桃音
+  nameEn: Mone Kozue
+  aliases:
+    - もねちゃん
+    - こずえ
+    - Mone
+  branch: JP
+  status: active
+  debutDate: 2024-06-19
+  birthday: 03-28
+  colorHex: "#FFC6E2"
+  oshiMark: 🪷
+  youtubeChannelId: UCyJOgJhgfoVRpFjsBCUmuvg
+  xHandle: KozueMone
+  waveId: ayakaki
+  unitIds:
+    - ayakaki
+  summaryJa: いずれ菖蒲か杜若（あやかき）所属。柔らかな癒やしボイスとダンス・企画コラボでファンを惹きつける。
+  summaryEn: Soft-voiced Ayakaki member shining in cozy streams, dance shorts, and
+    collabs.
+  avatarUrl: https://yt3.googleusercontent.com/NrVieQ479WI-rM7JTE3m8EsNhOEl64550oq_XS5u48SntDiybu5toIsICPjoxX0U0g-gn8EJ-g=s176-c-k-c0x00ffffff-no-rj
+- id: lunlun
+  slug: lunlun
+  nameJa: ルンルン
+  nameEn: Lunlun
+  aliases:
+    - るんちょま
+    - ルンルン
+    - Lunlun
+  branch: JP
+  status: active
+  debutDate: 2024-06-19
+  birthday: 10-08
+  colorHex: "#D8E9FC"
+  oshiMark: 🥨🍚
+  youtubeChannelId: UCzNXpqpdvlibmNc1JpM1o4g
+  xHandle: mo_lunlun_gu
+  waveId: ayakaki
+  unitIds:
+    - ayakaki
+  summaryJa: いずれ菖蒲か杜若（あやかき）所属の不思議な生き物。高い語彙力と愛らしい掛け合い、でびるんるんでも大人気。
+  summaryEn: Beloved Ayakaki creature famed for sharp eloquence and the Debi-Lunlun duo.
+  avatarUrl: https://yt3.googleusercontent.com/L9FU9DSo-1kAkkDrVU2IvftjWPRrED8H35Yl63NcMaDCo5TVBG_ngeaV1_3-O4swEim3GisoPl8=s176-c-k-c0x00ffffff-no-rj
+- id: kokoro-amamiya
+  slug: kokoro-amamiya
+  nameJa: 天宮こころ
+  nameEn: Kokoro Amamiya
+  aliases:
+    - あまみゃ
+    - こころ
+    - Amamya
+  branch: JP
+  status: active
+  debutDate: 2019-08-08
+  birthday: 07-01
+  colorHex: "#C5EDFF"
+  oshiMark: 🎐
+  youtubeChannelId: UCkIimWZ9gBJRamKF0rmPU8w
+  xHandle: amamiya_kokoro
+  waveId: posanke
+  unitIds:
+    - posanke
+  summaryJa: ぽさんけ所属の龍と会話する巫女。マイクラや大型イベント、愛らしいトークと歌配信で幅広い交流を誇る。
+  summaryEn: Shrine maiden of Posanke loved for Minecraft, variety events, and
+    warm collabs.
+  avatarUrl: https://yt3.googleusercontent.com/TBUgaVyLPLbues92Hj5HoxOVfKoFM8R_2Izmc6QsybDLJm8j9FjBvucA3xVF1Agq-oDLzsPGtA=s176-c-k-c0x00ffffff-no-rj
+- id: mao-matsukai
+  slug: mao-matsukai
+  nameJa: 魔使マオ
+  nameEn: Mao Matsukai
+  aliases:
+    - まおちゃん
+    - 魔使
+    - Mao
+  branch: JP
+  status: active
+  debutDate: 2019-10-31
+  birthday: 05-31
+  colorHex: "#C93965"
+  oshiMark: 💥
+  youtubeChannelId: UCerkculBD7YLc_vOGrF7tKg
+  xHandle: matsukai_mao
+  waveId: aka-no-soshiki
+  unitIds: []
+  summaryJa: 赤の組織所属の魔使い。キレのあるリアクションとホラー・RPG実況、先輩後輩との軽快なコラボで人気。
+  summaryEn: Energetic mage of Aka no Soshiki known for horror games, RPGs, and
+    lively banter.
+  avatarUrl: https://yt3.googleusercontent.com/K7dYFYvfs51-YoOvB2N9mEpuqLnmfCv-L4FekVDJ8xL-G-aNCDWBUMR5H6uIZuE0p1oNOxzb=s176-c-k-c0x00ffffff-no-rj
+- id: ratna-petit
+  slug: ratna-petit
+  nameJa: ラトナ・プティ
+  nameEn: Ratna Petit
+  aliases:
+    - プティ
+    - ぷてち
+    - Petit
+  branch: JP
+  status: active
+  debutDate: 2019-08-08
+  birthday: 10-14
+  colorHex: "#F36C21"
+  oshiMark: 🐻💎
+  youtubeChannelId: UCIG9rDtgR45VCZmYnd-4DUw
+  xHandle: ratna_petit
+  waveId: posanke
+  unitIds:
+    - posanke
+  summaryJa: ぽさんけ所属の冒険家。高いFPS・ゲームセンスと飾らない人柄で箱内外のコラボを明るく彩る。
+  summaryEn: Adventurer of Posanke admired for FPS skill and cheerful,
+    down-to-earth charm.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_mX9S_nkRRv8Mk7hqcb_S4c4awLoeI0mIbZRQWMoO3ox9I=s176-c-k-c0x00ffffff-no-rj
+- id: rikiichi-joe
+  slug: rikiichi-joe
+  nameJa: ジョー・力一
+  nameEn: Joe Rikiichi
+  aliases:
+    - 力一
+    - りきいち
+    - Joe
+  branch: JP
+  status: active
+  debutDate: 2018-09-09
+  birthday: 10-01
+  colorHex: "#D598DD"
+  oshiMark: 🤡
+  youtubeChannelId: UChUJbHiTVeGrSkTdBzVfNCQ
+  xHandle: JoeRikiichi
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs2期生の謎のピエロ。抜群のMC力・ラジオ力と「舞元力一」をはじめとする名企画で愛される。
+  summaryEn: Enigmatic SEEDs 2nd-wave clown celebrated for radio hosting and
+    Maimoto-Rikiichi.
+  avatarUrl: https://yt3.googleusercontent.com/ROBxY7XsHsyciykqX-RloV3adi7WlMviJJNf_aHFr20x_IG6mEigiZmwVHCmz5UYPPyqIKOokg=s176-c-k-c0x00ffffff-no-rj
+- id: maimoto-keisuke
+  slug: maimoto-keisuke
+  nameJa: 舞元啓介
+  nameEn: Keisuke Maimoto
+  aliases:
+    - 舞元
+    - まいもと
+    - Maimoto
+  branch: JP
+  status: active
+  debutDate: 2018-08-31
+  birthday: 11-09
+  colorHex: "#AFC9A4"
+  oshiMark: 👨‍🌾
+  youtubeChannelId: UCJubINhCcFXlsBwnHp0wl_g
+  xHandle: maimoto_k
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs2期生の農家。「にじさんじ甲子園」や「舞元力一」など大型企画を長年牽引する名司会・ハブ的存在。
+  summaryEn: SEEDs 2nd-wave farmer co-hosting Nijisanji Koshien and the
+    Maimoto-Rikiichi radio.
+  avatarUrl: https://yt3.googleusercontent.com/de2DYILf9wDNB1ySEqfQXBjB9cSxHvWRhBPtBVXrmyqPphQvzBUBzUmFrOtff8RBZ6biRCfs=s176-c-k-c0x00ffffff-no-rj
+- id: kakeru-yumeoi
+  slug: kakeru-yumeoi
+  nameJa: 夢追翔
+  nameEn: Kakeru Yumeoi
+  aliases:
+    - ゆめお
+    - 夢追
+    - Kakeru
+  branch: JP
+  status: active
+  debutDate: 2018-09-25
+  birthday: 06-28
+  colorHex: "#AC324B"
+  oshiMark: 🎤
+  youtubeChannelId: UCTIE7LM5X15NVugV7Krp9Hw
+  xHandle: kakeru_yumeoi
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs2期生のバーチャルシンガーソングライター。作詞作曲から番組MC・大型企画の進行まで幅広く活躍。
+  summaryEn: SEEDs 2nd-wave singer-songwriter balancing original music and
+    versatile event hosting.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_nC1vZQji-GXgqRtVNm5JtAvoHeVROcemv0BfmNDvECiA=s176-c-k-c0x00ffffff-no-rj
+- id: chima-machita
+  slug: chima-machita
+  nameJa: 町田ちま
+  nameEn: Chima Machita
+  aliases:
+    - ちまちゃん
+    - まちたちま
+    - Chima
+  branch: JP
+  status: active
+  debutDate: 2018-09-03
+  birthday: 08-05
+  colorHex: "#80C8EF"
+  oshiMark: 🐹
+  youtubeChannelId: UCo7TRj3cS-f_1D9ZDmuTsjw
+  xHandle: chima_machita23
+  waveId: seeds-2nd
+  unitIds:
+    - nornis
+  summaryJa: 元SEEDs2期生・元Nornis。伸びやかなハイトーンボイスで多くの名カバーとライブを生み出す歌姫。
+  summaryEn: SEEDs 2nd-wave and former Nornis vocalist celebrated for soaring high notes.
+  avatarUrl: https://yt3.googleusercontent.com/aMXcrlHw-v17QYLPwCpz7dlFYWEQTOrHEgF3yn8LRYYtiJdY7uaXcEFWlQ3MfDeMlMCD6Tkh8G0=s176-c-k-c0x00ffffff-no-rj
+- id: nui-sociere
+  slug: nui-sociere
+  nameJa: ニュイ・ソシエール
+  nameEn: Nui Sociere
+  aliases:
+    - ニュイ
+    - おニュイ
+    - Nui
+  branch: JP
+  status: active
+  debutDate: 2019-07-19
+  birthday: 10-31
+  colorHex: "#D24E5F"
+  oshiMark: 🎃
+  youtubeChannelId: UCUc8GZfFxtmk7ZwSO7ccQ0g
+  xHandle: Nui_Sociere
+  unitIds: []
+  summaryJa: おっとりした魔女ライバー。長時間RPG実況やにじさんじ甲子園、多彩なコラボで厚い信頼を集める。
+  summaryEn: Warm-hearted witch beloved for marathon RPG streams and Koshien appearances.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lJU3JtAGDLjG3Mf6ZREvgMIjs3kGtqPOPiOK_dGjeSmbo=s176-c-k-c0x00ffffff-no-rj
+- id: belmond-banderas
+  slug: belmond-banderas
+  nameJa: ベルモンド・バンデラス
+  nameEn: Belmond Banderas
+  aliases:
+    - ベルさん
+    - ベルモンド
+    - Belmond
+  branch: JP
+  status: active
+  debutDate: 2018-09-25
+  birthday: 11-03
+  colorHex: "#683D46"
+  oshiMark: 🥃
+  youtubeChannelId: UCbc8fwhdUNlqi-J99ISYu4A
+  xHandle: belmond_b_2434
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs2期生。渋い低音ボイスと丁寧なストーリー実況、大型企画での頼れる兄貴肌で愛される。
+  summaryEn: SEEDs 2nd-wave pillar admired for rich baritone voice and thoughtful
+    story games.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kPzhWinVi4J6aBUsxJKTKL5qa4gDcDjkpAgTeh5SDbiQ=s176-c-k-c0x00ffffff-no-rj

@@ -11,6 +11,7 @@ const VIEWPORTS = [
 const ROUTES = [
   "/",
   "/graph",
+  "/schedule",
   "/pairs/hayato-kagami/kenmochi-toya",
   "/units/idios",
   "/livers/toru-koshimizu",

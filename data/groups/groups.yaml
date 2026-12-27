@@ -300,3 +300,77 @@
   descriptionJa: NIJISANJI EN 3期生ユニット。エナー・アールウェット、ミリー・パフェ、遠藤霊夢（卒業）らが所属。
   descriptionEn: NIJISANJI EN 3rd wave featuring Enna Alouette, Millie Parfait,
     and graduated member Reimu Endou.
+
+# Loop 22 additions: Ayakaki, Posanke, Nornis, ILUNA, XSOLEIL
+- id: ayakaki
+  slug: ayakaki
+  nameJa: いずれ菖蒲か杜若（あやかき）
+  nameEn: Ayakaki
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - riko-shiga
+    - nana-tamanoi
+    - kisara
+    - mone-kozue
+    - lunlun
+  formedDate: 2024-06-19
+  colorHex: "#846FC7"
+  descriptionJa: 2024年6月デビューの司賀りこ・珠乃井ナナ・綺沙良・梢桃音・ルンルンによる5名ユニット。
+  descriptionEn: Five-member 2024 debut unit featuring Riko, Nana, Kisara, Mone, and Lunlun.
+- id: posanke
+  slug: posanke
+  nameJa: ぽさんけ
+  nameEn: Posanke
+  kind: wave
+  branch: JP
+  memberIds:
+    - kokoro-amamiya
+    - ratna-petit
+  formedDate: 2019-08-08
+  colorHex: "#C5EDFF"
+  descriptionJa: 2019年8月8日デビューの天宮こころ・ラトナ・プティ・エリー・コニファー（未収録）による同期ユニット。
+  descriptionEn: August 2019 debut wave featuring Kokoro Amamiya, Ratna Petit, and
+    Ellie Conifer (pending).
+- id: nornis
+  slug: nornis
+  nameJa: Nornis
+  nameEn: Nornis
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - toko-inui
+    - chima-machita
+  formedDate: 2022-06-23
+  colorHex: "#80C8EF"
+  descriptionJa: 戌亥とこと町田ちまによる実力派ボーカルユニット。2022年6月結成、2026年6月8日活動終了（両名は個人として継続活動）。
+  descriptionEn: Vocal duo of Toko Inui and Chima Machita active from June 2022
+    until June 2026.
+- id: iluna
+  slug: iluna
+  nameJa: ILUNA
+  nameEn: ILUNA
+  kind: wave
+  branch: EN
+  memberIds:
+    - maria-marionette
+    - scarle-yonaguni
+    - aia-amare
+    - ren-zotto
+  formedDate: 2022-07-25
+  colorHex: "#E55A9B"
+  descriptionJa: NIJISANJI EN 6期生ユニット。マリア・スカーレ・アイア・レンらが所属。
+  descriptionEn: NIJISANJI EN 6th wave featuring Maria, Scarle, Aia, and Ren.
+- id: xsoleil
+  slug: xsoleil
+  nameJa: XSOLEIL
+  nameEn: XSOLEIL
+  kind: wave
+  branch: EN
+  memberIds:
+    - meloco-kyoran
+    - doppio-dropscythe
+  formedDate: 2022-12-10
+  colorHex: "#A09BD8"
+  descriptionJa: NIJISANJI EN 7期生ユニット。狂蘭メロコ・ドッピオ ドロップサイトらが所属。
+  descriptionEn: NIJISANJI EN 7th wave featuring Meloco Kyoran and Doppio Dropscythe.

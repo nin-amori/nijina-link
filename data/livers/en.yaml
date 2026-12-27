@@ -415,3 +415,135 @@
   summaryEn: Graduated Ethyria ghost remembered for heartfelt vocals, multilingual
     charm, and collabs.
   avatarUrl: https://yt3.googleusercontent.com/Fw6qR6eyTMQMn8dqHO0mecsNm8PzTQ9pqNZNFnfmlVvN4sd84yJfl8-ohvjt_ZA2Ouu_8wfG=s176-c-k-c0x00ffffff-no-rj
+- id: maria-marionette
+  slug: maria-marionette
+  nameJa: マリア マリオネット
+  nameEn: Maria Marionette
+  aliases:
+    - マリア
+    - Maria
+    - Maririn
+  branch: EN
+  status: active
+  debutDate: 2022-07-25
+  birthday: 12-07
+  colorHex: "#E55A9B"
+  oshiMark: ❤️‍🩹🐰
+  youtubeChannelId: UCwaS8_S7kMiKA3izlTWHbQg
+  xHandle: MariaMari0nette
+  waveId: iluna
+  unitIds:
+    - iluna
+  summaryJa: NIJISANJI EN 6期生ILUNA所属。キュートな歌声とダンス、日本語・英語を交えた明るい配信が魅力。
+  summaryEn: Energetic ILUNA idol known for sweet vocals, dance, and lively JP/EN streams.
+  avatarUrl: https://yt3.googleusercontent.com/Q2fKA6MbNRvVzMKcM4BoJvoOBH73hIbt1FrK8BBHsrzraMel514sP_9IcW3MBOsfZOO6qNd_EA=s176-c-k-c0x00ffffff-no-rj
+- id: scarle-yonaguni
+  slug: scarle-yonaguni
+  nameJa: スカーレ ヨナグニ
+  nameEn: Scarle Yonaguni
+  aliases:
+    - スカーレ
+    - Scarle
+  branch: EN
+  status: active
+  debutDate: 2022-07-25
+  birthday: 02-19
+  colorHex: "#E60012"
+  oshiMark: 💋💅
+  youtubeChannelId: UCFgXWZOUZA2oYHNr6qDmsTQ
+  xHandle: ScarleYonaguni
+  waveId: iluna
+  unitIds:
+    - iluna
+  summaryJa: NIJISANJI EN 6期生ILUNA所属のエンチャントレス。情熱的なトークとRPG・雑談配信で多くのファンに親しまれる。
+  summaryEn: Expressive ILUNA enchantress cherished for passionate RPG runs and fun chats.
+  avatarUrl: https://yt3.googleusercontent.com/2CVK0cKnt9xYLol27q9gmPGmDrL67w0BKvcvHmelALnWLl3EDS6YssvuE2-UTlF9UKiA_E7LPw=s176-c-k-c0x00ffffff-no-rj
+- id: aia-amare
+  slug: aia-amare
+  nameJa: アイア アマレ
+  nameEn: Aia Amare
+  aliases:
+    - アイア
+    - Aia
+  branch: EN
+  status: active
+  debutDate: 2022-07-25
+  birthday: 05-27
+  colorHex: "#FFFEF7"
+  oshiMark: 🪽⭐
+  youtubeChannelId: UCN68LoM3khS4gdBMiWJO8WA
+  xHandle: AiaAmare
+  waveId: iluna
+  unitIds:
+    - iluna
+  summaryJa: NIJISANJI EN 6期生ILUNA所属の天使。鋭いユーモアとゲーム・TRPG愛でENコミュニティを盛り上げる。
+  summaryEn: Quick-witted ILUNA angel bringing sharp humor to gaming and tabletop streams.
+  avatarUrl: https://yt3.googleusercontent.com/WeXxTvoXdoBbGns_GsNxibaB58Yk6orlR7OXS8SVU9fb-ugxv94xWyCzGfmsXwyaYrTS4HWvShQ=s176-c-k-c0x00ffffff-no-rj
+- id: ren-zotto
+  slug: ren-zotto
+  nameJa: レン ゾット
+  nameEn: Ren Zotto
+  aliases:
+    - レン
+    - Ren
+  branch: EN
+  status: active
+  debutDate: 2022-07-25
+  birthday: 03-25
+  colorHex: "#429B76"
+  oshiMark: 🛸👾
+  youtubeChannelId: UCKu59gTZ_rdEmerdx5rV4Yg
+  xHandle: RenZott0
+  waveId: iluna
+  unitIds:
+    - iluna
+  summaryJa: NIJISANJI EN 6期生ILUNA所属のエイリアン・プリンス。オリジナル楽曲制作や音楽コラボ、軽快なトークで活躍。
+  summaryEn: Alien prince of ILUNA active in songwriting, music production, and
+    variety streams.
+  avatarUrl: https://yt3.googleusercontent.com/ZvpWDidOvm_9UnejMCODc3culF4kl6S5habu5ZcO6beczmcYE2kkcB6JEjOQOCOp_0_fV1_5HA=s176-c-k-c0x00ffffff-no-rj
+- id: meloco-kyoran
+  slug: meloco-kyoran
+  nameJa: 狂蘭 メロコ
+  nameEn: Meloco Kyoran
+  aliases:
+    - メロコ
+    - Meloco
+    - Melo
+  branch: EN
+  status: active
+  debutDate: 2022-12-10
+  birthday: 10-29
+  colorHex: "#A09BD8"
+  oshiMark: 🌂🕸️
+  youtubeChannelId: UChKXd7oqD18qiIYBoRIHTlw
+  xHandle: MelocoKyoran
+  waveId: xsoleil
+  unitIds:
+    - xsoleil
+  summaryJa: NIJISANJI EN 7期生XSOLEIL所属のエクソシスト。流暢な日本語でVCR等の大型JP×EN企画や音楽コラボでも大活躍。
+  summaryEn: Bilingual XSOLEIL exorcist bridging JP and EN across VCR events and
+    music collabs.
+  avatarUrl: https://yt3.googleusercontent.com/uG2BEQsDqq-aTIbff80d7THTDR2et9iQcyAu0FdLRM5rAK6p3QWmSu0zX9u17_q9W3xfgnZn=s176-c-k-c0x00ffffff-no-rj
+- id: doppio-dropscythe
+  slug: doppio-dropscythe
+  nameJa: ドッピオ ドロップサイト
+  nameEn: Doppio Dropscythe
+  aliases:
+    - ドッピオ
+    - Doppio
+    - Pio
+  branch: EN
+  status: active
+  debutDate: 2022-12-10
+  birthday: 01-31
+  colorHex: "#A50082"
+  oshiMark: ✂️
+  youtubeChannelId: UCy91xBlY_Brh3bnHxKtjrrg
+  xHandle: D_Dropscythe
+  waveId: xsoleil
+  unitIds:
+    - xsoleil
+  summaryJa: NIJISANJI EN 7期生XSOLEIL所属。豊かな声域と劇的なロールプレイ、熱いゲーム愛で視聴者を惹きつける。
+  summaryEn: Expressive XSOLEIL performer celebrated for dramatic voice acting and
+    story games.
+  avatarUrl: https://yt3.googleusercontent.com/7Q-lvhi8QREBJTX7L1G_gFBXPfTWQz6mL5A6WVTBoNBsxyoY-SzufetowA7FM3z3GN6zURoAxQ=s176-c-k-c0x00ffffff-no-rj

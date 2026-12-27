@@ -137,6 +137,12 @@
 - **#6a ヘッドレス Chrome UI 回帰スモーク**: `playwright-core` ベースの `scripts/ui-smoke.ts`（`pnpm run smoke:ui`）を新設し、デスクトップ（1280×800）・モバイル（390×844）× 主要5ルート（計10件）の横はみ出しゼロ・モバイルヒーロー見切れゼロ・`規模: 中` バッジ背景色・コンソール/ページエラーゼロを自動検証。Loop B の Preview URL 事前スモークに組み込み（本番切替前に実行）
 - **#6b Node 24 対応**: 全4ワークフローの GitHub Actions を Node 24 ネイティブ版（`actions/checkout@v7` / `actions/setup-node@v7` / `pnpm/action-setup@v6` / `actions/github-script@v9`）へ更新し、Node 20 非推奨警告を解消
 
+### Loop 22（2026-12-27）— 並列実行: 100ライバー到達・アーカイブ検索ハブ・横断オムニ検索
+- **Track A（データ拡充 80 → 100 名到達）**: YouTube チャンネル/RSS HTTP 200 実測検証済みの新規 **20 名**（JP +14: あやかき5名・天宮こころ/魔使マオ/ラトナ・プティ・ジョー・力一/舞元啓介/夢追翔/町田ちま/ニュイ・ソシエール/ベルモンド・バンデラス、EN +6: ILUNA 4名・XSOLEIL 2名）・新規 **5 ユニット**（`ayakaki`, `posanke`, `nornis`, `iluna`, `xsoleil` → 計 29 ※`toko-inui` にも `nornis` を追記）・キュレーション関係性修飾 **15 件**（計 67）を追加。現役 **94/94 RSS 成功・0 失敗**、公式アイコン **99/100**、配信上限を `1000 → 1200` に拡張
+- **Track B（公開配信アーカイブ検索ハブ）**: `SchedulePage.tsx` にテキスト検索・種別・ゲームタグ・年別・JP×EN越境・`条件をリセット`・24件ページング・誕生日月別フィルタを追加
+- **Track C（グローバル横断検索）**: `Header.tsx` / `App.tsx` でライバー・ユニット・企画の横断検索（`Enter` 先頭遷移 / `Escape` 閉じ）とモバイル検索ドロワー（`sm:hidden`）を実装
+- **品質ゲート拡充**: `scripts/ui-smoke.ts` に `/schedule` を追加（デスクトップ/モバイル計 **12/12** 自動検証）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
@@ -145,6 +151,6 @@
 - [x] **UI小改善**: ライバー詳細ページ（`LiverDetailPage.tsx`）の「マイ推しに登録」「この人の情報を提供」ボタンに `whitespace-nowrap` を付与
 - [x] **データ拡充**: にじさんじ JP（Idios・定番ハブ勢）および NIJISANJI EN（Krisis・Ethyria）を 20 名追加（計 80 名、全件実測検証済み）
 - [x] **グラフ深化**: グラフ画面に「ユニット／企画フォーカス」および最短経路の「Xシェア用テキストコピー」を追加
-- [ ] **データ拡充（次期）**: にじさんじ JP（エデン組残り/その他人気枠）や NIJISANJI EN / ex-ID をさらに 20 名追加（80 → 100 名）
+- [x] **データ拡充（次期）**: にじさんじ JP（あやかき・ぽさんけ・Nornis・定番先輩ハブ）および NIJISANJI EN（ILUNA・XSOLEIL）を 20 名追加（**計 100 名到達**、全件実測検証済み）
 - [ ] **Loop C 強化**: `data/golden-set/submission-triage.json` に実運用エッジケースを追加し、キャリブレーション回帰を継続強化
 - [x] **品質ゲート**: Playwright（`playwright-core` + システム Chrome）によるデスクトップ/モバイル幅チェック・コンソールエラー検証・バッジ可視性チェックを Loop B Preview スモークへ自動化（`scripts/ui-smoke.ts`）

@@ -674,3 +674,190 @@
     bilingual Oliver.
   autoDerived: false
   addedVia: master
+
+# === Loop 22 curated qualifiers (100-liver milestone) ===
+- id: rel-show-maimotorikiichi-maimoto-rikiichi
+  fromLiverId: maimoto-keisuke
+  toLiverId: rikiichi-joe
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: 舞元力一"
+  labelEn: "Co-host: Maimoto-Rikiichi"
+  detailJa: 舞元啓介とジョー・力一による長寿人気ラジオ・トーク番組「舞元力一」で共演。
+  detailEn: Longtime co-hosts of the iconic radio and talk show Maimoto-Rikiichi.
+  autoDerived: false
+  addedVia: master
+- id: rel-music-nornis-toko-chima
+  fromLiverId: toko-inui
+  toLiverId: chima-machita
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "音楽パートナー: Nornis"
+  labelEn: "Music Partner: Nornis"
+  detailJa: 2022年6月から2026年6月までボーカルユニット「Nornis」としてツアーやオーケストラライブを開催。
+  detailEn: Vocal duo in Nornis (2022-2026), staging tours and Nijisanji's first
+    orchestra live.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-debirunrun-debiru-lunlun
+  fromLiverId: debidebi-debiru
+  toLiverId: lunlun
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: でびるんるん"
+  labelEn: "Combo: Debi-Lunlun"
+  detailJa: 朝活やゲーム企画、公式漫画展開まで幅広い人気を誇る定番先輩後輩コンビ。
+  detailEn: Beloved mascot senpai-kouhai duo featured in games, events, and an
+    official web manga.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-amatsukai-kokoro-mao
+  fromLiverId: kokoro-amamiya
+  toLiverId: mao-matsukai
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コンビ愛称: あまつかいまごころ"
+  labelEn: "Combo: Amatsukai-Magokoro"
+  detailJa: 歌ってみたやマイクラ等で共演する息ぴったりの先輩後輩コンビ。
+  detailEn: Close senpai-kouhai duo collaborating on covers and Minecraft streams.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-belnui-belmond-nui
+  fromLiverId: belmond-banderas
+  toLiverId: nui-sociere
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コンビ愛称: ベルニュイ"
+  labelEn: "Combo: BelNui"
+  detailJa: TRPGやゲームコラボで落ち着いた掛け合いを見せる人気コンビ。
+  detailEn: Relaxed and witty duo popular across TRPG and game collaborations.
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-gangster-rikiichi-belmond
+  fromLiverId: rikiichi-joe
+  toLiverId: belmond-banderas
+  directed: false
+  kind: same_unit
+  scale: medium
+  labelJa: "企画ユニット: にじさんじギャングスター"
+  labelEn: "Unit: Nijisanji Gangster"
+  detailJa: ボイスドラマや大型コラボを展開したSEEDs出身者中心ユニット「にじさんじギャングスター」仲間。
+  detailEn: Fellow members of the SEEDs-led drama and collab unit Nijisanji Gangster.
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-gangster-maimoto-yashiro
+  fromLiverId: maimoto-keisuke
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: same_unit
+  scale: medium
+  labelJa: "企画ユニット: にじさんじギャングスター"
+  labelEn: "Unit: Nijisanji Gangster"
+  detailJa: 「にじさんじギャングスター」および大会・バラエティ企画で長年共演する信頼関係。
+  detailEn: Longtime collaborators in Nijisanji Gangster and major variety tournaments.
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-gangster-debiru-belmond
+  fromLiverId: debidebi-debiru
+  toLiverId: belmond-banderas
+  directed: false
+  kind: same_unit
+  scale: medium
+  labelJa: "企画ユニット: にじさんじギャングスター"
+  labelEn: "Unit: Nijisanji Gangster"
+  detailJa: でびでび・でびるをボスとする人気企画ユニット「にじさんじギャングスター」メンバー。
+  detailEn: Core pairing inside the Nijisanji Gangster unit led by Debidebi Debiru.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-tazumi-chaika-kakeru
+  fromLiverId: chaika-hanabatake
+  toLiverId: kakeru-yumeoi
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "トリオ通称: 田角美術室"
+  labelEn: "Trio: Tazumi Bijutsushitsu"
+  detailJa: にじさんじユニット歌謡祭等で話題を呼んだ花畑チャイカ・ジョー・力一・夢追翔の3人組。
+  detailEn: Iconic music-festival trio of Chaika Hanabatake, Joe Rikiichi, and
+    Kakeru Yumeoi.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-tazumi-rikiichi-kakeru
+  fromLiverId: rikiichi-joe
+  toLiverId: kakeru-yumeoi
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "トリオ通称: 田角美術室"
+  labelEn: "Trio: Tazumi Bijutsushitsu"
+  detailJa: SEEDs2期生同期であり、「田角美術室」やラジオ企画でも息の合った共演を重ねる。
+  detailEn: SEEDs 2nd-wave peers collaborating in Tazumi Bijutsushitsu and radio
+    specials.
+  autoDerived: false
+  addedVia: master
+- id: rel-music-enigma-meloco-kuzuha
+  fromLiverId: meloco-kyoran
+  toLiverId: kuzuha
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "コラボ・音楽: enigma"
+  labelEn: "Music & Server: enigma"
+  detailJa: 大型サーバー企画での共演から派生したユニット「enigma」でカバー動画を共同公開。
+  detailEn: Teamed up in major server events and released a cover video as enigma.
+  autoDerived: false
+  addedVia: master
+- id: rel-bridge-meloco-furen
+  fromLiverId: meloco-kyoran
+  toLiverId: furen-e-lustario
+  directed: false
+  kind: language_bridge
+  scale: medium
+  labelJa: "越境の架け橋: VCR / enigma"
+  labelEn: "Cross-Branch Bridge: VCR / enigma"
+  detailJa: 日本語堪能なENライバー狂蘭メロコとJPのフレン・E・ルスタリオが大型企画・カバーで共演。
+  detailEn: Bilingual JP×EN pairing shining across VCR server sessions and enigma covers.
+  autoDerived: false
+  addedVia: master
+- id: rel-event-debirungames-yorumi-lunlun
+  fromLiverId: rena-yorumi
+  toLiverId: lunlun
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "イベント・コラボ: でびるんげーむす！"
+  labelEn: "Event & Collab: Debi-Lun Games"
+  detailJa: 「でびるんげーむす！」やクリスマス登山コラボ等で明るい掛け合いを見せる。
+  detailEn: Shared bright banter across Debi-Lun Games and cooperative gaming streams.
+  autoDerived: false
+  addedVia: master
+- id: rel-game-iqtorokeru-kokoro-furen
+  fromLiverId: kokoro-amamiya
+  toLiverId: furen-e-lustario
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲームユニット: あいきゅーとろける"
+  labelEn: "Unit: IQ Torokeru"
+  detailJa: 天宮こころ・魔使マオ・夜見れな・フレン・E・ルスタリオの4人ユニット「あいきゅーとろける」メンバー。
+  detailEn: Members of the four-person collab squad IQ Torokeru alongside Mao and Rena.
+  autoDerived: false
+  addedVia: master
+- id: rel-game-iluna-xsoleil-maria-millie
+  fromLiverId: maria-marionette
+  toLiverId: millie-parfait
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ENコラボ: 先輩後輩ゲーム会"
+  labelEn: "EN Collab: Co-op Gaming"
+  detailJa: Ethyriaのミリー・パフェとILUNAのマリア マリオネットによるSlay the Spire 2等のゲームコラボ。
+  detailEn: Friendly EN senpai-kouhai gaming duo collaborating on titles like Slay
+    the Spire 2.
+  autoDerived: false
+  addedVia: master
