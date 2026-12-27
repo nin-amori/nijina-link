@@ -547,3 +547,132 @@
   summaryEn: Expressive XSOLEIL performer celebrated for dramatic voice acting and
     story games.
   avatarUrl: https://yt3.googleusercontent.com/7Q-lvhi8QREBJTX7L1G_gFBXPfTWQz6mL5A6WVTBoNBsxyoY-SzufetowA7FM3z3GN6zURoAxQ=s176-c-k-c0x00ffffff-no-rj
+- id: ver-vermillion
+  slug: ver-vermillion
+  nameJa: ヴェール ヴァーミリオン
+  nameEn: Ver Vermillion
+  aliases:
+    - ヴェール
+    - Ver
+  branch: EN
+  status: active
+  debutDate: 2022-12-10
+  birthday: 08-25
+  colorHex: "#D5345E"
+  oshiMark: ♦️
+  youtubeChannelId: UCO8WcDsF5znr-qsXlzZNpqg
+  xHandle: Ver_Vermillion
+  waveId: xsoleil
+  unitIds:
+    - xsoleil
+  summaryJa: NIJISANJI EN 7期生XSOLEIL所属。豊かなトーク力と音楽・ゲーム愛でファンを惹きつける。
+  summaryEn: Charismatic XSOLEIL member loved for warm banter, music, and variety gaming.
+  avatarUrl: https://yt3.googleusercontent.com/oLxVY5XNkPlWt4CpH7Dc-Qc7IITBdSoNTZzm3I51Y4b12fbAio4fPjZwfz5nsJYUyinVS62loaM=s176-c-k-c0x00ffffff-no-rj
+- id: klara-charmwood
+  slug: klara-charmwood
+  nameJa: クララ・チャームウッド
+  nameEn: Klara Charmwood
+  aliases:
+    - クララ
+    - Klara
+  branch: EN
+  status: active
+  debutDate: 2024-05-25
+  birthday: 11-20
+  colorHex: "#DFCDBF"
+  oshiMark: 💐🫖
+  youtubeChannelId: UCQYwIUCLqFoin7lHKmePjJw
+  xHandle: KlaraCharmwood
+  waveId: denauth
+  unitIds:
+    - denauth
+  summaryJa: NIJISANJI EN 10期生Denauth所属のメイド。穏やかな癒やし声とパズル・雑談配信で親しまれる。
+  summaryEn: Warm-hearted maid of Denauth known for soothing streams and cozy
+    puzzle games.
+  avatarUrl: https://yt3.googleusercontent.com/yISktHCzo0skZF_iLlad_DcZs5GBZtPNbykgaJaHSEc5NXuOlL1pQ8v73KUnW6DJiwUx3xSy0w=s176-c-k-c0x00ffffff-no-rj
+- id: ryoma-barrenwort
+  slug: ryoma-barrenwort
+  nameJa: 凉舞 バレンウォート
+  nameEn: Ryoma Barrenwort
+  aliases:
+    - 凉舞
+    - リョウマ
+    - Ryoma
+  branch: EN
+  status: active
+  debutDate: 2024-05-25
+  birthday: 09-13
+  colorHex: "#952D22"
+  oshiMark: 💳
+  youtubeChannelId: UCIzZDiilcPv0wim_MbuizFA
+  xHandle: RyomaBarrenwort
+  waveId: denauth
+  unitIds:
+    - denauth
+  summaryJa: NIJISANJI EN 10期生Denauth所属。軽快なユーモアとアート・ゲーム配信でENコミュニティを盛り上げる。
+  summaryEn: Playful Denauth member bringing bright humor to gaming and creative streams.
+  avatarUrl: https://yt3.googleusercontent.com/mGvdTGKYPRqaAsIyB0J425Y9s_sE2y1GpNo6TSyTfGvoxUP5XK8i9SiZms1Mau0EEyyuGwv3DA=s176-c-k-c0x00ffffff-no-rj
+- id: claude-clawmark
+  slug: claude-clawmark
+  nameJa: クロード クローマーク
+  nameEn: Claude Clawmark
+  aliases:
+    - クロード
+    - Claude
+  branch: EN
+  status: active
+  debutDate: 2023-10-28
+  birthday: 01-22
+  colorHex: "#7D3CAF"
+  oshiMark: ❔
+  youtubeChannelId: UCdh-YF2gTzqDNu0VU9lwPPw
+  xHandle: ClaudeClawmark
+  waveId: ttt
+  unitIds: []
+  summaryJa: NIJISANJI EN 9期生TTT出身。個性豊かなリアクションと多彩なゲーム・企画コラボで活躍。
+  summaryEn: Energetic TTT liver bringing expressive humor across games and EN collabs.
+  avatarUrl: https://yt3.googleusercontent.com/4O7928d6TiB2RF5jP7catoW5gNvMvShoustXU5uNoBdcnAtwvOWMadpFmQV42zSrgDgAEpKqUw=s176-c-k-c0x00ffffff-no-rj
+- id: zeal-ginjoka
+  slug: zeal-ginjoka
+  nameJa: ジール・ギンジョウカ
+  nameEn: Zeal Ginjoka
+  aliases:
+    - ジール
+    - Zeal
+  branch: EN
+  status: active
+  debutDate: 2025-03-15
+  birthday: 07-27
+  colorHex: "#007328"
+  oshiMark: 🍸
+  youtubeChannelId: UClMYGvekJOb51eBOCK-d4Dw
+  xHandle: ZealGinjoka
+  waveId: by-the-beat
+  unitIds:
+    - by-the-beat
+  summaryJa: NIJISANJI EN 11期生BY THE BEATのバーテンダー。音楽制作・ビートメイクと軽快なトークが魅力。
+  summaryEn: Bartender and beat-maker of BY THE BEAT active in music and
+    high-energy collabs.
+  avatarUrl: https://yt3.googleusercontent.com/cO_selebLaBgj4AQni-EB_9CuklBGLG3vuMJuR9AKSlH_5AHN_PUgbVL93rWD2WUUhJqkcVX=s176-c-k-c0x00ffffff-no-rj
+- id: seible
+  slug: seible
+  nameJa: セイブル
+  nameEn: Seible
+  aliases:
+    - Seible
+    - セイブル
+  branch: EN
+  status: active
+  debutDate: 2025-03-15
+  birthday: 10-03
+  colorHex: "#0A44AA"
+  oshiMark: 📌
+  youtubeChannelId: UCCugV2RWXqJMjVVQl_Yh4TQ
+  xHandle: Seible_2434
+  waveId: by-the-beat
+  unitIds:
+    - by-the-beat
+  summaryJa: NIJISANJI EN 11期生BY THE BEATのプロモーター。日本語・英語を交えてVCR等の国際企画でも活躍。
+  summaryEn: Magnetic promoter of BY THE BEAT bridging JP and EN in major server
+    events like VCR.
+  avatarUrl: https://yt3.googleusercontent.com/A0m93QiCnGMBPJ-06U9lyMhEZO6J_MXAq8zRm-Q3gmGapTNvtw36JTkVA3mNVKwa3hW2PZ-IjA=s176-c-k-c0x00ffffff-no-rj

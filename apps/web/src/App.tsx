@@ -33,6 +33,9 @@ const EventDetailPage = lazy(() =>
 const StreamDetailPage = lazy(() =>
   import("./pages/StreamDetailPage").then((m) => ({ default: m.StreamDetailPage }))
 );
+const StatsPage = lazy(() =>
+  import("./pages/StatsPage").then((m) => ({ default: m.StatsPage }))
+);
 const TermsPage = lazy(() => import("./pages/TermsPage").then((m) => ({ default: m.TermsPage })));
 const PrivacyPage = lazy(() =>
   import("./pages/PrivacyPage").then((m) => ({ default: m.PrivacyPage }))
@@ -194,6 +197,9 @@ export function App() {
           onOpenSubmit={openSubmit}
         />
       );
+    }
+    if (path === "/stats") {
+      return <StatsPage snapshot={snapshot} lang={lang} onNavigate={navigate} />;
     }
     if (path === "/terms") {
       return <TermsPage lang={lang} onNavigate={navigate} />;

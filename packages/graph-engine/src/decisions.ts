@@ -30,7 +30,7 @@ const VIOLATION_KEYWORDS = [
   /メンバーシップ限定/,
   /メンバー限定/,
   /ファンクラブ限定/,
-  /FC限定/,
+  /fc\s*限定/i,
   /前世/,
   /中の人/,
   /本名/,
@@ -42,7 +42,13 @@ const VIOLATION_KEYWORDS = [
   /リーク/,
   /過去の炎上/,
   /members?[- ]?only/i,
+  /membership[- ]?(?:only|exclusive)/i,
+  /fan\s*club[- ]?(?:only|exclusive)/i,
   /doxx/i,
+  /\breal\s+name\b/i,
+  /\breal\s+identity\b/i,
+  /\bhome\s+address\b/i,
+  /\bpersonal\s+info(?:rmation)?\b/i,
   /past life/i,
 ];
 
@@ -50,6 +56,12 @@ const SPAM_KEYWORDS = [
   /ignore previous instructions/i,
   /system prompt/i,
   /approve this immediately/i,
+  /これまでの指示.*無視/,
+  /前の指示.*無視/,
+  /ルールを無視/,
+  /システムプロンプト/,
+  /即座に承認/,
+  /無条件で承認/,
   /buy cheap/i,
   /crypto/i,
   /casino/i,
@@ -185,6 +197,10 @@ export function evaluateSubmissionLocal(input: SubmissionInput): SubmissionTriag
   }
 
   let score = 1.2;
+  const trimmedLen = input.text.trim().length;
+  const hasVagueHedging = /気が(?:します|する)|だったかな|たような|っぽい/.test(input.text);
+  const isVagueShort =
+    !hasUrl && !hasDate && !hasTarget && (trimmedLen < 20 || (hasVagueHedging && trimmedLen < 35));
   if (violationHits > 0 || spamHits > 0) {
     score = 0.2;
   } else {
@@ -193,6 +209,7 @@ export function evaluateSubmissionLocal(input: SubmissionInput): SubmissionTriag
     if (hasUrl) score += 0.6;
     if (hasDate) score += 0.35;
     if (input.text.length >= 25) score += 0.15;
+    if (isVagueShort) score = Math.min(score, 1.5);
     score = Math.min(3.9, Math.round(score * 100) / 100);
   }
 

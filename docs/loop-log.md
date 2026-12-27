@@ -143,6 +143,11 @@
 - **Track C（グローバル横断検索）**: `Header.tsx` / `App.tsx` でライバー・ユニット・企画の横断検索（`Enter` 先頭遷移 / `Escape` 閉じ）とモバイル検索ドロワー（`sm:hidden`）を実装
 - **品質ゲート拡充**: `scripts/ui-smoke.ts` に `/schedule` を追加（デスクトップ/モバイル計 **12/12** 自動検証）
 
+### Loop 23（2026-12-27）— 並列実行: 120ライバー到達・統計/ランキング `/stats` 新設・Loop C 強化
+- **Track A（データ拡充 100 → 120 名到達）**: YouTube チャンネル/RSS HTTP 200 実測検証済みの新規 **20 名**（JP +14: エリー・コニファー/えま★おうがすと/ルイス・キャミー/健屋花那/白雪巴/Speciale 5名/える/シスター・クレア/竜胆尊/夕陽リリ、EN +6: ヴェール ヴァーミリオン/クララ チャームウッド/凉舞 バレンウォート/クロード クローマーク/ジール・ギンジョウカ/セイブル）・新規 **6 ユニット**（`aka-no-soshiki`, `crossick`, `speciale`, `trigger`, `denauth`, `by-the-beat` → 計 35）・既存補完（`jp-1st += eru`, `posanke += eli-conifer`, `xsoleil += ver-vermillion`, `mao-matsukai`, `kenmochi-toya`, `gaku-fushimi`）・キュレーション修飾 **16 件**（計 83）を追加。現役 **114/114 RSS 成功・0 失敗**、公式アイコン **119/120**、配信上限を `1200 → 1400` に拡張
+- **Track B（統計・ランキング `/stats` 新設）**: `StatsPage.tsx`（6 KPI・つながり数TOP15支部フィルタ付・JP×EN越境ハブTOP10・注目ペアTOP15・関係性修飾13カテゴリ分布・デビュー年別積上棒グラフ・Xシェア）を新設し、`App.tsx`（lazy）・`Footer.tsx`・`HomePage.tsx`・`seo.ts`（`CollectionPage` JSON-LD & `sitemap.xml`）・`wrangler.jsonc`・`ui-smoke.ts`（計 **14/14**）に統合
+- **Track C（Loop C ゴールデンセット強化）**: `data/golden-set/submission-triage.json` を 6 → **14 ケース** に拡充し、`decisions.ts` のローカルフォールバック判定（日本語プロンプトインジェクション、小文字 `fc限定`、英語 `membership exclusive` / `real name` / `home address`、曖昧短文の `hold` 上限）を補強（`vitest` **37/37 PASS**）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
@@ -152,5 +157,5 @@
 - [x] **データ拡充**: にじさんじ JP（Idios・定番ハブ勢）および NIJISANJI EN（Krisis・Ethyria）を 20 名追加（計 80 名、全件実測検証済み）
 - [x] **グラフ深化**: グラフ画面に「ユニット／企画フォーカス」および最短経路の「Xシェア用テキストコピー」を追加
 - [x] **データ拡充（次期）**: にじさんじ JP（あやかき・ぽさんけ・Nornis・定番先輩ハブ）および NIJISANJI EN（ILUNA・XSOLEIL）を 20 名追加（**計 100 名到達**、全件実測検証済み）
-- [ ] **Loop C 強化**: `data/golden-set/submission-triage.json` に実運用エッジケースを追加し、キャリブレーション回帰を継続強化
+- [x] **Loop C 強化**: `data/golden-set/submission-triage.json` を 6 → **14 ケース** に拡充し、日英メン限/FC限定/インジェクション/個人情報/曖昧短文の判定抜けを修正（Loop 23）
 - [x] **品質ゲート**: Playwright（`playwright-core` + システム Chrome）によるデスクトップ/モバイル幅チェック・コンソールエラー検証・バッジ可視性チェックを Loop B Preview スモークへ自動化（`scripts/ui-smoke.ts`）

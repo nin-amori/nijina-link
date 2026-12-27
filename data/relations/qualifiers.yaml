@@ -861,3 +861,201 @@
     the Spire 2.
   autoDerived: false
   addedVia: master
+
+# === Loop 23 curated qualifiers (120-liver milestone) ===
+- id: rel-wave-posanke-eli-kokoro
+  fromLiverId: eli-conifer
+  toLiverId: kokoro-amamiya
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: ぽさんけ"
+  labelEn: "Same Wave: Posanke"
+  detailJa: 2019年8月デビューの同期ユニット「ぽさんけ」メンバー。
+  detailEn: Debut wave mates from August 2019 unit Posanke.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-posanke-eli-ratna
+  fromLiverId: eli-conifer
+  toLiverId: ratna-petit
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: ぽさんけ"
+  labelEn: "Same Wave: Posanke"
+  detailJa: 2019年8月デビューの同期ユニット「ぽさんけ」メンバー。
+  detailEn: Debut wave mates from August 2019 unit Posanke.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-aka-emma-luis
+  fromLiverId: emma-august
+  toLiverId: luis-cammy
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 赤の組織"
+  labelEn: "Same Wave: Aka no Soshiki"
+  detailJa: 2019年10月31日デビューの同期ユニット「赤の組織」メンバー。
+  detailEn: Debut wave mates from October 2019 unit Aka no Soshiki.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-aka-emma-mao
+  fromLiverId: emma-august
+  toLiverId: mao-matsukai
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 赤の組織"
+  labelEn: "Same Wave: Aka no Soshiki"
+  detailJa: 2019年10月31日デビューの同期ユニット「赤の組織」メンバー。
+  detailEn: Debut wave mates from October 2019 unit Aka no Soshiki.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-aka-luis-mao
+  fromLiverId: luis-cammy
+  toLiverId: mao-matsukai
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 赤の組織"
+  labelEn: "Same Wave: Aka no Soshiki"
+  detailJa: 2019年10月31日デビューの同期ユニット「赤の組織」メンバー。
+  detailEn: Debut wave mates from October 2019 unit Aka no Soshiki.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-crossick-kana-tomoe
+  fromLiverId: kana-sukoya
+  toLiverId: tomoe-shirayuki
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: Crossick"
+  labelEn: "Combo: Crossick"
+  detailJa: 健屋花那と白雪巴による名コンビユニット「Crossick」。ボイスドラマや多数のコラボで親しまれる。
+  detailEn: Iconic duo Crossick, celebrated for voice dramas and memorable
+    collaborations.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-trigger-toya-riri
+  fromLiverId: kenmochi-toya
+  toLiverId: yuhi-riri
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "トリオ通称: TRIGGER"
+  labelEn: "Trio: TRIGGER"
+  detailJa: 2期生の剣持刀也・夕陽リリ・伏見ガクによる象徴的トリオ「TRIGGER」。
+  detailEn: Iconic 2nd-wave trio TRIGGER uniting Toya Kenmochi, Riri Yuhi, and
+    Gaku Fushimi.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-trigger-gaku-riri
+  fromLiverId: gaku-fushimi
+  toLiverId: yuhi-riri
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "トリオ通称: TRIGGER"
+  labelEn: "Trio: TRIGGER"
+  detailJa: 2期生の剣持刀也・夕陽リリ・伏見ガクによる象徴的トリオ「TRIGGER」。
+  detailEn: Iconic 2nd-wave trio TRIGGER uniting Toya Kenmochi, Riri Yuhi, and
+    Gaku Fushimi.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-jp1-eru-mito
+  fromLiverId: eru
+  toLiverId: mito-tsukino
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: にじさんじ1期生"
+  labelEn: "Same Wave: NIJISANJI 1st"
+  detailJa: 2018年2月にデビューしたにじさんじ1期生同期として黎明期から共演。
+  detailEn: Original 2018 first-wave peers who helped shape Nijisanji's early history.
+  autoDerived: false
+  addedVia: master
+- id: rel-music-ecrea-eru-claire
+  fromLiverId: eru
+  toLiverId: sister-claire
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽コラボ: エクレア"
+  labelEn: "Music Duo: Ecrea"
+  detailJa: える・シスター・クレアのコンビで歌ってみた動画等を共同公開。
+  detailEn: Vocal collab pairing of Elu and Sister Claire releasing cover songs together.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-mikodebi-mikoto-debiru
+  fromLiverId: mikoto-rindo
+  toLiverId: debidebi-debiru
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: みこでび（でび尊）"
+  labelEn: "Combo: MikoDebi"
+  detailJa: 鬼の女王・竜胆尊と悪魔・でびでび・でびるによる人気コンビ。ASMRや歌コラボ等で共演。
+  detailEn: Beloved duo pairing oni queen Mikoto Rindo with demon Debidebi Debiru.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-chillrelu-mikoto-eru
+  fromLiverId: mikoto-rindo
+  toLiverId: eru
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "ユニット通称: ちるれる"
+  labelEn: "Unit: Chillrelu"
+  detailJa: 竜胆尊・える・アルス・アルマル・ラトナ・プティの4名ユニット「ちるれる」メンバー。
+  detailEn: Members of the four-person unit Chillrelu alongside Ars Almal and
+    Ratna Petit.
+  autoDerived: false
+  addedVia: master
+- id: rel-show-berigariko-berry-riko
+  fromLiverId: berry-saotome
+  toLiverId: riko-shiga
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組一緒: べりがりこの放課後ラジオ"
+  labelEn: "Co-host: Berigariko After-School Radio"
+  detailJa: 早乙女ベリーと司賀りこによるラジオ番組「べりがりこの放課後ラジオ」（#にじ24ラジオ）で共演。
+  detailEn: Co-hosts of the radio series Berigariko After-School Radio.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-xsoleil-ver-meloco
+  fromLiverId: ver-vermillion
+  toLiverId: meloco-kyoran
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: XSOLEIL"
+  labelEn: "Same Wave: XSOLEIL"
+  detailJa: 2022年12月デビューのNIJISANJI EN 7期生ユニット「XSOLEIL」同期メンバー。
+  detailEn: Debut wave mates from December 2022 NIJISANJI EN 7th wave XSOLEIL.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-denauth-klara-ryoma
+  fromLiverId: klara-charmwood
+  toLiverId: ryoma-barrenwort
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: Denauth"
+  labelEn: "Same Wave: Denauth"
+  detailJa: 2024年5月デビューのNIJISANJI EN 10期生ユニット「Denauth」同期メンバー。
+  detailEn: Debut wave mates from May 2024 NIJISANJI EN 10th wave Denauth.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-btb-zeal-seible
+  fromLiverId: zeal-ginjoka
+  toLiverId: seible
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: BY THE BEAT"
+  labelEn: "Same Wave: BY THE BEAT"
+  detailJa: 2025年3月デビューのNIJISANJI EN 11期生音楽ユニット「BY THE BEAT」同期メンバー。
+  detailEn: Debut wave mates from March 2025 NIJISANJI EN music unit BY THE BEAT.
+  autoDerived: false
+  addedVia: master

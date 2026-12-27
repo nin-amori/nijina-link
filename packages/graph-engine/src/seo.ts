@@ -153,6 +153,12 @@ export function generateSitemapXml(
     priority: "0.7",
   });
   pushEntry({
+    loc: `${base}/stats`,
+    lastmod: snapshotLastmod,
+    changefreq: "daily",
+    priority: "0.8",
+  });
+  pushEntry({
     loc: `${base}/terms`,
     lastmod: snapshotLastmod,
     changefreq: "monthly",
@@ -552,6 +558,35 @@ export function buildPageSeoMeta(
           { name: SITE_NAME, url: `${base}/` },
           { name: "企画一覧", url: `${base}/events` },
           { name: ev.nameJa, url },
+        ]),
+      ],
+    };
+  }
+
+  if (path === "/stats") {
+    const title = `統計・ランキング | ${SITE_NAME}`;
+    const description = `にじさんじJP・EN・卒業ライバー計${snapshot.stats.totalLivers}名のつながり数ランキング、JP×EN越境ハブ、注目コラボペア、関係性修飾カテゴリ分布、デビュー年別統計をまとめた非公式ダッシュボード。`;
+    const url = `${base}/stats`;
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "website",
+      ogImage: defaultOgImage,
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: title,
+          url,
+          description,
+          inLanguage: "ja",
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "統計・ランキング", url },
         ]),
       ],
     };

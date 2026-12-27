@@ -36,6 +36,7 @@ describe("seo & sitemap engine", () => {
     expect(locs).toContain("https://nijina.link/schedule");
     expect(locs).toContain("https://nijina.link/units");
     expect(locs).toContain("https://nijina.link/events");
+    expect(locs).toContain("https://nijina.link/stats");
     expect(locs).toContain("https://nijina.link/units/rof-mao");
     expect(locs).toContain("https://nijina.link/events/nijisanji-koshien-2026");
     expect(locs).toContain("https://nijina.link/terms");
@@ -124,6 +125,13 @@ describe("seo & sitemap engine", () => {
     expect(events.title).toContain("大型企画");
     expect(events.canonicalUrl).toBe("https://nijina.link/events");
     expect(events.jsonLd.some((x) => x["@type"] === "CollectionPage")).toBe(true);
+
+    const stats = buildPageSeoMeta(snapshot, "/stats");
+    expect(stats.status).toBe(200);
+    expect(stats.title).toContain("統計・ランキング");
+    expect(stats.canonicalUrl).toBe("https://nijina.link/stats");
+    expect(stats.jsonLd.some((x) => x["@type"] === "CollectionPage")).toBe(true);
+    expect(stats.jsonLd.some((x) => x["@type"] === "BreadcrumbList")).toBe(true);
 
     const unit = buildPageSeoMeta(snapshot, "/units/rof-mao");
     expect(unit.status).toBe(200);

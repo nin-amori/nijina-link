@@ -200,6 +200,7 @@
   unitIds:
     - rof-mao
     - togabito
+    - trigger
   summaryJa: 2期生・ROF-MAO・咎人。鋭いツッコミと大型企画主催・ラップバトルなどで絶大な存在感。
   summaryEn: 2nd wave razor-sharp MC and host of ROF-MAO and Togabito.
   avatarUrl: https://yt3.googleusercontent.com/SYp2K7WUSmClwK-zWThT1dPtSY0o0Y_CqP4dtgs8scezlXXzP0HjEo9aoLtdIyXuWFq-rk1B-g=s176-c-k-c0x00ffffff-no-rj
@@ -721,6 +722,7 @@
   waveId: jp-2nd
   unitIds:
     - togabito
+    - trigger
   summaryJa: 2期生・咎人。朝活「おはガク」やホラー・TCG配信で親しまれるピースな先輩ライバー。
   summaryEn: 2nd wave liver and Togabito duo partner cherished for cheerful
     morning streams and games.
@@ -1510,7 +1512,8 @@
   youtubeChannelId: UCerkculBD7YLc_vOGrF7tKg
   xHandle: matsukai_mao
   waveId: aka-no-soshiki
-  unitIds: []
+  unitIds:
+    - aka-no-soshiki
   summaryJa: 赤の組織所属の魔使い。キレのあるリアクションとホラー・RPG実況、先輩後輩との軽快なコラボで人気。
   summaryEn: Energetic mage of Aka no Soshiki known for horror games, RPGs, and
     lively banter.
@@ -1668,3 +1671,324 @@
   summaryEn: SEEDs 2nd-wave pillar admired for rich baritone voice and thoughtful
     story games.
   avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kPzhWinVi4J6aBUsxJKTKL5qa4gDcDjkpAgTeh5SDbiQ=s176-c-k-c0x00ffffff-no-rj
+- id: eli-conifer
+  slug: eli-conifer
+  nameJa: エリー・コニファー
+  nameEn: Eli Conifer
+  aliases:
+    - エリー
+    - エリコニ
+    - Eli
+    - Ellie
+  branch: JP
+  status: active
+  debutDate: 2019-08-13
+  birthday: 09-27
+  colorHex: "#77BC78"
+  oshiMark: 🌲
+  youtubeChannelId: UCpNH2Zk2gw3JBjWAKSyZcQQ
+  xHandle: Eli_Conifer
+  waveId: posanke
+  unitIds:
+    - posanke
+  summaryJa: ぽさんけ所属の妖精メイド。穏やかなトークと丁寧な朗読・歌・ゲーム配信で癒やしを届ける。
+  summaryEn: Fairy maid of Posanke known for gentle chats, songs, and cozy gaming streams.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kZEuPSoymRt23AJbwV-amsCvz83W8zo1wPhM6oQWzhGQ=s176-c-k-c0x00ffffff-no-rj
+- id: emma-august
+  slug: emma-august
+  nameJa: えま★おうがすと
+  nameEn: Emma August
+  aliases:
+    - えま
+    - えま★
+    - 魔王
+    - Emma
+  branch: JP
+  status: active
+  debutDate: 2019-10-31
+  birthday: 08-08
+  colorHex: "#B32F51"
+  oshiMark: ★
+  youtubeChannelId: UCl1oLKcAq93p-pwKfDGhiYQ
+  xHandle: emma_august_
+  waveId: aka-no-soshiki
+  unitIds:
+    - aka-no-soshiki
+  summaryJa: 赤の組織所属の魔王。個性あふれるトークと音楽・演奏企画、自由奔放な配信で愛される。
+  summaryEn: Demon lord of Aka no Soshiki celebrated for spirited banter and
+    musical performances.
+  avatarUrl: https://yt3.googleusercontent.com/-BQkUr0GB6GZ9czZXAPKlaXeDcYc90wxi_PvkAdDVgGCTokzRlxtl0YxDJogAhh-S16ouY40=s176-c-k-c0x00ffffff-no-rj
+- id: luis-cammy
+  slug: luis-cammy
+  nameJa: ルイス・キャミー
+  nameEn: Luis Cammy
+  aliases:
+    - ルイス
+    - るいす
+    - Luis
+  branch: JP
+  status: active
+  debutDate: 2019-10-31
+  birthday: 02-22
+  colorHex: "#E86A74"
+  oshiMark: ❤️🦋
+  youtubeChannelId: UCb6ObE-XGCctO3WrjRZC-cw
+  xHandle: Luis_Cammy
+  waveId: aka-no-soshiki
+  unitIds:
+    - aka-no-soshiki
+  summaryJa: 赤の組織所属の怪盗。麻雀・雀魂の大会シーンから雑談・ホラー配信まで幅広く活躍。
+  summaryEn: Phantom thief of Aka no Soshiki shining across Mahjong tournaments
+    and variety streams.
+  avatarUrl: https://yt3.googleusercontent.com/v9smpVdxXpx2qKm3Gwunnpcx4walIm6aH0TyUmlOdk0OugG51qjGC0ONzEcjCURu3ax1d6iQSw=s176-c-k-c0x00ffffff-no-rj
+- id: kana-sukoya
+  slug: kana-sukoya
+  nameJa: 健屋花那
+  nameEn: Kana Sukoya
+  aliases:
+    - すこや
+    - 健屋
+    - Kana
+    - Sukoya
+  branch: JP
+  status: active
+  debutDate: 2019-09-21
+  birthday: 05-14
+  colorHex: "#FF2FA2"
+  oshiMark: 💉💘
+  youtubeChannelId: UC8C1LLhBhf_E2IBPLSDJXlQ
+  xHandle: sukosuko_sukoya
+  unitIds:
+    - crossick
+  summaryJa: Crossickの病院勤めのお医者さん。表現力豊かな声劇・歌配信から大型RP企画まで精力的に活動。
+  summaryEn: Hospital-working doctor of Crossick active in voice acting, vocals,
+    and major RP events.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_n1iAdn7rwdvm6cQF28aNlJM--sYm5dvrW8PCaxarA78Nw=s176-c-k-c0x00ffffff-no-rj
+- id: tomoe-shirayuki
+  slug: tomoe-shirayuki
+  nameJa: 白雪巴
+  nameEn: Tomoe Shirayuki
+  aliases:
+    - 白雪
+    - 巴様
+    - ともえ
+    - Tomoe
+  branch: JP
+  status: active
+  debutDate: 2019-11-28
+  birthday: 02-08
+  colorHex: "#6E3FE7"
+  oshiMark: 👠⛓
+  youtubeChannelId: UCuvk5PilcvDECU7dDZhQiEw
+  xHandle: Tomoe_Shirayuki
+  unitIds:
+    - crossick
+  summaryJa: Crossick所属の女王様気質ライバー。華やかな低音ボイスとホラー・ASMR・コラボ企画で人気。
+  summaryEn: Glamorous Crossick liver admired for her deep voice, ASMR, and lively
+    collaborations.
+  avatarUrl: https://yt3.googleusercontent.com/oqKGyhHHpnsypIsgzJy4dNYiAejWeoq-hHgIAtwQBkd57nhL3kPfF9wreZdeRVrrO5vgE2UonA=s176-c-k-c0x00ffffff-no-rj
+- id: suzuna-nanase
+  slug: suzuna-nanase
+  nameJa: 七瀬すず菜
+  nameEn: Suzuna Nanase
+  aliases:
+    - すず菜
+    - 七瀬
+    - Suzuna
+  branch: JP
+  status: active
+  debutDate: 2024-08-13
+  birthday: 01-08
+  colorHex: "#9DD9B9"
+  oshiMark: 🥗
+  youtubeChannelId: UCtC3B1n4XMiJmrDtu1Ni5qw
+  xHandle: Suzuna_Nanase
+  waveId: speciale
+  unitIds:
+    - speciale
+  summaryJa: Speciale所属のカフェスタッフ。明るい朝の挨拶や丁寧なゲーム配信、元気な掛け合いで人気。
+  summaryEn: Bright Speciale cafe staff member bringing cheerful morning energy
+    and engaging gameplay.
+  avatarUrl: https://yt3.googleusercontent.com/7nz6Hs6CnYcuL_GfuVLg14uPl--Wun8rBEpHHAWJayZLWlySHVi_3163OFCV14_g1qnkSdwk=s176-c-k-c0x00ffffff-no-rj
+- id: berry-saotome
+  slug: berry-saotome
+  nameJa: 早乙女ベリー
+  nameEn: Berry Saotome
+  aliases:
+    - ベリー
+    - べりにゃ
+    - Berry
+  branch: JP
+  status: active
+  debutDate: 2024-08-13
+  birthday: 03-29
+  colorHex: "#DF6D7C"
+  oshiMark: 🍰🧁
+  youtubeChannelId: UC0xry7czPasj1wPxR8L0MZg
+  xHandle: Saotome_Berry
+  waveId: speciale
+  unitIds:
+    - speciale
+  summaryJa: Speciale所属のパティシエ。愛らしいリアクションとラジオ・歌配信、同期や後輩先輩との交流が魅力。
+  summaryEn: Sweet Speciale patissier loved for upbeat variety, radio shows, and
+    warm collabs.
+  avatarUrl: https://yt3.googleusercontent.com/pDQM3ASuO8uz1B8DGb5J56q2w833A9fse9MZoNJB2jVHIalKR7CCAjQ3Y60iVpZlCF0veC8NaA=s176-c-k-c0x00ffffff-no-rj
+- id: tamako-kirara
+  slug: tamako-kirara
+  nameJa: 雲母たまこ
+  nameEn: Tamako Kirara
+  aliases:
+    - たまこ
+    - 雲母
+    - Tamako
+  branch: JP
+  status: active
+  debutDate: 2024-08-13
+  birthday: 05-22
+  colorHex: "#FFD264"
+  oshiMark: 🐣📛
+  youtubeChannelId: UCw-kTlPnZYSHhlGMFJ17Znw
+  xHandle: kirara_tamako
+  waveId: speciale
+  unitIds:
+    - speciale
+  summaryJa: Speciale所属の見習い。初見RPG実況や真っ直ぐなリアクションでリスナーを笑顔にする存在。
+  summaryEn: Enthusiastic Speciale newcomer charming viewers with heartfelt
+    first-time game playthroughs.
+  avatarUrl: https://yt3.googleusercontent.com/VW8Qin9o7XIwVOZDRH4jmBLiYH-5gFuUOAKB7D18zmZ1wVc8pEBtUhv817ZF_MmNPGDRl2bZxz4=s176-c-k-c0x00ffffff-no-rj
+- id: soma-sakayori
+  slug: soma-sakayori
+  nameJa: 酒寄颯馬
+  nameEn: Soma Sakayori
+  aliases:
+    - 酒寄
+    - 颯馬
+    - そうま
+    - Soma
+  branch: JP
+  status: active
+  debutDate: 2024-08-13
+  birthday: 12-21
+  colorHex: "#BA6EA5"
+  oshiMark: 🍇
+  youtubeChannelId: UCkQ8i_cz0prqdo9jj__L93Q
+  xHandle: sakayori_soma
+  waveId: speciale
+  unitIds:
+    - speciale
+  summaryJa: Speciale所属のソムリエ。LoL等のゲーム実況やキレのあるトーク、歌活動で存在感を示す。
+  summaryEn: Sommelier of Speciale active in competitive games, witty banter, and
+    vocal projects.
+  avatarUrl: https://yt3.googleusercontent.com/jTA-6yaekl4OkLu0_SfvFFh_zxa5Z_CHIWh4yAUy2fGuWtqc7LvymWBRJSRAKHUUvpLalQK0=s176-c-k-c0x00ffffff-no-rj
+- id: trout-nagisa
+  slug: trout-nagisa
+  nameJa: 渚トラウト
+  nameEn: Trout Nagisa
+  aliases:
+    - トラウト
+    - 渚
+    - Trout
+  branch: JP
+  status: active
+  debutDate: 2024-08-13
+  birthday: 07-15
+  colorHex: "#77B6C2"
+  oshiMark: 🐟🍴
+  youtubeChannelId: UCpjypWF_wNRs9_TrjjWngpQ
+  xHandle: Tr0uT_2434
+  waveId: speciale
+  unitIds:
+    - speciale
+  summaryJa: Speciale所属のシェフ。深い雑談力と怪獣・映画愛、丁寧なゲーム配信でファンを増やしている。
+  summaryEn: Chef of Speciale admired for engaging chats, movie lore, and cozy
+    gaming streams.
+  avatarUrl: https://yt3.googleusercontent.com/ZEQZZ0I8GBiRdc8R1mu_TuLPSleVvIJoNZE_3ZdYZpvZwUbRRug1MU2i-puzaor8dPUSD4Njng=s176-c-k-c0x00ffffff-no-rj
+- id: eru
+  slug: eru
+  nameJa: える
+  nameEn: Elu
+  aliases:
+    - えるえる
+    - エルフのえる
+    - Elu
+  branch: JP
+  status: active
+  debutDate: 2018-02-09
+  birthday: 01-24
+  colorHex: "#EB6391"
+  oshiMark: 🗼
+  youtubeChannelId: UCYKP16oMX9KKPbrNgo_Kgag
+  xHandle: Elu_World
+  waveId: jp-1st
+  unitIds: []
+  summaryJa: にじさんじ1期生の異世界エルフ。明るいトークとゲーム・音楽活動で黎明期から箱を支える先輩。
+  summaryEn: 1st wave elf pioneer energizing Nijisanji through games, vocals, and
+    warm banter.
+  avatarUrl: https://yt3.googleusercontent.com/_Y4hljDfpzuiQW0gipoAr2DLpQ_ciTWK3skuUKEq2lt5EPYjSiAkgIAvtwYVDRISWn3Czu1Q=s176-c-k-c0x00ffffff-no-rj
+- id: sister-claire
+  slug: sister-claire
+  nameJa: シスター・クレア
+  nameEn: Sister Claire
+  aliases:
+    - クレア
+    - クレア様
+    - Claire
+  branch: JP
+  status: active
+  debutDate: 2018-06-05
+  birthday: 10-04
+  colorHex: "#DFC6A8"
+  oshiMark: 🔔
+  youtubeChannelId: UC1zFJrfEKvCixhsjNSb1toQ
+  xHandle: SisterCleaire
+  waveId: seeds-1st
+  unitIds: []
+  summaryJa: 元SEEDs1期生のシスター。澄んだ歌声と包容力ある雑談・企画で多くの後輩から慕われる。
+  summaryEn: SEEDs 1st-wave sister cherished for clear vocals, kindness, and
+    soothing variety streams.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kuGBdAOZWF4REr8TTdcocOy65d69x50g2a2bowJ1hX5mM=s176-c-k-c0x00ffffff-no-rj
+- id: mikoto-rindo
+  slug: mikoto-rindo
+  nameJa: 竜胆尊
+  nameEn: Mikoto Rindo
+  aliases:
+    - 尊様
+    - 尊
+    - みこ様
+    - Mikoto
+  branch: JP
+  status: active
+  debutDate: 2018-08-31
+  birthday: 10-20
+  colorHex: "#745BFF"
+  oshiMark: 🍶⚜️
+  youtubeChannelId: UCPvGypSgfDkVe7JG2KygK7A
+  xHandle: RindouMikoto
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs2期生の鬼の女王。癒やし系ASMRや歌、みこでびをはじめとする幅広いコラボで活躍。
+  summaryEn: Oni queen from SEEDs 2nd wave famed for ASMR, music, and iconic
+    collaborations.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kuGhulz5uvw-LfQF-9hxZ0EgG0hq06IHT1LMryVD5_HA=s176-c-k-c0x00ffffff-no-rj
+- id: yuhi-riri
+  slug: yuhi-riri
+  nameJa: 夕陽リリ
+  nameEn: Riri Yuhi
+  aliases:
+    - リリちゃん
+    - ゆうひ
+    - Riri
+  branch: JP
+  status: active
+  debutDate: 2018-03-15
+  birthday: 01-21
+  colorHex: "#BFFFFF"
+  oshiMark: 🌇
+  youtubeChannelId: UC48jH1ul-6HOrcSSfoR02fQ
+  xHandle: Yuuhi_Riri
+  waveId: jp-2nd
+  unitIds:
+    - trigger
+  summaryJa: 2期生・TRIGGERの未来人。軽快なツッコミとゲーム・大型RP企画、深夜の雑談で長年愛される。
+  summaryEn: 2nd wave time traveler of TRIGGER loved for sharp wit, games, and cozy chats.
+  avatarUrl: https://yt3.googleusercontent.com/-9GgFw-GtDoCu0DpaGtgzFCP0_sgQpUqhmKpqO0gV6wDglSUb44maPEiffyf07aezt-c83d5Jw=s176-c-k-c0x00ffffff-no-rj

@@ -25,6 +25,7 @@
       "/events",
       "/events/*",
       "/streams/*",
+      "/stats",
       "/terms",
       "/privacy",
       "/livers/*",

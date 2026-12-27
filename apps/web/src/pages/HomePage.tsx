@@ -141,6 +141,19 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                 </div>
               ))}
             </div>
+
+            <div>
+              <a
+                href="/stats"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/stats");
+                }}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-200 transition hover:text-white hover:underline"
+              >
+                {lang === "ja" ? "統計・ランキングを見る →" : "View Stats & Rankings →"}
+              </a>
+            </div>
           </div>
 
           <div className="min-w-0 lg:col-span-6">

@@ -1,256 +1,307 @@
-- id: "jp-1st"
-  slug: "jp-1st"
-  nameJa: "にじさんじ1期生（JK組含む）"
-  nameEn: "NIJISANJI 1st Wave"
-  kind: "wave"
-  branch: "JP"
-  memberIds: ["mito-tsukino", "kaede-higuchi", "rin-shizuka"]
-  formedDate: "2018-02-08"
+- id: jp-1st
+  slug: jp-1st
+  nameJa: にじさんじ1期生（JK組含む）
+  nameEn: NIJISANJI 1st Wave
+  kind: wave
+  branch: JP
+  memberIds:
+    - mito-tsukino
+    - kaede-higuchi
+    - rin-shizuka
+    - eru
+  formedDate: 2018-02-08
   colorHex: "#D93848"
-  descriptionJa: "2018年2月にデビューしたにじさんじの原点となる同期。"
-  descriptionEn: "The original 2018 debut wave that launched Nijisanji."
-
-- id: "jk-gumi"
-  slug: "jk-gumi"
-  nameJa: "JK組"
-  nameEn: "JK-gumi"
-  kind: "official_unit"
-  branch: "JP"
-  memberIds: ["mito-tsukino", "kaede-higuchi", "rin-shizuka"]
-  formedDate: "2018-03-01"
+  descriptionJa: 2018年2月にデビューしたにじさんじの原点となる同期。
+  descriptionEn: The original 2018 debut wave that launched Nijisanji.
+- id: jk-gumi
+  slug: jk-gumi
+  nameJa: JK組
+  nameEn: JK-gumi
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - mito-tsukino
+    - kaede-higuchi
+    - rin-shizuka
+  formedDate: 2018-03-01
   colorHex: "#E11D48"
-  descriptionJa: "月ノ美兎・樋口楓・静凛による伝説の3人ユニット。"
-  descriptionEn: "Iconic trio of Mito, Kaede, and Rin."
-
-- id: "chronoir"
-  slug: "chronoir"
-  nameJa: "ChroNoiR"
-  nameEn: "ChroNoiR"
-  kind: "official_unit"
-  branch: "JP"
-  memberIds: ["kuzuha", "kanae"]
-  formedDate: "2018-07-17"
+  descriptionJa: 月ノ美兎・樋口楓・静凛による伝説の3人ユニット。
+  descriptionEn: Iconic trio of Mito, Kaede, and Rin.
+- id: chronoir
+  slug: chronoir
+  nameJa: ChroNoiR
+  nameEn: ChroNoiR
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - kuzuha
+    - kanae
+  formedDate: 2018-07-17
   colorHex: "#6366F1"
-  descriptionJa: "叶と葛葉によるトップ人気ユニット。音楽・番組・ライブで多方面に活躍。"
-  descriptionEn: "Flagship duo of Kanae and Kuzuha active in music, shows, and live concerts."
-
-- id: "rof-mao"
-  slug: "rof-mao"
-  nameJa: "ROF-MAO"
-  nameEn: "ROF-MAO"
-  kind: "official_unit"
-  branch: "JP"
-  memberIds: ["hayato-kagami", "kenmochi-toya", "minato-fuwa", "haru-kaida"]
-  formedDate: "2021-10-21"
+  descriptionJa: 叶と葛葉によるトップ人気ユニット。音楽・番組・ライブで多方面に活躍。
+  descriptionEn: Flagship duo of Kanae and Kuzuha active in music, shows, and live concerts.
+- id: rof-mao
+  slug: rof-mao
+  nameJa: ROF-MAO
+  nameEn: ROF-MAO
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - hayato-kagami
+    - kenmochi-toya
+    - minato-fuwa
+    - haru-kaida
+  formedDate: 2021-10-21
   colorHex: "#0EA5E9"
-  descriptionJa: "加賀美ハヤト・剣持刀也・不破湊・甲斐田晴によるカッコよさ追求型ユニット。"
-  descriptionEn: "High-energy quartet pursuing coolness across variety shows and concerts."
-
-- id: "sanbaka"
-  slug: "sanbaka"
-  nameJa: "さんばか"
-  nameEn: "Sanbaka"
-  kind: "official_unit"
-  branch: "JP"
-  memberIds: ["lize-helesta", "ange-katrina", "toko-inui"]
-  formedDate: "2019-03-22"
+  descriptionJa: 加賀美ハヤト・剣持刀也・不破湊・甲斐田晴によるカッコよさ追求型ユニット。
+  descriptionEn: High-energy quartet pursuing coolness across variety shows and concerts.
+- id: sanbaka
+  slug: sanbaka
+  nameJa: さんばか
+  nameEn: Sanbaka
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - lize-helesta
+    - ange-katrina
+    - toko-inui
+  formedDate: 2019-03-22
   colorHex: "#F43F5E"
-  descriptionJa: "リゼ・ヘルエスタ、アンジュ・カトリーナ、戌亥とこの愛され同期トリオ。"
-  descriptionEn: "Beloved sync trio of Lize, Ange, and Toko."
-
-- id: "dokuzuhonsha"
-  slug: "dokuzuhonsha"
-  nameJa: "ド葛本社"
-  nameEn: "Dokuzuhonsha"
-  kind: "unofficial_combo"
-  branch: "JP"
-  memberIds: ["dola", "kuzuha", "kizuku-yashiro", "himawari-honma"]
-  formedDate: "2018-10-01"
+  descriptionJa: リゼ・ヘルエスタ、アンジュ・カトリーナ、戌亥とこの愛され同期トリオ。
+  descriptionEn: Beloved sync trio of Lize, Ange, and Toko.
+- id: dokuzuhonsha
+  slug: dokuzuhonsha
+  nameJa: ド葛本社
+  nameEn: Dokuzuhonsha
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - dola
+    - kuzuha
+    - kizuku-yashiro
+    - himawari-honma
+  formedDate: 2018-10-01
   colorHex: "#10B981"
-  descriptionJa: "ドーラ・葛葉・社築・本間ひまわりによる家族のような温かい人気ユニット。"
-  descriptionEn: "Beloved family-like unit of Dola, Kuzuha, Yashiro, and Himawari."
-
-- id: "meshers"
-  slug: "meshers"
-  nameJa: "メッシャーズ"
-  nameEn: "Meshers"
-  kind: "unofficial_combo"
-  branch: "JP"
-  memberIds: ["akina-saegusa", "minato-fuwa", "mayuzumi-kai"]
-  formedDate: "2020-02-01"
+  descriptionJa: ドーラ・葛葉・社築・本間ひまわりによる家族のような温かい人気ユニット。
+  descriptionEn: Beloved family-like unit of Dola, Kuzuha, Yashiro, and Himawari.
+- id: meshers
+  slug: meshers
+  nameJa: メッシャーズ
+  nameEn: Meshers
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - akina-saegusa
+    - minato-fuwa
+    - mayuzumi-kai
+  formedDate: 2020-02-01
   colorHex: "#EC4899"
-  descriptionJa: "三枝明那・不破湊・黛灰（卒業）による息ぴったりの名トリオユニット。"
-  descriptionEn: "Iconic trio of Akina Saegusa, Minato Fuwa, and graduated member Kai Mayuzumi."
-
-- id: "lazulight"
-  slug: "lazulight"
-  nameJa: "LazuLight"
-  nameEn: "LazuLight"
-  kind: "wave"
-  branch: "EN"
-  memberIds: ["elira-pendora", "pomu-rainpuff", "finana-ryugu"]
-  formedDate: "2021-05-16"
+  descriptionJa: 三枝明那・不破湊・黛灰（卒業）による息ぴったりの名トリオユニット。
+  descriptionEn: Iconic trio of Akina Saegusa, Minato Fuwa, and graduated member Kai Mayuzumi.
+- id: lazulight
+  slug: lazulight
+  nameJa: LazuLight
+  nameEn: LazuLight
+  kind: wave
+  branch: EN
+  memberIds:
+    - elira-pendora
+    - pomu-rainpuff
+    - finana-ryugu
+  formedDate: 2021-05-16
   colorHex: "#38BDF8"
-  descriptionJa: "NIJISANJI EN 1期生ユニット。"
-  descriptionEn: "NIJISANJI EN 1st wave unit."
-
-- id: "obsydia"
-  slug: "obsydia"
-  nameJa: "OBSYDIA"
-  nameEn: "OBSYDIA"
-  kind: "wave"
-  branch: "EN"
-  memberIds: ["selen-tatsuki", "petra-gurin", "rosemi-lovelock"]
-  formedDate: "2021-07-18"
+  descriptionJa: NIJISANJI EN 1期生ユニット。
+  descriptionEn: NIJISANJI EN 1st wave unit.
+- id: obsydia
+  slug: obsydia
+  nameJa: OBSYDIA
+  nameEn: OBSYDIA
+  kind: wave
+  branch: EN
+  memberIds:
+    - selen-tatsuki
+    - petra-gurin
+    - rosemi-lovelock
+  formedDate: 2021-07-18
   colorHex: "#A855F7"
-  descriptionJa: "NIJISANJI EN 2期生ユニット。"
-  descriptionEn: "NIJISANJI EN 2nd wave unit."
-
-- id: "luxiem"
-  slug: "luxiem"
-  nameJa: "Luxiem"
-  nameEn: "Luxiem"
-  kind: "wave"
-  branch: "EN"
-  memberIds: ["shu-yamino", "luca-kaneshiro", "vox-akuma", "ike-eveland"]
-  formedDate: "2021-12-20"
+  descriptionJa: NIJISANJI EN 2期生ユニット。
+  descriptionEn: NIJISANJI EN 2nd wave unit.
+- id: luxiem
+  slug: luxiem
+  nameJa: Luxiem
+  nameEn: Luxiem
+  kind: wave
+  branch: EN
+  memberIds:
+    - shu-yamino
+    - luca-kaneshiro
+    - vox-akuma
+    - ike-eveland
+  formedDate: 2021-12-20
   colorHex: "#F59E0B"
-  descriptionJa: "NIJISANJI EN 4期生ユニット。世界規模でJP・ENの架け橋に。"
-  descriptionEn: "NIJISANJI EN 4th wave sparking global JP×EN community connections."
-
-- id: "smc-gumi"
-  slug: "smc-gumi"
-  nameJa: "SMC組"
-  nameEn: "SMC-gumi"
-  kind: "official_unit"
-  branch: "JP"
-  memberIds: ["hayato-kagami", "fuyuki-hakase", "rena-yorumi"]
-  formedDate: "2019-07-03"
+  descriptionJa: NIJISANJI EN 4期生ユニット。世界規模でJP・ENの架け橋に。
+  descriptionEn: NIJISANJI EN 4th wave sparking global JP×EN community connections.
+- id: smc-gumi
+  slug: smc-gumi
+  nameJa: SMC組
+  nameEn: SMC-gumi
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - hayato-kagami
+    - fuyuki-hakase
+    - rena-yorumi
+  formedDate: 2019-07-03
   colorHex: "#38BDF8"
-  descriptionJa: "加賀美ハヤト・葉加瀬冬雪・夜見れなの同期トリオ。社長・科学者・マジシャン。"
-  descriptionEn: "Iconic 2019 sync trio of Kagami, Hakase, and Yorumi."
-
-- id: "valz"
-  slug: "valz"
-  nameJa: "VΔLZ"
-  nameEn: "VALZ"
-  kind: "official_unit"
-  branch: "JP"
-  memberIds: ["haru-kaida", "tojiro-genzuki", "kei-nagao"]
-  formedDate: "2020-04-02"
+  descriptionJa: 加賀美ハヤト・葉加瀬冬雪・夜見れなの同期トリオ。社長・科学者・マジシャン。
+  descriptionEn: Iconic 2019 sync trio of Kagami, Hakase, and Yorumi.
+- id: valz
+  slug: valz
+  nameJa: VΔLZ
+  nameEn: VALZ
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - haru-kaida
+    - tojiro-genzuki
+    - kei-nagao
+  formedDate: 2020-04-02
   colorHex: "#06B6D4"
-  descriptionJa: "甲斐田晴・弦月藤士郎・長尾景による桜魔の皇都トリオ。音楽とエンタメで大人気。"
-  descriptionEn: "Trio from the imperial capital of Ouma known for music and variety shows."
-
-- id: "voltaction"
-  slug: "voltaction"
-  nameJa: "VOLTACTION"
-  nameEn: "VOLTACTION"
-  kind: "official_unit"
-  branch: "JP"
-  memberIds: ["kanato-fura", "hibari-watarai", "akira-shikinagi", "seraph-dazzlegarden"]
-  formedDate: "2022-07-13"
+  descriptionJa: 甲斐田晴・弦月藤士郎・長尾景による桜魔の皇都トリオ。音楽とエンタメで大人気。
+  descriptionEn: Trio from the imperial capital of Ouma known for music and variety shows.
+- id: voltaction
+  slug: voltaction
+  nameJa: VOLTACTION
+  nameEn: VOLTACTION
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - kanato-fura
+    - hibari-watarai
+    - akira-shikinagi
+    - seraph-dazzlegarden
+  formedDate: 2022-07-13
   colorHex: "#E11D48"
-  descriptionJa: "風楽奏斗・渡会雲雀・四季凪アキラ・セラフ・ダズルガーデンのダンスボーカルユニット。"
-  descriptionEn: "Dynamic 4-member dance & vocal unit of Kanato, Hibari, Akira, and Seraph."
-
-- id: "sakuyui"
-  slug: "sakuyui"
-  nameJa: "さくゆい"
-  nameEn: "Sakuyui"
-  kind: "unofficial_combo"
-  branch: "JP"
-  memberIds: ["saku-sasaki", "yuika-shiina"]
-  formedDate: "2018-07-30"
+  descriptionJa: 風楽奏斗・渡会雲雀・四季凪アキラ・セラフ・ダズルガーデンのダンスボーカルユニット。
+  descriptionEn: Dynamic 4-member dance & vocal unit of Kanato, Hibari, Akira, and Seraph.
+- id: sakuyui
+  slug: sakuyui
+  nameJa: さくゆい
+  nameEn: Sakuyui
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - saku-sasaki
+    - yuika-shiina
+  formedDate: 2018-07-30
   colorHex: "#F472B6"
-  descriptionJa: "笹木咲と椎名唯華による元ゲーマーズの鉄板親友コンビ。"
-  descriptionEn: "Beloved chaotic best-friend duo of Saku Sasaki and Yuika Shiina."
-
-- id: "togabito"
-  slug: "togabito"
-  nameJa: "咎人"
-  nameEn: "Togabito"
-  kind: "unofficial_combo"
-  branch: "JP"
-  memberIds: ["kenmochi-toya", "gaku-fushimi"]
-  formedDate: "2018-04-01"
+  descriptionJa: 笹木咲と椎名唯華による元ゲーマーズの鉄板親友コンビ。
+  descriptionEn: Beloved chaotic best-friend duo of Saku Sasaki and Yuika Shiina.
+- id: togabito
+  slug: togabito
+  nameJa: 咎人
+  nameEn: Togabito
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - kenmochi-toya
+    - gaku-fushimi
+  formedDate: 2018-04-01
   colorHex: "#8B5CF6"
-  descriptionJa: "剣持刀也と伏見ガクによる2期生の人気コンビ。"
-  descriptionEn: "Fan-favorite 2nd wave duo of Toya Kenmochi and Gaku Fushimi."
-
-- id: "eden-gumi"
-  slug: "eden-gumi"
-  nameJa: "エデン組"
-  nameEn: "Eden-gumi"
-  kind: "wave"
-  branch: "JP"
-  memberIds: ["lauren-iroas", "oliver-evans", "leos-vincent", "lain-paterson"]
-  formedDate: "2021-07-19"
+  descriptionJa: 剣持刀也と伏見ガクによる2期生の人気コンビ。
+  descriptionEn: Fan-favorite 2nd wave duo of Toya Kenmochi and Gaku Fushimi.
+- id: eden-gumi
+  slug: eden-gumi
+  nameJa: エデン組
+  nameEn: Eden-gumi
+  kind: wave
+  branch: JP
+  memberIds:
+    - lauren-iroas
+    - oliver-evans
+    - leos-vincent
+    - lain-paterson
+  formedDate: 2021-07-19
   colorHex: "#DC2626"
-  descriptionJa: "ローレン・イロアス、オリバー・エバンス、レオス・ヴィンセント、レイン・パターソンらによる同期ユニット。"
-  descriptionEn: "2021 debut wave featuring Lauren, Oliver, Leos, and Lain."
-
-- id: "oriens"
-  slug: "oriens"
-  nameJa: "Oriens"
-  nameEn: "Oriens"
-  kind: "wave"
-  branch: "JP"
-  memberIds: ["ittetsu-saiki", "wen-akagi", "rito-usami", "mana-hibachi"]
-  formedDate: "2023-03-30"
+  descriptionJa: ローレン・イロアス、オリバー・エバンス、レオス・ヴィンセント、レイン・パターソンらによる同期ユニット。
+  descriptionEn: 2021 debut wave featuring Lauren, Oliver, Leos, and Lain.
+- id: oriens
+  slug: oriens
+  nameJa: Oriens
+  nameEn: Oriens
+  kind: wave
+  branch: JP
+  memberIds:
+    - ittetsu-saiki
+    - wen-akagi
+    - rito-usami
+    - mana-hibachi
+  formedDate: 2023-03-30
   colorHex: "#EAB308"
-  descriptionJa: "佐伯イッテツ・赤城ウェン・宇佐美リト・緋八マナによる「東の英雄」同期ユニット。"
-  descriptionEn: "Eastern heroes debut wave of Ittetsu, Wen, Rito, and Mana."
-
-- id: "dytica"
-  slug: "dytica"
-  nameJa: "Dytica"
-  nameEn: "Dytica"
-  kind: "wave"
-  branch: "JP"
-  memberIds: ["sho-hoshirube", "kagetsu-murakumo", "rou-koyanagi", "rai-inami"]
-  formedDate: "2023-04-26"
+  descriptionJa: 佐伯イッテツ・赤城ウェン・宇佐美リト・緋八マナによる「東の英雄」同期ユニット。
+  descriptionEn: Eastern heroes debut wave of Ittetsu, Wen, Rito, and Mana.
+- id: dytica
+  slug: dytica
+  nameJa: Dytica
+  nameEn: Dytica
+  kind: wave
+  branch: JP
+  memberIds:
+    - sho-hoshirube
+    - kagetsu-murakumo
+    - rou-koyanagi
+    - rai-inami
+  formedDate: 2023-04-26
   colorHex: "#7C3AED"
-  descriptionJa: "星導ショウ・叢雲カゲツ・小柳ロウ・伊波ライによる「西の英雄」同期ユニット。"
-  descriptionEn: "Western heroes debut wave of Sho, Kagetsu, Rou, and Rai."
-
-- id: "mechatu-a"
-  slug: "mechatu-a"
-  nameJa: "MECHATU-A"
-  nameEn: "MECHATU-A"
-  kind: "official_unit"
-  branch: "JP"
-  memberIds: ["ittetsu-saiki", "wen-akagi", "rito-usami", "mana-hibachi", "sho-hoshirube", "kagetsu-murakumo", "rou-koyanagi", "rai-inami"]
-  formedDate: "2023-04-26"
+  descriptionJa: 星導ショウ・叢雲カゲツ・小柳ロウ・伊波ライによる「西の英雄」同期ユニット。
+  descriptionEn: Western heroes debut wave of Sho, Kagetsu, Rou, and Rai.
+- id: mechatu-a
+  slug: mechatu-a
+  nameJa: MECHATU-A
+  nameEn: MECHATU-A
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - ittetsu-saiki
+    - wen-akagi
+    - rito-usami
+    - mana-hibachi
+    - sho-hoshirube
+    - kagetsu-murakumo
+    - rou-koyanagi
+    - rai-inami
+  formedDate: 2023-04-26
   colorHex: "#4F46E5"
-  descriptionJa: "OriensとDyticaの8名で構成されるヒーロー同期グループ「めちゃつえー」。"
-  descriptionEn: "Eight-member hero alliance uniting Oriens and Dytica."
-
-- id: "3skm"
-  slug: "3skm"
-  nameJa: "3SKM"
-  nameEn: "3SKM"
-  kind: "wave"
-  branch: "JP"
-  memberIds: ["yusei-kitami", "kaisei", "nes-sakaki"]
-  formedDate: "2024-03-12"
+  descriptionJa: OriensとDyticaの8名で構成されるヒーロー同期グループ「めちゃつえー」。
+  descriptionEn: Eight-member hero alliance uniting Oriens and Dytica.
+- id: 3skm
+  slug: 3skm
+  nameJa: 3SKM
+  nameEn: 3SKM
+  kind: wave
+  branch: JP
+  memberIds:
+    - yusei-kitami
+    - kaisei
+    - nes-sakaki
+  formedDate: 2024-03-12
   colorHex: "#0EA5E9"
-  descriptionJa: "北見遊征・魁星・榊ネスの3名による新進気鋭の同期ユニット。"
-  descriptionEn: "2024 trio wave of Yusei Kitami, Kaisei, and Ness Sakaki."
-
-- id: "noctyx"
-  slug: "noctyx"
-  nameJa: "Noctyx"
-  nameEn: "Noctyx"
-  kind: "wave"
-  branch: "EN"
-  memberIds: ["alban-knox", "sonny-brisko", "uki-violeta"]
-  formedDate: "2022-02-22"
+  descriptionJa: 北見遊征・魁星・榊ネスの3名による新進気鋭の同期ユニット。
+  descriptionEn: 2024 trio wave of Yusei Kitami, Kaisei, and Ness Sakaki.
+- id: noctyx
+  slug: noctyx
+  nameJa: Noctyx
+  nameEn: Noctyx
+  kind: wave
+  branch: EN
+  memberIds:
+    - alban-knox
+    - sonny-brisko
+    - uki-violeta
+  formedDate: 2022-02-22
   colorHex: "#A855F7"
-  descriptionJa: "NIJISANJI EN 5期生ユニット。アルバーン・サニー・浮奇らが所属。"
-  descriptionEn: "NIJISANJI EN 5th wave including Alban Knox, Sonny Brisko, and Uki Violeta."
-
-# Loop 17 additions: Idios, Krisis, Ethyria
+  descriptionJa: NIJISANJI EN 5期生ユニット。アルバーン・サニー・浮奇らが所属。
+  descriptionEn: NIJISANJI EN 5th wave including Alban Knox, Sonny Brisko, and Uki Violeta.
 - id: idios
   slug: idios
   nameJa: Idios
@@ -300,8 +351,6 @@
   descriptionJa: NIJISANJI EN 3期生ユニット。エナー・アールウェット、ミリー・パフェ、遠藤霊夢（卒業）らが所属。
   descriptionEn: NIJISANJI EN 3rd wave featuring Enna Alouette, Millie Parfait,
     and graduated member Reimu Endou.
-
-# Loop 22 additions: Ayakaki, Posanke, Nornis, ILUNA, XSOLEIL
 - id: ayakaki
   slug: ayakaki
   nameJa: いずれ菖蒲か杜若（あやかき）
@@ -327,11 +376,11 @@
   memberIds:
     - kokoro-amamiya
     - ratna-petit
+    - eli-conifer
   formedDate: 2019-08-08
   colorHex: "#C5EDFF"
-  descriptionJa: 2019年8月8日デビューの天宮こころ・ラトナ・プティ・エリー・コニファー（未収録）による同期ユニット。
-  descriptionEn: August 2019 debut wave featuring Kokoro Amamiya, Ratna Petit, and
-    Ellie Conifer (pending).
+  descriptionJa: 2019年8月デビューの天宮こころ・エリー・コニファー・ラトナ・プティによる同期3名ユニット。
+  descriptionEn: August 2019 debut wave trio of Kokoro Amamiya, Eli Conifer, and Ratna Petit.
 - id: nornis
   slug: nornis
   nameJa: Nornis
@@ -370,7 +419,93 @@
   memberIds:
     - meloco-kyoran
     - doppio-dropscythe
+    - ver-vermillion
   formedDate: 2022-12-10
   colorHex: "#A09BD8"
-  descriptionJa: NIJISANJI EN 7期生ユニット。狂蘭メロコ・ドッピオ ドロップサイトらが所属。
-  descriptionEn: NIJISANJI EN 7th wave featuring Meloco Kyoran and Doppio Dropscythe.
+  descriptionJa: NIJISANJI EN 7期生ユニット。狂蘭 メロコ、ドッピオ ドロップサイト、ヴェール ヴァーミリオンらが所属。
+  descriptionEn: NIJISANJI EN 7th wave featuring Meloco Kyoran, Doppio Dropscythe,
+    and Ver Vermillion.
+- id: aka-no-soshiki
+  slug: aka-no-soshiki
+  nameJa: 赤の組織
+  nameEn: Aka no Soshiki
+  kind: wave
+  branch: JP
+  memberIds:
+    - emma-august
+    - luis-cammy
+    - mao-matsukai
+  formedDate: 2019-10-31
+  colorHex: "#C93965"
+  descriptionJa: 2019年10月31日デビューのえま★おうがすと・ルイス・キャミー・魔使マオによる同期ユニット。
+  descriptionEn: October 2019 debut wave uniting Emma August, Luis Cammy, and Mao Matsukai.
+- id: crossick
+  slug: crossick
+  nameJa: Crossick
+  nameEn: Crossick
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - kana-sukoya
+    - tomoe-shirayuki
+  formedDate: 2020-06-01
+  colorHex: "#9333EA"
+  descriptionJa: 健屋花那と白雪巴による人気コンビユニット。
+  descriptionEn: Popular duo unit of Kana Sukoya and Tomoe Shirayuki.
+- id: speciale
+  slug: speciale
+  nameJa: Speciale
+  nameEn: Speciale
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - suzuna-nanase
+    - berry-saotome
+    - tamako-kirara
+    - soma-sakayori
+    - trout-nagisa
+  formedDate: 2024-08-13
+  colorHex: "#DF6D7C"
+  descriptionJa: 2024年8月デビューの七瀬すず菜・早乙女ベリー・雲母たまこ・酒寄颯馬・渚トラウトによる5名カフェレストランユニット。
+  descriptionEn: Five-member 2024 debut cafe-restaurant unit featuring Suzuna,
+    Berry, Tamako, Soma, and Trout.
+- id: trigger
+  slug: trigger
+  nameJa: TRIGGER
+  nameEn: TRIGGER
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - kenmochi-toya
+    - yuhi-riri
+    - gaku-fushimi
+  formedDate: 2018-04-17
+  colorHex: "#8B5CF6"
+  descriptionJa: 剣持刀也・夕陽リリ・伏見ガクによる2期生の象徴的トリオユニット。
+  descriptionEn: Iconic 2nd-wave trio of Toya Kenmochi, Riri Yuhi, and Gaku Fushimi.
+- id: denauth
+  slug: denauth
+  nameJa: Denauth
+  nameEn: Denauth
+  kind: wave
+  branch: EN
+  memberIds:
+    - klara-charmwood
+    - ryoma-barrenwort
+  formedDate: 2024-05-25
+  colorHex: "#952D22"
+  descriptionJa: NIJISANJI EN 10期生ユニット。クララ・チャームウッド、凉舞 バレンウォートらが所属。
+  descriptionEn: NIJISANJI EN 10th wave featuring Klara Charmwood and Ryoma Barrenwort.
+- id: by-the-beat
+  slug: by-the-beat
+  nameJa: BY THE BEAT
+  nameEn: BY THE BEAT
+  kind: wave
+  branch: EN
+  memberIds:
+    - zeal-ginjoka
+    - seible
+  formedDate: 2025-03-15
+  colorHex: "#0A44AA"
+  descriptionJa: NIJISANJI EN 11期生の音楽ユニット。ジール・ギンジョウカ、セイブルらが所属。
+  descriptionEn: NIJISANJI EN 11th wave music-focused unit featuring Zeal Ginjoka and Seible.
