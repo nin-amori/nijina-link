@@ -15,6 +15,7 @@ interface GraphPageProps {
 export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPageProps) {
   const [branch, setBranch] = useState<"ALL" | "JP" | "EN">("ALL");
   const [edgeKind, setEdgeKind] = useState<"ALL" | EdgeKind>("ALL");
+  const [period, setPeriod] = useState<"ALL" | "1Y" | "30D">("ALL");
   const [includeGraduated, setIncludeGraduated] = useState(true);
   const [focusId, setFocusId] = useState<string>("");
   const [darkTheme, setDarkTheme] = useState(true);
@@ -33,9 +34,22 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
       return true;
     });
     const nodeIds = new Set(nodes.map((n) => n.id));
+    const refMs = new Date(`${snapshot.referenceDate}T23:59:59Z`).getTime();
+    const maxAgeMs =
+      period === "30D"
+        ? 30 * 24 * 60 * 60 * 1000
+        : period === "1Y"
+          ? 365 * 24 * 60 * 60 * 1000
+          : null;
+
     let edges = snapshot.edges.filter((e) => {
       if (!nodeIds.has(e.source) || !nodeIds.has(e.target)) return false;
       if (edgeKind !== "ALL" && !e.kinds.includes(edgeKind)) return false;
+      if (maxAgeMs !== null) {
+        if (!e.lastCollabAt) return false;
+        const ts = new Date(e.lastCollabAt).getTime();
+        if (Number.isNaN(ts) || refMs - ts > maxAgeMs) return false;
+      }
       return true;
     });
 
@@ -47,7 +61,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
     }
 
     return { nodes, edges };
-  }, [snapshot, branch, edgeKind, includeGraduated, focusId]);
+  }, [snapshot, branch, edgeKind, period, includeGraduated, focusId]);
 
   const shortestPathIds = useMemo(() => {
     if (!showPath) return null;
@@ -119,6 +133,26 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           <option value="wave">同期</option>
           <option value="event">大型企画</option>
         </select>
+
+        <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold" role="group" aria-label="Period filter">
+          {(
+            [
+              { id: "ALL", label: "全期間" },
+              { id: "1Y", label: "直近1年" },
+              { id: "30D", label: "直近30日" },
+            ] as const
+          ).map((p) => (
+            <button
+              key={p.id}
+              onClick={() => setPeriod(p.id)}
+              className={`rounded-md px-2.5 py-1 transition ${
+                period === p.id ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600"
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
 
         <select
           value={focusId}

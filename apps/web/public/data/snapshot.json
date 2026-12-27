@@ -1,6 +1,6 @@
 {
   "version": "v0.1.0-20261227",
-  "generatedAt": "2026-12-27T07:26:38.878Z",
+  "generatedAt": "2026-12-27T07:40:12.294Z",
   "referenceDate": "2026-12-27",
   "stats": {
     "totalLivers": 40,
@@ -8,8 +8,8 @@
     "graduatedLivers": 5,
     "jpLivers": 29,
     "enLivers": 10,
-    "totalStreams": 160,
-    "totalEdges": 235,
+    "totalStreams": 204,
+    "totalEdges": 237,
     "crossBranchEdges": 84
   },
   "livers": [
@@ -78,7 +78,7 @@
       "birthday": "05-02",
       "colorHex": "#A78BFA",
       "oshiMark": "👟",
-      "youtubeChannelId": "UCG0rzBZV_QMP4MtWg6I78PA",
+      "youtubeChannelId": "UCG0rzBZV_QMP4MtWg6IjhEA",
       "xHandle": "shu_yamino",
       "waveId": "luxiem",
       "unitIds": [
@@ -1497,6 +1497,21 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-D2F7iqpLFd8",
+      "youtubeVideoId": "D2F7iqpLFd8",
+      "title": "POE2 13 | シャドウ | 流行りのガスアロー🔥 | #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-26T21:40:05.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-EncSn20hKzc",
       "youtubeVideoId": "EncSn20hKzc",
       "title": "VCR STORY┊︎きょうもいくやよ〜〜〜！7日目。",
@@ -1866,6 +1881,21 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-uMx5kLobp_s",
+      "youtubeVideoId": "uMx5kLobp_s",
+      "title": "【VCR STORY】Day9｜わきを赤ちゃんで夕霧レイ絶叫→藍沢エマにより処刑開始【葛葉/にじさんじ/切り抜き】",
+      "description": "",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-26T05:24:35.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-BWpjj4fbIGg",
       "youtubeVideoId": "BWpjj4fbIGg",
       "title": "【合唱cover】 シルエット 【にじさんじJP+EN28名】",
@@ -1883,6 +1913,52 @@
       "publishedAt": "2026-12-26T02:51:35.000Z",
       "status": "archive",
       "streamType": "music",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-q0fyZO4xNT4",
+      "youtubeVideoId": "q0fyZO4xNT4",
+      "title": "【VCR STORY】バブわきをに絶叫する夕霧レイ【葛葉/にじさんじ/切り抜き】",
+      "description": "",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-25T22:31:37.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-DUlOEv4Md-k",
+      "youtubeVideoId": "DUlOEv4Md-k",
+      "title": "【VCR STORY】ぺいんとを狙うNPC達【葛葉/にじさんじ/切り抜き】",
+      "description": "",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-25T22:31:24.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-NlWyZj0gLlw",
+      "youtubeVideoId": "NlWyZj0gLlw",
+      "title": "【VCR STORY】コンテナ泥棒【GTA】#9",
+      "description": "",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-25T18:43:43.000Z",
+      "status": "archive",
+      "streamType": "event",
+      "gameTag": "GTA V",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -2147,6 +2223,51 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss--iPEVGTVPOk",
+      "youtubeVideoId": "-iPEVGTVPOk",
+      "title": "【VCR STORY】ChroNoiR報告会【葛葉/にじさんじ/切り抜き】",
+      "description": "",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-25T08:09:00.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-6AgC46HTf4k",
+      "youtubeVideoId": "6AgC46HTf4k",
+      "title": "【VCR STORY】リモーネ先生のプレゼント【葛葉/にじさんじ/切り抜き】",
+      "description": "",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-25T08:08:46.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-k8hW7aDaM64",
+      "youtubeVideoId": "k8hW7aDaM64",
+      "title": "【VCR STORY】葛葉とりりむの声真似大会【葛葉/にじさんじ/切り抜き】",
+      "description": "",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-25T08:08:34.000Z",
+      "status": "archive",
+      "streamType": "event",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-oR8bosLQGW4",
       "youtubeVideoId": "oR8bosLQGW4",
       "title": "二人で遊びに行ったらコレだよ。 #にじさんじ #魁星 #四季凪アキラ",
@@ -2174,6 +2295,21 @@
       "publishedAt": "2026-12-25T07:30:37.000Z",
       "status": "archive",
       "streamType": "collab",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-JOv0BRX3MnY",
+      "youtubeVideoId": "JOv0BRX3MnY",
+      "title": "【VCR STORY】Day8｜ク リ ボ ッ チ お て ん ば 吸 血 鬼（メンヘラ）【葛葉/にじさんじ/切り抜き】",
+      "description": "",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-25T04:38:08.000Z",
+      "status": "archive",
+      "streamType": "live",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -2223,6 +2359,37 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-i07PwebRp9w",
+      "youtubeVideoId": "i07PwebRp9w",
+      "title": "【VCR STORY】ペアルックの話【葛葉/にじさんじ/切り抜き】",
+      "description": "",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-24T22:03:39.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-94umq35CB-I",
+      "youtubeVideoId": "94umq35CB-I",
+      "title": "【VCR STORY】ダルすぎる笹木の電話【葛葉/にじさんじ/切り抜き】",
+      "description": "",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha",
+        "saku-sasaki"
+      ],
+      "publishedAt": "2026-12-24T22:03:24.000Z",
+      "status": "archive",
+      "streamType": "collab",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-lrGQnuH6ffI",
       "youtubeVideoId": "lrGQnuH6ffI",
       "title": "【A Place for Hue】メリークリスマス！！関係ないけど一旦色を綺麗に揃えませんか？【戌亥とこ/にじさんじ】",
@@ -2232,6 +2399,21 @@
         "toko-inui"
       ],
       "publishedAt": "2026-12-24T20:38:20.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-7WvvEUcjtBc",
+      "youtubeVideoId": "7WvvEUcjtBc",
+      "title": "POE2 12 | シャドウ | 流行りのガスアロー🔥 | #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-24T19:39:21.000Z",
       "status": "archive",
       "streamType": "live",
       "isMembersOnly": false,
@@ -2678,6 +2860,21 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-Pqr_WhcQqog",
+      "youtubeVideoId": "Pqr_WhcQqog",
+      "title": "POE2 11 | シャドウ | 流行りのガスアロー🔥 | #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-22T19:23:48.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-uBzRIe2o4CU",
       "youtubeVideoId": "uBzRIe2o4CU",
       "title": "【遊戯王マスターデュエル】まずは相手を知ることから！【にじさんじ / 葉加瀬冬雪】",
@@ -2858,6 +3055,21 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-DzQNM9FGjxo",
+      "youtubeVideoId": "DzQNM9FGjxo",
+      "title": "POE2 10 | シャドウ | 流行りのガスアロー🔥 | #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-21T18:17:12.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-2BNSKalZayw",
       "youtubeVideoId": "2BNSKalZayw",
       "title": "【Folded Fables】最高のBGMとSE、ドラゴンに見守られながらお片付けです【戌亥とこ/にじさんじ】",
@@ -2994,6 +3206,21 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-cHkj4_VV8cU",
+      "youtubeVideoId": "cHkj4_VV8cU",
+      "title": "POE2 09 | シャドウ | 流行りのガスアロー🔥 | #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-20T18:42:59.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-OAIzIdAGoPs",
       "youtubeVideoId": "OAIzIdAGoPs",
       "title": "【VCR STORY】平和にお散歩👼まめねこクリスマス部🎄✨【にじさんじ / 樋口楓】",
@@ -3048,6 +3275,21 @@
         "elira-pendora"
       ],
       "publishedAt": "2026-12-20T02:27:38.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss--TWDmMc_zwU",
+      "youtubeVideoId": "-TWDmMc_zwU",
+      "title": "POE2 08 | シャドウ | ボスが倒せなくてのう | #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-19T19:21:40.000Z",
       "status": "archive",
       "streamType": "live",
       "isMembersOnly": false,
@@ -3131,6 +3373,21 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-S4pT9a95cyc",
+      "youtubeVideoId": "S4pT9a95cyc",
+      "title": "POE2 07 | シャドウ | エンド到達致しました❗️| #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-17T19:52:00.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-QEEQ-emVPlc",
       "youtubeVideoId": "QEEQ-emVPlc",
       "title": "【VCR STORY│GTA】様子見していこう⑤改【イブラヒム/にじさんじ】",
@@ -3178,6 +3435,21 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-1aGD6W72r04",
+      "youtubeVideoId": "1aGD6W72r04",
+      "title": "POE2 06 | 1.0 正式リリースだ～～❗️| #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-16T21:34:45.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-uHQyQs0F5bs",
       "youtubeVideoId": "uHQyQs0F5bs",
       "title": "ヤンデレ悪魔 vs 男子高校生【PUKEY GODDESS SHOT TRICK】",
@@ -3209,6 +3481,21 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-XC6_0t1gxVg",
+      "youtubeVideoId": "XC6_0t1gxVg",
+      "title": "【マビノギモバイル】ダンバ3-3へ引っ越しました🚚ハウジング編🎄✨【にじさんじ / 樋口楓】",
+      "description": "",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-16T15:31:56.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-F670KcZdwRI",
       "youtubeVideoId": "F670KcZdwRI",
       "title": "#にじきみ「超次元エンカウント」コーレス練習！",
@@ -3222,6 +3509,96 @@
       "publishedAt": "2026-12-16T09:00:17.000Z",
       "status": "archive",
       "streamType": "collab",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-qMey4_GAOiY",
+      "youtubeVideoId": "qMey4_GAOiY",
+      "title": "POE2 05 | 1.0 正式リリースだ～～❗️| #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-15T20:35:48.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-O4yea21CMDA",
+      "youtubeVideoId": "O4yea21CMDA",
+      "title": "【Trash Day】アライグマちゃりーんでゴミ拾い！【にじさんじ / 樋口楓】",
+      "description": "",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-15T13:56:21.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-AEpWqaiuY_4",
+      "youtubeVideoId": "AEpWqaiuY_4",
+      "title": "POE2 04 | 1.0 正式リリースだ～～❗️| #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-14T21:03:23.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-3xd8CWNoImk",
+      "youtubeVideoId": "3xd8CWNoImk",
+      "title": "【ホラゲー】SAN値がバグって弱気になる樋口楓ｗｗ",
+      "description": "",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-14T03:00:39.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-XT92_ZxqwVM",
+      "youtubeVideoId": "XT92_ZxqwVM",
+      "title": "POE2 03 | 1.0 正式リリースだ～～❗️| #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-13T22:08:09.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-e0TS8v_53nY",
+      "youtubeVideoId": "e0TS8v_53nY",
+      "title": "【ぽこ あ ポケモン】#6 DLC第2弾！推しにアクセがつけられる⁉⁉【にじさんじ / 樋口楓】",
+      "description": "",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-13T16:24:24.000Z",
+      "status": "archive",
+      "streamType": "live",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -3241,6 +3618,21 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-5f9Fdopea9Y",
+      "youtubeVideoId": "5f9Fdopea9Y",
+      "title": "POE2 02 | 1.0 正式リリースだ～～❗️| #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-12T22:30:04.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-vC1GmmkskZQ",
       "youtubeVideoId": "vC1GmmkskZQ",
       "title": "【VS QuizKnock】親の声より聞いたフリーBGMのタイトル当てクイズ",
@@ -3256,6 +3648,36 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-UBliUoQfJqA",
+      "youtubeVideoId": "UBliUoQfJqA",
+      "title": "POE2 | 1.0 正式リリースだ～～❗️| #pathofexile2【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-12T04:38:45.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-MTAeDjpx4_g",
+      "youtubeVideoId": "MTAeDjpx4_g",
+      "title": "🐭04 | ねずみの王国をつくります！ | Ratopia【静凛/にじさんじ】",
+      "description": "",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-10T22:55:17.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-KmE1_D4uDI8",
       "youtubeVideoId": "KmE1_D4uDI8",
       "title": "自分が一番怖いものを集めたホラゲができるらしい【恐応研式 恐怖診断】",
@@ -3265,6 +3687,38 @@
         "kenmochi-toya"
       ],
       "publishedAt": "2026-12-09T17:02:25.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-7_w8vbivMA0",
+      "youtubeVideoId": "7_w8vbivMA0",
+      "title": "【Phasmophobia】ホラー謎解きカンパニー；；w/叶 , 星川サラ , ローレン・イロアス【にじさんじ / 樋口楓】",
+      "description": "",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi",
+        "sara-hoshikawa",
+        "lauren-iroas"
+      ],
+      "publishedAt": "2026-12-08T16:27:20.000Z",
+      "status": "archive",
+      "streamType": "collab",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-urj40AkVXTU",
+      "youtubeVideoId": "urj40AkVXTU",
+      "title": "【マビノギモバイル】ホワイトサキュバス実装！完全初見攻略するぞ！【にじさんじ / 樋口楓】",
+      "description": "",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-07T16:46:11.000Z",
       "status": "archive",
       "streamType": "live",
       "isMembersOnly": false,
@@ -3287,6 +3741,36 @@
       "addedVia": "auto_sync"
     },
     {
+      "id": "rss-vn0qsUJCZtY",
+      "youtubeVideoId": "vn0qsUJCZtY",
+      "title": "【ボイス付き】Happiness Gifts ～ウィンターデート2026～ #樋口楓 #ガチ恋止",
+      "description": "",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-07T10:08:05.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-GjfK1CA7UBw",
+      "youtubeVideoId": "GjfK1CA7UBw",
+      "title": "【名言】究極に偏りすぎた『ガチ恋禁止VTuber』の恋愛観が酷すぎる。。 #shorts",
+      "description": "",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-07T03:22:38.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
       "id": "rss-ZzePyqHcGQA",
       "youtubeVideoId": "ZzePyqHcGQA",
       "title": "【浮気判定シート】Is it cheating?? w/ NØVA【 #lucakaneshiro #nijisanji_en 】",
@@ -3296,6 +3780,36 @@
         "luca-kaneshiro"
       ],
       "publishedAt": "2026-12-04T07:13:50.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-Hbli6412ZG0",
+      "youtubeVideoId": "Hbli6412ZG0",
+      "title": "#ピュアいろは詠唱チャレンジ 🍃 【にじさんじ / 樋口楓】",
+      "description": "",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-04T03:00:20.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-MpcVOJ7GHPo",
+      "youtubeVideoId": "MpcVOJ7GHPo",
+      "title": "【気のせいすぎるRPG】１２月突入？気のせい過ぎるｗ【にじさんじ / 樋口楓】",
+      "description": "",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-02T12:01:55.000Z",
       "status": "archive",
       "streamType": "live",
       "isMembersOnly": false,
@@ -3314,6 +3828,156 @@
       "status": "archive",
       "streamType": "event",
       "gameTag": "GTA V",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-9aCNq5bWBl8",
+      "youtubeVideoId": "9aCNq5bWBl8",
+      "title": "【Grand Theft Auto VI】How to be a Good Boyfriend??【 #lucakaneshiro #nijisanji_en 】",
+      "description": "",
+      "hostLiverId": "luca-kaneshiro",
+      "participantIds": [
+        "luca-kaneshiro"
+      ],
+      "publishedAt": "2026-11-25T11:09:53.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-egpmvLlsgtg",
+      "youtubeVideoId": "egpmvLlsgtg",
+      "title": "【Grand Theft Auto VI】I BREAK THE LAW BUT NOT HEARTS【 #lucakaneshiro #nijisanji_en 】",
+      "description": "",
+      "hostLiverId": "luca-kaneshiro",
+      "participantIds": [
+        "luca-kaneshiro"
+      ],
+      "publishedAt": "2026-11-23T13:32:35.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-iaUT9659uFM",
+      "youtubeVideoId": "iaUT9659uFM",
+      "title": "【Grand Theft Auto VI】PART 2【 #lucakaneshiro #nijisanji_en 】",
+      "description": "",
+      "hostLiverId": "luca-kaneshiro",
+      "participantIds": [
+        "luca-kaneshiro"
+      ],
+      "publishedAt": "2026-11-22T13:08:36.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-faWWpU5ug-8",
+      "youtubeVideoId": "faWWpU5ug-8",
+      "title": "【Grand Theft Auto VI】NEW CITY, NEW CRIMES, NEW ???【 #lucakaneshiro #nijisanji_en 】",
+      "description": "",
+      "hostLiverId": "luca-kaneshiro",
+      "participantIds": [
+        "luca-kaneshiro"
+      ],
+      "publishedAt": "2026-11-22T12:57:43.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-FW_PU3QdvPk",
+      "youtubeVideoId": "FW_PU3QdvPk",
+      "title": "Sick Mafia Boss Talks to You / Post DV2 Talk",
+      "description": "",
+      "hostLiverId": "luca-kaneshiro",
+      "participantIds": [
+        "luca-kaneshiro"
+      ],
+      "publishedAt": "2026-11-19T05:58:49.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-CIz_ajJY-TE",
+      "youtubeVideoId": "CIz_ajJY-TE",
+      "title": "【#DistrictV2 #12 PART 2】AFTERPARTY【 #lucakaneshiro #nijisanji_en 】",
+      "description": "",
+      "hostLiverId": "luca-kaneshiro",
+      "participantIds": [
+        "luca-kaneshiro"
+      ],
+      "publishedAt": "2026-11-15T12:57:05.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-AyWOhezJUzk",
+      "youtubeVideoId": "AyWOhezJUzk",
+      "title": "【#DistrictV2 #12】The final day 【 #lucakaneshiro #nijisanji_en 】",
+      "description": "",
+      "hostLiverId": "luca-kaneshiro",
+      "participantIds": [
+        "luca-kaneshiro"
+      ],
+      "publishedAt": "2026-11-15T11:39:25.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-cYS8kByCblk",
+      "youtubeVideoId": "cYS8kByCblk",
+      "title": "【#DistrictV2 #11】The Real Luca Santos【 #lucakaneshiro #nijisanji_en 】",
+      "description": "",
+      "hostLiverId": "luca-kaneshiro",
+      "participantIds": [
+        "luca-kaneshiro"
+      ],
+      "publishedAt": "2026-11-14T10:51:12.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-OQlDX6cevLM",
+      "youtubeVideoId": "OQlDX6cevLM",
+      "title": "【#DistrictV2 #10】MAFIA BOSS STILL NEEDS TO BE A MAFIA BOSS【 #lucakaneshiro #nijisanji_en 】",
+      "description": "",
+      "hostLiverId": "luca-kaneshiro",
+      "participantIds": [
+        "luca-kaneshiro"
+      ],
+      "publishedAt": "2026-11-13T11:02:56.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-bGKPwqQgEoQ",
+      "youtubeVideoId": "bGKPwqQgEoQ",
+      "title": "【#DistrictV2 #9】I am a very perceptive man...【 #lucakaneshiro #nijisanji_en 】",
+      "description": "",
+      "hostLiverId": "luca-kaneshiro",
+      "participantIds": [
+        "luca-kaneshiro"
+      ],
+      "publishedAt": "2026-11-12T05:40:10.000Z",
+      "status": "archive",
+      "streamType": "live",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -3823,8 +4487,8 @@
       "status": "active",
       "colorHex": "#93C5FD",
       "oshiMark": "🌤",
-      "x": 161.7,
-      "y": -44.1,
+      "x": 159.3,
+      "y": -51.9,
       "degree": 23,
       "collabCount": 13,
       "crossBranchCount": 6,
@@ -3842,8 +4506,8 @@
       "status": "graduated",
       "colorHex": "#4ADE80",
       "oshiMark": "🧚",
-      "x": 382.5,
-      "y": -102.1,
+      "x": 457.7,
+      "y": -122.2,
       "degree": 2,
       "collabCount": 1,
       "crossBranchCount": 0,
@@ -3861,8 +4525,8 @@
       "status": "active",
       "colorHex": "#A78BFA",
       "oshiMark": "👟",
-      "x": 255.5,
-      "y": -66.2,
+      "x": 286.6,
+      "y": -83,
       "degree": 17,
       "collabCount": 12,
       "crossBranchCount": 5,
@@ -3880,8 +4544,8 @@
       "status": "active",
       "colorHex": "#FBBF24",
       "oshiMark": "🦁",
-      "x": 222.8,
-      "y": 6.5,
+      "x": 273.8,
+      "y": 19.8,
       "degree": 19,
       "collabCount": 14,
       "crossBranchCount": 6,
@@ -3899,8 +4563,8 @@
       "status": "graduated",
       "colorHex": "#C084FC",
       "oshiMark": "🏆",
-      "x": 380.6,
-      "y": 87.6,
+      "x": 457.5,
+      "y": 91.9,
       "degree": 4,
       "collabCount": 2,
       "crossBranchCount": 1,
@@ -3918,8 +4582,8 @@
       "status": "active",
       "colorHex": "#FB923C",
       "oshiMark": "🐧",
-      "x": 215.8,
-      "y": 70,
+      "x": 209.6,
+      "y": 143.1,
       "degree": 22,
       "collabCount": 10,
       "crossBranchCount": 4,
@@ -3937,8 +4601,8 @@
       "status": "active",
       "colorHex": "#2DD4BF",
       "oshiMark": "🐠",
-      "x": 213.3,
-      "y": 136.3,
+      "x": 306.6,
+      "y": 105.1,
       "degree": 16,
       "collabCount": 6,
       "crossBranchCount": 1,
@@ -3956,8 +4620,8 @@
       "status": "active",
       "colorHex": "#991B1B",
       "oshiMark": "👹",
-      "x": 128.8,
-      "y": 99.6,
+      "x": 137.7,
+      "y": 107.9,
       "degree": 16,
       "collabCount": 6,
       "crossBranchCount": 1,
@@ -3975,8 +4639,8 @@
       "status": "graduated",
       "colorHex": "#3B82F6",
       "oshiMark": "🖋",
-      "x": 158.6,
-      "y": 17.1,
+      "x": 211.9,
+      "y": 2.1,
       "degree": 3,
       "collabCount": 0,
       "crossBranchCount": 0,
@@ -3994,8 +4658,8 @@
       "status": "graduated",
       "colorHex": "#FB7185",
       "oshiMark": "🌹",
-      "x": 181.8,
-      "y": -109.9,
+      "x": 291.6,
+      "y": -170.5,
       "degree": 2,
       "collabCount": 0,
       "crossBranchCount": 0,
@@ -4013,8 +4677,8 @@
       "status": "active",
       "colorHex": "#D93848",
       "oshiMark": "🐰",
-      "x": -143.9,
-      "y": -90.9,
+      "x": -205.1,
+      "y": -133.9,
       "degree": 11,
       "collabCount": 8,
       "crossBranchCount": 0,
@@ -4032,10 +4696,10 @@
       "status": "active",
       "colorHex": "#F59E0B",
       "oshiMark": "🍁",
-      "x": -59.7,
-      "y": -148.9,
-      "degree": 7,
-      "collabCount": 5,
+      "x": -102.9,
+      "y": -156.5,
+      "degree": 9,
+      "collabCount": 7,
       "crossBranchCount": 1,
       "waveId": "jp-1st",
       "unitIds": [
@@ -4051,8 +4715,8 @@
       "status": "active",
       "colorHex": "#7C3AED",
       "oshiMark": "💜",
-      "x": -17.5,
-      "y": -263.9,
+      "x": -59.5,
+      "y": -338.2,
       "degree": 3,
       "collabCount": 3,
       "crossBranchCount": 1,
@@ -4070,10 +4734,10 @@
       "status": "active",
       "colorHex": "#6366F1",
       "oshiMark": "🎲",
-      "x": -89.2,
-      "y": 13.3,
+      "x": -134.2,
+      "y": 55.2,
       "degree": 24,
-      "collabCount": 7,
+      "collabCount": 8,
       "crossBranchCount": 0,
       "waveId": "gamers",
       "unitIds": [
@@ -4090,8 +4754,8 @@
       "status": "active",
       "colorHex": "#38BDF8",
       "oshiMark": "🔫",
-      "x": -35.9,
-      "y": -100.9,
+      "x": -35.6,
+      "y": -128.7,
       "degree": 22,
       "collabCount": 7,
       "crossBranchCount": 3,
@@ -4109,8 +4773,8 @@
       "status": "active",
       "colorHex": "#94A3B8",
       "oshiMark": "🏢",
-      "x": -9.1,
-      "y": -57.6,
+      "x": -64.6,
+      "y": -55.4,
       "degree": 19,
       "collabCount": 12,
       "crossBranchCount": 6,
@@ -4129,8 +4793,8 @@
       "status": "active",
       "colorHex": "#06B6D4",
       "oshiMark": "🌞",
-      "x": -99.7,
-      "y": -51.5,
+      "x": -159.9,
+      "y": -51,
       "degree": 11,
       "collabCount": 4,
       "crossBranchCount": 1,
@@ -4149,8 +4813,8 @@
       "status": "active",
       "colorHex": "#EC4899",
       "oshiMark": "🥂",
-      "x": 3.2,
-      "y": 13.2,
+      "x": 11.9,
+      "y": 13.6,
       "degree": 17,
       "collabCount": 6,
       "crossBranchCount": 2,
@@ -4169,8 +4833,8 @@
       "status": "active",
       "colorHex": "#8B5CF6",
       "oshiMark": "⚔",
-      "x": 22.4,
-      "y": 89.3,
+      "x": -19.8,
+      "y": 127.2,
       "degree": 15,
       "collabCount": 6,
       "crossBranchCount": 0,
@@ -4188,8 +4852,8 @@
       "status": "active",
       "colorHex": "#0EA5E9",
       "oshiMark": "👑",
-      "x": -95.8,
-      "y": 70.3,
+      "x": -144.5,
+      "y": 130.8,
       "degree": 15,
       "collabCount": 7,
       "crossBranchCount": 1,
@@ -4207,8 +4871,8 @@
       "status": "active",
       "colorHex": "#EF4444",
       "oshiMark": "⚖",
-      "x": 71.6,
-      "y": 180.6,
+      "x": 62.7,
+      "y": 264.9,
       "degree": 3,
       "collabCount": 4,
       "crossBranchCount": 0,
@@ -4226,8 +4890,8 @@
       "status": "active",
       "colorHex": "#9F1239",
       "oshiMark": "🍹",
-      "x": -18.6,
-      "y": 140.9,
+      "x": -50.4,
+      "y": 197.9,
       "degree": 9,
       "collabCount": 5,
       "crossBranchCount": 1,
@@ -4245,10 +4909,10 @@
       "status": "active",
       "colorHex": "#FACC15",
       "oshiMark": "🌟",
-      "x": -30.4,
-      "y": 63.7,
-      "degree": 23,
-      "collabCount": 10,
+      "x": -51.4,
+      "y": 50.1,
+      "degree": 24,
+      "collabCount": 12,
       "crossBranchCount": 4,
       "waveId": "fumi-yamagami-sara",
       "unitIds": []
@@ -4262,8 +4926,8 @@
       "status": "active",
       "colorHex": "#10B981",
       "oshiMark": "🖥",
-      "x": -55.9,
-      "y": 204.4,
+      "x": -109.8,
+      "y": 279.6,
       "degree": 13,
       "collabCount": 4,
       "crossBranchCount": 1,
@@ -4281,8 +4945,8 @@
       "status": "active",
       "colorHex": "#A855F7",
       "oshiMark": "💯",
-      "x": -108.8,
-      "y": 161.4,
+      "x": -168.6,
+      "y": 208.2,
       "degree": 7,
       "collabCount": 3,
       "crossBranchCount": 1,
@@ -4297,8 +4961,8 @@
       "status": "active",
       "colorHex": "#FDE047",
       "oshiMark": "🌻",
-      "x": -211.1,
-      "y": 182.7,
+      "x": -327.1,
+      "y": 264.4,
       "degree": 2,
       "collabCount": 2,
       "crossBranchCount": 0,
@@ -4316,8 +4980,8 @@
       "status": "graduated",
       "colorHex": "#475569",
       "oshiMark": "💻",
-      "x": -190.1,
-      "y": 257.4,
+      "x": -244.8,
+      "y": 344,
       "degree": 1,
       "collabCount": 1,
       "crossBranchCount": 0,
@@ -4335,8 +4999,8 @@
       "status": "active",
       "colorHex": "#FB7185",
       "oshiMark": "🌺",
-      "x": 140.5,
-      "y": -188.3,
+      "x": 158.7,
+      "y": -245.4,
       "degree": 13,
       "collabCount": 4,
       "crossBranchCount": 4,
@@ -4351,10 +5015,10 @@
       "status": "active",
       "colorHex": "#F472B6",
       "oshiMark": "🎋",
-      "x": -272.1,
-      "y": 147.8,
+      "x": -373,
+      "y": 153.9,
       "degree": 12,
-      "collabCount": 0,
+      "collabCount": 1,
       "crossBranchCount": 0,
       "waveId": "gamers",
       "unitIds": [
@@ -4370,8 +5034,8 @@
       "status": "active",
       "colorHex": "#FBCFE8",
       "oshiMark": "👻",
-      "x": -146.2,
-      "y": 118.9,
+      "x": -244.8,
+      "y": 169.9,
       "degree": 12,
       "collabCount": 1,
       "crossBranchCount": 0,
@@ -4389,8 +5053,8 @@
       "status": "active",
       "colorHex": "#64748B",
       "oshiMark": "💧",
-      "x": -181.2,
-      "y": 72.8,
+      "x": -259.6,
+      "y": 75.5,
       "degree": 25,
       "collabCount": 9,
       "crossBranchCount": 0,
@@ -4405,10 +5069,10 @@
       "status": "active",
       "colorHex": "#DC2626",
       "oshiMark": "🗝",
-      "x": -203.9,
-      "y": 24.1,
-      "degree": 13,
-      "collabCount": 1,
+      "x": -212.3,
+      "y": 16.6,
+      "degree": 14,
+      "collabCount": 3,
       "crossBranchCount": 1,
       "unitIds": []
     },
@@ -4421,8 +5085,8 @@
       "status": "active",
       "colorHex": "#38BDF8",
       "oshiMark": "⚗",
-      "x": -161.1,
-      "y": -21.8,
+      "x": -235.9,
+      "y": -53.6,
       "degree": 13,
       "collabCount": 4,
       "crossBranchCount": 1,
@@ -4440,8 +5104,8 @@
       "status": "active",
       "colorHex": "#EC4899",
       "oshiMark": "🎩",
-      "x": -269.4,
-      "y": 3.9,
+      "x": -352.8,
+      "y": 16.8,
       "degree": 13,
       "collabCount": 4,
       "crossBranchCount": 0,
@@ -4459,8 +5123,8 @@
       "status": "active",
       "colorHex": "#3B82F6",
       "oshiMark": "🎻",
-      "x": -406.4,
-      "y": -82.6,
+      "x": -547.6,
+      "y": -108.5,
       "degree": 4,
       "collabCount": 2,
       "crossBranchCount": 0,
@@ -4478,8 +5142,8 @@
       "status": "active",
       "colorHex": "#6366F1",
       "oshiMark": "☯",
-      "x": -328.7,
-      "y": -73.3,
+      "x": -448.1,
+      "y": -88,
       "degree": 2,
       "collabCount": 0,
       "crossBranchCount": 0,
@@ -4497,8 +5161,8 @@
       "status": "active",
       "colorHex": "#F59E0B",
       "oshiMark": "🍝",
-      "x": -214.9,
-      "y": -88.1,
+      "x": -284.3,
+      "y": -134.1,
       "degree": 15,
       "collabCount": 1,
       "crossBranchCount": 0,
@@ -4516,8 +5180,8 @@
       "status": "active",
       "colorHex": "#E11D48",
       "oshiMark": "♦",
-      "x": -121.5,
-      "y": -182.8,
+      "x": -155.6,
+      "y": -245.8,
       "degree": 15,
       "collabCount": 2,
       "crossBranchCount": 0,
@@ -4535,8 +5199,8 @@
       "status": "active",
       "colorHex": "#0D9488",
       "oshiMark": "📄",
-      "x": -243.7,
-      "y": -179.4,
+      "x": -369.8,
+      "y": -249.4,
       "degree": 3,
       "collabCount": 1,
       "crossBranchCount": 0,
@@ -4554,8 +5218,8 @@
       "status": "active",
       "colorHex": "#991B1B",
       "oshiMark": "🦉",
-      "x": -267.3,
-      "y": -281,
+      "x": -373.1,
+      "y": -366.4,
       "degree": 4,
       "collabCount": 3,
       "crossBranchCount": 0,
@@ -5731,13 +6395,18 @@
       "source": "kuzuha",
       "target": "saku-sasaki",
       "kinds": [
-        "event"
+        "event",
+        "collab"
       ],
-      "weight": 0.9,
-      "collabCount": 0,
+      "weight": 2.5,
+      "collabCount": 1,
       "musicCount": 0,
+      "firstCollabAt": "2026-12-24T22:03:24.000Z",
+      "lastCollabAt": "2026-12-24T22:03:24.000Z",
       "isCrossBranch": false,
-      "streamIds": [],
+      "streamIds": [
+        "rss-94umq35CB-I"
+      ],
       "sharedGroupIds": [],
       "sharedEventIds": [
         "nijisanji-koshien-2026"
@@ -7196,13 +7865,18 @@
       "source": "lauren-iroas",
       "target": "sara-hoshikawa",
       "kinds": [
-        "event"
+        "event",
+        "collab"
       ],
-      "weight": 0.9,
-      "collabCount": 0,
+      "weight": 2.5,
+      "collabCount": 1,
       "musicCount": 0,
+      "firstCollabAt": "2026-12-08T16:27:20.000Z",
+      "lastCollabAt": "2026-12-08T16:27:20.000Z",
       "isCrossBranch": false,
-      "streamIds": [],
+      "streamIds": [
+        "rss-7_w8vbivMA0"
+      ],
       "sharedGroupIds": [],
       "sharedEventIds": [
         "niji-gta-2026"
@@ -8659,6 +9333,44 @@
       "sharedEventIds": []
     },
     {
+      "id": "kaede-higuchi__sara-hoshikawa",
+      "source": "kaede-higuchi",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "collab"
+      ],
+      "weight": 1.6,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-08T16:27:20.000Z",
+      "lastCollabAt": "2026-12-08T16:27:20.000Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "rss-7_w8vbivMA0"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "kaede-higuchi__lauren-iroas",
+      "source": "kaede-higuchi",
+      "target": "lauren-iroas",
+      "kinds": [
+        "collab"
+      ],
+      "weight": 1.6,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-08T16:27:20.000Z",
+      "lastCollabAt": "2026-12-08T16:27:20.000Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "rss-7_w8vbivMA0"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
       "id": "lize-helesta__mito-tsukino",
       "source": "lize-helesta",
       "target": "mito-tsukino",
@@ -9254,6 +9966,22 @@
       ],
       "streamId": "rss-w6RYe14ozuU",
       "occurredAt": "2026-12-25T07:30:37.000Z",
+      "badge": "NEW COLLAB",
+      "accentHex": "#EC4899"
+    },
+    {
+      "id": "ins-first-kuzuha__saku-sasaki",
+      "kind": "first_collab",
+      "titleJa": "初コラボ誕生：葛葉 × 笹木咲",
+      "titleEn": "First Collab: Kuzuha × Saku Sasaki",
+      "bodyJa": "新しいつながりが生まれました！「【VCR STORY】ダルすぎる笹木の電話【葛葉/にじさんじ/切り抜き】」",
+      "bodyEn": "A brand-new link formed via \"【VCR STORY】ダルすぎる笹木の電話【葛葉/にじさんじ/切り抜き】\".",
+      "liverIds": [
+        "kuzuha",
+        "saku-sasaki"
+      ],
+      "streamId": "rss-94umq35CB-I",
+      "occurredAt": "2026-12-24T22:03:24.000Z",
       "badge": "NEW COLLAB",
       "accentHex": "#EC4899"
     },

@@ -146,6 +146,7 @@ export function App() {
         onToggleLang={() => setLang((l) => (l === "ja" ? "en" : "ja"))}
         oshiCount={oshiIds.length}
         onOpenSubmit={() => openSubmit()}
+        livers={snapshot.livers}
       />
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">{renderPage()}</main>

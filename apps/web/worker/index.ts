@@ -43,6 +43,37 @@ async function loadSnapshot(env: Env): Promise<GraphSnapshot> {
 
 app.get("/api/health", async (c) => {
   const snapshot = await loadSnapshot(c.env);
+  let liveTelemetry:
+    | {
+        d1Streams: number;
+        submissionsApproved: number;
+        submissionsRejected: number;
+        submissionsHold: number;
+      }
+    | undefined;
+
+  if (c.env.DB) {
+    try {
+      const streamRow = await c.env.DB.prepare(
+        "SELECT COUNT(*) AS cnt FROM streams"
+      ).first<{ cnt: number }>();
+      const subRows = await c.env.DB.prepare(
+        "SELECT decision, COUNT(*) AS cnt FROM submissions GROUP BY decision"
+      ).all<{ decision: string; cnt: number }>();
+      const byDecision = new Map<string, number>(
+        (subRows.results ?? []).map((r) => [r.decision, Number(r.cnt)])
+      );
+      liveTelemetry = {
+        d1Streams: Number(streamRow?.cnt ?? 0),
+        submissionsApproved: byDecision.get("approve_for_research") ?? 0,
+        submissionsRejected: byDecision.get("reject") ?? 0,
+        submissionsHold: byDecision.get("hold") ?? 0,
+      };
+    } catch (err) {
+      console.warn(JSON.stringify({ event: "health_telemetry_error", error: String(err) }));
+    }
+  }
+
   return c.json({
     status: "ok",
     app: "nijina.link",
@@ -55,6 +86,7 @@ app.get("/api/health", async (c) => {
       hasR2: Boolean(c.env.SNAPSHOTS),
       hasKv: Boolean(c.env.FLAGS),
     },
+    ...(liveTelemetry ? { liveTelemetry } : {}),
     stats: snapshot.stats,
   });
 });

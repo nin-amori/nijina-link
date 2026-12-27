@@ -129,29 +129,32 @@ function computeLayout(livers: Liver[], edges: GraphEdge[]): Map<string, { x: nu
   const enLivers = livers.filter((l) => l.branch !== "JP");
 
   // Initial deterministic cluster layout: JP left-center ring, EN/ex-ID right ring
+  const jpOuterRadius = Math.max(290, jpLivers.length * 11);
+  const enOuterRadius = Math.max(220, enLivers.length * 22);
   jpLivers.forEach((liver, i) => {
     const angle = (i / Math.max(jpLivers.length, 1)) * Math.PI * 2 - Math.PI / 2;
-    const radius = i % 3 === 0 ? 155 : 275;
+    const radius = i % 3 === 0 ? jpOuterRadius * 0.58 : jpOuterRadius;
     positions.set(liver.id, {
-      x: -170 + Math.cos(angle) * radius,
+      x: -240 + Math.cos(angle) * radius,
       y: Math.sin(angle) * radius,
     });
   });
 
   enLivers.forEach((liver, i) => {
     const angle = (i / Math.max(enLivers.length, 1)) * Math.PI * 2 - Math.PI / 2;
-    const radius = 195;
+    const radius = i % 2 === 0 ? enOuterRadius * 0.72 : enOuterRadius;
     positions.set(liver.id, {
-      x: 310 + Math.cos(angle) * radius,
+      x: 380 + Math.cos(angle) * radius,
       y: Math.sin(angle) * radius,
     });
   });
 
-  // Deterministic lightweight force refinement (45 iterations)
+  // Deterministic force refinement scaled to node count
   const ids = livers.map((l) => l.id);
   const branchMap = new Map(livers.map((l) => [l.id, l.branch]));
+  const repulsionConstant = 26000 + livers.length * 650;
 
-  for (let iter = 0; iter < 45; iter++) {
+  for (let iter = 0; iter < 75; iter++) {
     const forces = new Map<string, { fx: number; fy: number }>();
     for (const id of ids) forces.set(id, { fx: 0, fy: 0 });
 
@@ -164,8 +167,8 @@ function computeLayout(livers: Liver[], edges: GraphEdge[]): Map<string, { x: nu
         const pb = positions.get(bId)!;
         const dx = pa.x - pb.x;
         const dy = pa.y - pb.y;
-        const distSq = dx * dx + dy * dy + 25;
-        const force = 26000 / distSq;
+        const distSq = dx * dx + dy * dy + 35;
+        const force = repulsionConstant / distSq;
         const dist = Math.sqrt(distSq);
         const fx = (dx / dist) * force;
         const fy = (dy / dist) * force;
@@ -184,8 +187,8 @@ function computeLayout(livers: Liver[], edges: GraphEdge[]): Map<string, { x: nu
       const dx = pb.x - pa.x;
       const dy = pb.y - pa.y;
       const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-      const targetDist = e.isCrossBranch ? 250 : 145;
-      const pull = (dist - targetDist) * Math.min(0.06, 0.015 * e.weight);
+      const targetDist = e.isCrossBranch ? 310 : 175;
+      const pull = (dist - targetDist) * Math.min(0.055, 0.013 * e.weight);
       const fx = (dx / dist) * pull;
       const fy = (dy / dist) * pull;
       forces.get(e.source)!.fx += fx;
@@ -198,11 +201,11 @@ function computeLayout(livers: Liver[], edges: GraphEdge[]): Map<string, { x: nu
     for (const id of ids) {
       const p = positions.get(id)!;
       const f = forces.get(id)!;
-      const anchorX = branchMap.get(id) === "JP" ? -160 : 280;
-      f.fx += (anchorX - p.x) * 0.018;
-      f.fy += (0 - p.y) * 0.022;
-      p.x += Math.max(-18, Math.min(18, f.fx * 0.25));
-      p.y += Math.max(-18, Math.min(18, f.fy * 0.25));
+      const anchorX = branchMap.get(id) === "JP" ? -230 : 350;
+      f.fx += (anchorX - p.x) * 0.015;
+      f.fy += (0 - p.y) * 0.018;
+      p.x += Math.max(-20, Math.min(20, f.fx * 0.25));
+      p.y += Math.max(-20, Math.min(20, f.fy * 0.25));
     }
   }
 

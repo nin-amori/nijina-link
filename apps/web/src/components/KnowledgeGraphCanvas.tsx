@@ -242,15 +242,62 @@ export function KnowledgeGraphCanvas({
         ctx.stroke();
       }
 
-      // Label
+      // Label deferred to collision-aware second pass below
+    }
+    ctx.globalAlpha = 1;
+
+    // Pass 2: Priority-ordered labels with bounding-box collision avoidance
+    const placedBoxes: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
+    const prioritizedNodes = [...nodes].sort((a, b) => {
+      const aPri =
+        a.id === selectedNodeId || a.id === hoveredNodeId || (highlightNodeIds?.has(a.id) ?? false)
+          ? 2
+          : neighborIds.has(a.id)
+            ? 1
+            : 0;
+      const bPri =
+        b.id === selectedNodeId || b.id === hoveredNodeId || (highlightNodeIds?.has(b.id) ?? false)
+          ? 2
+          : neighborIds.has(b.id)
+            ? 1
+            : 0;
+      if (aPri !== bPri) return bPri - aPri;
+      return b.degree - a.degree;
+    });
+
+    for (const node of prioritizedNodes) {
+      const { sx, sy } = toScreen(node.x, node.y);
+      const baseRadius = Math.max(11, Math.min(24, 10 + node.degree * 0.85));
+      const radius = baseRadius * Math.min(1.25, Math.max(0.72, zoom));
+      const isSelected = node.id === selectedNodeId;
+      const isHovered = node.id === hoveredNodeId;
+      const isHighlighted = highlightNodeIds?.has(node.id) ?? false;
+      const isCritical = isSelected || isHovered || isHighlighted;
+      const dimmed = Boolean(activeNodeId) && !neighborIds.has(node.id) && !isHighlighted;
+
       const label = displayName(node, lang);
-      ctx.font = `${isSelected || isHovered ? "700" : "600"} 11px "Inter", "Noto Sans JP", sans-serif`;
+      ctx.font = `${isCritical ? "700" : "600"} 11px "Inter", "Noto Sans JP", sans-serif`;
       const textWidth = ctx.measureText(label).width;
       const lx = sx;
       const ly = sy + radius + 12;
-      ctx.fillStyle = darkTheme ? "rgba(15,23,42,0.78)" : "rgba(255,255,255,0.88)";
-      ctx.fillRect(lx - textWidth / 2 - 4, ly - 7, textWidth + 8, 15);
+      const box = {
+        x1: lx - textWidth / 2 - 4,
+        y1: ly - 7.5,
+        x2: lx + textWidth / 2 + 4,
+        y2: ly + 7.5,
+      };
+
+      const collides = placedBoxes.some(
+        (b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2)
+      );
+      if (collides && !isCritical) continue;
+
+      placedBoxes.push(box);
+      ctx.globalAlpha = dimmed ? 0.28 : 1;
+      ctx.fillStyle = darkTheme ? "rgba(15,23,42,0.84)" : "rgba(255,255,255,0.92)";
+      ctx.fillRect(box.x1, box.y1, box.x2 - box.x1, box.y2 - box.y1);
       ctx.fillStyle = darkTheme ? "#f8fafc" : "#0f172a";
+      ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(label, lx, ly + 0.5);
     }
