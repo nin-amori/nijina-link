@@ -2378,6 +2378,7 @@
   summaryJa: 元NIJISANJI KR 1期生。韓国語・日本語・英語を交え、VCR等の大型JPサーバー企画でも活躍。
   summaryEn: Former NIJISANJI KR 1st-wave pioneer active in JP server events like VCR.
   avatarUrl: https://yt3.googleusercontent.com/e5PU_lA5Hc9dxAlqHC5TJHabbBkfdLNiuulZj3EGagP_ZaDZH1I9JlvuP94MfjslHdJEuAiUmA=s176-c-k-c0x00ffffff-no-rj
+  waveId: kr-1st
 - id: seffyna
   slug: seffyna
   nameJa: セフィナ
@@ -3231,6 +3232,7 @@
   unitIds: []
   summaryJa: 元NIJISANJI KR 3期生の宇宙アイドルライバー。日本語の歌・雑談・ゲームでも広く親しまれる。
   summaryEn: Former NIJISANJI KR 3rd-wave space idol liver fluent in Korean and Japanese.
+  waveId: kr-3rd
 - id: rai-galilei
   slug: rai-galilei
   nameJa: ライ・ガリレイ
@@ -3250,3 +3252,456 @@
   unitIds: []
   summaryJa: 元NIJISANJI ID 2期生（CloverMcOver）の次空間警察ライバー。英語・インドネシア語で多彩な配信を展開。
   summaryEn: Former NIJISANJI ID 2nd-wave (CloverMcOver) interdimensional police liver.
+- id: taiga-kaminaga
+  slug: taiga-kaminaga
+  nameJa: 神永タイガ
+  nameEn: Taiga Kaminaga
+  aliases:
+    - タイガ
+    - 神永
+    - Taiga
+  branch: JP
+  status: active
+  debutDate: 2026-08-27
+  birthday: 11-22
+  colorHex: "#E4D571"
+  oshiMark: 🐅🎻
+  youtubeChannelId: UCxTIuegV_Vqx11ctdeezPRQ
+  avatarUrl: https://yt3.googleusercontent.com/SA8ozd3YsB5v2J_K3cMeeAqtT5BuTJMLLzFVi1CDL7jDpTd07hdAj_mKjMNGu7vaJH7IUqTnoA=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Taiga_kaminaga
+  waveId: rhyzygy
+  unitIds:
+    - rhyzygy
+  summaryJa: RhyZyGy所属。ヴァイオリニストの息子として育ったクラシック音楽系ライバーで、演奏配信や雑談で活躍。
+  summaryEn: Classical violinist of duo RhyZyGy, bringing refined live
+    performances and relaxed banter.
+- id: ryuichiro-yamada
+  slug: ryuichiro-yamada
+  nameJa: 山田龍一郎
+  nameEn: Ryuichiro Yamada
+  aliases:
+    - 山田
+    - 龍一郎
+    - Ryuichiro
+  branch: JP
+  status: active
+  debutDate: 2026-08-27
+  birthday: 07-06
+  colorHex: "#82ACC8"
+  oshiMark: ⛰️🎹
+  youtubeChannelId: UCzHiiP2r1zyTr8A1-6HtQtw
+  avatarUrl: https://yt3.googleusercontent.com/BSrGUZrfdrs5eSOkd47PcvntlMKDhfUnUMknmY-il0IhkH6gQbMLUdr3Zw7CX_NBkqEAmiNa5Ng=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Ryuichiro_YMD
+  waveId: rhyzygy
+  unitIds:
+    - rhyzygy
+  summaryJa: RhyZyGy所属。作曲家特待生として楽曲提供やピアノ演奏をマルチにこなす音楽派ライバー。
+  summaryEn: Composer and pianist of duo RhyZyGy active across live recitals,
+    composition, and gaming.
+- id: purin-lala-mode
+  slug: purin-lala-mode
+  nameJa: ぷりん・らら・もーど
+  nameEn: Purin Lala Mode
+  aliases:
+    - ぷりん
+    - らら
+    - Purin
+  branch: JP
+  status: active
+  debutDate: 2026-07-21
+  birthday: 02-25
+  colorHex: "#FFCEF1"
+  oshiMark: 🍮💌
+  youtubeChannelId: UCIxiVz8JLYTMXexmLh92S6A
+  avatarUrl: https://yt3.googleusercontent.com/TQ3oWuzbIpOKOvupu45ozXOBz5DZwVbN2FQBU-DO8wj1OWXynC_yfmwhaZX805tkGWaBcf1CdQ=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Purin_lala_mode
+  waveId: poppun-parlor
+  unitIds:
+    - poppun-parlor
+  summaryJa: ぽっぷん・パーラー所属の元・魔法少女。愛らしいトークやコラボ・ゲーム配信で人気を集める。
+  summaryEn: Former magical girl of duo Poppun Parlor known for charming chats and
+    lively game collabs.
+- id: pomelo-punch
+  slug: pomelo-punch
+  nameJa: ぽめろ・ぱんち
+  nameEn: Pomelo Punch
+  aliases:
+    - ぽめろ
+    - ぱんち
+    - Pomelo
+  branch: JP
+  status: active
+  debutDate: 2026-07-21
+  birthday: 11-05
+  colorHex: "#FFEEA0"
+  oshiMark: 🌠👊
+  youtubeChannelId: UCa1HO5wU6csVDePt9EPYqmA
+  avatarUrl: https://yt3.googleusercontent.com/36Qye1vl49-2TDxBpqxPKOnkptxmuAP1ptfUkHol2fr_Iu85ppD-gZDejTwaykQSatHKzPPnYQ=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Punch_Pomelo
+  waveId: poppun-parlor
+  unitIds:
+    - poppun-parlor
+  summaryJa: ぽっぷん・パーラー所属の元・魔法少女。マイペースなトークとカードゲーム等の熱量ある配信が魅力。
+  summaryEn: Free-spirited former magical girl of Poppun Parlor active in card
+    games and talk streams.
+- id: kotone-mikogami
+  slug: kotone-mikogami
+  nameJa: 御子神琴音
+  nameEn: Kotone Mikogami
+  aliases:
+    - 琴音
+    - 御子神
+    - Kotone
+  branch: JP
+  status: active
+  debutDate: 2026-04-19
+  birthday: 03-09
+  colorHex: "#D0669A"
+  oshiMark: 🥢
+  youtubeChannelId: UCwjlRIySBvZ-kLV5bfjya4A
+  avatarUrl: https://yt3.googleusercontent.com/Mp79eoShtd_92-3FnIzGRJBfAf1WDStDuWX5cb404i7gsQoHDMJtYKDCsWoLJ0UrbQjNxilM=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Mikogami_Kotone
+  waveId: y4t4
+  unitIds:
+    - y4t4
+  summaryJa: Y4T4（ヤタ）所属。御子神財閥令嬢のゲーマーとしてストーリー実況やチーム企画で活躍。
+  summaryEn: Gamer heiress of 8-member streamer team Y4T4 active across story
+    games and squad streams.
+- id: reina
+  slug: reina
+  nameJa: Rei7
+  nameEn: Rei7
+  aliases:
+    - レイナ
+    - Reina
+    - Rei7
+  branch: JP
+  status: active
+  debutDate: 2026-04-19
+  birthday: 07-27
+  colorHex: "#4BB3CE"
+  oshiMark: 🦈✦
+  youtubeChannelId: UC_4QF0dL-9XI9VajsNkMtmQ
+  avatarUrl: https://yt3.googleusercontent.com/_brflb74-I7br9n7-p67Y_SHwptCW5sjVEcSQGdeeF-GF46NgSirLlFDpyAHE_3FIfYtReU9=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Rei7_2434
+  waveId: y4t4
+  unitIds:
+    - y4t4
+  summaryJa: Y4T4（ヤタ）所属のゲーマーギャル。幅広いゲームジャンルと明るいテンポの配信で人気。
+  summaryEn: Energetic gamer gal of Y4T4 bringing bright momentum to variety games
+    and collabs.
+- id: onotora
+  slug: onotora
+  nameJa: 男虎
+  nameEn: Onotora
+  aliases:
+    - 男虎
+    - おのとら
+    - Ono Tora
+  branch: JP
+  status: active
+  debutDate: 2026-04-19
+  birthday: 08-20
+  colorHex: "#442657"
+  oshiMark: 👊🐯
+  youtubeChannelId: UCFimqykDM5g9a5KxlW_e7ZQ
+  avatarUrl: https://yt3.googleusercontent.com/sL_j-X4fv1MD8vL1jxdxzXQGEdFXVXFrBSddJj3XE0K4_n142phImPXP5CSEJxgpwQTaEmmjdjw=s176-c-k-c0x00ffffff-no-rj
+  xHandle: OnoTora333
+  waveId: y4t4
+  unitIds:
+    - y4t4
+  summaryJa: Y4T4（ヤタ）所属の謎多きイケおじストリーマー。落ち着いた雑談やゲーム配信で親しまれる。
+  summaryEn: Mysterious, charismatic streamer of Y4T4 known for easygoing chats
+    and arcade roots.
+- id: daichi-tsukahara
+  slug: daichi-tsukahara
+  nameJa: 塚原大地
+  nameEn: Daichi Tsukahara
+  aliases:
+    - 塚原
+    - 大地
+    - Daichi
+  branch: JP
+  status: active
+  debutDate: 2026-04-19
+  birthday: 11-18
+  colorHex: "#4A4A5C"
+  oshiMark: 🗡️🐼
+  youtubeChannelId: UC9HYkiQZ1_b3J_F8gc12eaA
+  avatarUrl: https://yt3.googleusercontent.com/DvTK1Q2UCj13j3ydL0W5DiWovreA16coHUiaoPzLGkplj-Je3XJuL6tYhLnzc8bhv9RaikJfrA=s176-c-k-c0x00ffffff-no-rj
+  xHandle: BIG_Tsukahara
+  waveId: y4t4
+  unitIds:
+    - y4t4
+  summaryJa: Y4T4（ヤタ）所属。ロマンを追い求める熱いゲームプレイで大型企画やサーバー配信でも存在感を発揮。
+  summaryEn: Passionate Y4T4 gamer bringing high energy to major community servers
+    and team events.
+- id: ayumu-senri
+  slug: ayumu-senri
+  nameJa: 千凛あゆむ
+  nameEn: Ayumu Senri
+  aliases:
+    - あゆむ
+    - 千凛
+    - Ayumu
+  branch: JP
+  status: active
+  debutDate: 2026-04-19
+  birthday: 01-05
+  colorHex: "#543298"
+  oshiMark: 💜🗯️
+  youtubeChannelId: UC5Qv2tPOI38OcnqOdUKkn7Q
+  avatarUrl: https://yt3.googleusercontent.com/d4ed84zKOgGGIN-HgT7bTFWJD0nBM9KWTSMy7OGvy4AcvLpu0tz-xB7Ck0dUSMp7xL98P6S-_E4=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Senri_Ayumu
+  waveId: y4t4
+  unitIds:
+    - y4t4
+  summaryJa: Y4T4（ヤタ）所属。キレのあるリアクションと大型サーバー企画での交流力で注目を集める。
+  summaryEn: Expressive Y4T4 member shining in multiplayer servers and lively
+    squad collaborations.
+- id: rayon
+  slug: rayon
+  nameJa: レヨン
+  nameEn: Rayon
+  aliases:
+    - レヨン
+    - Rayon
+  branch: JP
+  status: active
+  debutDate: 2026-04-19
+  birthday: 02-23
+  colorHex: "#558E8D"
+  oshiMark: 🎮🥇
+  youtubeChannelId: UCsxs_R8xnsQN4t-F_3qQ8PQ
+  avatarUrl: https://yt3.googleusercontent.com/RTelgPrL0yq5SC7dLu1998L2Uxw6MGVRmuobBWnlvt_eDUMaJ97FDhYpsAA2HVGXNA4dxLYTgw=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Rayon_2434
+  waveId: y4t4
+  unitIds:
+    - y4t4
+  summaryJa: Y4T4（ヤタ）所属。FPSをはじめ高い競技ゲーム適性で熱い配信を届ける実力派ストリーマー。
+  summaryEn: Competitive FPS-focused streamer of Y4T4 delivering crisp gameplay
+    and team play.
+- id: iruka-kokonami
+  slug: iruka-kokonami
+  nameJa: 小々波いるか
+  nameEn: Iruka Kokonami
+  aliases:
+    - いるか
+    - 小々波
+    - Iruka
+  branch: JP
+  status: active
+  debutDate: 2026-04-19
+  birthday: 09-12
+  colorHex: "#4270B2"
+  oshiMark: 🫧🐬
+  youtubeChannelId: UCGGIGlgxXoVu1ZzbQ2XBxqQ
+  avatarUrl: https://yt3.googleusercontent.com/VOIMn6uvMrLjOPLDmYhej4zQeKc-pwB_xdX_X5sSQAQUXaUQ_VsLjC-wcvQtAmQA31VJD4OQLA=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Kokonami_Iruka
+  waveId: y4t4
+  unitIds:
+    - y4t4
+  summaryJa: Y4T4（ヤタ）所属。軽快なトークとショート動画・ゲーム配信で幅広く楽しめる新人ストリーマー。
+  summaryEn: Upbeat Y4T4 streamer charming viewers with crisp shorts, banter, and
+    gaming streams.
+- id: eita-kuri
+  slug: eita-kuri
+  nameJa: 九里詠太
+  nameEn: Eita Kuri
+  aliases:
+    - 詠太
+    - 九里
+    - Eita
+  branch: JP
+  status: active
+  debutDate: 2026-04-19
+  birthday: 12-19
+  colorHex: "#CC8F7A"
+  oshiMark: 🧰✂️
+  youtubeChannelId: UCzcuYIyP-1YcXC96t9J5yWQ
+  avatarUrl: https://yt3.googleusercontent.com/9NV0KcwHayWromsUAaYtNqh9J0vCdKl3enYGl0TMDkDUqXTWa_svxVfyURM-4DR9W8hM--HEUw=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Eita_2434
+  waveId: y4t4
+  unitIds:
+    - y4t4
+  summaryJa: Y4T4（ヤタ）所属。粘り強い攻略スタイルと大型サーバー企画での活躍が光るストリーマー。
+  summaryEn: Dedicated Y4T4 gamer thriving in long-form challenges and large
+    server collaborations.
+- id: madoka-minamo
+  slug: madoka-minamo
+  nameJa: 水面まどか
+  nameEn: Madoka Minamo
+  aliases:
+    - まどか
+    - 水面
+    - Madoka
+  branch: JP
+  status: active
+  debutDate: 2026-01-29
+  birthday: 10-09
+  colorHex: "#FF8184"
+  oshiMark: 🪟🫶
+  youtubeChannelId: UCGLS7BOgNa6c03r7VYacblw
+  avatarUrl: https://yt3.googleusercontent.com/BheNWhhAvuGpvFw-jCQgU8KoIsURb6yYMoKvyOZSyNj_zYTMiHPsULd17JfniFx4TdgJPpmvTa8=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Madoka_Minamo
+  waveId: umyammy
+  unitIds:
+    - umyammy
+  summaryJa: うみゃみー所属。海月花学院高校のクリエイター系女子高生としてイラスト・物語実況で活躍。
+  summaryEn: Creative high-school duo member of Umyammy sharing story games, art,
+    and bright banter.
+- id: ayane-shirasa
+  slug: ayane-shirasa
+  nameJa: 白砂あやね
+  nameEn: Ayane Shirasa
+  aliases:
+    - あやね
+    - 白砂
+    - Ayane
+  branch: JP
+  status: active
+  debutDate: 2026-01-29
+  birthday: 04-09
+  colorHex: "#54A2E5"
+  oshiMark: 🏖️🫶
+  youtubeChannelId: UCam_xf14FPFsRshFTj4wkHw
+  avatarUrl: https://yt3.googleusercontent.com/Wl_-GcDoMyYLCYRbR2CHcnR47OWAPSQQ-5DlzQW_b1GGhB8jUxIUgccBhpxq9Xn36y9gGWt3rg=s176-c-k-c0x00ffffff-no-rj
+  xHandle: shirasa_ayane
+  waveId: umyammy
+  unitIds:
+    - umyammy
+  summaryJa: うみゃみー所属。真面目な優等生ながら創作や食レポでも親しまれる2026年1月デビューのライバー。
+  summaryEn: Diligent honor student of duo Umyammy known for storytelling,
+    sketches, and warm collabs.
+- id: air-harusaki
+  slug: air-harusaki
+  nameJa: 春崎エアル
+  nameEn: Air Harusaki
+  aliases:
+    - エアル
+    - 王子
+    - Air
+  branch: JP
+  status: active
+  debutDate: 2018-06-08
+  birthday: 04-03
+  colorHex: "#4B5F9E"
+  oshiMark: 🍭
+  youtubeChannelId: UCtAvQ5U0aXyKwm2i4GqFgJg
+  avatarUrl: https://yt3.googleusercontent.com/uS1Eww8E4crzqxTBTUMJF4TMkb6nKjWhOW1CPizrETSZ078TBsmxJ1CpkHvXoTeKFl_jxH2C=s176-c-k-c0x00ffffff-no-rj
+  xHandle: harusakiair2434
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 異国の王子ライバー（旧VOIZ出身・元SEEDs2期生）。穏やかな声と甘党トーク、ゲーム実況で長く愛される。
+  summaryEn: Gentle prince (ex-VOIZ / SEEDs 2nd wave) beloved for cozy commentary
+    and story games.
+- id: kyoko-todoroki
+  slug: kyoko-todoroki
+  nameJa: 轟京子
+  nameEn: Kyoko Todoroki
+  aliases:
+    - 京子
+    - きょんちゃん
+    - Kyoko
+  branch: JP
+  status: active
+  debutDate: 2018-06-03
+  birthday: 12-22
+  colorHex: "#E76186"
+  oshiMark: 🐐
+  youtubeChannelId: UCRV9d6YCYIMUszK-83TwxVA
+  avatarUrl: https://yt3.googleusercontent.com/C4O01XTyxxXUAIW-KdXxoeuLZVpcgFheQ_KaS8fpLyRbuqnD1yeRt_ewP5KZ5_j3fyJEBAd8vTg=s176-c-k-c0x00ffffff-no-rj
+  xHandle: kt_seeds
+  waveId: seeds-1st
+  unitIds: []
+  summaryJa: 元SEEDs1期生の魂のギャル。服飾・カワイイ文化への情熱とパワフルな企画力で初期から箱を支える。
+  summaryEn: Fashion-passionate gal of SEEDs 1st wave bringing bold energy and
+    creative variety.
+- id: rine-yaguruma
+  slug: rine-yaguruma
+  nameJa: 矢車りね
+  nameEn: Rine Yaguruma
+  aliases:
+    - りね
+    - 矢車
+    - Rine
+  branch: JP
+  status: active
+  debutDate: 2018-09-25
+  birthday: 08-02
+  colorHex: "#FEECD8"
+  oshiMark: 🌽
+  youtubeChannelId: UCvzVB-EYuHFXHZrObB8a_Og
+  avatarUrl: https://yt3.googleusercontent.com/SdbU_RwkefTYCoa4TXuhq9bmdmcFC7vjEL6xdWu9L9CI3lSPetAR99FgezGgNKIlkKBGxfNA1Q=s176-c-k-c0x00ffffff-no-rj
+  xHandle: rine_yaguruma
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs2期生の11歳少女ライバー。落ち着いた雑談からダンス・音楽企画まで多彩に活動。
+  summaryEn: SEEDs 2nd-wave liver loved for cozy chats, gaming streams, and
+    playful dance covers.
+- id: kirame-sorahoshi
+  slug: kirame-sorahoshi
+  nameJa: 空星きらめ
+  nameEn: Kirame Sorahoshi
+  aliases:
+    - きらめ
+    - 空星
+    - Kirame
+  branch: JP
+  status: active
+  debutDate: 2020-07-01
+  birthday: 04-30
+  colorHex: "#44DDF4"
+  oshiMark: 🌌
+  youtubeChannelId: UC_82HBGtvwN1hcGeOGHzUBQ
+  avatarUrl: https://yt3.googleusercontent.com/0hwFUTExbP8nb6TT5iRURYq3WJTlotAdcbRohnVGh4ppEnZjKR0l4Qt4oz0KWrOXF0y-ye6LFQ=s176-c-k-c0x00ffffff-no-rj
+  xHandle: kirame_2434
+  unitIds: []
+  summaryJa: 2020年デビューの高校生ライバー。麻雀や大型サーバー企画、明るい長時間配信で幅広い層に親しまれる。
+  summaryEn: Bright 2020 debut liver known for mahjong skill, server events, and
+    marathon streams.
+- id: gaon
+  slug: gaon
+  nameJa: ガオン
+  nameEn: Gaon
+  aliases:
+    - ガオン
+    - 가온
+    - Gaon
+  branch: ex-KR
+  status: active
+  debutDate: 2020-01-25
+  birthday: 02-22
+  colorHex: "#F9E072"
+  oshiMark: 👔
+  youtubeChannelId: UCpRXCTyNNa-MnjhK6gisnRw
+  avatarUrl: https://yt3.googleusercontent.com/vTVmFMOBRoDzMFsvBna0VyQprgp9lb7870Q1CAbFVcT6zAyfDdVddQiuvlbn82zz2fF2nx6hzw=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Gaon2434
+  waveId: kr-1st
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 1期生。歌とお酒、軽快なトークで韓国語・日本語・英語を横断して活動中。
+  summaryEn: Former NIJISANJI KR 1st-wave singer and entertainer bridging Korean
+    and Japanese fans.
+- id: akira-ray
+  slug: akira-ray
+  nameJa: 明楽レイ
+  nameEn: Akira Ray
+  aliases:
+    - レイ
+    - 明楽
+    - 아키라 레이
+    - Ray
+  branch: ex-KR
+  status: active
+  debutDate: 2020-08-06
+  birthday: 05-08
+  colorHex: "#A9CEEC"
+  oshiMark: 😸
+  youtubeChannelId: UC7hffDQLKIEG-_zoAQkMIvg
+  avatarUrl: https://yt3.googleusercontent.com/OvHUhnGJLSmZHfuLLDvTm6qxXdU1SZ8QDZTuQ5Ix7laLV56WFjcNXzqThlhBy_6jHZO_dD_xDg=s176-c-k-c0x00ffffff-no-rj
+  xHandle: RayAkira2434
+  waveId: kr-3rd
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 3期生。日韓バイリンガルの強みで朝活雑談や歌、交流コラボを展開する。
+  summaryEn: Bilingual ex-NIJISANJI KR 3rd-wave liver active with morning talks,
+    covers, and collabs.

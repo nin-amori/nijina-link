@@ -1611,3 +1611,188 @@
   detailEn: Debut wave mates from October 2020 former NIJISANJI KR 4th wave.
   autoDerived: false
   addedVia: master
+
+# === Loop 27 curated qualifiers (200-liver milestone) ===
+- id: rel-unit-rhyzygy-taiga-ryuichiro
+  fromLiverId: taiga-kaminaga
+  toLiverId: ryuichiro-yamada
+  directed: false
+  kind: same_unit
+  scale: major
+  labelJa: "公式ユニット: RhyZyGy"
+  labelEn: "Official Unit: RhyZyGy"
+  detailJa: 2026年8月デビューのクラシック音楽デュオ「RhyZyGy」の相方同士。
+  detailEn: Classical music duo RhyZyGy, debuted together in August 2026.
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-poppun-purin-pomelo
+  fromLiverId: purin-lala-mode
+  toLiverId: pomelo-punch
+  directed: false
+  kind: same_unit
+  scale: major
+  labelJa: "公式ユニット: ぽっぷん・パーラー"
+  labelEn: "Official Unit: Poppun Parlor"
+  detailJa: 2026年7月デビューの元・魔法少女コンビ「ぽっぷん・パーラー」。
+  detailEn: Former magical girl debut duo Poppun Parlor, launched July 2026.
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-umyammy-madoka-ayane
+  fromLiverId: madoka-minamo
+  toLiverId: ayane-shirasa
+  directed: false
+  kind: same_unit
+  scale: major
+  labelJa: "公式ユニット: うみゃみー"
+  labelEn: "Official Unit: Umyammy"
+  detailJa: 2026年1月デビューの海月花学院高校の親友コンビ「うみゃみー」。
+  detailEn: High-school best-friend debut duo Umyammy, launched January 2026.
+  autoDerived: false
+  addedVia: master
+- id: rel-respect-ayane-ruri
+  fromLiverId: ayane-shirasa
+  toLiverId: ruri-shioriha
+  directed: true
+  kind: respect
+  scale: minor
+  labelJa: 先輩との食事交流
+  labelEn: Meal hangout with senpai
+  detailJa: 2026年12月の公開動画「るり先輩とうみゃみーでご飯に行った日」で交流を紹介。
+  detailEn: Shared a December 2026 vlog featuring a meal outing with senpai Ruri
+    Shioriha.
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-y4t4-kotone-reina
+  fromLiverId: kotone-mikogami
+  toLiverId: reina
+  directed: false
+  kind: same_unit
+  scale: major
+  labelJa: "公式ユニット: Y4T4"
+  labelEn: "Official Unit: Y4T4"
+  detailJa: 2026年4月デビューの8名ストリーマーチーム「Y4T4」の同期メンバー。
+  detailEn: Team mates in 8-member NIJISANJI streamer team Y4T4 (April 2026).
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-y4t4-onotora-daichi
+  fromLiverId: onotora
+  toLiverId: daichi-tsukahara
+  directed: false
+  kind: same_unit
+  scale: major
+  labelJa: "公式ユニット: Y4T4"
+  labelEn: "Official Unit: Y4T4"
+  detailJa: 2026年4月デビューの8名ストリーマーチーム「Y4T4」の同期メンバー。
+  detailEn: Team mates in 8-member NIJISANJI streamer team Y4T4 (April 2026).
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-y4t4-ayumu-rayon
+  fromLiverId: ayumu-senri
+  toLiverId: rayon
+  directed: false
+  kind: same_unit
+  scale: major
+  labelJa: "公式ユニット: Y4T4"
+  labelEn: "Official Unit: Y4T4"
+  detailJa: 2026年4月デビューの8名ストリーマーチーム「Y4T4」の同期メンバー。
+  detailEn: Team mates in 8-member NIJISANJI streamer team Y4T4 (April 2026).
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-y4t4-iruka-eita
+  fromLiverId: iruka-kokonami
+  toLiverId: eita-kuri
+  directed: false
+  kind: same_unit
+  scale: major
+  labelJa: "公式ユニット: Y4T4"
+  labelEn: "Official Unit: Y4T4"
+  detailJa: 2026年4月デビューの8名ストリーマーチーム「Y4T4」の同期メンバー。
+  detailEn: Team mates in 8-member NIJISANJI streamer team Y4T4 (April 2026).
+  autoDerived: false
+  addedVia: master
+- id: rel-event-vcrstory-daichi-eita
+  fromLiverId: daichi-tsukahara
+  toLiverId: eita-kuri
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "大会・企画共演: VCR STORY"
+  labelEn: "Shared Event: VCR STORY"
+  detailJa: 2026年12月の大型サーバー企画「VCR STORY」に同時参加し連日配信。
+  detailEn: Both actively streamed inside the December 2026 VCR STORY server event.
+  autoDerived: false
+  addedVia: master
+- id: rel-event-vcrstory-kirame-ayumu
+  fromLiverId: kirame-sorahoshi
+  toLiverId: ayumu-senri
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "大会・企画共演: VCR STORY"
+  labelEn: "Shared Event: VCR STORY"
+  detailJa: 2026年12月の大型サーバー企画「VCR STORY」に先輩後輩で同時参加。
+  detailEn: Shared participation in the December 2026 VCR STORY multiplayer server event.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-kr1-gaon-suha
+  fromLiverId: gaon
+  toLiverId: suha-min
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 元NIJISANJI KR 1期生"
+  labelEn: "Same Wave: ex-KR 1st"
+  detailJa: 2020年1月デビューの元NIJISANJI KR 1期生の現役同期コンビ。
+  detailEn: Active wave mates from the January 2020 former NIJISANJI KR 1st wave.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-kr3-ray-roha
+  fromLiverId: akira-ray
+  toLiverId: lee-roha
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 元NIJISANJI KR 3期生"
+  labelEn: "Same Wave: ex-KR 3rd"
+  detailJa: 2020年8月デビューの元NIJISANJI KR 3期生の現役同期コンビ。
+  detailEn: Active wave mates from the August 2020 former NIJISANJI KR 3rd wave.
+  autoDerived: false
+  addedVia: master
+- id: rel-music-ray-gaon
+  fromLiverId: akira-ray
+  toLiverId: gaon
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: 元KR歌コラボ交流
+  labelEn: ex-KR Vocal Collab
+  detailJa: 元NIJISANJI KRの先輩後輩としてカバー楽曲等で共演し日韓ファンを繋ぐ。
+  detailEn: Collaborated on vocal covers as ex-NIJISANJI KR senpai and kouhai
+    bridging JP and KR.
+  autoDerived: false
+  addedVia: master
+- id: rel-music-rine-chima-christmas
+  fromLiverId: rine-yaguruma
+  toLiverId: chima-machita
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: 同期ダンスコラボ
+  labelEn: Sync Dance Collab
+  detailJa: 2026年12月公開「Jingle Bell Rock極寒で踊ってみた」で元SEEDs2期生同士で共演。
+  detailEn: SEEDs 2nd-wave mates paired up for a December 2026 Jingle Bell Rock
+    dance video.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-seeds1-kyoko-dola
+  fromLiverId: kyoko-todoroki
+  toLiverId: dola
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 元SEEDs1期生"
+  labelEn: "Same Wave: SEEDs 1st"
+  detailJa: 2018年6月3日デビューの元SEEDs1期生同期メンバー。
+  detailEn: Original SEEDs 1st-wave debut mates from June 3, 2018.
+  autoDerived: false
+  addedVia: master

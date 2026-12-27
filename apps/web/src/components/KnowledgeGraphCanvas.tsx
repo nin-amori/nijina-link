@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { EdgeKind, GraphEdge, GraphNode } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
 
@@ -23,6 +23,13 @@ const EDGE_COLORS: Record<EdgeKind, string> = {
   event: "#f59e0b",
   relation: "#e11d48",
 };
+
+const EDGE_VIEWPORT_MARGIN = 16;
+const PASSIVE_EDGE_CAP = 1200;
+
+function isEventOnlyEdge(edge: GraphEdge): boolean {
+  return edge.kinds.length === 1 && edge.kinds[0] === "event";
+}
 
 function getPrimaryEdgeColor(edge: GraphEdge): string {
   if (edge.isCrossBranch && edge.collabCount > 0) return "#f97316";
@@ -57,6 +64,12 @@ export function KnowledgeGraphCanvas({
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [avatarVersion, setAvatarVersion] = useState(0);
   const avatarCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
+  const canvasSizeRef = useRef<{ width: number; height: number; dpr: number }>({
+    width: 0,
+    height: 0,
+    dpr: 0,
+  });
+  const renderedEdgesRef = useRef<GraphEdge[]>([]);
   const dragRef = useRef<{
     dragging: boolean;
     startX: number;
@@ -128,6 +141,24 @@ export function KnowledgeGraphCanvas({
     setPan({ x: -centerX * fitZoom, y: -centerY * fitZoom - 16 });
   }, [nodes.length, size.width, size.height]);
 
+  const nodeMap = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
+
+  const { nonEventEdges, eventOnlyEdges } = useMemo(() => {
+    const nonEvent: GraphEdge[] = [];
+    const eventOnly: GraphEdge[] = [];
+    for (const edge of edges) {
+      if (isEventOnlyEdge(edge)) {
+        eventOnly.push(edge);
+      } else {
+        nonEvent.push(edge);
+      }
+    }
+    // Draw higher-weight non-event edges cleanly on top; keep strongest event-only edges when capped.
+    nonEvent.sort((a, b) => a.weight - b.weight);
+    eventOnly.sort((a, b) => b.weight - a.weight);
+    return { nonEventEdges: nonEvent, eventOnlyEdges: eventOnly };
+  }, [edges]);
+
   const toScreen = (x: number, y: number) => ({
     sx: size.width / 2 + pan.x + x * zoom,
     sy: size.height / 2 + pan.y + y * zoom,
@@ -140,8 +171,15 @@ export function KnowledgeGraphCanvas({
     if (!ctx) return;
 
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = size.width * dpr;
-    canvas.height = size.height * dpr;
+    if (
+      canvasSizeRef.current.width !== size.width ||
+      canvasSizeRef.current.height !== size.height ||
+      canvasSizeRef.current.dpr !== dpr
+    ) {
+      canvas.width = size.width * dpr;
+      canvas.height = size.height * dpr;
+      canvasSizeRef.current = { width: size.width, height: size.height, dpr };
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // Background
@@ -170,8 +208,8 @@ export function KnowledgeGraphCanvas({
       }
     }
 
-    const nodeMap = new Map(nodes.map((n) => [n.id, n]));
     const activeNodeId = hoveredNodeId ?? selectedNodeId;
+    const hasPathHighlight = Boolean(highlightNodeIds && highlightNodeIds.size > 0);
     const neighborIds = new Set<string>();
     if (activeNodeId) {
       neighborIds.add(activeNodeId);
@@ -181,45 +219,114 @@ export function KnowledgeGraphCanvas({
       }
     }
 
-    // Draw edges
-    for (const edge of edges) {
+    const offsetX = size.width / 2 + pan.x;
+    const offsetY = size.height / 2 + pan.y;
+    const cullMin = -EDGE_VIEWPORT_MARGIN;
+    const cullMaxX = size.width + EDGE_VIEWPORT_MARGIN;
+    const cullMaxY = size.height + EDGE_VIEWPORT_MARGIN;
+
+    const visibleEventOnly: GraphEdge[] = [];
+    const visibleNonEvent: GraphEdge[] = [];
+    const topEdges: GraphEdge[] = [];
+
+    const classifyEdge = (edge: GraphEdge, targetList: GraphEdge[]) => {
       const a = nodeMap.get(edge.source);
       const b = nodeMap.get(edge.target);
-      if (!a || !b) continue;
-      const pa = toScreen(a.x, a.y);
-      const pb = toScreen(b.x, b.y);
+      if (!a || !b) return;
+      const pax = offsetX + a.x * zoom;
+      const pbx = offsetX + b.x * zoom;
+      if ((pax > pbx ? pax : pbx) < cullMin || (pax < pbx ? pax : pbx) > cullMaxX) {
+        return;
+      }
+      const pay = offsetY + a.y * zoom;
+      const pby = offsetY + b.y * zoom;
+      if ((pay > pby ? pay : pby) < cullMin || (pay < pby ? pay : pby) > cullMaxY) {
+        return;
+      }
+
       const isSelected = edge.id === selectedEdgeId;
       const isIncident =
         Boolean(activeNodeId) && (edge.source === activeNodeId || edge.target === activeNodeId);
       const isPathHighlighted =
-        Boolean(highlightNodeIds) &&
+        hasPathHighlight &&
+        highlightNodeIds!.has(edge.source) &&
+        highlightNodeIds!.has(edge.target);
+
+      if (isSelected || isIncident || isPathHighlighted) {
+        topEdges.push(edge);
+      } else {
+        targetList.push(edge);
+      }
+    };
+
+    for (const edge of eventOnlyEdges) classifyEdge(edge, visibleEventOnly);
+    for (const edge of nonEventEdges) classifyEdge(edge, visibleNonEvent);
+
+    const passiveCount = visibleNonEvent.length + visibleEventOnly.length;
+    const eventDrawLimit =
+      passiveCount > PASSIVE_EDGE_CAP
+        ? Math.max(0, PASSIVE_EDGE_CAP - visibleNonEvent.length)
+        : visibleEventOnly.length;
+
+    const renderedEdges = renderedEdgesRef.current;
+    renderedEdges.length = 0;
+    let isDashed = false;
+
+    const strokeEdge = (edge: GraphEdge, isTop: boolean) => {
+      const a = nodeMap.get(edge.source);
+      const b = nodeMap.get(edge.target);
+      if (!a || !b) return;
+      const pax = offsetX + a.x * zoom;
+      const pay = offsetY + a.y * zoom;
+      const pbx = offsetX + b.x * zoom;
+      const pby = offsetY + b.y * zoom;
+
+      const isSelected = isTop && edge.id === selectedEdgeId;
+      const isPathHighlighted =
+        isTop &&
+        hasPathHighlight &&
         highlightNodeIds!.has(edge.source) &&
         highlightNodeIds!.has(edge.target);
 
       ctx.beginPath();
-      ctx.moveTo(pa.sx, pa.sy);
-      ctx.lineTo(pb.sx, pb.sy);
+      ctx.moveTo(pax, pay);
+      ctx.lineTo(pbx, pby);
       ctx.strokeStyle = getPrimaryEdgeColor(edge);
 
       if (isSelected || isPathHighlighted) {
         ctx.globalAlpha = 0.98;
         ctx.lineWidth = Math.max(3, Math.min(6, edge.weight * 0.7));
       } else if (activeNodeId) {
-        ctx.globalAlpha = isIncident ? 0.85 : 0.08;
-        ctx.lineWidth = isIncident ? Math.max(1.8, Math.min(4.5, edge.weight * 0.55)) : 1;
+        ctx.globalAlpha = isTop ? 0.85 : 0.08;
+        ctx.lineWidth = isTop ? Math.max(1.8, Math.min(4.5, edge.weight * 0.55)) : 1;
       } else {
         ctx.globalAlpha = darkTheme ? 0.42 : 0.5;
         ctx.lineWidth = Math.max(1.1, Math.min(4, edge.weight * 0.45));
       }
 
-      if (edge.isCrossBranch && edge.collabCount > 0) {
-        ctx.setLineDash([6, 3]);
-      } else {
-        ctx.setLineDash([]);
+      const shouldDash = edge.isCrossBranch && edge.collabCount > 0;
+      if (shouldDash !== isDashed) {
+        ctx.setLineDash(shouldDash ? [6, 3] : []);
+        isDashed = shouldDash;
       }
       ctx.stroke();
+      renderedEdges.push(edge);
+    };
+
+    // Draw capped pure-event edges underneath (highest-weight kept, painted last among them)
+    for (let i = eventDrawLimit - 1; i >= 0; i--) {
+      strokeEdge(visibleEventOnly[i], false);
     }
-    ctx.setLineDash([]);
+    // Always draw non-event / higher-weight edges cleanly on top
+    for (const edge of visibleNonEvent) {
+      strokeEdge(edge, false);
+    }
+    // Always draw selected, incident, and shortest-path edges on top
+    for (const edge of topEdges) {
+      strokeEdge(edge, true);
+    }
+
+    if (isDashed) ctx.setLineDash([]);
     ctx.globalAlpha = 1;
 
     // Draw nodes
@@ -357,7 +464,7 @@ export function KnowledgeGraphCanvas({
       ctx.fillText(label, lx, ly + 0.5);
     }
     ctx.globalAlpha = 1;
-  }, [nodes, edges, size, zoom, pan, hoveredNodeId, selectedNodeId, selectedEdgeId, highlightNodeIds, lang, darkTheme, avatarVersion]);
+  }, [nodes, edges, nodeMap, nonEventEdges, eventOnlyEdges, size, zoom, pan, hoveredNodeId, selectedNodeId, selectedEdgeId, highlightNodeIds, lang, darkTheme, avatarVersion]);
 
   const hitTestNode = (clientX: number, clientY: number): GraphNode | null => {
     const rect = canvasRef.current?.getBoundingClientRect();
@@ -380,26 +487,48 @@ export function KnowledgeGraphCanvas({
     if (!rect) return null;
     const mx = clientX - rect.left;
     const my = clientY - rect.top;
-    const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+    const offsetX = size.width / 2 + pan.x;
+    const offsetY = size.height / 2 + pan.y;
+    const cullMin = -EDGE_VIEWPORT_MARGIN;
+    const cullMaxX = size.width + EDGE_VIEWPORT_MARGIN;
+    const cullMaxY = size.height + EDGE_VIEWPORT_MARGIN;
+    const renderedEdges = renderedEdgesRef.current;
+
     let best: GraphEdge | null = null;
     let bestDist = 7;
+    let bestDistSq = bestDist * bestDist;
 
-    for (const edge of edges) {
+    // Reverse draw order so top-most rendered edges (selected/incident/higher-weight) win ties.
+    for (let i = renderedEdges.length - 1; i >= 0; i--) {
+      const edge = renderedEdges[i];
       const a = nodeMap.get(edge.source);
       const b = nodeMap.get(edge.target);
       if (!a || !b) continue;
-      const pa = toScreen(a.x, a.y);
-      const pb = toScreen(b.x, b.y);
-      const dx = pb.sx - pa.sx;
-      const dy = pb.sy - pa.sy;
+      const pax = offsetX + a.x * zoom;
+      const pbx = offsetX + b.x * zoom;
+      const minX = pax < pbx ? pax : pbx;
+      const maxX = pax > pbx ? pax : pbx;
+      if (maxX < cullMin || minX > cullMaxX || mx < minX - bestDist || mx > maxX + bestDist) {
+        continue;
+      }
+      const pay = offsetY + a.y * zoom;
+      const pby = offsetY + b.y * zoom;
+      const minY = pay < pby ? pay : pby;
+      const maxY = pay > pby ? pay : pby;
+      if (maxY < cullMin || minY > cullMaxY || my < minY - bestDist || my > maxY + bestDist) {
+        continue;
+      }
+      const dx = pbx - pax;
+      const dy = pby - pay;
       const lenSq = dx * dx + dy * dy;
       if (lenSq === 0) continue;
-      const t = Math.max(0, Math.min(1, ((mx - pa.sx) * dx + (my - pa.sy) * dy) / lenSq));
-      const px = pa.sx + t * dx;
-      const py = pa.sy + t * dy;
-      const dist = Math.hypot(mx - px, my - py);
-      if (dist < bestDist) {
-        bestDist = dist;
+      const t = Math.max(0, Math.min(1, ((mx - pax) * dx + (my - pay) * dy) / lenSq));
+      const distX = mx - (pax + t * dx);
+      const distY = my - (pay + t * dy);
+      const distSq = distX * distX + distY * distY;
+      if (distSq < bestDistSq) {
+        bestDistSq = distSq;
+        bestDist = Math.sqrt(distSq);
         best = edge;
       }
     }

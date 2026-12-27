@@ -712,3 +712,90 @@
   descriptionJa: 2020年10月デビューの元NIJISANJI KR 4期生メンバー（現役3名：ヤン・ナリ、オ・ジユ、リュ・ハリ）。
   descriptionEn: "Three active members of former NIJISANJI KR 4th wave: Yang Nari,
     Oh Jiyu, and Ryu Hari."
+- id: rhyzygy
+  slug: rhyzygy
+  nameJa: RhyZyGy
+  nameEn: RhyZyGy
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - taiga-kaminaga
+    - ryuichiro-yamada
+  formedDate: 2026-08-27
+  colorHex: "#E4D571"
+  descriptionJa: 2026年8月デビューの神永タイガ（ヴァイオリン）・山田龍一郎（作曲・ピアノ）によるクラシック音楽ユニット（読み：リジジー）。
+  descriptionEn: August 2026 classical music duo pairing violinist Taiga Kaminaga
+    and composer-pianist Ryuichiro Yamada.
+- id: poppun-parlor
+  slug: poppun-parlor
+  nameJa: ぽっぷん・パーラー
+  nameEn: Poppun Parlor
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - purin-lala-mode
+    - pomelo-punch
+  formedDate: 2026-07-21
+  colorHex: "#FFCEF1"
+  descriptionJa: 2026年7月デビューのぷりん・らら・もーど、ぽめろ・ぱんちによる元・魔法少女デュオユニット。
+  descriptionEn: July 2026 former magical girl duo uniting Purin Lala Mode and Pomelo Punch.
+- id: y4t4
+  slug: y4t4
+  nameJa: Y4T4
+  nameEn: Y4T4
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - kotone-mikogami
+    - reina
+    - onotora
+    - daichi-tsukahara
+    - ayumu-senri
+    - rayon
+    - iruka-kokonami
+    - eita-kuri
+  formedDate: 2026-04-19
+  colorHex: "#4BB3CE"
+  descriptionJa: 2026年4月デビュー、八咫烏を冠した8名ゲーム実況ストリーマーチーム（読み：ヤタ）。
+  descriptionEn: Eight-member NIJISANJI gaming streamer team (Yata) that debuted
+    in April 2026.
+- id: umyammy
+  slug: umyammy
+  nameJa: うみゃみー
+  nameEn: Umyammy
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - madoka-minamo
+    - ayane-shirasa
+  formedDate: 2026-01-29
+  colorHex: "#54A2E5"
+  descriptionJa: 2026年1月デビューの水面まどか・白砂あやねによる女子高生クリエイター親友ユニット。
+  descriptionEn: January 2026 high-school best-friend duo pairing Madoka Minamo
+    and Ayane Shirasa.
+- id: kr-1st
+  slug: kr-1st
+  nameJa: 元NIJISANJI KR 1期生
+  nameEn: ex-NIJISANJI KR 1st Wave
+  kind: wave
+  branch: ex-KR
+  memberIds:
+    - suha-min
+    - gaon
+  formedDate: 2020-01-25
+  colorHex: "#5AC8FF"
+  descriptionJa: 2020年1月デビューの元NIJISANJI KR 1期生（現役2名：ミン・スゥーハ、ガオン）。
+  descriptionEn: "Two active members of former NIJISANJI KR 1st wave: Min Suha and Gaon."
+- id: kr-3rd
+  slug: kr-3rd
+  nameJa: 元NIJISANJI KR 3期生
+  nameEn: ex-NIJISANJI KR 3rd Wave
+  kind: wave
+  branch: ex-KR
+  memberIds:
+    - lee-roha
+    - akira-ray
+  formedDate: 2020-08-06
+  colorHex: "#A9CEEC"
+  descriptionJa: 2020年8月デビューの元NIJISANJI KR 3期生（現役2名：イ・ロハ、明楽レイ）。
+  descriptionEn: "Two active members of former NIJISANJI KR 3rd wave: Lee Roha and Akira Ray."

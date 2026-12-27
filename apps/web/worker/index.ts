@@ -15,7 +15,6 @@ import {
   injectSeoIntoHtml,
   researchApprovedSubmission,
 } from "@nijina/graph-engine";
-import bundledSnapshot from "../public/data/snapshot.json";
 
 export interface Env {
   ASSETS: Fetcher;
@@ -49,7 +48,7 @@ app.use("*", async (c, next) => {
 });
 
 app.get("/sitemap.xml", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   const xml = generateSitemapXml(snapshot, getCanonicalBaseUrl(c.env));
   return c.body(xml, 200, {
     "Content-Type": "application/xml; charset=utf-8",
@@ -65,25 +64,73 @@ app.get("/robots.txt", (c) => {
   });
 });
 
-async function loadSnapshot(env: Env): Promise<GraphSnapshot> {
+let cachedSnapshot: {
+  key: string;
+  expiresAt?: number;
+  data: GraphSnapshot;
+} | null = null;
+
+async function loadSnapshot(env: Env, requestUrl: string): Promise<GraphSnapshot> {
   if (env.SNAPSHOTS && env.FLAGS) {
     try {
       const activeKey = await env.FLAGS.get("active_snapshot_key");
+      if (activeKey && cachedSnapshot?.key === activeKey) {
+        return cachedSnapshot.data;
+      }
       if (activeKey) {
         const obj = await env.SNAPSHOTS.get(activeKey);
         if (obj) {
-          return (await obj.json()) as GraphSnapshot;
+          const data = (await obj.json()) as GraphSnapshot;
+          cachedSnapshot = { key: activeKey, data };
+          return data;
         }
       }
     } catch (err) {
       console.warn(JSON.stringify({ event: "snapshot_r2_fallback", error: String(err) }));
     }
   }
-  return bundledSnapshot as unknown as GraphSnapshot;
+
+  if (
+    cachedSnapshot?.key === "__assets__" &&
+    cachedSnapshot.expiresAt &&
+    Date.now() < cachedSnapshot.expiresAt
+  ) {
+    return cachedSnapshot.data;
+  }
+
+  try {
+    const res = await env.ASSETS.fetch(
+      new Request(new URL("/data/snapshot.json", requestUrl))
+    );
+    if (!res.ok) {
+      throw new Error(`ASSETS fetch returned HTTP ${res.status}`);
+    }
+    const data = (await res.json()) as GraphSnapshot;
+    cachedSnapshot = {
+      key: "__assets__",
+      expiresAt: Date.now() + 30_000,
+      data,
+    };
+    return data;
+  } catch (err) {
+    if (cachedSnapshot) {
+      console.warn(
+        JSON.stringify({
+          event: "snapshot_assets_fallback_stale",
+          key: cachedSnapshot.key,
+          error: String(err),
+        })
+      );
+      return cachedSnapshot.data;
+    }
+    throw new Error(
+      `Failed to load graph snapshot from R2/KV or ASSETS fallback: ${String(err)}`
+    );
+  }
 }
 
 app.get("/api/health", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   let liveTelemetry:
     | {
         d1Streams: number;
@@ -133,7 +180,7 @@ app.get("/api/health", async (c) => {
 });
 
 app.get("/api/graph", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   const branch = c.req.query("branch") ?? "ALL";
   const includeGraduated = c.req.query("includeGraduated") !== "false";
   const edgeType = c.req.query("edgeType") ?? "ALL";
@@ -188,7 +235,7 @@ app.get("/api/graph", async (c) => {
 });
 
 app.get("/api/insights", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   return c.json({
     version: snapshot.version,
     referenceDate: snapshot.referenceDate,
@@ -198,7 +245,7 @@ app.get("/api/insights", async (c) => {
 });
 
 app.get("/api/schedule", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   const oshiParam = c.req.query("oshi") ?? "";
   const oshiIds = oshiParam
     .split(",")
@@ -223,7 +270,7 @@ app.get("/api/schedule", async (c) => {
 });
 
 app.get("/api/livers/:slug", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   const slug = c.req.param("slug");
   const liver = snapshot.livers.find((l) => l.slug === slug || l.id === slug);
   if (!liver) {
@@ -285,7 +332,7 @@ app.get("/api/livers/:slug", async (c) => {
 });
 
 app.get("/api/units", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   return c.json({
     version: snapshot.version,
     groups: snapshot.groups,
@@ -293,7 +340,7 @@ app.get("/api/units", async (c) => {
 });
 
 app.get("/api/units/:slug", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   const slug = c.req.param("slug");
   const group = snapshot.groups.find((g) => g.slug === slug || g.id === slug);
   if (!group) {
@@ -322,7 +369,7 @@ app.get("/api/units/:slug", async (c) => {
 });
 
 app.get("/api/events", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   return c.json({
     version: snapshot.version,
     events: snapshot.events,
@@ -330,7 +377,7 @@ app.get("/api/events", async (c) => {
 });
 
 app.get("/api/events/:slug", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   const slug = c.req.param("slug");
   const event = snapshot.events.find((e) => e.slug === slug || e.id === slug);
   if (!event) {
@@ -359,7 +406,7 @@ app.get("/api/events/:slug", async (c) => {
 });
 
 app.get("/api/streams", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   const limitRaw = Number(c.req.query("limit") ?? "30");
   const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(1, Math.floor(limitRaw)), 100) : 30;
   const liverId = c.req.query("liverId") ?? "";
@@ -383,7 +430,7 @@ app.get("/api/streams", async (c) => {
 });
 
 app.get("/api/streams/:id", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   const id = c.req.param("id");
   const stream = snapshot.streams.find((s) => s.id === id || s.youtubeVideoId === id);
   if (!stream) {
@@ -422,7 +469,7 @@ app.get("/api/streams/:id", async (c) => {
 });
 
 app.get("/api/pairs/:a/:b", async (c) => {
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   const summary = getPairSummary(snapshot, c.req.param("a"), c.req.param("b"));
   if (!summary) {
     return c.json({ error: "Pair not found" }, 404);
@@ -534,7 +581,7 @@ app.get("*", async (c) => {
     return shellRes;
   }
 
-  const snapshot = await loadSnapshot(c.env);
+  const snapshot = await loadSnapshot(c.env, c.req.url);
   const meta = buildPageSeoMeta(snapshot, pathname, getCanonicalBaseUrl(c.env));
   const rawHtml = await shellRes.text();
   const html = injectSeoIntoHtml(rawHtml, meta);

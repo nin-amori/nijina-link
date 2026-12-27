@@ -164,6 +164,11 @@
 - **Track B（大型企画 5 → 10 件＆一覧検索）**: `data/events/events.yaml` に5大企画（にじフェス2025・Extreme Match VALORANT・スプラ祭り・にじ鯖夏祭り・年越しカウントダウン）を追加し既存5企画の参加者を拡充（参照切れ・重複0件）。`UnitsPage.tsx` / `EventsPage.tsx` にキーワード検索＆相互ナビリンクを追加
 - **Track C（グラフディープリンク＆ペア比較）**: `GraphPage.tsx`（URLクエリ共有・`sessionStorage` プリセット・「この表示を共有」）・`PairDetailPage.tsx`（2人の最短経路をグラフ表示）・`StatsPage.tsx`（2人の関係性クイック比較カード）を実装
 
+### Loop 27（2026-12-27）— 並列実行: 200ライバー到達マイルストーン・Worker 84%軽量化・高密度グラフ最適化
+- **Track A（データ拡充 180 → 200 名到達）**: 公式 `nijisanji.jp/talents` ＆ YouTube `/about` ＆ RSS `<author>` 一致＆HTTP 200 実測検証済みの現役新規 **20 名**（JP +18: 2026年デビュー組 `rhyzygy` 2名/`poppun-parlor` 2名/`y4t4` 8名/`umyammy` 2名・春崎エアル・轟京子・矢車りね・空星きらめ、ex-KR +2: ガオン・アキラ・レイ）・新規 **6 ユニット**（`rhyzygy`, `poppun-parlor`, `y4t4`, `umyammy`, `kr-1st`, `kr-3rd` → 計 54）・既存更新（`suha-min`, `lee-roha`）・キュレーション修飾 **15 件**（計 143）を追加。現役 **193/193 RSS 成功・0 失敗**、公式アイコン **199/200**、配信上限を `2000 → 2200` に拡張
+- **Track B（Worker バンドル 84% 軽量化）**: `apps/web/worker/index.ts` から静的 `snapshot.json` import を除去し、KVポインタ連動インメモリキャッシュ＋R2＋`ASSETS`（30秒TTL）フォールバックへ刷新。Worker SSR バンドルが `9,089.00 kB → 1,462.36 kB`（**-83.9%**）／gzip `882.51 kB → 206.30 kB`（**-76.6%**）へ大幅削減
+- **Track C（高密度グラフ最適化）**: `GraphPage.tsx`（「大型企画のみの線を省略」トグル・省略件数表示）および `KnowledgeGraphCanvas.tsx`（画面外バウンディングボックスカリング・1,200本超の受動純イベント線抑制・ヒットテスト高速化）を実装し、5,205エッジ環境での滑らかな操作性を確保
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

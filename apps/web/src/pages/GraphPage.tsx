@@ -31,6 +31,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
   const [qualifierKind, setQualifierKind] = useState<"ALL" | RelationQualifierKind>("ALL");
   const [period, setPeriod] = useState<"ALL" | "1Y" | "30D">("ALL");
   const [includeGraduated, setIncludeGraduated] = useState(true);
+  const [hideEventOnlyEdges, setHideEventOnlyEdges] = useState(true);
   const [focusId, setFocusId] = useState<string>("");
   const [groupOrEventFocus, setGroupOrEventFocus] = useState<string>("");
   const [darkTheme, setDarkTheme] = useState(true);
@@ -226,7 +227,27 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
       edges = edges.filter((e) => focusedIds.has(e.source) && focusedIds.has(e.target));
     }
 
-    return { nodes, edges };
+    const shouldOmitEventOnly =
+      hideEventOnlyEdges &&
+      edgeKind === "ALL" &&
+      qualifierKind === "ALL" &&
+      !activeGroupOrEvent &&
+      !focusId;
+
+    let omittedEventOnlyCount = 0;
+    if (shouldOmitEventOnly) {
+      const kept: GraphEdge[] = [];
+      for (const e of edges) {
+        if (e.kinds.length === 1 && e.kinds[0] === "event") {
+          omittedEventOnlyCount += 1;
+        } else {
+          kept.push(e);
+        }
+      }
+      edges = kept;
+    }
+
+    return { nodes, edges, omittedEventOnlyCount };
   }, [
     snapshot,
     branch,
@@ -234,6 +255,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
     qualifierKind,
     period,
     includeGraduated,
+    hideEventOnlyEdges,
     focusId,
     activeGroupOrEvent,
   ]);
@@ -458,6 +480,25 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
             className="rounded border-slate-300 text-indigo-600"
           />
           卒業ライバーを含む
+        </label>
+
+        <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-slate-700">
+          <input
+            type="checkbox"
+            checked={hideEventOnlyEdges}
+            onChange={(e) => setHideEventOnlyEdges(e.target.checked)}
+            className="rounded border-slate-300 text-indigo-600"
+          />
+          <span>
+            {lang === "ja" ? "大型企画のみの線を省略" : "Hide event-only links"}
+            {filtered.omittedEventOnlyCount > 0 && (
+              <span className="ml-1 text-[11px] font-normal text-slate-500">
+                {lang === "ja"
+                  ? `（${filtered.omittedEventOnlyCount}件省略中）`
+                  : `(${filtered.omittedEventOnlyCount} hidden)`}
+              </span>
+            )}
+          </span>
         </label>
 
         {activeGroupOrEvent && (
