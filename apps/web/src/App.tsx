@@ -15,6 +15,9 @@ const SubmissionModal = lazy(() =>
   import("./components/SubmissionModal").then((m) => ({ default: m.SubmissionModal }))
 );
 const GraphPage = lazy(() => import("./pages/GraphPage").then((m) => ({ default: m.GraphPage })));
+const LiversPage = lazy(() =>
+  import("./pages/LiversPage").then((m) => ({ default: m.LiversPage }))
+);
 const LiverDetailPage = lazy(() =>
   import("./pages/LiverDetailPage").then((m) => ({ default: m.LiverDetailPage }))
 );
@@ -252,6 +255,17 @@ export function App() {
     }
     if (path === "/privacy") {
       return <PrivacyPage lang={lang} onNavigate={navigate} />;
+    }
+    if (path === "/livers") {
+      return (
+        <LiversPage
+          snapshot={snapshot}
+          lang={lang}
+          oshiIds={oshiIds}
+          onToggleOshi={toggleOshi}
+          onNavigate={navigate}
+        />
+      );
     }
     const liverMatch = path.match(/^\/livers\/([^/]+)$/);
     if (liverMatch) {

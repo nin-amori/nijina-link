@@ -588,3 +588,66 @@
   descriptionJa: 叶・樋口楓・緑仙・レオス・ヴィンセント・周央サンゴ・三枝明那による6名公式ユニット。
   descriptionEn: Six-member official student-council unit led by Kanae, Kaede,
     Ryushen, Leos, Sango, and Akina.
+- id: zushiri
+  slug: zushiri
+  nameJa: ずしり
+  nameEn: Zushiri
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - kuzuha
+    - yuika-shiina
+    - ririmu-makaino
+  formedDate: 2018-09-01
+  colorHex: "#EF6F94"
+  descriptionJa: 葛葉・椎名唯華・魔界ノりりむによる元ゲーマーズの人気3人組ユニット。息ぴったりの掛け合いでタイアップも多数。
+  descriptionEn: Iconic former Gamers trio of Kuzuha, Yuika Shiina, and Ririmu Makaino.
+- id: jp-2nd
+  slug: jp-2nd
+  nameJa: にじさんじ2期生
+  nameEn: NIJISANJI 2nd Wave
+  kind: wave
+  branch: JP
+  memberIds:
+    - kenmochi-toya
+    - gaku-fushimi
+    - yuhi-riri
+    - kazaki-morinaka
+    - mugi-ienaga
+    - ichigo-ushimi
+    - tamaki-fumino
+  formedDate: 2018-03-15
+  colorHex: "#8B5CF6"
+  descriptionJa: 2018年3月にデビューしたにじさんじ2期生の同期メンバー。箱の初期文化を築いた個性派ぞろい。
+  descriptionEn: March 2018 NIJISANJI 2nd wave whose distinctive talents shaped
+    the early community.
+- id: tulip-gumi
+  slug: tulip-gumi
+  nameJa: チューリップ組
+  nameEn: Tulip-gumi
+  kind: wave
+  branch: JP
+  memberIds:
+    - kana-sukoya
+    - hayase-sou
+    - shellin-burgundy
+  formedDate: 2019-09-19
+  colorHex: "#AA7BE8"
+  descriptionJa: 2019年9月デビューの健屋花那・早瀬走・シェリン・バーガンディによる同期トリオ。
+  descriptionEn: September 2019 debut trio uniting Kana Sukoya, Sou Hayase, and
+    Shellin Burgundy.
+- id: mananatsu
+  slug: mananatsu
+  nameJa: まななつ
+  nameEn: Mananatsu
+  kind: wave
+  branch: JP
+  memberIds:
+    - mashiro-meme
+    - naraka
+    - natsume-kurusu
+  formedDate: 2019-12-26
+  colorHex: "#8AD1EF"
+  descriptionJa: 2019年12月26日デビューのましろ爻・奈羅花（卒業）・来栖夏芽による同期トリオ。
+  descriptionEn: December 2019 debut wave trio of Meme Mashiro, graduated member
+    Naraka, and Natsume Kurusu.

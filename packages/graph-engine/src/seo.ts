@@ -141,6 +141,12 @@ export function generateSitemapXml(
     priority: "0.9",
   });
   pushEntry({
+    loc: `${base}/livers`,
+    lastmod: snapshotLastmod,
+    changefreq: "daily",
+    priority: "0.85",
+  });
+  pushEntry({
     loc: `${base}/units`,
     lastmod: snapshotLastmod,
     changefreq: "weekly",
@@ -647,6 +653,35 @@ export function buildPageSeoMeta(
         buildBreadcrumbList([
           { name: SITE_NAME, url: `${base}/` },
           { name: "プライバシーポリシー", url },
+        ]),
+      ],
+    };
+  }
+
+  if (path === "/livers") {
+    const title = `ライバー一覧 | ${SITE_NAME}`;
+    const description = `にじさんじJP・EN・ex-ID・ex-KR・卒業ライバー計${snapshot.stats.totalLivers}名を検索・フィルタ・並び替えできる非公式ライバー一覧ディレクトリ。`;
+    const url = `${base}/livers`;
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "website",
+      ogImage: defaultOgImage,
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: title,
+          url,
+          description,
+          inLanguage: "ja",
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "ライバー一覧", url },
         ]),
       ],
     };

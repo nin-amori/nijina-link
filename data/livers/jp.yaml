@@ -85,6 +85,7 @@
   unitIds:
     - chronoir
     - dokuzuhonsha
+    - zushiri
   summaryJa: 元ゲーマーズの吸血鬼。FPSから大型企画、音楽まで圧倒的な熱量で牽引する。
   summaryEn: Former Gamers vampire leading major tournaments, FPS collabs, and ChroNoiR.
   avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kOiA-_aFW-Qz7jxl0wCPDRAKIYL7wDIgs9-iKo7NjztcA=s176-c-k-c0x00ffffff-no-rj
@@ -440,6 +441,7 @@
   waveId: gamers
   unitIds:
     - sakuyui
+    - zushiri
   summaryJa: 元ゲーマーズの霊能力者。さくゆい・にじさんじ甲子園など愛されキャラと強運で人気。
   summaryEn: Psychic former Gamers liver loved for Sakuyui antics and baseball legends.
   avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lSKtnq1fRJH-om5Pbg4ob1avtD83-LWmF5RdFSucDVy1Q=s176-c-k-c0x00ffffff-no-rj
@@ -1772,6 +1774,7 @@
   summaryEn: Hospital-working doctor of Crossick active in voice acting, vocals,
     and major RP events.
   avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_n1iAdn7rwdvm6cQF28aNlJM--sYm5dvrW8PCaxarA78Nw=s176-c-k-c0x00ffffff-no-rj
+  waveId: tulip-gumi
 - id: tomoe-shirayuki
   slug: tomoe-shirayuki
   nameJa: 白雪巴
@@ -2287,7 +2290,7 @@
   oshiMark: 🧐
   youtubeChannelId: UCHBhnG2G-qN0JrrWmMO2FTA
   xHandle: ShellinBurgundy
-  waveId: tulip
+  waveId: tulip-gumi
   unitIds: []
   summaryJa: 謎を追い求める探偵。マリオカート大会での名実況・高いゲームスキルとキレのあるツッコミで人気。
   summaryEn: Sharp-witted detective famed for Mario Kart mastery, commentary, and comedy.
@@ -2312,6 +2315,7 @@
   summaryEn: Known for distinctive horror-game streams, ghost stories, and occult
     variety shows.
   avatarUrl: https://yt3.googleusercontent.com/n_OA_Z82gAe9O5RrJYAlqtV4fbTK-RlikfEd7uEfd3hEyhl2yDQeuQjpwLPSXyU9f4n8bX-LYwQ=s176-c-k-c0x00ffffff-no-rj
+  waveId: mananatsu
 - id: shoichi-kanda
   slug: shoichi-kanda
   nameJa: 神田笑一
@@ -2394,3 +2398,435 @@
   summaryEn: Former NIJISANJI KR 5th-wave liver bridging KR and JP fans through
     streams and radio.
   avatarUrl: https://yt3.googleusercontent.com/EFFvEx82WssTKupmqDzsIU_yv_4cP0OgrpvQSkkeAKd4_zi3XDhDPnTnr643ZgU_V_4509loAw=s176-c-k-c0x00ffffff-no-rj
+- id: ririmu-makaino
+  slug: ririmu-makaino
+  nameJa: 魔界ノりりむ
+  nameEn: Ririmu Makaino
+  aliases:
+    - りりむ
+    - りりむちゃん
+    - Ririmu
+    - Makaino Ririmu
+  branch: JP
+  status: active
+  debutDate: 2018-07-30
+  birthday: 01-15
+  colorHex: "#EF6F94"
+  oshiMark: 🍼
+  youtubeChannelId: UC9EjSJ8pvxtvPdxLOElv73w
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_m2c36OHhLH-aa5JcDxz2Sp34CvFAMl4i_nLTR1sQYXUYU=s176-c-k-c0x00ffffff-no-rj
+  xHandle: makaino_ririmu
+  waveId: gamers
+  unitIds:
+    - zushiri
+  summaryJa: 元ゲーマーズのサキュバスの子供。ずしり・おしぃりぃの中心メンバーで、天真爛漫なトークとゲーム企画で愛される。
+  summaryEn: Former Gamers succubus kid beloved for cheerful banter, gaming
+    streams, and Zushiri.
+- id: youko-akabane
+  slug: youko-akabane
+  nameJa: 赤羽葉子
+  nameEn: Youko Akabane
+  aliases:
+    - バネちゃん
+    - 葉子
+    - Youko
+  branch: JP
+  status: active
+  debutDate: 2018-05-02
+  birthday: 04-05
+  colorHex: "#CA636C"
+  oshiMark: 💀
+  youtubeChannelId: UCBi8YaVyZpiKWN3_Z0dCTfQ
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_nrR3DxuN1PxDSyGfZ8d4CqybG6y8Y3rg4HujxXyTxfRqY=s176-c-k-c0x00ffffff-no-rj
+  xHandle: youko_akabane
+  waveId: gamers
+  unitIds: []
+  summaryJa: 元ゲーマーズ1期生。オカルト・心霊トークやホラーゲーム、独特な企画センスで初期から箱を支える。
+  summaryEn: Original Gamers 1st-wave liver known for occult tales, horror games,
+    and creative projects.
+- id: kou-uzuki
+  slug: kou-uzuki
+  nameJa: 卯月コウ
+  nameEn: Kou Uzuki
+  aliases:
+    - コウ
+    - 卯月
+    - Kou
+  branch: JP
+  status: active
+  debutDate: 2018-06-03
+  birthday: 02-02
+  colorHex: "#F9E97A"
+  oshiMark: 🌙
+  youtubeChannelId: UC3lNFeJiTq6L3UWoz4g1e-A
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_njuJhXK80jNo9VI0mQYM85jsvm2A2KeIQZCWTRhyB3Ng=s176-c-k-c0x00ffffff-no-rj
+  xHandle: udukikohh
+  waveId: seeds-1st
+  unitIds: []
+  summaryJa: 元SEEDs1期生。鋭いワードセンスの雑談と大型企画・大会での愛されキャラで世代を問わず人気。
+  summaryEn: Former SEEDs 1st-wave liver admired for razor-sharp comedic chats and
+    event charm.
+- id: kazaki-morinaka
+  slug: kazaki-morinaka
+  nameJa: 森中花咲
+  nameEn: Kazaki Morinaka
+  aliases:
+    - かざちゃん
+    - 森中
+    - Kazaki
+  branch: JP
+  status: active
+  debutDate: 2018-03-15
+  birthday: 05-23
+  colorHex: "#C8F39A"
+  oshiMark: 🐻🌼
+  youtubeChannelId: UCtpB6Bvhs1Um93ziEDACQ8g
+  avatarUrl: https://yt3.googleusercontent.com/EXBjQH5v-JvT72a9QXQW-A_ywu_AiZIJ3kVjKJDLlaiS09nUGKOcdpM47lh--b6rA5wQccN53g=s176-c-k-c0x00ffffff-no-rj
+  xHandle: kazakimorinaka
+  waveId: jp-2nd
+  unitIds: []
+  summaryJa: にじさんじ2期生。シークレット枠としてデビューし、歌・ゲーム・企画コラボで長年幅広く活躍する。
+  summaryEn: NIJISANJI 2nd-wave secret debut liver active across singing, gaming,
+    and collaborations.
+- id: mugi-ienaga
+  slug: mugi-ienaga
+  nameJa: 家長むぎ
+  nameEn: Mugi Ienaga
+  aliases:
+    - むぎむぎ
+    - むぎちゃん
+    - Mugi
+  branch: JP
+  status: active
+  debutDate: 2018-03-15
+  birthday: 11-07
+  colorHex: "#FF899D"
+  oshiMark: 🌷
+  youtubeChannelId: UC_GCs6GARLxEHxy1w40d6VQ
+  avatarUrl: https://yt3.googleusercontent.com/_fUZxT1KCjUNDiLRUiWhDZhyV3CabTOjqYe2WeLu08K_NmjyQ7g5-oTLlhSygtagBzeuj8q--8c=s176-c-k-c0x00ffffff-no-rj
+  xHandle: ienaga_mugi23
+  waveId: jp-2nd
+  unitIds: []
+  summaryJa: にじさんじ2期生。透き通った声と落ち着いたトーク、映画・ゲーム愛あふれる配信で親しまれる。
+  summaryEn: NIJISANJI 2nd-wave liver cherished for soothing chats, film talk, and
+    thoughtful gaming.
+- id: hayase-sou
+  slug: hayase-sou
+  nameJa: 早瀬走
+  nameEn: Sou Hayase
+  aliases:
+    - 走ちゃん
+    - 早瀬
+    - Ran-nee
+    - Sou
+  branch: JP
+  status: active
+  debutDate: 2019-09-20
+  birthday: 03-20
+  colorHex: "#AA7BE8"
+  oshiMark: 🏃‍♀️💨
+  youtubeChannelId: UC2OacIzd2UxGHRGhdHl1Rhw
+  avatarUrl: https://yt3.googleusercontent.com/rpSfCVJVVHUf4J8R654eRKxDnWF_jLu_IUuihNecmH5hT38_eAQTHd-LYHEmlWM-8S_ZJwMPVvo=s176-c-k-c0x00ffffff-no-rj
+  xHandle: SouHayase
+  waveId: tulip-gumi
+  unitIds: []
+  summaryJa: チューリップ組の同期。パワフルな関西弁トークと企画MC力、熱いゲーム実況で幅広いコラボを展開。
+  summaryEn: Tulip-gumi wave member known for lively Kansai banter, sharp MCing,
+    and gaming collabs.
+- id: naraka
+  slug: naraka
+  nameJa: 奈羅花
+  nameEn: Naraka
+  aliases:
+    - ならか
+    - にゃらか
+    - Naraka
+  branch: JP
+  status: graduated
+  debutDate: 2019-12-26
+  graduatedDate: 2025-11-06
+  birthday: 07-10
+  colorHex: "#A02655"
+  oshiMark: ✖🍳
+  youtubeChannelId: UC-o-E6I3IC2q8sAoAuM6Umg
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_na_USEtrGr4vhsegXHGccHyx4p10svz69qEfWDYhQnS3k=s176-c-k-c0x00ffffff-no-rj
+  waveId: mananatsu
+  unitIds: []
+  summaryJa: まななつの同期。高いFPSスキルと明るい掛け合いで愛され、2025年11月6日ににじさんじを卒業した。
+  summaryEn: Graduated Mananatsu wave member (Nov 2025) celebrated for skilled FPS
+    play and warm banter.
+- id: natsume-kurusu
+  slug: natsume-kurusu
+  nameJa: 来栖夏芽
+  nameEn: Natsume Kurusu
+  aliases:
+    - なつめ
+    - 来栖
+    - Natsume
+  branch: JP
+  status: active
+  debutDate: 2019-12-26
+  birthday: 09-07
+  colorHex: "#8AD1EF"
+  oshiMark: 🐏🎵
+  youtubeChannelId: UCRcLAVTbmx2-iNcXSsupdNA
+  avatarUrl: https://yt3.googleusercontent.com/tRqCB9VjlQPiaA2XE2YPMgTAiuUTMscIWSkfVf8KSrT6R0JkEsWRsOeiUoxi8oFOREx0wROLDA=s176-c-k-c0x00ffffff-no-rj
+  xHandle: kurusu72me
+  waveId: mananatsu
+  unitIds: []
+  summaryJa: まななつの同期。音楽・朗読・TRPG・ゲームと多才な表現力で活躍し、作家としても作品を発表している。
+  summaryEn: Mananatsu wave member active across music, TRPG, gaming, and
+    published fiction writing.
+- id: levi-elipha
+  slug: levi-elipha
+  nameJa: レヴィ・エリファ
+  nameEn: Levi Elipha
+  aliases:
+    - レヴィ
+    - レヴィちゃん
+    - Levi
+  branch: JP
+  status: active
+  debutDate: 2019-05-18
+  birthday: 08-18
+  colorHex: "#FF5A00"
+  oshiMark: 🔲
+  youtubeChannelId: UCtnO2N4kPTXmyvedjGWdx3Q
+  avatarUrl: https://yt3.googleusercontent.com/qIxaV0ZDwcFuWFF30eqKgnOLzoAlDF0syhRJC-k2DhfSCAbk1i4x6UhNRcBHGdhFjfXLWrbwbA=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Levi_E_2434
+  unitIds: []
+  summaryJa: 亜人の少女。圧倒的な歌唱力とユニークなキャラクター性で歌枠や企画コラボを盛り上げる。
+  summaryEn: Demi-human vocalist celebrated for powerhouse singing streams and
+    charming personality.
+- id: ritsuki-sakura
+  slug: ritsuki-sakura
+  nameJa: 桜凛月
+  nameEn: Ritsuki Sakura
+  aliases:
+    - りつきん
+    - 凛月
+    - Ritsuki
+  branch: JP
+  status: active
+  debutDate: 2018-08-31
+  birthday: 04-01
+  colorHex: "#C57FC7"
+  oshiMark: 🌸
+  youtubeChannelId: UCfQVs_KuXeNAlGa3fb8rlnQ
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lVm46J_ZD0kNUj5p4Hh-l5y9kL_0T6OQuSyfEtNRpjZWU=s176-c-k-c0x00ffffff-no-rj
+  xHandle: sakura_ritsuki
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs2期生。マイクラ建築や大規模サーバーでの面倒見の良さと丁寧な配信スタイルで人気。
+  summaryEn: Former SEEDs 2nd-wave liver admired for Minecraft builds and warm
+    community leadership.
+- id: marin-hayama
+  slug: marin-hayama
+  nameJa: 葉山舞鈴
+  nameEn: Marin Hayama
+  aliases:
+    - 葉山
+    - まいりん
+    - Marin
+  branch: JP
+  status: active
+  debutDate: 2019-06-19
+  birthday: 03-24
+  colorHex: "#72D5CE"
+  oshiMark: 🍃🗻
+  youtubeChannelId: UCfipDDn7wY-C-SoUChgxCQQ
+  avatarUrl: https://yt3.googleusercontent.com/56I5l_i1uam8JLFaJ7iUw4sE46aKz2qyekIFr3Vp0ynOFqXjKMJgIRyEyDIgaKXfd71A7_My9Q=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Hayama_Marin
+  unitIds: []
+  summaryJa: 圧倒的な集中力と長時間ゲーム配信で知られ、高難度アクションやRPG攻略で海外ファンも多い。
+  summaryEn: Dedicated marathon gamer beloved by JP and global fans for tackling
+    challenging RPGs and action titles.
+- id: ichigo-ushimi
+  slug: ichigo-ushimi
+  nameJa: 宇志海いちご
+  nameEn: Ichigo Ushimi
+  aliases:
+    - いちご
+    - いちごちゃん
+    - Ichigo
+  branch: JP
+  status: active
+  debutDate: 2018-03-15
+  birthday: 04-15
+  colorHex: "#FFCACE"
+  oshiMark: 🍓
+  youtubeChannelId: UCmUjjW5zF1MMOhYUwwwQv9Q
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kc0hX3nCALRFlTu-ifTZFRFWpCmShPt2AONjUEK8BDBQ=s176-c-k-c0x00ffffff-no-rj
+  xHandle: ushimi_ichigo
+  waveId: jp-2nd
+  unitIds: []
+  summaryJa: にじさんじ2期生。明るく元気なキャラクターとゲーム・企画コラボで黎明期から愛され続ける。
+  summaryEn: Cheerful NIJISANJI 2nd-wave liver loved since 2018 for playful games
+    and unit collabs.
+- id: mahiro-yukishiro
+  slug: mahiro-yukishiro
+  nameJa: 雪城眞尋
+  nameEn: Mahiro Yukishiro
+  aliases:
+    - まひまひ
+    - 眞尋
+    - Mahiro
+  branch: JP
+  status: active
+  debutDate: 2019-04-29
+  birthday: 09-26
+  colorHex: "#B4E9FF"
+  oshiMark: 🌐💫
+  youtubeChannelId: UCHX7YpFG8rVwhsHCx34xt7w
+  avatarUrl: https://yt3.googleusercontent.com/oodASM_t8dkbW1CEMiyfS-UFyvRh276russHj0EJygqSRw21m_snkT9GItHvokLOaR8Rp1Si=s176-c-k-c0x00ffffff-no-rj
+  xHandle: mahiroyukishiro
+  unitIds: []
+  summaryJa: FPSやスポーツ・バラエティ企画で活躍し、朗らかな人柄と歌・トークでファンを惹きつける。
+  summaryEn: Bright entertainer active in FPS, sports games, singing, and lively
+    collab events.
+- id: manami-aizono
+  slug: manami-aizono
+  nameJa: 愛園愛美
+  nameEn: Manami Aizono
+  aliases:
+    - 愛園
+    - まなみん
+    - Manami
+  branch: JP
+  status: active
+  debutDate: 2019-04-02
+  birthday: 11-08
+  colorHex: "#F98FB7"
+  oshiMark: 💕
+  youtubeChannelId: UC0WwEfE-jOM2rzjpdfhTzZA
+  avatarUrl: https://yt3.googleusercontent.com/VTVtGIQNL5L5sm6aSKOd9MpBA8ZmfFZqrfsOJEGZbPdlUF1ZSpQfb5qOnvwWLOdFodxfzBxxig=s176-c-k-c0x00ffffff-no-rj
+  xHandle: manami_aizono
+  unitIds: []
+  summaryJa: 紅ズワイガニの同期。包容力あるトークと乙女ゲーム・雑談配信、鋭いツッコミで親しまれる。
+  summaryEn: Warm and witty liver known for cozy chats, visual novels, and sharp
+    comedic timing.
+- id: tamaki-fumino
+  slug: tamaki-fumino
+  nameJa: 文野環
+  nameEn: Tamaki Fumino
+  aliases:
+    - 野良猫
+    - たまき
+    - Tamaki
+  branch: JP
+  status: active
+  debutDate: 2018-03-15
+  birthday: 03-15
+  colorHex: "#EBDDB4"
+  oshiMark: 🐟
+  youtubeChannelId: UCBiqkFJljoxAj10SoP2w2Cg
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_mjSaVlccpu6iQcJbYINpySyazda75B1MV8jEs8GZBwxf4=s176-c-k-c0x00ffffff-no-rj
+  xHandle: nekokan_chu
+  waveId: jp-2nd
+  unitIds: []
+  summaryJa: にじさんじ2期生の野良猫。予測不能なエンタメ力と自由奔放な配信スタイルで唯一無二の存在感を放つ。
+  summaryEn: Unpredictable 2nd-wave stray cat beloved for unforgettable comedy and
+    fearless variety streams.
+- id: nagisa-arcinia
+  slug: nagisa-arcinia
+  nameJa: ナギサ アルシニア
+  nameEn: Nagisa Arcinia
+  aliases:
+    - ナギサ
+    - Nagisa
+  branch: ex-ID
+  status: active
+  debutDate: 2020-11-13
+  birthday: 07-23
+  colorHex: "#CC338B"
+  oshiMark: 🐥🍭
+  youtubeChannelId: UCijNnZ-6m8g85UGaRAWuw7g
+  avatarUrl: https://yt3.googleusercontent.com/KNNmM2Ru0OQ6gxgDMlCuwV23GuxMd3f-artGWl_0FhYV_9p_qtrsHPBt_CSZBNhz3LyqNjRc=s176-c-k-c0x00ffffff-no-rj
+  xHandle: NagisaArcinia
+  unitIds: []
+  summaryJa: 元NIJISANJI ID 5期生（53Renade）。インドネシア語・英語・日本語を交えた朗らかなゲーム配信が魅力。
+  summaryEn: Former NIJISANJI ID 5th-wave (53Renade) member sharing warm
+    multilingual variety streams.
+- id: derem-kado
+  slug: derem-kado
+  nameJa: デレム カド
+  nameEn: Derem Kado
+  aliases:
+    - デレム
+    - Derem
+  branch: ex-ID
+  status: active
+  debutDate: 2020-11-13
+  birthday: 01-14
+  colorHex: "#F6D4DF"
+  oshiMark: 🎁
+  youtubeChannelId: UCMzVa7B8UEdrvUGsPmSgyjA
+  avatarUrl: https://yt3.googleusercontent.com/-R4wHYhnP-1VzSLO5IX-gtEtj7yxOicIKnxGHnyv7g5bUmyelPZOJnEplTiPsFQtHdUzHX0MuA=s176-c-k-c0x00ffffff-no-rj
+  xHandle: DeremKado
+  unitIds: []
+  summaryJa: 元NIJISANJI ID 5期生（53Renade）。流暢な日本語・英語・インドネシア語で国境を越えたコラボを牽引。
+  summaryEn: Former NIJISANJI ID 5th-wave (53Renade) bridge active across ID, JP,
+    and EN collabs.
+- id: layla-alstroemeria
+  slug: layla-alstroemeria
+  nameJa: ライラ アルストロエメリア
+  nameEn: Layla Alstroemeria
+  aliases:
+    - ライラ
+    - Layla
+  branch: ex-ID
+  status: active
+  debutDate: 2020-03-15
+  birthday: 09-26
+  colorHex: "#F78181"
+  oshiMark: 🕰🌺
+  youtubeChannelId: UCyRkQSuhJILuGOuXk10voPg
+  avatarUrl: https://yt3.googleusercontent.com/XxlqJBj6PDwaiFPbdfAvNTQJDvy3GKDTrfzzjb8llM7ea3GavfcOJqaF0olg8jwVEAbpfyLV=s176-c-k-c0x00ffffff-no-rj
+  xHandle: LaylaAlstro2434
+  unitIds: []
+  summaryJa: 元NIJISANJI ID 3期生（LAN_NEE3S）。歴史好きのタイムトラベラーとして落ち着いた多言語配信を行う。
+  summaryEn: Former NIJISANJI ID 3rd-wave (LAN_NEE3S) historian loved for calm
+    multilingual streams.
+- id: ha-yun
+  slug: ha-yun
+  nameJa: ハ ユン
+  nameEn: Ha Yun
+  aliases:
+    - ハユン
+    - HaYun
+    - 하윤
+  branch: ex-KR
+  status: active
+  debutDate: 2021-09-01
+  birthday: 07-12
+  colorHex: "#B14D4D"
+  oshiMark: 🎮🦭
+  youtubeChannelId: UCrhhJPNsOqzNIkUfTABoSpg
+  avatarUrl: https://yt3.googleusercontent.com/PHrv5TqnPQU4Eem1WYOdW494KKAygWQ2oJmzAY0EO7TnkvD8908P5nVgt5GyPQFuR2WkMLybTw=s176-c-k-c0x00ffffff-no-rj
+  xHandle: HaYun2434
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 6期生。高いFPSスキルと流暢な日本語でJP大型企画や国際カスタムの常連として活躍。
+  summaryEn: Former NIJISANJI KR 6th-wave FPS ace frequently uniting KR and JP in
+    major events.
+- id: na-sera
+  slug: na-sera
+  nameJa: ナ セラ
+  nameEn: Na Sera
+  aliases:
+    - セラ
+    - ナセラ
+    - Sera
+    - 나세라
+  branch: ex-KR
+  status: active
+  debutDate: 2021-09-01
+  birthday: 11-03
+  colorHex: "#FEECF3"
+  oshiMark: 🌸🌙
+  youtubeChannelId: UCX88Pe54pxbJDSGIyGrzNdg
+  avatarUrl: https://yt3.googleusercontent.com/5IP7on4Jho1Krj4GiKL4mTj0bXs8rViDFSQdGkAPf-zVYWTD_BtTK39cQRWIXyZK0SSApPjn0g=s176-c-k-c0x00ffffff-no-rj
+  xHandle: NaSera2434
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 6期生の魔法少女。透き通った歌声と日本語・韓国語を交えた明るい交流が魅力。
+  summaryEn: Former NIJISANJI KR 6th-wave magical girl admired for vocals and warm
+    KR×JP streams.

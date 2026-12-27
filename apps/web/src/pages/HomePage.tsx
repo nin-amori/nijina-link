@@ -423,12 +423,24 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
           <h2 className="text-lg font-extrabold text-slate-900">
             {lang === "ja" ? "収録ライバー（JP / EN / ex-ID / 卒業アーカイブ）" : "Featured Livers"}
           </h2>
-          <button
-            onClick={() => onOpenSubmit()}
-            className="text-xs font-bold text-indigo-600 hover:underline"
-          >
-            {lang === "ja" ? "＋ 他の関係性・情報を提供する" : "+ Suggest a link"}
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="/livers"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/livers");
+              }}
+              className="text-xs font-bold text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "全ライバー一覧・詳細フィルタ →" : "All Livers & Filters →"}
+            </a>
+            <button
+              onClick={() => onOpenSubmit()}
+              className="text-xs font-bold text-slate-600 hover:text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "＋ 他の関係性・情報を提供する" : "+ Suggest a link"}
+            </button>
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
           {snapshot.livers.map((liver) => (

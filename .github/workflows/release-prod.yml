@@ -48,7 +48,7 @@ jobs:
           PRODUCTION_URL: ${{ vars.PRODUCTION_URL || 'https://nijina.link' }}
         run: pnpm run data:shrink-guard
 
-      - name: Sync master roster to remote D1 (when data/livers or data/groups changed)
+      - name: Sync master roster to remote D1 (when data/livers, data/groups changed or D1 drifted)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -60,18 +60,38 @@ jobs:
             exit 0
           fi
           SHOULD_SEED=0
+          SEED_REASON=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             SHOULD_SEED=1
+            SEED_REASON="workflow_dispatch"
           elif git diff --name-only HEAD~1 HEAD | grep -Eq '^data/(livers|groups)/'; then
             SHOULD_SEED=1
+            SEED_REASON="git diff touched data/livers/ or data/groups/"
+          else
+            DRIFT_JSON=$(pnpm run -s d1:check-drift || true)
+            echo "D1 drift check: ${DRIFT_JSON:-empty}"
+            if [ -n "${DRIFT_JSON:-}" ] && printf '%s' "$DRIFT_JSON" | node -e '
+              let s = "";
+              process.stdin.on("data", (d) => (s += d)).on("end", () => {
+                try {
+                  const data = JSON.parse(s.trim());
+                  process.exit(data && data.needsSeed === true ? 0 : 1);
+                } catch {
+                  process.exit(1);
+                }
+              });
+            '; then
+              SHOULD_SEED=1
+              SEED_REASON="remote D1 master row counts drifted from local dataset"
+            fi
           fi
           if [ "$SHOULD_SEED" = "1" ]; then
-            echo "Syncing master roster (livers/groups) to remote D1..."
+            echo "Syncing master roster (livers/groups) to remote D1 (reason: $SEED_REASON)..."
             pnpm run d1:seed-sql
             cd apps/web
             npx wrangler d1 execute nijina-db --remote --file ../../.wrangler/seed.sql
           else
-            echo "No changes in data/livers/ or data/groups/; skipping D1 master roster seed."
+            echo "No changes in data/livers/ or data/groups/ and no D1 master drift detected; skipping D1 master roster seed."
           fi
 
       - name: Gradual Deployment (Preview smoke -> 10% canary -> 100% + R2/KV snapshot sync)

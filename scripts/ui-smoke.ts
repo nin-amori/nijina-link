@@ -13,6 +13,7 @@ const ROUTES = [
   "/graph",
   "/schedule",
   "/stats",
+  "/livers",
   "/pairs/hayato-kagami/kenmochi-toya",
   "/units/idios",
   "/livers/toru-koshimizu",

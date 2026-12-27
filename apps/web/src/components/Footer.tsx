@@ -86,6 +86,16 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs text-slate-500">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <a
+              href="/livers"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/livers");
+              }}
+              className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "ライバー一覧" : "All Livers"}
+            </a>
+            <a
               href="/stats"
               onClick={(e) => {
                 e.preventDefault();

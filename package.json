@@ -12,6 +12,7 @@
     "data:build": "tsx scripts/build-graph-snapshot.ts",
     "data:shrink-guard": "tsx scripts/shrink-guard.ts",
     "d1:seed-sql": "tsx scripts/generate-d1-seed.ts",
+    "d1:check-drift": "tsx scripts/check-d1-master-drift.ts",
     "dev": "pnpm run data:build && pnpm --filter @nijina/web dev",
     "build": "pnpm run data:build && pnpm --filter @nijina/schema build && pnpm --filter @nijina/graph-engine build && pnpm --filter @nijina/web build && pnpm --filter @nijina/poller build",
     "typecheck": "pnpm -r typecheck && tsc --noEmit -p tsconfig.scripts.json",

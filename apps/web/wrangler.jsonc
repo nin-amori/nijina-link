@@ -28,6 +28,7 @@
       "/stats",
       "/terms",
       "/privacy",
+      "/livers",
       "/livers/*",
       "/pairs/*"
     ]

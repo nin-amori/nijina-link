@@ -1242,3 +1242,188 @@
     across KR and JP.
   autoDerived: false
   addedVia: master
+
+# === Loop 25 curated qualifiers (160-liver milestone) ===
+- id: rel-combo-zushiri-kuzuha-ririmu
+  fromLiverId: kuzuha
+  toLiverId: ririmu-makaino
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "ユニット通称: ずしり"
+  labelEn: "Unit: Zushiri"
+  detailJa: 元ゲーマーズの葛葉・椎名唯華・魔界ノりりむによる人気トリオ「ずしり」。
+  detailEn: Core pairing inside the iconic former Gamers trio Zushiri alongside
+    Yuika Shiina.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-zushiri-yuika-ririmu
+  fromLiverId: yuika-shiina
+  toLiverId: ririmu-makaino
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ・トリオ通称: おしぃりぃ / ずしり"
+  labelEn: "Combo: Oshiirii / Zushiri"
+  detailJa: 椎名唯華と魔界ノりりむの仲良しコンビ「おしぃりぃ」であり、葛葉を含めた「ずしり」メンバー。
+  detailEn: Best-friend duo Oshiirii who also form Zushiri together with Kuzuha.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-gamers-kanae-youko
+  fromLiverId: kanae
+  toLiverId: youko-akabane
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 元ゲーマーズ1期生"
+  labelEn: "Same Wave: Gamers 1st"
+  detailJa: 2018年5月2日にデビューした元にじさんじゲーマーズ1期生同期。
+  detailEn: Original May 2018 NIJISANJI Gamers 1st-wave debut partners.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-seeds1-kou-yashiro
+  fromLiverId: kou-uzuki
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: SEEDs1期生"
+  labelEn: "Same Wave: SEEDs 1st"
+  detailJa: 2018年6月デビューのにじさんじSEEDs1期生同期として長年共演。
+  detailEn: SEEDs 1st-wave peers active together since June 2018.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-jp2-toya-kazaki
+  fromLiverId: kenmochi-toya
+  toLiverId: kazaki-morinaka
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: にじさんじ2期生"
+  labelEn: "Same Wave: NIJISANJI 2nd"
+  detailJa: 2018年3月デビューのにじさんじ2期生同期。
+  detailEn: Debut wave mates from March 2018 NIJISANJI 2nd wave.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-jp2-toya-mugi
+  fromLiverId: kenmochi-toya
+  toLiverId: mugi-ienaga
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: にじさんじ2期生"
+  labelEn: "Same Wave: NIJISANJI 2nd"
+  detailJa: 2018年3月デビューのにじさんじ2期生同期。
+  detailEn: Debut wave mates from March 2018 NIJISANJI 2nd wave.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-jp2-toya-tamaki
+  fromLiverId: kenmochi-toya
+  toLiverId: tamaki-fumino
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: にじさんじ2期生"
+  labelEn: "Same Wave: NIJISANJI 2nd"
+  detailJa: 2018年3月デビューのにじさんじ2期生同期。
+  detailEn: Debut wave mates from March 2018 NIJISANJI 2nd wave.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-jp2-toya-ichigo
+  fromLiverId: kenmochi-toya
+  toLiverId: ichigo-ushimi
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: にじさんじ2期生"
+  labelEn: "Same Wave: NIJISANJI 2nd"
+  detailJa: 2018年3月デビューのにじさんじ2期生同期。
+  detailEn: Debut wave mates from March 2018 NIJISANJI 2nd wave.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-tulip-hayase-kana
+  fromLiverId: hayase-sou
+  toLiverId: kana-sukoya
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: チューリップ組"
+  labelEn: "Same Wave: Tulip-gumi"
+  detailJa: 2019年9月デビューの同期トリオ「チューリップ組」メンバー。
+  detailEn: Debut wave mates from September 2019 trio Tulip-gumi.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-tulip-hayase-shellin
+  fromLiverId: hayase-sou
+  toLiverId: shellin-burgundy
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: チューリップ組"
+  labelEn: "Same Wave: Tulip-gumi"
+  detailJa: 2019年9月デビューの同期トリオ「チューリップ組」メンバー。
+  detailEn: Debut wave mates from September 2019 trio Tulip-gumi.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-mananatsu-mashiro-natsume
+  fromLiverId: mashiro-meme
+  toLiverId: natsume-kurusu
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: まななつ"
+  labelEn: "Same Wave: Mananatsu"
+  detailJa: 2019年12月26日デビューの同期トリオ「まななつ」メンバー。
+  detailEn: Debut wave mates from December 2019 trio Mananatsu.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-mananatsu-mashiro-naraka
+  fromLiverId: mashiro-meme
+  toLiverId: naraka
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: まななつ"
+  labelEn: "Same Wave: Mananatsu"
+  detailJa: 2019年12月26日デビューの同期トリオ「まななつ」メンバー（奈羅花は2025年11月卒業）。
+  detailEn: Debut wave mates from December 2019 trio Mananatsu (Naraka graduated
+    Nov 2025).
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-mananatsu-naraka-natsume
+  fromLiverId: naraka
+  toLiverId: natsume-kurusu
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: まななつ"
+  labelEn: "Same Wave: Mananatsu"
+  detailJa: 2019年12月26日デビューの同期トリオ「まななつ」メンバー（奈羅花は2025年11月卒業）。
+  detailEn: Debut wave mates from December 2019 trio Mananatsu (Naraka graduated
+    Nov 2025).
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-id5-nagisa-derem
+  fromLiverId: nagisa-arcinia
+  toLiverId: derem-kado
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 元NIJISANJI ID 5期生 (53Renade)"
+  labelEn: "Same Wave: ex-ID 5th (53Renade)"
+  detailJa: 元NIJISANJI ID 5期生ユニット「53Renade」の同期メンバー。
+  detailEn: Fellow members of former NIJISANJI ID 5th wave unit 53Renade.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-kr6-hayun-nasera
+  fromLiverId: ha-yun
+  toLiverId: na-sera
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 元NIJISANJI KR 6期生"
+  labelEn: "Same Wave: ex-KR 6th"
+  detailJa: 元NIJISANJI KR 6期生として2021年9月にデビューした同期メンバー。
+  detailEn: Debut wave mates from former NIJISANJI KR 6th wave (Sep 2021).
+  autoDerived: false
+  addedVia: master

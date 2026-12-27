@@ -154,6 +154,11 @@
 - **Track C（1クリックサマリーコピー＆SEO）**: `LiverDetailPage.tsx`（関係性サマリーコピー）と `PairDetailPage.tsx`（ペア年表サマリーコピー・`<h1>` セマンティック化・「グラフで見る」ボタン）を強化
 - **障害予防修正**: 配信数 1,335 件超で `scripts/sync-from-d1.ts` の `execSync` が `ENOBUFS`（既定 1MB 超過）を起こし Shrink Guard が正常ブロックしたため、`maxBuffer: 20MB` へ拡張して解消
 
+### Loop 25（2026-12-27）— 並列実行: 160ライバー到達・`/livers` 一覧ページ新設・D1ドリフト自動検知
+- **Track A（データ拡充 140 → 160 名到達）**: 公式 `nijisanji.jp` ＆ YouTube `/about` ＆ RSS HTTP 200 実測検証済みの新規 **20 名**（JP +15: 魔界ノりりむ/赤羽葉子/卯月コウ/森中花咲/家長むぎ/早瀬走/奈羅花※`graduated: 2025-11-06`/来栖夏芽/レヴィ・エリファ/桜凛月/葉山舞鈴/宇志海いちご/雪城眞尋/愛園愛美/文野環、ex-ID +3: ナギサ・アルシニア/デレム・カド/ライラ・アルストロエメリア、ex-KR +2: ハ・ユン/ナ・セラ）・新規 **4 ユニット**（`zushiri`, `jp-2nd`, `tulip-gumi`, `mananatsu` → 計 44）・既存更新（`kuzuha`, `yuika-shiina`, `kana-sukoya`, `shellin-burgundy`, `mashiro-meme`）・キュレーション修飾 **15 件**（計 113）を追加。現役 **153/153 RSS 成功・0 失敗**、公式アイコン **159/160**、配信上限を `1600 → 1800` に拡張
+- **Track B（`/livers` ライバー一覧ページ新設）**: `LiversPage.tsx`（検索・支部/現役・卒業/デビュー年フィルタ・5種ソート・1クリック推し登録）を新設し、`App.tsx`（lazy）・`HomePage.tsx`・`Footer.tsx`・`seo.ts`（`CollectionPage` JSON-LD & `sitemap.xml`）・`wrangler.jsonc`・`ui-smoke.ts`（計 **16/16**）へ統合
+- **Track C（D1 マスタドリフト自動検知）**: `scripts/check-d1-master-drift.ts`（`pnpm run d1:check-drift`）を新設し、`release-prod.yml` がローカル/リモート D1 の `livers`・`groups` 件数差を検知して自動シードするよう強化
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
