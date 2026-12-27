@@ -1,0 +1,49 @@
+# にじナ！（nijina.link）ループエンジニアリングログ
+
+本ファイルは、自律改善サイクル（Observe → Build → Gate → Release → Re-observe）の実行履歴と次回改善候補を蓄積するレジャーです。
+
+---
+
+## 完了済みサイクル
+
+### Loop 0（2026-12-27）— 基盤構築 & MVP 開通
+- 企画書・アーキテクチャ設計・ループ設計ドキュメント整備
+- `pnpm` モノレポ（`@nijina/schema`, `@nijina/graph-engine`, `@nijina/web`, `@nijina/poller`）
+- 24ライバー / 24配信 / 96エッジ / 14インサイト / Golden Set 18テスト PASS
+
+### Loop 1（2026-12-27）— 本番 Cloudflare & GitHub 連携
+- D1 (`nijina-db`), R2 (`nijina-snapshots`), KV (`FLAGS`), Web Worker (`nijina-link-web`), 15分Cron Poller (`nijina-link-poller`) 作成・公開
+- GitHub リポジトリ `nin-amori/nijina-link` 作成＆CI Green
+
+### Loop 2（2026-12-27）— 40ライバー拡充 & 実機ブラウザ検証
+- SMC組・VΔLZ・VOLTACTION・さくゆい・EN勢を含む **40ライバー** へ拡充
+- 117件の実公開配信を YouTube RSS から同期（メン限 8件自動除外）
+- 実機ブラウザ検証（コンソールエラー 0件）＆ 1015px幅ヘッダー折り返し修正
+- `GEMINI_API_KEY`（実 `gemini-decision-2` + `gemini-helium`）および `CLOUDFLARE_API_TOKEN` 本番接続
+
+### Loop 3（2026-12-27）— 累積マージ & Shrink Guard
+- `petra-gurin`, `hana-macchia`, `rena-yorumi`, `kei-nagao`, `seraph-dazzlegarden` の公式チャンネルID修正
+- `sync-youtube-rss.ts` を累積差分マージ方式に変更（117 → 136件、メン限19件除外）
+- Loop A に減件防止ゲート（Shrink Guard: 本番配信数の90%未満で公開ブロック）を追加
+
+### Loop 4（2026-12-27）— D1 還流ループ & UI/UX 改善
+- 新規 `scripts/sync-from-d1.ts` で **Poller → D1 → Loop A → R2/KV** 還流ループを接続（**160 → 204配信 / 237エッジ / 28インサイト**）
+- `shu-yamino` のチャンネルID修正（`UCG0rzBZV_QMP4MtWg6IjhEA`）
+- グラフ斥力レイアウト拡大 & 優先度順ラベル衝突回避（重なりゼロ確認）
+- 期間フィルタ（`全期間` / `直近1年` / `直近30日`）、ヘッダー愛称対応クイック検索、フッターライブテレメトリ（`D1 Streams: 204`, `Loop C 審査済み: 21件`）実装
+
+### Loop 5（2026-12-27）— 自動化テストラン（D1成長還流 & UI小改善）
+- **観測**: 15分 Cron Poller が D1 配信を `204 → 534件` に自動蓄積。Loop A/B 直近5 run すべて Green、未解決 Issue 0件。
+- **同期**: `data:sync-d1` で `+230件` を還流マージ（公開スナップショット **`204 → 434配信` / `237 → 239エッジ` / `28 → 29インサイト` / コラボ `24 → 42件`**）。
+- **UI改善**: ヘッダー検索プレースホルダー短縮（「検索...」）および `LiverDetailPage` アクションボタンの `whitespace-nowrap` 適用。
+
+---
+
+## 次回改善候補キュー（Loop 6 以降）
+
+- [x] **UI小改善**: ヘッダー検索欄プレースホルダーを「検索...」等に短縮し、狭い画面での見切れを解消
+- [x] **UI小改善**: ライバー詳細ページ（`LiverDetailPage.tsx`）の「マイ推しに登録」「この人の情報を提供」ボタンに `whitespace-nowrap` を付与
+- [ ] **データ拡充**: にじさんじ JP（エデン組・オリエンス・ディティカ・Idios等）や NIJISANJI EN をさらに 10〜20 名追加（必ず公式チャンネルIDを確認し `loader.test.ts` で検証）
+- [ ] **グラフ深化**: グラフ画面に「年代別・イベント別フォーカス」や「Xシェア用テキストコピー」を追加
+- [ ] **Loop C 強化**: `data/golden-set/submission-triage.json` に実運用エッジケースを追加し、キャリブレーション回帰を継続強化
+- [ ] **品質ゲート**: Playwright E2E テストやモバイル幅チェックの自動化を追加

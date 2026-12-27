@@ -134,7 +134,7 @@ export function LiverDetailPage({
           <div className="flex flex-col gap-2 sm:flex-row md:flex-col">
             <button
               onClick={() => onToggleOshi(liver.id)}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition ${
                 isOshi
                   ? "bg-pink-600 text-white shadow-sm"
                   : "border border-pink-200 bg-pink-50 text-pink-700 hover:bg-pink-100"
@@ -145,7 +145,7 @@ export function LiverDetailPage({
             </button>
             <button
               onClick={() => onOpenSubmit([liver.id])}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
             >
               <Plus className="h-4 w-4" />
               この人の情報を提供

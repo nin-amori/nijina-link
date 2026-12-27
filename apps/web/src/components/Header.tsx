@@ -125,7 +125,7 @@ export function Header({
                   setOpen(false);
                 }
               }}
-              placeholder={lang === "ja" ? "ライバー・愛称検索..." : "Search livers..."}
+              placeholder={lang === "ja" ? "検索..." : "Search..."}
               aria-label={lang === "ja" ? "ライバー検索" : "Search livers"}
               className="w-36 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2.5 text-xs font-medium text-slate-800 outline-none transition focus:w-48 focus:border-indigo-400 focus:bg-white xl:w-44 xl:focus:w-52"
             />
