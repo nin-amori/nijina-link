@@ -2,7 +2,16 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { SubmissionCategory, SubmissionTriageResult } from "@nijina/schema";
-import { researchApprovedSubmission } from "@nijina/graph-engine";
+import {
+  extractGitHubPrNumber,
+  researchApprovedSubmission,
+  resolveResearchStatusFromPrState,
+} from "@nijina/graph-engine";
+
+interface PrTrackingSubmissionRow {
+  id: string;
+  pr_url: string | null;
+}
 
 interface PendingSubmissionRow {
   id: string;
@@ -65,6 +74,42 @@ function git(args: string[]): string {
 }
 
 async function main() {
+  // Reconcile open Loop C PR statuses before processing new pending submissions
+  const prRows = queryD1<PrTrackingSubmissionRow>(
+    "SELECT id, pr_url FROM submissions WHERE research_status = 'pr_created_tier2' AND pr_url IS NOT NULL ORDER BY created_at ASC LIMIT 30"
+  );
+
+  let reconciledMerged = 0;
+  let reconciledClosed = 0;
+  let reconcileErrors = 0;
+
+  for (const row of prRows) {
+    const prNumber = extractGitHubPrNumber(row.pr_url);
+    if (!prNumber) continue;
+
+    try {
+      const state = execFileSync(
+        "gh",
+        ["pr", "view", String(prNumber), "--json", "state", "--jq", ".state"],
+        { cwd: rootDir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }
+      ).trim();
+
+      const nextStatus = resolveResearchStatusFromPrState(state);
+      if (nextStatus && createPr) {
+        execD1(
+          `UPDATE submissions SET research_status = ${sqlStr(nextStatus)} WHERE id = ${sqlStr(row.id)};`
+        );
+        if (nextStatus === "verified_tier1") {
+          reconciledMerged += 1;
+        } else {
+          reconciledClosed += 1;
+        }
+      }
+    } catch {
+      reconcileErrors += 1;
+    }
+  }
+
   const rows = queryD1<PendingSubmissionRow>(
     "SELECT id, text_content, source_url, target_liver_ids_json, category, actionability_score, related_prob, violation_prob, spam_prob, triage_model, triage_mode, created_at FROM submissions WHERE decision = 'approve_for_research' AND research_status = 'pending' ORDER BY created_at ASC LIMIT 20"
   );
@@ -222,6 +267,9 @@ async function main() {
       {
         status: "ok",
         mode: createPr ? "live_pr_creation" : "dry_run",
+        reconciledMerged,
+        reconciledClosed,
+        reconcileErrors,
         pendingLoaded: rows.length,
         duplicatesDiscarded: duplicateIds.length,
         processedCount: processed.length,

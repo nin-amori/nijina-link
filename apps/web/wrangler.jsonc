@@ -17,6 +17,7 @@
       "/api/*",
       "/sitemap.xml",
       "/robots.txt",
+      "/feed.xml",
       "/",
       "/graph",
       "/schedule",

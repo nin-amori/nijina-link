@@ -4,6 +4,7 @@ import { buildGraphSnapshot } from "../src/graph-builder.js";
 import { loadMasterDataset } from "../src/loader.js";
 import {
   buildPageSeoMeta,
+  generateAtomFeedXml,
   generateRobotsTxt,
   generateSitemapXml,
   injectSeoIntoHtml,
@@ -84,6 +85,44 @@ describe("seo & sitemap engine", () => {
     expect(robots).toContain("Allow: /");
     expect(robots).toContain("Disallow: /api/");
     expect(robots).toContain("Sitemap: https://nijina.link/sitemap.xml");
+  });
+
+  it("generates valid Atom feed XML with entry limit and XML escaping", () => {
+    const baseStream = snapshot.streams[0]!;
+    const latestMs = Math.max(...snapshot.streams.map((s) => Date.parse(s.publishedAt)));
+    const newestIso = new Date(latestMs + 60_000).toISOString();
+    const escapingTestSnapshot = {
+      ...snapshot,
+      streams: [
+        {
+          ...baseStream,
+          id: "atom-escape-test",
+          title: "コラボ配信 A & B <特別編> #1",
+          description: "テスト説明 <script>alert(1)</script> & 詳細",
+          publishedAt: newestIso,
+          gameTag: "Apex Legends & Friends",
+        },
+        ...snapshot.streams,
+      ],
+    };
+
+    const xml = generateAtomFeedXml(escapingTestSnapshot, 10);
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    expect(xml).toContain('<feed xmlns="http://www.w3.org/2005/Atom"');
+    expect(xml).toContain("<id>https://nijina.link/feed.xml</id>");
+    expect(xml).toContain("<updated>2026-12-27T08:00:00.000Z</updated>");
+    expect(xml).toContain("https://nijina.link/streams/");
+    expect(xml).toContain("</feed>");
+
+    const entries = xml.match(/<entry>/g) ?? [];
+    expect(entries.length).toBeGreaterThan(0);
+    expect(entries.length).toBeLessThanOrEqual(10);
+
+    expect(xml).toContain("<title>コラボ配信 A &amp; B &lt;特別編&gt; #1</title>");
+    expect(xml).toContain('<category term="Apex Legends &amp; Friends"/>');
+    expect(xml).toContain("&lt;script&gt;alert(1)&lt;/script&gt; &amp; 詳細");
+    expect(xml).not.toContain("<特別編>");
+    expect(xml).not.toContain("<script>");
   });
 
   it("builds dynamic SEO meta and JSON-LD for liver and normalized pair pages", () => {

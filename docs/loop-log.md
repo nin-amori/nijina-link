@@ -197,6 +197,12 @@
   - `api.ts`（`localStorage` の匿名 `nijina_client_id_v1`）・`SubmissionModal.tsx`（2 タブ「情報を提供」/「自分の投稿履歴」・重複アラート・PR 確認リンク）・`PrivacyPage.tsx` を更新
 - **ローカル検証**: `vitest` **7/7 files 66/66 PASS**、全 `typecheck` パス、Worker SSR `1,472.10 kB`・クライアントエントリ `426.95 kB`（gzip `122.35 kB`・500kB超警告 0件）
 
+### Loop 32（2026-12-28）— 3並列実行: Loop C PR自動同期・Atomフィード `/feed.xml`・一覧フィルタ強化
+- **Track A（Loop C PR ステータス自動同期）**: `submission-utils.ts` に `extractGitHubPrNumber` / `resolveResearchStatusFromPrState` を追加し、`process-loop-c-queue.ts` の先頭で `pr_created_tier2` を `gh pr view` で照会→マージで `verified_tier1`・クローズで `discarded` へ D1 自動反映（「自分の投稿履歴」へ自動連動）。単体テスト 5 件追加（`submission-utils.test.ts` **15/15 PASS**）
+- **Track B（ライブ Atom フィード `/feed.xml`）**: `seo.ts` に `generateAtomFeedXml`（XML エスケープ・非メン限最新 40 件・`application/atom+xml`）を追加し、`worker/index.ts`（`GET /feed.xml`）・`wrangler.jsonc`（`run_worker_first` に `"/feed.xml"` のみ追加）・`index.html`（`<link rel="alternate">`）・`build-graph-snapshot.ts`（静的フォールバック）・`smoke-test.ts`・`seo.test.ts` へ統合
+- **Track C（一覧＆アーカイブフィルタ UX 強化）**: `UnitsPage.tsx` を 5 支部（`ALL / JP / EN / ex-ID / ex-KR`）フィルタへ拡張、`EventsPage.tsx` に年別ピルを追加、`SchedulePage.tsx` に人気ゲームタグ TOP 8 クイックチップを追加、`Footer.tsx` に `RSS / Atom` リンクを追加
+- **ローカル検証**: `typecheck` 全パス、`vitest` **7/7 files 72/72 PASS**、Worker SSR `1,475.09 kB`・クライアントエントリ `427.55 kB`（gzip `122.46 kB`・500kB超警告 0件）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

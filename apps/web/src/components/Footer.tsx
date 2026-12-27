@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Rss } from "lucide-react";
 import type { GraphSnapshot } from "@nijina/schema";
 import type { Lang } from "../lib/api";
 import { BrandIcon } from "./BrandLogo";
@@ -154,6 +155,15 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
               className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
             >
               {lang === "ja" ? "プライバシーポリシー" : "Privacy Policy"}
+            </a>
+            <a
+              href="/feed.xml"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-slate-500 transition hover:text-amber-600 hover:underline"
+            >
+              <Rss className="h-3.5 w-3.5 shrink-0" />
+              RSS / Atom
             </a>
             <a
               href="https://x.com/nin_amori"

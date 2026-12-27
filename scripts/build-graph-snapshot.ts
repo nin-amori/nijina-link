@@ -8,11 +8,13 @@ import {
   generateSitemapXml,
 } from "@nijina/graph-engine";
 import { loadMasterDataset } from "@nijina/graph-engine/loader";
+import { generateAtomFeedXml } from "@nijina/graph-engine/seo";
 
 const rootDir = resolve(import.meta.dirname, "..");
 const dataDir = resolve(rootDir, "data");
 const outPath = resolve(rootDir, "apps/web/public/data/snapshot.json");
 const sitemapPath = resolve(rootDir, "apps/web/public/sitemap.xml");
+const feedPath = resolve(rootDir, "apps/web/public/feed.xml");
 const robotsPath = resolve(rootDir, "apps/web/public/robots.txt");
 
 const dataset = loadMasterDataset(dataDir);
@@ -29,8 +31,10 @@ writeFileSync(outPath, JSON.stringify(validated, null, 2), "utf8");
 
 // Static SEO fallback files (Worker serves dynamically from R2/KV in production)
 const sitemapXml = generateSitemapXml(validated, DEFAULT_SITE_URL);
+const atomFeedXml = generateAtomFeedXml(validated);
 const robotsTxt = generateRobotsTxt(DEFAULT_SITE_URL);
 writeFileSync(sitemapPath, sitemapXml, "utf8");
+writeFileSync(feedPath, atomFeedXml, "utf8");
 writeFileSync(robotsPath, robotsTxt, "utf8");
 const sitemapUrlCount = (sitemapXml.match(/<url>/g) ?? []).length;
 
@@ -40,6 +44,7 @@ console.log(
       status: "ok",
       output: "apps/web/public/data/snapshot.json",
       sitemap: "apps/web/public/sitemap.xml",
+      feed: "apps/web/public/feed.xml",
       robots: "apps/web/public/robots.txt",
       sitemapUrlCount,
       version: validated.version,

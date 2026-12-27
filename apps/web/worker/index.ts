@@ -22,6 +22,7 @@ import {
   isValidClientId,
   researchApprovedSubmission,
 } from "@nijina/graph-engine";
+import { generateAtomFeedXml } from "@nijina/graph-engine/seo";
 
 export interface Env {
   ASSETS: Fetcher;
@@ -60,6 +61,15 @@ app.get("/sitemap.xml", async (c) => {
   return c.body(xml, 200, {
     "Content-Type": "application/xml; charset=utf-8",
     "Cache-Control": "public, max-age=600",
+  });
+});
+
+app.get("/feed.xml", async (c) => {
+  const snapshot = await loadSnapshot(c.env, c.req.url);
+  const xml = generateAtomFeedXml(snapshot);
+  return c.body(xml, 200, {
+    "Content-Type": "application/atom+xml; charset=utf-8",
+    "Cache-Control": "public, max-age=300, stale-while-revalidate=600",
   });
 });
 

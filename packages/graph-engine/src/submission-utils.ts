@@ -2,6 +2,25 @@ export const CLIENT_ID_PATTERN = /^[a-zA-Z0-9_-]{16,80}$/;
 
 const YOUTUBE_VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 const TRACKING_QUERY_PARAMS = new Set(["si", "feature", "pp"]);
+const GITHUB_PR_URL_PATTERN = /^https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/pull\/(\d+)(?:[/?#].*)?$/;
+
+export function extractGitHubPrNumber(prUrl: string | null | undefined): number | null {
+  if (!prUrl) return null;
+  const match = prUrl.trim().match(GITHUB_PR_URL_PATTERN);
+  if (!match) return null;
+  const prNumber = Number.parseInt(match[1], 10);
+  return Number.isSafeInteger(prNumber) && prNumber > 0 ? prNumber : null;
+}
+
+export function resolveResearchStatusFromPrState(
+  prState: string | null | undefined
+): "verified_tier1" | "discarded" | null {
+  if (!prState) return null;
+  const normalized = prState.trim().toUpperCase();
+  if (normalized === "MERGED") return "verified_tier1";
+  if (normalized === "CLOSED") return "discarded";
+  return null;
+}
 
 export function isValidClientId(id: string | null | undefined): id is string {
   return typeof id === "string" && CLIENT_ID_PATTERN.test(id);

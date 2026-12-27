@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   computeSubmissionHashes,
+  extractGitHubPrNumber,
   hashClientId,
   isValidClientId,
   normalizeSubmissionText,
   normalizeSubmissionUrl,
+  resolveResearchStatusFromPrState,
   sha256Hex,
 } from "../src/submission-utils.js";
 
@@ -99,6 +101,52 @@ describe("submission-utils", () => {
       expect(result.normalizedUrl).toBe("");
       expect(result.urlHash).toBeNull();
       expect(result.contentHash).toMatch(/^[a-f0-9]{64}$/);
+    });
+  });
+
+  describe("extractGitHubPrNumber", () => {
+    it("extracts positive integer PR numbers from valid GitHub PR URLs", () => {
+      expect(extractGitHubPrNumber("https://github.com/owner/repo/pull/42")).toBe(42);
+      expect(extractGitHubPrNumber("  https://github.com/org-name/my.repo/pull/1234  ")).toBe(1234);
+    });
+
+    it("handles trailing slashes, query parameters, and hash fragments", () => {
+      expect(extractGitHubPrNumber("https://github.com/owner/repo/pull/7/")).toBe(7);
+      expect(extractGitHubPrNumber("https://github.com/owner/repo/pull/8/files")).toBe(8);
+      expect(extractGitHubPrNumber("https://github.com/owner/repo/pull/9?tab=checks")).toBe(9);
+      expect(extractGitHubPrNumber("https://github.com/owner/repo/pull/10#issuecomment-1")).toBe(10);
+    });
+
+    it("returns null for non-PR GitHub URLs, non-GitHub URLs, zero, and empty/nullish inputs", () => {
+      expect(extractGitHubPrNumber("https://github.com/owner/repo/issues/42")).toBeNull();
+      expect(extractGitHubPrNumber("https://github.com/owner/repo/pulls")).toBeNull();
+      expect(extractGitHubPrNumber("https://github.com/owner/repo/pull/0")).toBeNull();
+      expect(extractGitHubPrNumber("https://github.com/owner/repo/pull/abc")).toBeNull();
+      expect(extractGitHubPrNumber("https://gitlab.com/owner/repo/pull/42")).toBeNull();
+      expect(extractGitHubPrNumber("http://github.com/owner/repo/pull/42")).toBeNull();
+      expect(extractGitHubPrNumber("")).toBeNull();
+      expect(extractGitHubPrNumber("   ")).toBeNull();
+      expect(extractGitHubPrNumber(null)).toBeNull();
+      expect(extractGitHubPrNumber(undefined)).toBeNull();
+    });
+  });
+
+  describe("resolveResearchStatusFromPrState", () => {
+    it("maps MERGED to verified_tier1 and CLOSED to discarded case-insensitively", () => {
+      expect(resolveResearchStatusFromPrState("MERGED")).toBe("verified_tier1");
+      expect(resolveResearchStatusFromPrState("  merged  ")).toBe("verified_tier1");
+      expect(resolveResearchStatusFromPrState("CLOSED")).toBe("discarded");
+      expect(resolveResearchStatusFromPrState(" closed\n")).toBe("discarded");
+    });
+
+    it("returns null for OPEN, empty, nullish, and unknown states", () => {
+      expect(resolveResearchStatusFromPrState("OPEN")).toBeNull();
+      expect(resolveResearchStatusFromPrState("open")).toBeNull();
+      expect(resolveResearchStatusFromPrState("DRAFT")).toBeNull();
+      expect(resolveResearchStatusFromPrState("")).toBeNull();
+      expect(resolveResearchStatusFromPrState("   ")).toBeNull();
+      expect(resolveResearchStatusFromPrState(null)).toBeNull();
+      expect(resolveResearchStatusFromPrState(undefined)).toBeNull();
     });
   });
 });

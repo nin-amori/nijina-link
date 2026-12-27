@@ -409,6 +409,32 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
             </label>
           </div>
 
+          {gameTagOptions.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-0.5 text-[11px] font-bold text-slate-500">
+                {lang === "ja" ? "人気ゲーム:" : "Popular:"}
+              </span>
+              {gameTagOptions.slice(0, 8).map(([tag, count]) => {
+                const active = gameTag === tag;
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => handleGameTagChange(active ? "ALL" : tag)}
+                    aria-pressed={active}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                      active
+                        ? "bg-indigo-600 text-white shadow-sm"
+                        : "border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                    }`}
+                  >
+                    {tag} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
             <div className="flex flex-wrap items-center gap-2">
               {onlyCircle && (

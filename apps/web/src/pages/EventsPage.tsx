@@ -12,6 +12,7 @@ interface EventsPageProps {
 
 export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
   const [query, setQuery] = useState("");
+  const [yearFilter, setYearFilter] = useState<string>("ALL");
   const liverMap = useMemo(
     () => new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l])),
     [snapshot.livers]
@@ -21,11 +22,23 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
     [snapshot.events]
   );
 
+  const eventYears = useMemo(() => {
+    const years = new Set<string>();
+    for (const ev of sortedEvents) {
+      const y = ev.startDate.slice(0, 4);
+      if (/^\d{4}$/.test(y)) years.add(y);
+    }
+    return [...years].sort((a, b) => b.localeCompare(a));
+  }, [sortedEvents]);
+
   const normalizedQuery = query.trim().toLowerCase();
 
   const filteredEvents = useMemo(() => {
-    if (normalizedQuery.length === 0) return sortedEvents;
     return sortedEvents.filter((ev) => {
+      if (yearFilter !== "ALL" && ev.startDate.slice(0, 4) !== yearFilter) {
+        return false;
+      }
+      if (normalizedQuery.length === 0) return true;
       const parts: string[] = [
         ev.nameJa,
         ev.nameEn,
@@ -39,7 +52,7 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
       }
       return parts.join(" ").toLowerCase().includes(normalizedQuery);
     });
-  }, [sortedEvents, liverMap, normalizedQuery]);
+  }, [sortedEvents, liverMap, normalizedQuery, yearFilter]);
 
   return (
     <div className="min-w-0 space-y-6">
@@ -124,21 +137,58 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
             </button>
           )}
         </div>
+        {eventYears.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setYearFilter("ALL")}
+              aria-pressed={yearFilter === "ALL"}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                yearFilter === "ALL"
+                  ? "bg-amber-600 text-white shadow-sm"
+                  : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700"
+              }`}
+            >
+              {lang === "ja" ? "すべて" : "All"}
+            </button>
+            {eventYears.map((y) => {
+              const active = yearFilter === y;
+              return (
+                <button
+                  key={y}
+                  type="button"
+                  onClick={() => setYearFilter(y)}
+                  aria-pressed={active}
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                    active
+                      ? "bg-amber-600 text-white shadow-sm"
+                      : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700"
+                  }`}
+                >
+                  {y}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {filteredEvents.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center">
           <p className="text-xs font-semibold text-slate-500">
             {lang === "ja"
-              ? "キーワードに一致する大型企画が見つかりませんでした。"
+              ? "条件に一致する大型企画が見つかりませんでした。"
               : "No matching events found."}
           </p>
           <button
             type="button"
-            onClick={() => setQuery("")}
+            onClick={() => {
+              setQuery("");
+              setYearFilter("ALL");
+            }}
             className="mt-3 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700 hover:bg-amber-100"
           >
-            {lang === "ja" ? "検索をクリア" : "Clear search"}
+            {lang === "ja" ? "条件をリセット" : "Reset filters"}
           </button>
         </div>
       ) : (

@@ -51,6 +51,16 @@ async function run() {
       }
     });
 
+    await assertOk("/feed.xml", (body) => {
+      if (
+        !body.includes("<feed") ||
+        !body.includes("<entry>") ||
+        !body.includes("https://nijina.link/streams/")
+      ) {
+        throw new Error("Unexpected /feed.xml payload");
+      }
+    });
+
     await assertOk("/livers/hayato-kagami", (html) => {
       if (
         !html.includes("<title>") ||

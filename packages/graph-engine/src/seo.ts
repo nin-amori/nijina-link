@@ -268,6 +268,74 @@ export function generateSitemapXml(
   return `${lines.join("\n")}\n`;
 }
 
+export function generateAtomFeedXml(snapshot: GraphSnapshot, limit = 40): string {
+  const maxEntries = Math.max(1, Math.min(limit, 100));
+  const liverById = new Map<string, Liver>();
+  for (const liver of snapshot.livers) {
+    liverById.set(liver.id, liver);
+  }
+
+  const publicStreams = snapshot.streams
+    .filter((s) => !s.isMembersOnly)
+    .slice()
+    .sort((a, b) => {
+      const cmp = b.publishedAt.localeCompare(a.publishedAt);
+      if (cmp !== 0) return cmp;
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    })
+    .slice(0, maxEntries);
+
+  const lines: string[] = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">',
+    `  <id>${DEFAULT_SITE_URL}/feed.xml</id>`,
+    "  <title>にじナ！最新公開配信フィード</title>",
+    "  <subtitle>にじさんじ非公式ナレッジグラフ＆活動データベースの最新公開配信・動画更新フィード（メンバーシップ限定は除外）</subtitle>",
+    `  <link href="${DEFAULT_SITE_URL}/feed.xml" rel="self" type="application/atom+xml"/>`,
+    `  <link href="${DEFAULT_SITE_URL}/" rel="alternate" type="text/html"/>`,
+    `  <updated>${escapeXml(snapshot.generatedAt)}</updated>`,
+  ];
+
+  for (const s of publicStreams) {
+    const streamUrl = `${DEFAULT_SITE_URL}/streams/${encodeURIComponent(s.id)}`;
+    const host = liverById.get(s.hostLiverId);
+    const hostNameJa = host?.nameJa ?? SITE_NAME;
+    const participantNames = s.participantIds
+      .map((pid) => liverById.get(pid)?.nameJa)
+      .filter((name): name is string => Boolean(name))
+      .slice(0, 5);
+
+    const summaryParts: string[] = [];
+    if (host?.nameJa) {
+      summaryParts.push(`主催: ${host.nameJa}`);
+    }
+    if (participantNames.length > 0) {
+      summaryParts.push(`出演: ${participantNames.join("・")}`);
+    }
+    const descSnippet = s.description.replace(/\s+/g, " ").trim().slice(0, 140);
+    if (descSnippet) {
+      summaryParts.push(descSnippet);
+    }
+    const summaryText = summaryParts.join(" / ") || s.title;
+
+    lines.push("  <entry>");
+    lines.push(`    <id>${escapeXml(streamUrl)}</id>`);
+    lines.push(`    <title>${escapeXml(s.title)}</title>`);
+    lines.push(`    <link href="${escapeXml(streamUrl)}" rel="alternate" type="text/html"/>`);
+    lines.push(`    <updated>${escapeXml(s.publishedAt)}</updated>`);
+    lines.push(`    <published>${escapeXml(s.publishedAt)}</published>`);
+    lines.push(`    <author><name>${escapeXml(hostNameJa)}</name></author>`);
+    if (s.gameTag) {
+      lines.push(`    <category term="${escapeXml(s.gameTag)}"/>`);
+    }
+    lines.push(`    <summary type="text">${escapeXml(summaryText)}</summary>`);
+    lines.push("  </entry>");
+  }
+
+  lines.push("</feed>");
+  return `${lines.join("\n")}\n`;
+}
+
 export function generateRobotsTxt(baseUrl = DEFAULT_SITE_URL): string {
   const base = normalizeBaseUrl(baseUrl);
   return [

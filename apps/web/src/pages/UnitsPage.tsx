@@ -33,7 +33,7 @@ function matchesEntityQuery(
 
 export function UnitsPage({ snapshot, lang, onNavigate }: UnitsPageProps) {
   const [kindFilter, setKindFilter] = useState<"ALL" | GroupKind>("ALL");
-  const [branchFilter, setBranchFilter] = useState<"ALL" | "JP" | "EN">("ALL");
+  const [branchFilter, setBranchFilter] = useState<"ALL" | "JP" | "EN" | "ex-ID" | "ex-KR">("ALL");
   const [query, setQuery] = useState("");
   const liverMap = useMemo(
     () => new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l])),
@@ -175,7 +175,7 @@ export function UnitsPage({ snapshot, lang, onNavigate }: UnitsPageProps) {
             </div>
 
             <div className="flex flex-wrap rounded-xl border border-slate-200 bg-white p-1 text-[11px] font-bold">
-              {(["ALL", "JP", "EN"] as const).map((b) => (
+              {(["ALL", "JP", "EN", "ex-ID", "ex-KR"] as const).map((b) => (
                 <button
                   key={b}
                   onClick={() => setBranchFilter(b)}
