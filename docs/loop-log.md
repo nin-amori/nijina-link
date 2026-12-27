@@ -58,9 +58,15 @@
 - `apps/web/src/App.tsx` で SPA 遷移時の `document.title`・`description`・`canonical`・`robots` を同期
 - `scripts/smoke-test.ts` に SEO 検証ゲート（`robots.txt`, `sitemap.xml`, 動的メタ, 404+`noindex`）を追加し、`docs/seo-operations.md` を整備
 
+### Loop 9（2026-12-27）— サービスロゴ・アイコン一式・Web Manifest・OGP 画像
+- オリジナル「Rainbow Constellation N」アイコン・ロゴ（`favicon.svg` / `logo-icon.svg` / `logo.svg`）および `site.webmanifest` を作成
+- ヘッドレス Chrome でラスター画像（`icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `og-image.png`）を生成し目視確認
+- 再利用コンポーネント `apps/web/src/components/BrandLogo.tsx` を新設し、`Header.tsx`・`Footer.tsx`・`index.html`（favicon / apple-touch-icon / manifest / theme-color）へ統合
+- `packages/graph-engine/src/seo.ts` の全ページにデフォルト OGP 画像（`https://nijina.link/og-image.png`）を設定し、単体テスト・スモークテストを拡充
+
 ---
 
-## 次回改善候補キュー（Loop 9 以降）
+## 次回改善候補キュー（Loop 10 以降）
 
 - [x] **UI小改善**: ヘッダー検索欄プレースホルダーを「検索...」等に短縮し、狭い画面での見切れを解消
 - [x] **UI小改善**: ライバー詳細ページ（`LiverDetailPage.tsx`）の「マイ推しに登録」「この人の情報を提供」ボタンに `whitespace-nowrap` を付与

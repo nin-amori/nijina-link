@@ -25,6 +25,21 @@ async function run() {
       }
     });
 
+    await assertOk("/favicon.svg", (body) => {
+      if (!body.includes("<svg")) {
+        throw new Error("Unexpected /favicon.svg payload");
+      }
+    });
+
+    await assertOk("/icon-192.png");
+    await assertOk("/og-image.png");
+
+    await assertOk("/site.webmanifest", (body) => {
+      if (!body.includes("にじナ！")) {
+        throw new Error("Unexpected /site.webmanifest payload");
+      }
+    });
+
     await assertOk("/sitemap.xml", (body) => {
       if (
         !body.includes("<urlset") ||

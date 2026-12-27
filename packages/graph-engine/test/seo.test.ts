@@ -78,6 +78,7 @@ describe("seo & sitemap engine", () => {
     const home = buildPageSeoMeta(snapshot, "/");
     expect(home.status).toBe(200);
     expect(home.canonicalUrl).toBe("https://nijina.link/");
+    expect(home.ogImage).toBe("https://nijina.link/og-image.png");
     expect(home.jsonLd.some((x) => x["@type"] === "WebSite")).toBe(true);
 
     const liver = buildPageSeoMeta(snapshot, "/livers/hayato-kagami");
@@ -122,5 +123,10 @@ describe("seo & sitemap engine", () => {
     expect(injected).toContain("加賀美ハヤト");
     expect(injected).toContain('<link rel="canonical" href="https://nijina.link/livers/hayato-kagami" />');
     expect(injected).toContain('<script type="application/ld+json">');
+
+    const homeMeta = buildPageSeoMeta(snapshot, "/");
+    const homeInjected = injectSeoIntoHtml(baseHtml, homeMeta);
+    expect(homeInjected).toContain('<meta property="og:image" content="https://nijina.link/og-image.png" />');
+    expect(homeInjected).toContain('<meta name="twitter:card" content="summary_large_image" />');
   });
 });

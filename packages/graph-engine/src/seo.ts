@@ -235,6 +235,7 @@ export function buildPageSeoMeta(
 ): PageSeoMeta {
   const base = normalizeBaseUrl(baseUrl);
   const path = normalizePath(pathname);
+  const defaultOgImage = `${base}/og-image.png`;
 
   const defaultDesc =
     "にじさんじの「今」と「つながり」が見える非公式ナレッジグラフ＆活動データベース（JP・EN・卒業ライバー対応）。ANYCOLOR株式会社公式とは無関係です。";
@@ -246,6 +247,7 @@ export function buildPageSeoMeta(
       description: defaultDesc,
       canonicalUrl: `${base}/`,
       ogType: "website",
+      ogImage: defaultOgImage,
       robots: "index, follow",
       jsonLd: [
         {
@@ -276,6 +278,7 @@ export function buildPageSeoMeta(
       description,
       canonicalUrl: url,
       ogType: "website",
+      ogImage: defaultOgImage,
       robots: "index, follow",
       jsonLd: [
         {
@@ -304,6 +307,7 @@ export function buildPageSeoMeta(
       description,
       canonicalUrl: url,
       ogType: "website",
+      ogImage: defaultOgImage,
       robots: "index, follow",
       jsonLd: [
         {
@@ -332,6 +336,7 @@ export function buildPageSeoMeta(
       description,
       canonicalUrl: url,
       ogType: "website",
+      ogImage: defaultOgImage,
       robots: "index, follow",
       jsonLd: [
         {
@@ -394,7 +399,7 @@ export function buildPageSeoMeta(
       description,
       canonicalUrl: url,
       ogType: "profile",
-      ...(liver.avatarUrl ? { ogImage: liver.avatarUrl } : {}),
+      ogImage: liver.avatarUrl ?? defaultOgImage,
       robots: "index, follow",
       jsonLd: [
         personLd,
@@ -446,7 +451,7 @@ export function buildPageSeoMeta(
       description,
       canonicalUrl: url,
       ogType: "article",
-      ...(orderedA.avatarUrl ? { ogImage: orderedA.avatarUrl } : orderedB.avatarUrl ? { ogImage: orderedB.avatarUrl } : {}),
+      ogImage: orderedA.avatarUrl ?? orderedB.avatarUrl ?? defaultOgImage,
       robots: "index, follow",
       jsonLd: [
         {

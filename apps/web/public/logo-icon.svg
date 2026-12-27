@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="にじナ！ アイコン">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="52%" stop-color="#1E1B4B" />
+      <stop offset="100%" stop-color="#312E81" />
+    </linearGradient>
+    <radialGradient id="glowTL" cx="22%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowBR" cx="80%" cy="78%" r="58%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#A5B4FC" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#F9A8D4" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="rainbowArc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="28%" stop-color="#818CF8" />
+      <stop offset="55%" stop-color="#EC4899" />
+      <stop offset="80%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="nStroke" x1="15%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="34%" stop-color="#818CF8" />
+      <stop offset="62%" stop-color="#EC4899" />
+      <stop offset="85%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="sparkle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FDE68A" />
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="squircle">
+      <rect x="0" y="0" width="512" height="512" rx="116" ry="116" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect x="0" y="0" width="512" height="512" fill="url(#bg)" />
+    <rect x="0" y="0" width="512" height="512" fill="url(#glowTL)" />
+    <rect x="0" y="0" width="512" height="512" fill="url(#glowBR)" />
+
+    <g stroke="#94A3B8" stroke-opacity="0.16" stroke-width="3" fill="none">
+      <line x1="88" y1="268" x2="152" y2="168" />
+      <line x1="88" y1="268" x2="152" y2="366" />
+      <line x1="424" y1="258" x2="356" y2="168" />
+      <line x1="424" y1="258" x2="356" y2="366" />
+      <circle cx="88" cy="268" r="7" fill="#38BDF8" fill-opacity="0.35" stroke="none" />
+      <circle cx="424" cy="258" r="7" fill="#10B981" fill-opacity="0.35" stroke="none" />
+    </g>
+
+    <path
+      d="M 88 214 Q 256 62 424 214"
+      fill="none"
+      stroke="url(#rainbowArc)"
+      stroke-width="14"
+      stroke-linecap="round"
+      opacity="0.48"
+    />
+    <path
+      d="M 118 228 Q 256 106 394 228"
+      fill="none"
+      stroke="url(#rainbowArc)"
+      stroke-width="5"
+      stroke-linecap="round"
+      opacity="0.26"
+    />
+
+    <path
+      d="M 152 366 L 152 168 L 356 366 L 356 168"
+      fill="none"
+      stroke="url(#nStroke)"
+      stroke-width="56"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0.22"
+      filter="url(#softGlow)"
+    />
+
+    <path
+      d="M 152 366 L 152 168 L 356 366 L 356 168"
+      fill="none"
+      stroke="url(#nStroke)"
+      stroke-width="46"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <path
+      d="M 152 366 L 152 168 L 356 366 L 356 168"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-opacity="0.22"
+      stroke-width="10"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <circle cx="152" cy="366" r="38" fill="#0F172A" />
+    <circle cx="152" cy="366" r="31" fill="#38BDF8" />
+    <circle cx="152" cy="366" r="14" fill="#FFFFFF" />
+
+    <circle cx="152" cy="168" r="38" fill="#0F172A" />
+    <circle cx="152" cy="168" r="31" fill="#818CF8" />
+    <circle cx="152" cy="168" r="14" fill="#FFFFFF" />
+
+    <circle cx="356" cy="366" r="38" fill="#0F172A" />
+    <circle cx="356" cy="366" r="31" fill="#EC4899" />
+    <circle cx="356" cy="366" r="14" fill="#FFFFFF" />
+
+    <circle cx="356" cy="168" r="40" fill="#0F172A" />
+    <circle cx="356" cy="168" r="33" fill="url(#rainbowArc)" />
+    <circle cx="356" cy="168" r="15" fill="#FFFFFF" />
+
+    <path
+      d="M 416 74 Q 419 102 446 105 Q 419 108 416 136 Q 413 108 386 105 Q 413 102 416 74 Z"
+      fill="url(#sparkle)"
+      filter="url(#softGlow)"
+    />
+    <circle cx="102" cy="126" r="8" fill="#FDE68A" opacity="0.9" />
+
+    <rect
+      x="6"
+      y="6"
+      width="500"
+      height="500"
+      rx="110"
+      ry="110"
+      fill="none"
+      stroke="url(#rim)"
+      stroke-width="6"
+    />
+  </g>
+</svg>

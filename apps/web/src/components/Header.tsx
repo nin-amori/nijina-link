@@ -3,6 +3,7 @@ import { Calendar, Globe, Heart, Home, Network, Plus, Search, Users } from "luci
 import type { Liver } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
+import { BrandLogo } from "./BrandLogo";
 
 interface HeaderProps {
   currentPath: string;
@@ -63,24 +64,10 @@ export function Header({
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <button
           onClick={() => onNavigate("/")}
-          className="flex shrink-0 items-center gap-2.5 text-left transition hover:opacity-85"
+          className="flex shrink-0 items-center transition hover:opacity-85"
+          aria-label="にじナ！ ホーム"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-pink-500 text-sm font-black text-white shadow-sm">
-            虹
-          </span>
-          <div className="whitespace-nowrap">
-            <div className="flex items-center gap-1.5">
-              <span className="text-lg font-extrabold tracking-tight text-slate-900">
-                にじナ！
-              </span>
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">
-                UNOFFICIAL
-              </span>
-            </div>
-            <p className="hidden text-[11px] font-medium text-slate-500 sm:block">
-              nijina.link — {lang === "ja" ? "つながりが見える活動DB" : "Knowledge Graph Hub"}
-            </p>
-          </div>
+          <BrandLogo lang={lang} />
         </button>
 
         <nav className="hidden shrink-0 items-center gap-1 lg:flex">

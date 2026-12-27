@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { GraphSnapshot } from "@nijina/schema";
+import { BrandIcon } from "./BrandLogo";
 
 interface FooterProps {
   snapshot: GraphSnapshot;
@@ -38,9 +39,12 @@ export function Footer({ snapshot }: FooterProps) {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
           <div className="space-y-2">
-            <p className="text-sm font-bold text-slate-800">
-              にじナ！（nijina.link）— にじさんじ非公式ナレッジグラフ＆活動データベース
-            </p>
+            <div className="flex items-center gap-2">
+              <BrandIcon className="h-6 w-6 shrink-0" />
+              <p className="text-sm font-bold text-slate-800">
+                にじナ！（nijina.link）— にじさんじ非公式ナレッジグラフ＆活動データベース
+              </p>
+            </div>
             <p className="max-w-3xl text-xs leading-relaxed text-slate-500">
               当サイトは個人が運営する<strong>非公式ファンサイト</strong>であり、ANYCOLOR株式会社およびにじさんじ公式、
               ならびに公式TCG『NIJISANJI 7 Colors Card Game（通称：にじなな）』とは一切関係ありません。
