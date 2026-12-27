@@ -67,27 +67,42 @@ function inferGameTag(title: string): string | undefined {
   return undefined;
 }
 
+async function sleep(ms: number) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
 async function fetchChannelFeed(liver: Liver): Promise<{ liverId: string; entries: RssEntry[]; error?: string }> {
   const url = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(
     liver.youtubeChannelId
   )}`;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-  try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: { "User-Agent": "nijina-link-bot/0.1 (+https://nijina.link)" },
-    });
-    if (!res.ok) {
-      return { liverId: liver.id, entries: [], error: `HTTP ${res.status}` };
+  const backoffs = [0, 800, 1800];
+  let lastError = "unknown";
+
+  for (let attempt = 0; attempt < backoffs.length; attempt++) {
+    if (backoffs[attempt] > 0) await sleep(backoffs[attempt]);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const res = await fetch(url, {
+        signal: controller.signal,
+        headers: { "User-Agent": "nijina-link-bot/0.2 (+https://nijina.link)" },
+      });
+      if (res.ok) {
+        const xml = await res.text();
+        await sleep(250);
+        return { liverId: liver.id, entries: parseRssFeed(xml) };
+      }
+      lastError = `HTTP ${res.status}`;
+      if (res.status !== 503 && res.status !== 429) {
+        break;
+      }
+    } catch (err) {
+      lastError = (err as Error).message;
+    } finally {
+      clearTimeout(timeout);
     }
-    const xml = await res.text();
-    return { liverId: liver.id, entries: parseRssFeed(xml) };
-  } catch (err) {
-    return { liverId: liver.id, entries: [], error: (err as Error).message };
-  } finally {
-    clearTimeout(timeout);
   }
+  return { liverId: liver.id, entries: [], error: lastError };
 }
 
 async function runWithConcurrency<T, R>(
@@ -120,7 +135,7 @@ async function main() {
       .map((s) => s.youtubeVideoId)
   );
 
-  const feedResults = await runWithConcurrency(activeLivers, 5, fetchChannelFeed);
+  const feedResults = await runWithConcurrency(activeLivers, 2, fetchChannelFeed);
   const failed: Array<{ liverId: string; channelId: string; error: string }> = [];
   const collected: Stream[] = [];
   const seen = new Set<string>(existingVideoIds);

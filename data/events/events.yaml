@@ -4,7 +4,7 @@
   nameEn: "Nijisanji Koshien 2026"
   startDate: "2026-08-10"
   endDate: "2026-08-12"
-  participantIds: ["kenmochi-toya", "kuzuha", "kanae", "hayato-kagami", "kizuku-yashiro", "lize-helesta", "sara-hoshikawa", "elira-pendora"]
+  participantIds: ["kenmochi-toya", "kuzuha", "kanae", "hayato-kagami", "kizuku-yashiro", "lize-helesta", "sara-hoshikawa", "elira-pendora", "saku-sasaki", "yuika-shiina", "ibrahim", "fuyuki-hakase", "rena-yorumi"]
   colorHex: "#F97316"
   descriptionJa: "毎年夏を熱狂させるパワプロ大型箱企画。監督と選手たちによるドラマが多数生まれる。"
   descriptionEn: "Annual flagship summer baseball tournament connecting livers across waves and branches."
@@ -15,7 +15,7 @@
   nameEn: "NijiGTA 2026"
   startDate: "2026-06-15"
   endDate: "2026-06-24"
-  participantIds: ["kanae", "kuzuha", "sara-hoshikawa", "minato-fuwa", "shu-yamino", "luca-kaneshiro", "hana-macchia", "petra-gurin"]
+  participantIds: ["kanae", "kuzuha", "sara-hoshikawa", "minato-fuwa", "shu-yamino", "luca-kaneshiro", "hana-macchia", "petra-gurin", "lauren-iroas", "ibrahim", "kanato-fura", "hibari-watarai", "vox-akuma", "finana-ryugu"]
   colorHex: "#06B6D4"
   descriptionJa: "JP・EN・元IDが同じ街に集結し、無数の初コラボや名場面を生み出した大型サーバー企画。"
   descriptionEn: "Massive cross-branch server event sparking dozens of first-time JP×EN collaborations."

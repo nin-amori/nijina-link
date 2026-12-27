@@ -88,7 +88,7 @@
   nameEn: "LazuLight"
   kind: "wave"
   branch: "EN"
-  memberIds: ["elira-pendora", "pomu-rainpuff"]
+  memberIds: ["elira-pendora", "pomu-rainpuff", "finana-ryugu"]
   formedDate: "2021-05-16"
   colorHex: "#38BDF8"
   descriptionJa: "NIJISANJI EN 1期生ユニット。"
@@ -100,7 +100,7 @@
   nameEn: "OBSYDIA"
   kind: "wave"
   branch: "EN"
-  memberIds: ["selen-tatsuki", "petra-gurin"]
+  memberIds: ["selen-tatsuki", "petra-gurin", "rosemi-lovelock"]
   formedDate: "2021-07-18"
   colorHex: "#A855F7"
   descriptionJa: "NIJISANJI EN 2期生ユニット。"
@@ -112,8 +112,56 @@
   nameEn: "Luxiem"
   kind: "wave"
   branch: "EN"
-  memberIds: ["shu-yamino", "luca-kaneshiro"]
+  memberIds: ["shu-yamino", "luca-kaneshiro", "vox-akuma", "ike-eveland"]
   formedDate: "2021-12-20"
   colorHex: "#F59E0B"
   descriptionJa: "NIJISANJI EN 4期生ユニット。世界規模でJP・ENの架け橋に。"
   descriptionEn: "NIJISANJI EN 4th wave sparking global JP×EN community connections."
+
+- id: "smc-gumi"
+  slug: "smc-gumi"
+  nameJa: "SMC組"
+  nameEn: "SMC-gumi"
+  kind: "official_unit"
+  branch: "JP"
+  memberIds: ["hayato-kagami", "fuyuki-hakase", "rena-yorumi"]
+  formedDate: "2019-07-03"
+  colorHex: "#38BDF8"
+  descriptionJa: "加賀美ハヤト・葉加瀬冬雪・夜見れなの同期トリオ。社長・科学者・マジシャン。"
+  descriptionEn: "Iconic 2019 sync trio of Kagami, Hakase, and Yorumi."
+
+- id: "valz"
+  slug: "valz"
+  nameJa: "VΔLZ"
+  nameEn: "VALZ"
+  kind: "official_unit"
+  branch: "JP"
+  memberIds: ["haru-kaida", "tojiro-genzuki", "kei-nagao"]
+  formedDate: "2020-04-02"
+  colorHex: "#06B6D4"
+  descriptionJa: "甲斐田晴・弦月藤士郎・長尾景による桜魔の皇都トリオ。音楽とエンタメで大人気。"
+  descriptionEn: "Trio from the imperial capital of Ouma known for music and variety shows."
+
+- id: "voltaction"
+  slug: "voltaction"
+  nameJa: "VOLTACTION"
+  nameEn: "VOLTACTION"
+  kind: "official_unit"
+  branch: "JP"
+  memberIds: ["kanato-fura", "hibari-watarai", "akira-shikinagi", "seraph-dazzlegarden"]
+  formedDate: "2022-07-13"
+  colorHex: "#E11D48"
+  descriptionJa: "風楽奏斗・渡会雲雀・四季凪アキラ・セラフ・ダズルガーデンのダンスボーカルユニット。"
+  descriptionEn: "Dynamic 4-member dance & vocal unit of Kanato, Hibari, Akira, and Seraph."
+
+- id: "sakuyui"
+  slug: "sakuyui"
+  nameJa: "さくゆい"
+  nameEn: "Sakuyui"
+  kind: "unofficial_combo"
+  branch: "JP"
+  memberIds: ["saku-sasaki", "yuika-shiina"]
+  formedDate: "2018-07-30"
+  colorHex: "#F472B6"
+  descriptionJa: "笹木咲と椎名唯華による元ゲーマーズの鉄板親友コンビ。"
+  descriptionEn: "Beloved chaotic best-friend duo of Saku Sasaki and Yuika Shiina."
