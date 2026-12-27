@@ -5,6 +5,10 @@ on:
     - cron: "0 18 * * *" # 03:00 JST daily
   workflow_dispatch:
 
+concurrency:
+  group: nijina-production-deploy
+  cancel-in-progress: false
+
 jobs:
   sync-graph:
     runs-on: ubuntu-latest
@@ -37,38 +41,10 @@ jobs:
           pnpm run data:build
           pnpm run test
 
-      - name: Shrink Guard (block publish if stream count drops >10% vs live)
+      - name: Shrink Guard (block publish if stream or liver count drops unexpectedly)
         env:
           PRODUCTION_URL: ${{ vars.PRODUCTION_URL || 'https://nijina.link' }}
-        run: |
-          node -e '
-            const fs = require("fs");
-            const snap = JSON.parse(fs.readFileSync("apps/web/public/data/snapshot.json", "utf8"));
-            const newStreams = snap.stats.totalStreams;
-            const newLivers = snap.stats.totalLivers;
-            if (newLivers < 20 || newStreams < 20) {
-              console.error(`Shrink Guard FAIL: livers=${newLivers}, streams=${newStreams}`);
-              process.exit(1);
-            }
-            (async () => {
-              try {
-                const res = await fetch(`${process.env.PRODUCTION_URL}/api/health`);
-                if (res.ok) {
-                  const health = await res.json();
-                  const liveStreams = Number(health?.stats?.totalStreams ?? 0);
-                  const minAllowed = Math.floor(liveStreams * 0.9);
-                  console.log(`Shrink Guard check: liveStreams=${liveStreams}, newStreams=${newStreams}, minAllowed=${minAllowed}`);
-                  if (liveStreams >= 20 && newStreams < minAllowed) {
-                    console.error(`Shrink Guard BLOCKED publish: new=${newStreams} < 90% of live=${liveStreams}`);
-                    process.exit(1);
-                  }
-                }
-              } catch (err) {
-                console.warn("Could not reach live /api/health; relying on absolute minimum.", err);
-              }
-              console.log("Shrink Guard PASS");
-            })();
-          '
+        run: pnpm run data:shrink-guard
 
       - name: Publish snapshot to R2 & atomically flip KV pointer
         env:
@@ -79,7 +55,7 @@ jobs:
         run: |
           if [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ] && [ -n "${R2_BUCKET:-}" ] && [ -n "${KV_NAMESPACE_ID:-}" ]; then
             cd apps/web
-            KEY="snapshots/snapshot-${{ github.sha }}.json"
+            KEY="snapshots/snapshot-${{ github.sha }}-${{ github.run_id }}.json"
             npx wrangler r2 object put "$R2_BUCKET/$KEY" --file public/data/snapshot.json --content-type application/json --remote
             npx wrangler kv key put --namespace-id "$KV_NAMESPACE_ID" "active_snapshot_key" "$KEY" --remote
             echo "Switched active_snapshot_key -> $KEY"

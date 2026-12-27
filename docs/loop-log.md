@@ -116,6 +116,12 @@
 - **Track C（グラフ深化）**: `GraphPage.tsx` にユニット／企画フォーカス選択（`groupOrEventFocus`）と最短経路ファインダーの `<ShareButtons />` シェアカード・未接続フォールバックを追加
 - **Loop 16 本番 UI 監査修正**: `index.css` に `@source "../../../packages/graph-engine/src/qualifiers.ts";` を追加し `中` 規模バッジ（`bg-slate-600`）の可視性を修正、`HomePage.tsx` / `KnowledgeGraphCanvas.tsx` でモバイル（390px）ヒーロー右端クリップと凡例ラベル重なりを修正、`Footer.tsx` のタブレット幅折り返しを `lg:` に改善
 
+### Loop 18（2026-12-27）— 運用フロー改善 #1: Loop A/B 完全連動・排他制御・スナップショット原子的ロールバック
+- 共通シュリンクガードスクリプト `scripts/shrink-guard.ts`（`pnpm run data:shrink-guard`）を新設し、配信数（90%未満）・ライバー数（95%未満）の急減を Loop A / Loop B 双方で自動ブロック
+- Loop A（`loop-data-sync.yml`）と Loop B（`release-prod.yml`）に共通の `concurrency: nijina-production-deploy` を設定し、R2/KV/デプロイ競合を防止
+- R2 スナップショットキーに `run_id` を付与（`snapshots/snapshot-<sha>-<run_id>.json`）し、日次同期・再実行で過去世代が上書きされないよう改善
+- Loop B（`release-prod.yml`）単体で「D1新着配信マージ → ビルド → シュリンクガード → マスタ変更時のみ D1 シード（`data/livers/` または `data/groups/` 差分検知）→ R2 先行アップロード → Worker カナリア/100% 切替 → KV ポインタ切替 → 本番スモーク」まで一貫実行し、失敗時は Worker と KV ポインタを同時ロールバック
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

@@ -10,6 +10,7 @@
     "data:sync-d1": "tsx scripts/sync-from-d1.ts",
     "data:sync-rss": "tsx scripts/sync-youtube-rss.ts",
     "data:build": "tsx scripts/build-graph-snapshot.ts",
+    "data:shrink-guard": "tsx scripts/shrink-guard.ts",
     "d1:seed-sql": "tsx scripts/generate-d1-seed.ts",
     "dev": "pnpm run data:build && pnpm --filter @nijina/web dev",
     "build": "pnpm run data:build && pnpm --filter @nijina/schema build && pnpm --filter @nijina/graph-engine build && pnpm --filter @nijina/web build && pnpm --filter @nijina/poller build",
