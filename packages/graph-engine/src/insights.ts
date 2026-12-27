@@ -12,6 +12,24 @@ function isLeapYear(year: number): boolean {
   return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
 
+/** Generate a deterministic, collision-free ASCII insight ID for any game/topic tag. */
+export function toTopicInsightId(topic: string): string {
+  const asciiSlug = topic
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  if (/^[a-z0-9\s._-]+$/i.test(topic) && asciiSlug.length > 0) {
+    return `ins-topic-${asciiSlug}`;
+  }
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < topic.length; i++) {
+    hash ^= topic.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  const hex = (hash >>> 0).toString(16).padStart(8, "0");
+  return asciiSlug.length > 0 ? `ins-topic-${asciiSlug}-${hex}` : `ins-topic-${hex}`;
+}
+
 function nextOccurrenceDays(mmdd: string, referenceDate: string): number | null {
   const refMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(referenceDate);
   const bdayMatch = /^(\d{2})-(\d{2})$/.exec(mmdd);
@@ -139,7 +157,7 @@ export function generateInsights(
 
   for (const [topic, liverSet] of topTopics) {
     insights.push({
-      id: `ins-topic-${topic.toLowerCase().replace(/[^a-z0-9]/g, "-")}`,
+      id: toTopicInsightId(topic),
       kind: "trending_topic",
       titleJa: `話題のハブ：${topic}`,
       titleEn: `Trending Hub: ${topic}`,

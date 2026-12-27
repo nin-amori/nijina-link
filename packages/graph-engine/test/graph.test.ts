@@ -7,7 +7,7 @@ import {
   getOshiCircle,
   getPairSummary,
 } from "../src/graph-builder.js";
-import { generateInsights } from "../src/insights.js";
+import { generateInsights, toTopicInsightId } from "../src/insights.js";
 import { loadMasterDataset } from "../src/loader.js";
 
 const dataDir = resolve(import.meta.dirname, "../../../data");
@@ -167,5 +167,92 @@ describe("knowledge graph builder & insights", () => {
     expect(insights[0]!.titleEn).toContain("Happy Birthday Leap Liver!");
     expect(insights[0]!.titleJa).not.toContain("NaN");
     expect(insights[0]!.titleEn).not.toContain("NaN");
+  });
+
+  it("generates distinct, collision-free trending_topic IDs for non-ASCII game tags", () => {
+    expect(toTopicInsightId("Mario Kart")).toBe("ins-topic-mario-kart");
+    const pokemonId = toTopicInsightId("ポケモン");
+    const pawapuroId = toTopicInsightId("パワプロ");
+    const smashId = toTopicInsightId("スマブラ");
+    expect(pokemonId).toMatch(/^ins-topic-[0-9a-f]{8}$/);
+    expect(new Set([pokemonId, pawapuroId, smashId]).size).toBe(3);
+
+    const fixture: MasterDataset = {
+      livers: [
+        {
+          id: "liver-a",
+          slug: "liver-a",
+          nameJa: "ライバーA",
+          nameEn: "Liver A",
+          aliases: [],
+          branch: "JP",
+          status: "active",
+          debutDate: "2024-01-01",
+          birthday: "01-01",
+          colorHex: "#38BDF8",
+          oshiMark: "🌟",
+          youtubeChannelId: "UCtest000000000000000011",
+          unitIds: [],
+          summaryJa: "",
+          summaryEn: "",
+        },
+        {
+          id: "liver-b",
+          slug: "liver-b",
+          nameJa: "ライバーB",
+          nameEn: "Liver B",
+          aliases: [],
+          branch: "JP",
+          status: "active",
+          debutDate: "2024-01-01",
+          birthday: "02-02",
+          colorHex: "#EC4899",
+          oshiMark: "🎀",
+          youtubeChannelId: "UCtest000000000000000012",
+          unitIds: [],
+          summaryJa: "",
+          summaryEn: "",
+        },
+      ],
+      groups: [],
+      events: [],
+      streams: [
+        {
+          id: "st-1",
+          youtubeVideoId: "test0000001",
+          title: "ポケモンコラボ",
+          description: "",
+          hostLiverId: "liver-a",
+          participantIds: ["liver-a", "liver-b"],
+          publishedAt: "2026-12-20T12:00:00Z",
+          status: "archive",
+          streamType: "collab",
+          gameTag: "ポケモン",
+          isMembersOnly: false,
+          addedVia: "auto_sync",
+        },
+        {
+          id: "st-2",
+          youtubeVideoId: "test0000002",
+          title: "パワプロ大会",
+          description: "",
+          hostLiverId: "liver-b",
+          participantIds: ["liver-a", "liver-b"],
+          publishedAt: "2026-12-21T12:00:00Z",
+          status: "archive",
+          streamType: "collab",
+          gameTag: "パワプロ",
+          isMembersOnly: false,
+          addedVia: "auto_sync",
+        },
+      ],
+      relations: [],
+    };
+
+    const topicInsights = generateInsights(fixture, [], "2026-12-27").filter(
+      (i) => i.kind === "trending_topic"
+    );
+    expect(topicInsights).toHaveLength(2);
+    expect(new Set(topicInsights.map((i) => i.id)).size).toBe(2);
   });
 });

@@ -222,6 +222,15 @@
   - `packages/graph-engine/src/insights.ts` の `ins-topic-...` ID 生成で日本語ゲームタグ（例: `雀魂`, `パワプロ`）が `ins-topic---` に衝突しないようエンコード改善
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` に未分類タイトル頻出ゲーム（`DELTARUNE`, `バイオハザード`, `あつまれどうぶつの森`, `逆転裁判` 等）を追加
 
+### Loop 35（2026-12-28）— 日次自律ループ: トレンドトピックインサイト ID 衝突修正
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `2,963` 件・公開配信 `2,854` 件 / `8,585` エッジ / Loop C審査 `29` 件: 承認12・却下12・保留5）、オープン PR 0件・未解決 Issue 0件・直近 Loop B（`52132108384`）含む直近5 run すべて Green。`snapshot.json` 上で `ポケモン` の `trending_topic` ID が `ins-topic-----` となり、`パワプロ`・`スマブラ` 等の同文字数日本語ゲームタグと衝突する不具合を確認
+- **不具合修正（`packages/graph-engine/src/insights.ts`）**:
+  - `toTopicInsightId` を新設し、ASCII のみのトピックは従来形式（例: `ins-topic-mario-kart`）を維持しつつ、非 ASCII 文字や記号を含むトピックは FNV-1a 32bit ハッシュを用いて衝突しない一意な ASCII ID（例: `ポケモン` → `ins-topic-d0bf40f8`）を生成するよう改善
+  - `packages/graph-engine/test/graph.test.ts` に単体テスト（`toTopicInsightId` および `generateInsights` の非衝突検証）を追加（`vitest` **7/7 files 78/78 PASS**、`pnpm run typecheck` / `pnpm run build` 全パス）
+- **次回候補**:
+  - `HomePage.tsx` の「収録ライバー」見出しに `ex-KR` を明記（現状 `JP / EN / ex-ID / 卒業アーカイブ` 表記）
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` に未分類タイトル頻出ゲーム（`DELTARUNE`, `バイオハザード`, `あつまれどうぶつの森`, `逆転裁判` 等）を追加
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
