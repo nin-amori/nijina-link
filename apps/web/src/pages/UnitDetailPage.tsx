@@ -5,6 +5,7 @@ import { displayName, type Lang } from "../lib/api";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { StreamCard } from "../components/StreamCard";
+import { ShareButtons } from "../components/ShareButtons";
 
 interface UnitDetailPageProps {
   snapshot: GraphSnapshot;
@@ -75,15 +76,21 @@ export function UnitDetailPage({
           ? "コンビ・非公式"
           : "Combo / Unofficial";
 
+  const unitUrl = `https://nijina.link/units/${encodeURIComponent(group.slug)}`;
+  const unitShareText = `${group.nameJa}（${members.length}名・ユニット内コラボ${unitCollabStreams.length}件）の関係性グラフ | にじナ！`;
+
   return (
     <div className="space-y-6">
-      <button
-        onClick={() => onNavigate("/units")}
-        className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        {lang === "ja" ? "ユニット一覧に戻る" : "Back to Units"}
-      </button>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          onClick={() => onNavigate("/units")}
+          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          {lang === "ja" ? "ユニット一覧に戻る" : "Back to Units"}
+        </button>
+        <ShareButtons url={unitUrl} text={unitShareText} lang={lang} />
+      </div>
 
       {/* Header Card */}
       <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">

@@ -1,11 +1,12 @@
-import { ArrowRight, Flame, Heart, Network, Radio, Sparkles } from "lucide-react";
-import type { GraphSnapshot, Liver } from "@nijina/schema";
+import { ArrowRight, Compass, Film, Flame, Heart, Network, Radio, Sparkles } from "lucide-react";
+import type { GraphEdge, GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { useState } from "react";
 import { displayName, type Lang } from "../lib/api";
 import { StreamCard } from "../components/StreamCard";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
+import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
 
 interface HomePageProps {
   snapshot: GraphSnapshot;
@@ -34,6 +35,39 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
   const otherInsights = snapshot.insights.filter(
     (i) => i.kind !== "first_collab" && i.kind !== "long_time_reunion"
   );
+
+  // Oshi Discovery: non-oshi livers most strongly connected to user's oshiIds
+  const oshiSet = new Set(oshiIds);
+  const recMap = new Map<
+    string,
+    { liver: Liver; viaOshi: Liver; edge: GraphEdge; score: number }
+  >();
+  for (const edge of snapshot.edges) {
+    const srcOshi = oshiSet.has(edge.source);
+    const tgtOshi = oshiSet.has(edge.target);
+    if (srcOshi === tgtOshi) continue;
+    const oshiId = srcOshi ? edge.source : edge.target;
+    const recId = srcOshi ? edge.target : edge.source;
+    const recLiver = liverMap.get(recId);
+    const viaOshi = liverMap.get(oshiId);
+    if (!recLiver || !viaOshi) continue;
+    const curatedBonus = (edge.qualifiers ?? []).filter((q) => !q.autoDerived).length * 2.5;
+    const score = edge.weight + curatedBonus;
+    const prev = recMap.get(recId);
+    if (!prev || score > prev.score) {
+      recMap.set(recId, { liver: recLiver, viaOshi, edge, score });
+    }
+  }
+  const oshiRecommendations = Array.from(recMap.values())
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6);
+
+  // Latest real YouTube public archive streams
+  const latestArchives = snapshot.streams
+    .filter((s) => s.status === "archive" && /^[A-Za-z0-9_-]{11}$/.test(s.youtubeVideoId))
+    .slice()
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, 6);
 
   return (
     <div className="space-y-10">
@@ -187,6 +221,120 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
           </div>
         )}
       </section>
+
+      {/* Oshi Discovery Recommendations */}
+      {oshiRecommendations.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Compass className="h-5 w-5 text-indigo-500" />
+              <h2 className="text-xl font-extrabold text-slate-900">
+                {lang === "ja" ? "マイ推しからのおすすめ発見" : "Discover From Your Oshi"}
+              </h2>
+            </div>
+            <button
+              onClick={() => onNavigate("/graph")}
+              className="text-xs font-bold text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "グラフで全体を見る →" : "Explore graph →"}
+            </button>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {oshiRecommendations.map(({ liver, viaOshi, edge }) => (
+              <div
+                key={liver.id}
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-200 hover:shadow-md"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-3">
+                    <LiverAvatar
+                      name={displayName(liver, lang)}
+                      avatarUrl={liver.avatarUrl}
+                      colorHex={liver.colorHex}
+                      oshiMark={liver.oshiMark}
+                      size="md"
+                      graduated={liver.status === "graduated"}
+                    />
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="truncate text-sm font-extrabold text-slate-900">
+                          {displayName(liver, lang)}
+                        </span>
+                        <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-600">
+                          {liver.branch}
+                        </span>
+                      </div>
+                      <p className="truncate text-[11px] font-medium text-pink-600">
+                        {lang === "ja"
+                          ? `${displayName(viaOshi, lang)} とつながり`
+                          : `Connected via ${displayName(viaOshi, lang)}`}
+                      </p>
+                    </div>
+                  </div>
+
+                  {(edge.qualifiers ?? []).length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                      {edge.qualifiers.slice(0, 2).map((q) => (
+                        <RelationQualifierBadge key={q.id} qualifier={q} lang={lang} compact />
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2 border-t border-slate-100 pt-2.5 text-[11px] font-bold">
+                  <button
+                    onClick={() => onNavigate(`/livers/${liver.slug}`)}
+                    className="flex-1 rounded-lg border border-slate-200 bg-slate-50 py-1.5 text-slate-700 transition hover:bg-slate-100"
+                  >
+                    {lang === "ja" ? "プロフィール" : "Profile"}
+                  </button>
+                  <button
+                    onClick={() => onNavigate(`/pairs/${viaOshi.slug}/${liver.slug}`)}
+                    className="flex-1 rounded-lg bg-indigo-50 py-1.5 text-indigo-700 transition hover:bg-indigo-100"
+                  >
+                    {lang === "ja" ? "ペア年表 →" : "Pair →"}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Latest Public Video Archives */}
+      {latestArchives.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Film className="h-5 w-5 text-sky-500" />
+              <h2 className="text-xl font-extrabold text-slate-900">
+                {lang === "ja" ? "最新の公開配信・動画アーカイブ" : "Latest Public Archives"}
+              </h2>
+            </div>
+            <button
+              onClick={() => onNavigate("/schedule")}
+              className="text-xs font-bold text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "スケジュール・一覧へ →" : "View schedule →"}
+            </button>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {latestArchives.map((stream) => (
+              <StreamCard
+                key={stream.id}
+                stream={stream}
+                liverMap={liverMap}
+                lang={lang}
+                inOshiCircle={stream.participantIds.some((id) => oshiCircle.has(id))}
+                onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
+                onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
+                onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Relationship Insights */}
       <section className="space-y-4">

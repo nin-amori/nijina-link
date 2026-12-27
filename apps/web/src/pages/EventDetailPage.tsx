@@ -5,6 +5,7 @@ import { displayName, type Lang } from "../lib/api";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { StreamCard } from "../components/StreamCard";
+import { ShareButtons } from "../components/ShareButtons";
 
 interface EventDetailPageProps {
   snapshot: GraphSnapshot;
@@ -63,15 +64,21 @@ export function EventDetailPage({
   const effectiveTab = taggedStreams.length === 0 && streamTab === "tagged" ? "collabs" : streamTab;
   const displayedStreams = (effectiveTab === "tagged" ? taggedStreams : collabStreams).slice(0, 24);
 
+  const eventUrl = `https://nijina.link/events/${encodeURIComponent(ev.slug)}`;
+  const eventShareText = `${ev.nameJa}（参加${participants.length}名・関連コラボ${collabStreams.length}件）の相関グラフ | にじナ！`;
+
   return (
     <div className="space-y-6">
-      <button
-        onClick={() => onNavigate("/events")}
-        className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        {lang === "ja" ? "企画一覧に戻る" : "Back to Events"}
-      </button>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          onClick={() => onNavigate("/events")}
+          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          {lang === "ja" ? "企画一覧に戻る" : "Back to Events"}
+        </button>
+        <ShareButtons url={eventUrl} text={eventShareText} lang={lang} />
+      </div>
 
       {/* Header */}
       <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">

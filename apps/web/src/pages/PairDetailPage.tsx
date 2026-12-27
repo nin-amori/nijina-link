@@ -6,6 +6,7 @@ import { displayName, formatShortDate, type Lang } from "../lib/api";
 import { StreamCard } from "../components/StreamCard";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { RelationQualifierCard } from "../components/RelationQualifierBadge";
+import { ShareButtons } from "../components/ShareButtons";
 
 interface PairDetailPageProps {
   snapshot: GraphSnapshot;
@@ -48,9 +49,17 @@ export function PairDetailPage({
   const liverMap = new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l]));
   const filteredQualifiers =
     scaleFilter === "ALL" ? qualifiers : qualifiers.filter((q) => q.scale === scaleFilter);
+  const [normA, normB] = liverA.slug < liverB.slug ? [liverA.slug, liverB.slug] : [liverB.slug, liverA.slug];
+  const pairUrl = `https://nijina.link/pairs/${encodeURIComponent(normA)}/${encodeURIComponent(normB)}`;
+  const hopText = shortestPath.length > 0 ? `${shortestPath.length - 1}ホップ` : "未接続";
+  const topQualText = qualifiers[0] ? `（${qualifiers[0].labelJa}）` : "";
+  const pairShareText = `${displayName(liverA, "ja")} × ${displayName(liverB, "ja")}${topQualText}：最短${hopText}・コラボ${edge?.collabCount ?? 0}回 | にじナ！`;
 
   return (
     <div className="space-y-6">
+      <div className="flex justify-end">
+        <ShareButtons url={pairUrl} text={pairShareText} lang={lang} />
+      </div>
       {/* Pair Hero */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-col items-center justify-center gap-4 text-center sm:flex-row sm:gap-8">

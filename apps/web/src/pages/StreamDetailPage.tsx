@@ -1,14 +1,11 @@
 import { useState } from "react";
 import {
   ArrowLeft,
-  Check,
   Clock,
-  Copy,
   ExternalLink,
   Play,
   Plus,
   Radio,
-  Share2,
   Sparkles,
   Trophy,
   Users,
@@ -22,6 +19,7 @@ import {
 } from "../lib/api";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { StreamCard } from "../components/StreamCard";
+import { ShareButtons } from "../components/ShareButtons";
 
 interface StreamDetailPageProps {
   snapshot: GraphSnapshot;
@@ -42,7 +40,6 @@ export function StreamDetailPage({
 }: StreamDetailPageProps) {
   const [playingEmbed, setPlayingEmbed] = useState(false);
   const [thumbFailed, setThumbFailed] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   const stream = snapshot.streams.find(
     (s) => s.id === streamId || s.youtubeVideoId === streamId
@@ -109,17 +106,6 @@ export function StreamDetailPage({
 
   const canonicalUrl = `https://nijina.link/streams/${encodeURIComponent(stream.id)}`;
   const shareText = `${stream.title}${host ? `（枠主: ${displayName(host, "ja")}）` : ""} | にじナ！`;
-  const xShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(canonicalUrl)}`;
-
-  const handleCopyUrl = async () => {
-    try {
-      await navigator.clipboard.writeText(canonicalUrl);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // ignore clipboard errors
-    }
-  };
 
   const streamTypeLabel: Record<string, string> = {
     live: "通常配信",
@@ -144,33 +130,7 @@ export function StreamDetailPage({
               : "Back to Schedule"}
         </button>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={handleCopyUrl}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
-          >
-            {copied ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-emerald-600" />
-                コピー済み
-              </>
-            ) : (
-              <>
-                <Copy className="h-3.5 w-3.5" />
-                URLコピー
-              </>
-            )}
-          </button>
-          <a
-            href={xShareUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-slate-700"
-          >
-            <Share2 className="h-3.5 w-3.5" />
-            Xでシェア
-          </a>
-        </div>
+        <ShareButtons url={canonicalUrl} text={shareText} lang={lang} />
       </div>
 
       {/* Main Video + Info Card */}

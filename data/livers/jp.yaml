@@ -345,13 +345,14 @@
   birthday: 08-10
   colorHex: "#FDE047"
   oshiMark: 🌻
-  youtubeChannelId: UC0g1AE0DOjBYnLHKgoRWN1w
+  youtubeChannelId: UC0g1AE0DOjBYnLhkgoRWN1w
   xHandle: honmahimawari
   waveId: gamers
   unitIds:
     - dokuzuhonsha
   summaryJa: 元ゲーマーズ。太陽のような明るさと直感プレイで多くの先輩後輩と繋がる。
   summaryEn: Sunny former Gamers member beloved in Dokuzuhonsha and big server events.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_mETUlueeX-rqcRw4ToWyzoYoYuAZVL0FGOR_hd2Bsz4Q=s176-c-k-c0x00ffffff-no-rj
 - id: mayuzumi-kai
   slug: mayuzumi-kai
   nameJa: 黛灰

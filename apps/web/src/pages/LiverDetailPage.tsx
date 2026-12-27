@@ -6,6 +6,7 @@ import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { StreamCard } from "../components/StreamCard";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
+import { ShareButtons } from "../components/ShareButtons";
 
 interface LiverDetailPageProps {
   snapshot: GraphSnapshot;
@@ -68,16 +69,21 @@ export function LiverDetailPage({
 
   const collabCount = streams.filter((s) => s.participantIds.length >= 2).length;
   const crossBranchCount = relations.filter((r) => r.edge.isCrossBranch).length;
+  const liverUrl = `https://nijina.link/livers/${encodeURIComponent(liver.slug)}`;
+  const liverShareText = `${displayName(liver, "ja")} の活動DB＆関係性グラフ：つながり${relations.length}名・越境リンク${crossBranchCount}件 | にじナ！`;
 
   return (
     <div className="space-y-6">
-      <button
-        onClick={() => onNavigate("/graph")}
-        className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        グラフに戻る
-      </button>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          onClick={() => onNavigate("/graph")}
+          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          グラフに戻る
+        </button>
+        <ShareButtons url={liverUrl} text={liverShareText} lang={lang} />
+      </div>
 
       {/* Profile Header */}
       <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
