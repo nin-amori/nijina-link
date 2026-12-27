@@ -1,4 +1,5 @@
 const baseUrl = (process.env.SMOKE_BASE_URL ?? "http://127.0.0.1:5173").replace(/\/$/, "");
+const smokeStage = process.env.SMOKE_STAGE ?? "full";
 
 async function assertOk(path: string, check?: (body: string) => void) {
   const res = await fetch(`${baseUrl}${path}`);
@@ -16,6 +17,48 @@ async function run() {
       throw new Error("Homepage missing expected brand text 'にじナ'");
     }
   });
+
+  if (smokeStage !== "canary") {
+    await assertOk("/robots.txt", (body) => {
+      if (!body.includes("Sitemap: https://nijina.link/sitemap.xml")) {
+        throw new Error(`Unexpected /robots.txt payload: ${body}`);
+      }
+    });
+
+    await assertOk("/sitemap.xml", (body) => {
+      if (
+        !body.includes("<urlset") ||
+        !body.includes("<lastmod>") ||
+        !body.includes("https://nijina.link/livers/hayato-kagami") ||
+        !body.includes("https://nijina.link/pairs/")
+      ) {
+        throw new Error("Unexpected /sitemap.xml payload");
+      }
+    });
+
+    await assertOk("/livers/hayato-kagami", (html) => {
+      if (
+        !html.includes("<title>") ||
+        !html.includes("加賀美ハヤト") ||
+        !html.includes('rel="canonical"') ||
+        !html.includes("application/ld+json")
+      ) {
+        throw new Error("Liver detail page missing dynamic SEO metadata or JSON-LD");
+      }
+    });
+
+    // Soft 404 prevention: unknown liver must return real HTTP 404 + noindex
+    const badLiverRes = await fetch(`${baseUrl}/livers/non-existent-seo-check`);
+    const badLiverHtml = await badLiverRes.text();
+    if (badLiverRes.status !== 404 || !badLiverHtml.includes("noindex")) {
+      throw new Error(
+        `Expected HTTP 404 + noindex for unknown liver, got status=${badLiverRes.status}`
+      );
+    }
+    console.log("PASS GET /livers/non-existent-seo-check (404 + noindex)");
+  } else {
+    console.log("SKIP SEO checks during canary stage (verified in full stage after 100% deploy)");
+  }
 
   await assertOk("/api/health", (body) => {
     const data = JSON.parse(body);
@@ -84,7 +127,7 @@ async function run() {
   }
   console.log("PASS POST /api/submissions (NG -> reject & discard)");
 
-  console.log(`ALL SMOKE TESTS PASSED against ${baseUrl}`);
+  console.log(`ALL SMOKE TESTS PASSED (stage=${smokeStage}) against ${baseUrl}`);
 }
 
 run().catch((err) => {

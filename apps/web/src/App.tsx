@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { GraphSnapshot } from "@nijina/schema";
+import { buildPageSeoMeta } from "@nijina/graph-engine/seo";
 import { fetchSnapshot, type Lang } from "./lib/api";
 import { loadOshiIds, saveOshiIds } from "./lib/oshi";
 import { Header } from "./components/Header";
@@ -32,6 +33,37 @@ export function App() {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
+
+  useEffect(() => {
+    if (!snapshot) return;
+    const meta = buildPageSeoMeta(snapshot, path);
+    document.title = meta.title;
+
+    const upsertMeta = (name: string, content: string, attr: "name" | "property" = "name") => {
+      let el = document.querySelector(`meta[${attr}="${name}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, name);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+
+    upsertMeta("description", meta.description);
+    upsertMeta("robots", meta.robots);
+    upsertMeta("og:title", meta.title, "property");
+    upsertMeta("og:description", meta.description, "property");
+    upsertMeta("og:url", meta.canonicalUrl, "property");
+    upsertMeta("og:type", meta.ogType, "property");
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", meta.canonicalUrl);
+  }, [snapshot, path]);
 
   const navigate = (nextPath: string) => {
     if (nextPath !== path) {

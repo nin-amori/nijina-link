@@ -55,9 +55,12 @@ jobs:
             fi
             sleep 5
             cd ../..
-            pnpm run smoke
+            SMOKE_STAGE=canary pnpm run smoke
             cd apps/web
             npx wrangler versions deploy "$VERSION_ID@100%" --yes
+            sleep 5
+            cd ../..
+            SMOKE_STAGE=full pnpm run smoke
           else
             echo "Skipping Cloudflare gradual deploy (CLOUDFLARE_API_TOKEN not configured)."
           fi

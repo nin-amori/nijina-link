@@ -5,9 +5,14 @@ import {
   type GraphSnapshot,
 } from "@nijina/schema";
 import {
+  buildPageSeoMeta,
+  DEFAULT_SITE_URL,
   evaluateSubmissionWithDecisionsApi,
+  generateRobotsTxt,
+  generateSitemapXml,
   getOshiCircle,
   getPairSummary,
+  injectSeoIntoHtml,
   researchApprovedSubmission,
 } from "@nijina/graph-engine";
 import bundledSnapshot from "../public/data/snapshot.json";
@@ -23,6 +28,38 @@ export interface Env {
 }
 
 const app = new Hono<{ Bindings: Env }>();
+
+function getCanonicalBaseUrl(env: Env): string {
+  const domain = env.NIJINA_DOMAIN?.trim();
+  if (!domain) return DEFAULT_SITE_URL;
+  return `https://${domain.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/+$/, "")}`;
+}
+
+// Canonical host redirect: www.nijina.link -> https://nijina.link (301)
+app.use("*", async (c, next) => {
+  const url = new URL(c.req.url);
+  if (url.hostname === "www.nijina.link") {
+    return c.redirect(`https://nijina.link${url.pathname}${url.search}`, 301);
+  }
+  await next();
+});
+
+app.get("/sitemap.xml", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  const xml = generateSitemapXml(snapshot, getCanonicalBaseUrl(c.env));
+  return c.body(xml, 200, {
+    "Content-Type": "application/xml; charset=utf-8",
+    "Cache-Control": "public, max-age=600",
+  });
+});
+
+app.get("/robots.txt", (c) => {
+  const txt = generateRobotsTxt(getCanonicalBaseUrl(c.env));
+  return c.body(txt, 200, {
+    "Content-Type": "text/plain; charset=utf-8",
+    "Cache-Control": "public, max-age=3600",
+  });
+});
 
 async function loadSnapshot(env: Env): Promise<GraphSnapshot> {
   if (env.SNAPSHOTS && env.FLAGS) {
@@ -310,7 +347,52 @@ app.post("/api/submissions", async (c) => {
   });
 });
 
-// Fallback to static assets (SPA)
+// HTML route SEO injection + static asset fallback (SPA)
+app.get("*", async (c) => {
+  const url = new URL(c.req.url);
+  const pathname = url.pathname;
+  const isStaticAsset =
+    pathname.startsWith("/assets/") ||
+    pathname.startsWith("/data/") ||
+    /\.[a-zA-Z0-9]+$/.test(pathname);
+
+  if (pathname.startsWith("/api/") || isStaticAsset) {
+    return c.env.ASSETS.fetch(c.req.raw);
+  }
+
+  // Fetch the SPA shell cleanly without conditional headers so we always receive HTML to inject
+  const shellRes = await c.env.ASSETS.fetch(
+    new Request(new URL("/", c.req.url).toString(), {
+      method: "GET",
+      headers: { Accept: "text/html" },
+    })
+  );
+
+  if (!shellRes.ok) {
+    return shellRes;
+  }
+
+  const contentType = shellRes.headers.get("Content-Type") ?? "";
+  if (!contentType.includes("text/html")) {
+    return shellRes;
+  }
+
+  const snapshot = await loadSnapshot(c.env);
+  const meta = buildPageSeoMeta(snapshot, pathname, getCanonicalBaseUrl(c.env));
+  const rawHtml = await shellRes.text();
+  const html = injectSeoIntoHtml(rawHtml, meta);
+
+  return new Response(html, {
+    status: meta.status,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": meta.status === 200 ? "public, max-age=300" : "no-store",
+      "X-Robots-Tag": meta.robots,
+    },
+  });
+});
+
+// Non-GET fallback to static assets
 app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
 
 export default app;

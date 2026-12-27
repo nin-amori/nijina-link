@@ -1,0 +1,126 @@
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { buildGraphSnapshot } from "../src/graph-builder.js";
+import { loadMasterDataset } from "../src/loader.js";
+import {
+  buildPageSeoMeta,
+  generateRobotsTxt,
+  generateSitemapXml,
+  injectSeoIntoHtml,
+} from "../src/seo.js";
+
+const dataDir = resolve(import.meta.dirname, "../../../data");
+
+describe("seo & sitemap engine", () => {
+  const dataset = loadMasterDataset(dataDir);
+  const snapshot = buildGraphSnapshot(dataset, {
+    referenceDate: "2026-12-27",
+    generatedAt: "2026-12-27T08:00:00.000Z",
+  });
+
+  it("generates valid sitemap XML with zero duplicates and accurate lastmod", () => {
+    const xml = generateSitemapXml(snapshot, "https://nijina.link");
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    expect(xml).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
+    expect(xml).toContain("</urlset>");
+
+    const locs = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
+    expect(locs.length).toBeGreaterThanOrEqual(4 + snapshot.livers.length + 10);
+
+    // Zero duplicate URLs
+    expect(new Set(locs).size).toBe(locs.length);
+
+    // Contains core routes and all livers
+    expect(locs).toContain("https://nijina.link/");
+    expect(locs).toContain("https://nijina.link/graph");
+    expect(locs).toContain("https://nijina.link/schedule");
+    expect(locs).toContain("https://nijina.link/units");
+    for (const liver of snapshot.livers) {
+      expect(locs).toContain(`https://nijina.link/livers/${liver.slug}`);
+    }
+
+    // All pair URLs are normalized slugA < slugB
+    const pairLocs = locs.filter((u) => u.startsWith("https://nijina.link/pairs/"));
+    expect(pairLocs.length).toBeGreaterThan(0);
+    for (const loc of pairLocs) {
+      const parts = loc.replace("https://nijina.link/pairs/", "").split("/");
+      expect(parts.length).toBe(2);
+      expect(parts[0]! < parts[1]!).toBe(true);
+    }
+
+    // Every <url> has a valid ISO <lastmod>
+    const lastmods = Array.from(xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g), (m) => m[1]);
+    expect(lastmods.length).toBe(locs.length);
+    for (const lm of lastmods) {
+      expect(Number.isNaN(Date.parse(lm!))).toBe(false);
+    }
+
+    // Specific liver with streams uses its latest stream publishedAt rather than generatedAt
+    const hayatoStreams = snapshot.streams.filter((s) => s.participantIds.includes("hayato-kagami"));
+    if (hayatoStreams.length > 0) {
+      const latestMs = Math.max(...hayatoStreams.map((s) => Date.parse(s.publishedAt)));
+      const expected = new Date(latestMs).toISOString();
+      expect(xml).toContain(
+        `<loc>https://nijina.link/livers/hayato-kagami</loc>\n    <lastmod>${expected}</lastmod>`
+      );
+    }
+  });
+
+  it("generates robots.txt pointing to sitemap.xml", () => {
+    const robots = generateRobotsTxt("https://nijina.link/");
+    expect(robots).toContain("User-agent: *");
+    expect(robots).toContain("Allow: /");
+    expect(robots).toContain("Disallow: /api/");
+    expect(robots).toContain("Sitemap: https://nijina.link/sitemap.xml");
+  });
+
+  it("builds dynamic SEO meta and JSON-LD for liver and normalized pair pages", () => {
+    const home = buildPageSeoMeta(snapshot, "/");
+    expect(home.status).toBe(200);
+    expect(home.canonicalUrl).toBe("https://nijina.link/");
+    expect(home.jsonLd.some((x) => x["@type"] === "WebSite")).toBe(true);
+
+    const liver = buildPageSeoMeta(snapshot, "/livers/hayato-kagami");
+    expect(liver.status).toBe(200);
+    expect(liver.title).toContain("加賀美ハヤト");
+    expect(liver.ogType).toBe("profile");
+    expect(liver.canonicalUrl).toBe("https://nijina.link/livers/hayato-kagami");
+    expect(liver.jsonLd.some((x) => x["@type"] === "Person")).toBe(true);
+    expect(liver.jsonLd.some((x) => x["@type"] === "BreadcrumbList")).toBe(true);
+
+    // Pair canonical always normalized slugA < slugB
+    const pairAB = buildPageSeoMeta(snapshot, "/pairs/mito-tsukino/kenmochi-toya");
+    const pairBA = buildPageSeoMeta(snapshot, "/pairs/kenmochi-toya/mito-tsukino");
+    expect(pairAB.status).toBe(200);
+    expect(pairBA.status).toBe(200);
+    expect(pairAB.canonicalUrl).toBe("https://nijina.link/pairs/kenmochi-toya/mito-tsukino");
+    expect(pairBA.canonicalUrl).toBe(pairAB.canonicalUrl);
+  });
+
+  it("returns 404 and noindex for nonexistent liver, pair, or unknown path", () => {
+    const badLiver = buildPageSeoMeta(snapshot, "/livers/non-existent-seo-check");
+    expect(badLiver.status).toBe(404);
+    expect(badLiver.robots).toBe("noindex, nofollow");
+
+    const badPair = buildPageSeoMeta(snapshot, "/pairs/hayato-kagami/does-not-exist");
+    expect(badPair.status).toBe(404);
+    expect(badPair.robots).toBe("noindex, nofollow");
+
+    const unknown = buildPageSeoMeta(snapshot, "/unknown/path");
+    expect(unknown.status).toBe(404);
+    expect(unknown.robots).toBe("noindex, nofollow");
+  });
+
+  it("injects escaped SEO tags and JSON-LD without duplicating title or description", () => {
+    const baseHtml =
+      '<!doctype html><html><head><title>Old</title><meta name="description" content="Old desc" /></head><body></body></html>';
+    const meta = buildPageSeoMeta(snapshot, "/livers/hayato-kagami");
+    const injected = injectSeoIntoHtml(baseHtml, meta);
+
+    expect(injected.match(/<title>/g)?.length).toBe(1);
+    expect(injected.match(/<meta name="description"/g)?.length).toBe(1);
+    expect(injected).toContain("加賀美ハヤト");
+    expect(injected).toContain('<link rel="canonical" href="https://nijina.link/livers/hayato-kagami" />');
+    expect(injected).toContain('<script type="application/ld+json">');
+  });
+});

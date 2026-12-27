@@ -50,9 +50,17 @@
 - `sync-channel-avatars.ts` にパス長検証を追加し、`himawari-honma` の壊れたプレースホルダー URL（`/a`）を掃除
 - `KnowledgeGraphCanvas` の wheel イベントを `{ passive: false }` リスナーへ変更しコンソール警告を解消
 
+### Loop 8（2026-12-27）— 動的 `sitemap.xml`・`robots.txt`・エッジ SEO 注入
+- 共有 SEO/Sitemap エンジン `packages/graph-engine/src/seo.ts`（`generateSitemapXml` / `generateRobotsTxt` / `buildPageSeoMeta` / `injectSeoIntoHtml`）を新設し、単体テスト `packages/graph-engine/test/seo.test.ts` を追加
+- `scripts/build-graph-snapshot.ts` に静的フォールバック `apps/web/public/sitemap.xml`・`robots.txt` 生成を追加
+- `apps/web/wrangler.jsonc` に `assets.run_worker_first` を設定し、HTML / `sitemap.xml` / `robots.txt` / `/api/*` をエッジ Worker で処理（静的アセットは CDN 直配信）
+- `apps/web/worker/index.ts` に `www.` → apex 301 リダイレクト、動的 `/sitemap.xml`（R2/KV 連動 `lastmod`）、`/robots.txt`、ルート別 `<title>`/`description`/`canonical`/OGP/Twitter Card/JSON-LD 注入、および未存在パスの実 HTTP `404` + `noindex` を実装
+- `apps/web/src/App.tsx` で SPA 遷移時の `document.title`・`description`・`canonical`・`robots` を同期
+- `scripts/smoke-test.ts` に SEO 検証ゲート（`robots.txt`, `sitemap.xml`, 動的メタ, 404+`noindex`）を追加し、`docs/seo-operations.md` を整備
+
 ---
 
-## 次回改善候補キュー（Loop 8 以降）
+## 次回改善候補キュー（Loop 9 以降）
 
 - [x] **UI小改善**: ヘッダー検索欄プレースホルダーを「検索...」等に短縮し、狭い画面での見切れを解消
 - [x] **UI小改善**: ライバー詳細ページ（`LiverDetailPage.tsx`）の「マイ推しに登録」「この人の情報を提供」ボタンに `whitespace-nowrap` を付与

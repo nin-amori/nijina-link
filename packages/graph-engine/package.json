@@ -11,6 +11,10 @@
     "./loader": {
       "types": "./src/loader.ts",
       "default": "./src/loader.ts"
+    },
+    "./seo": {
+      "types": "./src/seo.ts",
+      "default": "./src/seo.ts"
     }
   },
   "scripts": {

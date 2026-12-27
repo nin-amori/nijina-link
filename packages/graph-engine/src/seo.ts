@@ -1,0 +1,529 @@
+import type { GraphSnapshot, Liver } from "@nijina/schema";
+
+export const DEFAULT_SITE_URL = "https://nijina.link";
+export const SITE_NAME = "にじナ！";
+
+export interface PageSeoMeta {
+  status: 200 | 404;
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  ogType: "website" | "profile" | "article";
+  ogImage?: string;
+  robots: string;
+  jsonLd: Array<Record<string, unknown>>;
+}
+
+function normalizeBaseUrl(baseUrl = DEFAULT_SITE_URL): string {
+  return baseUrl.replace(/\/+$/, "");
+}
+
+function normalizePath(pathname: string): string {
+  const withoutQuery = pathname.split("?")[0]?.split("#")[0] ?? "/";
+  if (!withoutQuery || withoutQuery === "/") return "/";
+  const withLeading = withoutQuery.startsWith("/") ? withoutQuery : `/${withoutQuery}`;
+  return withLeading.replace(/\/+$/, "") || "/";
+}
+
+function safeDecodeSegment(segment: string): string | null {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return null;
+  }
+}
+
+export function normalizePairSlugs(slugA: string, slugB: string): [string, string] {
+  return slugA < slugB ? [slugA, slugB] : [slugB, slugA];
+}
+
+export function escapeXml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
+export function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+export function safeJsonLdString(data: Record<string, unknown>): string {
+  return JSON.stringify(data).replaceAll("<", "\\u003c");
+}
+
+function pickLatestIsoDate(candidates: Array<string | undefined>, fallback: string): string {
+  let best: string | null = null;
+  let bestMs = Number.NEGATIVE_INFINITY;
+
+  for (const raw of candidates) {
+    if (!raw) continue;
+    const ms = Date.parse(raw);
+    if (!Number.isNaN(ms) && ms > bestMs) {
+      bestMs = ms;
+      best = new Date(ms).toISOString();
+    }
+  }
+
+  if (best) return best;
+  const fallbackMs = Date.parse(fallback);
+  return Number.isNaN(fallbackMs) ? new Date().toISOString() : new Date(fallbackMs).toISOString();
+}
+
+interface SitemapEntry {
+  loc: string;
+  lastmod: string;
+  changefreq: "hourly" | "daily" | "weekly" | "monthly";
+  priority: string;
+}
+
+export function generateSitemapXml(
+  snapshot: GraphSnapshot,
+  baseUrl = DEFAULT_SITE_URL
+): string {
+  const base = normalizeBaseUrl(baseUrl);
+  const snapshotLastmod = pickLatestIsoDate([snapshot.generatedAt], snapshot.generatedAt);
+
+  const liverById = new Map<string, Liver>();
+  const latestStreamByLiverId = new Map<string, string>();
+  const streamPublishedById = new Map<string, string>();
+
+  for (const liver of snapshot.livers) {
+    liverById.set(liver.id, liver);
+  }
+
+  for (const stream of snapshot.streams) {
+    streamPublishedById.set(stream.id, stream.publishedAt);
+    const streamMs = Date.parse(stream.publishedAt);
+    if (Number.isNaN(streamMs)) continue;
+
+    for (const pid of stream.participantIds) {
+      const prev = latestStreamByLiverId.get(pid);
+      if (!prev || streamMs > Date.parse(prev)) {
+        latestStreamByLiverId.set(pid, stream.publishedAt);
+      }
+    }
+  }
+
+  const entries: SitemapEntry[] = [];
+  const seen = new Set<string>();
+
+  const pushEntry = (entry: SitemapEntry) => {
+    if (seen.has(entry.loc)) return;
+    seen.add(entry.loc);
+    entries.push(entry);
+  };
+
+  // Core routes
+  pushEntry({
+    loc: `${base}/`,
+    lastmod: snapshotLastmod,
+    changefreq: "hourly",
+    priority: "1.0",
+  });
+  pushEntry({
+    loc: `${base}/graph`,
+    lastmod: snapshotLastmod,
+    changefreq: "daily",
+    priority: "0.9",
+  });
+  pushEntry({
+    loc: `${base}/schedule`,
+    lastmod: snapshotLastmod,
+    changefreq: "hourly",
+    priority: "0.9",
+  });
+  pushEntry({
+    loc: `${base}/units`,
+    lastmod: snapshotLastmod,
+    changefreq: "weekly",
+    priority: "0.7",
+  });
+
+  // Liver detail pages (sorted by slug for deterministic XML diffs)
+  const sortedLivers = [...snapshot.livers].sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+  for (const liver of sortedLivers) {
+    pushEntry({
+      loc: `${base}/livers/${encodeURIComponent(liver.slug)}`,
+      lastmod: pickLatestIsoDate([latestStreamByLiverId.get(liver.id)], snapshotLastmod),
+      changefreq: liver.status === "active" ? "daily" : "monthly",
+      priority: "0.8",
+    });
+  }
+
+  // Pair relation pages (normalized slugA < slugB)
+  const pairEntries: SitemapEntry[] = [];
+  for (const edge of snapshot.edges) {
+    const a = liverById.get(edge.source);
+    const b = liverById.get(edge.target);
+    if (!a || !b || a.slug === b.slug) continue;
+    const [slugA, slugB] = normalizePairSlugs(a.slug, b.slug);
+    const loc = `${base}/pairs/${encodeURIComponent(slugA)}/${encodeURIComponent(slugB)}`;
+    const edgeStreamDates = edge.streamIds.map((id) => streamPublishedById.get(id));
+    pairEntries.push({
+      loc,
+      lastmod: pickLatestIsoDate([edge.lastCollabAt, ...edgeStreamDates], snapshotLastmod),
+      changefreq: "weekly",
+      priority: "0.6",
+    });
+  }
+  pairEntries.sort((x, y) => (x.loc < y.loc ? -1 : x.loc > y.loc ? 1 : 0));
+  for (const entry of pairEntries) {
+    pushEntry(entry);
+  }
+
+  const lines: string[] = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ];
+
+  for (const entry of entries) {
+    lines.push("  <url>");
+    lines.push(`    <loc>${escapeXml(entry.loc)}</loc>`);
+    lines.push(`    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`);
+    lines.push(`    <changefreq>${entry.changefreq}</changefreq>`);
+    lines.push(`    <priority>${entry.priority}</priority>`);
+    lines.push("  </url>");
+  }
+
+  lines.push("</urlset>");
+  return `${lines.join("\n")}\n`;
+}
+
+export function generateRobotsTxt(baseUrl = DEFAULT_SITE_URL): string {
+  const base = normalizeBaseUrl(baseUrl);
+  return [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /api/",
+    "",
+    `Sitemap: ${base}/sitemap.xml`,
+    "",
+  ].join("\n");
+}
+
+function buildBreadcrumbList(
+  items: Array<{ name: string; url: string }>
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+function findLiverBySlugOrId(snapshot: GraphSnapshot, key: string): Liver | undefined {
+  return snapshot.livers.find((l) => l.slug === key || l.id === key);
+}
+
+export function buildPageSeoMeta(
+  snapshot: GraphSnapshot,
+  pathname: string,
+  baseUrl = DEFAULT_SITE_URL
+): PageSeoMeta {
+  const base = normalizeBaseUrl(baseUrl);
+  const path = normalizePath(pathname);
+
+  const defaultDesc =
+    "にじさんじの「今」と「つながり」が見える非公式ナレッジグラフ＆活動データベース（JP・EN・卒業ライバー対応）。ANYCOLOR株式会社公式とは無関係です。";
+
+  if (path === "/") {
+    return {
+      status: 200,
+      title: `${SITE_NAME} | にじさんじ非公式ナレッジグラフ＆活動DB`,
+      description: defaultDesc,
+      canonicalUrl: `${base}/`,
+      ogType: "website",
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE_NAME,
+          alternateName: "nijina.link",
+          url: `${base}/`,
+          inLanguage: "ja",
+          description: defaultDesc,
+          potentialAction: {
+            "@type": "SearchAction",
+            target: `${base}/graph?q={search_term_string}`,
+            "query-input": "required name=search_term_string",
+          },
+        },
+      ],
+    };
+  }
+
+  if (path === "/graph") {
+    const title = `関係性ナレッジグラフ | ${SITE_NAME}`;
+    const description = `にじさんじJP・EN・卒業ライバー計${snapshot.stats.totalLivers}名・${snapshot.stats.totalEdges}本のコラボ・ユニット関係性を探索できる非公式ナレッジグラフ。`;
+    const url = `${base}/graph`;
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "website",
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: title,
+          url,
+          description,
+          inLanguage: "ja",
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "関係性グラフ", url },
+        ]),
+      ],
+    };
+  }
+
+  if (path === "/schedule") {
+    const title = `配信スケジュール＆アーカイブ | ${SITE_NAME}`;
+    const description = `にじさんじライバーの公開配信・コラボ予定・最新アーカイブを横断チェック。推しサークルフィルタ対応（非公式）。`;
+    const url = `${base}/schedule`;
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "website",
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: title,
+          url,
+          description,
+          inLanguage: "ja",
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "スケジュール", url },
+        ]),
+      ],
+    };
+  }
+
+  if (path === "/units") {
+    const title = `ユニット・期生・グループ一覧 | ${SITE_NAME}`;
+    const description = `にじさんじの公式ユニット・期生・JP/EN横断コラボグループ（${snapshot.groups.length}組）のメンバー構成と関係性を一覧表示。`;
+    const url = `${base}/units`;
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "website",
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: title,
+          url,
+          description,
+          inLanguage: "ja",
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "ユニット一覧", url },
+        ]),
+      ],
+    };
+  }
+
+  const liverMatch = path.match(/^\/livers\/([^/]+)$/);
+  if (liverMatch) {
+    const rawSlug = safeDecodeSegment(liverMatch[1]);
+    const liver = rawSlug ? findLiverBySlugOrId(snapshot, rawSlug) : undefined;
+    if (!liver) {
+      return {
+        status: 404,
+        title: `ライバーが見つかりません | ${SITE_NAME}`,
+        description: "指定されたライバーページは存在しません。",
+        canonicalUrl: `${base}${path}`,
+        ogType: "website",
+        robots: "noindex, nofollow",
+        jsonLd: [],
+      };
+    }
+
+    const url = `${base}/livers/${encodeURIComponent(liver.slug)}`;
+    const statusLabel = liver.status === "graduated" ? "（卒業）" : "";
+    const title = `${liver.nameJa}（${liver.nameEn}）${statusLabel} の活動DB・コラボ関係性 | ${SITE_NAME}`;
+    const summarySnippet = liver.summaryJa ? `${liver.summaryJa} ` : "";
+    const description = `${summarySnippet}${liver.branch}所属・${liver.nameJa}の配信履歴、コラボ関係性、所属ユニットをまとめた非公式データベースページ。`;
+    const personLd: Record<string, unknown> = {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: liver.nameJa,
+      alternateName: [liver.nameEn, ...liver.aliases],
+      url,
+      description,
+      affiliation: {
+        "@type": "Organization",
+        name: liver.branch === "EN" ? "NIJISANJI EN" : "にじさんじ",
+      },
+      sameAs: [`https://www.youtube.com/channel/${liver.youtubeChannelId}`],
+    };
+    if (liver.avatarUrl) {
+      personLd.image = liver.avatarUrl;
+    }
+
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "profile",
+      ...(liver.avatarUrl ? { ogImage: liver.avatarUrl } : {}),
+      robots: "index, follow",
+      jsonLd: [
+        personLd,
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "関係性グラフ", url: `${base}/graph` },
+          { name: liver.nameJa, url },
+        ]),
+      ],
+    };
+  }
+
+  const pairMatch = path.match(/^\/pairs\/([^/]+)\/([^/]+)$/);
+  if (pairMatch) {
+    const rawA = safeDecodeSegment(pairMatch[1]);
+    const rawB = safeDecodeSegment(pairMatch[2]);
+    const liverA = rawA ? findLiverBySlugOrId(snapshot, rawA) : undefined;
+    const liverB = rawB ? findLiverBySlugOrId(snapshot, rawB) : undefined;
+
+    if (!liverA || !liverB || liverA.id === liverB.id) {
+      return {
+        status: 404,
+        title: `ペア情報が見つかりません | ${SITE_NAME}`,
+        description: "指定されたライバー同士の関係性ページは存在しません。",
+        canonicalUrl: `${base}${path}`,
+        ogType: "website",
+        robots: "noindex, nofollow",
+        jsonLd: [],
+      };
+    }
+
+    const [normA, normB] = normalizePairSlugs(liverA.slug, liverB.slug);
+    const orderedA = liverA.slug === normA ? liverA : liverB;
+    const orderedB = liverA.slug === normA ? liverB : liverA;
+    const url = `${base}/pairs/${encodeURIComponent(normA)}/${encodeURIComponent(normB)}`;
+
+    const edge = snapshot.edges.find(
+      (e) =>
+        (e.source === orderedA.id && e.target === orderedB.id) ||
+        (e.source === orderedB.id && e.target === orderedA.id)
+    );
+    const edgeNote = edge && edge.collabCount > 0 ? `コラボ配信${edge.collabCount}件・` : "";
+    const title = `${orderedA.nameJa} × ${orderedB.nameJa} の関係性・コラボ履歴 | ${SITE_NAME}`;
+    const description = `${orderedA.nameJa}（${orderedA.nameEn}）と${orderedB.nameJa}（${orderedB.nameEn}）の${edgeNote}共通ユニット・最短つながり経路をまとめた非公式ページ。`;
+
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "article",
+      ...(orderedA.avatarUrl ? { ogImage: orderedA.avatarUrl } : orderedB.avatarUrl ? { ogImage: orderedB.avatarUrl } : {}),
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: title,
+          url,
+          description,
+          inLanguage: "ja",
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "関係性グラフ", url: `${base}/graph` },
+          { name: `${orderedA.nameJa} × ${orderedB.nameJa}`, url },
+        ]),
+      ],
+    };
+  }
+
+  return {
+    status: 404,
+    title: `ページが見つかりません | ${SITE_NAME}`,
+    description: "お探しのページは存在しないか、移動された可能性があります。",
+    canonicalUrl: `${base}${path}`,
+    ogType: "website",
+    robots: "noindex, nofollow",
+    jsonLd: [],
+  };
+}
+
+export function injectSeoIntoHtml(html: string, meta: PageSeoMeta): string {
+  const escapedTitle = escapeHtml(meta.title);
+  const escapedDesc = escapeHtml(meta.description);
+  const escapedCanonical = escapeHtml(meta.canonicalUrl);
+  const escapedRobots = escapeHtml(meta.robots);
+
+  const extraTags: string[] = [
+    `<meta name="robots" content="${escapedRobots}" />`,
+    `<link rel="canonical" href="${escapedCanonical}" />`,
+    `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`,
+    `<meta property="og:locale" content="ja_JP" />`,
+    `<meta property="og:type" content="${meta.ogType}" />`,
+    `<meta property="og:title" content="${escapedTitle}" />`,
+    `<meta property="og:description" content="${escapedDesc}" />`,
+    `<meta property="og:url" content="${escapedCanonical}" />`,
+    `<meta name="twitter:card" content="${meta.ogImage ? "summary_large_image" : "summary"}" />`,
+    `<meta name="twitter:title" content="${escapedTitle}" />`,
+    `<meta name="twitter:description" content="${escapedDesc}" />`,
+  ];
+
+  if (meta.ogImage) {
+    const escapedImg = escapeHtml(meta.ogImage);
+    extraTags.push(`<meta property="og:image" content="${escapedImg}" />`);
+    extraTags.push(`<meta name="twitter:image" content="${escapedImg}" />`);
+  }
+
+  for (const ld of meta.jsonLd) {
+    extraTags.push(`<script type="application/ld+json">${safeJsonLdString(ld)}</script>`);
+  }
+
+  let output = html;
+  if (/<title>[\s\S]*?<\/title>/i.test(output)) {
+    output = output.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapedTitle}</title>`);
+  } else {
+    extraTags.unshift(`<title>${escapedTitle}</title>`);
+  }
+
+  const descTag = `<meta name="description" content="${escapedDesc}" />`;
+  if (/<meta\s+name=["']description["'][^>]*>/i.test(output)) {
+    output = output.replace(/<meta\s+name=["']description["'][^>]*>/i, () => descTag);
+  } else {
+    extraTags.unshift(descTag);
+  }
+
+  const injection = `    ${extraTags.join("\n    ")}\n`;
+  if (/<\/head>/i.test(output)) {
+    return output.replace(/<\/head>/i, () => `${injection}  </head>`);
+  }
+  return `${output}\n${injection}`;
+}

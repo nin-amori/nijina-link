@@ -1,12 +1,19 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { GraphSnapshotSchema } from "@nijina/schema";
-import { buildGraphSnapshot } from "@nijina/graph-engine";
+import {
+  buildGraphSnapshot,
+  DEFAULT_SITE_URL,
+  generateRobotsTxt,
+  generateSitemapXml,
+} from "@nijina/graph-engine";
 import { loadMasterDataset } from "@nijina/graph-engine/loader";
 
 const rootDir = resolve(import.meta.dirname, "..");
 const dataDir = resolve(rootDir, "data");
 const outPath = resolve(rootDir, "apps/web/public/data/snapshot.json");
+const sitemapPath = resolve(rootDir, "apps/web/public/sitemap.xml");
+const robotsPath = resolve(rootDir, "apps/web/public/robots.txt");
 
 const dataset = loadMasterDataset(dataDir);
 const snapshot = buildGraphSnapshot(dataset, {
@@ -20,11 +27,21 @@ const validated = GraphSnapshotSchema.parse(snapshot);
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, JSON.stringify(validated, null, 2), "utf8");
 
+// Static SEO fallback files (Worker serves dynamically from R2/KV in production)
+const sitemapXml = generateSitemapXml(validated, DEFAULT_SITE_URL);
+const robotsTxt = generateRobotsTxt(DEFAULT_SITE_URL);
+writeFileSync(sitemapPath, sitemapXml, "utf8");
+writeFileSync(robotsPath, robotsTxt, "utf8");
+const sitemapUrlCount = (sitemapXml.match(/<url>/g) ?? []).length;
+
 console.log(
   JSON.stringify(
     {
       status: "ok",
       output: "apps/web/public/data/snapshot.json",
+      sitemap: "apps/web/public/sitemap.xml",
+      robots: "apps/web/public/robots.txt",
+      sitemapUrlCount,
       version: validated.version,
       stats: validated.stats,
       insightsCount: validated.insights.length,
