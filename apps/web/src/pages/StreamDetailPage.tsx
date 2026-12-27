@@ -213,8 +213,8 @@ export function StreamDetailPage({
               <div className="text-5xl">{host?.oshiMark ?? "🎬"}</div>
               <p className="text-xs font-medium text-white/80">
                 {lang === "ja"
-                  ? "サンプル枠のため公式埋め込みプレビューは利用できません。"
-                  : "Sample entry; official embed unavailable."}
+                  ? "この動画は公式埋め込みプレビューに対応していません。"
+                  : "Official embed preview is unavailable for this video."}
               </p>
             </div>
           )}

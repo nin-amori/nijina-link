@@ -50,15 +50,24 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
     [snapshot.edges, oshiIds]
   );
 
-  const upcoming = useMemo(
+  const allUpcoming = useMemo(
     () =>
       snapshot.streams
         .filter((s) => s.status === "live" || s.status === "upcoming")
-        .filter((s) => !onlyCircle || s.participantIds.some((id) => circle.has(id)))
         .sort((a, b) =>
           (a.scheduledAt ?? a.publishedAt).localeCompare(b.scheduledAt ?? b.publishedAt)
         ),
-    [snapshot.streams, onlyCircle, circle]
+    [snapshot.streams]
+  );
+
+  const allUpcomingCount = allUpcoming.length;
+
+  const upcoming = useMemo(
+    () =>
+      onlyCircle
+        ? allUpcoming.filter((s) => s.participantIds.some((id) => circle.has(id)))
+        : allUpcoming,
+    [allUpcoming, onlyCircle, circle]
   );
 
   const archiveStreams = useMemo(
@@ -280,6 +289,14 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
                 onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
               />
             ))}
+          </div>
+        ) : allUpcomingCount === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-8 text-center">
+            <p className="text-sm font-bold text-slate-700">
+              {lang === "ja"
+                ? "現在放送中・予定として登録されている枠はありません。下の公開アーカイブ検索から最新の配信・動画を探せます。"
+                : "No live or upcoming streams are currently registered. Browse the public archive search below for the latest streams and videos."}
+            </p>
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-8 text-center">

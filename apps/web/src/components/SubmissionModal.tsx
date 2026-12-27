@@ -221,15 +221,6 @@ export function SubmissionModal({
     onClose();
   };
 
-  const fillPreset = (presetText: string, presetUrl = "") => {
-    setText(presetText);
-    setSourceUrl(presetUrl);
-    setResult(null);
-    setDuplicateResult(null);
-    setLocalDuplicateWarning(null);
-    setError(null);
-  };
-
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
       <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
@@ -326,7 +317,7 @@ export function SubmissionModal({
                     setLocalDuplicateWarning(null);
                     setDuplicateResult(null);
                   }}
-                  placeholder="例：2026年12月24日の甲斐田晴とペトラの初コラボ弾き語り枠がまだ反映されていないようです！"
+                  placeholder="例：未反映のコラボ配信URLや、ライバー同士のユニット・大会チーム・関係性タグの情報など"
                   className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                 />
               </div>
@@ -346,44 +337,6 @@ export function SubmissionModal({
                   placeholder="https://www.youtube.com/watch?v=..."
                   className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                 />
-              </div>
-
-              {/* Quick demo presets */}
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span className="font-semibold text-slate-400">審査デモ:</span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    fillPreset(
-                      "2026年12月24日の甲斐田晴とペトラの初コラボ弾き語り枠が公開アーカイブにあります！",
-                      "https://www.youtube.com/watch?v=example123"
-                    )
-                  }
-                  className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-700 hover:bg-emerald-100"
-                >
-                  合格例（コラボ報告）
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    fillPreset("メン限配信の内容と前世の情報をグラフに載せてください。")
-                  }
-                  className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 font-semibold text-rose-700 hover:bg-rose-100"
-                >
-                  NG例（メン限・前世）
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    fillPreset(
-                      "加賀美ハヤトと社築はカードゲーム（TCG）という同じ趣味で何度も対戦コラボしています！関係性タグ『同じ趣味』を追加してほしいです。",
-                      "https://www.youtube.com/channel/UCmovZ2th3Sqpd00F5RdeigQ"
-                    )
-                  }
-                  className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700 hover:bg-indigo-100"
-                >
-                  関係性タグ提案（趣味・尊敬等）
-                </button>
               </div>
 
               {localDuplicateWarning && (

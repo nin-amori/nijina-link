@@ -72,13 +72,15 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
   const liverMap = new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l]));
   const oshiCircle = getOshiCircle(snapshot.edges, oshiIds);
 
-  const liveAndUpcoming = snapshot.streams
+  const allLiveAndUpcoming = snapshot.streams
     .filter((s) => s.status === "live" || s.status === "upcoming")
     .sort((a, b) => {
       if (a.status !== b.status) return a.status === "live" ? -1 : 1;
       return (a.scheduledAt ?? a.publishedAt).localeCompare(b.scheduledAt ?? b.publishedAt);
-    })
-    .filter((s) => !onlyOshiCircle || s.participantIds.some((id) => oshiCircle.has(id)));
+    });
+  const liveAndUpcoming = allLiveAndUpcoming.filter(
+    (s) => !onlyOshiCircle || s.participantIds.some((id) => oshiCircle.has(id))
+  );
 
   const firstAndReunion = snapshot.insights.filter(
     (i) => i.kind === "first_collab" || i.kind === "long_time_reunion"
@@ -292,6 +294,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
       </section>
 
       {/* LIVE & Upcoming Schedule with Oshi Circle Filter */}
+      {allLiveAndUpcoming.length > 0 && (
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -346,6 +349,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
           </div>
         )}
       </section>
+      )}
 
       {/* Upcoming Birthdays (Next 30 Days, Active Livers) */}
       <section className="space-y-4">

@@ -231,6 +231,23 @@
   - `HomePage.tsx` の「収録ライバー」見出しに `ex-KR` を明記（現状 `JP / EN / ex-ID / 卒業アーカイブ` 表記）
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` に未分類タイトル頻出ゲーム（`DELTARUNE`, `バイオハザード`, `あつまれどうぶつの森`, `逆転裁判` 等）を追加
 
+### Loop 36（2026-12-28）— ダミーデータ・デモ UI 全面撤去 & 実在イベント修正 & 本番 D1 クリーンアップ
+- **ダミー配信の削除**: `data/streams/sample-streams.yaml`（Loop 0 の架空配信 24 件）を削除し、本番 D1 `nijina-db` からも該当 24 件（`youtube_video_id LIKE 'sample-%' OR id LIKE 'st-%'`）を削除（`2,963 → 2,939` 件、残存 `sample_*`: **0 件**）
+- **本番 D1 投稿履歴のクリーンアップ**: 事前自動スモークテスト投稿 27 件（`created_at < '2026-12-27T09:00:00Z'`）を削除し、実ユーザーの指摘 2 件（「にじさんじGTA 2026という企画は存在しません」）を `research_status = 'verified_tier1'` へ更新（対応理由 `reason_ja` 記載）
+- **実在イベント修正（`data/events/events.yaml`、20 → 19 企画）**:
+  - 架空の `nijisanji-music-fest-2026`（にじナ音楽祭・歌枠リレー）を削除
+  - `niji-gta-2026` を実在の `niji-gta-2024`（`2024-06-15`〜`2024-06-25`、主催: 叶・星川サラ、「にじサントス」100名超）へ修正し、開始後デビューの `lunlun` / `freodore` / `seible` を参加者から除外
+  - `nijisanji-koshien-2026` の `id`/`slug`/`nameJa` を維持しつつ実日程（`2026-08-08`〜`2026-08-11`、ドラフト `2026-07-04`、優勝: 宇佐美リト／麒麟高校）へ修正
+  - `nijisanji-mario-kart-2026`（`第8回マリオカートにじさんじ杯`、`2026-04-04`〜`2026-04-05`、主催: シェリン・バーガンディ）、`nijisanji-mahjong-2026`（`新春！にじさんじ麻雀杯2026`、`2026-01-10`〜`2026-01-12`）を修正
+- **デモ UI・テスト・スクリプト整理**:
+  - `SubmissionModal.tsx`: 「審査デモ:」プリセット 3 ボタン・`fillPreset` を削除し、プレースホルダーを一般化
+  - `StreamDetailPage.tsx`: 「サンプル枠のため…」を「この動画は公式埋め込みプレビューに対応していません。」へ変更
+  - `HomePage.tsx`: `allLiveAndUpcoming.length > 0` の時のみ LIVE・予定セクションを表示（Hero 無変更）
+  - `SchedulePage.tsx`: `allUpcomingCount === 0` の時は推しサークルではなく公開アーカイブ検索を案内する中立文言を表示
+  - `packages/graph-engine/test/graph.test.ts`: `sample-streams.yaml` 依存を除去し、インライン `MasterDataset` フィクスチャで `first_collab` / `long_time_reunion`（≥180日）/ `sharedStreams` を検証
+  - `scripts/triage-and-research.ts`: `example123` ダミーフォールバックを撤去し、引数未指定時は stderr 案内＋`exit(1)`
+- **検証**: 禁止語 grep 監査 **0 件**、`typecheck` 全ワークスペース/スクリプト PASS、`vitest` **7/7 files 79/79 PASS**、Worker SSR `1,477.08 kB`・クライアントエントリ `433.79 kB`（gzip `123.76 kB`・500kB 超警告 0 件）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

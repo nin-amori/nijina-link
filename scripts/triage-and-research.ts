@@ -4,10 +4,16 @@ import {
   researchApprovedSubmission,
 } from "@nijina/graph-engine";
 
-const rawText =
-  process.argv[2] ??
-  "2026年12月24日の甲斐田晴とペトラの初コラボ弾き語り枠が公開されています！";
-const rawUrl = process.argv[3] ?? "https://www.youtube.com/watch?v=example123";
+const rawText = process.argv[2]?.trim();
+const rawUrl = process.argv[3]?.trim() || undefined;
+
+if (!rawText) {
+  console.error(
+    "Usage: tsx scripts/triage-and-research.ts <text> [sourceUrl]\n" +
+      "Error: <text> argument is required and cannot be empty."
+  );
+  process.exit(1);
+}
 
 const input = SubmissionInputSchema.parse({
   text: rawText,

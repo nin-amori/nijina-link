@@ -16,11 +16,10 @@ describe("knowledge graph builder & insights", () => {
   const dataset = loadMasterDataset(dataDir);
   const snapshot = buildGraphSnapshot(dataset, { referenceDate: "2026-12-27" });
 
-  it("produces cross-branch edges and positive insights", () => {
+  it("produces cross-branch edges and positive insights on real dataset", () => {
     expect(snapshot.stats.totalEdges).toBeGreaterThan(20);
     expect(snapshot.stats.crossBranchEdges).toBeGreaterThan(5);
     expect(snapshot.insights.some((i) => i.kind === "first_collab")).toBe(true);
-    expect(snapshot.insights.some((i) => i.kind === "long_time_reunion")).toBe(true);
     expect(snapshot.insights.some((i) => i.kind === "trending_topic")).toBe(true);
     expect(snapshot.insights.some((i) => i.kind === "upcoming_milestone")).toBe(true);
   });
@@ -40,11 +39,132 @@ describe("knowledge graph builder & insights", () => {
     expect(circle.has("shu-yamino")).toBe(true);
   });
 
-  it("builds pair summary with shared streams and mutual livers", () => {
+  it("builds pair summary with shortest path on real dataset", () => {
     const summary = getPairSummary(snapshot, "mito-tsukino", "kenmochi-toya");
     expect(summary).not.toBeNull();
-    expect(summary!.sharedStreams.length).toBeGreaterThanOrEqual(2);
     expect(summary!.shortestPath.length).toBe(2);
+    expect(Array.isArray(summary!.sharedStreams)).toBe(true);
+  });
+
+  it("detects first_collab, long_time_reunion (>= 180 days), and sharedStreams from inline fixture", () => {
+    const fixture: MasterDataset = {
+      livers: [
+        {
+          id: "fx-alpha",
+          slug: "fx-alpha",
+          nameJa: "アルファ",
+          nameEn: "Alpha",
+          aliases: [],
+          branch: "JP",
+          status: "active",
+          debutDate: "2023-01-01",
+          birthday: "05-01",
+          colorHex: "#38BDF8",
+          oshiMark: "🔵",
+          youtubeChannelId: "UCfixture00000000000001",
+          unitIds: [],
+          summaryJa: "",
+          summaryEn: "",
+        },
+        {
+          id: "fx-beta",
+          slug: "fx-beta",
+          nameJa: "ベータ",
+          nameEn: "Beta",
+          aliases: [],
+          branch: "EN",
+          status: "active",
+          debutDate: "2023-02-01",
+          birthday: "06-01",
+          colorHex: "#EC4899",
+          oshiMark: "🩷",
+          youtubeChannelId: "UCfixture00000000000002",
+          unitIds: [],
+          summaryJa: "",
+          summaryEn: "",
+        },
+        {
+          id: "fx-gamma",
+          slug: "fx-gamma",
+          nameJa: "ガンマ",
+          nameEn: "Gamma",
+          aliases: [],
+          branch: "JP",
+          status: "active",
+          debutDate: "2023-03-01",
+          birthday: "07-01",
+          colorHex: "#10B981",
+          oshiMark: "🟢",
+          youtubeChannelId: "UCfixture00000000000003",
+          unitIds: [],
+          summaryJa: "",
+          summaryEn: "",
+        },
+      ],
+      groups: [],
+      events: [],
+      streams: [
+        {
+          id: "fx-first-collab",
+          youtubeVideoId: "fxvid000001",
+          title: "Alpha x Beta First Collab",
+          description: "",
+          hostLiverId: "fx-alpha",
+          participantIds: ["fx-alpha", "fx-beta"],
+          publishedAt: "2026-12-20T12:00:00Z",
+          status: "archive",
+          streamType: "collab",
+          isMembersOnly: false,
+          addedVia: "auto_sync",
+        },
+        {
+          id: "fx-reunion-old",
+          youtubeVideoId: "fxvid000002",
+          title: "Alpha x Gamma Early Stream",
+          description: "",
+          hostLiverId: "fx-alpha",
+          participantIds: ["fx-alpha", "fx-gamma"],
+          publishedAt: "2026-06-01T12:00:00Z",
+          status: "archive",
+          streamType: "collab",
+          isMembersOnly: false,
+          addedVia: "auto_sync",
+        },
+        {
+          id: "fx-reunion-new",
+          youtubeVideoId: "fxvid000003",
+          title: "Alpha x Gamma Reunion Stream",
+          description: "",
+          hostLiverId: "fx-gamma",
+          participantIds: ["fx-alpha", "fx-gamma"],
+          publishedAt: "2026-12-18T12:00:00Z",
+          status: "archive",
+          streamType: "collab",
+          isMembersOnly: false,
+          addedVia: "auto_sync",
+        },
+      ],
+      relations: [],
+    };
+
+    const fxSnapshot = buildGraphSnapshot(fixture, { referenceDate: "2026-12-27" });
+    const firstCollab = fxSnapshot.insights.find((i) => i.kind === "first_collab");
+    expect(firstCollab).toBeDefined();
+    expect(firstCollab!.streamId).toBe("fx-first-collab");
+    expect(firstCollab!.liverIds).toEqual(expect.arrayContaining(["fx-alpha", "fx-beta"]));
+
+    const reunion = fxSnapshot.insights.find((i) => i.kind === "long_time_reunion");
+    expect(reunion).toBeDefined();
+    expect(reunion!.streamId).toBe("fx-reunion-new");
+    expect(reunion!.liverIds).toEqual(expect.arrayContaining(["fx-alpha", "fx-gamma"]));
+
+    const summary = getPairSummary(fxSnapshot, "fx-alpha", "fx-gamma");
+    expect(summary).not.toBeNull();
+    expect(summary!.sharedStreams.map((s) => s.id)).toEqual(
+      expect.arrayContaining(["fx-reunion-old", "fx-reunion-new"])
+    );
+    expect(summary!.sharedStreams).toHaveLength(2);
+    expect(summary!.shortestPath.map((l) => l.id)).toEqual(["fx-alpha", "fx-gamma"]);
   });
 
   it("attaches curated & auto-derived relation qualifiers sorted major -> medium -> minor", () => {
