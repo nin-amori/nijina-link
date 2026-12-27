@@ -73,6 +73,7 @@ async function main() {
       {
         cwd: webDir,
         encoding: "utf8",
+        maxBuffer: 20 * 1024 * 1024,
         env: { ...process.env, CI: "true", WRANGLER_HIDE_BANNER: "true" },
         stdio: ["ignore", "pipe", "pipe"],
       }
