@@ -240,6 +240,22 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/学マス|学園アイドルマスター/i, "学園アイドルマスター"],
   [/shadowverse|シャドバ|シャドウバース/i, "Shadowverse"],
   [/ブルーアーカイブ|ブルアカ|blue\s*archive/i, "ブルーアーカイブ"],
+  [/プチプラネット|petit\s*planet/i, "プチプラネット"],
+  [/path\s*of\s*exile\s*2|\bpoe\s*2\b/i, "Path of Exile 2"],
+  [/drunken\s*goddess/i, "Drunken Goddess Reflux"],
+  [/\boutlier\b|アウトライアー/i, "OUTLIER"],
+  [
+    /スーパーマリオ(?!パーティ|パーティー)|super\s*mario(?!\s*party)|ペーパーマリオ|paper\s*mario|マリオ64|マリオギャラクシー|マリオサンシャイン|マリオワンダー|マリオrpg|mario\s*rpg/i,
+    "スーパーマリオ",
+  ],
+  [/パラノマサイト|paranormasight/i, "パラノマサイト"],
+  [/メタファー(?:[：:\s]|リファンタジオ)|【[^】]*メタファー[^】]*】|metaphor:\s*refantazio/i, "メタファー：リファンタジオ"],
+  [/鳴潮|wuthering\s*waves/i, "鳴潮"],
+  [/slay\s*the\s*spire/i, "Slay the Spire"],
+  [/逆転検事|ace\s*attorney\s*investigations/i, "逆転検事"],
+  [/silent\s*hill|サイレントヒル/i, "SILENT HILL"],
+  [/(?<![A-Za-z0-9])PEAK(?![A-Za-z0-9])/, "PEAK"],
+  [/龍が如く|\byakuza\b/i, "龍が如く"],
 ];
 
 export function inferGameTag(text: string, existing?: string | null): string | undefined {

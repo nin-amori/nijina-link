@@ -100,6 +100,25 @@ describe("inferGameTag", () => {
     expect(inferGameTag("【逆転裁判123 成歩堂セレクション】")).toBe("逆転裁判");
     expect(inferGameTag("【魔法少女ノ魔女裁判】初見")).toBe("魔法少女ノ魔女裁判");
     expect(inferGameTag("【FF14】星芒祭2026")).toBe("FINAL FANTASY");
+    expect(inferGameTag("【Petit Planet】Christmas Party!!")).toBe("プチプラネット");
+    expect(inferGameTag("【 プチプラネット 】#1")).toBe("プチプラネット");
+    expect(inferGameTag("POE2 13 | シャドウ | #pathofexile2")).toBe("Path of Exile 2");
+    expect(inferGameTag("【 Path of Exile 2 】エンドゲーム")).toBe("Path of Exile 2");
+    expect(inferGameTag("【Drunken Goddess Reflux】Maid Drinks")).toBe("Drunken Goddess Reflux");
+    expect(inferGameTag("【OUTLIER】NPCのフリして隠れてみた")).toBe("OUTLIER");
+    expect(inferGameTag("【#09 ペーパーマリオRPG】大冒険")).toBe("スーパーマリオ");
+    expect(inferGameTag("【スーパーマリオワールド】初見")).toBe("スーパーマリオ");
+    expect(inferGameTag("【スーパーマリオパーティジャンボリー】")).toBe("マリオパーティ");
+    expect(inferGameTag("【パラノマサイト FILE38 伊勢人魚物語】")).toBe("パラノマサイト");
+    expect(inferGameTag("#11【メタファー：リファンタジオ】")).toBe("メタファー：リファンタジオ");
+    expect(inferGameTag("これは表現のメタファーです")).toBeUndefined();
+    expect(inferGameTag("【Wuthering Waves】Merry Krisis")).toBe("鳴潮");
+    expect(inferGameTag("【Slay the Spire 2】久々のスレスパ")).toBe("Slay the Spire");
+    expect(inferGameTag("【逆転検事】 #12 第5話")).toBe("逆転検事");
+    expect(inferGameTag("【Silent Hill f】Pt.4")).toBe("SILENT HILL");
+    expect(inferGameTag("【PEAK】山頂登りきるまで")).toBe("PEAK");
+    expect(inferGameTag("peak performance chat")).toBeUndefined();
+    expect(inferGameTag("『龍が如く 極』ダイジェスト")).toBe("龍が如く");
   });
 
   it("matches ポケモン", () => {

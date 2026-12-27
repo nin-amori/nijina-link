@@ -293,6 +293,18 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類頻出タイトル追加（`プチプラネット`, `OUTLIER`, `Path of Exile 2`, `パラノマサイト`, `メタファー` 等）
   - `KnowledgeGraphCanvas` や一覧ページの細部 UX 調整（例：支部バッジ色と各ページバッジ色の統一・モバイル操作性改善）
 
+### Loop 41（2026-12-28）— 日次自律ループ: `inferGameTag` ゲームタグ抽出ルール拡充（47 → 60ルール）
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,034` 件・公開配信 `3,033` 件 / `8,433` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 10 run すべて Green。本番 `/api/snapshot`（`3,033` 件）監査でメン限混入 `0` 件を確認する一方、ゲームタグ付与は `1,018 / 3,033` 件にとどまり、`プチプラネット`・`Path of Exile 2`・`Drunken Goddess Reflux`・`OUTLIER`・`スーパーマリオ` 等の頻出配信タイトルが未分類だった
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `GAME_TAG_RULES` を 47 → **60 ルール**へ拡充（`プチプラネット`, `Path of Exile 2`, `Drunken Goddess Reflux`, `OUTLIER`, `スーパーマリオ` ※`マリオパーティ`/`Mario Kart` 非干渉ガード付き, `パラノマサイト`, `メタファー：リファンタジオ`, `鳴潮`, `Slay the Spire`, `逆転検事`, `SILENT HILL`, `PEAK` ※大文字完全一致境界, `龍が如く` を追加）
+  - 本番スナップショット `3,033` 件に対する事前照合で `+141` 件の追加タグ付与（`1,018 → 1,159` 件、誤検出 0 件）を確認
+  - `extractor.test.ts` に新規 13 ルールおよび誤検出防止テスト（`これは表現のメタファーです`, `peak performance chat`, `スーパーマリオパーティジャンボリー`）を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 81/81 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `434.34 kB`・gzip `123.90 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
+  - `KnowledgeGraphCanvas` の支部バッジ色（`EN`/`ex-ID`/`ex-KR`）と各一覧・詳細ページバッジ色の統一
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（`ウマ娘`, `モンスターストライク`, `トモダチコレクション`, `ELDEN RING NIGHTREIGN` 等）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
