@@ -70,16 +70,15 @@ export function LiverDetailPage({
   const events = snapshot.events.filter((ev) => ev.participantIds.includes(liver.id));
 
   const collabCount = streams.filter((s) => s.participantIds.length >= 2).length;
-  const crossBranchCount = relations.filter((r) => r.edge.isCrossBranch).length;
   const liverUrl = `https://nijina.link/livers/${encodeURIComponent(liver.slug)}`;
-  const liverShareText = `${displayName(liver, "ja")} の活動DB＆関係性グラフ：つながり${relations.length}名・越境リンク${crossBranchCount}件 | にじナ！`;
+  const liverShareText = `${displayName(liver, "ja")} の活動DB＆関係性グラフ：つながり${relations.length}名・公開配信${streams.length}件 | にじナ！`;
 
   const handleCopySummary = async () => {
     const unitNames = groups.map((g) => (lang === "ja" ? g.nameJa : g.nameEn));
     const topConnected = relations.slice(0, 5).map(({ other, edge }) =>
       lang === "ja"
-        ? `・${displayName(other, "ja")}（コラボ${edge.collabCount}回${edge.isCrossBranch ? "・越境" : ""}）`
-        : `- ${displayName(other, "en")} (${edge.collabCount} collabs${edge.isCrossBranch ? ", cross-branch" : ""})`
+        ? `・${displayName(other, "ja")}（コラボ${edge.collabCount}回）`
+        : `- ${displayName(other, "en")} (${edge.collabCount} collabs)`
     );
     const summaryText = (
       lang === "ja"
@@ -87,7 +86,7 @@ export function LiverDetailPage({
             `${displayName(liver, "ja")}（${liver.branch}）| にじナ！関係性サマリー`,
             `デビュー: ${liver.debutDate}`,
             ...(unitNames.length > 0 ? [`所属ユニット: ${unitNames.join(" / ")}`] : []),
-            `つながり: ${relations.length}名（越境リンク: ${crossBranchCount}件）`,
+            `つながり: ${relations.length}名（公開配信: ${streams.length}件）`,
             ...(topConnected.length > 0 ? ["よく繋がるライバー Top 5:", ...topConnected] : []),
             liverUrl,
             "#にじナ #にじさんじ",
@@ -96,7 +95,7 @@ export function LiverDetailPage({
             `${displayName(liver, "en")} (${liver.branch}) | nijina.link Relationship Summary`,
             `Debut: ${liver.debutDate}`,
             ...(unitNames.length > 0 ? [`Units: ${unitNames.join(" / ")}`] : []),
-            `Connections: ${relations.length} (Cross-branch: ${crossBranchCount})`,
+            `Connections: ${relations.length} (Streams: ${streams.length})`,
             ...(topConnected.length > 0 ? ["Top 5 Connected Livers:", ...topConnected] : []),
             liverUrl,
             "#にじナ #にじさんじ",
@@ -286,8 +285,8 @@ export function LiverDetailPage({
               <div className="text-[11px] text-slate-500">コラボ率</div>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
-              <div className="text-2xl font-extrabold text-amber-600">{crossBranchCount}</div>
-              <div className="text-[11px] text-slate-500">越境リンク</div>
+              <div className="text-2xl font-extrabold text-amber-600">{streams.length}</div>
+              <div className="text-[11px] text-slate-500">公開配信</div>
             </div>
           </div>
 
@@ -315,11 +314,6 @@ export function LiverDetailPage({
                       <span className="text-sm font-bold text-slate-800">
                         {displayName(other, lang)}
                       </span>
-                      {edge.isCrossBranch && (
-                        <span className="rounded bg-amber-100 px-1.5 text-[9px] font-bold text-amber-800">
-                          越境
-                        </span>
-                      )}
                     </div>
                     <span className="shrink-0 text-xs font-semibold text-indigo-600">
                       コラボ {edge.collabCount}回 →

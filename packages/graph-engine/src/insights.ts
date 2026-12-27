@@ -78,12 +78,12 @@ export function generateInsights(
       kind: "first_collab",
       titleJa: `初コラボ誕生：${a.nameJa} × ${b.nameJa}`,
       titleEn: `First Collab: ${a.nameEn} × ${b.nameEn}`,
-      bodyJa: `${edge.isCrossBranch ? "JP×EN越境の" : ""}新しいつながりが生まれました！「${stream.title}」`,
-      bodyEn: `A brand-new${edge.isCrossBranch ? " cross-branch" : ""} link formed via "${stream.title}".`,
+      bodyJa: `新しいつながりが生まれました！「${stream.title}」`,
+      bodyEn: `A brand-new link formed via "${stream.title}".`,
       liverIds: [a.id, b.id],
       streamId: stream.id,
       occurredAt: stream.scheduledAt ?? stream.publishedAt,
-      badge: edge.isCrossBranch ? "NEW · JP×EN" : "NEW COLLAB",
+      badge: "NEW COLLAB",
       accentHex: "#EC4899",
     });
   }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Clock, ExternalLink, Play, Radio, Sparkles, X } from "lucide-react";
 import type { Liver, Stream } from "@nijina/schema";
-import { displayName, formatDateTimeJst, isCrossBranchStream, type Lang } from "../lib/api";
+import { displayName, formatDateTimeJst, type Lang } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
 
 interface StreamCardProps {
@@ -31,7 +31,6 @@ export function StreamCard({
   const participants = stream.participantIds
     .map((id) => liverMap.get(id))
     .filter((l): l is Liver => Boolean(l));
-  const isCross = isCrossBranchStream(stream, liverMap);
   const host = liverMap.get(stream.hostLiverId);
   const isRealYt = REAL_YOUTUBE_ID_RE.test(stream.youtubeVideoId);
   const videoUrl = isRealYt
@@ -124,11 +123,6 @@ export function StreamCard({
           {stream.status === "archive" && (
             <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
               {formatDateTimeJst(stream.publishedAt)}
-            </span>
-          )}
-          {isCross && (
-            <span className="rounded-full bg-gradient-to-r from-indigo-500 to-amber-500 px-2 py-0.5 text-[10px] font-bold text-white">
-              JP×EN
             </span>
           )}
           {stream.gameTag && (

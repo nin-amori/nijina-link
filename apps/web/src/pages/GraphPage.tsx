@@ -406,7 +406,6 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
               "mentor_junior",
               "combo_nickname",
               "music_partner",
-              "language_bridge",
               "other",
             ] as const
           ).map((k) => (
@@ -594,7 +593,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                     </div>
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                <div className="grid grid-cols-2 gap-2 text-center text-xs">
                   <div className="rounded-lg bg-slate-50 p-2">
                     <div className="font-extrabold text-slate-900">{activeSelectedNode.degree}</div>
                     <div className="text-[10px] text-slate-500">つながり</div>
@@ -602,10 +601,6 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                   <div className="rounded-lg bg-slate-50 p-2">
                     <div className="font-extrabold text-slate-900">{activeSelectedNode.collabCount}</div>
                     <div className="text-[10px] text-slate-500">コラボ数</div>
-                  </div>
-                  <div className="rounded-lg bg-slate-50 p-2">
-                    <div className="font-extrabold text-amber-600">{activeSelectedNode.crossBranchCount}</div>
-                    <div className="text-[10px] text-slate-500">越境</div>
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
@@ -649,11 +644,6 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                       {k}
                     </span>
                   ))}
-                  {activeSelectedEdge.isCrossBranch && (
-                    <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-bold text-orange-700">
-                      JP×EN越境
-                    </span>
-                  )}
                 </div>
                 <div className="text-xs text-slate-600">
                   共演回数: <strong>{activeSelectedEdge.collabCount}</strong> 回 ／ 楽曲:{" "}

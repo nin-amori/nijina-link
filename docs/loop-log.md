@@ -181,6 +181,11 @@
 - **Track C（オムニ検索キーボード UX・ライバー詳細→グラフ直行・UIスモーク拡張）**: `Header.tsx` に `⌘K`/`Ctrl+K`/`/` ショートカット、デスクトップ `/` キーキャップヒント、空クエリ時の「クイック移動」5ルート、`ArrowUp`/`ArrowDown`/`Enter`/`Escape` 操作を実装。`LiverDetailPage.tsx` に「相関グラフで開く」ボタン（`{ focus: liver.id }`）を追加。`scripts/ui-smoke.ts` に `/events/nijisanji-koshien-2026` を追加し **18 チェック（9ルート × 2ビューポート）** へ拡張
 - **ローカル検証**: 全パッケージ・スクリプト `typecheck` PASS、`vitest` **6/6 files 41/41 PASS**、Worker SSR `1,463.55 kB`・クライアントエントリ `426.60 kB`（gzip `122.24 kB`・500kB超警告 0件）
 
+### Loop 30（2026-12-27）— 並列実行: 「越境」UI・ラベル・自動修飾の全面撤去（後方互換維持）
+- **Track A（エンジン・SEO・データ）**: `graph-builder.ts` の `auto-cross-*` 自動生成を撤去（JSON/Zod の互換フィールドは維持）、`qualifiers.ts` の `language_bridge` 表示を「多言語交流」/ `Multilingual` へ改称、`insights.ts` / `seo.ts` / `qualifiers.yaml` / `jp.yaml` から「越境」表記を除去（該当 **0 件**）
+- **Track B（フロントエンド 12 ファイル）**: `HomePage`（4枠目を公開配信へ）・`KnowledgeGraphCanvas`（オレンジ破線・凡例 `JP×EN` 撤去）・`GraphPage`（`language_bridge` フィルタ・`越境` 指標/バッジ撤去）・`StatsPage`（4枠目 KPI を「ユニット・企画数」へ、TOP 10 ランキングを「コラボ回数ランキング TOP 10」へ刷新）・`LiversPage`（`越境数順` ソート＆カウンター撤去）・`LiverDetailPage`（`公開配信` へ、シェア/サマリーコピーから除去）・`PairDetailPage`・`UnitDetailPage`（`メンバー間リンク` へ）・`EventDetailPage`（3列カードへ）・`SchedulePage`（`JP×EN越境のみ` トグル撤去）・`StreamDetailPage`・`StreamCard` を整理
+- **ローカル検証**: `typecheck` 全パス、`vitest` **6/6 files 41/41 PASS**、Worker SSR `1,463.54 kB`・クライアントエントリ `425.94 kB`（gzip `122.07 kB`・500kB超警告 0件）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

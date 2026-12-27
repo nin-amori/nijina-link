@@ -62,8 +62,8 @@
   scale: medium
   labelJa: 歌声への憧れ
   labelEn: Admires powerhouse vocals
-  detailJa: 戌亥とこの圧倒的な歌唱力に憧れており、JP×ENの音楽交流でも親しまれている。
-  detailEn: Admires Toko Inui's remarkable vocal talent across JP×EN music scenes.
+  detailJa: 戌亥とこの圧倒的な歌唱力に憧れており、音楽交流でも親しまれている。
+  detailEn: Admires Toko Inui's remarkable vocal talent across international music scenes.
   autoDerived: false
   addedVia: master
 
@@ -89,7 +89,7 @@
   labelJa: 配信スタイルへの敬意
   labelEn: Respects streaming craft
   detailJa: 長時間の丁寧な企画運営と幅広い交友を持つ先輩・叶へ敬意を持っている。
-  detailEn: Appreciates Kanae's calm hosting and wide cross-branch network.
+  detailEn: Appreciates Kanae's calm hosting and wide network.
   autoDerived: false
   addedVia: master
 
@@ -298,7 +298,7 @@
   kind: game_team
   scale: medium
   labelJa: "同じゲームチーム: 国際サーバー企画"
-  labelEn: "Game Team: Cross-Branch Server"
+  labelEn: "Game Team: Large Server"
   detailJa: マイクラ・GTA等の国際コラボでJP/ENの枠を越えて共闘。
   detailEn: Joined forces across EN and JP Minecraft / GTA server sessions.
   autoDerived: false
@@ -391,7 +391,7 @@
   scale: minor
   labelJa: "同じ趣味: 英語・日本語バイリンガル交流"
   labelEn: "Shared Hobby: Bilingual Exchange"
-  detailJa: 日英バイリンガルとしてJP×ENの国際コラボや雑談の架け橋を担う。
+  detailJa: 日英バイリンガルとして国際コラボや雑談の架け橋を担う。
   detailEn: Bilingual hosts smoothing communication across JP and EN collaborations.
   autoDerived: false
   addedVia: master
@@ -667,8 +667,8 @@
   directed: false
   kind: language_bridge
   scale: medium
-  labelJa: "越境の架け橋: 多言語トーク"
-  labelEn: "Cross-Branch Bridge: Multilingual"
+  labelJa: "多言語交流: 多言語トーク"
+  labelEn: "Multilingual: Talk"
   detailJa: 英語・フランス語・日本語に堪能なヴェザリウスとバイリンガルのオリバーによる国際交流の架け橋。
   detailEn: Multilingual bridge pairing French/EN/JP speaker Vezalius with
     bilingual Oliver.
@@ -818,10 +818,10 @@
   directed: false
   kind: language_bridge
   scale: medium
-  labelJa: "越境の架け橋: VCR / enigma"
-  labelEn: "Cross-Branch Bridge: VCR / enigma"
+  labelJa: "多言語交流: VCR / enigma"
+  labelEn: "Multilingual: VCR / enigma"
   detailJa: 日本語堪能なENライバー狂蘭メロコとJPのフレン・E・ルスタリオが大型企画・カバーで共演。
-  detailEn: Bilingual JP×EN pairing shining across VCR server sessions and enigma covers.
+  detailEn: Bilingual pairing shining across VCR server sessions and enigma covers.
   autoDerived: false
   addedVia: master
 - id: rel-event-debirungames-yorumi-lunlun
@@ -1235,8 +1235,8 @@
   directed: false
   kind: language_bridge
   scale: medium
-  labelJa: "越境の架け橋: ex-KR先輩後輩"
-  labelEn: "Cross-Branch Bridge: ex-KR Senpai-Kohai"
+  labelJa: "多言語交流: ex-KR先輩後輩"
+  labelEn: "Multilingual: ex-KR Senpai-Kohai"
   detailJa: 元NIJISANJI KR出身のミン・スゥーハ（1期生）とセフィナ（5期生）。日本語でも精力的に活動。
   detailEn: Former NIJISANJI KR members Min Suha (1st) and Seffyna (5th) active
     across KR and JP.
@@ -1963,7 +1963,7 @@
   labelJa: "同期: XSOLEIL"
   labelEn: "Same Wave: XSOLEIL"
   detailJa: NIJISANJI EN 7期生XSOLEILの同期であり、日英バイリンガルとして国際コラボでも共演。
-  detailEn: Bilingual XSOLEIL wave mates who brightened cross-branch JP×EN collaborations.
+  detailEn: Bilingual XSOLEIL wave mates who brightened international collaborations.
   autoDerived: false
   addedVia: master
 - id: rel-wave-kr1-yuya-suha

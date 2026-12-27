@@ -107,8 +107,8 @@ export const RELATION_QUALIFIER_META: Record<
   },
   language_bridge: {
     kind: "language_bridge",
-    labelJa: "越境の架け橋",
-    labelEn: "Cross-Branch Bridge",
+    labelJa: "多言語交流",
+    labelEn: "Multilingual",
     defaultScale: "minor",
     accentHex: "#0891B2",
     badgeClass: "border-cyan-200 bg-cyan-50 text-cyan-800",

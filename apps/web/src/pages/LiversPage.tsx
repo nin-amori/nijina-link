@@ -28,7 +28,7 @@ interface LiversPageProps {
 
 type BranchFilter = "ALL" | Branch;
 type StatusFilter = "ALL" | LiverStatus;
-type SortKey = "degree" | "collabCount" | "crossBranchCount" | "debutDate" | "name";
+type SortKey = "degree" | "collabCount" | "debutDate" | "name";
 
 const BRANCH_OPTIONS: readonly BranchFilter[] = ["ALL", "JP", "EN", "ex-ID", "ex-KR"];
 
@@ -120,17 +120,12 @@ export function LiversPage({
       const degB = nodeB?.degree ?? 0;
       const colA = nodeA?.collabCount ?? 0;
       const colB = nodeB?.collabCount ?? 0;
-      const crossA = nodeA?.crossBranchCount ?? 0;
-      const crossB = nodeB?.crossBranchCount ?? 0;
 
       if (sortBy === "degree") {
         if (degB !== degA) return degB - degA;
         if (colB !== colA) return colB - colA;
       } else if (sortBy === "collabCount") {
         if (colB !== colA) return colB - colA;
-        if (degB !== degA) return degB - degA;
-      } else if (sortBy === "crossBranchCount") {
-        if (crossB !== crossA) return crossB - crossA;
         if (degB !== degA) return degB - degA;
       } else if (sortBy === "debutDate") {
         const cmp = a.debutDate.localeCompare(b.debutDate);
@@ -319,9 +314,6 @@ export function LiversPage({
             >
               <option value="degree">{lang === "ja" ? "つながり数順" : "Most Connected"}</option>
               <option value="collabCount">{lang === "ja" ? "コラボ数順" : "Most Collabs"}</option>
-              <option value="crossBranchCount">
-                {lang === "ja" ? "越境数順" : "Most Cross-Branch"}
-              </option>
               <option value="debutDate">{lang === "ja" ? "デビュー日順" : "Debut Date"}</option>
               <option value="name">{lang === "ja" ? "名前順" : "Name"}</option>
             </select>
@@ -360,7 +352,6 @@ export function LiversPage({
             const node = nodeMap.get(liver.id);
             const degree = node?.degree ?? 0;
             const collabCount = node?.collabCount ?? 0;
-            const crossBranchCount = node?.crossBranchCount ?? 0;
             const firstUnitId = liver.unitIds[0];
             const firstUnit = firstUnitId ? groupMap.get(firstUnitId) : undefined;
             const isOshi = oshiSet.has(liver.id);
@@ -478,7 +469,7 @@ export function LiversPage({
                   </div>
 
                   {/* Graph Counters */}
-                  <div className="mt-auto grid grid-cols-3 gap-1.5 border-t border-slate-100 pt-3 text-center">
+                  <div className="mt-auto grid grid-cols-2 gap-1.5 border-t border-slate-100 pt-3 text-center">
                     <div className="rounded-lg bg-slate-50 px-1 py-1.5">
                       <div className="text-xs font-extrabold text-slate-900">{degree}</div>
                       <div className="text-[10px] font-medium text-slate-500">
@@ -489,14 +480,6 @@ export function LiversPage({
                       <div className="text-xs font-extrabold text-slate-900">{collabCount}</div>
                       <div className="text-[10px] font-medium text-slate-500">
                         {lang === "ja" ? "コラボ" : "Collabs"}
-                      </div>
-                    </div>
-                    <div className="rounded-lg bg-slate-50 px-1 py-1.5">
-                      <div className="text-xs font-extrabold text-indigo-700">
-                        {crossBranchCount}
-                      </div>
-                      <div className="text-[10px] font-medium text-slate-500">
-                        {lang === "ja" ? "越境" : "Cross"}
                       </div>
                     </div>
                   </div>

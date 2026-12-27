@@ -3,7 +3,6 @@ import {
   ArrowRight,
   BarChart3,
   Calendar,
-  Globe2,
   Handshake,
   Layers,
   Network,
@@ -65,7 +64,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
     nodeMap,
     totalQualifiers,
     topConnected,
-    topCrossBranch,
+    topCollaborators,
     topPairs,
     qualifierDistribution,
     maxQualifierCount,
@@ -92,20 +91,14 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
       .sort((a, b) => {
         if (b.degree !== a.degree) return b.degree - a.degree;
         if (b.collabCount !== a.collabCount) return b.collabCount - a.collabCount;
-        if (b.crossBranchCount !== a.crossBranchCount) {
-          return b.crossBranchCount - a.crossBranchCount;
-        }
         return a.nameJa.localeCompare(b.nameJa, "ja");
       });
 
-    const crossBranch = [...snapshot.nodes]
-      .filter((n) => n.crossBranchCount > 0)
+    const collaborators = [...snapshot.nodes]
+      .filter((n) => n.collabCount > 0)
       .sort((a, b) => {
-        if (b.crossBranchCount !== a.crossBranchCount) {
-          return b.crossBranchCount - a.crossBranchCount;
-        }
-        if (b.degree !== a.degree) return b.degree - a.degree;
         if (b.collabCount !== a.collabCount) return b.collabCount - a.collabCount;
+        if (b.degree !== a.degree) return b.degree - a.degree;
         return a.nameJa.localeCompare(b.nameJa, "ja");
       })
       .slice(0, 10);
@@ -173,7 +166,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
       nodeMap: nMap,
       totalQualifiers: qualTotal,
       topConnected: connected,
-      topCrossBranch: crossBranch,
+      topCollaborators: collaborators,
       topPairs: pairs,
       qualifierDistribution: qDist,
       maxQualifierCount: maxQ,
@@ -191,12 +184,12 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
   }, [topConnected, branchFilter]);
 
   const maxDegreeInView = Math.max(1, ...filteredTopConnected.map((n) => n.degree));
-  const maxCrossInView = Math.max(1, ...topCrossBranch.map((n) => n.crossBranchCount));
+  const maxCollabInView = Math.max(1, ...topCollaborators.map((n) => n.collabCount));
 
   const shareText =
     lang === "ja"
-      ? `にじナ！統計・ランキング：ライバー${snapshot.stats.totalLivers}名・関係性${snapshot.stats.totalEdges}本・越境リンク${snapshot.stats.crossBranchEdges}本・修飾タグ${totalQualifiers}件 #にじナ #nijina`
-      : `NIJINA Stats & Rankings: ${snapshot.stats.totalLivers} livers, ${snapshot.stats.totalEdges} edges, ${snapshot.stats.crossBranchEdges} cross-branch links #nijina`;
+      ? `にじナ！統計・ランキング：ライバー${snapshot.stats.totalLivers}名・関係性${snapshot.stats.totalEdges}本・修飾タグ${totalQualifiers}件 #にじナ #nijina`
+      : `NIJINA Stats & Rankings: ${snapshot.stats.totalLivers} livers, ${snapshot.stats.totalEdges} edges, ${totalQualifiers} qualifier tags #nijina`;
 
   const kpis = [
     {
@@ -221,13 +214,10 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
       iconClass: "bg-sky-50 text-sky-600",
     },
     {
-      label: lang === "ja" ? "JP×EN越境リンク" : "Cross-Branch",
-      value: snapshot.stats.crossBranchEdges,
-      sub:
-        snapshot.stats.totalEdges > 0
-          ? `${Math.round((snapshot.stats.crossBranchEdges / snapshot.stats.totalEdges) * 100)}% of edges`
-          : "0%",
-      icon: Globe2,
+      label: lang === "ja" ? "ユニット・企画数" : "Units / Events",
+      value: `${snapshot.groups.length} / ${snapshot.events.length}`,
+      sub: lang === "ja" ? "ユニット / 大型企画" : "Units / Events",
+      icon: Trophy,
       iconClass: "bg-cyan-50 text-cyan-600",
     },
     {
@@ -285,7 +275,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
           </h1>
           <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
             {lang === "ja"
-              ? `にじナ！収録データ（${snapshot.referenceDate}時点・${snapshot.version}）から算出したライバーつながり・越境ハブ・関係性ペア・修飾タグの集計ダッシュボードです。`
+              ? `にじナ！収録データ（${snapshot.referenceDate}時点・${snapshot.version}）から算出したライバーつながり・コラボ回数・関係性ペア・修飾タグの集計ダッシュボードです。`
               : `Rankings and distributions computed directly from the nijina.link graph snapshot (${snapshot.referenceDate}, ${snapshot.version}).`}
           </p>
         </div>
@@ -406,7 +396,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
         </div>
       </section>
 
-      {/* Rankings Row: Connected TOP 15 & Cross-branch TOP 10 */}
+      {/* Rankings Row: Connected TOP 15 & Collaborators TOP 10 */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* つながり数ランキング TOP 15 */}
         <section className="min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-7">
@@ -496,11 +486,6 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                       <span>
                         {lang === "ja" ? `コラボ ${node.collabCount}回` : `${node.collabCount} collabs`}
                       </span>
-                      <span className="text-cyan-700">
-                        {lang === "ja"
-                          ? `越境 ${node.crossBranchCount}`
-                          : `Cross ${node.crossBranchCount}`}
-                      </span>
                     </div>
                   </div>
 
@@ -518,26 +503,26 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
           </div>
         </section>
 
-        {/* JP×EN 越境ハブランキング TOP 10 */}
+        {/* コラボ回数ランキング TOP 10 */}
         <section className="min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-5">
           <div className="min-w-0">
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-              <Globe2 className="h-5 w-5 shrink-0 text-cyan-600" />
+              <Handshake className="h-5 w-5 shrink-0 text-cyan-600" />
               <span className="truncate">
-                {lang === "ja" ? "JP×EN 越境ハブランキング TOP 10" : "Cross-Branch Hubs TOP 10"}
+                {lang === "ja" ? "コラボ回数ランキング TOP 10" : "Top Collaborators TOP 10"}
               </span>
             </h2>
             <p className="mt-0.5 text-[11px] text-slate-500">
               {lang === "ja"
-                ? "別ブランチ（JP↔EN等）との直接リンク数順"
-                : "Sorted by cross-branch direct connections"}
+                ? "記録されたコラボ共演回数順"
+                : "Sorted by recorded collab count"}
             </p>
           </div>
 
           <div className="mt-4 divide-y divide-slate-100">
-            {topCrossBranch.map((node, idx) => {
+            {topCollaborators.map((node, idx) => {
               const rank = idx + 1;
-              const pct = Math.max(6, Math.round((node.crossBranchCount / maxCrossInView) * 100));
+              const pct = Math.max(6, Math.round((node.collabCount / maxCollabInView) * 100));
               return (
                 <button
                   key={node.id}
@@ -579,25 +564,25 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                     </div>
                     <div className="mt-1 text-[10px] font-medium text-slate-500">
                       {lang === "ja"
-                        ? `全体 ${node.degree}名中 ${node.crossBranchCount}名が越境`
-                        : `${node.crossBranchCount} of ${node.degree} links`}
+                        ? `つながり ${node.degree}名`
+                        : `${node.degree} links`}
                     </div>
                   </div>
 
                   <div className="shrink-0 text-right">
                     <div className="text-sm font-extrabold text-cyan-700 sm:text-base">
-                      {node.crossBranchCount}
+                      {node.collabCount}
                     </div>
                     <div className="text-[9px] font-bold text-slate-400">
-                      {lang === "ja" ? "越境" : "cross"}
+                      {lang === "ja" ? "コラボ" : "collabs"}
                     </div>
                   </div>
                 </button>
               );
             })}
-            {topCrossBranch.length === 0 && (
+            {topCollaborators.length === 0 && (
               <p className="py-6 text-center text-xs text-slate-500">
-                {lang === "ja" ? "越境リンクデータがまだありません。" : "No cross-branch links yet."}
+                {lang === "ja" ? "コラボデータがまだありません。" : "No collab data yet."}
               </p>
             )}
           </div>
@@ -682,11 +667,6 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                       </span>
                       <span>·</span>
                       <span>weight {edge.weight.toFixed(1)}</span>
-                      {edge.isCrossBranch && (
-                        <span className="rounded bg-cyan-100 px-1 py-0 text-[9px] font-bold text-cyan-800">
-                          {lang === "ja" ? "越境" : "Cross"}
-                        </span>
-                      )}
                     </div>
                   </div>
                 </div>

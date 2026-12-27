@@ -571,7 +571,7 @@ export function buildPageSeoMeta(
 
   if (path === "/stats") {
     const title = `統計・ランキング | ${SITE_NAME}`;
-    const description = `にじさんじJP・EN・卒業ライバー計${snapshot.stats.totalLivers}名のつながり数ランキング、JP×EN越境ハブ、注目コラボペア、関係性修飾カテゴリ分布、デビュー年別統計をまとめた非公式ダッシュボード。`;
+    const description = `にじさんじJP・EN・卒業ライバー計${snapshot.stats.totalLivers}名のつながり数・コラボ回数ランキング、注目コラボペア、関係性修飾カテゴリ分布、デビュー年別統計をまとめた非公式ダッシュボード。`;
     const url = `${base}/stats`;
     return {
       status: 200,

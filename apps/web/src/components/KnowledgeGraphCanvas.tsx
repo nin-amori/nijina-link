@@ -32,7 +32,6 @@ function isEventOnlyEdge(edge: GraphEdge): boolean {
 }
 
 function getPrimaryEdgeColor(edge: GraphEdge): string {
-  if (edge.isCrossBranch && edge.collabCount > 0) return "#f97316";
   if (edge.kinds.includes("music")) return EDGE_COLORS.music;
   if (edge.kinds.includes("unit")) return EDGE_COLORS.unit;
   if (edge.kinds.includes("collab")) return EDGE_COLORS.collab;
@@ -270,7 +269,6 @@ export function KnowledgeGraphCanvas({
 
     const renderedEdges = renderedEdgesRef.current;
     renderedEdges.length = 0;
-    let isDashed = false;
 
     const strokeEdge = (edge: GraphEdge, isTop: boolean) => {
       const a = nodeMap.get(edge.source);
@@ -304,11 +302,6 @@ export function KnowledgeGraphCanvas({
         ctx.lineWidth = Math.max(1.1, Math.min(4, edge.weight * 0.45));
       }
 
-      const shouldDash = edge.isCrossBranch && edge.collabCount > 0;
-      if (shouldDash !== isDashed) {
-        ctx.setLineDash(shouldDash ? [6, 3] : []);
-        isDashed = shouldDash;
-      }
       ctx.stroke();
       renderedEdges.push(edge);
     };
@@ -326,7 +319,6 @@ export function KnowledgeGraphCanvas({
       strokeEdge(edge, true);
     }
 
-    if (isDashed) ctx.setLineDash([]);
     ctx.globalAlpha = 1;
 
     // Draw nodes
@@ -604,10 +596,6 @@ export function KnowledgeGraphCanvas({
         <span className="inline-flex items-center gap-1">
           <span className="h-2 w-4 rounded bg-pink-500" />
           Music
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="h-2 w-4 rounded bg-orange-500" />
-          JP×EN
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="h-2 w-4 rounded bg-purple-500" />

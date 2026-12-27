@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { Calendar, ChevronDown, Globe2, Heart, Radio, RotateCcw, Search, X } from "lucide-react";
-import type { GraphSnapshot, Liver, Stream, StreamType } from "@nijina/schema";
+import { Calendar, ChevronDown, Heart, Radio, RotateCcw, Search, X } from "lucide-react";
+import type { GraphSnapshot, Liver, StreamType } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { displayName, type Lang } from "../lib/api";
 import { StreamCard } from "../components/StreamCard";
@@ -27,22 +27,6 @@ const STREAM_TYPE_OPTIONS: { value: StreamTypeFilter; labelJa: string; labelEn: 
 
 const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 
-function hasJpAndNonJpParticipants(stream: Stream, liverMap: Map<string, Liver>): boolean {
-  let hasJp = false;
-  let hasNonJp = false;
-  for (const id of stream.participantIds) {
-    const branch = liverMap.get(id)?.branch;
-    if (!branch) continue;
-    if (branch === "JP") {
-      hasJp = true;
-    } else {
-      hasNonJp = true;
-    }
-    if (hasJp && hasNonJp) return true;
-  }
-  return false;
-}
-
 export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePageProps) {
   const [onlyCircle, setOnlyCircle] = useState(false);
 
@@ -51,7 +35,6 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
   const [streamType, setStreamType] = useState<StreamTypeFilter>("ALL");
   const [gameTag, setGameTag] = useState("ALL");
   const [year, setYear] = useState("ALL");
-  const [crossBranchOnly, setCrossBranchOnly] = useState(false);
   const [visibleArchiveCount, setVisibleArchiveCount] = useState(ARCHIVE_PAGE_SIZE);
 
   // Birthday month filter state (0 = all months)
@@ -123,9 +106,6 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
       if (year !== "ALL" && s.publishedAt.slice(0, 4) !== year) {
         return false;
       }
-      if (crossBranchOnly && !hasJpAndNonJpParticipants(s, liverMap)) {
-        return false;
-      }
       if (normalizedQuery) {
         const titleHit = s.title.toLowerCase().includes(normalizedQuery);
         const gameHit = (s.gameTag ?? "").toLowerCase().includes(normalizedQuery);
@@ -148,7 +128,6 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
     streamType,
     gameTag,
     year,
-    crossBranchOnly,
     normalizedQuery,
     liverMap,
   ]);
@@ -163,7 +142,6 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
     streamType !== "ALL" ||
     gameTag !== "ALL" ||
     year !== "ALL" ||
-    crossBranchOnly ||
     onlyCircle;
 
   const remainingArchives = Math.max(0, filteredArchives.length - visibleArchives.length);
@@ -193,17 +171,11 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
     setVisibleArchiveCount(ARCHIVE_PAGE_SIZE);
   };
 
-  const handleToggleCrossBranch = () => {
-    setCrossBranchOnly((v) => !v);
-    setVisibleArchiveCount(ARCHIVE_PAGE_SIZE);
-  };
-
   const handleResetFilters = () => {
     setQuery("");
     setStreamType("ALL");
     setGameTag("ALL");
     setYear("ALL");
-    setCrossBranchOnly(false);
     setOnlyCircle(false);
     setVisibleArchiveCount(ARCHIVE_PAGE_SIZE);
   };
@@ -439,20 +411,6 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={handleToggleCrossBranch}
-                aria-pressed={crossBranchOnly}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${
-                  crossBranchOnly
-                    ? "bg-gradient-to-r from-indigo-600 to-amber-500 text-white shadow-sm"
-                    : "border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
-                }`}
-              >
-                <Globe2 className="h-3.5 w-3.5" />
-                {lang === "ja" ? "JP×EN越境のみ" : "JP×EN cross-branch"}
-              </button>
-
               {onlyCircle && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-pink-50 px-2.5 py-1 text-[11px] font-bold text-pink-700 ring-1 ring-pink-200">
                   <Heart className="h-3 w-3 fill-pink-500 text-pink-500" />

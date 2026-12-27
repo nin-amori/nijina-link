@@ -51,7 +51,6 @@ export function UnitDetailPage({
   const subEdges = snapshot.edges.filter(
     (e) => memberSet.has(e.source) && memberSet.has(e.target)
   );
-  const crossBranchEdges = subEdges.filter((e) => e.isCrossBranch).length;
 
   const memberStreams = snapshot.streams
     .filter((s) => s.participantIds.some((id) => memberSet.has(id)))
@@ -215,8 +214,8 @@ export function UnitDetailPage({
               <div className="text-[11px] text-slate-500">関連配信合計</div>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
-              <div className="text-xl font-extrabold text-amber-600">{crossBranchEdges}</div>
-              <div className="text-[11px] text-slate-500">越境エッジ</div>
+              <div className="text-xl font-extrabold text-amber-600">{subEdges.length}</div>
+              <div className="text-[11px] text-slate-500">メンバー間リンク</div>
             </div>
           </div>
         </div>

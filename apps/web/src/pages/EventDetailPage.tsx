@@ -51,7 +51,6 @@ export function EventDetailPage({
   const subEdges = snapshot.edges.filter(
     (e) => participantSet.has(e.source) && participantSet.has(e.target)
   );
-  const crossBranchEdges = subEdges.filter((e) => e.isCrossBranch).length;
 
   const taggedStreams = snapshot.streams
     .filter((s) => s.eventId === ev.id)
@@ -140,7 +139,7 @@ export function EventDetailPage({
       </section>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
           <div className="text-2xl font-extrabold text-slate-900">{participants.length}</div>
           <div className="text-[11px] text-slate-500">参加ライバー</div>
@@ -148,10 +147,6 @@ export function EventDetailPage({
         <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
           <div className="text-2xl font-extrabold text-indigo-600">{subEdges.length}</div>
           <div className="text-[11px] text-slate-500">参加者間リンク</div>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
-          <div className="text-2xl font-extrabold text-amber-600">{crossBranchEdges}</div>
-          <div className="text-[11px] text-slate-500">JP×EN越境</div>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
           <div className="text-2xl font-extrabold text-emerald-600">{collabStreams.length}</div>

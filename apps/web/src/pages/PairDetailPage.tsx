@@ -156,11 +156,6 @@ export function PairDetailPage({
               ×
               <span className="sr-only"> {displayName(liverB, lang)}</span>
             </h1>
-            {edge?.isCrossBranch && (
-              <span className="inline-block rounded-full bg-gradient-to-r from-indigo-500 to-amber-500 px-3 py-0.5 text-[10px] font-bold text-white">
-                JP×EN 越境ペア
-              </span>
-            )}
             <div className="text-xs font-bold text-slate-600">
               {edge ? `コラボ ${edge.collabCount}回 / 楽曲 ${edge.musicCount}回` : "まだ直接コラボなし"}
             </div>

@@ -14,7 +14,6 @@ import type { GraphSnapshot, Liver } from "@nijina/schema";
 import {
   displayName,
   formatDateTimeJst,
-  isCrossBranchStream,
   type Lang,
 } from "../lib/api";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -66,7 +65,6 @@ export function StreamDetailPage({
   const participants = stream.participantIds
     .map((id) => liverMap.get(id))
     .filter((l): l is Liver => Boolean(l));
-  const isCross = isCrossBranchStream(stream, liverMap);
   const isRealYt = REAL_YOUTUBE_ID_RE.test(stream.youtubeVideoId);
   const videoUrl = isRealYt
     ? `https://www.youtube.com/watch?v=${stream.youtubeVideoId}`
@@ -216,11 +214,6 @@ export function StreamDetailPage({
             <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
               {streamTypeLabel[stream.streamType] ?? stream.streamType}
             </span>
-            {isCross && (
-              <span className="rounded-full bg-gradient-to-r from-indigo-500 to-amber-500 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                JP×EN 越境
-              </span>
-            )}
             {stream.gameTag && (
               <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
                 {stream.gameTag}

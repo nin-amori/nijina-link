@@ -382,23 +382,6 @@ export function buildGraphSnapshot(
       });
     }
 
-    if (isCrossBranch && acc.collabCount >= 1) {
-      derivedQualifiers.push({
-        id: `auto-cross-${id}`,
-        fromLiverId: acc.source,
-        toLiverId: acc.target,
-        directed: false,
-        kind: "language_bridge",
-        scale: "minor",
-        labelJa: "JP×EN 越境コラボ",
-        labelEn: "JP×EN Cross-Branch",
-        detailJa: "支部の壁を越えて配信で共演しています。",
-        detailEn: "Collaborated directly across branches.",
-        autoDerived: true,
-        addedVia: "auto_derived",
-      });
-    }
-
     const seenQualIds = new Set<string>();
     const mergedQualifiers = [...acc.qualifiers, ...derivedQualifiers].filter((q) => {
       if (seenQualIds.has(q.id)) return false;

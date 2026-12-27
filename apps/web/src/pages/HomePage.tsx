@@ -148,7 +148,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               {lang === "ja"
                 ? "JP・EN・卒業ライバー横断ナレッジグラフ"
-                : "Cross-branch JP / EN / Graduated Graph"}
+                : "JP / EN / Graduated Knowledge Graph"}
             </div>
             <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
               {lang === "ja" ? (
@@ -195,7 +195,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
               {[
                 { label: lang === "ja" ? "収録ライバー" : "Livers", value: snapshot.stats.totalLivers },
                 { label: lang === "ja" ? "関係性エッジ" : "Edges", value: snapshot.stats.totalEdges },
-                { label: lang === "ja" ? "JP×EN越境" : "Cross-Branch", value: snapshot.stats.crossBranchEdges },
+                { label: lang === "ja" ? "公開配信" : "Streams", value: snapshot.stats.totalStreams },
                 { label: lang === "ja" ? "卒業記録" : "Graduated", value: snapshot.stats.graduatedLivers },
               ].map((stat) => (
                 <div
