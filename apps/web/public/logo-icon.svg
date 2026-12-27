@@ -69,11 +69,6 @@
       <stop offset="45%" stop-color="#34D399" />
       <stop offset="100%" stop-color="#059669" />
     </radialGradient>
-    <linearGradient id="sparkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="65%" stop-color="#FEF08A" />
-      <stop offset="100%" stop-color="#FBBF24" />
-    </linearGradient>
     <filter id="nGlow" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="14" />
     </filter>
@@ -82,13 +77,6 @@
     </filter>
     <filter id="orbShadow" x="-60%" y="-60%" width="220%" height="220%">
       <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#050712" flood-opacity="0.50" />
-    </filter>
-    <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
     </filter>
     <clipPath id="squircle">
       <rect x="0" y="0" width="512" height="512" rx="116" ry="116" />
@@ -148,8 +136,6 @@
       <circle cx="360" cy="164" r="15.5" fill="#FFFFFF" />
       <circle cx="351" cy="154" r="4.2" fill="#FFFFFF" opacity="0.7" />
     </g>
-    <path d="M 424 64 L 430 92 L 458 98 L 430 104 L 424 132 L 418 104 L 390 98 L 418 92 Z" fill="url(#sparkGrad)" filter="url(#starGlow)" />
-    <path d="M 96 106 L 99 117 L 110 120 L 99 123 L 96 134 L 93 123 L 82 120 L 93 117 Z" fill="#FDE68A" opacity="0.82" />
     <rect x="2.5" y="2.5" width="507" height="507" rx="113.5" ry="113.5" fill="none" stroke="url(#rim)" stroke-width="4" />
   </g>
 </svg>

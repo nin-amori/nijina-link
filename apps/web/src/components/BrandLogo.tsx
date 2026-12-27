@@ -22,7 +22,6 @@ export function BrandIcon({ className = "h-9 w-9" }: BrandIconProps) {
   const orbTLId = `${uid}-otl`;
   const orbBRId = `${uid}-obr`;
   const orbTRId = `${uid}-otr`;
-  const sparkId = `${uid}-sp`;
   const clipId = `${uid}-clip`;
   const diagShadowId = `${uid}-ds`;
   const orbShadowId = `${uid}-os`;
@@ -104,11 +103,6 @@ export function BrandIcon({ className = "h-9 w-9" }: BrandIconProps) {
           <stop offset="45%" stopColor="#34D399" />
           <stop offset="100%" stopColor="#059669" />
         </radialGradient>
-        <linearGradient id={sparkId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="65%" stopColor="#FEF08A" />
-          <stop offset="100%" stopColor="#FBBF24" />
-        </linearGradient>
         <filter id={diagShadowId} x="-30%" y="-30%" width="160%" height="160%">
           <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#050712" floodOpacity="0.55" />
         </filter>
@@ -179,15 +173,6 @@ export function BrandIcon({ className = "h-9 w-9" }: BrandIconProps) {
           <circle cx="360" cy="164" r="36" fill="none" stroke="#FFFFFF" strokeOpacity="0.52" strokeWidth="2.2" />
           <circle cx="360" cy="164" r="15.5" fill="#FFFFFF" />
         </g>
-        <path
-          d="M 424 64 L 430 92 L 458 98 L 430 104 L 424 132 L 418 104 L 390 98 L 418 92 Z"
-          fill={`url(#${sparkId})`}
-        />
-        <path
-          d="M 96 106 L 99 117 L 110 120 L 99 123 L 96 134 L 93 123 L 82 120 L 93 117 Z"
-          fill="#FDE68A"
-          opacity="0.82"
-        />
         <rect
           x="2.5"
           y="2.5"
