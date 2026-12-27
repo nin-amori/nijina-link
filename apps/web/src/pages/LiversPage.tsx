@@ -15,6 +15,7 @@ import type {
   LiverStatus,
 } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
+import { BranchBadge } from "../components/BranchBadge";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { ShareButtons } from "../components/ShareButtons";
 
@@ -31,19 +32,6 @@ type StatusFilter = "ALL" | LiverStatus;
 type SortKey = "degree" | "collabCount" | "debutDate" | "name";
 
 const BRANCH_OPTIONS: readonly BranchFilter[] = ["ALL", "JP", "EN", "ex-ID", "ex-KR"];
-
-function branchBadgeClass(branch: Branch): string {
-  switch (branch) {
-    case "JP":
-      return "bg-sky-50 text-sky-700 ring-sky-200";
-    case "EN":
-      return "bg-indigo-50 text-indigo-700 ring-indigo-200";
-    case "ex-ID":
-      return "bg-amber-50 text-amber-800 ring-amber-200";
-    case "ex-KR":
-      return "bg-emerald-50 text-emerald-700 ring-emerald-200";
-  }
-}
 
 export function LiversPage({
   snapshot,
@@ -425,11 +413,7 @@ export function LiversPage({
 
                   {/* Badges */}
                   <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                    <span
-                      className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-bold ring-1 ring-inset ${branchBadgeClass(liver.branch)}`}
-                    >
-                      {liver.branch}
-                    </span>
+                    <BranchBadge branch={liver.branch} size="sm" />
                     <span
                       className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
                         liver.status === "graduated"

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, Calendar, Network, Plus, Sparkles, Users } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
+import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { StreamCard } from "../components/StreamCard";
@@ -122,9 +123,7 @@ export function UnitDetailPage({
               >
                 {kindLabel}
               </span>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
-                {group.branch}
-              </span>
+              <BranchBadge branch={group.branch} size="md" />
               {group.formedDate && (
                 <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
                   <Calendar className="h-3 w-3" />
@@ -189,9 +188,10 @@ export function UnitDetailPage({
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-500">
-                      {liver.branch} · デビュー {liver.debutDate}
-                    </p>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+                      <BranchBadge branch={liver.branch} size="xs" />
+                      <span>デビュー {liver.debutDate}</span>
+                    </div>
                   </div>
                 </button>
               ))}

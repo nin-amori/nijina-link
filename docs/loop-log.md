@@ -305,6 +305,17 @@
   - `KnowledgeGraphCanvas` の支部バッジ色（`EN`/`ex-ID`/`ex-KR`）と各一覧・詳細ページバッジ色の統一
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（`ウマ娘`, `モンスターストライク`, `トモダチコレクション`, `ELDEN RING NIGHTREIGN` 等）
 
+### Loop 42（2026-12-28）— 日次自律ループ: 支部バッジカラー統一＆共通 `BranchBadge` 化
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,036` 件・公開配信 `3,035` 件 / `8,433` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、本番 `/api/snapshot`（`3,035` 件）監査でメン限混入 `0` 件・ゲームタグ付与 `1,159` 件を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。`KnowledgeGraphCanvas.tsx` の支部バッジ色（`EN: #f59e0b` / `ex-ID: #fb7185` / `ex-KR: #10b981`）に対し、`LiversPage.tsx`（`EN` がインディゴ、`ex-ID` がアンバー）や他ページ（グレー単色や `amber` 一律）で支部色が不一致となっていた
+- **UI 改善（`apps/web/src/lib/branches.ts`, `apps/web/src/components/BranchBadge.tsx`, 他 11 ファイル）**:
+  - `apps/web/src/lib/branches.ts` に `BRANCH_BADGE_COLORS`（グラフキャンバス用）と `branchBadgeClass`（`JP: sky` / `EN: amber` / `ex-ID: rose` / `ex-KR: emerald` / `CROSS: indigo`）を集約
+  - 再利用コンポーネント `BranchBadge.tsx`（`size: xs | sm | md`）を新設し、`KnowledgeGraphCanvas` と同じ支部カラーパレットを `LiversPage`・`HomePage`・`StatsPage`・`LiverDetailPage`・`UnitDetailPage`・`UnitsPage`・`EventDetailPage`・`PairDetailPage`・`GraphPage`・`StreamDetailPage` へ統一適用
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 81/81 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `434.76 kB`・gzip `124.03 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（`ウマ娘`, `モンスターストライク`, `トモダチコレクション`, `ELDEN RING NIGHTREIGN` 等）
+  - `Header.tsx` / `OshiManagerModal.tsx` の現役ライバー支部ピルへの `BranchBadge` 適用検討
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

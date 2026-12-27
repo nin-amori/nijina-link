@@ -3,6 +3,7 @@ import { ArrowLeft, Check, Copy, ExternalLink, Heart, Network, Plus, Sparkles } 
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { displayName, type Lang } from "../lib/api";
+import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { StreamCard } from "../components/StreamCard";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -178,9 +179,7 @@ export function LiverDetailPage({
                 <h1 className="text-2xl font-extrabold text-slate-900">
                   {displayName(liver, lang)}
                 </h1>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
-                  {liver.branch}
-                </span>
+                <BranchBadge branch={liver.branch} size="md" />
                 {liver.status === "graduated" && (
                   <span className="rounded-full bg-slate-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
                     卒業アーカイブ

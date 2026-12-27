@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, Calendar, Network, Plus, Sparkles, Trophy, Users } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
+import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { StreamCard } from "../components/StreamCard";
@@ -199,9 +200,7 @@ export function EventDetailPage({
                     graduated={liver.status === "graduated"}
                   />
                   <span>{displayName(liver, lang)}</span>
-                  <span className="text-[10px] font-semibold text-slate-400">
-                    {liver.branch}
-                  </span>
+                  <BranchBadge branch={liver.branch} size="xs" />
                 </button>
               ))}
             </div>

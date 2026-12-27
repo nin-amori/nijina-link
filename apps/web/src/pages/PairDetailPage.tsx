@@ -3,6 +3,7 @@ import { ArrowRight, Check, Copy, Network, Plus, Route, Tags, Users } from "luci
 import type { GraphSnapshot, Liver, RelationScale } from "@nijina/schema";
 import { getPairSummary } from "@nijina/graph-engine";
 import { displayName, formatShortDate, type Lang } from "../lib/api";
+import { BranchBadge } from "../components/BranchBadge";
 import { StreamCard } from "../components/StreamCard";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { RelationQualifierCard } from "../components/RelationQualifierBadge";
@@ -147,7 +148,7 @@ export function PairDetailPage({
             <span className="text-base font-extrabold text-slate-900">
               {displayName(liverA, lang)}
             </span>
-            <span className="text-[11px] font-semibold text-slate-500">{liverA.branch}</span>
+            <BranchBadge branch={liverA.branch} size="xs" />
           </button>
 
           <div className="space-y-1.5">
@@ -181,7 +182,7 @@ export function PairDetailPage({
             <span className="text-base font-extrabold text-slate-900">
               {displayName(liverB, lang)}
             </span>
-            <span className="text-[11px] font-semibold text-slate-500">{liverB.branch}</span>
+            <BranchBadge branch={liverB.branch} size="xs" />
           </button>
         </div>
 

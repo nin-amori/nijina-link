@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight, BarChart3, Network, Search, Trophy, Users, X } from "lucide-react";
 import type { GraphSnapshot, GroupKind, Liver } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
+import { BranchBadge } from "../components/BranchBadge";
 import { LiverAvatar } from "../components/LiverAvatar";
 
 interface UnitsPageProps {
@@ -239,8 +240,9 @@ export function UnitsPage({ snapshot, lang, onNavigate }: UnitsPageProps) {
                         ? "公式ユニット"
                         : "コンビ・非公式"}
                   </span>
-                  <span className="text-[11px] font-semibold text-slate-400">
-                    {group.branch} · {group.memberIds.length}名
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+                    <BranchBadge branch={group.branch} size="xs" />
+                    <span>{group.memberIds.length}名</span>
                   </span>
                 </div>
                 <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-indigo-700">

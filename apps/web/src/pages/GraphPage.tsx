@@ -24,6 +24,7 @@ import {
   RELATION_QUALIFIER_META,
 } from "@nijina/graph-engine";
 import { displayName, type Lang } from "../lib/api";
+import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
@@ -653,9 +654,11 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                     <div className="text-base font-extrabold text-slate-900">
                       {displayName(activeSelectedNode, lang)}
                     </div>
-                    <div className="text-xs text-slate-500">
-                      {activeSelectedNode.branch} ·{" "}
-                      {activeSelectedNode.status === "graduated" ? "卒業アーカイブ" : "現役"}
+                    <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+                      <BranchBadge branch={activeSelectedNode.branch} size="xs" />
+                      <span>
+                        · {activeSelectedNode.status === "graduated" ? "卒業アーカイブ" : "現役"}
+                      </span>
                     </div>
                   </div>
                 </div>

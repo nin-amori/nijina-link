@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Branch, EdgeKind, GraphEdge, GraphNode } from "@nijina/schema";
+import type { EdgeKind, GraphEdge, GraphNode } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
+import {
+  BRANCH_BADGE_COLORS,
+  NON_JP_BRANCH_ORDER,
+  type NonJpBranch,
+} from "../lib/branches";
 
 interface KnowledgeGraphCanvasProps {
   nodes: GraphNode[];
@@ -22,16 +27,6 @@ const EDGE_COLORS: Record<EdgeKind, string> = {
   unit: "#a855f7",
   event: "#f59e0b",
   relation: "#e11d48",
-};
-
-type NonJpBranch = Exclude<Branch, "JP">;
-
-const NON_JP_BRANCH_ORDER: readonly NonJpBranch[] = ["EN", "ex-ID", "ex-KR"];
-
-const BRANCH_BADGE_COLORS: Record<NonJpBranch, string> = {
-  EN: "#f59e0b",
-  "ex-ID": "#fb7185",
-  "ex-KR": "#10b981",
 };
 
 const EDGE_VIEWPORT_MARGIN = 16;
@@ -153,7 +148,7 @@ export function KnowledgeGraphCanvas({
   const nodeMap = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
 
   const visibleBranchBadges = useMemo(() => {
-    const present = new Set<Branch>();
+    const present = new Set<NonJpBranch>();
     for (const node of nodes) {
       if (node.branch !== "JP") present.add(node.branch);
     }

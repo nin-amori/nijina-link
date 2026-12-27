@@ -3,6 +3,7 @@ import type { GraphEdge, GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { useState } from "react";
 import { displayName, type Lang } from "../lib/api";
+import { BranchBadge } from "../components/BranchBadge";
 import { StreamCard } from "../components/StreamCard";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -399,9 +400,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                       <span className="truncate text-sm font-extrabold text-slate-900">
                         {displayName(liver, lang)}
                       </span>
-                      <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-600">
-                        {liver.branch}
-                      </span>
+                      <BranchBadge branch={liver.branch} size="xs" />
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="shrink-0 text-[11px] font-bold text-slate-500">
@@ -476,9 +475,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                         <span className="truncate text-sm font-extrabold text-slate-900">
                           {displayName(liver, lang)}
                         </span>
-                        <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-600">
-                          {liver.branch}
-                        </span>
+                        <BranchBadge branch={liver.branch} size="xs" />
                       </div>
                       <p className="truncate text-[11px] font-medium text-pink-600">
                         {lang === "ja"
@@ -728,11 +725,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                 graduated={liver.status === "graduated"}
               />
               <span>{displayName(liver, lang)}</span>
-              {liver.branch !== "JP" && (
-                <span className="rounded bg-amber-100 px-1 text-[9px] font-bold text-amber-800">
-                  {liver.branch}
-                </span>
-              )}
+              {liver.branch !== "JP" && <BranchBadge branch={liver.branch} size="xs" />}
               {liver.status === "graduated" && (
                 <span className="rounded bg-slate-200 px-1 text-[9px] font-bold text-slate-600">
                   卒業

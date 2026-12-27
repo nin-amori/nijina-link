@@ -18,6 +18,7 @@ import {
   type Lang,
 } from "../lib/api";
 import { LiverAvatar } from "../components/LiverAvatar";
+import { BranchBadge } from "../components/BranchBadge";
 import { StreamCard } from "../components/StreamCard";
 import { ShareButtons } from "../components/ShareButtons";
 
@@ -333,7 +334,9 @@ export function StreamDetailPage({
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500">{liver.branch}</p>
+                  <div className="mt-0.5">
+                    <BranchBadge branch={liver.branch} size="xs" />
+                  </div>
                 </div>
               </button>
             ))}

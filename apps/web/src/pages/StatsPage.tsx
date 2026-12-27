@@ -25,6 +25,7 @@ import {
   sortQualifiers,
 } from "@nijina/graph-engine";
 import { displayName, type Lang } from "../lib/api";
+import { BranchBadge } from "../components/BranchBadge";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
 import { ShareButtons } from "../components/ShareButtons";
@@ -467,9 +468,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                       <span className="truncate text-sm font-bold text-slate-900 group-hover:text-indigo-700">
                         {displayName(node, lang)}
                       </span>
-                      <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-600">
-                        {node.branch}
-                      </span>
+                      <BranchBadge branch={node.branch} size="xs" />
                       {liver?.status === "graduated" && (
                         <span className="shrink-0 rounded bg-slate-200 px-1 py-0.5 text-[9px] font-bold text-slate-600">
                           {lang === "ja" ? "卒業" : "Grad"}
@@ -552,9 +551,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                       <span className="truncate text-sm font-bold text-slate-900 group-hover:text-cyan-700">
                         {displayName(node, lang)}
                       </span>
-                      <span className="shrink-0 rounded bg-cyan-50 px-1.5 py-0.5 text-[9px] font-bold text-cyan-800">
-                        {node.branch}
-                      </span>
+                      <BranchBadge branch={node.branch} size="xs" />
                     </div>
                     <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-cyan-50">
                       <div
