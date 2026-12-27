@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "0 18 * * *" # 03:00 JST daily
   workflow_dispatch:
+    inputs:
+      sync_avatars:
+        description: "Force official YouTube avatar refresh (otherwise runs weekly on Sundays)"
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: nijina-production-deploy
@@ -13,9 +19,9 @@ jobs:
   sync-graph:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -31,6 +37,16 @@ jobs:
             pnpm run data:sync-d1 || echo "D1 sync warning; proceeding with existing dataset."
           else
             echo "Skipping D1 sync (CLOUDFLARE_API_TOKEN not configured)."
+          fi
+
+      - name: Sync official YouTube avatars (weekly on Sundays or manual)
+        run: |
+          DAY_OF_WEEK=$(date -u +%u)
+          if [ "${{ inputs.sync_avatars }}" = "true" ] || [ "$DAY_OF_WEEK" = "7" ]; then
+            echo "Running official YouTube avatar refresh (day_of_week=$DAY_OF_WEEK, manual=${{ inputs.sync_avatars }})..."
+            pnpm run data:sync-avatars || echo "Avatar sync warning; proceeding with existing avatars."
+          else
+            echo "Skipping weekly avatar sync (day_of_week=$DAY_OF_WEEK; runs on Sundays)."
           fi
 
       - name: Sync latest public YouTube RSS feeds (cumulative merge)

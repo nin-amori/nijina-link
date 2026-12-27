@@ -17,6 +17,7 @@
     "typecheck": "pnpm -r typecheck && tsc --noEmit -p tsconfig.scripts.json",
     "test": "pnpm --filter @nijina/graph-engine test",
     "smoke": "tsx scripts/smoke-test.ts",
+    "smoke:ui": "tsx scripts/ui-smoke.ts",
     "loop:triage": "tsx scripts/triage-and-research.ts",
     "loop:process-queue": "tsx scripts/process-loop-c-queue.ts"
   },
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "playwright-core": "^1.66.1",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3",
     "vitest": "^3.0.4"

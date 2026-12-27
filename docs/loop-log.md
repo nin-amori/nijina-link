@@ -132,6 +132,11 @@
 - 単体テスト `packages/graph-engine/test/poller.test.ts`（3ケース: XML デコード/メン限除外、差分抽出/重複排除、変更なし時の0件書込）を追加
 - Loop B（`release-prod.yml`）に `workers/poller/` 差分検知による `nijina-link-poller` 自動デプロイを追加
 
+### Loop 21（2026-12-27）— 運用フロー改善 #5（週次アバター自動更新）＆ #6（UI 回帰自動スモーク・Node 24 対応）
+- **#5 週次アバター自動更新**: Loop A（`loop-data-sync.yml`）に毎週日曜（および手動 `sync_avatars: true`）の `pnpm run data:sync-avatars` を組み込み
+- **#6a ヘッドレス Chrome UI 回帰スモーク**: `playwright-core` ベースの `scripts/ui-smoke.ts`（`pnpm run smoke:ui`）を新設し、デスクトップ（1280×800）・モバイル（390×844）× 主要5ルート（計10件）の横はみ出しゼロ・モバイルヒーロー見切れゼロ・`規模: 中` バッジ背景色・コンソール/ページエラーゼロを自動検証。Loop B の Preview URL 事前スモークに組み込み（本番切替前に実行）
+- **#6b Node 24 対応**: 全4ワークフローの GitHub Actions を Node 24 ネイティブ版（`actions/checkout@v7` / `actions/setup-node@v7` / `pnpm/action-setup@v6` / `actions/github-script@v9`）へ更新し、Node 20 非推奨警告を解消
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
@@ -142,4 +147,4 @@
 - [x] **グラフ深化**: グラフ画面に「ユニット／企画フォーカス」および最短経路の「Xシェア用テキストコピー」を追加
 - [ ] **データ拡充（次期）**: にじさんじ JP（エデン組残り/その他人気枠）や NIJISANJI EN / ex-ID をさらに 20 名追加（80 → 100 名）
 - [ ] **Loop C 強化**: `data/golden-set/submission-triage.json` に実運用エッジケースを追加し、キャリブレーション回帰を継続強化
-- [ ] **品質ゲート**: Playwright E2E テストやモバイル幅チェックの自動化を追加
+- [x] **品質ゲート**: Playwright（`playwright-core` + システム Chrome）によるデスクトップ/モバイル幅チェック・コンソールエラー検証・バッジ可視性チェックを Loop B Preview スモークへ自動化（`scripts/ui-smoke.ts`）
