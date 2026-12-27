@@ -77,6 +77,29 @@ describe("inferGameTag", () => {
   it("matches Splatoon", () => {
     expect(inferGameTag("スプラトゥーン3 フェス")).toBe("Splatoon");
     expect(inferGameTag("Splatoon 3 Ranked")).toBe("Splatoon");
+    expect(inferGameTag("【#にじイカ祭り2026】本番DAY1")).toBe("Splatoon");
+  });
+
+  it("matches GTA V including VCR STORY", () => {
+    expect(inferGameTag("【VCR STORY】#6 メカニックの日常")).toBe("GTA V");
+    expect(inferGameTag("【#vcrstory】新しい街へ")).toBe("GTA V");
+  });
+
+  it("matches newly added frequent game titles without false positives", () => {
+    expect(inferGameTag("【ゼルダの伝説 ブレス オブ ザ ワイルド】#1")).toBe("ゼルダの伝説");
+    expect(inferGameTag("The Legend of Zelda: Breath of the Wild")).toBe("ゼルダの伝説");
+    expect(inferGameTag("【PUKEY GODDESS SHOT TRICK】サシ飲み")).toBe("PUKEY GODDESS SHOT TRICK");
+    expect(inferGameTag("【恐応研式 恐怖診断】ホラゲ")).toBe("恐応研式 恐怖診断");
+    expect(inferGameTag("【Potato Please】芋を剥く")).toBe("Potato Please");
+    expect(inferGameTag("【R.E.P.O.】レベル6から")).toBe("R.E.P.O.");
+    expect(inferGameTag("[REPO] Collab Stream")).toBe("R.E.P.O.");
+    expect(inferGameTag("github repository check")).toBeUndefined();
+    expect(inferGameTag("【DELTARUNE #04】初見")).toBe("DELTARUNE");
+    expect(inferGameTag("【バイオハザード RE:4】#2")).toBe("バイオハザード");
+    expect(inferGameTag("【あつ森】島クリエイト")).toBe("あつまれ どうぶつの森");
+    expect(inferGameTag("【逆転裁判123 成歩堂セレクション】")).toBe("逆転裁判");
+    expect(inferGameTag("【魔法少女ノ魔女裁判】初見")).toBe("魔法少女ノ魔女裁判");
+    expect(inferGameTag("【FF14】星芒祭2026")).toBe("FINAL FANTASY");
   });
 
   it("matches ポケモン", () => {

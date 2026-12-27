@@ -248,6 +248,18 @@
   - `scripts/triage-and-research.ts`: `example123` ダミーフォールバックを撤去し、引数未指定時は stderr 案内＋`exit(1)`
 - **検証**: 禁止語 grep 監査 **0 件**、`typecheck` 全ワークスペース/スクリプト PASS、`vitest` **7/7 files 79/79 PASS**、Worker SSR `1,477.08 kB`・クライアントエントリ `433.79 kB`（gzip `123.76 kB`・500kB 超警告 0 件）
 
+### Loop 37（2026-12-28）— 日次自律ループ: `inferGameTag` ゲームタグ抽出ルール拡充（20 → 47ルール）
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,013` 件・公開配信 `2,939` 件 / `8,430` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、オープン PR `0` 件・未解決 Issue `0` 件・直近 Loop B 5 run および Loop A 3 run すべて Green（Loop C は直近 3 run 中 2 成功・1 失敗）。本番 `/api/snapshot`（`2,939` 件）のゲームタグ付与率が `337 / 2,939` 件（11.5%）にとどまり、`VCR STORY`（287 件）・`PUKEY GODDESS SHOT TRICK`（62 件）・`ゼルダの伝説`（54 件）・`恐応研式 恐怖診断`（37 件）・`Potato Please`（31 件）等の頻出タイトルが未分類であった
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`）**:
+  - `GAME_TAG_RULES` を 20 → **47 ルール**へ拡充（`GTA V` へ `vcr story` / `#vcrstory`、`Splatoon` へ `イカ祭り` を統合し、`PUKEY GODDESS SHOT TRICK`, `ゼルダの伝説`, `恐応研式 恐怖診断`, `Potato Please`, `Deadlock`, `R.E.P.O.`, `魔法少女ノ魔女裁判`, `あつまれ どうぶつの森`, `ペルソナ`, `ドラゴンクエスト`, `バイオハザード`, `マリオパーティ`, `Escape from Tarkov`, `Phasmophobia`, `原神`, `FINAL FANTASY`, `DELTARUNE`, `逆転裁判`, `崩壊：スターレイル`, `星のカービィ`, `ゼンレスゾーンゼロ`, `Hollow Knight`, `都市伝説解体センター`, `8番出口`, `学園アイドルマスター`, `Shadowverse`, `ブルーアーカイブ` を追加）
+  - 本番スナップショット `2,939` 件に対するシミュレーションでタグ付与が `337 → 970` 件へ増加を確認
+  - `packages/graph-engine/test/extractor.test.ts` に新規タグ抽出・誤検出防止（`github repository check` 等）のテストを追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 81/81 PASS**、`pnpm run build` PASS（Worker SSR `1,477.08 kB`・クライアントエントリ `433.79 kB`・gzip `123.76 kB`）
+- **次回候補**:
+  - `HomePage.tsx` の「収録ライバー」見出しに `ex-KR` を明記（現状 `JP / EN / ex-ID / 卒業アーカイブ` 表記）
+  - `scripts/sync-from-d1.ts` の `LIMIT 2950` 上限見直しおよび既存 `rss-streams.yaml` 読み込み時の `inferGameTag` 再適用
+  - D1 の Loop C 審査保留（`submissionsHold: 2`）および Loop C 失敗 run の原因確認
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
