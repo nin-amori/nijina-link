@@ -36,12 +36,16 @@ function getCanonicalBaseUrl(env: Env): string {
 }
 
 // Canonical host redirect: www.nijina.link -> https://nijina.link (301)
+// Search-engine protection: always send X-Robots-Tag: noindex, nofollow on *.workers.dev previews
 app.use("*", async (c, next) => {
   const url = new URL(c.req.url);
   if (url.hostname === "www.nijina.link") {
     return c.redirect(`https://nijina.link${url.pathname}${url.search}`, 301);
   }
   await next();
+  if (url.hostname.endsWith(".workers.dev")) {
+    c.header("X-Robots-Tag", "noindex, nofollow");
+  }
 });
 
 app.get("/sitemap.xml", async (c) => {

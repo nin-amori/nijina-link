@@ -74,7 +74,7 @@ jobs:
             echo "No changes in data/livers/ or data/groups/; skipping D1 master roster seed."
           fi
 
-      - name: Gradual Deployment (10% canary -> smoke -> 100% + R2/KV snapshot sync)
+      - name: Gradual Deployment (Preview smoke -> 10% canary -> 100% + R2/KV snapshot sync)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -112,11 +112,28 @@ jobs:
                 } catch {}
               });
             ' || true)
-            OUTPUT=$(npx wrangler versions upload --message "deploy-${{ github.sha }}")
+            OUTPUT=$(npx wrangler versions upload --message "deploy-${{ github.sha }}" --preview-alias "rel-${{ github.run_id }}")
             echo "$OUTPUT"
             VERSION_ID=$(echo "$OUTPUT" | grep -Eo '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | tail -n1)
+            PREVIEW_URL=$(echo "$OUTPUT" | grep -Eo 'https://[a-zA-Z0-9.-]+\.workers\.dev' | head -n1 || true)
             echo "Previous version: ${PREV_VERSION_ID:-none}"
             echo "Uploaded version: $VERSION_ID"
+            if [ -z "$PREVIEW_URL" ]; then
+              echo "ERROR: Preview URL was not emitted by wrangler versions upload"
+              exit 1
+            fi
+            echo "Running pre-cutover smoke test against Preview URL: $PREVIEW_URL"
+            sleep 5
+            curl -sI "$PREVIEW_URL/" | grep -iq 'x-robots-tag:.*noindex' || {
+              echo "ERROR: Preview URL missing X-Robots-Tag: noindex header"
+              curl -sI "$PREVIEW_URL/"
+              exit 1
+            }
+            echo "PASS Preview X-Robots-Tag: noindex header verified"
+            cd ../..
+            SMOKE_BASE_URL="$PREVIEW_URL" SMOKE_STAGE=full pnpm run smoke
+            cd apps/web
+            echo "TRAFFIC_MODIFIED=1" >> "$GITHUB_ENV"
             if [ -n "$PREV_VERSION_ID" ] && [ "$PREV_VERSION_ID" != "$VERSION_ID" ]; then
               npx wrangler versions deploy "$PREV_VERSION_ID@90%" "$VERSION_ID@10%" --yes
             else
@@ -150,11 +167,15 @@ jobs:
           WRANGLER_HIDE_BANNER: "true"
         run: |
           if [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
-            cd apps/web
-            npx wrangler rollback --yes || true
-            if [ "${KV_FLIPPED:-0}" = "1" ] && [ -n "${PREV_SNAPSHOT_KEY:-}" ] && [ -n "${KV_NAMESPACE_ID:-}" ]; then
-              echo "Restoring active_snapshot_key -> $PREV_SNAPSHOT_KEY"
-              npx wrangler kv key put --namespace-id "$KV_NAMESPACE_ID" "active_snapshot_key" "$PREV_SNAPSHOT_KEY" --remote || true
+            if [ "${TRAFFIC_MODIFIED:-0}" = "1" ]; then
+              cd apps/web
+              npx wrangler rollback --yes || true
+              if [ "${KV_FLIPPED:-0}" = "1" ] && [ -n "${PREV_SNAPSHOT_KEY:-}" ] && [ -n "${KV_NAMESPACE_ID:-}" ]; then
+                echo "Restoring active_snapshot_key -> $PREV_SNAPSHOT_KEY"
+                npx wrangler kv key put --namespace-id "$KV_NAMESPACE_ID" "active_snapshot_key" "$PREV_SNAPSHOT_KEY" --remote || true
+              fi
+            else
+              echo "Failure occurred before live traffic cutover (Preview smoke); skipping rollback."
             fi
           else
             echo "No Cloudflare token configured; skipping rollback."

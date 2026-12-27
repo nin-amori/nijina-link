@@ -122,6 +122,11 @@
 - R2 スナップショットキーに `run_id` を付与（`snapshots/snapshot-<sha>-<run_id>.json`）し、日次同期・再実行で過去世代が上書きされないよう改善
 - Loop B（`release-prod.yml`）単体で「D1新着配信マージ → ビルド → シュリンクガード → マスタ変更時のみ D1 シード（`data/livers/` または `data/groups/` 差分検知）→ R2 先行アップロード → Worker カナリア/100% 切替 → KV ポインタ切替 → 本番スモーク」まで一貫実行し、失敗時は Worker と KV ポインタを同時ロールバック
 
+### Loop 19（2026-12-27）— 運用フロー改善 #2（日次オートメーション権限整備）＆ #3（Preview URL 事前スモーク）
+- **#2 日次オートメーション整備**: `nijina-daily-loop-engineering` の `--reuse-conversation` を廃止して毎回クリーンな会話で開始するよう改善し、`git pull` / `gh pr list` / `gh pr view` / `gh workflow run` の最小権限と Loop C 自動 PR 棚卸し手順を追加
+- **#3 Preview URL 事前スモーク**: `apps/web/wrangler.jsonc` で `preview_urls: true` を有効化し、`apps/web/worker/index.ts` で `*.workers.dev` 応答に `X-Robots-Tag: noindex, nofollow` を自動付与（本番ドメインには付与せず）
+- Loop B（`release-prod.yml`）で本番トラフィック切替前に **Preview URL（`rel-<run_id>`）へ 100% 新版スモーク（`SMOKE_STAGE=full`）＋ `X-Robots-Tag: noindex` 検証**を実施し、`TRAFFIC_MODIFIED=1` ガードにより Preview 失敗時は正常な本番版を誤ロールバックしない設計へ強化
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
