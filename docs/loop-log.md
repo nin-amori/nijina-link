@@ -148,6 +148,11 @@
 - **Track B（統計・ランキング `/stats` 新設）**: `StatsPage.tsx`（6 KPI・つながり数TOP15支部フィルタ付・JP×EN越境ハブTOP10・注目ペアTOP15・関係性修飾13カテゴリ分布・デビュー年別積上棒グラフ・Xシェア）を新設し、`App.tsx`（lazy）・`Footer.tsx`・`HomePage.tsx`・`seo.ts`（`CollectionPage` JSON-LD & `sitemap.xml`）・`wrangler.jsonc`・`ui-smoke.ts`（計 **14/14**）に統合
 - **Track C（Loop C ゴールデンセット強化）**: `data/golden-set/submission-triage.json` を 6 → **14 ケース** に拡充し、`decisions.ts` のローカルフォールバック判定（日本語プロンプトインジェクション、小文字 `fc限定`、英語 `membership exclusive` / `real name` / `home address`、曖昧短文の `hold` 上限）を補強（`vitest` **37/37 PASS**）
 
+### Loop 24（2026-12-27）— 並列実行: 140ライバー到達（ex-ID/ex-KR含む）・マイ推しURL共有＆バックアップ・サマリーコピー強化
+- **Track A（データ拡充 120 → 140 名到達）**: 公式 `nijisanji.jp` ＆ YouTube `/about` ＆ RSS HTTP 200 実測検証済みの新規 **20 名**（JP +15: Ranunculus 3名・みたらし団 3名・フミ/山神カルタ・西園チグサ/北小路ヒスイ/東堂コハク・鷹宮リオン/シェリン・バーガンディ/ましろ爻/神田笑一、EN +2: フリオドール/ケイリクス・デボネア、ex-ID +1: エトナ クリムソン、ex-KR +2: ミン・スゥーハ/セフィナ）・新規 **5 ユニット**（`ranunculus`, `mitarashidan`, `orihimeboshi`, `selejo`, `nanajigen-seitokai` → 計 40）・`by-the-beat` 4/4 完成・既存所属更新（七次元生徒会6名等）・キュレーション修飾 **15 件**（計 98）を追加。現役 **134/134 RSS 成功・0 失敗**、公式アイコン **139/140**、配信上限を `1400 → 1600` に拡張
+- **Track B（マイ推し URL 共有＆バックアップ）**: `apps/web/src/lib/oshi.ts` に `?oshi=` 共有URL生成/解析・JSONエクスポート/インポートを追加し、lazy 読み込みの `OshiManagerModal.tsx` を新設。`Header.tsx`（PCピル押下＋モバイルハートボタン）および `App.tsx`（`?oshi=` 受取バナー：上書き/追加/閉じる）へ統合
+- **Track C（1クリックサマリーコピー＆SEO）**: `LiverDetailPage.tsx`（関係性サマリーコピー）と `PairDetailPage.tsx`（ペア年表サマリーコピー・`<h1>` セマンティック化・「グラフで見る」ボタン）を強化
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

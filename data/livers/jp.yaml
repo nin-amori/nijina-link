@@ -39,6 +39,7 @@
   waveId: jp-1st
   unitIds:
     - jk-gumi
+    - nanajigen-seitokai
   summaryJa: にじさんじ1期生。音楽活動からバラエティ、ゲーム大会までパワフルにこなす頼れる先輩。
   summaryEn: Energetic 1st wave vocalist and entertainer active across music and events.
   avatarUrl: https://yt3.googleusercontent.com/8IvNB1yT48uO5JrmJ5aKP5DO3oAydtZ2PSyFq7Z-HLpgkAUvsf9O552DbSfkgD_q0CbHvMjeSA=s176-c-k-c0x00ffffff-no-rj
@@ -106,6 +107,7 @@
   waveId: gamers
   unitIds:
     - chronoir
+    - nanajigen-seitokai
   summaryJa: 元ゲーマーズ。幅広い交友関係と企画運営力、そして優しいトーンでJP・ENを越えて繋ぐハブ的存在。
   summaryEn: Social hub connecting JP and EN livers through massive collabs and ChroNoiR.
   avatarUrl: https://yt3.googleusercontent.com/jqa21VQlm5H8S7h0S7flUT18lGt30ynTZPW2JUnF-ET5Wi8idRjOn6orVhsYnvIOUIzafUYa6w=s176-c-k-c0x00ffffff-no-rj
@@ -286,8 +288,9 @@
   oshiMark: 🌟
   youtubeChannelId: UC9V3Y3_uzU5e-usObb6IE1w
   xHandle: Sara_Hoshikawa
-  waveId: fumi-yamagami-sara
-  unitIds: []
+  waveId: orihimeboshi
+  unitIds:
+    - orihimeboshi
   summaryJa: 明るいエネルギーと人懐っこさでJP・EN問わず多くのコラボを生み出すムードメーカー。
   summaryEn: Bright mood-maker sparking energetic JP and cross-branch collaborations.
   avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_mWoZ_onsr56ZbnQQ21cnkYPfKTMJNHN3UOc1lmr44mTuc=s176-c-k-c0x00ffffff-no-rj
@@ -699,6 +702,7 @@
   waveId: benizuwaigani
   unitIds:
     - meshers
+    - nanajigen-seitokai
   summaryJa: メッシャーズ・紅ズワイガニ。圧倒的な歌唱力と明るいトーク、熱いゲーム配信で幅広いファンに支持。
   summaryEn: Energetic vocalist and entertainer in Meshers known for heartfelt
     music and variety streams.
@@ -769,6 +773,7 @@
   waveId: eden-gumi
   unitIds:
     - eden-gumi
+    - nanajigen-seitokai
   summaryJa: エデン組のマッドサイエンティスト。全力のエンタメ精神と甲子園・大型企画での熱いドラマが魅力。
   summaryEn: Mad scientist of Eden-gumi known for explosive humor and passionate
     tournament arcs.
@@ -1268,7 +1273,9 @@
   youtubeChannelId: UCL_O_HXgLJx3Auteer0n0pA
   xHandle: Suo_Sango
   waveId: selejo
-  unitIds: []
+  unitIds:
+    - selejo
+    - nanajigen-seitokai
   summaryJa: 世怜音女学院演劇同好会所属。圧倒的なトーク力と演技力、志摩スペイン村アンバサダーなど幅広く活躍。
   summaryEn: Expressive theater-club storyteller and ambassador famed for
     razor-sharp banter.
@@ -1290,7 +1297,8 @@
   youtubeChannelId: UCt5-0i4AVHXaWJrL8Wql3mw
   xHandle: midori_2434
   waveId: seeds-1st
-  unitIds: []
+  unitIds:
+    - nanajigen-seitokai
   summaryJa: 元SEEDs1期生。圧倒的な歌唱力と大型音楽・企画プロデュース力で箱全体をつなぐ存在。
   summaryEn: SEEDs 1st-wave vocalist and producer connecting livers through music
     and big events.
@@ -1992,3 +2000,397 @@
   summaryJa: 2期生・TRIGGERの未来人。軽快なツッコミとゲーム・大型RP企画、深夜の雑談で長年愛される。
   summaryEn: 2nd wave time traveler of TRIGGER loved for sharp wit, games, and cozy chats.
   avatarUrl: https://yt3.googleusercontent.com/-9GgFw-GtDoCu0DpaGtgzFCP0_sgQpUqhmKpqO0gV6wDglSUb44maPEiffyf07aezt-c83d5Jw=s176-c-k-c0x00ffffff-no-rj
+- id: muyu-amagase
+  slug: muyu-amagase
+  nameJa: 天ヶ瀬むゆ
+  nameEn: Muyu Amagase
+  aliases:
+    - むゆ
+    - Muyu
+  branch: JP
+  status: active
+  debutDate: 2022-03-16
+  birthday: 09-11
+  colorHex: "#FA5578"
+  oshiMark: 💭
+  youtubeChannelId: UCAQDFeCTVdx90GtwohwjHzQ
+  xHandle: Muyu_Amagase
+  waveId: ranunculus
+  unitIds:
+    - ranunculus
+  summaryJa: Ranunculus（ラナンキュラス）所属。人の夢を食べる半妖の女の子。個人配信は長期休止中だがグッズ・コラボ等で継続活動。
+  summaryEn: Half-yokai dream eater of Ranunculus. Currently on a long hiatus from
+    solo YouTube streams while remaining active via goods and occasional
+    appearances.
+  avatarUrl: https://yt3.googleusercontent.com/LlUUKedTzGxcbXIEe2funATv0h0hxsK5dhwRbZ26sQ-pnMjO2WOLqFCZR0lAOKYaDcnfymTj5Hw=s176-c-k-c0x00ffffff-no-rj
+- id: ponto-nei
+  slug: ponto-nei
+  nameJa: 先斗寧
+  nameEn: Nei Ponto
+  aliases:
+    - ぽんと
+    - 先斗
+    - Nei
+  branch: JP
+  status: active
+  debutDate: 2022-03-16
+  birthday: 08-21
+  colorHex: "#5A7DFF"
+  oshiMark: 🫐
+  youtubeChannelId: UCe22Bcwd_GCpTjLxn83zl7A
+  xHandle: ponto_nei
+  waveId: ranunculus
+  unitIds:
+    - ranunculus
+  summaryJa: Ranunculus（ラナンキュラス）所属。気さくで明るい関西弁トークと多彩なゲーム実況が魅力。
+  summaryEn: Cheerful Ranunculus member loved for warm Kansai banter and varied
+    game playthroughs.
+  avatarUrl: https://yt3.googleusercontent.com/j83rfe00sJHgBJ2G_LtmDyBeDprMBoK2px7Grj_96SSC4bHdV-9cPBLEB6NawuIKMu3x8Or6G-k=s176-c-k-c0x00ffffff-no-rj
+- id: yotsuha-umise
+  slug: yotsuha-umise
+  nameJa: 海妹四葉
+  nameEn: Yotsuha Umise
+  aliases:
+    - 四葉
+    - うみせ
+    - Yotsuha
+  branch: JP
+  status: active
+  debutDate: 2022-03-16
+  birthday: 06-17
+  colorHex: "#FFE632"
+  oshiMark: 🍀
+  youtubeChannelId: UCtHY-tP0dyykhTRMmnfPs_g
+  xHandle: Yotsuha_Umise
+  waveId: ranunculus
+  unitIds:
+    - ranunculus
+  summaryJa: Ranunculus（ラナンキュラス）所属。爽やかな歌声と明るくノリの良いトーク・ゲーム企画が人気。
+  summaryEn: Bright-voiced vocalist and entertainer of Ranunculus active in music
+    and collabs.
+  avatarUrl: https://yt3.googleusercontent.com/pdRQWJyoMMMe8xftVzHxnDuXYzQwTjRs6MmXtfZ0j5yi2da6InwwC7r-VU26plKI0pSNZpAlew=s176-c-k-c0x00ffffff-no-rj
+- id: toto-tachitsute
+  slug: toto-tachitsute
+  nameJa: 立伝都々
+  nameEn: Toto Tachitsute
+  aliases:
+    - とと
+    - Toto
+  branch: JP
+  status: active
+  debutDate: 2023-11-21
+  birthday: 04-20
+  colorHex: "#C31E5A"
+  oshiMark: 🪓🎀
+  youtubeChannelId: UCnbJ8LTbHrsRgqkxwJXCU8w
+  xHandle: tctt10_10
+  waveId: mitarashidan
+  unitIds:
+    - mitarashidan
+  summaryJa: みたらし団所属のお助け部バーサーカー。全力のリアクションと明るい行動力で愛される。
+  summaryEn: High-energy Helper Club berserker of Mitarashidan known for
+    wholehearted reactions.
+  avatarUrl: https://yt3.googleusercontent.com/9n6jmy-hWa5TEsBAoWK2Sr_ksuFCb1P6gW_b0aE1NBbayX5m4NySFPAlHsBlRnZJo22br1fXzw=s176-c-k-c0x00ffffff-no-rj
+- id: ruri-shioriha
+  slug: ruri-shioriha
+  nameJa: 栞葉るり
+  nameEn: Ruri Shioriha
+  aliases:
+    - るり
+    - お巡りさん
+    - Ruri
+  branch: JP
+  status: active
+  debutDate: 2023-11-21
+  birthday: 09-20
+  colorHex: "#2887FF"
+  oshiMark: 🚓🐾
+  youtubeChannelId: UC7_MFM9b8hp5kuTSpa8WyOQ
+  xHandle: Ruri_4ori8
+  waveId: mitarashidan
+  unitIds:
+    - mitarashidan
+  summaryJa: みたらし団所属の犬のお巡りさん。軽快なトークと丁寧な雑談・ゲーム実況で人気。
+  summaryEn: Friendly dog police officer of Mitarashidan famed for engaging
+    storytelling and games.
+  avatarUrl: https://yt3.googleusercontent.com/A5VkQ-3F9Ibun0t22tE6Gd9WjGWN3g5cyup2h9I7b4BxE_i9Kk0ZMf-7QRmoCIiUnHk-D_qCqg=s176-c-k-c0x00ffffff-no-rj
+- id: milan-kestrel
+  slug: milan-kestrel
+  nameJa: ミラン・ケストレル
+  nameEn: Milan Kestrel
+  aliases:
+    - ミラン
+    - Milan
+  branch: JP
+  status: active
+  debutDate: 2023-11-21
+  birthday: 06-13
+  colorHex: "#2C35BD"
+  oshiMark: 🦋⏳
+  youtubeChannelId: UCFtyinR2ZdvKK_Xgy07qXUg
+  xHandle: Milan_Kestrel
+  waveId: mitarashidan
+  unitIds:
+    - mitarashidan
+  summaryJa: みたらし団所属の時魔道士。落ち着いた低音ボイスと大型サーバー企画での存在感が光る。
+  summaryEn: Time mage of Mitarashidan appreciated for calm voice, wit, and server
+    event RP.
+  avatarUrl: https://yt3.googleusercontent.com/4GP_nDLpEDLCaSLH1kvKU07zhf-wuYHyANzRGvDlDE9kU0TSAAq4Zns2bX30HCm9hBfZ9uo79A=s176-c-k-c0x00ffffff-no-rj
+- id: fumi
+  slug: fumi
+  nameJa: フミ
+  nameEn: Fumi
+  aliases:
+    - フミ様
+    - Fumi
+  branch: JP
+  status: active
+  debutDate: 2019-10-17
+  birthday: 10-10
+  colorHex: "#F4E49D"
+  oshiMark: 🔖
+  youtubeChannelId: UCwrjITPwG4q71HzihV2C7Nw
+  xHandle: FumiVirtual
+  waveId: orihimeboshi
+  unitIds:
+    - orihimeboshi
+  summaryJa: 織姫星所属。とある神社に祀られている神様。親しみやすいトークと多彩なゲーム・企画で愛される。
+  summaryEn: Deity of Orihimeboshi known for warm humor, games, and creative
+    variety streams.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_l4dgYuIOXATSAFlEBsnLLqb1xZn7lGRFDZGH8imkqspJo=s176-c-k-c0x00ffffff-no-rj
+- id: karuta-yamagami
+  slug: karuta-yamagami
+  nameJa: 山神カルタ
+  nameEn: Karuta Yamagami
+  aliases:
+    - カルタ
+    - 山神
+    - Karuta
+  branch: JP
+  status: active
+  debutDate: 2019-10-17
+  birthday: 08-11
+  colorHex: "#384B5A"
+  oshiMark: 🎴
+  youtubeChannelId: UCllKI7VjyANuS1RXatizfLQ
+  xHandle: Karuta_Yamagami
+  waveId: orihimeboshi
+  unitIds:
+    - orihimeboshi
+  summaryJa: 織姫星所属の見習い烏天狗。力強い歌唱力と素直で愛らしい人柄で幅広く活躍。
+  summaryEn: Apprentice crow tengu of Orihimeboshi admired for vocals and cozy
+    talk streams.
+  avatarUrl: https://yt3.googleusercontent.com/H6-Sr3cYWnbG1_DURyDwRLZiTl-cpwB51KzqFgHs7EGQi6-GYlvvEPcxaZmoA6tXfdsjDUXh6uA=s176-c-k-c0x00ffffff-no-rj
+- id: chigusa-nishizono
+  slug: chigusa-nishizono
+  nameJa: 西園チグサ
+  nameEn: Chigusa Nishizono
+  aliases:
+    - チグちゃん
+    - Chigusa
+  branch: JP
+  status: active
+  debutDate: 2020-08-06
+  birthday: 07-20
+  colorHex: "#3A8FB7"
+  oshiMark: 🐬🌱
+  youtubeChannelId: UCkngxfPbmGyGl_RIq4FA3MQ
+  xHandle: Chigusa_24zono
+  waveId: selejo
+  unitIds:
+    - selejo
+  summaryJa: 世怜音女学院演劇同好会所属。明るいエネルギーと親しみやすい企画力・トークで場を盛り上げる。
+  summaryEn: Energetic Selejo member celebrated for upbeat banter and community
+    collaborations.
+  avatarUrl: https://yt3.googleusercontent.com/6JihrN90Qv35zVpSd4RGgFMRwokH7lGZnIRnsM-e7NmMkKF36nMcDE23rFQmkkq0qQBPD4NuwGM=s176-c-k-c0x00ffffff-no-rj
+- id: hisui-kitakoji
+  slug: hisui-kitakoji
+  nameJa: 北小路ヒスイ
+  nameEn: Hisui Kitakoji
+  aliases:
+    - ヒスイ
+    - ヒスピ
+    - Hisui
+  branch: JP
+  status: active
+  debutDate: 2020-08-06
+  birthday: 04-13
+  colorHex: "#38B48B"
+  oshiMark: ❇️
+  youtubeChannelId: UCRqBKoKuX30ruKAq05pCeRQ
+  xHandle: Hisui_Kitakoji
+  waveId: selejo
+  unitIds:
+    - selejo
+  summaryJa: 世怜音女学院演劇同好会所属。弾き語りや演技力、自然体で温かい配信が人気。
+  summaryEn: Versatile Selejo performer known for acoustic singing, acting, and
+    relaxed streams.
+  avatarUrl: https://yt3.googleusercontent.com/ltnMO37eSvI6spPPian9vBv5mAoRPGcFxWEyoLUt6_MIHmKMv4VJijO21Ql5gXfRWdYK0hqc=s176-c-k-c0x00ffffff-no-rj
+- id: kohaku-todo
+  slug: kohaku-todo
+  nameJa: 東堂コハク
+  nameEn: Kohaku Todo
+  aliases:
+    - コハク
+    - こはっく
+    - Kohaku
+  branch: JP
+  status: active
+  debutDate: 2020-08-06
+  birthday: 09-29
+  colorHex: "#EA930A"
+  oshiMark: 🍯
+  youtubeChannelId: UCebT4Aq-3XWb5je1S1FvR_A
+  xHandle: kohaku_todo
+  waveId: selejo
+  unitIds:
+    - selejo
+  summaryJa: 世怜音女学院演劇同好会所属。圧倒的なダンス・歌唱パフォーマンスと朗らかなトークが魅力。
+  summaryEn: Talented Selejo vocalist and dancer admired for stage presence and
+    bright charm.
+  avatarUrl: https://yt3.googleusercontent.com/7DPG8oZVOcH0Z6Jv7t0bOjT7uLtM1FNcKbTHPwWBPfqfSqqJLU7whTvPp5T7PRtSwVKbO29B=s176-c-k-c0x00ffffff-no-rj
+- id: rion-takamiya
+  slug: rion-takamiya
+  nameJa: 鷹宮リオン
+  nameEn: Rion Takamiya
+  aliases:
+    - リオン様
+    - 鷹宮
+    - Rion
+  branch: JP
+  status: active
+  debutDate: 2018-08-09
+  birthday: 01-07
+  colorHex: "#CC3D7B"
+  oshiMark: 🦅
+  youtubeChannelId: UCV5ZZlLjk5MKGg3L0n0vbzw
+  xHandle: TakamiyaRion
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs 2期生。ツッコミと愛嬌あふれるお嬢様ライバー。競馬・ゲーム・大型企画で幅広く活躍。
+  summaryEn: Former SEEDs 2nd-wave hub active across gaming, racing watch-alongs,
+    and collabs.
+  avatarUrl: https://yt3.googleusercontent.com/ZHg5_1Cm-evUtbOQOnOHfR6qJBW7CKKww2FwLh19_B-dOHqkKYdoVBHgdr-R6b6fVTl2AD04ug=s176-c-k-c0x00ffffff-no-rj
+- id: shellin-burgundy
+  slug: shellin-burgundy
+  nameJa: シェリン・バーガンディ
+  nameEn: Shellin Burgundy
+  aliases:
+    - シェリン
+    - 探偵
+    - Shellin
+  branch: JP
+  status: active
+  debutDate: 2019-09-19
+  birthday: 01-06
+  colorHex: "#6C2735"
+  oshiMark: 🧐
+  youtubeChannelId: UCHBhnG2G-qN0JrrWmMO2FTA
+  xHandle: ShellinBurgundy
+  waveId: tulip
+  unitIds: []
+  summaryJa: 謎を追い求める探偵。マリオカート大会での名実況・高いゲームスキルとキレのあるツッコミで人気。
+  summaryEn: Sharp-witted detective famed for Mario Kart mastery, commentary, and comedy.
+  avatarUrl: https://yt3.googleusercontent.com/7-XqC1CNzyYNL8v0aEZFwye2S2W6C6FvhHdlg-GlzeECJWYGKY_ke8kIqA4fntCjziux-GkZMw=s176-c-k-c0x00ffffff-no-rj
+- id: mashiro-meme
+  slug: mashiro-meme
+  nameJa: ましろ爻
+  nameEn: Mashiro Meme
+  aliases:
+    - ましろ
+    - Mashiro
+  branch: JP
+  status: active
+  debutDate: 2019-12-26
+  birthday: 04-27
+  colorHex: "#1E2232"
+  oshiMark: 🧷
+  youtubeChannelId: UCS-XXTgVkotkbkDnGEprXpg
+  xHandle: mashiro2434
+  unitIds: []
+  summaryJa: 心霊・怪談企画やホラーゲーム配信で独自の世界観を築く人気ライバー。
+  summaryEn: Known for distinctive horror-game streams, ghost stories, and occult
+    variety shows.
+  avatarUrl: https://yt3.googleusercontent.com/n_OA_Z82gAe9O5RrJYAlqtV4fbTK-RlikfEd7uEfd3hEyhl2yDQeuQjpwLPSXyU9f4n8bX-LYwQ=s176-c-k-c0x00ffffff-no-rj
+- id: shoichi-kanda
+  slug: shoichi-kanda
+  nameJa: 神田笑一
+  nameEn: Shoichi Kanda
+  aliases:
+    - 神田
+    - しょーいち
+    - Shoichi
+  branch: JP
+  status: active
+  debutDate: 2018-08-09
+  birthday: 03-05
+  colorHex: "#F4D35B"
+  oshiMark: 🔪🍅
+  youtubeChannelId: UCWz0CSYCxf4MhRKPDm220AQ
+  xHandle: Kanda_Shoichi
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs 2期生。特撮・ニチアサ愛や大会企画・FPS連携で長年にじさんじを支える頼れる先輩。
+  summaryEn: Former SEEDs 2nd-wave veteran active in FPS, events, and tokusatsu
+    watch-alongs.
+  avatarUrl: https://yt3.googleusercontent.com/0VNtcZRrB9dRFK-aaPpY79gNmX8exXqiSiKNV5KNme-s3kWXUF5O104mPlNcdXrexZ9V35JxzQ=s176-c-k-c0x00ffffff-no-rj
+- id: etna-crimson
+  slug: etna-crimson
+  nameJa: エトナ・クリムソン
+  nameEn: Etna Crimson
+  aliases:
+    - エトナ
+    - Etna
+  branch: ex-ID
+  status: active
+  debutDate: 2020-08-08
+  birthday: 11-10
+  colorHex: "#DC143C"
+  oshiMark: 🌋🍔
+  youtubeChannelId: UCjFu-9GHnabzSFRAYm1B9Dw
+  xHandle: Etna_Crimson
+  unitIds: []
+  summaryJa: 元NIJISANJI ID 4期生。明るく豪快なゲーム実況と高いアクションスキルで愛される。
+  summaryEn: Former NIJISANJI ID 4th-wave liver known for energetic action gaming
+    and humor.
+  avatarUrl: https://yt3.googleusercontent.com/qeDrmABqSs4Z55nm8a5yk3Ab6YXKvGunAYs1Mb4dNzJzXiTiFv7i2FWhRk0lJT8U-_PgjUGNa0o=s176-c-k-c0x00ffffff-no-rj
+- id: suha-min
+  slug: suha-min
+  nameJa: ミン・スゥーハ
+  nameEn: Min Suha
+  aliases:
+    - スゥーハ
+    - スハ
+    - Suha
+  branch: ex-KR
+  status: active
+  debutDate: 2020-01-25
+  birthday: 04-03
+  colorHex: "#5AC8FF"
+  oshiMark: 🌊
+  youtubeChannelId: UCUtKkGKef8BYMs3h-3zQm9A
+  xHandle: SuhaMin2434
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 1期生。韓国語・日本語・英語を交え、VCR等の大型JPサーバー企画でも活躍。
+  summaryEn: Former NIJISANJI KR 1st-wave pioneer active in JP server events like VCR.
+  avatarUrl: https://yt3.googleusercontent.com/e5PU_lA5Hc9dxAlqHC5TJHabbBkfdLNiuulZj3EGagP_ZaDZH1I9JlvuP94MfjslHdJEuAiUmA=s176-c-k-c0x00ffffff-no-rj
+- id: seffyna
+  slug: seffyna
+  nameJa: セフィナ
+  nameEn: Seffyna
+  aliases:
+    - セフィナ
+    - Seffyna
+  branch: ex-KR
+  status: active
+  debutDate: 2021-04-30
+  birthday: 08-02
+  colorHex: "#C92235"
+  oshiMark: 💗🌕
+  youtubeChannelId: UCeGendL8CO5RkffB6IFwHow
+  xHandle: Seffyna2434
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 5期生。流暢な日本語と明るいトークでJP公式企画やラジオでも広く親しまれる。
+  summaryEn: Former NIJISANJI KR 5th-wave liver bridging KR and JP fans through
+    streams and radio.
+  avatarUrl: https://yt3.googleusercontent.com/EFFvEx82WssTKupmqDzsIU_yv_4cP0OgrpvQSkkeAKd4_zi3XDhDPnTnr643ZgU_V_4509loAw=s176-c-k-c0x00ffffff-no-rj

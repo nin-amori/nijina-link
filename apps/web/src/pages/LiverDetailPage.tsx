@@ -1,4 +1,5 @@
-import { ArrowLeft, ExternalLink, Heart, Plus, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, Check, Copy, ExternalLink, Heart, Plus, Sparkles } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { displayName, type Lang } from "../lib/api";
@@ -27,6 +28,7 @@ export function LiverDetailPage({
   onNavigate,
   onOpenSubmit,
 }: LiverDetailPageProps) {
+  const [summaryCopied, setSummaryCopied] = useState(false);
   const liver = snapshot.livers.find((l) => l.slug === slug || l.id === slug);
   if (!liver) {
     return (
@@ -72,6 +74,44 @@ export function LiverDetailPage({
   const liverUrl = `https://nijina.link/livers/${encodeURIComponent(liver.slug)}`;
   const liverShareText = `${displayName(liver, "ja")} の活動DB＆関係性グラフ：つながり${relations.length}名・越境リンク${crossBranchCount}件 | にじナ！`;
 
+  const handleCopySummary = async () => {
+    const unitNames = groups.map((g) => (lang === "ja" ? g.nameJa : g.nameEn));
+    const topConnected = relations.slice(0, 5).map(({ other, edge }) =>
+      lang === "ja"
+        ? `・${displayName(other, "ja")}（コラボ${edge.collabCount}回${edge.isCrossBranch ? "・越境" : ""}）`
+        : `- ${displayName(other, "en")} (${edge.collabCount} collabs${edge.isCrossBranch ? ", cross-branch" : ""})`
+    );
+    const summaryText = (
+      lang === "ja"
+        ? [
+            `${displayName(liver, "ja")}（${liver.branch}）| にじナ！関係性サマリー`,
+            `デビュー: ${liver.debutDate}`,
+            ...(unitNames.length > 0 ? [`所属ユニット: ${unitNames.join(" / ")}`] : []),
+            `つながり: ${relations.length}名（越境リンク: ${crossBranchCount}件）`,
+            ...(topConnected.length > 0 ? ["よく繋がるライバー Top 5:", ...topConnected] : []),
+            liverUrl,
+            "#にじナ #にじさんじ",
+          ]
+        : [
+            `${displayName(liver, "en")} (${liver.branch}) | nijina.link Relationship Summary`,
+            `Debut: ${liver.debutDate}`,
+            ...(unitNames.length > 0 ? [`Units: ${unitNames.join(" / ")}`] : []),
+            `Connections: ${relations.length} (Cross-branch: ${crossBranchCount})`,
+            ...(topConnected.length > 0 ? ["Top 5 Connected Livers:", ...topConnected] : []),
+            liverUrl,
+            "#にじナ #にじさんじ",
+          ]
+    ).join("\n");
+
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setSummaryCopied(true);
+      window.setTimeout(() => setSummaryCopied(false), 2000);
+    } catch {
+      // ignore clipboard failures in restricted contexts
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -82,7 +122,26 @@ export function LiverDetailPage({
           <ArrowLeft className="h-3.5 w-3.5" />
           グラフに戻る
         </button>
-        <ShareButtons url={liverUrl} text={liverShareText} lang={lang} />
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleCopySummary}
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
+          >
+            {summaryCopied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                {lang === "ja" ? "コピー済み" : "Copied"}
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" />
+                {lang === "ja" ? "関係性サマリーをコピー" : "Copy summary"}
+              </>
+            )}
+          </button>
+          <ShareButtons url={liverUrl} text={liverShareText} lang={lang} />
+        </div>
       </div>
 
       {/* Profile Header */}

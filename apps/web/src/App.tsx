@@ -1,12 +1,16 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Heart } from "lucide-react";
 import type { GraphSnapshot } from "@nijina/schema";
 import { buildPageSeoMeta } from "@nijina/graph-engine/seo";
 import { fetchSnapshot, type Lang } from "./lib/api";
-import { loadOshiIds, saveOshiIds } from "./lib/oshi";
+import { loadOshiIds, parseOshiIdsFromSearch, saveOshiIds } from "./lib/oshi";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { HomePage } from "./pages/HomePage";
 
+const OshiManagerModal = lazy(() =>
+  import("./components/OshiManagerModal").then((m) => ({ default: m.OshiManagerModal }))
+);
 const SubmissionModal = lazy(() =>
   import("./components/SubmissionModal").then((m) => ({ default: m.SubmissionModal }))
 );
@@ -47,14 +51,50 @@ export function App() {
   const [path, setPath] = useState<string>(() => window.location.pathname || "/");
   const [lang, setLang] = useState<Lang>("ja");
   const [oshiIds, setOshiIds] = useState<string[]>(() => loadOshiIds());
+  const [oshiModalOpen, setOshiModalOpen] = useState(false);
+  const [sharedOshiIds, setSharedOshiIds] = useState<string[] | null>(null);
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
   const [submitTargetIds, setSubmitTargetIds] = useState<string[]>([]);
+  const oshiIdsRef = useRef(oshiIds);
+  const handledOshiSearchRef = useRef(false);
+
+  useEffect(() => {
+    oshiIdsRef.current = oshiIds;
+  }, [oshiIds]);
+
+  const cleanOshiSearchParam = () => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("oshi")) return;
+    url.searchParams.delete("oshi");
+    window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
+  };
 
   useEffect(() => {
     fetchSnapshot()
       .then(setSnapshot)
       .catch((err) => setError((err as Error).message));
   }, []);
+
+  useEffect(() => {
+    if (!snapshot || handledOshiSearchRef.current) return;
+    handledOshiSearchRef.current = true;
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has("oshi")) return;
+    const validLiverIds = new Set(snapshot.livers.map((l) => l.id));
+    const incoming = parseOshiIdsFromSearch(window.location.search, validLiverIds);
+    if (incoming.length === 0) {
+      cleanOshiSearchParam();
+      return;
+    }
+    const currentSet = new Set(oshiIdsRef.current);
+    const differs =
+      incoming.length !== currentSet.size || incoming.some((id) => !currentSet.has(id));
+    if (differs) {
+      setSharedOshiIds(incoming);
+    } else {
+      cleanOshiSearchParam();
+    }
+  }, [snapshot]);
 
   useEffect(() => {
     const onPop = () => setPath(window.location.pathname || "/");
@@ -99,6 +139,12 @@ export function App() {
       setPath(nextPath);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+  };
+
+  const setAndSaveOshiIds = (next: string[]) => {
+    const unique = Array.from(new Set(next));
+    saveOshiIds(unique);
+    setOshiIds(unique);
   };
 
   const toggleOshi = (id: string) => {
@@ -253,6 +299,7 @@ export function App() {
         lang={lang}
         onToggleLang={() => setLang((l) => (l === "ja" ? "en" : "ja"))}
         oshiCount={oshiIds.length}
+        onOpenOshi={() => setOshiModalOpen(true)}
         onOpenSubmit={() => openSubmit()}
         livers={snapshot.livers}
         groups={snapshot.groups}
@@ -260,6 +307,53 @@ export function App() {
       />
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        {sharedOshiIds && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-pink-200 bg-pink-50 px-4 py-3 text-sm text-pink-900 shadow-sm">
+            <div className="flex items-center gap-2 font-bold">
+              <Heart className="h-4 w-4 shrink-0 fill-pink-500 text-pink-500" />
+              <span>
+                {lang === "ja"
+                  ? `共有されたマイ推しリスト（${sharedOshiIds.length}名）を受け取りました`
+                  : `Received a shared oshi list (${sharedOshiIds.length})`}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setAndSaveOshiIds(sharedOshiIds);
+                  setSharedOshiIds(null);
+                  cleanOshiSearchParam();
+                }}
+                className="rounded-lg bg-pink-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-pink-700"
+              >
+                {lang === "ja" ? "上書き取り込み" : "Replace"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAndSaveOshiIds([...oshiIds, ...sharedOshiIds]);
+                  setSharedOshiIds(null);
+                  cleanOshiSearchParam();
+                }}
+                className="rounded-lg border border-pink-300 bg-white px-3 py-1.5 text-xs font-bold text-pink-700 transition hover:bg-pink-100"
+              >
+                {lang === "ja" ? "今の推しに追加" : "Merge"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSharedOshiIds(null);
+                  cleanOshiSearchParam();
+                }}
+                className="rounded-lg px-2.5 py-1.5 text-xs font-bold text-pink-700 transition hover:bg-pink-100"
+              >
+                {lang === "ja" ? "閉じる" : "Dismiss"}
+              </button>
+            </div>
+          </div>
+        )}
+
         <Suspense
           fallback={
             <div className="flex min-h-[40vh] items-center justify-center">
@@ -277,6 +371,20 @@ export function App() {
       </main>
 
       <Footer snapshot={snapshot} onNavigate={navigate} lang={lang} />
+
+      {oshiModalOpen && (
+        <Suspense fallback={null}>
+          <OshiManagerModal
+            isOpen={oshiModalOpen}
+            onClose={() => setOshiModalOpen(false)}
+            livers={snapshot.livers}
+            oshiIds={oshiIds}
+            onUpdateOshiIds={setAndSaveOshiIds}
+            onNavigate={navigate}
+            lang={lang}
+          />
+        </Suspense>
+      )}
 
       {submitModalOpen && (
         <Suspense fallback={null}>

@@ -1059,3 +1059,186 @@
   detailEn: Debut wave mates from March 2025 NIJISANJI EN music unit BY THE BEAT.
   autoDerived: false
   addedVia: master
+
+# === Loop 24 curated qualifiers (140-liver milestone) ===
+- id: rel-wave-ranunculus-muyu-ponto
+  fromLiverId: muyu-amagase
+  toLiverId: ponto-nei
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: Ranunculus"
+  labelEn: "Same Wave: Ranunculus"
+  detailJa: 2022年3月デビューの同期ユニット「Ranunculus」メンバー。
+  detailEn: Debut wave mates from March 2022 unit Ranunculus.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-ranunculus-ponto-yotsuha
+  fromLiverId: ponto-nei
+  toLiverId: yotsuha-umise
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: Ranunculus"
+  labelEn: "Same Wave: Ranunculus"
+  detailJa: 2022年3月デビューの同期ユニット「Ranunculus」メンバー。
+  detailEn: Debut wave mates from March 2022 unit Ranunculus.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-ranunculus-muyu-yotsuha
+  fromLiverId: muyu-amagase
+  toLiverId: yotsuha-umise
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: Ranunculus"
+  labelEn: "Same Wave: Ranunculus"
+  detailJa: 2022年3月デビューの同期ユニット「Ranunculus」メンバー。
+  detailEn: Debut wave mates from March 2022 unit Ranunculus.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-mitarashidan-toto-ruri
+  fromLiverId: toto-tachitsute
+  toLiverId: ruri-shioriha
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: みたらし団"
+  labelEn: "Same Wave: Mitarashidan"
+  detailJa: 2023年11月デビューの同期ユニット「みたらし団」メンバー。
+  detailEn: Debut wave mates from November 2023 unit Mitarashidan.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-mitarashidan-ruri-milan
+  fromLiverId: ruri-shioriha
+  toLiverId: milan-kestrel
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: みたらし団"
+  labelEn: "Same Wave: Mitarashidan"
+  detailJa: 2023年11月デビューの同期ユニット「みたらし団」メンバー。
+  detailEn: Debut wave mates from November 2023 unit Mitarashidan.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-mitarashidan-toto-milan
+  fromLiverId: toto-tachitsute
+  toLiverId: milan-kestrel
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: みたらし団"
+  labelEn: "Same Wave: Mitarashidan"
+  detailJa: 2023年11月デビューの同期ユニット「みたらし団」メンバー。
+  detailEn: Debut wave mates from November 2023 unit Mitarashidan.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-orihimeboshi-fumi-sara
+  fromLiverId: fumi
+  toLiverId: sara-hoshikawa
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 織姫星"
+  labelEn: "Same Wave: Orihimeboshi"
+  detailJa: 2019年10月デビューの同期ユニット「織姫星」メンバー。
+  detailEn: Debut wave mates from October 2019 unit Orihimeboshi.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-orihimeboshi-fumi-karuta
+  fromLiverId: fumi
+  toLiverId: karuta-yamagami
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 織姫星"
+  labelEn: "Same Wave: Orihimeboshi"
+  detailJa: 2019年10月デビューの同期ユニット「織姫星」メンバー。
+  detailEn: Debut wave mates from October 2019 unit Orihimeboshi.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-orihimeboshi-sara-karuta
+  fromLiverId: sara-hoshikawa
+  toLiverId: karuta-yamagami
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 織姫星"
+  labelEn: "Same Wave: Orihimeboshi"
+  detailJa: 2019年10月デビューの同期ユニット「織姫星」メンバー。
+  detailEn: Debut wave mates from October 2019 unit Orihimeboshi.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-selejo-sango-chigusa
+  fromLiverId: sango-suo
+  toLiverId: chigusa-nishizono
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 世怜音女学院"
+  labelEn: "Same Wave: Selejo"
+  detailJa: 2020年8月デビューの「世怜音女学院演劇同好会」同期メンバー。
+  detailEn: Debut wave mates from August 2020 group Selejo.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-selejo-sango-hisui
+  fromLiverId: sango-suo
+  toLiverId: hisui-kitakoji
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 世怜音女学院"
+  labelEn: "Same Wave: Selejo"
+  detailJa: 2020年8月デビューの「世怜音女学院演劇同好会」同期メンバー。
+  detailEn: Debut wave mates from August 2020 group Selejo.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-selejo-sango-kohaku
+  fromLiverId: sango-suo
+  toLiverId: kohaku-todo
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 世怜音女学院"
+  labelEn: "Same Wave: Selejo"
+  detailJa: 2020年8月デビューの「世怜音女学院演劇同好会」同期メンバー。
+  detailEn: Debut wave mates from August 2020 group Selejo.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-tasukami-rion-mashiro
+  fromLiverId: rion-takamiya
+  toLiverId: mashiro-meme
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コラボユニット: たすかみ"
+  labelEn: "Collab Unit: Tasukami"
+  detailJa: 鷹宮リオン・ましろ爻・風楽奏斗・倉持めるとの4名コラボグループ「たすかみ」メンバー。
+  detailEn: Members of the four-liver collab group Tasukami alongside Kanato and Meruto.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-btb-freodore-kaelix
+  fromLiverId: freodore
+  toLiverId: kaelix-debonair
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: BY THE BEAT"
+  labelEn: "Same Wave: BY THE BEAT"
+  detailJa: 2025年3月デビューのNIJISANJI EN 11期生音楽ユニット「BY THE BEAT」同期メンバー。
+  detailEn: Debut wave mates from March 2025 NIJISANJI EN music unit BY THE BEAT.
+  autoDerived: false
+  addedVia: master
+- id: rel-bridge-kr-jp-seffyna-suha
+  fromLiverId: suha-min
+  toLiverId: seffyna
+  directed: false
+  kind: language_bridge
+  scale: medium
+  labelJa: "越境の架け橋: ex-KR先輩後輩"
+  labelEn: "Cross-Branch Bridge: ex-KR Senpai-Kohai"
+  detailJa: 元NIJISANJI KR出身のミン・スゥーハ（1期生）とセフィナ（5期生）。日本語でも精力的に活動。
+  detailEn: Former NIJISANJI KR members Min Suha (1st) and Seffyna (5th) active
+    across KR and JP.
+  autoDerived: false
+  addedVia: master

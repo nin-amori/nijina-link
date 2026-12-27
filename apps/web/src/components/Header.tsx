@@ -11,6 +11,7 @@ interface HeaderProps {
   lang: Lang;
   onToggleLang: () => void;
   oshiCount: number;
+  onOpenOshi?: () => void;
   onOpenSubmit: () => void;
   livers: Liver[];
   groups?: GraphSnapshot["groups"];
@@ -23,6 +24,7 @@ export function Header({
   lang,
   onToggleLang,
   oshiCount,
+  onOpenOshi,
   onOpenSubmit,
   livers,
   groups = [],
@@ -246,7 +248,7 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="rainbow-border h-1 w-full" />
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 px-3 py-3 sm:gap-3 sm:px-6">
         <button
           onClick={() => onNavigate("/")}
           className="flex shrink-0 items-center transition hover:opacity-85"
@@ -277,7 +279,7 @@ export function Header({
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {/* Desktop / Tablet Omni-Search */}
           <div ref={searchRef} className="relative hidden sm:block">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
@@ -323,14 +325,30 @@ export function Header({
             )}
           </button>
 
-          <div className="hidden items-center gap-1 whitespace-nowrap rounded-full border border-pink-200 bg-pink-50 px-2.5 py-1 text-xs font-semibold text-pink-700 xl:flex">
+          <button
+            type="button"
+            onClick={onOpenOshi}
+            aria-label="マイ推し管理"
+            className="flex shrink-0 items-center justify-center rounded-lg border border-pink-200 bg-pink-50 p-1.5 text-pink-600 transition hover:bg-pink-100 xl:hidden"
+          >
+            <Heart
+              className={`h-4 w-4 shrink-0 ${oshiCount > 0 ? "fill-pink-500 text-pink-500" : ""}`}
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenOshi}
+            aria-label={lang === "ja" ? "マイ推し管理を開く" : "Open Oshi Manager"}
+            className="hidden items-center gap-1 whitespace-nowrap rounded-full border border-pink-200 bg-pink-50 px-2.5 py-1 text-xs font-semibold text-pink-700 transition hover:border-pink-300 hover:bg-pink-100 xl:flex"
+          >
             <Heart className="h-3.5 w-3.5 shrink-0 fill-pink-500 text-pink-500" />
             <span>{lang === "ja" ? `マイ推し ${oshiCount}` : `Oshi ${oshiCount}`}</span>
-          </div>
+          </button>
 
           <button
             onClick={onToggleLang}
-            className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 sm:px-2.5"
+            className="flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-1.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-50 sm:gap-1 sm:px-2.5 sm:text-xs"
             title="Switch Language"
           >
             <Globe className="h-3.5 w-3.5 shrink-0" />
@@ -339,7 +357,7 @@ export function Header({
 
           <button
             onClick={onOpenSubmit}
-            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-indigo-600 to-pink-600 px-2.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:opacity-95 sm:px-3 sm:text-sm"
+            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-indigo-600 to-pink-600 px-2 py-1.5 text-xs font-bold text-white shadow-sm transition hover:opacity-95 sm:px-3 sm:text-sm"
           >
             <Plus className="h-4 w-4 shrink-0" />
             <span className="hidden sm:inline">

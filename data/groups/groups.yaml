@@ -505,7 +505,86 @@
   memberIds:
     - zeal-ginjoka
     - seible
+    - freodore
+    - kaelix-debonair
   formedDate: 2025-03-15
   colorHex: "#0A44AA"
-  descriptionJa: NIJISANJI EN 11期生の音楽ユニット。ジール・ギンジョウカ、セイブルらが所属。
-  descriptionEn: NIJISANJI EN 11th wave music-focused unit featuring Zeal Ginjoka and Seible.
+  descriptionJa: NIJISANJI EN 11期生ユニット。ジール・ギンジョウカ、セイブル、フリオドール、ケイリクス・デボネアの4名が所属。
+  descriptionEn: NIJISANJI EN 11th wave quartet of Zeal Ginjoka, Seible, Freodore,
+    and Kaelix Debonair.
+- id: ranunculus
+  slug: ranunculus
+  nameJa: Ranunculus
+  nameEn: Ranunculus
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - muyu-amagase
+    - ponto-nei
+    - yotsuha-umise
+  formedDate: 2022-03-16
+  colorHex: "#FA5578"
+  descriptionJa: 2022年3月デビューの天ヶ瀬むゆ・先斗寧・海妹四葉による3人組同期ユニット。
+  descriptionEn: March 2022 debut trio uniting Muyu Amagase, Nei Ponto, and Yotsuha Umise.
+- id: mitarashidan
+  slug: mitarashidan
+  nameJa: みたらし団
+  nameEn: Mitarashidan
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - toto-tachitsute
+    - ruri-shioriha
+    - milan-kestrel
+  formedDate: 2023-12-01
+  colorHex: "#2887FF"
+  descriptionJa: 2023年11月デビューの立伝都々・栞葉るり・ミラン・ケストレルによる同期3人組ユニット。
+  descriptionEn: Late-2023 debut trio featuring Toto Tachitsute, Ruri Shioriha,
+    and Milan Kestrel.
+- id: orihimeboshi
+  slug: orihimeboshi
+  nameJa: 織姫星
+  nameEn: Orihimeboshi
+  kind: wave
+  branch: JP
+  memberIds:
+    - fumi
+    - sara-hoshikawa
+    - karuta-yamagami
+  formedDate: 2019-10-17
+  colorHex: "#FAB80D"
+  descriptionJa: 2019年10月デビューのフミ・星川サラ・山神カルタによる3人組同期ユニット。
+  descriptionEn: October 2019 debut wave trio of Fumi, Sara Hoshikawa, and Karuta Yamagami.
+- id: selejo
+  slug: selejo
+  nameJa: 世怜音女学院演劇同好会
+  nameEn: Selejo (Seireine Girls' Academy)
+  kind: wave
+  branch: JP
+  memberIds:
+    - sango-suo
+    - chigusa-nishizono
+    - hisui-kitakoji
+    - kohaku-todo
+  formedDate: 2020-08-06
+  colorHex: "#3A8FB7"
+  descriptionJa: 2020年8月デビューの世怜音女学院同期メンバー（現役4名）。通称セレじょ。
+  descriptionEn: August 2020 debut wave featuring the four active members of Selejo.
+- id: nanajigen-seitokai
+  slug: nanajigen-seitokai
+  nameJa: 七次元生徒会！
+  nameEn: Nanajigen Seitokai!
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - kanae
+    - kaede-higuchi
+    - ryushen
+    - leos-vincent
+    - sango-suo
+    - akina-saegusa
+  formedDate: 2023-04-03
+  colorHex: "#5DCCAB"
+  descriptionJa: 叶・樋口楓・緑仙・レオス・ヴィンセント・周央サンゴ・三枝明那による6名公式ユニット。
+  descriptionEn: Six-member official student-council unit led by Kanae, Kaede,
+    Ryushen, Leos, Sango, and Akina.

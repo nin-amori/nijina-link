@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Plus, Route, Tags, Users } from "lucide-react";
+import { ArrowRight, Check, Copy, Network, Plus, Route, Tags, Users } from "lucide-react";
 import type { GraphSnapshot, Liver, RelationScale } from "@nijina/schema";
 import { getPairSummary } from "@nijina/graph-engine";
 import { displayName, formatShortDate, type Lang } from "../lib/api";
@@ -26,6 +26,7 @@ export function PairDetailPage({
   onOpenSubmit,
 }: PairDetailPageProps) {
   const [scaleFilter, setScaleFilter] = useState<"ALL" | RelationScale>("ALL");
+  const [summaryCopied, setSummaryCopied] = useState(false);
   const summary = getPairSummary(snapshot, slugA, slugB);
   if (!summary) {
     return (
@@ -55,10 +56,68 @@ export function PairDetailPage({
   const topQualText = qualifiers[0] ? `（${qualifiers[0].labelJa}）` : "";
   const pairShareText = `${displayName(liverA, "ja")} × ${displayName(liverB, "ja")}${topQualText}：最短${hopText}・コラボ${edge?.collabCount ?? 0}回 | にじナ！`;
 
+  const handleCopySummary = async () => {
+    const topQualifiers = qualifiers.slice(0, 3).map((q) => (lang === "ja" ? q.labelJa : q.labelEn));
+    const summaryText = (
+      lang === "ja"
+        ? [
+            `${displayName(liverA, "ja")} × ${displayName(liverB, "ja")} | ペア年表サマリー`,
+            `コラボ回数: ${edge?.collabCount ?? 0}回（楽曲 ${edge?.musicCount ?? 0}回）`,
+            `最短経路: ${hopText}`,
+            ...(topQualifiers.length > 0 ? [`主な関係性タグ: ${topQualifiers.join(" / ")}`] : []),
+            pairUrl,
+            "#にじナ #にじさんじ",
+          ]
+        : [
+            `${displayName(liverA, "en")} × ${displayName(liverB, "en")} | Pair Timeline Summary`,
+            `Collabs: ${edge?.collabCount ?? 0} (Music: ${edge?.musicCount ?? 0})`,
+            `Shortest path: ${shortestPath.length > 0 ? `${shortestPath.length - 1} hops` : "Unconnected"}`,
+            ...(topQualifiers.length > 0 ? [`Top qualifiers: ${topQualifiers.join(" / ")}`] : []),
+            pairUrl,
+            "#にじナ #にじさんじ",
+          ]
+    ).join("\n");
+
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setSummaryCopied(true);
+      window.setTimeout(() => setSummaryCopied(false), 2000);
+    } catch {
+      // ignore clipboard failures in restricted contexts
+    }
+  };
+
   return (
     <div className="space-y-6">
-      <div className="flex justify-end">
-        <ShareButtons url={pairUrl} text={pairShareText} lang={lang} />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => onNavigate("/graph")}
+          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
+        >
+          <Network className="h-3.5 w-3.5 text-indigo-500" />
+          {lang === "ja" ? "グラフで見る" : "View graph"}
+        </button>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleCopySummary}
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
+          >
+            {summaryCopied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                {lang === "ja" ? "コピー済み" : "Copied"}
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" />
+                {lang === "ja" ? "ペア年表サマリーをコピー" : "Copy summary"}
+              </>
+            )}
+          </button>
+          <ShareButtons url={pairUrl} text={pairShareText} lang={lang} />
+        </div>
       </div>
       {/* Pair Hero */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -82,7 +141,11 @@ export function PairDetailPage({
           </button>
 
           <div className="space-y-1.5">
-            <div className="text-3xl font-black text-indigo-500">×</div>
+            <h1 className="text-3xl font-black text-indigo-500">
+              <span className="sr-only">{displayName(liverA, lang)} </span>
+              ×
+              <span className="sr-only"> {displayName(liverB, lang)}</span>
+            </h1>
             {edge?.isCrossBranch && (
               <span className="inline-block rounded-full bg-gradient-to-r from-indigo-500 to-amber-500 px-3 py-0.5 text-[10px] font-bold text-white">
                 JP×EN 越境ペア

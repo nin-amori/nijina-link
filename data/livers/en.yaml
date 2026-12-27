@@ -676,3 +676,46 @@
   summaryEn: Magnetic promoter of BY THE BEAT bridging JP and EN in major server
     events like VCR.
   avatarUrl: https://yt3.googleusercontent.com/A0m93QiCnGMBPJ-06U9lyMhEZO6J_MXAq8zRm-Q3gmGapTNvtw36JTkVA3mNVKwa3hW2PZ-IjA=s176-c-k-c0x00ffffff-no-rj
+- id: freodore
+  slug: freodore
+  nameJa: フリオドール
+  nameEn: Freodore
+  aliases:
+    - フリオ
+    - Freo
+  branch: EN
+  status: active
+  debutDate: 2025-03-15
+  birthday: 02-11
+  colorHex: "#AA0037"
+  oshiMark: 💿📌
+  youtubeChannelId: UCr40BzcLiGruKe7M5gXR9zQ
+  xHandle: Freo_2434
+  waveId: by-the-beat
+  unitIds:
+    - by-the-beat
+  summaryJa: NIJISANJI EN 11期生BY THE BEAT所属。音楽活動や同期コラボで存在感を発揮する。
+  summaryEn: Member of NIJISANJI EN 11th wave BY THE BEAT active in music and unit gaming.
+  avatarUrl: https://yt3.googleusercontent.com/p3jhdlob_vB5mhdHpEZOaF-bChWdBaDB3-G9f-3XvDGgCtkYJ8rw7kU5xlN58JQ4EK4uzj9f1w=s176-c-k-c0x00ffffff-no-rj
+- id: kaelix-debonair
+  slug: kaelix-debonair
+  nameJa: ケイリクス・デボネア
+  nameEn: Kaelix Debonair
+  aliases:
+    - ケイリクス
+    - Kaelix
+  branch: EN
+  status: active
+  debutDate: 2025-03-15
+  birthday: 11-05
+  colorHex: "#CDCD00"
+  oshiMark: 🎟️🕶️
+  youtubeChannelId: UCEFOogmvTTcCaO8Qe0I8-tg
+  xHandle: KaelixDebonair
+  waveId: by-the-beat
+  unitIds:
+    - by-the-beat
+  summaryJa: NIJISANJI EN 11期生BY THE BEAT所属。軽快なトークと音楽・バラエティ企画で人気を集める。
+  summaryEn: Charismatic BY THE BEAT member known for lively commentary, music,
+    and collabs.
+  avatarUrl: https://yt3.googleusercontent.com/vSNfGh98Eg-eOYukdn9YcFuzY-i0cRQ0cJGv3JUFiW2v6-Pcx092CXt1KPR_k2QI2aoGgREQbA=s176-c-k-c0x00ffffff-no-rj
