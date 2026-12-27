@@ -9,10 +9,12 @@
     - kaede-higuchi
     - rin-shizuka
     - eru
+    - hajime-shibuya
+    - moira
   formedDate: 2018-02-08
   colorHex: "#D93848"
-  descriptionJa: 2018年2月にデビューしたにじさんじの原点となる同期。
-  descriptionEn: The original 2018 debut wave that launched Nijisanji.
+  descriptionJa: 2018年2月にデビューしたにじさんじの原点となる1期生（現役6名）。
+  descriptionEn: The original 2018 1st debut wave that launched Nijisanji (6 active members).
 - id: jk-gumi
   slug: jk-gumi
   nameJa: JK組
@@ -651,3 +653,62 @@
   descriptionJa: 2019年12月26日デビューのましろ爻・奈羅花（卒業）・来栖夏芽による同期トリオ。
   descriptionEn: December 2019 debut wave trio of Meme Mashiro, graduated member
     Naraka, and Natsume Kurusu.
+- id: splare
+  slug: splare
+  nameJa: すぷれあ
+  nameEn: SPLARE
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - isumi-shirose
+    - reo-sumeragi
+    - tsubasa-hanakago
+    - yuno-shinomiya
+  formedDate: 2025-09-17
+  colorHex: "#EEB1CC"
+  descriptionJa: 2025年9月デビューの城瀬いすみ・皇れお・花籠つばさ・篠宮ゆのによる4名男子高校生アイドルグループ。
+  descriptionEn: Four-member boys high-school idol unit that debuted in September 2025.
+- id: yoiyume
+  slug: yoiyume
+  nameJa: 今宵、××と夢を見る。
+  nameEn: Yoiyume
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - miku-nekoyashiki
+    - mikaru-kadou
+    - nonoha-togawa
+    - shino-yagyu
+  formedDate: 2025-08-14
+  colorHex: "#FF8C73"
+  descriptionJa: 2025年8月デビューの猫屋敷美紅・蝸堂みかる・十河ののは・夜牛詩乃による4名ガールズバンドユニット。
+  descriptionEn: Four-member girls band unit (Koyoi, XX to Yume wo Miru) that
+    debuted in August 2025.
+- id: eriburi
+  slug: eriburi
+  nameJa: えりぶり
+  nameEn: Eliburi
+  kind: wave
+  branch: JP
+  memberIds:
+    - ayato-hitotsubashi
+    - sakyo-itsuki
+  formedDate: 2025-04-11
+  colorHex: "#9FCEC9"
+  descriptionJa: 2025年4月デビューの一橋綾人・五木左京による同期エリートコンビユニット。
+  descriptionEn: April 2025 debut duo uniting Ayato Hitotsubashi and Sakyo Itsuki.
+- id: kr-4th
+  slug: kr-4th
+  nameJa: 元NIJISANJI KR 4期生
+  nameEn: ex-NIJISANJI KR 4th Wave
+  kind: wave
+  branch: ex-KR
+  memberIds:
+    - yang-nari
+    - oh-jiyu
+    - ryu-hari
+  formedDate: 2020-10-09
+  colorHex: "#FAD1D6"
+  descriptionJa: 2020年10月デビューの元NIJISANJI KR 4期生メンバー（現役3名：ヤン・ナリ、オ・ジユ、リュ・ハリ）。
+  descriptionEn: "Three active members of former NIJISANJI KR 4th wave: Yang Nari,
+    Oh Jiyu, and Ryu Hari."

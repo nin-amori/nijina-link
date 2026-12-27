@@ -2830,3 +2830,423 @@
   summaryJa: 元NIJISANJI KR 6期生の魔法少女。透き通った歌声と日本語・韓国語を交えた明るい交流が魅力。
   summaryEn: Former NIJISANJI KR 6th-wave magical girl admired for vocals and warm
     KR×JP streams.
+- id: isumi-shirose
+  slug: isumi-shirose
+  nameJa: 城瀬いすみ
+  nameEn: Isumi Shirose
+  aliases:
+    - いすみ
+    - いすみん
+    - Isumi
+  branch: JP
+  status: active
+  debutDate: 2025-09-17
+  birthday: 12-23
+  colorHex: "#E5E2F6"
+  oshiMark: 🏰🍬
+  youtubeChannelId: UCHVSA2OScyef9W7OwPGgJ9w
+  avatarUrl: https://yt3.googleusercontent.com/TwRjFmv84E_RDnz9qqkez3TkFmjqDd5JXKghTAC34RPHIvHEwMXQDZz5da6ska7zwrpNHP0Rcw=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Shiro_Isumyan
+  waveId: splare
+  unitIds:
+    - splare
+  summaryJa: 男子高校生アイドルグループ「すぷれあ」の最年少（ほしの学園1年生）。ゲームや雑談で元気な姿を見せる。
+  summaryEn: Youngest member of boys idol group SPLARE (1st year at Hoshino Academy).
+- id: reo-sumeragi
+  slug: reo-sumeragi
+  nameJa: 皇れお
+  nameEn: Reo Sumeragi
+  aliases:
+    - れお
+    - Reo
+  branch: JP
+  status: active
+  debutDate: 2025-09-17
+  birthday: 07-02
+  colorHex: "#EEB1CC"
+  oshiMark: 👑🌸
+  youtubeChannelId: UCcYrL_GQe8X8K2ARhw_Syww
+  avatarUrl: https://yt3.googleusercontent.com/X11Qo4_S477NtegKF06a2e7X8hi5jg3MTDWUHgJ5Uz9sEVyAfWlq7YmZjwsC8TGka35bo5Bt=s176-c-k-c0x00ffffff-no-rj
+  xHandle: sumeragi_0o
+  waveId: splare
+  unitIds:
+    - splare
+  summaryJa: 男子高校生アイドルグループ「すぷれあ」のリーダー（ほしの学園2年生）。歌とトークでユニットを牽引する。
+  summaryEn: Leader of boys idol group SPLARE (2nd year at Hoshino Academy).
+- id: tsubasa-hanakago
+  slug: tsubasa-hanakago
+  nameJa: 花籠つばさ
+  nameEn: Tsubasa Hanakago
+  aliases:
+    - つばさ
+    - Tsubasa
+  branch: JP
+  status: active
+  debutDate: 2025-09-17
+  birthday: 05-28
+  colorHex: "#818FBF"
+  oshiMark: 🧢🪽
+  youtubeChannelId: UCcswLVd6KGBf5mIdzeO83bA
+  avatarUrl: https://yt3.googleusercontent.com/ulpA8YaeJdR3MK14DBTL90y6GCkxg5oyBG-hUB3eT3slpkQfET-lSfrEbDzGeUBiS4i6m7827Cg=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Hanakago_2434rr
+  waveId: splare
+  unitIds:
+    - splare
+  summaryJa: 男子高校生アイドルグループ「すぷれあ」の最年長（ほしの学園3年生）。頼れるお兄さんポジションで活躍。
+  summaryEn: Oldest member of boys idol group SPLARE (3rd year at Hoshino Academy).
+- id: yuno-shinomiya
+  slug: yuno-shinomiya
+  nameJa: 篠宮ゆの
+  nameEn: Yuno Shinomiya
+  aliases:
+    - ゆの
+    - Yuno
+  branch: JP
+  status: active
+  debutDate: 2025-09-17
+  birthday: 01-09
+  colorHex: "#AAD9F4"
+  oshiMark: 💍📘
+  youtubeChannelId: UCo96eJdTpPOrxHFztYajbtg
+  avatarUrl: https://yt3.googleusercontent.com/2QZdy5Aejzr4EZJKhc52i-JapdIOKpn3T1oQqSZ5vI9Doj44Qx5Hdc1cMN5BkciszMN5zYXwzg=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Yuno_Shino38
+  waveId: splare
+  unitIds:
+    - splare
+  summaryJa: 男子高校生アイドルグループ「すぷれあ」の副リーダー（ほしの学園3年生）。落ち着いた空気感でユニットを支える。
+  summaryEn: Sub-leader of boys idol group SPLARE (3rd year at Hoshino Academy).
+- id: miku-nekoyashiki
+  slug: miku-nekoyashiki
+  nameJa: 猫屋敷美紅
+  nameEn: Miku Nekoyashiki
+  aliases:
+    - みく
+    - 美紅
+    - Miku
+  branch: JP
+  status: active
+  debutDate: 2025-08-14
+  birthday: 03-27
+  colorHex: "#FF8C73"
+  oshiMark: ♫💐
+  youtubeChannelId: UCaAu0DXNSPXCZPg6iHVwRVw
+  avatarUrl: https://yt3.googleusercontent.com/Hz6ROz-cBB-nSqlphkQEWZxt9z9H3W-FP_KiSf2Z80-Yt_fT1kP41m2v9WeYklfvzwu2Hbe1iA=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Nekoyashiki_39
+  waveId: yoiyume
+  unitIds:
+    - yoiyume
+  summaryJa: ガールズバンドユニット「今宵、××と夢を見る。」（よいゆめ）のキーボード担当（猫又）。
+  summaryEn: Nekomata keyboardist of girls band unit Yoiyume (Koyoi, XX to Yume wo Miru).
+- id: mikaru-kadou
+  slug: mikaru-kadou
+  nameJa: 蝸堂みかる
+  nameEn: Mikaru Kadou
+  aliases:
+    - みかる
+    - Mikaru
+  branch: JP
+  status: active
+  debutDate: 2025-08-14
+  birthday: 06-01
+  colorHex: "#FFE673"
+  oshiMark: ♫🐌
+  youtubeChannelId: UCIq2HwA2iBOso7ar4VuU-TA
+  avatarUrl: https://yt3.googleusercontent.com/6p0ViHZGOpjB_Ywf_hKGFFD3nuJUCig7_H4-Q05_WcRpw6knTFdBDcnvQPSAfOX78pUH7lAepQ=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Kadou_Mikaru
+  waveId: yoiyume
+  unitIds:
+    - yoiyume
+  summaryJa: ガールズバンドユニット「今宵、××と夢を見る。」（よいゆめ）のギター担当（カタツムリ）。
+  summaryEn: Snail guitarist of girls band unit Yoiyume (Koyoi, XX to Yume wo Miru).
+- id: nonoha-togawa
+  slug: nonoha-togawa
+  nameJa: 十河ののは
+  nameEn: Nonoha Togawa
+  aliases:
+    - ののは
+    - Nonoha
+  branch: JP
+  status: active
+  debutDate: 2025-08-14
+  birthday: 05-10
+  colorHex: "#7DC7B0"
+  oshiMark: ♫🦎
+  youtubeChannelId: UCrRdBPzK4sj-MMvYOhHRvHg
+  avatarUrl: https://yt3.googleusercontent.com/8Thk_Zey4xK8tgtqCTz0rw__MzIZBt_SUMzBQBUCJwDONP7l5ejX4BtILXjJuyIA7K7BlDezKA=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Togawa_Nonoha
+  waveId: yoiyume
+  unitIds:
+    - yoiyume
+  summaryJa: ガールズバンドユニット「今宵、××と夢を見る。」（よいゆめ）のドラム担当（サラマンダー）。
+  summaryEn: Salamander drummer of girls band unit Yoiyume (Koyoi, XX to Yume wo Miru).
+- id: shino-yagyu
+  slug: shino-yagyu
+  nameJa: 夜牛詩乃
+  nameEn: Shino Yagyu
+  aliases:
+    - しの
+    - 詩乃
+    - Shino
+  branch: JP
+  status: active
+  debutDate: 2025-08-14
+  birthday: 11-29
+  colorHex: "#BD81D4"
+  oshiMark: ♫💮
+  youtubeChannelId: UCBjcx01rZwPDuUPzWLTsZVA
+  avatarUrl: https://yt3.googleusercontent.com/wMMh6edlvNzS22U_jaEXLJF_AxJ2QxlZeUkCeO3xQaDQtpmN3fOpWEBxU8FXX1s-2T0TNqy5CA=s176-c-k-c0x00ffffff-no-rj
+  xHandle: YagyuShino
+  waveId: yoiyume
+  unitIds:
+    - yoiyume
+  summaryJa: ガールズバンドユニット「今宵、××と夢を見る。」（よいゆめ）のベース担当（牛鬼）。
+  summaryEn: Ushi-oni bassist of girls band unit Yoiyume (Koyoi, XX to Yume wo Miru).
+- id: ayato-hitotsubashi
+  slug: ayato-hitotsubashi
+  nameJa: 一橋綾人
+  nameEn: Ayato Hitotsubashi
+  aliases:
+    - あやと
+    - Ayato
+  branch: JP
+  status: active
+  debutDate: 2025-04-11
+  birthday: 12-08
+  colorHex: "#9FCEC9"
+  oshiMark: 📚🗣
+  youtubeChannelId: UCcyiT8QT7fo7LrxXe1oxOoA
+  avatarUrl: https://yt3.googleusercontent.com/IL3ze7IW5ZHOdq5Z7AwnXxuti1wbdM4WHagjHRbH_WVieXVT1jC6PVGsBXz3l0ySCFK7TV0vBg=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Aya10_1tsubashi
+  waveId: eriburi
+  unitIds: []
+  summaryJa: 2025年4月デビューの精神科医ライバー。五木左京との同期コンビ「えりぶり」でトーク・企画を展開。
+  summaryEn: Psychiatrist liver who debuted in April 2025 alongside Sakyo Itsuki
+    as Eliburi.
+- id: sakyo-itsuki
+  slug: sakyo-itsuki
+  nameJa: 五木左京
+  nameEn: Sakyo Itsuki
+  aliases:
+    - さきょう
+    - 左京
+    - Sakyo
+  branch: JP
+  status: active
+  debutDate: 2025-04-11
+  birthday: 01-25
+  colorHex: "#F3A4A9"
+  oshiMark: 💼📊
+  youtubeChannelId: UCiBBDZ-ndtBgE4xKbswlgXQ
+  avatarUrl: https://yt3.googleusercontent.com/lqP9j6849GBRsifeoyJ5jkas-hKoVuj5KFzaGZ6IA5keW1Kc-u7KBrowe8OMZIKO3SOMj_XGbA=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Itsuki_Sakyo
+  waveId: eriburi
+  unitIds: []
+  summaryJa: 2025年4月デビューのエリート会社員ライバー。一橋綾人との同期コンビ「えりぶり」で活動中。
+  summaryEn: Corporate strategist liver who debuted in April 2025 alongside Ayato
+    Hitotsubashi as Eliburi.
+- id: hajime-shibuya
+  slug: hajime-shibuya
+  nameJa: 渋谷ハジメ
+  nameEn: Hajime Shibuya
+  aliases:
+    - ハジキ
+    - はじめん
+    - Hajime
+  branch: JP
+  status: active
+  debutDate: 2018-02-08
+  birthday: 05-05
+  colorHex: "#D7FAD7"
+  oshiMark: 🌱
+  youtubeChannelId: UCeK9HFcRZoTrvqcUCtccMoQ
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_m0cvQF7CyS6g2tVRYrqRmujZiiQe1r1HwbUJv4abQAMg=s176-c-k-c0x00ffffff-no-rj
+  xHandle: sibuya_hajime
+  waveId: jp-1st
+  unitIds: []
+  summaryJa: にじさんじ1期生。アニメ・ゲーム愛あふれる配信で初期から箱を支え続ける古参ライバー。
+  summaryEn: 1st-wave pioneer sharing anime and gaming streams since Nijisanji's
+    founding days.
+- id: moira
+  slug: moira
+  nameJa: モイラ
+  nameEn: Moira
+  aliases:
+    - モイラ様
+    - 女神
+    - Moira
+  branch: JP
+  status: active
+  debutDate: 2018-02-08
+  birthday: 02-10
+  colorHex: "#91ABD0"
+  oshiMark: 🐶
+  youtubeChannelId: UCvmppcdYf4HOv-tFQhHHJMA
+  avatarUrl: https://yt3.googleusercontent.com/qJ6R6Bzn8E2FBMlxY2_OvP8IwFumRyc_WkxHnfQIkCk6lUqUyyNbN1bWP7-To7Do4zNa_JtG=s176-c-k-c0x00ffffff-no-rj
+  xHandle: moiramoimoimoi
+  waveId: jp-1st
+  unitIds: []
+  summaryJa: にじさんじ1期生の運命の女神（公式ファンマークはなく、ファン呼称「こいぬ」由来の🐶で親しまれる）。
+  summaryEn: 1st-wave goddess of fate (no official fan mark; community often uses
+    puppy icon).
+- id: lulu-suzuhara
+  slug: lulu-suzuhara
+  nameJa: 鈴原るる
+  nameEn: Lulu Suzuhara
+  aliases:
+    - るるちゃん
+    - こんるる
+    - Lulu
+  branch: JP
+  status: active
+  debutDate: 2019-04-29
+  birthday: 06-24
+  colorHex: "#FFADBB"
+  oshiMark: 🎨
+  youtubeChannelId: UC_a1ZYZ8ZTXpjg9xUY9sj8w
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lqdIs9nwtS_SyEwqOTTrORbbgw26ol8TVs5DCrqVLcAw=s176-c-k-c0x00ffffff-no-rj
+  xHandle: lulu_suzuhara
+  unitIds: []
+  summaryJa: 2019年4月デビューの美大生ライバー。2025年12月23日に電撃復帰を果たし、でびるる・リゼるる等でも人気。
+  summaryEn: Art-student liver who debuted in April 2019 and made a celebrated
+    return on Dec 23, 2025.
+- id: masaru-suzuki
+  slug: masaru-suzuki
+  nameJa: 鈴木勝
+  nameEn: Masaru Suzuki
+  aliases:
+    - まさる
+    - 漆黒の捕食者
+    - Masaru
+  branch: JP
+  status: active
+  debutDate: 2018-06-03
+  birthday: 08-09
+  colorHex: "#7B788A"
+  oshiMark: ☪️
+  youtubeChannelId: UCryOPk2GZ1meIDt53tL30Tw
+  avatarUrl: https://yt3.googleusercontent.com/Yquis7Z1JfRH4wTnl-q-3c-8XJHnthcKzZRswlczZhD0S7pE6rNcAZ6ISiu4_hI-69Kss4cU6t8=s176-c-k-c0x00ffffff-no-rj
+  xHandle: darkness_eater
+  unitIds: []
+  summaryJa: 元SEEDs1期生。ASMR・歌・ゲームなど幅広い配信で長く愛される中二病の男の子ライバー。
+  summaryEn: Former SEEDs 1st-wave liver beloved for ASMR, music, and gaming streams.
+- id: shiba-kuroi
+  slug: shiba-kuroi
+  nameJa: 黒井しば
+  nameEn: Shiba Kuroi
+  aliases:
+    - しばちゃん
+    - Shiba
+  branch: JP
+  status: active
+  debutDate: 2018-09-25
+  birthday: 01-11
+  colorHex: "#585C82"
+  oshiMark: 🐕🐾
+  youtubeChannelId: UCmeyo5pRj_6PXG-CsGUuWWg
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kYXC3IoFWLU4XMuN7o0SbkD2-pSKwUPgc_fW-u57T_WQ=s176-c-k-c0x00ffffff-no-rj
+  xHandle: blackshiba_chan
+  unitIds: []
+  summaryJa: 元SEEDs2期生第3弾。バーチャル犬として温かい雑談やコラボ、鈴木勝との「まさしば」等で活躍。
+  summaryEn: Former SEEDs 2nd-wave (3rd batch) dog liver known for warm chats and
+    Masashiba collabs.
+- id: yang-nari
+  slug: yang-nari
+  nameJa: ヤン・ナリ
+  nameEn: Yang Nari
+  aliases:
+    - ナリ
+    - ナリ様
+    - Nari
+  branch: ex-KR
+  status: active
+  debutDate: 2020-10-09
+  birthday: 01-27
+  colorHex: "#FAD1D6"
+  oshiMark: 📌
+  youtubeChannelId: UCCHH0nWYXFZmtDS_4tvMxHQ
+  avatarUrl: https://yt3.googleusercontent.com/ykXeP4hrdull1ZCvVo_5ebZBVXATy0rFtkHi1G0E2DXXcyM0BfuDaH5jhWau30d0ci-1ZPe6_Q=s176-c-k-c0x00ffffff-no-rj
+  xHandle: NariYang2434
+  waveId: kr-4th
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 4期生の魔王ライバー。日本語・韓国語を自在に操りJP大型企画でも大人気。
+  summaryEn: Former NIJISANJI KR 4th-wave demon lord liver beloved across KR and
+    JP collaborations.
+- id: oh-jiyu
+  slug: oh-jiyu
+  nameJa: オ・ジユ
+  nameEn: Oh Jiyu
+  aliases:
+    - ジユ
+    - Jiyu
+  branch: ex-KR
+  status: active
+  debutDate: 2020-10-09
+  birthday: 12-12
+  colorHex: "#F1F4F4"
+  oshiMark: ⚜️
+  youtubeChannelId: UCnzZmBOSrQf2wDBbnsDajVw
+  avatarUrl: https://yt3.googleusercontent.com/4CbWSzsddQMHUUEWs4ffco7y2yalePtWkwD542haWp1Tc8gJBPx7X9dnCmzPnwiRygqhyXhF=s176-c-k-c0x00ffffff-no-rj
+  xHandle: JiyuOh2434
+  waveId: kr-4th
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 4期生。ゲーム実況や雑談・歌配信など精力的に活動している。
+  summaryEn: Former NIJISANJI KR 4th-wave liver active across gaming, chat, and
+    music streams.
+- id: ryu-hari
+  slug: ryu-hari
+  nameJa: リュ・ハリ
+  nameEn: Ryu Hari
+  aliases:
+    - ハリ
+    - Hari
+  branch: ex-KR
+  status: active
+  debutDate: 2020-10-09
+  birthday: 06-26
+  colorHex: "#96CEEB"
+  oshiMark: 👁‍🗨
+  youtubeChannelId: UClS6k3w1sPwlVFqK3-yID5A
+  avatarUrl: https://yt3.googleusercontent.com/w7hiVP_EdkxGzASvTTQjopC3Z_0rMpAm7zI9A4G_5Ipl7YXTVmkVfvktRbW3nufF0kU0YkUN=s176-c-k-c0x00ffffff-no-rj
+  xHandle: HariRyu2434
+  waveId: kr-4th
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 4期生。クールな雰囲気とゲーム・雑談配信で根強い人気を持つ。
+  summaryEn: Former NIJISANJI KR 4th-wave liver active with gaming and talk streams.
+- id: lee-roha
+  slug: lee-roha
+  nameJa: イ・ロハ
+  nameEn: Lee Roha
+  aliases:
+    - ロハ
+    - Roha
+  branch: ex-KR
+  status: active
+  debutDate: 2020-08-06
+  birthday: 12-12
+  colorHex: "#FDFF7A"
+  oshiMark: 🚀
+  youtubeChannelId: UCClwIqTUn5LDpFucHyaAhHg
+  avatarUrl: https://yt3.googleusercontent.com/Z7fEy7O0SZVHdrVIBrLCbKJNkJ0k5Fd4vBLUz9lf9phmZf4D4f-LNxjmmUIVuCn8WQRraUNGiHk=s176-c-k-c0x00ffffff-no-rj
+  xHandle: RohaLee2434
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 3期生の宇宙アイドルライバー。日本語の歌・雑談・ゲームでも広く親しまれる。
+  summaryEn: Former NIJISANJI KR 3rd-wave space idol liver fluent in Korean and Japanese.
+- id: rai-galilei
+  slug: rai-galilei
+  nameJa: ライ・ガリレイ
+  nameEn: Rai Galilei
+  aliases:
+    - ライ
+    - Rai
+  branch: ex-ID
+  status: active
+  debutDate: 2019-12-18
+  birthday: 09-21
+  colorHex: "#7DF9FF"
+  oshiMark: 🚨
+  youtubeChannelId: UC8Snw5i4eOJXEQqURAK17hQ
+  avatarUrl: https://yt3.googleusercontent.com/0GDSo9Yusk_PabKdGbhQ_qkmsZo4121qbex2mOpBwz9w0nAElJyeCtpMvtkbLLsMefhrvtS5tg=s176-c-k-c0x00ffffff-no-rj
+  xHandle: Rai_Galilei
+  unitIds: []
+  summaryJa: 元NIJISANJI ID 2期生（CloverMcOver）の次空間警察ライバー。英語・インドネシア語で多彩な配信を展開。
+  summaryEn: Former NIJISANJI ID 2nd-wave (CloverMcOver) interdimensional police liver.

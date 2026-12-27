@@ -8,6 +8,7 @@ import {
   Layers,
   Network,
   Radio,
+  Search,
   Tags,
   Trophy,
   Users,
@@ -48,6 +49,16 @@ function rankBadgeClass(rank: number): string {
 
 export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
   const [branchFilter, setBranchFilter] = useState<"ALL" | "JP" | "EN">("ALL");
+  const [pairA, setPairA] = useState<string>(() =>
+    snapshot.livers.some((l) => l.id === "mito-tsukino")
+      ? "mito-tsukino"
+      : (snapshot.livers[0]?.id ?? "")
+  );
+  const [pairB, setPairB] = useState<string>(() =>
+    snapshot.livers.some((l) => l.id === "luca-kaneshiro")
+      ? "luca-kaneshiro"
+      : (snapshot.livers[1]?.id ?? snapshot.livers[0]?.id ?? "")
+  );
 
   const {
     liverMap,
@@ -235,6 +246,31 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
     },
   ];
 
+  const selectedPairLiverA = liverMap.get(pairA);
+  const selectedPairLiverB = liverMap.get(pairB);
+
+  const handleOpenPairTimeline = () => {
+    if (!selectedPairLiverA || !selectedPairLiverB) return;
+    const [normA, normB] = normalizePairSlugs(
+      selectedPairLiverA.slug,
+      selectedPairLiverB.slug
+    );
+    onNavigate(`/pairs/${normA}/${normB}`);
+  };
+
+  const handleOpenPairGraph = () => {
+    if (!pairA || !pairB) return;
+    try {
+      sessionStorage.setItem(
+        "nijina_graph_preset",
+        JSON.stringify({ from: pairA, to: pairB })
+      );
+    } catch {
+      // ignore storage errors in restricted contexts
+    }
+    onNavigate("/graph");
+  };
+
   return (
     <div className="min-w-0 space-y-8 overflow-x-hidden">
       {/* Header */}
@@ -287,6 +323,87 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
             </div>
           );
         })}
+      </section>
+
+      {/* 2人の関係性クイック比較（ペア検索） */}
+      <section className="min-w-0 rounded-3xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/70 via-white to-amber-50/50 p-4 shadow-sm sm:p-6">
+        <div className="min-w-0 space-y-1">
+          <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-900 sm:text-lg">
+            <Search className="h-5 w-5 shrink-0 text-indigo-600" />
+            <span className="min-w-0 break-words">
+              {lang === "ja"
+                ? "2人の関係性クイック比較（ペア検索）"
+                : "Quick Pair Comparison"}
+            </span>
+          </h2>
+          <p className="text-[11px] text-slate-600 sm:text-xs">
+            {lang === "ja"
+              ? "任意の2人のライバーを選んで、ペア年表やグラフ上の最短経路をすぐ確認できます。"
+              : "Pick any two livers to jump straight to their pair timeline or shortest graph path."}
+          </p>
+        </div>
+
+        <div className="mt-4 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center">
+          <label className="min-w-0 space-y-1">
+            <span className="block text-[10px] font-bold text-slate-500">
+              {lang === "ja" ? "ライバー A" : "Liver A"}
+            </span>
+            <select
+              value={pairA}
+              onChange={(e) => setPairA(e.target.value)}
+              aria-label={lang === "ja" ? "比較するライバーA" : "Liver A"}
+              className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 shadow-sm focus:border-indigo-400 focus:outline-none sm:text-sm"
+            >
+              {snapshot.livers.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {displayName(l, lang)} ({l.branch})
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <div className="hidden pt-4 text-center text-lg font-black text-indigo-500 sm:block">
+            ×
+          </div>
+
+          <label className="min-w-0 space-y-1">
+            <span className="block text-[10px] font-bold text-slate-500">
+              {lang === "ja" ? "ライバー B" : "Liver B"}
+            </span>
+            <select
+              value={pairB}
+              onChange={(e) => setPairB(e.target.value)}
+              aria-label={lang === "ja" ? "比較するライバーB" : "Liver B"}
+              className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 shadow-sm focus:border-indigo-400 focus:outline-none sm:text-sm"
+            >
+              {snapshot.livers.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {displayName(l, lang)} ({l.branch})
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="mt-4 flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <button
+            type="button"
+            onClick={handleOpenPairTimeline}
+            disabled={!selectedPairLiverA || !selectedPairLiverB}
+            className="inline-flex w-full min-w-0 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          >
+            {lang === "ja" ? "ペア年表を見る →" : "Open Pair Timeline →"}
+          </button>
+          <button
+            type="button"
+            onClick={handleOpenPairGraph}
+            disabled={!pairA || !pairB}
+            className="inline-flex w-full min-w-0 items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-900 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          >
+            <Network className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+            {lang === "ja" ? "最短経路をグラフで見る" : "View Shortest Path on Graph"}
+          </button>
+        </div>
       </section>
 
       {/* Rankings Row: Connected TOP 15 & Cross-branch TOP 10 */}

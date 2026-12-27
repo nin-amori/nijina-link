@@ -92,7 +92,17 @@ export function PairDetailPage({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
-          onClick={() => onNavigate("/graph")}
+          onClick={() => {
+            try {
+              sessionStorage.setItem(
+                "nijina_graph_preset",
+                JSON.stringify({ from: liverA.id, to: liverB.id })
+              );
+            } catch {
+              // ignore storage errors in restricted contexts
+            }
+            onNavigate("/graph");
+          }}
           className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
         >
           <Network className="h-3.5 w-3.5 text-indigo-500" />

@@ -1427,3 +1427,187 @@
   detailEn: Debut wave mates from former NIJISANJI KR 6th wave (Sep 2021).
   autoDerived: false
   addedVia: master
+
+# === Loop 26 curated qualifiers (180-liver milestone) ===
+- id: rel-wave-splare-isumi-reo
+  fromLiverId: isumi-shirose
+  toLiverId: reo-sumeragi
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: すぷれあ"
+  labelEn: "Same Wave: SPLARE"
+  detailJa: 2025年9月デビューの男子高校生アイドルグループ「すぷれあ」同期メンバー。
+  detailEn: Debut wave mates in September 2025 boys idol group SPLARE.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-splare-tsubasa-yuno
+  fromLiverId: tsubasa-hanakago
+  toLiverId: yuno-shinomiya
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: すぷれあ"
+  labelEn: "Same Wave: SPLARE"
+  detailJa: 「すぷれあ」ほしの学園3年生の同期最年長コンビ。
+  detailEn: 3rd-year senior classmates in boys idol group SPLARE.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-splare-reo-yuno
+  fromLiverId: reo-sumeragi
+  toLiverId: yuno-shinomiya
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: すぷれあ（リーダー×副リーダー）"
+  labelEn: "Same Wave: SPLARE Leader & Sub-Leader"
+  detailJa: 「すぷれあ」のリーダー（皇れお）と副リーダー（篠宮ゆの）の同期タッグ。
+  detailEn: Leader Reo Sumeragi and sub-leader Yuno Shinomiya guiding SPLARE.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-yoiyume-miku-mikaru
+  fromLiverId: miku-nekoyashiki
+  toLiverId: mikaru-kadou
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 今宵、××と夢を見る。"
+  labelEn: "Same Wave: Yoiyume"
+  detailJa: 2025年8月デビューのガールズバンド「よいゆめ」のキーボード×ギター同期。
+  detailEn: Keyboard and guitar wave mates in August 2025 girls band unit Yoiyume.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-yoiyume-nonoha-shino
+  fromLiverId: nonoha-togawa
+  toLiverId: shino-yagyu
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 今宵、××と夢を見る。"
+  labelEn: "Same Wave: Yoiyume"
+  detailJa: 2025年8月デビューのガールズバンド「よいゆめ」のリズム隊（ドラム×ベース）。
+  detailEn: Drum and bass rhythm section in August 2025 girls band unit Yoiyume.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-yoiyume-miku-nonoha
+  fromLiverId: miku-nekoyashiki
+  toLiverId: nonoha-togawa
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 今宵、××と夢を見る。"
+  labelEn: "Same Wave: Yoiyume"
+  detailJa: 2025年8月デビューのガールズバンドユニット「よいゆめ」同期メンバー。
+  detailEn: Debut wave mates in August 2025 girls band unit Yoiyume.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-eriburi-ayato-sakyo
+  fromLiverId: ayato-hitotsubashi
+  toLiverId: sakyo-itsuki
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: えりぶり"
+  labelEn: "Same Wave: Eliburi"
+  detailJa: 2025年4月デビューの一橋綾人・五木左京による同期エリートコンビ「えりぶり」。
+  detailEn: April 2025 elite debut duo Eliburi uniting Ayato Hitotsubashi and
+    Sakyo Itsuki.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-jp1-hajime-moira
+  fromLiverId: hajime-shibuya
+  toLiverId: moira
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: にじさんじ1期生"
+  labelEn: "Same Wave: NIJISANJI 1st"
+  detailJa: 2018年2月デビューのにじさんじ1期生同期として箱の草創期から活動。
+  detailEn: Original February 2018 first-wave colleagues active since Nijisanji's launch.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-jp1-hajime-mito
+  fromLiverId: hajime-shibuya
+  toLiverId: mito-tsukino
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: にじさんじ1期生"
+  labelEn: "Same Wave: NIJISANJI 1st"
+  detailJa: 2018年2月デビューのにじさんじ1期生同期メンバー。
+  detailEn: Fellow pioneers from Nijisanji's original February 2018 first wave.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-debiruru-debiru-lulu
+  fromLiverId: debidebi-debiru
+  toLiverId: lulu-suzuhara
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: でびるる"
+  labelEn: "Combo: DebiLulu"
+  detailJa: ホラー談義やゲーム実況、オリジナル楽曲「圧倒的存在感」等で絶大な人気を誇る名コンビ。
+  detailEn: Iconic duo known for horror chats, gaming collabs, and original song.
+  autoDerived: false
+  addedVia: master
+- id: rel-show-rizeruru-lize-lulu
+  fromLiverId: lize-helesta
+  toLiverId: lulu-suzuhara
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: リゼるるListen"
+  labelEn: "Co-host: Lize-Lulu Listen"
+  detailJa: 冠ラジオ番組「にじさんじpresents リゼるるListen」等で長年親しまれる名コンビ「リゼるる」。
+  detailEn: Beloved duo who co-hosted the radio program Lize-Lulu Listen.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-masashiba-masaru-shiba
+  fromLiverId: masaru-suzuki
+  toLiverId: shiba-kuroi
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コンビ愛称: まさしば"
+  labelEn: "Combo: Masashiba"
+  detailJa: 元SEEDs出身の鈴木勝と黒井しばによる温かい掛け合いが人気のコンビ。
+  detailEn: Warm and relaxed duo pairing former SEEDs members Masaru Suzuki and
+    Shiba Kuroi.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-kr4-nari-jiyu
+  fromLiverId: yang-nari
+  toLiverId: oh-jiyu
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 元NIJISANJI KR 4期生"
+  labelEn: "Same Wave: ex-KR 4th"
+  detailJa: 2020年10月デビューの元NIJISANJI KR 4期生同期メンバー。
+  detailEn: Debut wave mates from October 2020 former NIJISANJI KR 4th wave.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-kr4-nari-hari
+  fromLiverId: yang-nari
+  toLiverId: ryu-hari
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 元NIJISANJI KR 4期生"
+  labelEn: "Same Wave: ex-KR 4th"
+  detailJa: 2020年10月デビューの元NIJISANJI KR 4期生同期メンバー。
+  detailEn: Debut wave mates from October 2020 former NIJISANJI KR 4th wave.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-kr4-jiyu-hari
+  fromLiverId: oh-jiyu
+  toLiverId: ryu-hari
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 元NIJISANJI KR 4期生"
+  labelEn: "Same Wave: ex-KR 4th"
+  detailJa: 2020年10月デビューの元NIJISANJI KR 4期生同期メンバー。
+  detailEn: Debut wave mates from October 2020 former NIJISANJI KR 4th wave.
+  autoDerived: false
+  addedVia: master

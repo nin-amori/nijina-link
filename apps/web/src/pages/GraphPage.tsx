@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { ArrowRight, ExternalLink, Filter, Focus, Globe2, Plus, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, Check, Copy, ExternalLink, Filter, Focus, Globe2, Plus, X } from "lucide-react";
 import type {
   EdgeKind,
   GraphEdge,
@@ -40,6 +40,94 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
   const [pathFrom, setPathFrom] = useState("mito-tsukino");
   const [pathTo, setPathTo] = useState("luca-kaneshiro");
   const [showPath, setShowPath] = useState(false);
+  const [viewCopied, setViewCopied] = useState(false);
+
+  useEffect(() => {
+    const validLiverIds = new Set(snapshot.livers.map((l) => l.id));
+    const validGroupIds = new Set(snapshot.groups.map((g) => g.id));
+    const validEventIds = new Set(snapshot.events.map((e) => e.id));
+
+    let preset: {
+      focus?: string;
+      group?: string;
+      event?: string;
+      from?: string;
+      to?: string;
+    } | null = null;
+
+    try {
+      const raw = sessionStorage.getItem("nijina_graph_preset");
+      if (raw) {
+        sessionStorage.removeItem("nijina_graph_preset");
+        const parsed: unknown = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          preset = parsed as {
+            focus?: string;
+            group?: string;
+            event?: string;
+            from?: string;
+            to?: string;
+          };
+        }
+      }
+    } catch {
+      // ignore storage or JSON parse errors in restricted contexts
+    }
+
+    const params =
+      typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+
+    const rawFocus = preset?.focus ?? params?.get("focus") ?? "";
+    const rawGroup = preset?.group ?? params?.get("group") ?? "";
+    const rawEvent = preset?.event ?? params?.get("event") ?? "";
+    const rawFrom = preset?.from ?? params?.get("from") ?? "";
+    const rawTo = preset?.to ?? params?.get("to") ?? "";
+
+    if (rawFocus && validLiverIds.has(rawFocus)) {
+      setFocusId(rawFocus);
+      setGroupOrEventFocus("");
+    } else if (rawGroup && validGroupIds.has(rawGroup)) {
+      setGroupOrEventFocus(`group:${rawGroup}`);
+      setFocusId("");
+    } else if (rawEvent && validEventIds.has(rawEvent)) {
+      setGroupOrEventFocus(`event:${rawEvent}`);
+      setFocusId("");
+    }
+
+    if (rawFrom && rawTo && validLiverIds.has(rawFrom) && validLiverIds.has(rawTo)) {
+      setPathFrom(rawFrom);
+      setPathTo(rawTo);
+      setShowPath(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const currentViewUrl = useMemo(() => {
+    const params = new URLSearchParams();
+    if (focusId) {
+      params.set("focus", focusId);
+    } else if (groupOrEventFocus.startsWith("group:")) {
+      params.set("group", groupOrEventFocus.slice("group:".length));
+    } else if (groupOrEventFocus.startsWith("event:")) {
+      params.set("event", groupOrEventFocus.slice("event:".length));
+    }
+    if (showPath && pathFrom && pathTo) {
+      params.set("from", pathFrom);
+      params.set("to", pathTo);
+    }
+    const qs = params.toString();
+    return qs ? `https://nijina.link/graph?${qs}` : "https://nijina.link/graph";
+  }, [focusId, groupOrEventFocus, showPath, pathFrom, pathTo]);
+
+  const handleCopyViewUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(currentViewUrl);
+      setViewCopied(true);
+      window.setTimeout(() => setViewCopied(false), 2000);
+    } catch {
+      // ignore clipboard failures in restricted contexts
+    }
+  };
 
   const handleFocusChange = (nextFocusId: string) => {
     setFocusId(nextFocusId);
@@ -214,12 +302,31 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           </p>
         </div>
 
-        <button
-          onClick={() => setDarkTheme((d) => !d)}
-          className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-        >
-          {darkTheme ? "☀ ライト背景" : "🌙 ダーク背景"}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleCopyViewUrl}
+            className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+          >
+            {viewCopied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                {lang === "ja" ? "コピー済み" : "Copied"}
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" />
+                {lang === "ja" ? "この表示を共有" : "Copy view URL"}
+              </>
+            )}
+          </button>
+          <button
+            onClick={() => setDarkTheme((d) => !d)}
+            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            {darkTheme ? "☀ ライト背景" : "🌙 ダーク背景"}
+          </button>
+        </div>
       </div>
 
       {/* Filter Bar */}

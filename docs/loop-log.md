@@ -159,6 +159,11 @@
 - **Track B（`/livers` ライバー一覧ページ新設）**: `LiversPage.tsx`（検索・支部/現役・卒業/デビュー年フィルタ・5種ソート・1クリック推し登録）を新設し、`App.tsx`（lazy）・`HomePage.tsx`・`Footer.tsx`・`seo.ts`（`CollectionPage` JSON-LD & `sitemap.xml`）・`wrangler.jsonc`・`ui-smoke.ts`（計 **16/16**）へ統合
 - **Track C（D1 マスタドリフト自動検知）**: `scripts/check-d1-master-drift.ts`（`pnpm run d1:check-drift`）を新設し、`release-prod.yml` がローカル/リモート D1 の `livers`・`groups` 件数差を検知して自動シードするよう強化
 
+### Loop 26（2026-12-27）— 並列実行: 180ライバー到達・大型企画10件拡充・グラフ共有＆ペア比較
+- **Track A（データ拡充 160 → 180 名到達 / 現役EN全28名コンプリート確認）**: 公式 `nijisanji.jp/talents` ＆ YouTube `/about` ＆ RSS HTTP 200 実測検証済みの現役新規 **20 名**（JP +15: すぷれあ4名・今宵、××と夢を見る。4名・えりぶり2名・渋谷ハジメ・モイラ・鈴原るる※2025-12-23復帰・鈴木勝・黒井しば、ex-KR +4: ヤン・ナリ/オ・ジユ/リュ・ハリ/イ・ロハ、ex-ID +1: ライ・ガリレイ）・新規 **4 ユニット**（`splare`, `yoiyume`, `eriburi`, `kr-4th` → 計 48）・`jp-1st` 現役6名完成・キュレーション修飾 **15 件**（計 128）を追加。現役 **173/173 RSS 成功・0 失敗**、公式アイコン **179/180**、配信上限を `1800 → 2000` に拡張
+- **Track B（大型企画 5 → 10 件＆一覧検索）**: `data/events/events.yaml` に5大企画（にじフェス2025・Extreme Match VALORANT・スプラ祭り・にじ鯖夏祭り・年越しカウントダウン）を追加し既存5企画の参加者を拡充（参照切れ・重複0件）。`UnitsPage.tsx` / `EventsPage.tsx` にキーワード検索＆相互ナビリンクを追加
+- **Track C（グラフディープリンク＆ペア比較）**: `GraphPage.tsx`（URLクエリ共有・`sessionStorage` プリセット・「この表示を共有」）・`PairDetailPage.tsx`（2人の最短経路をグラフ表示）・`StatsPage.tsx`（2人の関係性クイック比較カード）を実装
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
