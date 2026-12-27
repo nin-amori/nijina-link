@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { BarChart3, Calendar, Globe, Heart, Home, Network, Plus, Search, Trophy, User, Users, X } from "lucide-react";
+import { BarChart3, Calendar, Heart, Home, Network, Plus, Search, Trophy, User, Users, X } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
@@ -8,8 +8,7 @@ import { BrandLogo } from "./BrandLogo";
 interface HeaderProps {
   currentPath: string;
   onNavigate: (path: string) => void;
-  lang: Lang;
-  onToggleLang: () => void;
+  lang?: Lang;
   oshiCount: number;
   onOpenOshi?: () => void;
   onOpenSubmit: () => void;
@@ -21,8 +20,7 @@ interface HeaderProps {
 export function Header({
   currentPath,
   onNavigate,
-  lang,
-  onToggleLang,
+  lang = "ja",
   oshiCount,
   onOpenOshi,
   onOpenSubmit,
@@ -503,15 +501,6 @@ export function Header({
           >
             <Heart className="h-3.5 w-3.5 shrink-0 fill-pink-500 text-pink-500" />
             <span>{lang === "ja" ? `マイ推し ${oshiCount}` : `Oshi ${oshiCount}`}</span>
-          </button>
-
-          <button
-            onClick={onToggleLang}
-            className="flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-1.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-50 sm:gap-1 sm:px-2.5 sm:text-xs"
-            title="Switch Language"
-          >
-            <Globe className="h-3.5 w-3.5 shrink-0" />
-            {lang === "ja" ? "EN" : "JA"}
           </button>
 
           <button

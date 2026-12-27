@@ -71,13 +71,34 @@ export function PrivacyPage({ lang, onNavigate }: PrivacyPageProps) {
               2. ブラウザ保存データ（localStorage）
             </h2>
             <p className="text-sm leading-relaxed text-slate-700">
-              当サイトでは、「マイ推し」ライバー登録機能を実現するため、お使いのブラウザの{" "}
+              当サイトでは、以下の2種類のキーをお使いのブラウザの{" "}
               <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">localStorage</code>{" "}
-              にキー名{" "}
-              <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">nijina_my_oshi_v1</code>{" "}
-              で選択IDを保存します。このデータは<strong>ご利用の端末内のみ</strong>に保存され、運営者のサーバーへ自動送信されることはありません。
-              ブラウザの設定またはサイトデータ削除によりいつでも消去できます。
+              に保存します。いずれもブラウザの設定またはサイトデータ削除によりいつでも消去できます。
             </p>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+              <li>
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">
+                  nijina_my_oshi_v1
+                </code>
+                （マイ推し登録）: 「マイ推し」機能で選択したライバーIDを保存します。このデータは
+                <strong>ご利用の端末内のみ</strong>
+                に保存され、運営者のサーバーへ自動送信されることはありません。
+              </li>
+              <li>
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">
+                  nijina_client_id_v1
+                </code>
+                （匿名ブラウザ識別子）: 情報提供の二重投稿防止と、「自分の投稿履歴」の照会を実現するために自動生成されるランダムな識別子（
+                <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">brw_...</code>
+                ）です。情報提供の送信時および投稿履歴の照会時のみ、リクエストヘッダー（
+                <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">
+                  X-Nijina-Client-Id
+                </code>
+                ）で送信されます。サーバー側では元の識別子を保存せず、
+                <strong>SHA-256 ハッシュ値のみ</strong>
+                を二重投稿防止・ご自身の投稿履歴照会の目的に限定して保持します。サイトデータを消去すると履歴との紐付けはリセットされます。
+              </li>
+            </ul>
           </section>
 
           <section className="space-y-2.5">

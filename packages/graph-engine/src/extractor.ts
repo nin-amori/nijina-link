@@ -1,4 +1,4 @@
-import type { Liver } from "@nijina/schema";
+import type { Liver, Stream } from "@nijina/schema";
 
 const MEMBERS_ONLY_PATTERNS = [
   /メン限/,
@@ -93,4 +93,55 @@ export function extractCollaborators(
     participantIds: Array.from(participants),
     matchedBy,
   };
+}
+
+export function inferStreamType(
+  title: string,
+  participantCount: number,
+  fallback?: string
+): Stream["streamType"] {
+  if (/歌枠|歌ってみた|mv|cover|music|弾き語り|karaoke|sing/i.test(title)) return "music";
+  if (/誕生日|birthday|周年|anniversary|記念|3d/i.test(title)) return "anniversary";
+  if (/大会|甲子園|gta|杯|fest|祭り/i.test(title)) return "event";
+  if (participantCount >= 2) return "collab";
+  if (
+    fallback === "music" ||
+    fallback === "anniversary" ||
+    fallback === "event" ||
+    fallback === "collab"
+  ) {
+    return fallback;
+  }
+  return "live";
+}
+
+const GAME_TAG_RULES: Array<[RegExp, string]> = [
+  [/minecraft|マイクラ/i, "Minecraft"],
+  [/apex/i, "APEX Legends"],
+  [/valorant|ヴァロ/i, "VALORANT"],
+  [/gta|ストグラ/i, "GTA V"],
+  [/マリカ|mario kart/i, "Mario Kart"],
+  [/スト6|スト６|street fighter/i, "Street Fighter 6"],
+  [/雀魂|麻雀/i, "雀魂"],
+  [/パワプロ|栄冠ナイン/i, "パワプロ"],
+  [/スプラ|splatoon/i, "Splatoon"],
+  [/ポケモン|pok[eé]mon/i, "ポケモン"],
+  [/\bark\b|にじark/i, "ARK"],
+  [/モンハン|monster hunter|ワイルズ|mhwilds/i, "Monster Hunter"],
+  [/league of legends|\blol\b/i, "League of Legends"],
+  [/overwatch|オーバーウォッチ|\bow2\b/i, "Overwatch"],
+  [/マスターデュエル|遊戯王|master duel/i, "遊戯王マスターデュエル"],
+  [/dead by daylight|\bdbd\b/i, "Dead by Daylight"],
+  [/among us|アモアス/i, "Among Us"],
+  [/trpg|クトゥルフ|coc/i, "TRPG"],
+  [/elden ring|エルデンリング/i, "Elden Ring"],
+  [/スマブラ|smash bros/i, "スマブラ"],
+];
+
+export function inferGameTag(text: string, existing?: string | null): string | undefined {
+  if (existing && existing.trim().length > 0) return existing.trim();
+  for (const [re, tag] of GAME_TAG_RULES) {
+    if (re.test(text)) return tag;
+  }
+  return undefined;
 }

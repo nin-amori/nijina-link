@@ -2160,3 +2160,341 @@
   detailEn: Fellow ex-NIJISANJI KR 5th wave debutmates active across multilingual streams and music.
   autoDerived: false
   addedVia: master
+
+# === Loop 31 curated qualifiers (200-qualifier milestone) ===
+- id: rel-respect-sara-mito
+  fromLiverId: sara-hoshikawa
+  toLiverId: mito-tsukino
+  directed: true
+  kind: respect
+  scale: medium
+  labelJa: 憧れの1期生先輩
+  labelEn: Admires as 1st-wave pioneer
+  detailJa: 公開配信等で月ノ美兎の企画力・表現力への憧れと尊敬を語っている。
+  detailEn: Frequently shares admiration for Mito Tsukino's creativity and hosting
+    on public streams.
+  autoDerived: false
+  addedVia: master
+- id: rel-respect-hibari-kuzuha
+  fromLiverId: hibari-watarai
+  toLiverId: kuzuha
+  directed: true
+  kind: respect
+  scale: medium
+  labelJa: 大会・配信で尊敬する先輩
+  labelEn: Respects gaming & stage senpai
+  detailJa: 大型大会やステージで輝く先輩・葛葉のストイックな姿勢に敬意を抱いている。
+  detailEn: Respects senpai Kuzuha for his dedication across major tournaments and
+    live stages.
+  autoDerived: false
+  addedVia: master
+- id: rel-respect-lunlun-mito
+  fromLiverId: lunlun
+  toLiverId: mito-tsukino
+  directed: true
+  kind: respect
+  scale: minor
+  labelJa: 先駆者へのリスペクト
+  labelEn: Respects pioneering creativity
+  detailJa: にじさんじ初期から独自の企画を切り拓いてきた月ノ美兎を先輩として尊敬している。
+  detailEn: Looks up to first-wave pioneer Mito Tsukino's inventive streaming style.
+  autoDerived: false
+  addedVia: master
+- id: rel-show-gemuru-saku-rena
+  fromLiverId: saku-sasaki
+  toLiverId: rena-yorumi
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: ゲームる？ゲームる！"
+  labelEn: "Co-host: Gameru? Gameru!"
+  detailJa: にじさんじ公式バラエティ番組「ゲームる？ゲームる！」でレギュラーMCとして共演。
+  detailEn: Regular co-hosts on the official NIJISANJI gaming variety show Gameru?
+    Gameru!.
+  autoDerived: false
+  addedVia: master
+- id: rel-show-gemuru-saku-chaika
+  fromLiverId: saku-sasaki
+  toLiverId: chaika-hanabatake
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: ゲームる？ゲームる！"
+  labelEn: "Co-host: Gameru? Gameru!"
+  detailJa: にじさんじ公式バラエティ番組「ゲームる？ゲームる！」でレギュラーMCとして共演。
+  detailEn: Regular co-hosts on the official NIJISANJI gaming variety show Gameru?
+    Gameru!.
+  autoDerived: false
+  addedVia: master
+- id: rel-show-gemuru-rena-chaika
+  fromLiverId: rena-yorumi
+  toLiverId: chaika-hanabatake
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: ゲームる？ゲームる！"
+  labelEn: "Co-host: Gameru? Gameru!"
+  detailJa: にじさんじ公式バラエティ番組「ゲームる？ゲームる！」でレギュラーMCとして共演。
+  detailEn: Regular co-hosts on the official NIJISANJI gaming variety show Gameru?
+    Gameru!.
+  autoDerived: false
+  addedVia: master
+- id: rel-tourney-pokemon23-rena-hayato
+  fromLiverId: rena-yorumi
+  toLiverId: hayato-kagami
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: ヨルミ団（秋のポケモン祭り）"
+  labelEn: "Tournament Team: Yorumi Squad"
+  detailJa: 「ゲームる？ゲームる！秋のポケモン祭り」で同じヨルミ団として参戦。
+  detailEn: Competed together on Team Yorumi in the 2023 Autumn Pokemon Festival.
+  autoDerived: false
+  addedVia: master
+- id: rel-tourney-pokemon23-kokoro-yuika
+  fromLiverId: kokoro-amamiya
+  toLiverId: yuika-shiina
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: アマミヤ団（秋のポケモン祭り）"
+  labelEn: "Tournament Team: Amamiya Squad"
+  detailJa: 「ゲームる？ゲームる！秋のポケモン祭り」で同じアマミヤ団として参戦。
+  detailEn: Competed together on Team Amamiya in the 2023 Autumn Pokemon Festival.
+  autoDerived: false
+  addedVia: master
+- id: rel-tourney-pokemon23-mao-kou
+  fromLiverId: mao-matsukai
+  toLiverId: kou-uzuki
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: マツカイ団（秋のポケモン祭り）"
+  labelEn: "Tournament Team: Matsukai Squad"
+  detailJa: 「ゲームる？ゲームる！秋のポケモン祭り」で同じマツカイ団として参戦。
+  detailEn: Competed together on Team Matsukai in the 2023 Autumn Pokemon Festival.
+  autoDerived: false
+  addedVia: master
+- id: rel-tourney-pokemon23-leos-toru
+  fromLiverId: leos-vincent
+  toLiverId: toru-koshimizu
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: レオス団（秋のポケモン祭り）"
+  labelEn: "Tournament Team: Leos Squad"
+  detailJa: 「ゲームる？ゲームる！秋のポケモン祭り」で同じレオス団として参戦。
+  detailEn: Competed together on Team Leos in the 2023 Autumn Pokemon Festival.
+  autoDerived: false
+  addedVia: master
+- id: rel-game-minecraft-belmond-kokoro
+  fromLiverId: belmond-banderas
+  toLiverId: kokoro-amamiya
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同じゲーム企画: マイクラ・にじ鯖夏祭り"
+  labelEn: "Game Team: Minecraft Summer Festival"
+  detailJa: Minecraftにじさんじサーバーの建築企画や夏祭り運営等で長年協力。
+  detailEn: Longtime collaborators on NIJISANJI Minecraft server builds and summer
+    festival events.
+  autoDerived: false
+  addedVia: master
+- id: rel-game-minecraft-ex-ibrahim
+  fromLiverId: ex-albio
+  toLiverId: ibrahim
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同じゲーム企画: マイクラ・サーバー企画"
+  labelEn: "Game Team: Minecraft & Server Events"
+  detailJa: マイクラやARK等の大規模サーバー企画で息の合った連携を見せるゲーム仲間。
+  detailEn: Reliable partners across major Minecraft and ARK multiplayer server projects.
+  autoDerived: false
+  addedVia: master
+- id: rel-game-fps-naraka-kanato
+  fromLiverId: naraka
+  toLiverId: kanato-fura
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同じゲーム企画: FPSカスタム・交流戦"
+  labelEn: "Game Team: FPS Custom Lobbies"
+  detailJa: VALORANT等の大型大会やスクリムを通じて熱い連携を見せた間柄。
+  detailEn: Teamed up memorably across competitive FPS custom lobbies and scrims.
+  autoDerived: false
+  addedVia: master
+- id: rel-game-apex-shu-meloco
+  fromLiverId: shu-yamino
+  toLiverId: meloco-kyoran
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同じゲーム企画: にじエペ祭2026・国際FPS企画"
+  labelEn: "Game Team: International FPS Events"
+  detailJa: にじエペ祭2026等の大型大会やVCR企画で日本語・英語を交えて共闘。
+  detailEn: Bilingual EN colleagues joining major FPS tournaments like Nijisanji
+    Apex Festival 2026.
+  autoDerived: false
+  addedVia: master
+- id: rel-hobby-cardgame-ibrahim-sho
+  fromLiverId: ibrahim
+  toLiverId: sho-hoshirube
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: カードゲーム（遊戯王MD）"
+  labelEn: "Shared Hobby: Yu-Gi-Oh! Master Duel"
+  detailJa: 遊戯王マスターデュエル祭2024に出場・企画に関わるなどカードゲーム愛を共有。
+  detailEn: Share a passion for Yu-Gi-Oh! Master Duel tournaments and deck building.
+  autoDerived: false
+  addedVia: master
+- id: rel-hobby-pokemon-lize-saku
+  fromLiverId: lize-helesta
+  toLiverId: saku-sasaki
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: ポケモン対戦・大会企画"
+  labelEn: "Shared Hobby: Pokemon Battles & Events"
+  detailJa: ポケモン大会のMCや主催・プレイヤーとしてシリーズ愛を共有している仲。
+  detailEn: Both central figures in hosting and playing NIJISANJI Pokemon competitions.
+  autoDerived: false
+  addedVia: master
+- id: rel-hobby-baseball-maimoto-lize
+  fromLiverId: maimoto-keisuke
+  toLiverId: lize-helesta
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: 野球・パワプロ"
+  labelEn: "Shared Hobby: Baseball & Pawapuro"
+  detailJa: にじさんじ甲子園を盛り上げる監督・実況解説仲間として熱い野球愛を共有。
+  detailEn: Share enthusiastic baseball and Pawapuro passion through Nijisanji Koshien.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-benizuwai-manami-akina
+  fromLiverId: manami-aizono
+  toLiverId: akina-saegusa
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: 紅ズワイガニ"
+  labelEn: "Combo: Benizuwai"
+  detailJa: 2019年4月2日デビューの愛園愛美・三枝明那による同期人気コンビ「紅ズワイガニ」。
+  detailEn: Popular April 2019 debut-wave duo Benizuwai uniting Manami Aizono and
+    Akina Saegusa.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-thronez-lauren-axia
+  fromLiverId: lauren-iroas
+  toLiverId: axia-krone
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: スローンズ"
+  labelEn: "Combo: Thronez"
+  detailJa: エデン組のローレン・イロアスとアクシア・クローネ（卒業）による伝説のFPS・トークコンビ。
+  detailEn: Iconic Eden-gumi FPS and banter duo Thronez pairing Lauren Iroas and
+    graduated member Axia Krone.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-anlize-ange-lize
+  fromLiverId: ange-katrina
+  toLiverId: lize-helesta
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: アンリゼ"
+  labelEn: "Combo: AnLize"
+  detailJa: さんばか同期のアンジュ・カトリーナとリゼ・ヘルエスタによるテンポ抜群の人気コンビ。
+  detailEn: Beloved Sanbaka pairing of Ange Katrina and Lize Helesta known for
+    razor-sharp banter.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-himasaku-himawari-saku
+  fromLiverId: himawari-honma
+  toLiverId: saku-sasaki
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: ひまさく"
+  labelEn: "Combo: Himasaku"
+  detailJa: 元ゲーマーズ出身の本間ひまわりと笹木咲による明るく賑やかな名コンビ。
+  detailEn: Cheerful former Gamers duo pairing Himawari Honma and Saku Sasaki.
+  autoDerived: false
+  addedVia: master
+- id: rel-music-raindrops-akina-rikiichi
+  fromLiverId: akina-saegusa
+  toLiverId: rikiichi-joe
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "音楽パートナー: Rain Drops"
+  labelEn: "Music Partner: Rain Drops"
+  detailJa: メジャーデビュー音楽ユニット「Rain Drops」で共に活動した実力派ボーカル仲間。
+  detailEn: Vocal bandmates in major-label music unit Rain Drops.
+  autoDerived: false
+  addedVia: master
+- id: rel-music-raindrops-eru-masaru
+  fromLiverId: eru
+  toLiverId: masaru-suzuki
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "音楽パートナー: Rain Drops"
+  labelEn: "Music Partner: Rain Drops"
+  detailJa: メジャーデビュー音楽ユニット「Rain Drops」で共演した歌のパートナー同士。
+  detailEn: Co-members of major-label vocal unit Rain Drops.
+  autoDerived: false
+  addedVia: master
+- id: rel-music-nornis-chima-akane
+  fromLiverId: chima-machita
+  toLiverId: akane-asahina
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "音楽パートナー: Nornis 初期メンバー"
+  labelEn: "Music Partner: Founding Nornis"
+  detailJa: 2022年結成時のボーカルユニット「Nornis」初期メンバーとして圧巻のハーモニーを届けた仲間。
+  detailEn: Founding Nornis vocal partners whose soaring harmonies launched the
+    official unit.
+  autoDerived: false
+  addedVia: master
+- id: rel-mentor-hayato-seraph
+  fromLiverId: hayato-kagami
+  toLiverId: seraph-dazzlegarden
+  directed: true
+  kind: mentor_junior
+  scale: minor
+  labelJa: 音楽・ステージの頼れる先輩
+  labelEn: Stage & vocal senpai figure
+  detailJa: 力強いパフォーマンスで後輩世代の目標となる先輩・加賀美ハヤトとセラフの先輩後輩関係。
+  detailEn: Inspiring stage presence bridging veteran Hayato Kagami and
+    VOLTACTION's Seraph Dazzlegarden.
+  autoDerived: false
+  addedVia: master
+- id: rel-mentor-dola-himawari
+  fromLiverId: dola
+  toLiverId: himawari-honma
+  directed: true
+  kind: mentor_junior
+  scale: medium
+  labelJa: 家族のように支える先輩
+  labelEn: Supportive senpai in Dokuzuhonsha
+  detailJa: ド葛本社を通じて2018年から本間ひまわりを温かく見守り支える頼もしい先輩。
+  detailEn: Warm mentor-like senpai supporting Himawari Honma in Dokuzuhonsha since 2018.
+  autoDerived: false
+  addedVia: master
+- id: rel-mentor-elira-maria
+  fromLiverId: elira-pendora
+  toLiverId: maria-marionette
+  directed: true
+  kind: mentor_junior
+  scale: minor
+  labelJa: 頼れるEN 1期生の先輩
+  labelEn: Reliable EN 1st-wave senpai
+  detailJa: バイリンガルで幅広い企画を牽引するEN1期生の頼れる先輩・エリーラと後輩マリアの関係。
+  detailEn: Dependable bilingual LazuLight senpai supporting ILUNA's Maria Marionette.
+  autoDerived: false
+  addedVia: master

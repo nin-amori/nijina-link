@@ -90,10 +90,18 @@ CREATE TABLE IF NOT EXISTS submissions (
   research_status TEXT NOT NULL DEFAULT 'pending'
     CHECK (research_status IN ('pending', 'verified_tier1', 'pr_created_tier2', 'discarded')),
   pr_url TEXT,
+  client_id_hash TEXT,
+  content_hash TEXT,
+  url_hash TEXT,
+  reason_ja TEXT,
+  research_summary TEXT,
   created_at TEXT NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_submissions_decision ON submissions(decision, research_status, created_at);
+CREATE INDEX IF NOT EXISTS idx_submissions_client ON submissions(client_id_hash, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_submissions_content_hash ON submissions(content_hash, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_submissions_url_hash ON submissions(url_hash, decision, research_status);
 
 CREATE TABLE IF NOT EXISTS triage_logs (
   id TEXT PRIMARY KEY,

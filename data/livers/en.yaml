@@ -17,8 +17,8 @@
   waveId: lazulight
   unitIds:
     - lazulight
-  summaryJa: LazuLight所属の太陽竜。日本語も流暢でJP×ENコラボ企画の心強い架け橋。
-  summaryEn: Solar sky dragon of LazuLight; fluent in Japanese and a key JP×EN bridge.
+  summaryJa: LazuLight所属の太陽竜。日本語も流暢で多言語コラボ企画の心強い架け橋。
+  summaryEn: Solar sky dragon of LazuLight; fluent in Japanese and a key bridge for international collaborations.
   avatarUrl: https://yt3.googleusercontent.com/JCyRLd80Znc5g28VztowNaT537HODqR_MbIVvwp_QfFials0GWjNXTrEI7HqqtJdmLe2s7iPKg=s176-c-k-c0x00ffffff-no-rj
 - id: pomu-rainpuff
   slug: pomu-rainpuff
@@ -61,7 +61,7 @@
   unitIds:
     - luxiem
   summaryJa: Luxiemの呪術師。高いゲームスキルと流暢な日本語でJPライバーとも親交が深い。
-  summaryEn: Sorcerer of Luxiem with fluent Japanese and frequent cross-branch collabs.
+  summaryEn: Sorcerer of Luxiem with fluent Japanese and frequent international collaborations.
   avatarUrl: https://yt3.googleusercontent.com/w2LaS4ankJlkf3FdjHJVSWBOTAHYfsC-RcEi95NOrgcChjJG6Lz3x_b7UPQBiZ_1HJt_GemBeR8=s176-c-k-c0x00ffffff-no-rj
 - id: luca-kaneshiro
   slug: luca-kaneshiro
@@ -104,7 +104,7 @@
   unitIds:
     - obsydia
   summaryJa: 元OBSYDIAの月竜。大規模国際コラボやAPEX大会で箱を越えて多くのファンを繋いだ。
-  summaryEn: Graduated OBSYDIA lunar dragon remembered for ambitious cross-branch
+  summaryEn: Graduated OBSYDIA lunar dragon remembered for ambitious international
     tournaments.
   avatarUrl: https://yt3.googleusercontent.com/8UbZ3BY2YnMbu8iNjJXggwbF9gOrM_uANbEJ28_XyxX8z9ZbhBVvsG0Rr93aP5-pExBCL6DmgA=s176-c-k-c0x00ffffff-no-rj
 - id: petra-gurin
@@ -191,7 +191,7 @@
   unitIds:
     - luxiem
   summaryJa: 元Luxiemの小説家。高い歌唱・音楽センスとJP勢との温かい交流で愛された卒業ライバー。
-  summaryEn: Graduated Luxiem novelist remembered for music and heartfelt JP×EN
+  summaryEn: Graduated Luxiem novelist remembered for music and heartfelt global
     friendships.
   avatarUrl: https://yt3.googleusercontent.com/kJCFm1WPQnsavK2Sx7Npk5VzE2E4BvRqZyOcXIAwmv3j6aHVHOtcAfCCa7hLnEyjZPATSO8lzw=s176-c-k-c0x00ffffff-no-rj
 - id: rosemi-lovelock
@@ -234,7 +234,7 @@
   unitIds:
     - noctyx
   summaryJa: Noctyxの怪盗。日本語学習やJP勢とのコラボにも積極的な明るいムードメーカー。
-  summaryEn: Phantom thief of Noctyx bringing bright energy to EN and JP×EN
+  summaryEn: Phantom thief of Noctyx bringing bright energy to EN and international
     collaborations.
   avatarUrl: https://yt3.googleusercontent.com/seL5IxcrXydLiLrqoJdZ1ShXJyQh5yjtRU8sr69K_lEXMfOvRV0XCkwgEhOl9snpoe3wwb_N=s176-c-k-c0x00ffffff-no-rj
 - id: sonny-brisko
@@ -256,7 +256,7 @@
   unitIds:
     - noctyx
   summaryJa: Noctyxの特殊隊員。流暢な日本語と兄貴肌なトークでJP/ENを繋ぐ頼れる存在。
-  summaryEn: Special officer of Noctyx with fluent Japanese and warm cross-branch
+  summaryEn: Special officer of Noctyx with fluent Japanese and warm international
     camaraderie.
   avatarUrl: https://yt3.googleusercontent.com/f9e1apz6Pgrbx9tD0EEKDDmSCMo7Zcopq2lo-_snLXG6Al-i63HsWxa1WHWBiUJ3iih8fK_5xk0=s176-c-k-c0x00ffffff-no-rj
 - id: uki-violeta
@@ -347,9 +347,9 @@
   waveId: krisis
   unitIds:
     - krisis
-  summaryJa: NIJISANJI EN 8期生Krisis所属のメディック。英語・フランス語・日本語に堪能でJP×EN交流でも活躍。
+  summaryJa: NIJISANJI EN 8期生Krisis所属のメディック。英語・フランス語・日本語に堪能で多言語交流でも活躍。
   summaryEn: Multilingual Krisis medic fluent in English, French, and Japanese
-    across JP×EN collabs.
+    across international collabs.
   avatarUrl: https://yt3.googleusercontent.com/Hlfo0rYDRlJ-zWyxUolixiJqZoEhzp2WAWmj5u5rfsHqeFTEHUR7osK_RA84m20kye5lSu2iEw=s176-c-k-c0x00ffffff-no-rj
 - id: enna-alouette
   slug: enna-alouette
@@ -520,7 +520,7 @@
   waveId: xsoleil
   unitIds:
     - xsoleil
-  summaryJa: NIJISANJI EN 7期生XSOLEIL所属のエクソシスト。流暢な日本語でVCR等の大型JP×EN企画や音楽コラボでも大活躍。
+  summaryJa: NIJISANJI EN 7期生XSOLEIL所属のエクソシスト。流暢な日本語でVCR等の大型合同企画や音楽コラボでも大活躍。
   summaryEn: Bilingual XSOLEIL exorcist bridging JP and EN across VCR events and
     music collabs.
   avatarUrl: https://yt3.googleusercontent.com/uG2BEQsDqq-aTIbff80d7THTDR2et9iQcyAu0FdLRM5rAK6p3QWmSu0zX9u17_q9W3xfgnZn=s176-c-k-c0x00ffffff-no-rj
@@ -762,7 +762,7 @@
     - ethyria
   summaryJa: 元Ethyriaの九尾の狐。包容力のあるトークでJP/EN多くの後輩を繋いだ卒業ライバー。
   summaryEn: Graduated Ethyria nine-tailed fox cherished for warm hosting and
-    cross-branch hospitality.
+    inclusive global hospitality.
 - id: fulgur-ovid
   slug: fulgur-ovid
   nameJa: ファルガー・オーヴィド
@@ -828,9 +828,9 @@
   waveId: xsoleil
   unitIds:
     - xsoleil
-  summaryJa: 元XSOLEIL所属のギャル。流暢な日本語と明るいエネルギーでJP×ENコラボを彩った卒業ライバー。
+  summaryJa: 元XSOLEIL所属のギャル。流暢な日本語と明るいエネルギーで国際コラボを彩った卒業ライバー。
   summaryEn: Graduated XSOLEIL liver remembered for fluent Japanese and vibrant
-    JP×EN collaborations.
+    international collaborations.
 - id: hex-haywire
   slug: hex-haywire
   nameJa: ヘックス ヘイワイヤー

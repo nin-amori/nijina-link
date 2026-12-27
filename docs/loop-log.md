@@ -186,6 +186,17 @@
 - **Track B（フロントエンド 12 ファイル）**: `HomePage`（4枠目を公開配信へ）・`KnowledgeGraphCanvas`（オレンジ破線・凡例 `JP×EN` 撤去）・`GraphPage`（`language_bridge` フィルタ・`越境` 指標/バッジ撤去）・`StatsPage`（4枠目 KPI を「ユニット・企画数」へ、TOP 10 ランキングを「コラボ回数ランキング TOP 10」へ刷新）・`LiversPage`（`越境数順` ソート＆カウンター撤去）・`LiverDetailPage`（`公開配信` へ、シェア/サマリーコピーから除去）・`PairDetailPage`・`UnitDetailPage`（`メンバー間リンク` へ）・`EventDetailPage`（3列カードへ）・`SchedulePage`（`JP×EN越境のみ` トグル撤去）・`StreamDetailPage`・`StreamCard` を整理
 - **ローカル検証**: `typecheck` 全パス、`vitest` **6/6 files 41/41 PASS**、Worker SSR `1,463.54 kB`・クライアントエントリ `425.94 kB`（gzip `122.07 kB`・500kB超警告 0件）
 
+### Loop 31（2026-12-28）— 5並列実行: ゲームタグ共通化・JPxEN/英訳廃止・グラフ200修飾・情報提供重複防止＆自分用結果照会
+- **Track A（配信上限拡張＆ゲームタグ共通化）**: `packages/graph-engine/src/extractor.ts` に `inferStreamType` / `inferGameTag`（20 タイトル対応）を共通化し、`sync-from-d1.ts` / `sync-youtube-rss.ts` から再利用＆上限を `2400 → 3000`（`LIMIT 2950`）に拡張（`extractor.test.ts` **21/21 PASS**）
+- **Track B（`JP×EN` 完全除去＆グラフ拡充）**: `en.yaml` / `groups.yaml` / `events.yaml` / `sample-streams.yaml` の残存 `JP×EN` / `cross-branch` / `クロスブランチ` 24 箇所を中立表現へ統一（ユーザー向け **0 件**）。定番コンビ **6 組**（`oshirii`, `maimoto-joe`, `rize-lulu`, `debiruru`, `benizuwai`, `thronez` → 計 **73**）、大型企画 **5 件**（にじさんじユニット歌謡祭2022・秋のポケモン祭り2023・イカ祭り2024・にじエペ祭2026・にじARKロストコロニー2026 → 計 **20**）、キュレーション修飾 **27 件**（計 **200**）を追加
+- **Track C（英訳トグル廃止＆グラフ/導線改善）**: `App.tsx` / `Header.tsx` から `EN`/`JA` 切替を廃止し日本語固定化。`GraphPage.tsx` を 5 支部（`ALL / JP / EN / ex-ID / ex-KR`）フィルタ＋1 クリックリセット＋URL クエリ同期へ強化。`StreamDetailPage.tsx` に「相関グラフで開く」ボタン、`Footer.tsx` にユニット/企画/予定ナビリンクを追加
+- **Track D1/D2（情報提供 二重投稿防止＆ブラウザ識別子による自分専用結果照会）**:
+  - D1 マイグレーション `0002_submission_dedup_history.sql`（`client_id_hash`, `content_hash`, `url_hash`, `reason_ja`, `research_summary`＋3 インデックス）を本番へ先行適用（`1.87ms`）
+  - `submission-utils.ts`（NFKC 正規化・YouTube URL 正規化・Web Crypto SHA-256 ハッシュ化・テスト 10 件）を追加
+  - `POST /api/submissions` にプライバシー安全な 409 重複検知（他者の原文/ID/理由は非露出）、`GET /api/submissions/mine` に `X-Nijina-Client-Id` ヘッダ限定照会＆`Cache-Control: no-store, private` を実装。`process-loop-c-queue.ts` で `research_summary` も保存
+  - `api.ts`（`localStorage` の匿名 `nijina_client_id_v1`）・`SubmissionModal.tsx`（2 タブ「情報を提供」/「自分の投稿履歴」・重複アラート・PR 確認リンク）・`PrivacyPage.tsx` を更新
+- **ローカル検証**: `vitest` **7/7 files 66/66 PASS**、全 `typecheck` パス、Worker SSR `1,472.10 kB`・クライアントエントリ `426.95 kB`（gzip `122.35 kB`・500kB超警告 0件）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

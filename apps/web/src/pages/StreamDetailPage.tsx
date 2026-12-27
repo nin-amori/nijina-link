@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   Clock,
   ExternalLink,
+  Network,
   Play,
   Plus,
   Radio,
@@ -128,7 +129,34 @@ export function StreamDetailPage({
               : "Back to Schedule"}
         </button>
 
-        <ShareButtons url={canonicalUrl} text={shareText} lang={lang} />
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              try {
+                if (participants.length >= 2) {
+                  sessionStorage.setItem(
+                    "nijina_graph_preset",
+                    JSON.stringify({ from: participants[0].id, to: participants[1].id })
+                  );
+                } else if (host) {
+                  sessionStorage.setItem(
+                    "nijina_graph_preset",
+                    JSON.stringify({ focus: host.id })
+                  );
+                }
+              } catch {
+                // ignore storage errors in restricted contexts
+              }
+              onNavigate("/graph");
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
+          >
+            <Network className="h-3.5 w-3.5" />
+            相関グラフで開く
+          </button>
+          <ShareButtons url={canonicalUrl} text={shareText} lang={lang} />
+        </div>
       </div>
 
       {/* Main Video + Info Card */}

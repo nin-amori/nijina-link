@@ -200,6 +200,32 @@ async function run() {
       );
     }
     console.log("PASS GET /livers/non-existent-seo-check (404 + noindex)");
+
+    // Submission history endpoint checks
+    const mineMissingRes = await fetch(`${baseUrl}/api/submissions/mine`);
+    if (mineMissingRes.status !== 400) {
+      throw new Error(
+        `Expected HTTP 400 for GET /api/submissions/mine without client ID, got ${mineMissingRes.status}`
+      );
+    }
+    const smokeClientId = `smoke_${crypto.randomUUID().replace(/-/g, "")}`;
+    const mineRes = await fetch(`${baseUrl}/api/submissions/mine`, {
+      headers: { "X-Nijina-Client-Id": smokeClientId },
+    });
+    const mineCacheControl = mineRes.headers.get("cache-control") ?? "";
+    const mineData = (await mineRes.json()) as { ok?: boolean; submissions?: unknown };
+    if (
+      mineRes.status !== 200 ||
+      mineData.ok !== true ||
+      !Array.isArray(mineData.submissions) ||
+      mineData.submissions.length !== 0 ||
+      !mineCacheControl.includes("no-store")
+    ) {
+      throw new Error(
+        `Unexpected GET /api/submissions/mine response: status=${mineRes.status}, cacheControl=${mineCacheControl}, body=${JSON.stringify(mineData)}`
+      );
+    }
+    console.log("PASS GET /api/submissions/mine (400 missing + 200 empty + no-store)");
   } else {
     console.log("SKIP SEO checks during canary stage (verified in full stage after 100% deploy)");
   }

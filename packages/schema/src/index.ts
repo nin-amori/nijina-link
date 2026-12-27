@@ -242,6 +242,30 @@ export type SubmissionInput = z.infer<typeof SubmissionInputSchema>;
 export const TriageDecisionSchema = z.enum(["approve_for_research", "hold", "reject"]);
 export type TriageDecision = z.infer<typeof TriageDecisionSchema>;
 
+export const SubmissionResearchStatusSchema = z.enum([
+  "pending",
+  "verified_tier1",
+  "pr_created_tier2",
+  "discarded",
+]);
+export type SubmissionResearchStatus = z.infer<typeof SubmissionResearchStatusSchema>;
+
+export const SubmissionHistoryItemSchema = z.object({
+  id: z.string(),
+  textPreview: z.string().nullable(),
+  sourceUrl: z.string().nullable(),
+  targetLiverIds: z.array(z.string()).default([]),
+  decision: TriageDecisionSchema,
+  category: SubmissionCategorySchema,
+  actionabilityScore: z.number(),
+  researchStatus: SubmissionResearchStatusSchema,
+  reasonJa: z.string().nullable(),
+  researchSummary: z.string().nullable(),
+  prUrl: z.string().nullable(),
+  createdAt: z.string(),
+});
+export type SubmissionHistoryItem = z.infer<typeof SubmissionHistoryItemSchema>;
+
 export const NoulMetricSchema = z.object({
   probability: z.number().min(0).max(1),
   confidence: z.number().min(0).max(1),

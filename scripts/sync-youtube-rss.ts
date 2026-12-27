@@ -2,7 +2,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import { StreamSchema, type Liver, type Stream } from "@nijina/schema";
-import { extractCollaborators, isMembersOnlyText } from "@nijina/graph-engine";
+import {
+  extractCollaborators,
+  inferGameTag,
+  inferStreamType,
+  isMembersOnlyText,
+} from "@nijina/graph-engine";
 import { loadMasterDataset } from "@nijina/graph-engine/loader";
 
 interface RssEntry {
@@ -40,31 +45,6 @@ function parseRssFeed(xml: string): RssEntry[] {
     });
   }
   return entries.slice(0, 5);
-}
-
-function inferStreamType(title: string, participantCount: number): Stream["streamType"] {
-  if (/歌枠|歌ってみた|mv|cover|music|弾き語り|karaoke|sing/i.test(title)) return "music";
-  if (/誕生日|birthday|周年|anniversary|記念|3d/i.test(title)) return "anniversary";
-  if (/大会|甲子園|gta|杯|fest|祭り/i.test(title)) return "event";
-  if (participantCount >= 2) return "collab";
-  return "live";
-}
-
-function inferGameTag(title: string): string | undefined {
-  const rules: Array<[RegExp, string]> = [
-    [/minecraft|マイクラ/i, "Minecraft"],
-    [/apex/i, "APEX Legends"],
-    [/valorant|ヴァロ/i, "VALORANT"],
-    [/gta/i, "GTA V"],
-    [/マリカ|mario kart/i, "Mario Kart"],
-    [/スト6|street fighter/i, "Street Fighter 6"],
-    [/雀魂|麻雀/i, "雀魂"],
-    [/パワプロ/i, "パワプロ"],
-  ];
-  for (const [re, tag] of rules) {
-    if (re.test(title)) return tag;
-  }
-  return undefined;
 }
 
 async function sleep(ms: number) {
@@ -218,7 +198,7 @@ async function main() {
 
   const collected = Array.from(mergedMap.values())
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 2400);
+    .slice(0, 3000);
 
   mkdirSync(dirname(outPath), { recursive: true });
   if (collected.length > 0) {

@@ -145,7 +145,7 @@
   formedDate: 2021-12-20
   colorHex: "#F59E0B"
   descriptionJa: NIJISANJI EN 4期生ユニット。世界規模でJP・ENの架け橋に。
-  descriptionEn: NIJISANJI EN 4th wave sparking global JP×EN community connections.
+  descriptionEn: NIJISANJI EN 4th wave sparking global community connections.
 - id: smc-gumi
   slug: smc-gumi
   nameJa: SMC組
@@ -1015,3 +1015,86 @@
   colorHex: "#DDBC0B"
   descriptionJa: 元NIJISANJI KR 5期生ユニット（現役：セフィナ／卒業：バン・ハダ、ソン・ミア）。
   descriptionEn: ex-NIJISANJI KR 5th wave uniting active member Seffyna with graduated members Ban Hada and Song Mia.
+- id: oshirii
+  slug: oshirii
+  nameJa: おしぃりぃ
+  nameEn: Oshiirii
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - yuika-shiina
+    - ririmu-makaino
+  formedDate: 2018-07-30
+  colorHex: "#F472B6"
+  descriptionJa: 椎名唯華と魔界ノりりむによる元ゲーマーズ2期生の仲良し名コンビ。
+  descriptionEn: Beloved former Gamers 2nd-wave best-friend duo of Yuika Shiina
+    and Ririmu Makaino.
+- id: maimoto-joe
+  slug: maimoto-joe
+  nameJa: 舞元力一
+  nameEn: Maimoto-Rikiichi
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - maimoto-keisuke
+    - rikiichi-joe
+  formedDate: 2018-11-11
+  colorHex: "#B45309"
+  descriptionJa: 舞元啓介とジョー・力一による伝説の長寿ラジオ・トークコンビ。
+  descriptionEn: Iconic longtime radio and talk-show duo pairing Keisuke Maimoto
+    and Joe Rikiichi.
+- id: rize-lulu
+  slug: rize-lulu
+  nameJa: リゼるる
+  nameEn: Lize-Lulu
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - lize-helesta
+    - lulu-suzuhara
+  formedDate: 2020-04-05
+  colorHex: "#60A5FA"
+  descriptionJa: リゼ・ヘルエスタと鈴原るるによる冠ラジオ「リゼるるListen」等で親しまれる名コンビ。
+  descriptionEn: Cherished duo of Lize Helesta and Lulu Suzuhara known from their
+    radio show Lize-Lulu Listen.
+- id: debiruru
+  slug: debiruru
+  nameJa: でびるる
+  nameEn: DebiLulu
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - debidebi-debiru
+    - lulu-suzuhara
+  formedDate: 2019-05-23
+  colorHex: "#4338CA"
+  descriptionJa: でびでび・でびると鈴原るるによるホラー実況や楽曲で人気の名コンビ。
+  descriptionEn: Iconic duo of Debidebi Debiru and Lulu Suzuhara celebrated for
+    horror streams and music.
+- id: benizuwai
+  slug: benizuwai
+  nameJa: 紅ズワイガニ
+  nameEn: Benizuwai
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - manami-aizono
+    - akina-saegusa
+  formedDate: 2019-04-02
+  colorHex: "#EF4444"
+  descriptionJa: 愛園愛美と三枝明那による2019年4月デビューの同期コンビ。息ぴったりの掛け合いが魅力。
+  descriptionEn: Lively April 2019 debut-wave duo pairing Manami Aizono and Akina Saegusa.
+- id: thronez
+  slug: thronez
+  nameJa: スローンズ
+  nameEn: Thronez
+  kind: unofficial_combo
+  branch: JP
+  memberIds:
+    - lauren-iroas
+    - axia-krone
+  formedDate: 2021-07-19
+  colorHex: "#991B1B"
+  descriptionJa: ローレン・イロアスとアクシア・クローネ（卒業）によるエデン組の熱いFPS・トーク名コンビ。
+  descriptionEn: Iconic Eden-gumi FPS and banter duo of Lauren Iroas and graduated
+    member Axia Krone.

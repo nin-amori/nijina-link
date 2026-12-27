@@ -96,6 +96,36 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
               {lang === "ja" ? "ライバー一覧" : "All Livers"}
             </a>
             <a
+              href="/units"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/units");
+              }}
+              className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "ユニット一覧" : "Units"}
+            </a>
+            <a
+              href="/events"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/events");
+              }}
+              className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "大型企画" : "Events"}
+            </a>
+            <a
+              href="/schedule"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/schedule");
+              }}
+              className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "予定・アーカイブ" : "Schedule"}
+            </a>
+            <a
               href="/stats"
               onClick={(e) => {
                 e.preventDefault();

@@ -3,7 +3,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import { StreamSchema, type Stream } from "@nijina/schema";
-import { extractCollaborators, isMembersOnlyText } from "@nijina/graph-engine";
+import {
+  extractCollaborators,
+  inferGameTag,
+  inferStreamType,
+  isMembersOnlyText,
+} from "@nijina/graph-engine";
 import { loadMasterDataset } from "@nijina/graph-engine/loader";
 
 interface D1StreamRow {
@@ -18,35 +23,6 @@ interface D1StreamRow {
   game_tag: string | null;
   event_id: string | null;
   added_via: string | null;
-}
-
-function inferStreamType(title: string, fallback: string, participantCount: number): Stream["streamType"] {
-  if (/歌枠|歌ってみた|mv|cover|music|弾き語り|karaoke|sing/i.test(title)) return "music";
-  if (/誕生日|birthday|周年|anniversary|記念|3d/i.test(title)) return "anniversary";
-  if (/大会|甲子園|gta|杯|fest|祭り/i.test(title)) return "event";
-  if (participantCount >= 2) return "collab";
-  if (fallback === "music" || fallback === "anniversary" || fallback === "event" || fallback === "collab") {
-    return fallback;
-  }
-  return "live";
-}
-
-function inferGameTag(title: string, existing: string | null): string | undefined {
-  if (existing && existing.trim().length > 0) return existing.trim();
-  const rules: Array<[RegExp, string]> = [
-    [/minecraft|マイクラ/i, "Minecraft"],
-    [/apex/i, "APEX Legends"],
-    [/valorant|ヴァロ/i, "VALORANT"],
-    [/gta/i, "GTA V"],
-    [/マリカ|mario kart/i, "Mario Kart"],
-    [/スト6|street fighter/i, "Street Fighter 6"],
-    [/雀魂|麻雀/i, "雀魂"],
-    [/パワプロ/i, "パワプロ"],
-  ];
-  for (const [re, tag] of rules) {
-    if (re.test(title)) return tag;
-  }
-  return undefined;
 }
 
 async function main() {
@@ -67,7 +43,7 @@ async function main() {
   let rows: D1StreamRow[] = [];
   try {
     const sql =
-      "SELECT id, youtube_video_id, title, description, host_liver_id, published_at, status, stream_type, game_tag, event_id, added_via FROM streams WHERE is_members_only = 0 ORDER BY published_at DESC LIMIT 2350";
+      "SELECT id, youtube_video_id, title, description, host_liver_id, published_at, status, stream_type, game_tag, event_id, added_via FROM streams WHERE is_members_only = 0 ORDER BY published_at DESC LIMIT 2950";
     const stdout = execSync(
       `npx wrangler d1 execute nijina-db --remote --command "${sql}" --json`,
       {
@@ -163,7 +139,7 @@ async function main() {
       participantIds: extraction.participantIds,
       publishedAt: publishedIso,
       status,
-      streamType: inferStreamType(cleanTitle, row.stream_type, extraction.participantIds.length),
+      streamType: inferStreamType(cleanTitle, extraction.participantIds.length, row.stream_type),
       ...(gameTag ? { gameTag } : {}),
       ...(validEventId ? { eventId: validEventId } : {}),
       isMembersOnly: false as const,
@@ -179,7 +155,7 @@ async function main() {
 
   const collected = Array.from(mergedMap.values())
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 2400);
+    .slice(0, 3000);
 
   mkdirSync(dirname(outPath), { recursive: true });
   if (collected.length > 0) {

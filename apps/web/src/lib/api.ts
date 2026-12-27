@@ -5,9 +5,52 @@ import type {
   Stream,
   SubmissionInput,
   SubmissionTriageResult,
+  TriageDecision,
 } from "@nijina/schema";
 
 export type Lang = "ja" | "en";
+
+const CLIENT_ID_STORAGE_KEY = "nijina_client_id_v1";
+const CLIENT_ID_PATTERN = /^[a-zA-Z0-9_-]{16,80}$/;
+
+let cachedClientId: string | null = null;
+
+function generateClientId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    return `brw_${hex}`;
+  }
+  return `brw_${crypto.randomUUID().replace(/-/g, "")}`;
+}
+
+export function getOrCreateClientId(): string {
+  if (cachedClientId && CLIENT_ID_PATTERN.test(cachedClientId)) {
+    return cachedClientId;
+  }
+
+  try {
+    const stored = localStorage.getItem(CLIENT_ID_STORAGE_KEY);
+    if (stored && CLIENT_ID_PATTERN.test(stored)) {
+      cachedClientId = stored;
+      return stored;
+    }
+  } catch {
+    // Ignore storage read errors (e.g. private browsing restrictions)
+  }
+
+  const generated = generateClientId();
+  cachedClientId = generated;
+
+  try {
+    localStorage.setItem(CLIENT_ID_STORAGE_KEY, generated);
+  } catch {
+    // Ignore storage write errors; keep in-memory cache for this session
+  }
+
+  return generated;
+}
 
 export function displayName(liver: { nameJa: string; nameEn: string }, lang: Lang): string {
   return lang === "ja" ? liver.nameJa : liver.nameEn;
@@ -30,23 +73,118 @@ export async function fetchSnapshot(): Promise<GraphSnapshot> {
   return (await fallbackRes.json()) as GraphSnapshot;
 }
 
-export interface SubmissionApiResponse {
-  ok: boolean;
+export type SubmissionResearchStatus =
+  | "pending"
+  | "verified_tier1"
+  | "pr_created_tier2"
+  | "discarded";
+
+export interface SubmissionHistoryItem {
+  id: string;
+  textPreview: string | null;
+  sourceUrl: string | null;
+  targetLiverIds: string[];
+  decision: TriageDecision;
+  category: string;
+  actionabilityScore: number;
+  researchStatus: SubmissionResearchStatus;
+  reasonJa: string | null;
+  researchSummary: string | null;
+  prUrl: string | null;
+  createdAt: string;
+}
+
+export interface DuplicateSubmissionInfo {
+  id?: string;
+  decision: TriageDecision;
+  researchStatus: SubmissionResearchStatus;
+  reasonJa?: string | null;
+  prUrl?: string | null;
+  createdAt: string;
+}
+
+export interface SubmissionSuccessResponse {
+  ok: true;
+  duplicate?: false;
+  submissionId?: string;
   triage: SubmissionTriageResult;
   research: ResearchOutcome;
 }
 
+export interface SubmissionDuplicateResponse {
+  ok: false;
+  duplicate: true;
+  duplicateScope: "self" | "global";
+  error: string;
+  existing?: DuplicateSubmissionInfo;
+}
+
+export type SubmissionApiResponse = SubmissionSuccessResponse | SubmissionDuplicateResponse;
+
 export async function submitKnowledgeTip(input: SubmissionInput): Promise<SubmissionApiResponse> {
   const res = await fetch("/api/submissions", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "X-Nijina-Client-Id": getOrCreateClientId(),
+    },
     body: JSON.stringify(input),
   });
-  const data = (await res.json()) as Partial<SubmissionApiResponse> & { error?: string };
+
+  const data = (await res.json().catch(() => ({}))) as {
+    ok?: boolean;
+    duplicate?: boolean;
+    duplicateScope?: "self" | "global";
+    error?: string;
+    existing?: DuplicateSubmissionInfo;
+    submissionId?: string;
+    triage?: SubmissionTriageResult;
+    research?: ResearchOutcome;
+  };
+
+  if (res.status === 409 && data.duplicate === true) {
+    return {
+      ok: false,
+      duplicate: true,
+      duplicateScope: data.duplicateScope === "self" ? "self" : "global",
+      error: data.error ?? "同じ内容の情報提供がすでに送信されています。",
+      existing: data.existing,
+    };
+  }
+
   if (!res.ok) {
     throw new Error(data.error ?? "送信に失敗しました");
   }
-  return data as SubmissionApiResponse;
+
+  return {
+    ok: true,
+    duplicate: false,
+    submissionId: data.submissionId,
+    triage: data.triage as SubmissionTriageResult,
+    research: data.research as ResearchOutcome,
+  };
+}
+
+export async function fetchMySubmissions(): Promise<SubmissionHistoryItem[]> {
+  const res = await fetch("/api/submissions/mine", {
+    method: "GET",
+    cache: "no-store",
+    headers: {
+      "X-Nijina-Client-Id": getOrCreateClientId(),
+    },
+  });
+
+  const data = (await res.json().catch(() => ({}))) as {
+    ok?: boolean;
+    submissions?: SubmissionHistoryItem[];
+    error?: string;
+  };
+
+  if (!res.ok) {
+    throw new Error(data.error ?? `投稿履歴の取得に失敗しました (${res.status})`);
+  }
+
+  return data.submissions ?? [];
 }
 
 export function formatShortDate(iso: string): string {

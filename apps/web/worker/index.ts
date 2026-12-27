@@ -3,16 +3,23 @@ import {
   SubmissionInputSchema,
   type EdgeKind,
   type GraphSnapshot,
+  type SubmissionCategory,
+  type SubmissionHistoryItem,
+  type SubmissionResearchStatus,
+  type TriageDecision,
 } from "@nijina/schema";
 import {
   buildPageSeoMeta,
+  computeSubmissionHashes,
   DEFAULT_SITE_URL,
   evaluateSubmissionWithDecisionsApi,
   generateRobotsTxt,
   generateSitemapXml,
   getOshiCircle,
   getPairSummary,
+  hashClientId,
   injectSeoIntoHtml,
+  isValidClientId,
   researchApprovedSubmission,
 } from "@nijina/graph-engine";
 
@@ -535,6 +542,118 @@ app.post("/api/submissions", async (c) => {
 
   const input = parsed.data;
   const dryRun = c.req.header("X-Nijina-Dry-Run") === "1";
+
+  const rawClientId = c.req.header("X-Nijina-Client-Id")?.trim() ?? "";
+  let clientIdHash: string | null = null;
+  if (rawClientId) {
+    if (!isValidClientId(rawClientId)) {
+      return c.json({ ok: false, error: "無効なブラウザ識別子です。" }, 400);
+    }
+    clientIdHash = await hashClientId(rawClientId);
+  }
+
+  const { contentHash, urlHash } = await computeSubmissionHashes(input.text, input.sourceUrl);
+
+  // Deduplication checks against D1 (skip during smoke-test dry runs)
+  if (c.env.DB && !dryRun) {
+    interface DuplicateRow {
+      id: string;
+      decision: TriageDecision;
+      research_status: SubmissionResearchStatus;
+      reason_ja: string | null;
+      research_summary: string | null;
+      pr_url: string | null;
+      created_at: string;
+      client_id_hash: string | null;
+    }
+
+    const existingByContent = await c.env.DB.prepare(
+      `SELECT id, decision, research_status, reason_ja, research_summary, pr_url, created_at, client_id_hash
+       FROM submissions
+       WHERE content_hash = ?
+       ORDER BY created_at DESC
+       LIMIT 1`
+    )
+      .bind(contentHash)
+      .first<DuplicateRow>();
+
+    if (existingByContent) {
+      const isSelf = Boolean(clientIdHash && existingByContent.client_id_hash === clientIdHash);
+      const isGlobalActive =
+        existingByContent.decision === "approve_for_research" &&
+        existingByContent.research_status !== "discarded";
+
+      if (isSelf || isGlobalActive) {
+        return c.json(
+          {
+            ok: false,
+            duplicate: true,
+            duplicateScope: isSelf ? "self" : "global",
+            error: isSelf
+              ? "同じ内容の情報提供をすでに送信済みです。「自分の投稿履歴」から結果を確認できます。"
+              : "同じ内容の情報提供がすでに受付・調査中です。",
+            existing: isSelf
+              ? {
+                  id: existingByContent.id,
+                  decision: existingByContent.decision,
+                  researchStatus: existingByContent.research_status,
+                  reasonJa: existingByContent.reason_ja,
+                  prUrl: existingByContent.pr_url,
+                  createdAt: existingByContent.created_at,
+                }
+              : {
+                  decision: existingByContent.decision,
+                  researchStatus: existingByContent.research_status,
+                  createdAt: existingByContent.created_at,
+                },
+          },
+          409
+        );
+      }
+    }
+
+    if (urlHash) {
+      const existingByUrl = await c.env.DB.prepare(
+        `SELECT id, decision, research_status, reason_ja, pr_url, created_at, client_id_hash
+         FROM submissions
+         WHERE url_hash = ?
+           AND decision = 'approve_for_research'
+           AND research_status IN ('pending', 'verified_tier1', 'pr_created_tier2')
+         ORDER BY created_at DESC
+         LIMIT 1`
+      )
+        .bind(urlHash)
+        .first<Omit<DuplicateRow, "research_summary">>();
+
+      if (existingByUrl) {
+        const isSelf = Boolean(clientIdHash && existingByUrl.client_id_hash === clientIdHash);
+        return c.json(
+          {
+            ok: false,
+            duplicate: true,
+            duplicateScope: isSelf ? "self" : "global",
+            error: "この参考URLに関する情報提供はすでに受付・調査中です。",
+            existing: isSelf
+              ? {
+                  id: existingByUrl.id,
+                  decision: existingByUrl.decision,
+                  researchStatus: existingByUrl.research_status,
+                  reasonJa: existingByUrl.reason_ja,
+                  prUrl: existingByUrl.pr_url,
+                  createdAt: existingByUrl.created_at,
+                }
+              : {
+                  decision: existingByUrl.decision,
+                  researchStatus: existingByUrl.research_status,
+                  createdAt: existingByUrl.created_at,
+                },
+          },
+          409
+        );
+      }
+    }
+  }
+
   const triage = await evaluateSubmissionWithDecisionsApi(input, c.env.GEMINI_API_KEY);
   const research = await researchApprovedSubmission(input, triage, c.env.GEMINI_API_KEY);
 
@@ -555,14 +674,15 @@ app.post("/api/submissions", async (c) => {
   );
 
   // Persist to D1 if bound in production (skip during smoke-test dry runs)
+  const id = `sub-${crypto.randomUUID()}`;
   if (c.env.DB && !dryRun) {
-    const id = `sub-${crypto.randomUUID()}`;
     await c.env.DB.prepare(
       `INSERT INTO submissions (
         id, text_content, source_url, target_liver_ids_json, decision, category,
         actionability_score, violation_prob, spam_prob, related_prob,
-        triage_model, triage_mode, research_status, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        triage_model, triage_mode, research_status,
+        client_id_hash, content_hash, url_hash, reason_ja, research_summary, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
         id,
@@ -578,6 +698,11 @@ app.post("/api/submissions", async (c) => {
         triage.model,
         triage.mode,
         triage.discardRawText ? "discarded" : "pending",
+        clientIdHash,
+        contentHash,
+        urlHash,
+        triage.reasonJa,
+        triage.discardRawText ? null : research.summary.slice(0, 600),
         triage.evaluatedAt
       )
       .run();
@@ -585,10 +710,80 @@ app.post("/api/submissions", async (c) => {
 
   return c.json({
     ok: true,
-    dryRun,
+    submissionId: dryRun ? "dry-run" : id,
     triage,
     research,
   });
+});
+
+app.get("/api/submissions/mine", async (c) => {
+  c.header("Cache-Control", "no-store, private");
+
+  const rawClientId = c.req.header("X-Nijina-Client-Id")?.trim() ?? "";
+  if (!isValidClientId(rawClientId)) {
+    return c.json({ ok: false, error: "有効なブラウザ識別子が必要です。" }, 400);
+  }
+
+  const clientIdHash = await hashClientId(rawClientId);
+  if (!c.env.DB) {
+    return c.json({ ok: true, submissions: [] satisfies SubmissionHistoryItem[] });
+  }
+
+  interface SubmissionHistoryRow {
+    id: string;
+    text_content: string | null;
+    source_url: string | null;
+    target_liver_ids_json: string;
+    decision: TriageDecision;
+    category: SubmissionCategory;
+    actionability_score: number;
+    research_status: SubmissionResearchStatus;
+    reason_ja: string | null;
+    research_summary: string | null;
+    pr_url: string | null;
+    created_at: string;
+  }
+
+  const rows = await c.env.DB.prepare(
+    `SELECT id, text_content, source_url, target_liver_ids_json, decision, category,
+            actionability_score, research_status, reason_ja, research_summary, pr_url, created_at
+     FROM submissions
+     WHERE client_id_hash = ?
+     ORDER BY created_at DESC
+     LIMIT 30`
+  )
+    .bind(clientIdHash)
+    .all<SubmissionHistoryRow>();
+
+  const submissions: SubmissionHistoryItem[] = (rows.results ?? []).map((row) => {
+    let targetLiverIds: string[] = [];
+    try {
+      const parsed = JSON.parse(row.target_liver_ids_json);
+      if (Array.isArray(parsed)) {
+        targetLiverIds = parsed.filter((x): x is string => typeof x === "string");
+      }
+    } catch {
+      targetLiverIds = [];
+    }
+
+    const isRejected = row.decision === "reject";
+    return {
+      id: row.id,
+      textPreview: isRejected || !row.text_content ? null : row.text_content.slice(0, 180),
+      sourceUrl: isRejected ? null : (row.source_url ?? null),
+      targetLiverIds,
+      decision: row.decision,
+      category: row.category,
+      actionabilityScore: Number(row.actionability_score),
+      researchStatus: row.research_status,
+      reasonJa: row.reason_ja ?? null,
+      researchSummary: row.research_summary ?? null,
+      prUrl: row.pr_url ?? null,
+      createdAt: row.created_at,
+    };
+  });
+
+  return c.json({ ok: true, submissions });
 });
 
 // HTML route SEO injection + static asset fallback (SPA)

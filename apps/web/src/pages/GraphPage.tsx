@@ -1,5 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Check, Copy, ExternalLink, Filter, Focus, Globe2, Plus, X } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Copy,
+  ExternalLink,
+  Filter,
+  Focus,
+  Globe2,
+  Plus,
+  RotateCcw,
+  X,
+} from "lucide-react";
 import type {
   EdgeKind,
   GraphEdge,
@@ -25,8 +36,28 @@ interface GraphPageProps {
   onOpenSubmit: (targetIds?: string[]) => void;
 }
 
+const ALLOWED_BRANCHES = ["ALL", "JP", "EN", "ex-ID", "ex-KR"] as const;
+type BranchFilter = (typeof ALLOWED_BRANCHES)[number];
+const ALLOWED_BRANCH_SET = new Set<string>(ALLOWED_BRANCHES);
+
+const ALLOWED_QUALIFIERS = [
+  "respect",
+  "same_show",
+  "tournament_team",
+  "game_team",
+  "shared_hobby",
+  "same_unit",
+  "same_wave",
+  "same_event",
+  "mentor_junior",
+  "combo_nickname",
+  "music_partner",
+  "other",
+] as const satisfies readonly RelationQualifierKind[];
+const ALLOWED_QUALIFIER_SET = new Set<string>(ALLOWED_QUALIFIERS);
+
 export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPageProps) {
-  const [branch, setBranch] = useState<"ALL" | "JP" | "EN">("ALL");
+  const [branch, setBranch] = useState<BranchFilter>("ALL");
   const [edgeKind, setEdgeKind] = useState<"ALL" | EdgeKind>("ALL");
   const [qualifierKind, setQualifierKind] = useState<"ALL" | RelationQualifierKind>("ALL");
   const [period, setPeriod] = useState<"ALL" | "1Y" | "30D">("ALL");
@@ -83,6 +114,15 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
     const rawEvent = preset?.event ?? params?.get("event") ?? "";
     const rawFrom = preset?.from ?? params?.get("from") ?? "";
     const rawTo = preset?.to ?? params?.get("to") ?? "";
+    const rawBranch = params?.get("branch") ?? "";
+    const rawQualifier = params?.get("qualifier") ?? "";
+
+    if (rawBranch && ALLOWED_BRANCH_SET.has(rawBranch)) {
+      setBranch(rawBranch as BranchFilter);
+    }
+    if (rawQualifier && ALLOWED_QUALIFIER_SET.has(rawQualifier)) {
+      setQualifierKind(rawQualifier as RelationQualifierKind);
+    }
 
     if (rawFocus && validLiverIds.has(rawFocus)) {
       setFocusId(rawFocus);
@@ -105,6 +145,12 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
 
   const currentViewUrl = useMemo(() => {
     const params = new URLSearchParams();
+    if (branch !== "ALL") {
+      params.set("branch", branch);
+    }
+    if (qualifierKind !== "ALL") {
+      params.set("qualifier", qualifierKind);
+    }
     if (focusId) {
       params.set("focus", focusId);
     } else if (groupOrEventFocus.startsWith("group:")) {
@@ -118,7 +164,32 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
     }
     const qs = params.toString();
     return qs ? `https://nijina.link/graph?${qs}` : "https://nijina.link/graph";
-  }, [focusId, groupOrEventFocus, showPath, pathFrom, pathTo]);
+  }, [branch, qualifierKind, focusId, groupOrEventFocus, showPath, pathFrom, pathTo]);
+
+  const hasActiveFilter =
+    branch !== "ALL" ||
+    edgeKind !== "ALL" ||
+    qualifierKind !== "ALL" ||
+    period !== "ALL" ||
+    !includeGraduated ||
+    !hideEventOnlyEdges ||
+    Boolean(focusId) ||
+    Boolean(groupOrEventFocus) ||
+    showPath;
+
+  const handleResetFilters = () => {
+    setBranch("ALL");
+    setEdgeKind("ALL");
+    setQualifierKind("ALL");
+    setPeriod("ALL");
+    setIncludeGraduated(true);
+    setHideEventOnlyEdges(true);
+    setFocusId("");
+    setGroupOrEventFocus("");
+    setShowPath(false);
+    setSelectedNode(null);
+    setSelectedEdge(null);
+  };
 
   const handleCopyViewUrl = async () => {
     try {
@@ -180,8 +251,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
   const filtered = useMemo(() => {
     let nodes = snapshot.nodes.filter((n) => {
       if (!includeGraduated && n.status === "graduated") return false;
-      if (branch === "JP" && n.branch !== "JP") return false;
-      if (branch === "EN" && n.branch === "JP") return false;
+      if (branch !== "ALL" && n.branch !== branch) return false;
       if (activeGroupOrEvent && !activeGroupOrEvent.memberIds.has(n.id)) return false;
       return true;
     });
@@ -358,8 +428,8 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           フィルタ
         </div>
 
-        <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
-          {(["ALL", "JP", "EN"] as const).map((b) => (
+        <div className="flex flex-wrap gap-0.5 rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
+          {ALLOWED_BRANCHES.map((b) => (
             <button
               key={b}
               onClick={() => setBranch(b)}
@@ -367,7 +437,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                 branch === b ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600"
               }`}
             >
-              {b === "ALL" ? "ALL" : b === "EN" ? "EN / ex-ID" : "JP"}
+              {b}
             </button>
           ))}
         </div>
@@ -393,22 +463,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           aria-label="関係性修飾タグフィルタ"
         >
           <option value="ALL">すべての修飾タグ</option>
-          {(
-            [
-              "respect",
-              "same_show",
-              "tournament_team",
-              "game_team",
-              "shared_hobby",
-              "same_unit",
-              "same_wave",
-              "same_event",
-              "mentor_junior",
-              "combo_nickname",
-              "music_partner",
-              "other",
-            ] as const
-          ).map((k) => (
+          {ALLOWED_QUALIFIERS.map((k) => (
             <option key={k} value={k}>
               {RELATION_QUALIFIER_META[k].labelJa}
             </option>
@@ -499,6 +554,17 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
             )}
           </span>
         </label>
+
+        {hasActiveFilter && (
+          <button
+            type="button"
+            onClick={handleResetFilters}
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            リセット
+          </button>
+        )}
 
         {activeGroupOrEvent && (
           <div className="flex basis-full flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5">

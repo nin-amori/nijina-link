@@ -52,7 +52,7 @@ export function App() {
   const [snapshot, setSnapshot] = useState<GraphSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [path, setPath] = useState<string>(() => window.location.pathname || "/");
-  const [lang, setLang] = useState<Lang>("ja");
+  const lang: Lang = "ja";
   const [oshiIds, setOshiIds] = useState<string[]>(() => loadOshiIds());
   const [oshiModalOpen, setOshiModalOpen] = useState(false);
   const [sharedOshiIds, setSharedOshiIds] = useState<string[] | null>(null);
@@ -311,7 +311,6 @@ export function App() {
         currentPath={path}
         onNavigate={navigate}
         lang={lang}
-        onToggleLang={() => setLang((l) => (l === "ja" ? "en" : "ja"))}
         oshiCount={oshiIds.length}
         onOpenOshi={() => setOshiModalOpen(true)}
         onOpenSubmit={() => openSubmit()}

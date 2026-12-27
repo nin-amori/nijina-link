@@ -18,7 +18,7 @@
   participantIds: ["kanae", "kuzuha", "sara-hoshikawa", "minato-fuwa", "shu-yamino", "luca-kaneshiro", "hana-macchia", "petra-gurin", "lauren-iroas", "ibrahim", "kanato-fura", "hibari-watarai", "vox-akuma", "finana-ryugu", "oliver-evans", "lain-paterson", "alban-knox", "sonny-brisko", "kagetsu-murakumo", "rou-koyanagi", "ex-albio", "kokoro-amamiya", "ririmu-makaino", "akari-shishido", "meloco-kyoran", "shellin-burgundy", "ruri-shioriha", "lunlun", "furen-e-lustario", "nui-sociere", "belmond-banderas", "naraka", "ha-yun", "nagisa-arcinia", "sophia-valentine", "toru-koshimizu", "rika-igarashi", "meruto-kuramochi", "freodore", "seible"]
   colorHex: "#06B6D4"
   descriptionJa: "JP・EN・元IDが同じ街に集結し、無数の初コラボや名場面を生み出した大型サーバー企画。"
-  descriptionEn: "Massive cross-branch server event sparking dozens of first-time JP×EN collaborations."
+  descriptionEn: "Massive shared server event sparking dozens of first-time international collaborations."
 
 - id: "nijisanji-music-fest-2026"
   slug: "nijisanji-music-fest-2026"
@@ -51,7 +51,7 @@
   participantIds: ["mito-tsukino", "rin-shizuka", "kizuku-yashiro", "hayato-kagami", "toko-inui", "kanae", "dola", "himawari-honma", "akira-shikinagi", "seraph-dazzlegarden", "tojiro-genzuki", "kei-nagao", "oliver-evans", "elira-pendora", "alban-knox", "maimoto-keisuke", "shellin-burgundy", "rikiichi-joe", "belmond-banderas", "nui-sociere", "luis-cammy", "fumi", "rion-takamiya", "kokoro-amamiya", "leos-vincent", "ruri-shioriha", "lunlun", "suha-min", "ha-yun", "meloco-kyoran", "shu-yamino", "sango-suo", "chigusa-nishizono"]
   colorHex: "#10B981"
   descriptionJa: "新春を彩る大型雀魂トーナメント。初対面同士の卓から熱戦と交流が生まれる恒例企画。"
-  descriptionEn: "New Year Mahjong Soul championship sparking unexpected cross-branch tables and stories."
+  descriptionEn: "New Year Mahjong Soul championship sparking unexpected international tables and stories."
 
 - id: "nijisanji-fes-2025"
   slug: "nijisanji-fes-2025"
@@ -62,7 +62,7 @@
   participantIds: ["mito-tsukino", "kaede-higuchi", "rin-shizuka", "kuzuha", "kanae", "kenmochi-toya", "hayato-kagami", "haru-kaida", "minato-fuwa", "lize-helesta", "ange-katrina", "toko-inui", "sara-hoshikawa", "salome-hyakumantenbara", "kizuku-yashiro", "himawari-honma", "saku-sasaki", "yuika-shiina", "ibrahim", "lauren-iroas", "kanato-fura", "hibari-watarai", "akira-shikinagi", "seraph-dazzlegarden", "akina-saegusa", "chima-machita", "rikiichi-joe", "maimoto-keisuke", "kokoro-amamiya", "sango-suo", "chigusa-nishizono", "lunlun", "ruri-shioriha", "elira-pendora", "shu-yamino", "luca-kaneshiro", "vox-akuma", "meloco-kyoran", "alban-knox", "sonny-brisko", "ren-zotto", "maria-marionette", "hana-macchia", "nagisa-arcinia", "ha-yun", "suha-min"]
   colorHex: "#6366F1"
   descriptionJa: "幕張メッセで開催されたにじさんじ最大級の大型リアル＆オンラインイベント。ステージ企画・ライブ・展示が支部を越えて集結。"
-  descriptionEn: "NIJISANJI's flagship large-scale festival at Makuhari Messe uniting live stages, talk shows, and cross-branch exhibitions."
+  descriptionEn: "NIJISANJI's flagship large-scale festival at Makuhari Messe uniting live stages, talk shows, and global exhibitions."
 
 - id: "nijisanji-extreme-match-valorant"
   slug: "nijisanji-extreme-match-valorant"
@@ -95,7 +95,7 @@
   participantIds: ["belmond-banderas", "kokoro-amamiya", "ars-almal", "furen-e-lustario", "nui-sociere", "ex-albio", "ibrahim", "himawari-honma", "kuzuha", "kanae", "dola", "kizuku-yashiro", "hayato-kagami", "lize-helesta", "ange-katrina", "toko-inui", "saku-sasaki", "yuika-shiina", "fuyuki-hakase", "rena-yorumi", "leos-vincent", "lain-paterson", "oliver-evans", "lauren-iroas", "kanato-fura", "hibari-watarai", "seraph-dazzlegarden", "akira-shikinagi", "sango-suo", "chigusa-nishizono", "ritsuki-sakura", "marin-hayama", "sister-claire", "eru", "eli-conifer", "lunlun", "elira-pendora", "finana-ryugu", "petra-gurin", "shu-yamino", "luca-kaneshiro", "meloco-kyoran", "hana-macchia", "nagisa-arcinia", "ha-yun", "seible", "freodore"]
   colorHex: "#0EA5E9"
   descriptionJa: "Minecraftにじさんじサーバーにライバーたちが屋台・アトラクション・花火大会を作り上げる夏の定番箱企画。"
-  descriptionEn: "Iconic annual Minecraft summer festival filled with liver-built booths, attractions, fireworks, and spontaneous cross-branch hangouts."
+  descriptionEn: "Iconic annual Minecraft summer festival filled with liver-built booths, attractions, fireworks, and spontaneous global hangouts."
 
 - id: "nijisanji-countdown-live-2025"
   slug: "nijisanji-countdown-live-2025"
@@ -117,7 +117,7 @@
   participantIds: ["ryushen", "kakeru-yumeoi", "mito-tsukino", "kaede-higuchi", "rin-shizuka", "kenmochi-toya", "hayato-kagami", "minato-fuwa", "haru-kaida", "kuzuha", "kanae", "lize-helesta", "ange-katrina", "toko-inui", "chima-machita", "akina-saegusa", "sara-hoshikawa", "fumi", "karuta-yamagami", "kanato-fura", "hibari-watarai", "akira-shikinagi", "seraph-dazzlegarden", "sango-suo", "chigusa-nishizono", "rikiichi-joe", "maimoto-keisuke", "leos-vincent", "sister-claire", "eru", "elira-pendora", "enna-alouette", "shu-yamino", "meloco-kyoran", "suha-min", "seffyna", "ban-hada"]
   colorHex: "#DB2777"
   descriptionJa: "3日間にわたり豪華ユニットとソロの歌声で年末を彩った大型音楽祭。世代や支部を越えたコラボレーションが多数披露された。"
-  descriptionEn: "Three-day flagship year-end music festival uniting iconic units, vocalists, and cross-branch collaborations."
+  descriptionEn: "Three-day flagship year-end music festival uniting iconic units, vocalists, and international collaborations."
 
 - id: "nijisanji-yugioh-md-2024"
   slug: "nijisanji-yugioh-md-2024"
@@ -162,3 +162,264 @@
   colorHex: "#DC2626"
   descriptionJa: "葛葉主催の大型『ストリートファイター6』大会。全8チームの交流戦・予選を経て、パシフィコ横浜で決勝戦とエキシビションが開催された。"
   descriptionEn: "Kuzuha's flagship Street Fighter 6 team tournament culminating in live finals and exhibition matches at Pacifico Yokohama."
+
+- id: nju-kayousai-2022
+  slug: nju-kayousai-2022
+  nameJa: にじさんじユニット歌謡祭2022
+  nameEn: Nijisanji Unit Song Festival 2022
+  startDate: 2022-12-29
+  endDate: 2022-12-31
+  participantIds:
+    - mikoto-rindo
+    - kenmochi-toya
+    - mito-tsukino
+    - kaede-higuchi
+    - chihiro-yuki
+    - eru
+    - hajime-shibuya
+    - moira
+    - aki-suzuya
+    - gaku-fushimi
+    - yuhi-riri
+    - kazaki-morinaka
+    - mugi-ienaga
+    - alice-mononobe
+    - gilzaren-iii
+    - tamaki-fumino
+    - kanae
+    - youko-akabane
+    - kou-uzuki
+    - masaru-suzuki
+    - dola
+    - ryushen
+    - kyoko-todoroki
+    - sister-claire
+    - kizuku-yashiro
+    - chaika-hanabatake
+    - saku-sasaki
+    - himawari-honma
+    - ririmu-makaino
+    - yuika-shiina
+    - shoichi-kanda
+    - rion-takamiya
+    - maimoto-keisuke
+    - debidebi-debiru
+    - ritsuki-sakura
+    - chima-machita
+    - rikiichi-joe
+    - kakeru-yumeoi
+    - belmond-banderas
+    - haruka-onomachi
+    - toko-inui
+    - ange-katrina
+    - lize-helesta
+    - akina-saegusa
+    - manami-aizono
+    - mahiro-yukishiro
+    - levi-elipha
+    - marin-hayama
+    - nui-sociere
+    - fuyuki-hakase
+    - hayato-kagami
+    - rena-yorumi
+    - ars-almal
+    - uiha-aiba
+    - kokoro-amamiya
+    - eli-conifer
+    - ratna-petit
+    - hayase-sou
+    - kana-sukoya
+    - fumi
+    - sara-hoshikawa
+    - luis-cammy
+    - mao-matsukai
+    - minato-fuwa
+    - tomoe-shirayuki
+    - gwelu-os-gar
+    - mashiro-meme
+    - furen-e-lustario
+    - kei-nagao
+    - tojiro-genzuki
+    - haru-kaida
+    - kirame-sorahoshi
+    - akane-asahina
+    - sango-suo
+    - kohaku-todo
+    - hisui-kitakoji
+    - chigusa-nishizono
+    - lain-paterson
+    - leos-vincent
+    - oliver-evans
+  colorHex: "#F43F5E"
+  descriptionJa: 2022年末に3日間開催され、竜胆尊と剣持刀也が総合司会を務めた伝説のユニット音楽祭。多彩な同期・ユニット・世代を越えたステージが披露された。
+  descriptionEn: Legendary three-day year-end 2022 unit music festival hosted by
+    Mikoto Rindo and Toya Kenmochi showcasing iconic units and multi-wave
+    performances.
+- id: nijisanji-pokemon-fest-2023
+  slug: nijisanji-pokemon-fest-2023
+  nameJa: ゲームる？ゲームる！秋のポケモン祭り
+  nameEn: NIJISANJI Autumn Pokemon Festival 2023
+  startDate: 2023-10-29
+  endDate: 2023-10-29
+  participantIds:
+    - saku-sasaki
+    - chaika-hanabatake
+    - rena-yorumi
+    - hayato-kagami
+    - sango-suo
+    - mana-hibachi
+    - kokoro-amamiya
+    - yuika-shiina
+    - seffyna
+    - hibari-watarai
+    - mao-matsukai
+    - kou-uzuki
+    - lize-helesta
+    - furen-e-lustario
+    - leos-vincent
+    - eru
+    - yang-nari
+    - toru-koshimizu
+  colorHex: "#EAB308"
+  descriptionJa: 公式番組「ゲームる？ゲームる！」主催による『ポケットモンスター スカーレット・バイオレット』4チーム対抗の大型エンタメ大会。
+  descriptionEn: Four-squad Pokemon Scarlet & Violet entertainment tournament
+    hosted by official show Gameru? Gameru! uniting 18 livers across
+    generations.
+- id: nijisanji-ika-matsuri-2024
+  slug: nijisanji-ika-matsuri-2024
+  nameJa: 塗りまくれ！にじさんじイカ祭り2024
+  nameEn: Nijisanji Splatoon Squid Festival 2024
+  startDate: 2024-11-23
+  endDate: 2024-11-24
+  participantIds:
+    - kei-nagao
+    - saku-sasaki
+    - kuzuha
+    - kanae
+    - mana-hibachi
+    - kakeru-yumeoi
+    - nozomi-ishigami
+    - mahiro-yukishiro
+    - kaede-higuchi
+    - milan-kestrel
+    - karuta-yamagami
+    - ittetsu-saiki
+    - gwelu-os-gar
+    - eli-conifer
+    - kizuku-yashiro
+    - hayato-kagami
+  colorHex: "#8B5CF6"
+  descriptionJa: 長尾景主催・笹木咲アシスタントで2日間にわたり開催された総勢76名参加のスプラトゥーン3大型カジュアル大会。
+  descriptionEn: Two-day 76-player Splatoon 3 community tournament organized by
+    Kei Nagao with Saku Sasaki as assistant host.
+- id: niji-apex-fest-2026
+  slug: niji-apex-fest-2026
+  nameJa: ガンダムコラボ記念 にじエペ祭2026
+  nameEn: Nijisanji Apex Festival 2026 (Gundam Collab)
+  startDate: 2026-03-14
+  endDate: 2026-03-14
+  participantIds:
+    - eru
+    - yuika-shiina
+    - hibari-watarai
+    - kaede-higuchi
+    - yuhi-riri
+    - kazaki-morinaka
+    - kanae
+    - himawari-honma
+    - kuzuha
+    - chaika-hanabatake
+    - kizuku-yashiro
+    - kou-uzuki
+    - shoichi-kanda
+    - maimoto-keisuke
+    - ritsuki-sakura
+    - belmond-banderas
+    - ex-albio
+    - rena-yorumi
+    - ars-almal
+    - ratna-petit
+    - kana-sukoya
+    - sara-hoshikawa
+    - mao-matsukai
+    - minato-fuwa
+    - furen-e-lustario
+    - kei-nagao
+    - tojiro-genzuki
+    - kohaku-todo
+    - lauren-iroas
+    - leos-vincent
+    - oliver-evans
+    - lain-paterson
+    - yotsuha-umise
+    - kanato-fura
+    - seraph-dazzlegarden
+    - suha-min
+    - ha-yun
+    - akari-shishido
+    - roco-kaburaki
+    - rika-igarashi
+    - sophia-valentine
+    - meruto-kuramochi
+    - ittetsu-saiki
+    - wen-akagi
+    - sho-hoshirube
+    - rou-koyanagi
+    - rai-inami
+    - milan-kestrel
+    - riko-shiga
+    - kisara
+    - suzuna-nanase
+    - berry-saotome
+    - tamako-kirara
+    - soma-sakayori
+    - trout-nagisa
+    - ayato-hitotsubashi
+    - sakyo-itsuki
+    - shino-yagyu
+    - miku-nekoyashiki
+    - shu-yamino
+    - maria-marionette
+    - meloco-kyoran
+    - seible
+  colorHex: "#EF4444"
+  descriptionJa: える・椎名唯華・渡会雲雀がMCを務め、全20チーム60名が集結したガンダムコラボ記念の大型Apex Legendsカスタム大会。
+  descriptionEn: 60-player Gundam-collaboration Apex Legends custom festival
+    featuring 20 international squads hosted by Eru, Yuika Shiina, and Hibari
+    Watarai.
+- id: niji-ark-lost-colony-2026
+  slug: niji-ark-lost-colony-2026
+  nameJa: にじARK（ロストコロニー編）
+  nameEn: "NijiARK: Lost Colony 2026"
+  startDate: 2026-01-04
+  endDate: 2026-01-25
+  participantIds:
+    - wen-akagi
+    - kokoro-amamiya
+    - lee-roha
+    - rika-igarashi
+    - rai-inami
+    - ibrahim
+    - ex-albio
+    - kaisei
+    - kanae
+    - kuzuha
+    - akina-saegusa
+    - ritsuki-sakura
+    - hajime-shibuya
+    - masaru-suzuki
+    - seffyna
+    - toto-tachitsute
+    - belmond-banderas
+    - sho-hoshirube
+    - himawari-honma
+    - maimoto-keisuke
+    - mao-matsukai
+    - kagetsu-murakumo
+    - yuhi-riri
+    - luis-cammy
+    - lauren-iroas
+  colorHex: "#10B981"
+  descriptionJa: 2026年1月に約3週間開催されたARK大型サーバー企画。世代や地域の垣根を越えてトライブ形成や討伐協力が盛り上がった。
+  descriptionEn: Three-week January 2026 ARK survival server uniting livers across
+    waves and regions for tribe building and boss raids.

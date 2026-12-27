@@ -203,7 +203,7 @@ async function main() {
 
       git(["checkout", originalBranch]);
       execD1(
-        `UPDATE submissions SET research_status = 'pr_created_tier2', pr_url = ${sqlStr(prUrl)} WHERE id = ${sqlStr(row.id)};`
+        `UPDATE submissions SET research_status = 'pr_created_tier2', pr_url = ${sqlStr(prUrl)}, research_summary = ${sqlStr(research.summary.slice(0, 600))} WHERE id = ${sqlStr(row.id)};`
       );
     }
 

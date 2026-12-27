@@ -3,7 +3,7 @@
 
 - id: "st-live-1"
   youtubeVideoId: "sample-live-001"
-  title: "【LIVE】年末JP×ENマイクラ散歩！新しい街を一緒に観光しよう【にじさんじ / NIJISANJI EN】"
+  title: "【LIVE】年末国際マイクラ散歩！新しい街を一緒に観光しよう【にじさんじ / NIJISANJI EN】"
   description: "出演: 叶 @Kanae_2434 / Shu Yamino / Elira Pendora"
   hostLiverId: "kanae"
   participantIds: ["kanae", "shu-yamino", "elira-pendora"]
@@ -59,7 +59,7 @@
 - id: "st-up-3"
   youtubeVideoId: "sample-up-003"
   title: "【誕生日カウントダウン直前】1月の記念日に向けて歌＆雑談【ハナ・マキア / Petra】"
-  description: "with Petra Gurin! クロスブランチおしゃべり枠"
+  description: "with Petra Gurin! 多言語おしゃべり枠"
   hostLiverId: "hana-macchia"
   participantIds: ["hana-macchia", "petra-gurin"]
   publishedAt: "2026-12-27T02:00:00Z"
@@ -211,7 +211,7 @@
 - id: "st-arch-gta-1"
   youtubeVideoId: "sample-arch-112"
   title: "【にじGTA】叶 × 星川サラ × 闇ノシュウ × ハナ・マキア 夜間パトロール回"
-  description: "JP×EN×ex-IDの奇跡の合流回！"
+  description: "多言語メンバーが奇跡の合流を果たした回！"
   hostLiverId: "kanae"
   participantIds: ["kanae", "sara-hoshikawa", "shu-yamino", "hana-macchia"]
   publishedAt: "2026-06-20T14:00:00Z"
@@ -252,8 +252,8 @@
 
 - id: "st-arch-music-2"
   youtubeVideoId: "sample-arch-115"
-  title: "【歌ってみた】樋口楓 × Elira Pendora × 戌亥とこ Cross-Branch Cover"
-  description: "JP×ENの圧巻ハーモニー！"
+  title: "【歌ってみた】樋口楓 × Elira Pendora × 戌亥とこ International Cover"
+  description: "圧巻の多言語ハーモニー！"
   hostLiverId: "kaede-higuchi"
   participantIds: ["kaede-higuchi", "elira-pendora", "toko-inui"]
   publishedAt: "2026-12-23T10:00:00Z"
