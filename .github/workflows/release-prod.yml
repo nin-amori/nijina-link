@@ -157,6 +157,31 @@ jobs:
             echo "Skipping Cloudflare gradual deploy (CLOUDFLARE_API_TOKEN not configured)."
           fi
 
+      - name: Deploy Poller Worker (when workers/poller changed)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CI: "true"
+          WRANGLER_HIDE_BANNER: "true"
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "Skipping Poller deploy (CLOUDFLARE_API_TOKEN not configured)."
+            exit 0
+          fi
+          SHOULD_DEPLOY_POLLER=0
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            SHOULD_DEPLOY_POLLER=1
+          elif git diff --name-only HEAD~1 HEAD | grep -Eq '^workers/poller/'; then
+            SHOULD_DEPLOY_POLLER=1
+          fi
+          if [ "$SHOULD_DEPLOY_POLLER" = "1" ]; then
+            echo "Deploying nijina-link-poller..."
+            cd workers/poller
+            npx wrangler deploy
+          else
+            echo "No changes in workers/poller/; skipping Poller deploy."
+          fi
+
       - name: Auto-rollback on failure
         if: failure()
         env:

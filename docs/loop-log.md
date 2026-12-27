@@ -127,6 +127,11 @@
 - **#3 Preview URL 事前スモーク**: `apps/web/wrangler.jsonc` で `preview_urls: true` を有効化し、`apps/web/worker/index.ts` で `*.workers.dev` 応答に `X-Robots-Tag: noindex, nofollow` を自動付与（本番ドメインには付与せず）
 - Loop B（`release-prod.yml`）で本番トラフィック切替前に **Preview URL（`rel-<run_id>`）へ 100% 新版スモーク（`SMOKE_STAGE=full`）＋ `X-Robots-Tag: noindex` 検証**を実施し、`TRAFFIC_MODIFIED=1` ガードにより Preview 失敗時は正常な本番版を誤ロールバックしない設計へ強化
 
+### Loop 20（2026-12-27）— 運用フロー改善 #4: Poller 差分 D1 書き込み最適化＆自動デプロイ化
+- `workers/poller/src/rss.ts`（純粋ロジック分離）と `index.ts` に XML エンティティデコード（`decodeXmlEntities`）と `computeDiffEntries` を実装し、80件チャンクの `SELECT` 後に **新規・タイトル変更分のみ** を 50件チャンクの `env.DB.batch()` で書き込む差分方式へ刷新（定常時の D1 書込を大幅削減）
+- 単体テスト `packages/graph-engine/test/poller.test.ts`（3ケース: XML デコード/メン限除外、差分抽出/重複排除、変更なし時の0件書込）を追加
+- Loop B（`release-prod.yml`）に `workers/poller/` 差分検知による `nijina-link-poller` 自動デプロイを追加
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

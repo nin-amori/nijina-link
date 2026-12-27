@@ -1,35 +1,28 @@
-import { isMembersOnlyText } from "@nijina/graph-engine";
+import {
+  computeDiffEntries,
+  decodeXmlEntities,
+  parseYouTubeRssXml,
+  type ParsedRssEntry,
+  type PollerCandidateStream,
+  type PollerDiffResult,
+} from "./rss";
+
+export {
+  computeDiffEntries,
+  decodeXmlEntities,
+  parseYouTubeRssXml,
+  type ParsedRssEntry,
+  type PollerCandidateStream,
+  type PollerDiffResult,
+};
 
 export interface PollerEnv {
   DB?: D1Database;
   RSS_BASE_URL?: string;
 }
 
-export interface ParsedRssEntry {
-  videoId: string;
-  title: string;
-  publishedAt: string;
-  excluded: boolean;
-}
-
-export function parseYouTubeRssXml(xml: string): ParsedRssEntry[] {
-  const entries: ParsedRssEntry[] = [];
-  const entryMatches = xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g);
-  for (const match of entryMatches) {
-    const block = match[1];
-    const videoId = block.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim();
-    const title = block.match(/<title>([^<]+)<\/title>/)?.[1]?.trim() ?? "";
-    const publishedAt = block.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() ?? "";
-    if (!videoId || !title) continue;
-    entries.push({
-      videoId,
-      title,
-      publishedAt,
-      excluded: isMembersOnlyText(title),
-    });
-  }
-  return entries;
-}
+const SELECT_CHUNK_SIZE = 80;
+const BATCH_WRITE_CHUNK_SIZE = 50;
 
 export default {
   async scheduled(controller: ScheduledController, env: PollerEnv, _ctx: ExecutionContext) {
@@ -64,7 +57,8 @@ export default {
     const batch = results.slice(slot * batchSize, (slot + 1) * batchSize);
 
     const rssBase = env.RSS_BASE_URL ?? "https://www.youtube.com/feeds/videos.xml?channel_id=";
-    let acceptedCount = 0;
+    const candidates: PollerCandidateStream[] = [];
+    let fetchedEntries = 0;
     let excludedMembersCount = 0;
 
     for (const liver of batch) {
@@ -73,30 +67,18 @@ export default {
         if (!res.ok) continue;
         const xml = await res.text();
         const entries = parseYouTubeRssXml(xml);
+        fetchedEntries += entries.length;
         for (const entry of entries) {
           if (entry.excluded) {
             excludedMembersCount += 1;
             continue;
           }
-          acceptedCount += 1;
-          await env.DB.prepare(
-            `INSERT INTO streams (
-              id, youtube_video_id, title, description, host_liver_id,
-              participant_ids_json, published_at, status, stream_type,
-              is_members_only, added_via, updated_at
-            ) VALUES (?, ?, ?, '', ?, ?, ?, 'archive', 'live', 0, 'auto_sync', ?)
-            ON CONFLICT(youtube_video_id) DO UPDATE SET title = excluded.title, updated_at = excluded.updated_at`
-          )
-            .bind(
-              `yt-${entry.videoId}`,
-              entry.videoId,
-              entry.title,
-              liver.id,
-              JSON.stringify([liver.id]),
-              entry.publishedAt || startedAt,
-              startedAt
-            )
-            .run();
+          candidates.push({
+            videoId: entry.videoId,
+            title: entry.title,
+            liverId: liver.id,
+            publishedAt: entry.publishedAt || startedAt,
+          });
         }
       } catch (err) {
         console.warn(
@@ -109,6 +91,48 @@ export default {
       }
     }
 
+    const uniqueVideoIds = Array.from(new Set(candidates.map((c) => c.videoId)));
+    const existingTitles = new Map<string, string>();
+    for (let i = 0; i < uniqueVideoIds.length; i += SELECT_CHUNK_SIZE) {
+      const chunk = uniqueVideoIds.slice(i, i + SELECT_CHUNK_SIZE);
+      const placeholders = chunk.map(() => "?").join(", ");
+      const existingRows = await env.DB.prepare(
+        `SELECT youtube_video_id, title FROM streams WHERE youtube_video_id IN (${placeholders})`
+      )
+        .bind(...chunk)
+        .all<{ youtube_video_id: string; title: string }>();
+      for (const row of existingRows.results ?? []) {
+        existingTitles.set(row.youtube_video_id, row.title);
+      }
+    }
+
+    const diff = computeDiffEntries(candidates, existingTitles);
+
+    if (diff.toWrite.length > 0) {
+      const upsertStmt = env.DB.prepare(
+        `INSERT INTO streams (
+          id, youtube_video_id, title, description, host_liver_id,
+          participant_ids_json, published_at, status, stream_type,
+          is_members_only, added_via, updated_at
+        ) VALUES (?, ?, ?, '', ?, ?, ?, 'archive', 'live', 0, 'auto_sync', ?)
+        ON CONFLICT(youtube_video_id) DO UPDATE SET title = excluded.title, updated_at = excluded.updated_at`
+      );
+      const statements = diff.toWrite.map((entry) =>
+        upsertStmt.bind(
+          `yt-${entry.videoId}`,
+          entry.videoId,
+          entry.title,
+          entry.liverId,
+          JSON.stringify([entry.liverId]),
+          entry.publishedAt,
+          startedAt
+        )
+      );
+      for (let i = 0; i < statements.length; i += BATCH_WRITE_CHUNK_SIZE) {
+        await env.DB.batch(statements.slice(i, i + BATCH_WRITE_CHUNK_SIZE));
+      }
+    }
+
     console.log(
       JSON.stringify({
         event: "poller_cron_completed",
@@ -116,8 +140,12 @@ export default {
         batchSlot: slot,
         numBatches,
         checkedChannels: batch.length,
-        acceptedCount,
+        fetchedEntries,
         excludedMembersCount,
+        unchangedSkipped: diff.unchangedSkipped,
+        insertedNew: diff.insertedNew,
+        updatedTitle: diff.updatedTitle,
+        writtenRows: diff.toWrite.length,
       })
     );
   },
