@@ -260,6 +260,17 @@
   - `scripts/sync-from-d1.ts` の `LIMIT 2950` 上限見直しおよび既存 `rss-streams.yaml` 読み込み時の `inferGameTag` 再適用
   - D1 の Loop C 審査保留（`submissionsHold: 2`）および Loop C 失敗 run の原因確認
 
+### Loop 38（2026-12-28）— 日次自律ループ: D1 同期のページネーション化＆上限拡張（2,950 → 4,500）
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,028` 件・公開配信 `2,978` 件 / `8,430` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、オープン PR `0` 件・未解決 Issue `0` 件・直近 Loop B 5 run および Loop A 3 run すべて Green（Loop C は直近 3 run 中 2 成功・1 失敗。失敗 run `52081077998` は当時の `createPullRequest` 権限不足によるもの）。D1 配信数（`3,028` 件）が `scripts/sync-from-d1.ts` の `LIMIT 2950` および保持上限 `3000` を超過しており、古い D1 配信の同期漏れが発生していた
+- **同期パイプライン改善（`scripts/sync-from-d1.ts`, `scripts/sync-youtube-rss.ts`）**:
+  - `scripts/sync-from-d1.ts` に `D1_PAGE_SIZE = 1500`・`MAX_RSS_STREAMS = 4500` を導入し、`ORDER BY published_at DESC, id ASC` のページネーション取得と `execFileSync` 呼び出しへ変更（`LIMIT 2950` による取りこぼしを解消）
+  - `scripts/sync-from-d1.ts` および `scripts/sync-youtube-rss.ts` で既存 `data/streams/rss-streams.yaml` を読み込む際にも `inferGameTag` / `inferStreamType` を再適用するよう改善し、保持上限を `4500` に統一
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 81/81 PASS**、`pnpm run build` PASS（Worker SSR `1,477.08 kB`・クライアントエントリ `433.79 kB`・gzip `123.76 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `HomePage.tsx` の「収録ライバー」見出しに `ex-KR` を明記（現状 `JP / EN / ex-ID / 卒業アーカイブ` 表記）
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の簡素化
+  - D1 の Loop C 審査保留（`submissionsHold: 2`）の内容確認
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

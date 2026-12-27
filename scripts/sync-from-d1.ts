@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
@@ -25,6 +25,9 @@ interface D1StreamRow {
   added_via: string | null;
 }
 
+const MAX_RSS_STREAMS = 4500;
+const D1_PAGE_SIZE = 1500;
+
 async function main() {
   const rootDir = resolve(import.meta.dirname, "..");
   const dataDir = resolve(rootDir, "data");
@@ -42,20 +45,25 @@ async function main() {
 
   let rows: D1StreamRow[] = [];
   try {
-    const sql =
-      "SELECT id, youtube_video_id, title, description, host_liver_id, published_at, status, stream_type, game_tag, event_id, added_via FROM streams WHERE is_members_only = 0 ORDER BY published_at DESC LIMIT 2950";
-    const stdout = execSync(
-      `npx wrangler d1 execute nijina-db --remote --command "${sql}" --json`,
-      {
-        cwd: webDir,
-        encoding: "utf8",
-        maxBuffer: 20 * 1024 * 1024,
-        env: { ...process.env, CI: "true", WRANGLER_HIDE_BANNER: "true" },
-        stdio: ["ignore", "pipe", "pipe"],
-      }
-    );
-    const parsed = JSON.parse(stdout) as Array<{ results?: D1StreamRow[] }>;
-    rows = parsed?.[0]?.results ?? [];
+    for (let offset = 0; offset < MAX_RSS_STREAMS; offset += D1_PAGE_SIZE) {
+      const limit = Math.min(D1_PAGE_SIZE, MAX_RSS_STREAMS - offset);
+      const sql = `SELECT id, youtube_video_id, title, description, host_liver_id, published_at, status, stream_type, game_tag, event_id, added_via FROM streams WHERE is_members_only = 0 ORDER BY published_at DESC, id ASC LIMIT ${limit} OFFSET ${offset}`;
+      const stdout = execFileSync(
+        "npx",
+        ["wrangler", "d1", "execute", "nijina-db", "--remote", "--command", sql, "--json"],
+        {
+          cwd: webDir,
+          encoding: "utf8",
+          maxBuffer: 20 * 1024 * 1024,
+          env: { ...process.env, CI: "true", WRANGLER_HIDE_BANNER: "true" },
+          stdio: ["ignore", "pipe", "pipe"],
+        }
+      );
+      const parsed = JSON.parse(stdout) as Array<{ results?: D1StreamRow[] }>;
+      const pageRows = parsed?.[0]?.results ?? [];
+      rows.push(...pageRows);
+      if (pageRows.length < limit) break;
+    }
   } catch (err) {
     console.warn(
       JSON.stringify({
@@ -80,7 +88,18 @@ async function main() {
             !nonRssVideoIds.has(parsed.data.youtubeVideoId) &&
             !isMembersOnlyText(`${parsed.data.title} ${parsed.data.description}`)
           ) {
-            mergedMap.set(parsed.data.youtubeVideoId, parsed.data);
+            const gameTag = inferGameTag(parsed.data.title, parsed.data.gameTag);
+            const streamType = inferStreamType(
+              parsed.data.title,
+              parsed.data.participantIds.length,
+              parsed.data.streamType
+            );
+            const stream: Stream = {
+              ...parsed.data,
+              streamType,
+              ...(gameTag ? { gameTag } : {}),
+            };
+            mergedMap.set(stream.youtubeVideoId, stream);
           }
         }
       }
@@ -155,7 +174,7 @@ async function main() {
 
   const collected = Array.from(mergedMap.values())
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 3000);
+    .slice(0, MAX_RSS_STREAMS);
 
   mkdirSync(dirname(outPath), { recursive: true });
   if (collected.length > 0) {

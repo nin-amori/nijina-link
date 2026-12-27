@@ -102,6 +102,8 @@ async function runWithConcurrency<T, R>(
   return results;
 }
 
+const MAX_RSS_STREAMS = 4500;
+
 async function main() {
   const rootDir = resolve(import.meta.dirname, "..");
   const dataDir = resolve(rootDir, "data");
@@ -128,7 +130,21 @@ async function main() {
             !existingNonRssVideoIds.has(parsed.data.youtubeVideoId) &&
             !isMembersOnlyText(`${parsed.data.title} ${parsed.data.description}`)
           ) {
-            mergedMap.set(parsed.data.youtubeVideoId, parsed.data);
+            const gameTag = inferGameTag(
+              `${parsed.data.title} ${parsed.data.description}`,
+              parsed.data.gameTag
+            );
+            const streamType = inferStreamType(
+              parsed.data.title,
+              parsed.data.participantIds.length,
+              parsed.data.streamType
+            );
+            const stream: Stream = {
+              ...parsed.data,
+              streamType,
+              ...(gameTag ? { gameTag } : {}),
+            };
+            mergedMap.set(stream.youtubeVideoId, stream);
           }
         }
       }
@@ -198,7 +214,7 @@ async function main() {
 
   const collected = Array.from(mergedMap.values())
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 3000);
+    .slice(0, MAX_RSS_STREAMS);
 
   mkdirSync(dirname(outPath), { recursive: true });
   if (collected.length > 0) {
