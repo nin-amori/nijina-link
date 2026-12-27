@@ -57,8 +57,8 @@ async function run() {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      text: "2026年12月24日の甲斐田晴とペトラの初コラボ弾き語り枠が公開アーカイブにあります！",
-      sourceUrl: "https://www.youtube.com/watch?v=example123",
+      text: "にじさんじ所属の甲斐田晴とNIJISANJI EN所属のペトラ グリンが2026年12月24日に公開した初コラボ弾き語り枠が公開アーカイブにあります！グラフに追加してほしいです。",
+      sourceUrl: "https://www.youtube.com/channel/UCo2N7C-Z91waaR6lF3LL_jw",
       targetLiverIds: ["haru-kaida", "petra-gurin"],
     }),
   });

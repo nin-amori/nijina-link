@@ -135,7 +135,7 @@ export function routeTriageDecision(metrics: {
       nextStep: "原文を保存せず破棄済み",
     };
   }
-  if (metrics.relatedProb >= 0.7 && metrics.actionabilityScore >= 2.2) {
+  if (metrics.relatedProb >= 0.45 && metrics.actionabilityScore >= 2.0) {
     return {
       decision: "approve_for_research",
       discardRawText: false,
@@ -266,7 +266,7 @@ export async function evaluateSubmissionWithDecisionsApi(
       is_nijisanji_related: {
         type: "noul",
         instructions:
-          "Is this submission genuinely about NIJISANJI (にじさんじ) livers, collaborations, units, streams, or events?",
+          "Is the topic of this submission about VTubers/livers, collaborations, units, streams, or events of NIJISANJI (にじさんじ / NIJISANJI EN)? Judge topical relevance only, not whether the event is already verified.",
       },
       submission_category: {
         type: "choice",
@@ -276,7 +276,7 @@ export async function evaluateSubmissionWithDecisionsApi(
       actionability_score: {
         type: "score",
         instructions:
-          "Rate how concrete and worth researching this submission is for updating a public NIJISANJI knowledge graph.",
+          "Rate how concrete and worth looking up this submission is for updating a public NIJISANJI knowledge graph (0 = spam/guideline violation/irrelevant, 4 = names specific livers, content/date, and/or public URL).",
         criteria: ACTIONABILITY_RUBRIC,
       },
     },
