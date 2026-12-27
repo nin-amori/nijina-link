@@ -15,6 +15,7 @@ import { UnitsPage } from "./pages/UnitsPage";
 import { UnitDetailPage } from "./pages/UnitDetailPage";
 import { EventsPage } from "./pages/EventsPage";
 import { EventDetailPage } from "./pages/EventDetailPage";
+import { StreamDetailPage } from "./pages/StreamDetailPage";
 import { TermsPage } from "./pages/TermsPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 
@@ -157,6 +158,18 @@ export function App() {
         <EventDetailPage
           snapshot={snapshot}
           slug={decodeURIComponent(eventMatch[1])}
+          lang={lang}
+          onNavigate={navigate}
+          onOpenSubmit={openSubmit}
+        />
+      );
+    }
+    const streamMatch = path.match(/^\/streams\/([^/]+)$/);
+    if (streamMatch) {
+      return (
+        <StreamDetailPage
+          snapshot={snapshot}
+          streamId={decodeURIComponent(streamMatch[1])}
           lang={lang}
           onNavigate={navigate}
           onOpenSubmit={openSubmit}

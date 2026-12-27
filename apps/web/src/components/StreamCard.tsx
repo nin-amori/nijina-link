@@ -11,6 +11,7 @@ interface StreamCardProps {
   inOshiCircle?: boolean;
   onSelectLiver: (slug: string) => void;
   onSelectPair?: (slugA: string, slugB: string) => void;
+  onSelectStream?: (streamId: string) => void;
 }
 
 const REAL_YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
@@ -22,6 +23,7 @@ export function StreamCard({
   inOshiCircle,
   onSelectLiver,
   onSelectPair,
+  onSelectStream,
 }: StreamCardProps) {
   const [thumbFailed, setThumbFailed] = useState(false);
   const [playingEmbed, setPlayingEmbed] = useState(false);
@@ -148,7 +150,20 @@ export function StreamCard({
         </div>
 
         <h3 className="line-clamp-2 text-sm font-bold leading-snug text-slate-900">
-          {stream.title}
+          {onSelectStream ? (
+            <a
+              href={`/streams/${encodeURIComponent(stream.id)}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectStream(stream.id);
+              }}
+              className="transition hover:text-indigo-700 hover:underline"
+            >
+              {stream.title}
+            </a>
+          ) : (
+            stream.title
+          )}
         </h3>
 
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
@@ -176,6 +191,18 @@ export function StreamCard({
             {host ? `${lang === "ja" ? "枠主" : "Host"}: ${displayName(host, lang)}` : ""}
           </span>
           <div className="flex shrink-0 items-center gap-2">
+            {onSelectStream && (
+              <a
+                href={`/streams/${encodeURIComponent(stream.id)}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectStream(stream.id);
+                }}
+                className="font-semibold text-slate-700 hover:text-indigo-700 hover:underline"
+              >
+                {lang === "ja" ? "詳細" : "Details"}
+              </a>
+            )}
             {participants.length >= 2 && onSelectPair && (
               <button
                 onClick={() => onSelectPair(participants[0].slug, participants[1].slug)}

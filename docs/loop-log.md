@@ -89,10 +89,17 @@
 - `UnitDetailPage.tsx`・`EventsPage.tsx`・`EventDetailPage.tsx` を新設し、相関サブグラフ・メンバー/参加者一覧・ペアショートカット・配信タブ切替を実装
 - `UnitsPage.tsx`（種別/支部フィルタ＋詳細カード導線）・`LiverDetailPage.tsx`（ユニット/企画バッジのクリック遷移）・`Header.tsx`（5項目化: ホーム/グラフ/予定/ユニット/企画）を更新
 - `worker/index.ts`（`/api/units`, `/api/units/:slug`, `/api/events`, `/api/events/:slug`）・`wrangler.jsonc`・`seo.ts`（`Organization`/`Event` JSON-LD & `sitemap.xml` 登録 & Soft 404 防止）・単体/スモークテストを拡充
+- `release-prod.yml` の 100% 切替後待機を `5s → 20s` へ改善し、エッジ伝播待ちでの誤ロールバックを解消
+
+### Loop 14（2026-12-27）— 配信・動画詳細ページ（`/streams/:id`）新設
+- `StreamDetailPage.tsx` を新設し、公式プライバシー強化埋め込みプレイヤー（`youtube-nocookie.com`）・概要文・出演者/枠主カード・ペア年表ショートカット・関連ユニット/企画リンク・Xシェア/URLコピー・関連配信を実装
+- `StreamCard.tsx` のタイトルおよび「詳細」リンクを `/streams/:id` へ接続（全6ページ対応）
+- `worker/index.ts`（`GET /api/streams`, `GET /api/streams/:id`）・`wrangler.jsonc`（`run_worker_first` に `/streams/*` 追加）
+- `seo.ts` に `VideoObject` JSON-LD・`og:type="video.other"`・YouTube サムネイル `og:image`・`sitemap.xml` 全配信登録・Soft 404 防止を追加
 
 ---
 
-## 次回改善候補キュー（Loop 14 以降）
+## 次回改善候補キュー（Loop 15 以降）
 
 - [x] **UI小改善**: ヘッダー検索欄プレースホルダーを「検索...」等に短縮し、狭い画面での見切れを解消
 - [x] **UI小改善**: ライバー詳細ページ（`LiverDetailPage.tsx`）の「マイ推しに登録」「この人の情報を提供」ボタンに `whitespace-nowrap` を付与

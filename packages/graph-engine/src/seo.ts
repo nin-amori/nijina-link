@@ -8,7 +8,7 @@ export interface PageSeoMeta {
   title: string;
   description: string;
   canonicalUrl: string;
-  ogType: "website" | "profile" | "article";
+  ogType: "website" | "profile" | "article" | "video.other";
   ogImage?: string;
   robots: string;
   jsonLd: Array<Record<string, unknown>>;
@@ -221,6 +221,21 @@ export function generateSitemapXml(
   pairEntries.sort((x, y) => (x.loc < y.loc ? -1 : x.loc > y.loc ? 1 : 0));
   for (const entry of pairEntries) {
     pushEntry(entry);
+  }
+
+  // Stream / Video detail pages (sorted by publishedAt desc, then id)
+  const sortedStreams = [...snapshot.streams].sort((a, b) => {
+    const cmp = b.publishedAt.localeCompare(a.publishedAt);
+    if (cmp !== 0) return cmp;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  });
+  for (const stream of sortedStreams) {
+    pushEntry({
+      loc: `${base}/streams/${encodeURIComponent(stream.id)}`,
+      lastmod: pickLatestIsoDate([stream.publishedAt], snapshotLastmod),
+      changefreq: "monthly",
+      priority: "0.65",
+    });
   }
 
   const lines: string[] = [
@@ -715,6 +730,89 @@ export function buildPageSeoMeta(
           { name: `${orderedA.nameJa} × ${orderedB.nameJa}`, url },
         ]),
       ],
+    };
+  }
+
+  const streamMatch = path.match(/^\/streams\/([^/]+)$/);
+  if (streamMatch) {
+    const rawId = safeDecodeSegment(streamMatch[1]);
+    const stream = rawId
+      ? snapshot.streams.find((s) => s.id === rawId || s.youtubeVideoId === rawId)
+      : undefined;
+    if (!stream) {
+      return {
+        status: 404,
+        title: `配信・動画が見つかりません | ${SITE_NAME}`,
+        description: "指定された配信・動画ページは存在しません。",
+        canonicalUrl: `${base}${path}`,
+        ogType: "website",
+        robots: "noindex, nofollow",
+        jsonLd: [],
+      };
+    }
+
+    const url = `${base}/streams/${encodeURIComponent(stream.id)}`;
+    const host = snapshot.livers.find((l) => l.id === stream.hostLiverId);
+    const participantNames = stream.participantIds
+      .map((id) => snapshot.livers.find((l) => l.id === id)?.nameJa)
+      .filter((n): n is string => Boolean(n));
+    const isRealYt = /^[A-Za-z0-9_-]{11}$/.test(stream.youtubeVideoId);
+    const ogImage = isRealYt
+      ? `https://i.ytimg.com/vi/${stream.youtubeVideoId}/hqdefault.jpg`
+      : defaultOgImage;
+    const title = `${stream.title} | ${host?.nameJa ?? SITE_NAME} | ${SITE_NAME}`;
+    const gameNote = stream.gameTag ? `（${stream.gameTag}）` : "";
+    const castNote =
+      participantNames.length > 0 ? `出演: ${participantNames.join("・")}。` : "";
+    const descSnippet = stream.description.trim().slice(0, 110);
+    const description =
+      `${castNote}${gameNote}${descSnippet ? ` ${descSnippet}` : ""} にじさんじ公開配信・動画の非公式アーカイブ詳細ページ。`.trim();
+
+    const videoLd: Record<string, unknown> = {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: stream.title,
+      description,
+      thumbnailUrl: [ogImage],
+      uploadDate: stream.publishedAt,
+      url,
+      ...(isRealYt
+        ? {
+            embedUrl: `https://www.youtube-nocookie.com/embed/${stream.youtubeVideoId}`,
+            contentUrl: `https://www.youtube.com/watch?v=${stream.youtubeVideoId}`,
+          }
+        : {}),
+      ...(host
+        ? {
+            author: {
+              "@type": "Person",
+              name: host.nameJa,
+              url: `${base}/livers/${encodeURIComponent(host.slug)}`,
+            },
+          }
+        : {}),
+    };
+
+    const breadcrumbs = [{ name: SITE_NAME, url: `${base}/` }];
+    if (host) {
+      breadcrumbs.push({
+        name: host.nameJa,
+        url: `${base}/livers/${encodeURIComponent(host.slug)}`,
+      });
+    } else {
+      breadcrumbs.push({ name: "予定・アーカイブ", url: `${base}/schedule` });
+    }
+    breadcrumbs.push({ name: stream.title, url });
+
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "video.other",
+      ogImage,
+      robots: "index, follow",
+      jsonLd: [videoLd, buildBreadcrumbList(breadcrumbs)],
     };
   }
 

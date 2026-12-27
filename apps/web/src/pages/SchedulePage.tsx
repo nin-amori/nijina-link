@@ -61,6 +61,7 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
             inOshiCircle={stream.participantIds.some((id) => circle.has(id))}
             onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
             onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
+            onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
           />
         ))}
       </section>

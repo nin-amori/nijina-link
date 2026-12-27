@@ -23,6 +23,7 @@
       "/units/*",
       "/events",
       "/events/*",
+      "/streams/*",
       "/terms",
       "/privacy",
       "/livers/*",

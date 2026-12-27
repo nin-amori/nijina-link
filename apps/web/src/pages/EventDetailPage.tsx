@@ -228,6 +228,7 @@ export function EventDetailPage({
                 lang={lang}
                 onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
                 onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
+                onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
               />
             ))}
           </div>

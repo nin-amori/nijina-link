@@ -39,6 +39,11 @@ describe("seo & sitemap engine", () => {
     expect(locs).toContain("https://nijina.link/units/rof-mao");
     expect(locs).toContain("https://nijina.link/events/nijisanji-koshien-2026");
     expect(locs).toContain("https://nijina.link/terms");
+
+    const sampleStream = snapshot.streams[0]!;
+    expect(locs).toContain(
+      `https://nijina.link/streams/${encodeURIComponent(sampleStream.id)}`
+    );
     expect(locs).toContain("https://nijina.link/privacy");
     for (const liver of snapshot.livers) {
       expect(locs).toContain(`https://nijina.link/livers/${liver.slug}`);
@@ -131,6 +136,20 @@ describe("seo & sitemap engine", () => {
     expect(ev.title).toContain("にじさんじ甲子園2026");
     expect(ev.canonicalUrl).toBe("https://nijina.link/events/nijisanji-koshien-2026");
     expect(ev.jsonLd.some((x) => x["@type"] === "Event")).toBe(true);
+
+    const sampleStream = snapshot.streams[0]!;
+    const st = buildPageSeoMeta(snapshot, `/streams/${sampleStream.id}`);
+    expect(st.status).toBe(200);
+    expect(st.ogType).toBe("video.other");
+    expect(st.canonicalUrl).toBe(
+      `https://nijina.link/streams/${encodeURIComponent(sampleStream.id)}`
+    );
+    expect(st.jsonLd.some((x) => x["@type"] === "VideoObject")).toBe(true);
+    expect(st.jsonLd.some((x) => x["@type"] === "BreadcrumbList")).toBe(true);
+
+    const stByYt = buildPageSeoMeta(snapshot, `/streams/${sampleStream.youtubeVideoId}`);
+    expect(stByYt.status).toBe(200);
+    expect(stByYt.canonicalUrl).toBe(st.canonicalUrl);
   });
 
   it("returns 404 and noindex for nonexistent liver, pair, or unknown path", () => {
@@ -153,6 +172,10 @@ describe("seo & sitemap engine", () => {
     const badEvent = buildPageSeoMeta(snapshot, "/events/non-existent-seo-check");
     expect(badEvent.status).toBe(404);
     expect(badEvent.robots).toBe("noindex, nofollow");
+
+    const badStream = buildPageSeoMeta(snapshot, "/streams/non-existent-seo-check");
+    expect(badStream.status).toBe(404);
+    expect(badStream.robots).toBe("noindex, nofollow");
   });
 
   it("injects escaped SEO tags and JSON-LD without duplicating title or description", () => {

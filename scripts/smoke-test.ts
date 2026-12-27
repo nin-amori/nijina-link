@@ -120,6 +120,7 @@ async function run() {
     for (const missingPath of [
       "/units/non-existent-seo-check",
       "/events/non-existent-seo-check",
+      "/streams/non-existent-seo-check",
     ]) {
       const res404 = await fetch(`${baseUrl}${missingPath}`);
       const html404 = await res404.text();
@@ -128,6 +129,32 @@ async function run() {
       }
       console.log(`PASS GET ${missingPath} (404 + noindex)`);
     }
+
+    let sampleStreamId = "";
+    await assertOk("/api/streams?limit=1", (body) => {
+      const data = JSON.parse(body);
+      if (!Array.isArray(data.streams) || !data.streams[0]?.id) {
+        throw new Error("Unexpected /api/streams?limit=1 payload");
+      }
+      sampleStreamId = data.streams[0].id;
+    });
+
+    await assertOk(`/api/streams/${encodeURIComponent(sampleStreamId)}`, (body) => {
+      const data = JSON.parse(body);
+      if (data.stream?.id !== sampleStreamId) {
+        throw new Error("Unexpected /api/streams/:id payload");
+      }
+    });
+
+    await assertOk(`/streams/${encodeURIComponent(sampleStreamId)}`, (html) => {
+      if (
+        !html.includes("VideoObject") ||
+        !html.includes('rel="canonical"') ||
+        !html.includes("og:type")
+      ) {
+        throw new Error("Stream detail page missing VideoObject JSON-LD or canonical URL");
+      }
+    });
 
     // Soft 404 prevention: unknown liver must return real HTTP 404 + noindex
     const badLiverRes = await fetch(`${baseUrl}/livers/non-existent-seo-check`);

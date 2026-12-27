@@ -338,6 +338,69 @@ app.get("/api/events/:slug", async (c) => {
   });
 });
 
+app.get("/api/streams", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  const limitRaw = Number(c.req.query("limit") ?? "30");
+  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(1, Math.floor(limitRaw)), 100) : 30;
+  const liverId = c.req.query("liverId") ?? "";
+  const type = c.req.query("type") ?? "";
+
+  const streams = snapshot.streams
+    .filter((s) => {
+      if (liverId && !s.participantIds.includes(liverId) && s.hostLiverId !== liverId) return false;
+      if (type && s.streamType !== type) return false;
+      return true;
+    })
+    .slice()
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, limit);
+
+  return c.json({
+    version: snapshot.version,
+    total: snapshot.streams.length,
+    streams,
+  });
+});
+
+app.get("/api/streams/:id", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  const id = c.req.param("id");
+  const stream = snapshot.streams.find((s) => s.id === id || s.youtubeVideoId === id);
+  if (!stream) {
+    return c.json({ error: "Stream not found" }, 404);
+  }
+
+  const host = snapshot.livers.find((l) => l.id === stream.hostLiverId) ?? null;
+  const participants = stream.participantIds
+    .map((pid) => snapshot.livers.find((l) => l.id === pid))
+    .filter(Boolean);
+  const event = stream.eventId
+    ? (snapshot.events.find((e) => e.id === stream.eventId) ?? null)
+    : null;
+  const pSet = new Set(stream.participantIds);
+  const sharedGroups = snapshot.groups.filter((g) => {
+    const overlap = g.memberIds.filter((mid) => pSet.has(mid)).length;
+    return overlap >= 2 || (host && g.memberIds.includes(host.id));
+  });
+  const relatedStreams = snapshot.streams
+    .filter(
+      (s) =>
+        s.id !== stream.id &&
+        (s.participantIds.some((pid) => pSet.has(pid)) || s.hostLiverId === stream.hostLiverId)
+    )
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, 6);
+
+  return c.json({
+    stream,
+    host,
+    participants,
+    event,
+    sharedGroups,
+    relatedStreams,
+  });
+});
+
 app.get("/api/pairs/:a/:b", async (c) => {
   const snapshot = await loadSnapshot(c.env);
   const summary = getPairSummary(snapshot, c.req.param("a"), c.req.param("b"));

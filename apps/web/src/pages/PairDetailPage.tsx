@@ -196,6 +196,7 @@ export function PairDetailPage({
                 liverMap={liverMap}
                 lang={lang}
                 onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
+                onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
               />
             ))}
           </div>

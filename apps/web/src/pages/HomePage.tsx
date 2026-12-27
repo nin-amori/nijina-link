@@ -175,6 +175,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
               inOshiCircle={stream.participantIds.some((id) => oshiCircle.has(id))}
               onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
               onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
+              onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
             />
           ))}
         </div>
