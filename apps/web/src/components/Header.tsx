@@ -18,6 +18,7 @@ import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
 import { BrandLogo } from "./BrandLogo";
+import { BranchBadge } from "./BranchBadge";
 
 interface HeaderProps {
   currentPath: string;
@@ -334,9 +335,13 @@ export function Header({
                   <span className="min-w-0 truncate font-bold text-slate-900">
                     {displayName(liver, lang)}
                   </span>
-                  <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
-                    {liver.status === "graduated" ? (lang === "ja" ? "卒業" : "Graduated") : liver.branch}
-                  </span>
+                  {liver.status === "graduated" ? (
+                    <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
+                      {lang === "ja" ? "卒業" : "Graduated"}
+                    </span>
+                  ) : (
+                    <BranchBadge branch={liver.branch} size="xs" className="ml-auto" />
+                  )}
                 </button>
               );
             })}

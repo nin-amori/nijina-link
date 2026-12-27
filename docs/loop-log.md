@@ -316,6 +316,16 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（`ウマ娘`, `モンスターストライク`, `トモダチコレクション`, `ELDEN RING NIGHTREIGN` 等）
   - `Header.tsx` / `OshiManagerModal.tsx` の現役ライバー支部ピルへの `BranchBadge` 適用検討
 
+### Loop 43（2026-12-28）— 日次自律ループ: `Header` / `OshiManagerModal` 現役支部ピルへの `BranchBadge` 統一
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,039` 件・公開配信 `2,896` 件 / `8,434` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、本番 `/api/snapshot`（`2,896` 件）監査でメン限混入 `0` 件（タイトル・概要欄とも `0` 件）・ゲームタグ付与 `1,109` 件を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 6 run（Loop A `52177513785` / Loop C `52176939301` / Loop B `52176361800` 等）すべて Green。Loop A 同期ログにて、`sync-youtube-rss.ts` がチャンネル概要欄テンプレート内のメンバーシップ特典案内（「メンバー限定の配信を視聴できます」等）を `isMembersOnlyText` で誤除外し、通常公開配信 `142` 件が Loop A（`2,896`）と Loop B（`3,036`）間で増減する現象および `Grand Theft Auto V`（16 件）等の未タグタイトルを確認
+- **UI 改善（`apps/web/src/components/Header.tsx`, `apps/web/src/components/OshiManagerModal.tsx`）**:
+  - ヘッダーの全体検索ドロップダウン（`Header.tsx`）およびマイ推し管理モーダル（`OshiManagerModal.tsx`）の現役ライバー支部ピルをグレー単色バッジから共通 `BranchBadge`（`size="xs"` / `size="sm"`）へ統一し、サイト全画面の支部カラー統一を完了（卒業バッジは従来のグレー表示を維持）
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 81/81 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `434.81 kB`・gzip `124.10 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `sync-youtube-rss.ts` / `extractor.ts` で概要欄の汎用メンバーシップ特典案内（`特典`・`視聴できます`・`加入` 等）による公開配信の誤除外（約 `142` 件）を防ぐ安全な判定改善（メン限混入ゼロ維持）
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類頻出タイトル追加（`Grand Theft Auto` / `ドラゴンボール` / `Bloodborne` / `SEKIRO` / `UNDERTALE` / `ウマ娘` / `トモダチコレクション` 等）
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

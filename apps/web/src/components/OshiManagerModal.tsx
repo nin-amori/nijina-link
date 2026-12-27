@@ -16,6 +16,7 @@ import { displayName, type Lang } from "../lib/api";
 import { buildOshiShareUrl, exportOshiJson, parseOshiJson } from "../lib/oshi";
 import { LiverAvatar } from "./LiverAvatar";
 import { ShareButtons } from "./ShareButtons";
+import { BranchBadge } from "./BranchBadge";
 
 interface OshiManagerModalProps {
   isOpen: boolean;
@@ -258,13 +259,13 @@ export function OshiManagerModal({
                     <span className="min-w-0 truncate text-sm font-bold text-slate-900">
                       {displayName(liver, lang)}
                     </span>
-                    <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500">
-                      {liver.status === "graduated"
-                        ? lang === "ja"
-                          ? "卒業"
-                          : "Graduated"
-                        : liver.branch}
-                    </span>
+                    {liver.status === "graduated" ? (
+                      <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500">
+                        {lang === "ja" ? "卒業" : "Graduated"}
+                      </span>
+                    ) : (
+                      <BranchBadge branch={liver.branch} size="sm" />
+                    )}
                   </button>
                   <button
                     type="button"
