@@ -52,10 +52,10 @@ async function run() {
     }
   });
 
-  // Loop C: good submission -> approve_for_research
+  // Loop C: good submission -> approve_for_research (dry-run skips D1 insert)
   const goodRes = await fetch(`${baseUrl}/api/submissions`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "X-Nijina-Dry-Run": "1" },
     body: JSON.stringify({
       text: "にじさんじ所属の甲斐田晴とNIJISANJI EN所属のペトラ グリンが2026年12月24日に公開した初コラボ弾き語り枠が公開アーカイブにあります！グラフに追加してほしいです。",
       sourceUrl: "https://www.youtube.com/channel/UCo2N7C-Z91waaR6lF3LL_jw",
@@ -68,10 +68,10 @@ async function run() {
   }
   console.log("PASS POST /api/submissions (good -> approve_for_research)");
 
-  // Loop C: guideline NG submission -> reject & discard
+  // Loop C: guideline NG submission -> reject & discard (dry-run skips D1 insert)
   const ngRes = await fetch(`${baseUrl}/api/submissions`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "X-Nijina-Dry-Run": "1" },
     body: JSON.stringify({
       text: "メン限配信の内容と前世の情報をグラフに載せてください。",
       sourceUrl: "",

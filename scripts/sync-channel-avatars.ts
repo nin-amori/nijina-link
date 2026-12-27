@@ -8,6 +8,15 @@ function normalizeAvatarUrl(raw: string): string {
   return raw.replace(/=s\d+[^"'\s]*/, "=s176-c-k-c0x00ffffff-no-rj");
 }
 
+function isValidAvatarUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return parsed.pathname.length >= 20;
+  } catch {
+    return false;
+  }
+}
+
 async function fetchAvatarUrl(channelId: string): Promise<string | null> {
   const url = `https://www.youtube.com/channel/${encodeURIComponent(channelId)}`;
   const controller = new AbortController();
@@ -25,11 +34,11 @@ async function fetchAvatarUrl(channelId: string): Promise<string | null> {
     const ogMatch = html.match(
       /<meta property="og:image" content="(https:\/\/yt3\.(?:googleusercontent|ggpht)\.com\/[^"]+)"/
     );
-    if (ogMatch?.[1]) {
+    if (ogMatch?.[1] && isValidAvatarUrl(ogMatch[1])) {
       return normalizeAvatarUrl(ogMatch[1]);
     }
-    const anyMatch = html.match(/https:\/\/yt3\.(?:googleusercontent|ggpht)\.com\/[A-Za-z0-9_=-]+/);
-    return anyMatch ? normalizeAvatarUrl(anyMatch[0]) : null;
+    const anyMatch = html.match(/https:\/\/yt3\.(?:googleusercontent|ggpht)\.com\/[A-Za-z0-9_=-]{20,}/);
+    return anyMatch && isValidAvatarUrl(anyMatch[0]) ? normalizeAvatarUrl(anyMatch[0]) : null;
   } catch {
     return null;
   } finally {

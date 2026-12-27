@@ -253,6 +253,7 @@ app.post("/api/submissions", async (c) => {
   }
 
   const input = parsed.data;
+  const dryRun = c.req.header("X-Nijina-Dry-Run") === "1";
   const triage = await evaluateSubmissionWithDecisionsApi(input, c.env.GEMINI_API_KEY);
   const research = await researchApprovedSubmission(input, triage, c.env.GEMINI_API_KEY);
 
@@ -260,6 +261,7 @@ app.post("/api/submissions", async (c) => {
   console.log(
     JSON.stringify({
       event: "loop_c_submission_triage",
+      dryRun,
       decision: triage.decision,
       category: triage.category.choice,
       score: triage.actionabilityScore.score,
@@ -271,8 +273,8 @@ app.post("/api/submissions", async (c) => {
     })
   );
 
-  // Persist to D1 if bound in production
-  if (c.env.DB) {
+  // Persist to D1 if bound in production (skip during smoke-test dry runs)
+  if (c.env.DB && !dryRun) {
     const id = `sub-${crypto.randomUUID()}`;
     await c.env.DB.prepare(
       `INSERT INTO submissions (
@@ -302,6 +304,7 @@ app.post("/api/submissions", async (c) => {
 
   return c.json({
     ok: true,
+    dryRun,
     triage,
     research,
   });

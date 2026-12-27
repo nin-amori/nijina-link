@@ -72,6 +72,18 @@ export function KnowledgeGraphCanvas({
     return () => observer.disconnect();
   }, [height]);
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.09 : 0.92;
+      setZoom((z) => Math.max(0.4, Math.min(2.6, z * factor)));
+    };
+    canvas.addEventListener("wheel", handleWheel, { passive: false });
+    return () => canvas.removeEventListener("wheel", handleWheel);
+  }, []);
+
   // Preload official YouTube channel avatars once (direct CDN reference, never re-hosted)
   useEffect(() => {
     let active = true;
@@ -436,11 +448,6 @@ export function KnowledgeGraphCanvas({
             onSelectNode?.(null);
             onSelectEdge?.(null);
           }
-        }}
-        onWheel={(e) => {
-          e.preventDefault();
-          const factor = e.deltaY < 0 ? 1.09 : 0.92;
-          setZoom((z) => Math.max(0.4, Math.min(2.6, z * factor)));
         }}
       />
 

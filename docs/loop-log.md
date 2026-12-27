@@ -43,9 +43,16 @@
 - `StreamCard` に **16:9 YouTube 公式サムネイル直参照**＋クリックでその場再生する **公式埋め込みプレイヤー (`youtube-nocookie.com`)**＋`出典: YouTube` 表記を追加
 - `Header` / `HomePage` / `GraphPage` / `LiverDetailPage` / `PairDetailPage` に `LiverAvatar` を適用し、プロフィールに出典リンク・`Footer` に権利帰属および削除要請対応の明記を補強
 
+### Loop 7（2026-12-27）— Loop C 完全無人接続（D1キュー→裏取り→PR自動起票）＆小バグ掃除
+- `POST /api/submissions` に `X-Nijina-Dry-Run: 1` を実装し、`scripts/smoke-test.ts` からのテスト投稿が D1 キューを汚染しないよう改善
+- 新規 `scripts/process-loop-c-queue.ts` で D1 `pending` キュー読み込み → 重複自動排除 → 実 `gemini-helium` 裏取り → **`gh pr create` 自動 PR 起票** → D1 `pr_created_tier2` 更新を接続
+- `loop-community-intake.yml` を実 D1 キュー処理＋PR 自動起票フローへ刷新
+- `sync-channel-avatars.ts` にパス長検証を追加し、`himawari-honma` の壊れたプレースホルダー URL（`/a`）を掃除
+- `KnowledgeGraphCanvas` の wheel イベントを `{ passive: false }` リスナーへ変更しコンソール警告を解消
+
 ---
 
-## 次回改善候補キュー（Loop 7 以降）
+## 次回改善候補キュー（Loop 8 以降）
 
 - [x] **UI小改善**: ヘッダー検索欄プレースホルダーを「検索...」等に短縮し、狭い画面での見切れを解消
 - [x] **UI小改善**: ライバー詳細ページ（`LiverDetailPage.tsx`）の「マイ推しに登録」「この人の情報を提供」ボタンに `whitespace-nowrap` を付与

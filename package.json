@@ -16,7 +16,8 @@
     "typecheck": "pnpm -r typecheck && tsc --noEmit -p tsconfig.scripts.json",
     "test": "pnpm --filter @nijina/graph-engine test",
     "smoke": "tsx scripts/smoke-test.ts",
-    "loop:triage": "tsx scripts/triage-and-research.ts"
+    "loop:triage": "tsx scripts/triage-and-research.ts",
+    "loop:process-queue": "tsx scripts/process-loop-c-queue.ts"
   },
   "dependencies": {
     "@nijina/graph-engine": "workspace:*",

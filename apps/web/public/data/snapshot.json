@@ -1,6 +1,6 @@
 {
   "version": "v0.1.0-20261227",
-  "generatedAt": "2026-12-27T08:16:08.241Z",
+  "generatedAt": "2026-12-27T08:22:44.604Z",
   "referenceDate": "2026-12-27",
   "stats": {
     "totalLivers": 40,
@@ -673,7 +673,6 @@
       "colorHex": "#FDE047",
       "oshiMark": "🌻",
       "youtubeChannelId": "UC0g1AE0DOjBYnLHKgoRWN1w",
-      "avatarUrl": "https://yt3.googleusercontent.com/a",
       "xHandle": "honmahimawari",
       "waveId": "gamers",
       "unitIds": [
@@ -8522,7 +8521,6 @@
       "status": "active",
       "colorHex": "#FDE047",
       "oshiMark": "🌻",
-      "avatarUrl": "https://yt3.googleusercontent.com/a",
       "x": -329.9,
       "y": 268.3,
       "degree": 2,
