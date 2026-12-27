@@ -4,6 +4,7 @@ import type { EdgeKind, GraphEdge, GraphNode, GraphSnapshot } from "@nijina/sche
 import { findShortestPath, getOshiCircle } from "@nijina/graph-engine";
 import { displayName, type Lang } from "../lib/api";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
+import { LiverAvatar } from "../components/LiverAvatar";
 
 interface GraphPageProps {
   snapshot: GraphSnapshot;
@@ -211,12 +212,14 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
             {selectedNode && (
               <div className="mt-3 space-y-3">
                 <div className="flex items-center gap-3">
-                  <span
-                    className="flex h-11 w-11 items-center justify-center rounded-full text-xl text-white shadow"
-                    style={{ backgroundColor: selectedNode.colorHex }}
-                  >
-                    {selectedNode.oshiMark}
-                  </span>
+                  <LiverAvatar
+                    name={displayName(selectedNode, lang)}
+                    avatarUrl={selectedNode.avatarUrl}
+                    colorHex={selectedNode.colorHex}
+                    oshiMark={selectedNode.oshiMark}
+                    size="md"
+                    graduated={selectedNode.status === "graduated"}
+                  />
                   <div>
                     <div className="text-base font-extrabold text-slate-900">
                       {displayName(selectedNode, lang)}

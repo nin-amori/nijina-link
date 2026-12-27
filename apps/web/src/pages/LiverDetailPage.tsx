@@ -1,9 +1,10 @@
-import { ArrowLeft, Heart, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, ExternalLink, Heart, Plus, Sparkles } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { displayName, type Lang } from "../lib/api";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { StreamCard } from "../components/StreamCard";
+import { LiverAvatar } from "../components/LiverAvatar";
 
 interface LiverDetailPageProps {
   snapshot: GraphSnapshot;
@@ -82,12 +83,14 @@ export function LiverDetailPage({
         <div className="h-3 w-full" style={{ backgroundColor: liver.colorHex }} />
         <div className="flex flex-col justify-between gap-6 p-6 md:flex-row md:items-center">
           <div className="flex items-start gap-4">
-            <div
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl text-white shadow-md"
-              style={{ backgroundColor: liver.colorHex }}
-            >
-              {liver.oshiMark}
-            </div>
+            <LiverAvatar
+              name={displayName(liver, lang)}
+              avatarUrl={liver.avatarUrl}
+              colorHex={liver.colorHex}
+              oshiMark={liver.oshiMark}
+              size="lg"
+              graduated={liver.status === "graduated"}
+            />
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-2xl font-extrabold text-slate-900">
@@ -104,7 +107,16 @@ export function LiverDetailPage({
               </div>
               <p className="text-xs font-medium text-slate-500">
                 {lang === "ja" ? liver.nameEn : liver.nameJa} · デビュー {liver.debutDate} · 誕生日{" "}
-                {liver.birthday.replace("-", "/")}
+                {liver.birthday.replace("-", "/")} ·{" "}
+                <a
+                  href={`https://www.youtube.com/channel/${liver.youtubeChannelId}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-0.5 font-semibold text-indigo-600 hover:underline"
+                >
+                  出典: 公式YouTube
+                  <ExternalLink className="h-3 w-3" />
+                </a>
               </p>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700">
                 {lang === "ja" ? liver.summaryJa : liver.summaryEn}
@@ -206,12 +218,16 @@ export function LiverDetailPage({
                   className="flex w-full items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-left transition hover:border-indigo-200 hover:bg-indigo-50"
                 >
                   <div className="flex items-center gap-2">
-                    <span
-                      className="h-3 w-3 rounded-full"
-                      style={{ backgroundColor: other.colorHex }}
+                    <LiverAvatar
+                      name={displayName(other, lang)}
+                      avatarUrl={other.avatarUrl}
+                      colorHex={other.colorHex}
+                      oshiMark={other.oshiMark}
+                      size="sm"
+                      graduated={other.status === "graduated"}
                     />
                     <span className="text-sm font-bold text-slate-800">
-                      {other.oshiMark} {displayName(other, lang)}
+                      {displayName(other, lang)}
                     </span>
                     {edge.isCrossBranch && (
                       <span className="rounded bg-amber-100 px-1.5 text-[9px] font-bold text-amber-800">

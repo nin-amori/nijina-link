@@ -336,6 +336,7 @@ export function buildGraphSnapshot(
       status: liver.status,
       colorHex: liver.colorHex,
       oshiMark: liver.oshiMark,
+      ...(liver.avatarUrl ? { avatarUrl: liver.avatarUrl } : {}),
       x: pos.x,
       y: pos.y,
       degree: incident.length,

@@ -36,19 +36,25 @@ export function Footer({ snapshot }: FooterProps) {
   return (
     <footer className="mt-16 border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-          <div className="space-y-1.5">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
+          <div className="space-y-2">
             <p className="text-sm font-bold text-slate-800">
               にじナ！（nijina.link）— にじさんじ非公式ナレッジグラフ＆活動データベース
             </p>
-            <p className="max-w-2xl text-xs leading-relaxed text-slate-500">
+            <p className="max-w-3xl text-xs leading-relaxed text-slate-500">
               当サイトは個人が運営する<strong>非公式ファンサイト</strong>であり、ANYCOLOR株式会社およびにじさんじ公式、
               ならびに公式TCG『NIJISANJI 7 Colors Card Game（通称：にじなな）』とは一切関係ありません。
               メンバーシップ限定・FC限定情報は一切取り扱いません。
             </p>
+            <p className="max-w-3xl text-[11px] leading-relaxed text-slate-400">
+              <strong>出典・権利帰属：</strong>
+              当サイトに掲載している動画サムネイル・チャンネルアイコン・配信メタデータ等の著作権・肖像権は、
+              ANYCOLOR株式会社および各権利者に帰属します。各画像・動画は YouTube 等の公式配信元からの引用・公式埋め込み参照であり、
+              権利侵害を目的としたものではありません。権利者様からの削除・修正のご要請には速やかに対応いたします。
+            </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 text-[11px] font-medium text-slate-600">
+          <div className="flex shrink-0 flex-wrap gap-2 text-[11px] font-medium text-slate-600 md:justify-end">
             <span className="rounded-full bg-slate-100 px-3 py-1">
               Snapshot: {snapshot.version}
             </span>

@@ -50,6 +50,8 @@ export function KnowledgeGraphCanvas({
   const [zoom, setZoom] = useState(0.92);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
+  const [avatarVersion, setAvatarVersion] = useState(0);
+  const avatarCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const dragRef = useRef<{
     dragging: boolean;
     startX: number;
@@ -69,6 +71,24 @@ export function KnowledgeGraphCanvas({
     observer.observe(el);
     return () => observer.disconnect();
   }, [height]);
+
+  // Preload official YouTube channel avatars once (direct CDN reference, never re-hosted)
+  useEffect(() => {
+    let active = true;
+    for (const node of nodes) {
+      if (!node.avatarUrl || avatarCacheRef.current.has(node.avatarUrl)) continue;
+      const img = new Image();
+      img.referrerPolicy = "no-referrer";
+      img.onload = () => {
+        if (active) setAvatarVersion((v) => v + 1);
+      };
+      img.src = node.avatarUrl;
+      avatarCacheRef.current.set(node.avatarUrl, img);
+    }
+    return () => {
+      active = false;
+    };
+  }, [nodes]);
 
   // Fit bounds when node set changes dramatically
   useEffect(() => {
@@ -203,33 +223,48 @@ export function KnowledgeGraphCanvas({
         ctx.fill();
       }
 
-      // Main circle
+      // Main circle: draw official YouTube avatar clipped cleanly, fallback to color + oshi mark
+      const cachedImg = node.avatarUrl ? avatarCacheRef.current.get(node.avatarUrl) : undefined;
+      const hasLoadedAvatar = Boolean(cachedImg && cachedImg.complete && cachedImg.naturalWidth > 0);
+
       ctx.beginPath();
       ctx.arc(sx, sy, radius, 0, Math.PI * 2);
       ctx.fillStyle = node.colorHex;
       ctx.fill();
 
-      // Ring border (dashed style indicator for graduated livers via double border)
-      ctx.lineWidth = isSelected || isHighlighted ? 3 : 2;
+      if (hasLoadedAvatar && cachedImg) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(sx, sy, Math.max(1, radius - 1.5), 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(cachedImg, sx - radius, sy - radius, radius * 2, radius * 2);
+        ctx.restore();
+      } else {
+        ctx.font = `${Math.max(10, Math.floor(radius * 0.95))}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(node.oshiMark, sx, sy + 0.5);
+      }
+
+      // Ring border (liver color accent ring; dashed for graduated archive)
+      ctx.beginPath();
+      ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+      ctx.lineWidth = isSelected || isHighlighted ? 3.5 : hasLoadedAvatar ? 2.5 : 2;
       ctx.strokeStyle =
         node.status === "graduated"
           ? darkTheme
             ? "#cbd5e1"
             : "#64748b"
-          : darkTheme
-            ? "#ffffff"
-            : "#0f172a";
+          : hasLoadedAvatar
+            ? node.colorHex
+            : darkTheme
+              ? "#ffffff"
+              : "#0f172a";
       if (node.status === "graduated") {
         ctx.setLineDash([3, 2]);
       }
       ctx.stroke();
       ctx.setLineDash([]);
-
-      // Oshi mark
-      ctx.font = `${Math.max(10, Math.floor(radius * 0.95))}px sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(node.oshiMark, sx, sy + 0.5);
 
       // Branch badge for EN / ex-ID
       if (node.branch !== "JP") {
@@ -302,7 +337,7 @@ export function KnowledgeGraphCanvas({
       ctx.fillText(label, lx, ly + 0.5);
     }
     ctx.globalAlpha = 1;
-  }, [nodes, edges, size, zoom, pan, hoveredNodeId, selectedNodeId, selectedEdgeId, highlightNodeIds, lang, darkTheme]);
+  }, [nodes, edges, size, zoom, pan, hoveredNodeId, selectedNodeId, selectedEdgeId, highlightNodeIds, lang, darkTheme, avatarVersion]);
 
   const hitTestNode = (clientX: number, clientY: number): GraphNode | null => {
     const rect = canvasRef.current?.getBoundingClientRect();

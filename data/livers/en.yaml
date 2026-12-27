@@ -1,179 +1,218 @@
-- id: "elira-pendora"
-  slug: "elira-pendora"
-  nameJa: "エリーラ ペンドラ"
-  nameEn: "Elira Pendora"
-  aliases: ["エリーラ", "Elira", "Ewiwa"]
-  branch: "EN"
-  status: "active"
-  debutDate: "2021-05-16"
-  birthday: "10-12"
+- id: elira-pendora
+  slug: elira-pendora
+  nameJa: エリーラ ペンドラ
+  nameEn: Elira Pendora
+  aliases:
+    - エリーラ
+    - Elira
+    - Ewiwa
+  branch: EN
+  status: active
+  debutDate: 2021-05-16
+  birthday: 10-12
   colorHex: "#93C5FD"
-  oshiMark: "🌤"
-  youtubeChannelId: "UCIeSUTOTkF9Hs7q3SGcO-Ow"
-  xHandle: "EliraPendora"
-  waveId: "lazulight"
-  unitIds: ["lazulight"]
-  summaryJa: "LazuLight所属の太陽竜。日本語も流暢でJP×ENコラボ企画の心強い架け橋。"
-  summaryEn: "Solar sky dragon of LazuLight; fluent in Japanese and a key JP×EN bridge."
-
-- id: "pomu-rainpuff"
-  slug: "pomu-rainpuff"
-  nameJa: "ぽむ れいんぱふ"
-  nameEn: "Pomu Rainpuff"
-  aliases: ["ぽむ", "Pomu"]
-  branch: "EN"
-  status: "graduated"
-  debutDate: "2021-05-16"
-  graduatedDate: "2024-01-20"
-  birthday: "05-25"
+  oshiMark: 🌤
+  youtubeChannelId: UCIeSUTOTkF9Hs7q3SGcO-Ow
+  xHandle: EliraPendora
+  waveId: lazulight
+  unitIds:
+    - lazulight
+  summaryJa: LazuLight所属の太陽竜。日本語も流暢でJP×ENコラボ企画の心強い架け橋。
+  summaryEn: Solar sky dragon of LazuLight; fluent in Japanese and a key JP×EN bridge.
+  avatarUrl: https://yt3.googleusercontent.com/JCyRLd80Znc5g28VztowNaT537HODqR_MbIVvwp_QfFials0GWjNXTrEI7HqqtJdmLe2s7iPKg=s176-c-k-c0x00ffffff-no-rj
+- id: pomu-rainpuff
+  slug: pomu-rainpuff
+  nameJa: ぽむ れいんぱふ
+  nameEn: Pomu Rainpuff
+  aliases:
+    - ぽむ
+    - Pomu
+  branch: EN
+  status: graduated
+  debutDate: 2021-05-16
+  graduatedDate: 2024-01-20
+  birthday: 05-25
   colorHex: "#4ADE80"
-  oshiMark: "🧚"
-  youtubeChannelId: "UCP4nS671988e3v8wR_9w6XA"
-  waveId: "lazulight"
-  unitIds: ["lazulight"]
-  summaryJa: "元LazuLightの妖精。メタルギア愛と高い歌唱・企画力で愛された卒業ライバー。"
-  summaryEn: "Graduated LazuLight fairy remembered for boundless passion and memorable collabs."
-
-- id: "shu-yamino"
-  slug: "shu-yamino"
-  nameJa: "闇ノシュウ"
-  nameEn: "Shu Yamino"
-  aliases: ["シュウ", "Shu", "闇ノ"]
-  branch: "EN"
-  status: "active"
-  debutDate: "2021-12-20"
-  birthday: "05-02"
+  oshiMark: 🧚
+  youtubeChannelId: UCP4nS671988e3v8wR_9w6XA
+  waveId: lazulight
+  unitIds:
+    - lazulight
+  summaryJa: 元LazuLightの妖精。メタルギア愛と高い歌唱・企画力で愛された卒業ライバー。
+  summaryEn: Graduated LazuLight fairy remembered for boundless passion and
+    memorable collabs.
+  avatarUrl: https://yt3.googleusercontent.com/a
+- id: shu-yamino
+  slug: shu-yamino
+  nameJa: 闇ノシュウ
+  nameEn: Shu Yamino
+  aliases:
+    - シュウ
+    - Shu
+    - 闇ノ
+  branch: EN
+  status: active
+  debutDate: 2021-12-20
+  birthday: 05-02
   colorHex: "#A78BFA"
-  oshiMark: "👟"
-  youtubeChannelId: "UCG0rzBZV_QMP4MtWg6IjhEA"
-  xHandle: "shu_yamino"
-  waveId: "luxiem"
-  unitIds: ["luxiem"]
-  summaryJa: "Luxiemの呪術師。高いゲームスキルと流暢な日本語でJPライバーとも親交が深い。"
-  summaryEn: "Sorcerer of Luxiem with fluent Japanese and frequent cross-branch collabs."
-
-- id: "luca-kaneshiro"
-  slug: "luca-kaneshiro"
-  nameJa: "ルカ・カネシロ"
-  nameEn: "Luca Kaneshiro"
-  aliases: ["ルカ", "Luca", "Pog"]
-  branch: "EN"
-  status: "active"
-  debutDate: "2021-12-20"
-  birthday: "04-10"
+  oshiMark: 👟
+  youtubeChannelId: UCG0rzBZV_QMP4MtWg6IjhEA
+  xHandle: shu_yamino
+  waveId: luxiem
+  unitIds:
+    - luxiem
+  summaryJa: Luxiemの呪術師。高いゲームスキルと流暢な日本語でJPライバーとも親交が深い。
+  summaryEn: Sorcerer of Luxiem with fluent Japanese and frequent cross-branch collabs.
+  avatarUrl: https://yt3.googleusercontent.com/w2LaS4ankJlkf3FdjHJVSWBOTAHYfsC-RcEi95NOrgcChjJG6Lz3x_b7UPQBiZ_1HJt_GemBeR8=s176-c-k-c0x00ffffff-no-rj
+- id: luca-kaneshiro
+  slug: luca-kaneshiro
+  nameJa: ルカ・カネシロ
+  nameEn: Luca Kaneshiro
+  aliases:
+    - ルカ
+    - Luca
+    - Pog
+  branch: EN
+  status: active
+  debutDate: 2021-12-20
+  birthday: 04-10
   colorHex: "#FBBF24"
-  oshiMark: "🦁"
-  youtubeChannelId: "UC7Gb7Uawe20QyFibhLl1lzA"
-  xHandle: "luca_kaneshiro"
-  waveId: "luxiem"
-  unitIds: ["luxiem"]
-  summaryJa: "Luxiemの黄金のボス。圧倒的な明るさとJP勢との熱狂的なマイクラ/Apex絡みが名物。"
-  summaryEn: "Energetic mafia boss of Luxiem sparking joyful collabs across JP and EN."
-
-- id: "selen-tatsuki"
-  slug: "selen-tatsuki"
-  nameJa: "セレン 龍月"
-  nameEn: "Selen Tatsuki"
-  aliases: ["セレン", "Selen"]
-  branch: "EN"
-  status: "graduated"
-  debutDate: "2021-07-18"
-  graduatedDate: "2024-02-05"
-  birthday: "11-30"
+  oshiMark: 🦁
+  youtubeChannelId: UC7Gb7Uawe20QyFibhLl1lzA
+  xHandle: luca_kaneshiro
+  waveId: luxiem
+  unitIds:
+    - luxiem
+  summaryJa: Luxiemの黄金のボス。圧倒的な明るさとJP勢との熱狂的なマイクラ/Apex絡みが名物。
+  summaryEn: Energetic mafia boss of Luxiem sparking joyful collabs across JP and EN.
+  avatarUrl: https://yt3.googleusercontent.com/103XpMqHLYhBZRaJCR05-ioI8c70ZeTFTebb-22u9s88UYbki4WJIFOes6VY7X62Y8-St0_CGUU=s176-c-k-c0x00ffffff-no-rj
+- id: selen-tatsuki
+  slug: selen-tatsuki
+  nameJa: セレン 龍月
+  nameEn: Selen Tatsuki
+  aliases:
+    - セレン
+    - Selen
+  branch: EN
+  status: graduated
+  debutDate: 2021-07-18
+  graduatedDate: 2024-02-05
+  birthday: 11-30
   colorHex: "#C084FC"
-  oshiMark: "🏆"
-  youtubeChannelId: "UCV1xUwfM2v2oBtT3JNvic3w"
-  waveId: "obsydia"
-  unitIds: ["obsydia"]
-  summaryJa: "元OBSYDIAの月竜。大規模国際コラボやAPEX大会で箱を越えて多くのファンを繋いだ。"
-  summaryEn: "Graduated OBSYDIA lunar dragon remembered for ambitious cross-branch tournaments."
-
-- id: "petra-gurin"
-  slug: "petra-gurin"
-  nameJa: "ペトラ グリン"
-  nameEn: "Petra Gurin"
-  aliases: ["ペトラ", "Petra"]
-  branch: "EN"
-  status: "active"
-  debutDate: "2021-07-18"
-  birthday: "12-04"
+  oshiMark: 🏆
+  youtubeChannelId: UCV1xUwfM2v2oBtT3JNvic3w
+  waveId: obsydia
+  unitIds:
+    - obsydia
+  summaryJa: 元OBSYDIAの月竜。大規模国際コラボやAPEX大会で箱を越えて多くのファンを繋いだ。
+  summaryEn: Graduated OBSYDIA lunar dragon remembered for ambitious cross-branch
+    tournaments.
+  avatarUrl: https://yt3.googleusercontent.com/8UbZ3BY2YnMbu8iNjJXggwbF9gOrM_uANbEJ28_XyxX8z9ZbhBVvsG0Rr93aP5-pExBCL6DmgA=s176-c-k-c0x00ffffff-no-rj
+- id: petra-gurin
+  slug: petra-gurin
+  nameJa: ペトラ グリン
+  nameEn: Petra Gurin
+  aliases:
+    - ペトラ
+    - Petra
+  branch: EN
+  status: active
+  debutDate: 2021-07-18
+  birthday: 12-04
   colorHex: "#FB923C"
-  oshiMark: "🐧"
-  youtubeChannelId: "UCgA2jKRkqpY_8eysPUs8sjw"
-  xHandle: "Petra_Gurin"
-  waveId: "obsydia"
-  unitIds: ["obsydia"]
-  summaryJa: "OBSYDIAのペンギン。日本語配信や音楽コラボでJP/ENの距離をぐっと近づける。"
-  summaryEn: "Charming penguin of OBSYDIA actively joining JP & EN music and gaming events."
-
-- id: "finana-ryugu"
-  slug: "finana-ryugu"
-  nameJa: "フィナーナ 竜宮"
-  nameEn: "Finana Ryugu"
-  aliases: ["フィナーナ", "Finana", "Feesh"]
-  branch: "EN"
-  status: "active"
-  debutDate: "2021-05-16"
-  birthday: "06-21"
+  oshiMark: 🐧
+  youtubeChannelId: UCgA2jKRkqpY_8eysPUs8sjw
+  xHandle: Petra_Gurin
+  waveId: obsydia
+  unitIds:
+    - obsydia
+  summaryJa: OBSYDIAのペンギン。日本語配信や音楽コラボでJP/ENの距離をぐっと近づける。
+  summaryEn: Charming penguin of OBSYDIA actively joining JP & EN music and gaming events.
+  avatarUrl: https://yt3.googleusercontent.com/CmjALbJAoRNLxzKeFfTguncybte4R5GXG7Nj_QPi7aGsEHvxSCBePEbSbyT_cpLDvLr153Gt=s176-c-k-c0x00ffffff-no-rj
+- id: finana-ryugu
+  slug: finana-ryugu
+  nameJa: フィナーナ 竜宮
+  nameEn: Finana Ryugu
+  aliases:
+    - フィナーナ
+    - Finana
+    - Feesh
+  branch: EN
+  status: active
+  debutDate: 2021-05-16
+  birthday: 06-21
   colorHex: "#2DD4BF"
-  oshiMark: "🐠"
-  youtubeChannelId: "UCu-J8uIXuLZh16gG-cT1naw"
-  xHandle: "FinanaRyugu"
-  waveId: "lazulight"
-  unitIds: ["lazulight"]
-  summaryJa: "LazuLightのマーメイド。幅広いゲームジャンルと親しみやすいトークで愛される。"
-  summaryEn: "LazuLight mermaid loved for cozy variety streams and gaming collabs."
-
-- id: "vox-akuma"
-  slug: "vox-akuma"
-  nameJa: "ヴォックス・アクマ"
-  nameEn: "Vox Akuma"
-  aliases: ["ヴォックス", "Vox"]
-  branch: "EN"
-  status: "active"
-  debutDate: "2021-12-20"
-  birthday: "04-25"
+  oshiMark: 🐠
+  youtubeChannelId: UCu-J8uIXuLZh16gG-cT1naw
+  xHandle: FinanaRyugu
+  waveId: lazulight
+  unitIds:
+    - lazulight
+  summaryJa: LazuLightのマーメイド。幅広いゲームジャンルと親しみやすいトークで愛される。
+  summaryEn: LazuLight mermaid loved for cozy variety streams and gaming collabs.
+  avatarUrl: https://yt3.googleusercontent.com/xXO6UqEUCfXxrY16021Fjy6SQxv8GnPTOR_JilIwHE21yunBzMbmp4MEJEps4GOEMKZ6TvBI=s176-c-k-c0x00ffffff-no-rj
+- id: vox-akuma
+  slug: vox-akuma
+  nameJa: ヴォックス・アクマ
+  nameEn: Vox Akuma
+  aliases:
+    - ヴォックス
+    - Vox
+  branch: EN
+  status: active
+  debutDate: 2021-12-20
+  birthday: 04-25
   colorHex: "#991B1B"
-  oshiMark: "👹"
-  youtubeChannelId: "UCckdfYDGrjojJM28n5SHYrA"
-  xHandle: "Vox_Akuma"
-  waveId: "luxiem"
-  unitIds: ["luxiem"]
-  summaryJa: "Luxiemの鬼。重厚な声とストーリーテリングで世界中のファンを魅了する。"
-  summaryEn: "Voice Demon of Luxiem captivating global fans with storytelling and RP events."
-
-- id: "ike-eveland"
-  slug: "ike-eveland"
-  nameJa: "アイク・イーヴランド"
-  nameEn: "Ike Eveland"
-  aliases: ["アイク", "Ike"]
-  branch: "EN"
-  status: "graduated"
-  debutDate: "2021-12-20"
-  graduatedDate: "2025-04-30"
-  birthday: "06-12"
+  oshiMark: 👹
+  youtubeChannelId: UCckdfYDGrjojJM28n5SHYrA
+  xHandle: Vox_Akuma
+  waveId: luxiem
+  unitIds:
+    - luxiem
+  summaryJa: Luxiemの鬼。重厚な声とストーリーテリングで世界中のファンを魅了する。
+  summaryEn: Voice Demon of Luxiem captivating global fans with storytelling and
+    RP events.
+  avatarUrl: https://yt3.googleusercontent.com/GMGrguAyJ7owIQ8_Z6S_gdiN0vcFoogRjo93JRHSc2qdaXdXYZ1FUNlSgAt8KltmedNtC7dF=s176-c-k-c0x00ffffff-no-rj
+- id: ike-eveland
+  slug: ike-eveland
+  nameJa: アイク・イーヴランド
+  nameEn: Ike Eveland
+  aliases:
+    - アイク
+    - Ike
+  branch: EN
+  status: graduated
+  debutDate: 2021-12-20
+  graduatedDate: 2025-04-30
+  birthday: 06-12
   colorHex: "#3B82F6"
-  oshiMark: "🖋"
-  youtubeChannelId: "UC4yNIKGvy-YUrwYupVdLDXA"
-  waveId: "luxiem"
-  unitIds: ["luxiem"]
-  summaryJa: "元Luxiemの小説家。高い歌唱・音楽センスとJP勢との温かい交流で愛された卒業ライバー。"
-  summaryEn: "Graduated Luxiem novelist remembered for music and heartfelt JP×EN friendships."
-
-- id: "rosemi-lovelock"
-  slug: "rosemi-lovelock"
-  nameJa: "ロゼミ ラブロック"
-  nameEn: "Rosemi Lovelock"
-  aliases: ["ロゼミ", "Rosemi"]
-  branch: "EN"
-  status: "graduated"
-  debutDate: "2021-07-18"
-  graduatedDate: "2025-08-29"
-  birthday: "09-29"
+  oshiMark: 🖋
+  youtubeChannelId: UC4yNIKGvy-YUrwYupVdLDXA
+  waveId: luxiem
+  unitIds:
+    - luxiem
+  summaryJa: 元Luxiemの小説家。高い歌唱・音楽センスとJP勢との温かい交流で愛された卒業ライバー。
+  summaryEn: Graduated Luxiem novelist remembered for music and heartfelt JP×EN
+    friendships.
+  avatarUrl: https://yt3.googleusercontent.com/kJCFm1WPQnsavK2Sx7Npk5VzE2E4BvRqZyOcXIAwmv3j6aHVHOtcAfCCa7hLnEyjZPATSO8lzw=s176-c-k-c0x00ffffff-no-rj
+- id: rosemi-lovelock
+  slug: rosemi-lovelock
+  nameJa: ロゼミ ラブロック
+  nameEn: Rosemi Lovelock
+  aliases:
+    - ロゼミ
+    - Rosemi
+  branch: EN
+  status: graduated
+  debutDate: 2021-07-18
+  graduatedDate: 2025-08-29
+  birthday: 09-29
   colorHex: "#FB7185"
-  oshiMark: "🌹"
-  youtubeChannelId: "UC4WvIIAo89_AzGUh1AZ6Dkg"
-  waveId: "obsydia"
-  unitIds: ["obsydia"]
-  summaryJa: "元OBSYDIAの薔薇の乙女。明るく純粋なリアクションで愛された卒業ライバー。"
-  summaryEn: "Graduated OBSYDIA rose maiden cherished for joyful energy and humor."
+  oshiMark: 🌹
+  youtubeChannelId: UC4WvIIAo89_AzGUh1AZ6Dkg
+  waveId: obsydia
+  unitIds:
+    - obsydia
+  summaryJa: 元OBSYDIAの薔薇の乙女。明るく純粋なリアクションで愛された卒業ライバー。
+  summaryEn: Graduated OBSYDIA rose maiden cherished for joyful energy and humor.
+  avatarUrl: https://yt3.googleusercontent.com/4Ay8lJB9IAcN9YF0xH5k_NywDJi2OJsxqIdtSj9qA7V8CYIOpf7P7Py0sRuZIxVCgaKyCg4MOUE=s176-c-k-c0x00ffffff-no-rj

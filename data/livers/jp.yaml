@@ -1,535 +1,655 @@
-- id: "mito-tsukino"
-  slug: "mito-tsukino"
-  nameJa: "月ノ美兎"
-  nameEn: "Mito Tsukino"
-  aliases: ["委員長", "みとちゃん", "Mito"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2018-02-08"
-  birthday: "09-24"
+- id: mito-tsukino
+  slug: mito-tsukino
+  nameJa: 月ノ美兎
+  nameEn: Mito Tsukino
+  aliases:
+    - 委員長
+    - みとちゃん
+    - Mito
+  branch: JP
+  status: active
+  debutDate: 2018-02-08
+  birthday: 09-24
   colorHex: "#D93848"
-  oshiMark: "🐰"
-  youtubeChannelId: "UCD-miitqNY3nyukJ4Fnf4_A"
-  xHandle: "MitoTsukino"
-  waveId: "jp-1st"
-  unitIds: ["jk-gumi"]
-  summaryJa: "にじさんじ1期生。独自の企画力とサブカル知識で箱の文化を切り拓いてきた委員長。"
-  summaryEn: "1st wave pioneer known for creative projects and deep subculture curation."
-
-- id: "kaede-higuchi"
-  slug: "kaede-higuchi"
-  nameJa: "樋口楓"
-  nameEn: "Kaede Higuchi"
-  aliases: ["でろーん", "Deron", "Kaede"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2018-02-08"
-  birthday: "09-03"
+  oshiMark: 🐰
+  youtubeChannelId: UCD-miitqNY3nyukJ4Fnf4_A
+  xHandle: MitoTsukino
+  waveId: jp-1st
+  unitIds:
+    - jk-gumi
+  summaryJa: にじさんじ1期生。独自の企画力とサブカル知識で箱の文化を切り拓いてきた委員長。
+  summaryEn: 1st wave pioneer known for creative projects and deep subculture curation.
+  avatarUrl: https://yt3.googleusercontent.com/hxux-a8Xfr0O0_Age9LPgRfnVwsXD1SRT-zmNIyr_0ked6CWIKPKxvKzyOfH0tLKPUEPpL-MvA=s176-c-k-c0x00ffffff-no-rj
+- id: kaede-higuchi
+  slug: kaede-higuchi
+  nameJa: 樋口楓
+  nameEn: Kaede Higuchi
+  aliases:
+    - でろーん
+    - Deron
+    - Kaede
+  branch: JP
+  status: active
+  debutDate: 2018-02-08
+  birthday: 09-03
   colorHex: "#F59E0B"
-  oshiMark: "🍁"
-  youtubeChannelId: "UCsg-YqdqQ-KFF0LNk23BY4A"
-  xHandle: "HiguchiKaede"
-  waveId: "jp-1st"
-  unitIds: ["jk-gumi"]
-  summaryJa: "にじさんじ1期生。音楽活動からバラエティ、ゲーム大会までパワフルにこなす頼れる先輩。"
-  summaryEn: "Energetic 1st wave vocalist and entertainer active across music and events."
-
-- id: "rin-shizuka"
-  slug: "rin-shizuka"
-  nameJa: "静凛"
-  nameEn: "Rin Shizuka"
-  aliases: ["しずりん", "凛先輩", "Rin"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2018-02-08"
-  birthday: "04-24"
+  oshiMark: 🍁
+  youtubeChannelId: UCsg-YqdqQ-KFF0LNk23BY4A
+  xHandle: HiguchiKaede
+  waveId: jp-1st
+  unitIds:
+    - jk-gumi
+  summaryJa: にじさんじ1期生。音楽活動からバラエティ、ゲーム大会までパワフルにこなす頼れる先輩。
+  summaryEn: Energetic 1st wave vocalist and entertainer active across music and events.
+  avatarUrl: https://yt3.googleusercontent.com/8IvNB1yT48uO5JrmJ5aKP5DO3oAydtZ2PSyFq7Z-HLpgkAUvsf9O552DbSfkgD_q0CbHvMjeSA=s176-c-k-c0x00ffffff-no-rj
+- id: rin-shizuka
+  slug: rin-shizuka
+  nameJa: 静凛
+  nameEn: Rin Shizuka
+  aliases:
+    - しずりん
+    - 凛先輩
+    - Rin
+  branch: JP
+  status: active
+  debutDate: 2018-02-08
+  birthday: 04-24
   colorHex: "#7C3AED"
-  oshiMark: "💜"
-  youtubeChannelId: "UC6oDys1BGgBsIC3WhG1BovQ"
-  xHandle: "Shizurin23"
-  waveId: "jp-1st"
-  unitIds: ["jk-gumi"]
-  summaryJa: "にじさんじ1期生。落ち着いた声と長時間のゲーム配信で愛されるJK組の一人。"
-  summaryEn: "Calm-voiced 1st wave gamer known for cozy marathon streams."
-
-- id: "kuzuha"
-  slug: "kuzuha"
-  nameJa: "葛葉"
-  nameEn: "Kuzuha"
-  aliases: ["くずは", "サーニャ", "Kuzuha"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2018-03-08"
-  birthday: "11-10"
+  oshiMark: 💜
+  youtubeChannelId: UC6oDys1BGgBsIC3WhG1BovQ
+  xHandle: Shizurin23
+  waveId: jp-1st
+  unitIds:
+    - jk-gumi
+  summaryJa: にじさんじ1期生。落ち着いた声と長時間のゲーム配信で愛されるJK組の一人。
+  summaryEn: Calm-voiced 1st wave gamer known for cozy marathon streams.
+  avatarUrl: https://yt3.googleusercontent.com/TttoT1GkmoY21ZIkJRUs0-1r1BWL_y9J7KjCIFqSxydtG8YlFeltU0KyCHC6bYhsnNOoeho7gw=s176-c-k-c0x00ffffff-no-rj
+- id: kuzuha
+  slug: kuzuha
+  nameJa: 葛葉
+  nameEn: Kuzuha
+  aliases:
+    - くずは
+    - サーニャ
+    - Kuzuha
+  branch: JP
+  status: active
+  debutDate: 2018-03-08
+  birthday: 11-10
   colorHex: "#6366F1"
-  oshiMark: "🎲"
-  youtubeChannelId: "UCSFCh5NL4qXrAy9u-u2lX3g"
-  xHandle: "Vamp_Kuzu"
-  waveId: "gamers"
-  unitIds: ["chronoir", "dokuzuhonsha"]
-  summaryJa: "元ゲーマーズの吸血鬼。FPSから大型企画、音楽まで圧倒的な熱量で牽引する。"
-  summaryEn: "Former Gamers vampire leading major tournaments, FPS collabs, and ChroNoiR."
-
-- id: "kanae"
-  slug: "kanae"
-  nameJa: "叶"
-  nameEn: "Kanae"
-  aliases: ["かなえ", "かなかな", "Kanae"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2018-05-02"
-  birthday: "07-07"
+  oshiMark: 🎲
+  youtubeChannelId: UCSFCh5NL4qXrAy9u-u2lX3g
+  xHandle: Vamp_Kuzu
+  waveId: gamers
+  unitIds:
+    - chronoir
+    - dokuzuhonsha
+  summaryJa: 元ゲーマーズの吸血鬼。FPSから大型企画、音楽まで圧倒的な熱量で牽引する。
+  summaryEn: Former Gamers vampire leading major tournaments, FPS collabs, and ChroNoiR.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kOiA-_aFW-Qz7jxl0wCPDRAKIYL7wDIgs9-iKo7NjztcA=s176-c-k-c0x00ffffff-no-rj
+- id: kanae
+  slug: kanae
+  nameJa: 叶
+  nameEn: Kanae
+  aliases:
+    - かなえ
+    - かなかな
+    - Kanae
+  branch: JP
+  status: active
+  debutDate: 2018-05-02
+  birthday: 07-07
   colorHex: "#38BDF8"
-  oshiMark: "🔫"
-  youtubeChannelId: "UCspv01oxUFf_MTSipURRhkA"
-  xHandle: "Kanae_2434"
-  waveId: "gamers"
-  unitIds: ["chronoir"]
-  summaryJa: "元ゲーマーズ。幅広い交友関係と企画運営力、そして優しいトーンでJP・ENを越えて繋ぐハブ的存在。"
-  summaryEn: "Social hub connecting JP and EN livers through massive collabs and ChroNoiR."
-
-- id: "hayato-kagami"
-  slug: "hayato-kagami"
-  nameJa: "加賀美ハヤト"
-  nameEn: "Hayato Kagami"
-  aliases: ["社長", "ハヤト", "Hayato"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2019-07-03"
-  birthday: "12-02"
+  oshiMark: 🔫
+  youtubeChannelId: UCspv01oxUFf_MTSipURRhkA
+  xHandle: Kanae_2434
+  waveId: gamers
+  unitIds:
+    - chronoir
+  summaryJa: 元ゲーマーズ。幅広い交友関係と企画運営力、そして優しいトーンでJP・ENを越えて繋ぐハブ的存在。
+  summaryEn: Social hub connecting JP and EN livers through massive collabs and ChroNoiR.
+  avatarUrl: https://yt3.googleusercontent.com/jqa21VQlm5H8S7h0S7flUT18lGt30ynTZPW2JUnF-ET5Wi8idRjOn6orVhsYnvIOUIzafUYa6w=s176-c-k-c0x00ffffff-no-rj
+- id: hayato-kagami
+  slug: hayato-kagami
+  nameJa: 加賀美ハヤト
+  nameEn: Hayato Kagami
+  aliases:
+    - 社長
+    - ハヤト
+    - Hayato
+  branch: JP
+  status: active
+  debutDate: 2019-07-03
+  birthday: 12-02
   colorHex: "#94A3B8"
-  oshiMark: "🏢"
-  youtubeChannelId: "UCmovZ2th3Sqpd00F5RdeigQ"
-  xHandle: "H_KAGAMI2434"
-  waveId: "smc-gumi"
-  unitIds: ["rof-mao", "smc-gumi"]
-  summaryJa: "SMC組・ROF-MAO。玩具会社の若社長で、熱いロック歌唱とカードゲーム・大会実況が持ち味。"
-  summaryEn: "CEO of Kagami Industries; rock vocalist and core host of ROF-MAO & SMC-gumi."
-
-- id: "haru-kaida"
-  slug: "haru-kaida"
-  nameJa: "甲斐田晴"
-  nameEn: "Haru Kaida"
-  aliases: ["甲斐田", "かいだ", "Haru"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2020-04-02"
-  birthday: "10-25"
+  oshiMark: 🏢
+  youtubeChannelId: UCmovZ2th3Sqpd00F5RdeigQ
+  xHandle: H_KAGAMI2434
+  waveId: smc-gumi
+  unitIds:
+    - rof-mao
+    - smc-gumi
+  summaryJa: SMC組・ROF-MAO。玩具会社の若社長で、熱いロック歌唱とカードゲーム・大会実況が持ち味。
+  summaryEn: CEO of Kagami Industries; rock vocalist and core host of ROF-MAO & SMC-gumi.
+  avatarUrl: https://yt3.googleusercontent.com/4uQBqk-Qalhhr1k-oLOWoJyyTRDpCMw1FG1gVBY4LaEXL6UTFm5Txf8sm-mbqpLoPxddVKL80g=s176-c-k-c0x00ffffff-no-rj
+- id: haru-kaida
+  slug: haru-kaida
+  nameJa: 甲斐田晴
+  nameEn: Haru Kaida
+  aliases:
+    - 甲斐田
+    - かいだ
+    - Haru
+  branch: JP
+  status: active
+  debutDate: 2020-04-02
+  birthday: 10-25
   colorHex: "#06B6D4"
-  oshiMark: "🌞"
-  youtubeChannelId: "UCo2N7C-Z91waaR6lF3LL_jw"
-  xHandle: "Kaida_Haru"
-  waveId: "valz"
-  unitIds: ["rof-mao", "valz"]
-  summaryJa: "VΔLZ・ROF-MAO。作曲や弾き語りなどの音楽スキルと愛されキャラで人気。"
-  summaryEn: "Singer-songwriter in VΔLZ and ROF-MAO with strong musical collaborations."
-
-- id: "minato-fuwa"
-  slug: "minato-fuwa"
-  nameJa: "不破湊"
-  nameEn: "Minato Fuwa"
-  aliases: ["ふわっち", "不破っち", "Fuwa"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2019-11-28"
-  birthday: "04-18"
+  oshiMark: 🌞
+  youtubeChannelId: UCo2N7C-Z91waaR6lF3LL_jw
+  xHandle: Kaida_Haru
+  waveId: valz
+  unitIds:
+    - rof-mao
+    - valz
+  summaryJa: VΔLZ・ROF-MAO。作曲や弾き語りなどの音楽スキルと愛されキャラで人気。
+  summaryEn: Singer-songwriter in VΔLZ and ROF-MAO with strong musical collaborations.
+  avatarUrl: https://yt3.googleusercontent.com/XSW6DhbQaMcBBO8oU5p5FH55Yqp3M_wrjGTbJYVT68jlf4MjoZaISXqdeyXtEFheWiyfxPVTQw=s176-c-k-c0x00ffffff-no-rj
+- id: minato-fuwa
+  slug: minato-fuwa
+  nameJa: 不破湊
+  nameEn: Minato Fuwa
+  aliases:
+    - ふわっち
+    - 不破っち
+    - Fuwa
+  branch: JP
+  status: active
+  debutDate: 2019-11-28
+  birthday: 04-18
   colorHex: "#EC4899"
-  oshiMark: "🥂"
-  youtubeChannelId: "UC6wvdADTJ88OfIbJYIpAaDA"
-  xHandle: "Fuwa_Minato"
-  waveId: "夜王国"
-  unitIds: ["rof-mao", "meshers"]
-  summaryJa: "ROF-MAO・メッシャーズ。ホストならではのトーク力と音楽・ゲームセンスで幅広い層から支持。"
-  summaryEn: "Versatile entertainer in ROF-MAO known for humor, music, and high-level gaming."
-
-- id: "kenmochi-toya"
-  slug: "kenmochi-toya"
-  nameJa: "剣持刀也"
-  nameEn: "Toya Kenmochi"
-  aliases: ["もちさん", "刀也", "剣持", "Toya"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2018-03-06"
-  birthday: "08-22"
+  oshiMark: 🥂
+  youtubeChannelId: UC6wvdADTJ88OfIbJYIpAaDA
+  xHandle: Fuwa_Minato
+  waveId: 夜王国
+  unitIds:
+    - rof-mao
+    - meshers
+  summaryJa: ROF-MAO・メッシャーズ。ホストならではのトーク力と音楽・ゲームセンスで幅広い層から支持。
+  summaryEn: Versatile entertainer in ROF-MAO known for humor, music, and
+    high-level gaming.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_k17CVzPDI7wtJ4a74xH2zXKK7pGwbmvf_GSRMqjYsmo_U=s176-c-k-c0x00ffffff-no-rj
+- id: kenmochi-toya
+  slug: kenmochi-toya
+  nameJa: 剣持刀也
+  nameEn: Toya Kenmochi
+  aliases:
+    - もちさん
+    - 刀也
+    - 剣持
+    - Toya
+  branch: JP
+  status: active
+  debutDate: 2018-03-06
+  birthday: 08-22
   colorHex: "#8B5CF6"
-  oshiMark: "⚔"
-  youtubeChannelId: "UCv1fFr156jc65EMiLbaLImw"
-  xHandle: "rei_Toya_rei"
-  waveId: "jp-2nd"
-  unitIds: ["rof-mao"]
-  summaryJa: "2期生・ROF-MAO・咎人。鋭いツッコミと大型企画主催・ラップバトルなどで絶大な存在感。"
-  summaryEn: "2nd wave razor-sharp MC and host of ROF-MAO and Togabito."
-
-- id: "lize-helesta"
-  slug: "lize-helesta"
-  nameJa: "リゼ・ヘルエスタ"
-  nameEn: "Lize Helesta"
-  aliases: ["リゼ様", "リゼちゃん", "Lize"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2019-03-22"
-  birthday: "05-25"
+  oshiMark: ⚔
+  youtubeChannelId: UCv1fFr156jc65EMiLbaLImw
+  xHandle: rei_Toya_rei
+  waveId: jp-2nd
+  unitIds:
+    - rof-mao
+  summaryJa: 2期生・ROF-MAO・咎人。鋭いツッコミと大型企画主催・ラップバトルなどで絶大な存在感。
+  summaryEn: 2nd wave razor-sharp MC and host of ROF-MAO and Togabito.
+  avatarUrl: https://yt3.googleusercontent.com/SYp2K7WUSmClwK-zWThT1dPtSY0o0Y_CqP4dtgs8scezlXXzP0HjEo9aoLtdIyXuWFq-rk1B-g=s176-c-k-c0x00ffffff-no-rj
+- id: lize-helesta
+  slug: lize-helesta
+  nameJa: リゼ・ヘルエスタ
+  nameEn: Lize Helesta
+  aliases:
+    - リゼ様
+    - リゼちゃん
+    - Lize
+  branch: JP
+  status: active
+  debutDate: 2019-03-22
+  birthday: 05-25
   colorHex: "#0EA5E9"
-  oshiMark: "👑"
-  youtubeChannelId: "UCZ1xuCK1kNmn5RzPYIZop3w"
-  xHandle: "Lize_Helesta"
-  waveId: "sanbaka"
-  unitIds: ["sanbaka"]
-  summaryJa: "さんばかの第二皇女。丁寧で軽快なMCとRPG愛でファンに愛される。"
-  summaryEn: "Second princess of Sanbaka, admired for crisp commentary and RPG love."
-
-- id: "ange-katrina"
-  slug: "ange-katrina"
-  nameJa: "アンジュ・カトリーナ"
-  nameEn: "Ange Katrina"
-  aliases: ["アンジュ", "Ange"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2019-03-22"
-  birthday: "09-30"
+  oshiMark: 👑
+  youtubeChannelId: UCZ1xuCK1kNmn5RzPYIZop3w
+  xHandle: Lize_Helesta
+  waveId: sanbaka
+  unitIds:
+    - sanbaka
+  summaryJa: さんばかの第二皇女。丁寧で軽快なMCとRPG愛でファンに愛される。
+  summaryEn: Second princess of Sanbaka, admired for crisp commentary and RPG love.
+  avatarUrl: https://yt3.googleusercontent.com/4l4itq_UUNzlOrU1ZYvi9HtvgGooUD4ez9G_HV9dVo-igpzXjv0RqZIFEIRbFY8s9uq4CAIY=s176-c-k-c0x00ffffff-no-rj
+- id: ange-katrina
+  slug: ange-katrina
+  nameJa: アンジュ・カトリーナ
+  nameEn: Ange Katrina
+  aliases:
+    - アンジュ
+    - Ange
+  branch: JP
+  status: active
+  debutDate: 2019-03-22
+  birthday: 09-30
   colorHex: "#EF4444"
-  oshiMark: "⚖"
-  youtubeChannelId: "UCHVXbQzkl3rDfsXWo8xi2qw"
-  xHandle: "Ange_Katrina_"
-  waveId: "sanbaka"
-  unitIds: ["sanbaka"]
-  summaryJa: "さんばかの錬金術師。抜群のワードセンスとリアクションでコラボを盛り上げる。"
-  summaryEn: "Alchemist of Sanbaka with legendary wit and comedic timing."
-
-- id: "toko-inui"
-  slug: "toko-inui"
-  nameJa: "戌亥とこ"
-  nameEn: "Toko Inui"
-  aliases: ["とこちゃん", "いぬいとこ", "Toko"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2019-03-22"
-  birthday: "09-09"
+  oshiMark: ⚖
+  youtubeChannelId: UCHVXbQzkl3rDfsXWo8xi2qw
+  xHandle: Ange_Katrina_
+  waveId: sanbaka
+  unitIds:
+    - sanbaka
+  summaryJa: さんばかの錬金術師。抜群のワードセンスとリアクションでコラボを盛り上げる。
+  summaryEn: Alchemist of Sanbaka with legendary wit and comedic timing.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_liDbr1ofzknDCW8S3ChEFTci-PGATj8zCJ1pRWlomUCWo=s176-c-k-c0x00ffffff-no-rj
+- id: toko-inui
+  slug: toko-inui
+  nameJa: 戌亥とこ
+  nameEn: Toko Inui
+  aliases:
+    - とこちゃん
+    - いぬいとこ
+    - Toko
+  branch: JP
+  status: active
+  debutDate: 2019-03-22
+  birthday: 09-09
   colorHex: "#9F1239"
-  oshiMark: "🍹"
-  youtubeChannelId: "UCXRlIK3Cw_TJIQC5kSJJQMg"
-  xHandle: "inui_toko"
-  waveId: "sanbaka"
-  unitIds: ["sanbaka"]
-  summaryJa: "さんばかのケルベロス。圧倒的な歌唱力と関西弁の親しみやすいトークが魅力。"
-  summaryEn: "Cerberus of Sanbaka celebrated for powerhouse vocals and warm Kansai banter."
-
-- id: "sara-hoshikawa"
-  slug: "sara-hoshikawa"
-  nameJa: "星川サラ"
-  nameEn: "Sara Hoshikawa"
-  aliases: ["星川", "サラちゃん", "Sara"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2019-10-17"
-  birthday: "08-07"
+  oshiMark: 🍹
+  youtubeChannelId: UCXRlIK3Cw_TJIQC5kSJJQMg
+  xHandle: inui_toko
+  waveId: sanbaka
+  unitIds:
+    - sanbaka
+  summaryJa: さんばかのケルベロス。圧倒的な歌唱力と関西弁の親しみやすいトークが魅力。
+  summaryEn: Cerberus of Sanbaka celebrated for powerhouse vocals and warm Kansai banter.
+  avatarUrl: https://yt3.googleusercontent.com/mAVvYycYugOwsRena2BMCbGTYN7Saf3gv5Q9t38eqv_abA7djd-0WEPfRlqrzl8T4QWduoWtgA=s176-c-k-c0x00ffffff-no-rj
+- id: sara-hoshikawa
+  slug: sara-hoshikawa
+  nameJa: 星川サラ
+  nameEn: Sara Hoshikawa
+  aliases:
+    - 星川
+    - サラちゃん
+    - Sara
+  branch: JP
+  status: active
+  debutDate: 2019-10-17
+  birthday: 08-07
   colorHex: "#FACC15"
-  oshiMark: "🌟"
-  youtubeChannelId: "UC9V3Y3_uzU5e-usObb6IE1w"
-  xHandle: "Sara_Hoshikawa"
-  waveId: "fumi-yamagami-sara"
+  oshiMark: 🌟
+  youtubeChannelId: UC9V3Y3_uzU5e-usObb6IE1w
+  xHandle: Sara_Hoshikawa
+  waveId: fumi-yamagami-sara
   unitIds: []
-  summaryJa: "明るいエネルギーと人懐っこさでJP・EN問わず多くのコラボを生み出すムードメーカー。"
-  summaryEn: "Bright mood-maker sparking energetic JP and cross-branch collaborations."
-
-- id: "kizuku-yashiro"
-  slug: "kizuku-yashiro"
-  nameJa: "社築"
-  nameEn: "Kizuku Yashiro"
-  aliases: ["社さん", "やしろ", "Yashiro"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2018-06-05"
-  birthday: "11-23"
+  summaryJa: 明るいエネルギーと人懐っこさでJP・EN問わず多くのコラボを生み出すムードメーカー。
+  summaryEn: Bright mood-maker sparking energetic JP and cross-branch collaborations.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_mWoZ_onsr56ZbnQQ21cnkYPfKTMJNHN3UOc1lmr44mTuc=s176-c-k-c0x00ffffff-no-rj
+- id: kizuku-yashiro
+  slug: kizuku-yashiro
+  nameJa: 社築
+  nameEn: Kizuku Yashiro
+  aliases:
+    - 社さん
+    - やしろ
+    - Yashiro
+  branch: JP
+  status: active
+  debutDate: 2018-06-05
+  birthday: 11-23
   colorHex: "#10B981"
-  oshiMark: "🖥"
-  youtubeChannelId: "UCKMYISTJAQ8xTplUPHiABlA"
-  xHandle: "846kizuQ"
-  waveId: "seeds-1st"
-  unitIds: ["dokuzuhonsha"]
-  summaryJa: "元SEのIT企業社員。音ゲー・TCG・大会監督までこなす知識と包容力の塊。"
-  summaryEn: "Rhythm-game master, tournament coach, and trusted member of Dokuzuhonsha."
-
-- id: "salome-hyakumantenbara"
-  slug: "salome-hyakumantenbara"
-  nameJa: "壱百満天原サロメ"
-  nameEn: "Salome Hyakumantenbara"
-  aliases: ["サロメ嬢", "サロメ", "Salome"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2022-05-24"
-  birthday: "01-01"
+  oshiMark: 🖥
+  youtubeChannelId: UCKMYISTJAQ8xTplUPHiABlA
+  xHandle: 846kizuQ
+  waveId: seeds-1st
+  unitIds:
+    - dokuzuhonsha
+  summaryJa: 元SEのIT企業社員。音ゲー・TCG・大会監督までこなす知識と包容力の塊。
+  summaryEn: Rhythm-game master, tournament coach, and trusted member of Dokuzuhonsha.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_npLeRrjNdn1QODGfIxd-DvqZMep4zCzRcxf332kKsIwaI=s176-c-k-c0x00ffffff-no-rj
+- id: salome-hyakumantenbara
+  slug: salome-hyakumantenbara
+  nameJa: 壱百満天原サロメ
+  nameEn: Salome Hyakumantenbara
+  aliases:
+    - サロメ嬢
+    - サロメ
+    - Salome
+  branch: JP
+  status: active
+  debutDate: 2022-05-24
+  birthday: 01-01
   colorHex: "#A855F7"
-  oshiMark: "💯"
-  youtubeChannelId: "UCgIfLpQvelloDi8I0Ycbwpg"
-  xHandle: "1000000lome"
+  oshiMark: 💯
+  youtubeChannelId: UCgIfLpQvelloDi8I0Ycbwpg
+  xHandle: 1000000lome
   unitIds: []
-  summaryJa: "一般女性として鮮烈なデビューを飾ったお嬢様系ライバー。独特の世界観で人気。"
-  summaryEn: "Sensational solo-debut ojou-sama capturing fans with theatrical charm."
-
-- id: "himawari-honma"
-  slug: "himawari-honma"
-  nameJa: "本間ひまわり"
-  nameEn: "Himawari Honma"
-  aliases: ["ひまちゃん", "ほんひま", "Himawari"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2018-07-06"
-  birthday: "08-10"
+  summaryJa: 一般女性として鮮烈なデビューを飾ったお嬢様系ライバー。独特の世界観で人気。
+  summaryEn: Sensational solo-debut ojou-sama capturing fans with theatrical charm.
+  avatarUrl: https://yt3.googleusercontent.com/NyYcHZHhIn7uOI6F3ej5GSp2C2pTGVZCvAP9PMTcJ21Mv9oCnX57luY33HQhtWvwjp9bWSicyQ=s176-c-k-c0x00ffffff-no-rj
+- id: himawari-honma
+  slug: himawari-honma
+  nameJa: 本間ひまわり
+  nameEn: Himawari Honma
+  aliases:
+    - ひまちゃん
+    - ほんひま
+    - Himawari
+  branch: JP
+  status: active
+  debutDate: 2018-07-06
+  birthday: 08-10
   colorHex: "#FDE047"
-  oshiMark: "🌻"
-  youtubeChannelId: "UC0g1AE0DOjBYnLHKgoRWN1w"
-  xHandle: "honmahimawari"
-  waveId: "gamers"
-  unitIds: ["dokuzuhonsha"]
-  summaryJa: "元ゲーマーズ。太陽のような明るさと直感プレイで多くの先輩後輩と繋がる。"
-  summaryEn: "Sunny former Gamers member beloved in Dokuzuhonsha and big server events."
-
-- id: "mayuzumi-kai"
-  slug: "mayuzumi-kai"
-  nameJa: "黛灰"
-  nameEn: "Kai Mayuzumi"
-  aliases: ["まゆゆ", "黛", "Mayuzumi"]
-  branch: "JP"
-  status: "graduated"
-  debutDate: "2019-07-24"
-  graduatedDate: "2022-07-28"
-  birthday: "09-28"
+  oshiMark: 🌻
+  youtubeChannelId: UC0g1AE0DOjBYnLHKgoRWN1w
+  xHandle: honmahimawari
+  waveId: gamers
+  unitIds:
+    - dokuzuhonsha
+  summaryJa: 元ゲーマーズ。太陽のような明るさと直感プレイで多くの先輩後輩と繋がる。
+  summaryEn: Sunny former Gamers member beloved in Dokuzuhonsha and big server events.
+  avatarUrl: https://yt3.googleusercontent.com/a
+- id: mayuzumi-kai
+  slug: mayuzumi-kai
+  nameJa: 黛灰
+  nameEn: Kai Mayuzumi
+  aliases:
+    - まゆゆ
+    - 黛
+    - Mayuzumi
+  branch: JP
+  status: graduated
+  debutDate: 2019-07-24
+  graduatedDate: 2022-07-28
+  birthday: 09-28
   colorHex: "#475569"
-  oshiMark: "💻"
-  youtubeChannelId: "UCb5JxV6vKlYVknoJB8TnyYg"
-  waveId: "blues"
-  unitIds: ["meshers"]
-  summaryJa: "元ぶるーず・メッシャーズ。独自の物語展開と鋭いゲーム分析で今なお愛される卒業ライバー。"
-  summaryEn: "Graduated Blues & Meshers hacker cherished for unforgettable storytelling."
-
-- id: "hana-macchia"
-  slug: "hana-macchia"
-  nameJa: "ハナ・マキア"
-  nameEn: "Hana Macchia"
-  aliases: ["ハナちゃん", "Hana"]
-  branch: "ex-ID"
-  status: "active"
-  debutDate: "2019-09-15"
-  birthday: "01-19"
+  oshiMark: 💻
+  youtubeChannelId: UCb5JxV6vKlYVknoJB8TnyYg
+  waveId: blues
+  unitIds:
+    - meshers
+  summaryJa: 元ぶるーず・メッシャーズ。独自の物語展開と鋭いゲーム分析で今なお愛される卒業ライバー。
+  summaryEn: Graduated Blues & Meshers hacker cherished for unforgettable storytelling.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lT54fhCevB7QTvjLsnrvJjGx1PWNsxVa0O6kyzzhV04g=s176-c-k-c0x00ffffff-no-rj
+- id: hana-macchia
+  slug: hana-macchia
+  nameJa: ハナ・マキア
+  nameEn: Hana Macchia
+  aliases:
+    - ハナちゃん
+    - Hana
+  branch: ex-ID
+  status: active
+  debutDate: 2019-09-15
+  birthday: 01-19
   colorHex: "#FB7185"
-  oshiMark: "🌺"
-  youtubeChannelId: "UCbLgcjfsUaCUgJh9SVit8kw"
-  xHandle: "Hana_Macchia"
+  oshiMark: 🌺
+  youtubeChannelId: UCbLgcjfsUaCUgJh9SVit8kw
+  xHandle: Hana_Macchia
   unitIds: []
-  summaryJa: "元NIJISANJI ID出身。英語・インドネシア語・日本語でJPとENの架け橋になる存在。"
-  summaryEn: "Former ID liver bridging JP, ID, and EN communities with effortless warmth."
-
-- id: "saku-sasaki"
-  slug: "saku-sasaki"
-  nameJa: "笹木咲"
-  nameEn: "Saku Sasaki"
-  aliases: ["笹木", "ささく", "Sasaki"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2018-07-06"
-  birthday: "11-11"
+  summaryJa: 元NIJISANJI ID出身。英語・インドネシア語・日本語でJPとENの架け橋になる存在。
+  summaryEn: Former ID liver bridging JP, ID, and EN communities with effortless warmth.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kjeyCmIdOjQtjwdUoqqcfQLWq0_aM1Dc4qyvaiqgBCPg=s176-c-k-c0x00ffffff-no-rj
+- id: saku-sasaki
+  slug: saku-sasaki
+  nameJa: 笹木咲
+  nameEn: Saku Sasaki
+  aliases:
+    - 笹木
+    - ささく
+    - Sasaki
+  branch: JP
+  status: active
+  debutDate: 2018-07-06
+  birthday: 11-11
   colorHex: "#F472B6"
-  oshiMark: "🎋"
-  youtubeChannelId: "UCoztvTULBYd3WmStqYeoHcA"
-  xHandle: "saku_sasaki"
-  waveId: "gamers"
-  unitIds: ["sakuyui"]
-  summaryJa: "元ゲーマーズのパンダ大好き女子高生。さくゆい・にじ甲・マリカなど幅広い名企画の主役。"
-  summaryEn: "Former Gamers favorite famous for Sakuyui and legendary tournament moments."
-
-- id: "yuika-shiina"
-  slug: "yuika-shiina"
-  nameJa: "椎名唯華"
-  nameEn: "Yuika Shiina"
-  aliases: ["しいしい", "椎名", "Shiina"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2018-07-30"
-  birthday: "04-17"
+  oshiMark: 🎋
+  youtubeChannelId: UCoztvTULBYd3WmStqYeoHcA
+  xHandle: saku_sasaki
+  waveId: gamers
+  unitIds:
+    - sakuyui
+  summaryJa: 元ゲーマーズのパンダ大好き女子高生。さくゆい・にじ甲・マリカなど幅広い名企画の主役。
+  summaryEn: Former Gamers favorite famous for Sakuyui and legendary tournament moments.
+  avatarUrl: https://yt3.googleusercontent.com/lGjrbB1xxZO6b8T7fqVzYJ5PZueT4pGemitpRzuK-q3afjmS_7lDnVGXpV00UK3hyUIqywkcCg=s176-c-k-c0x00ffffff-no-rj
+- id: yuika-shiina
+  slug: yuika-shiina
+  nameJa: 椎名唯華
+  nameEn: Yuika Shiina
+  aliases:
+    - しいしい
+    - 椎名
+    - Shiina
+  branch: JP
+  status: active
+  debutDate: 2018-07-30
+  birthday: 04-17
   colorHex: "#FBCFE8"
-  oshiMark: "👻"
-  youtubeChannelId: "UC_4tXjqecqox5Uc05ncxpxg"
-  xHandle: "yuika_siina"
-  waveId: "gamers"
-  unitIds: ["sakuyui"]
-  summaryJa: "元ゲーマーズの霊能力者。さくゆい・にじさんじ甲子園など愛されキャラと強運で人気。"
-  summaryEn: "Psychic former Gamers liver loved for Sakuyui antics and baseball legends."
-
-- id: "ibrahim"
-  slug: "ibrahim"
-  nameJa: "イブラヒム"
-  nameEn: "Ibrahim"
-  aliases: ["イブ", "いぶらひむ", "Ibra"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2020-01-30"
-  birthday: "07-25"
+  oshiMark: 👻
+  youtubeChannelId: UC_4tXjqecqox5Uc05ncxpxg
+  xHandle: yuika_siina
+  waveId: gamers
+  unitIds:
+    - sakuyui
+  summaryJa: 元ゲーマーズの霊能力者。さくゆい・にじさんじ甲子園など愛されキャラと強運で人気。
+  summaryEn: Psychic former Gamers liver loved for Sakuyui antics and baseball legends.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lSKtnq1fRJH-om5Pbg4ob1avtD83-LWmF5RdFSucDVy1Q=s176-c-k-c0x00ffffff-no-rj
+- id: ibrahim
+  slug: ibrahim
+  nameJa: イブラヒム
+  nameEn: Ibrahim
+  aliases:
+    - イブ
+    - いぶらひむ
+    - Ibra
+  branch: JP
+  status: active
+  debutDate: 2020-01-30
+  birthday: 07-25
   colorHex: "#64748B"
-  oshiMark: "💧"
-  youtubeChannelId: "UCmZ1Rbthn-6Jm_qOGjYsh5A"
-  xHandle: "honmono_ibrahim"
+  oshiMark: 💧
+  youtubeChannelId: UCmZ1Rbthn-6Jm_qOGjYsh5A
+  xHandle: honmono_ibrahim
   unitIds: []
-  summaryJa: "元石油王。大型サーバー企画や大会の常連で、絶妙な距離感とトークで多くの絡みを生む。"
-  summaryEn: "Ex-oil magnate bringing calm wit to major server events and tournaments."
-
-- id: "lauren-iroas"
-  slug: "lauren-iroas"
-  nameJa: "ローレン・イロアス"
-  nameEn: "Lauren Iroas"
-  aliases: ["ローレン", "ロレ", "Lauren"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2021-07-19"
-  birthday: "09-06"
+  summaryJa: 元石油王。大型サーバー企画や大会の常連で、絶妙な距離感とトークで多くの絡みを生む。
+  summaryEn: Ex-oil magnate bringing calm wit to major server events and tournaments.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_mC1q8AaP5W2ghB1jLd0q0y3T8TUxvpIyE3vFmOtuF-1E4=s176-c-k-c0x00ffffff-no-rj
+- id: lauren-iroas
+  slug: lauren-iroas
+  nameJa: ローレン・イロアス
+  nameEn: Lauren Iroas
+  aliases:
+    - ローレン
+    - ロレ
+    - Lauren
+  branch: JP
+  status: active
+  debutDate: 2021-07-19
+  birthday: 09-06
   colorHex: "#DC2626"
-  oshiMark: "🗝"
-  youtubeChannelId: "UCgmFrRcyH7d1zR9sIVQhFow"
-  xHandle: "Lauren_iroas"
+  oshiMark: 🗝
+  youtubeChannelId: UCgmFrRcyH7d1zR9sIVQhFow
+  xHandle: Lauren_iroas
   unitIds: []
-  summaryJa: "エデン組の警備部隊。圧倒的FPSスキルと熱いリアクション、音楽面でも存在感抜群。"
-  summaryEn: "Eden-gumi FPS powerhouse known for passionate reactions and standout vocals."
-
-- id: "fuyuki-hakase"
-  slug: "fuyuki-hakase"
-  nameJa: "葉加瀬冬雪"
-  nameEn: "Fuyuki Hakase"
-  aliases: ["はかちぇ", "葉加瀬", "Hakase"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2019-07-03"
-  birthday: "02-19"
+  summaryJa: エデン組の警備部隊。圧倒的FPSスキルと熱いリアクション、音楽面でも存在感抜群。
+  summaryEn: Eden-gumi FPS powerhouse known for passionate reactions and standout vocals.
+  avatarUrl: https://yt3.googleusercontent.com/Qquqkmt5fFj3F-dtO2J9uR7IykqlfU00Ujv0vVm5qkQdpoupnuS14FIAJP4Zkxf46SyLPJic=s176-c-k-c0x00ffffff-no-rj
+- id: fuyuki-hakase
+  slug: fuyuki-hakase
+  nameJa: 葉加瀬冬雪
+  nameEn: Fuyuki Hakase
+  aliases:
+    - はかちぇ
+    - 葉加瀬
+    - Hakase
+  branch: JP
+  status: active
+  debutDate: 2019-07-03
+  birthday: 02-19
   colorHex: "#38BDF8"
-  oshiMark: "⚗"
-  youtubeChannelId: "UCGYAYLDE7TZiiC8U6teciDQ"
-  xHandle: "Hakase_Fuyuki"
-  waveId: "smc-gumi"
-  unitIds: ["smc-gumi"]
-  summaryJa: "SMC組の科学者。明るいリアクションと実験企画、同期の信頼感で愛される。"
-  summaryEn: "Scientist of SMC-gumi loved for bubbly energy and fun chemistry with syncs."
-
-- id: "rena-yorumi"
-  slug: "rena-yorumi"
-  nameJa: "夜見れな"
-  nameEn: "Rena Yorumi"
-  aliases: ["夜見", "よるみ", "Yorumi"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2019-07-03"
-  birthday: "02-27"
+  oshiMark: ⚗
+  youtubeChannelId: UCGYAYLDE7TZiiC8U6teciDQ
+  xHandle: Hakase_Fuyuki
+  waveId: smc-gumi
+  unitIds:
+    - smc-gumi
+  summaryJa: SMC組の科学者。明るいリアクションと実験企画、同期の信頼感で愛される。
+  summaryEn: Scientist of SMC-gumi loved for bubbly energy and fun chemistry with syncs.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_mBtaZj_2mhvSw3m8It2vul3zxBDhTNe31PkSPU8UNWWA=s176-c-k-c0x00ffffff-no-rj
+- id: rena-yorumi
+  slug: rena-yorumi
+  nameJa: 夜見れな
+  nameEn: Rena Yorumi
+  aliases:
+    - 夜見
+    - よるみ
+    - Yorumi
+  branch: JP
+  status: active
+  debutDate: 2019-07-03
+  birthday: 02-27
   colorHex: "#EC4899"
-  oshiMark: "🎩"
-  youtubeChannelId: "UCL34fAoFim9oHLbVzMKFavQ"
-  xHandle: "rena_yorumi"
-  waveId: "smc-gumi"
-  unitIds: ["smc-gumi"]
-  summaryJa: "SMC組のマジシャン。マイクラ・にじ甲から雑談まで器用にこなす癒やしと鋭さ。"
-  summaryEn: "Magician of SMC-gumi shining in Minecraft, baseball drafts, and cozy chats."
-
-- id: "tojiro-genzuki"
-  slug: "tojiro-genzuki"
-  nameJa: "弦月藤士郎"
-  nameEn: "Tojiro Genzuki"
-  aliases: ["弦月", "げんづき", "Genzuki"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2020-04-02"
-  birthday: "07-30"
+  oshiMark: 🎩
+  youtubeChannelId: UCL34fAoFim9oHLbVzMKFavQ
+  xHandle: rena_yorumi
+  waveId: smc-gumi
+  unitIds:
+    - smc-gumi
+  summaryJa: SMC組のマジシャン。マイクラ・にじ甲から雑談まで器用にこなす癒やしと鋭さ。
+  summaryEn: Magician of SMC-gumi shining in Minecraft, baseball drafts, and cozy chats.
+  avatarUrl: https://yt3.googleusercontent.com/87cGpoLYzGJJWveiEfqBOX99uLoceI5H2aYIPrjSo5BAcgM7w4rAT4pCFni0_ZiU9ShvyVmAoQ=s176-c-k-c0x00ffffff-no-rj
+- id: tojiro-genzuki
+  slug: tojiro-genzuki
+  nameJa: 弦月藤士郎
+  nameEn: Tojiro Genzuki
+  aliases:
+    - 弦月
+    - げんづき
+    - Genzuki
+  branch: JP
+  status: active
+  debutDate: 2020-04-02
+  birthday: 07-30
   colorHex: "#3B82F6"
-  oshiMark: "🎻"
-  youtubeChannelId: "UCGw7lrT-rVZCWHfdG9Frcgg"
-  xHandle: "1O46V"
-  waveId: "valz"
-  unitIds: ["valz"]
-  summaryJa: "VΔLZ所属の役人。高い作曲・演奏スキルと独特なトークでファンを魅了する。"
-  summaryEn: "Talented composer and multi-instrumentalist of VΔLZ."
-
-- id: "kei-nagao"
-  slug: "kei-nagao"
-  nameJa: "長尾景"
-  nameEn: "Kei Nagao"
-  aliases: ["長尾", "ながお", "Nagao"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2020-04-02"
-  birthday: "07-24"
+  oshiMark: 🎻
+  youtubeChannelId: UCGw7lrT-rVZCWHfdG9Frcgg
+  xHandle: 1O46V
+  waveId: valz
+  unitIds:
+    - valz
+  summaryJa: VΔLZ所属の役人。高い作曲・演奏スキルと独特なトークでファンを魅了する。
+  summaryEn: Talented composer and multi-instrumentalist of VΔLZ.
+  avatarUrl: https://yt3.googleusercontent.com/h2j_eoHZYMsRr6LetuyZMDXJVnXRKMCCM4gxApJF0g0TjZbjLSCz5pnh-1DCZVRpAiKfyREa=s176-c-k-c0x00ffffff-no-rj
+- id: kei-nagao
+  slug: kei-nagao
+  nameJa: 長尾景
+  nameEn: Kei Nagao
+  aliases:
+    - 長尾
+    - ながお
+    - Nagao
+  branch: JP
+  status: active
+  debutDate: 2020-04-02
+  birthday: 07-24
   colorHex: "#6366F1"
-  oshiMark: "☯"
-  youtubeChannelId: "UCXW4MqCQn-jCaxlX-nn-BYg"
-  xHandle: "kei_nagao2434"
-  waveId: "valz"
-  unitIds: ["valz"]
-  summaryJa: "VΔLZ所属の祓魔師。行動力とエンタメ精神にあふれ、国際コラボにも積極的。"
-  summaryEn: "Exorcist of VΔLZ energizing JP and cross-branch collaborations alike."
-
-- id: "kanato-fura"
-  slug: "kanato-fura"
-  nameJa: "風楽奏斗"
-  nameEn: "Kanato Fura"
-  aliases: ["奏斗", "かなと", "Kanato"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2022-07-13"
-  birthday: "03-25"
+  oshiMark: ☯
+  youtubeChannelId: UCXW4MqCQn-jCaxlX-nn-BYg
+  xHandle: kei_nagao2434
+  waveId: valz
+  unitIds:
+    - valz
+  summaryJa: VΔLZ所属の祓魔師。行動力とエンタメ精神にあふれ、国際コラボにも積極的。
+  summaryEn: Exorcist of VΔLZ energizing JP and cross-branch collaborations alike.
+  avatarUrl: https://yt3.googleusercontent.com/0lwMTVyM03cDQvQmIe1JQXUE_YSnhsTMG2Q07Hksq9FCuvefNBj-y3yxGUXe_36GDSj2LiFOia8=s176-c-k-c0x00ffffff-no-rj
+- id: kanato-fura
+  slug: kanato-fura
+  nameJa: 風楽奏斗
+  nameEn: Kanato Fura
+  aliases:
+    - 奏斗
+    - かなと
+    - Kanato
+  branch: JP
+  status: active
+  debutDate: 2022-07-13
+  birthday: 03-25
   colorHex: "#F59E0B"
-  oshiMark: "🍝"
-  youtubeChannelId: "UCC7rRD6P7RQcx0hKv9RQP4w"
-  xHandle: "KNTFR2434"
-  waveId: "voltaction"
-  unitIds: ["voltaction"]
-  summaryJa: "VOLTACTIONのリーダー格。明るく面倒見の良いトークと歌唱・ダンスで牽引。"
-  summaryEn: "Charismatic VOLTACTION member leading music, dance, and gaming collabs."
-
-- id: "hibari-watarai"
-  slug: "hibari-watarai"
-  nameJa: "渡会雲雀"
-  nameEn: "Hibari Watarai"
-  aliases: ["雲雀", "ひば", "Hibari"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2022-07-13"
-  birthday: "09-23"
+  oshiMark: 🍝
+  youtubeChannelId: UCC7rRD6P7RQcx0hKv9RQP4w
+  xHandle: KNTFR2434
+  waveId: voltaction
+  unitIds:
+    - voltaction
+  summaryJa: VOLTACTIONのリーダー格。明るく面倒見の良いトークと歌唱・ダンスで牽引。
+  summaryEn: Charismatic VOLTACTION member leading music, dance, and gaming collabs.
+  avatarUrl: https://yt3.googleusercontent.com/oZ33Q5iMwNyfcqODF2zw65lDve4sZOK6L0Co0rPUb96qZbyVqPF5a8scUNC7-FIvChDSO1EdUNY=s176-c-k-c0x00ffffff-no-rj
+- id: hibari-watarai
+  slug: hibari-watarai
+  nameJa: 渡会雲雀
+  nameEn: Hibari Watarai
+  aliases:
+    - 雲雀
+    - ひば
+    - Hibari
+  branch: JP
+  status: active
+  debutDate: 2022-07-13
+  birthday: 09-23
   colorHex: "#E11D48"
-  oshiMark: "♦"
-  youtubeChannelId: "UC4l9gz3q65lTBFfFtW5LLeA"
-  xHandle: "watarai_hibari"
-  waveId: "voltaction"
-  unitIds: ["voltaction"]
-  summaryJa: "VOLTACTIONの圧倒的ボーカリスト。音楽・FPS・バラエティで抜群の華を放つ。"
-  summaryEn: "Powerhouse vocalist of VOLTACTION active across music and FPS events."
-
-- id: "akira-shikinagi"
-  slug: "akira-shikinagi"
-  nameJa: "四季凪アキラ"
-  nameEn: "Akira Shikinagi"
-  aliases: ["四季凪", "アキラ", "Akira"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2022-07-13"
-  birthday: "12-12"
+  oshiMark: ♦
+  youtubeChannelId: UC4l9gz3q65lTBFfFtW5LLeA
+  xHandle: watarai_hibari
+  waveId: voltaction
+  unitIds:
+    - voltaction
+  summaryJa: VOLTACTIONの圧倒的ボーカリスト。音楽・FPS・バラエティで抜群の華を放つ。
+  summaryEn: Powerhouse vocalist of VOLTACTION active across music and FPS events.
+  avatarUrl: https://yt3.googleusercontent.com/aWEFJyI7Z6HdwGNwm1GRfWv-srsmeAsROYq-hDeXa_yQlGPJ-3bhCQRWb-DtXziW65li0E4-=s176-c-k-c0x00ffffff-no-rj
+- id: akira-shikinagi
+  slug: akira-shikinagi
+  nameJa: 四季凪アキラ
+  nameEn: Akira Shikinagi
+  aliases:
+    - 四季凪
+    - アキラ
+    - Akira
+  branch: JP
+  status: active
+  debutDate: 2022-07-13
+  birthday: 12-12
   colorHex: "#0D9488"
-  oshiMark: "📄"
-  youtubeChannelId: "UCcDDxnoQcezyTUzHg5uHaKg"
-  xHandle: "Shikinagi_2434"
-  waveId: "voltaction"
-  unitIds: ["voltaction"]
-  summaryJa: "VOLTACTIONの元諜報員。キレのあるMC力と深いオタクトークで場を回す。"
-  summaryEn: "Sharp-witted MC and storyteller of VOLTACTION."
-
-- id: "seraph-dazzlegarden"
-  slug: "seraph-dazzlegarden"
-  nameJa: "セラフ・ダズルガーデン"
-  nameEn: "Seraph Dazzlegarden"
-  aliases: ["セラフ", "セラ", "Seraph"]
-  branch: "JP"
-  status: "active"
-  debutDate: "2022-07-13"
-  birthday: "05-12"
+  oshiMark: 📄
+  youtubeChannelId: UCcDDxnoQcezyTUzHg5uHaKg
+  xHandle: Shikinagi_2434
+  waveId: voltaction
+  unitIds:
+    - voltaction
+  summaryJa: VOLTACTIONの元諜報員。キレのあるMC力と深いオタクトークで場を回す。
+  summaryEn: Sharp-witted MC and storyteller of VOLTACTION.
+  avatarUrl: https://yt3.googleusercontent.com/S-CyyP5oLJSTRo-a2N-EGMuwXMQfGwl9Mf0mCFDfcOBLE3VVhslsEtfL5UKQUxwK9WvI2CY0=s176-c-k-c0x00ffffff-no-rj
+- id: seraph-dazzlegarden
+  slug: seraph-dazzlegarden
+  nameJa: セラフ・ダズルガーデン
+  nameEn: Seraph Dazzlegarden
+  aliases:
+    - セラフ
+    - セラ
+    - Seraph
+  branch: JP
+  status: active
+  debutDate: 2022-07-13
+  birthday: 05-12
   colorHex: "#991B1B"
-  oshiMark: "🦉"
-  youtubeChannelId: "UC5dJFf4m-mEcoyJRfhBljoA"
-  xHandle: "SerAph_DazZ"
-  waveId: "voltaction"
-  unitIds: ["voltaction"]
-  summaryJa: "VOLTACTIONの暗殺者。バイオリンや高難度ゲーム、透き通った歌声が魅力。"
-  summaryEn: "Violinist, vocalist, and skilled gamer of VOLTACTION."
+  oshiMark: 🦉
+  youtubeChannelId: UC5dJFf4m-mEcoyJRfhBljoA
+  xHandle: SerAph_DazZ
+  waveId: voltaction
+  unitIds:
+    - voltaction
+  summaryJa: VOLTACTIONの暗殺者。バイオリンや高難度ゲーム、透き通った歌声が魅力。
+  summaryEn: Violinist, vocalist, and skilled gamer of VOLTACTION.
+  avatarUrl: https://yt3.googleusercontent.com/WQWhoRjo3ctqsgi8JjJlnuXO_4WlnxQsoKiCdao4-119zULaqNAbV8U-Y9B2lJMH9YeNTHly=s176-c-k-c0x00ffffff-no-rj

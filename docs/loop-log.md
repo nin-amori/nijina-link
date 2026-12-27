@@ -37,9 +37,15 @@
 - **同期**: `data:sync-d1` で `+230件` を還流マージ（公開スナップショット **`204 → 434配信` / `237 → 239エッジ` / `28 → 29インサイト` / コラボ `24 → 42件`**）。
 - **UI改善**: ヘッダー検索プレースホルダー短縮（「検索...」）および `LiverDetailPage` アクションボタンの `whitespace-nowrap` 適用。
 
+### Loop 6（2026-12-27）— 公式 YouTube アイコン・サムネイル・埋め込み・出典明記
+- スキーマ（`LiverSchema` / `GraphNodeSchema`）に `avatarUrl` を追加し、新規 `scripts/sync-channel-avatars.ts` で **40/40 全ライバーの公式 YouTube チャンネルアイコン URL を取得**（画像バイナリは再保存せず公式 CDN 直参照）
+- `KnowledgeGraphCanvas` のノードを公式アイコン丸抜き表示＋カラーリング（卒業は破線リング）に刷新
+- `StreamCard` に **16:9 YouTube 公式サムネイル直参照**＋クリックでその場再生する **公式埋め込みプレイヤー (`youtube-nocookie.com`)**＋`出典: YouTube` 表記を追加
+- `Header` / `HomePage` / `GraphPage` / `LiverDetailPage` / `PairDetailPage` に `LiverAvatar` を適用し、プロフィールに出典リンク・`Footer` に権利帰属および削除要請対応の明記を補強
+
 ---
 
-## 次回改善候補キュー（Loop 6 以降）
+## 次回改善候補キュー（Loop 7 以降）
 
 - [x] **UI小改善**: ヘッダー検索欄プレースホルダーを「検索...」等に短縮し、狭い画面での見切れを解消
 - [x] **UI小改善**: ライバー詳細ページ（`LiverDetailPage.tsx`）の「マイ推しに登録」「この人の情報を提供」ボタンに `whitespace-nowrap` を付与

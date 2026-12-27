@@ -5,6 +5,7 @@ import { useState } from "react";
 import { displayName, type Lang } from "../lib/api";
 import { StreamCard } from "../components/StreamCard";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
+import { LiverAvatar } from "../components/LiverAvatar";
 
 interface HomePageProps {
   snapshot: GraphSnapshot;
@@ -272,10 +273,16 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             <button
               key={liver.id}
               onClick={() => onNavigate(`/livers/${liver.slug}`)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-indigo-300 hover:bg-indigo-50"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 py-1 pl-1 pr-3 text-xs font-semibold text-slate-800 transition hover:border-indigo-300 hover:bg-indigo-50"
             >
-              <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: liver.colorHex }} />
-              <span>{liver.oshiMark}</span>
+              <LiverAvatar
+                name={displayName(liver, lang)}
+                avatarUrl={liver.avatarUrl}
+                colorHex={liver.colorHex}
+                oshiMark={liver.oshiMark}
+                size="sm"
+                graduated={liver.status === "graduated"}
+              />
               <span>{displayName(liver, lang)}</span>
               {liver.branch !== "JP" && (
                 <span className="rounded bg-amber-100 px-1 text-[9px] font-bold text-amber-800">

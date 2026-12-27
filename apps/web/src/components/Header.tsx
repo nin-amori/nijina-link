@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Calendar, Globe, Heart, Home, Network, Plus, Search, Users } from "lucide-react";
 import type { Liver } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
+import { LiverAvatar } from "./LiverAvatar";
 
 interface HeaderProps {
   currentPath: string;
@@ -142,12 +143,16 @@ export function Header({
                       }}
                       className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition hover:bg-indigo-50"
                     >
-                      <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: liver.colorHex }}
+                      <LiverAvatar
+                        name={displayName(liver, lang)}
+                        avatarUrl={liver.avatarUrl}
+                        colorHex={liver.colorHex}
+                        oshiMark={liver.oshiMark}
+                        size="sm"
+                        graduated={liver.status === "graduated"}
                       />
                       <span className="font-bold text-slate-900">
-                        {liver.oshiMark} {displayName(liver, lang)}
+                        {displayName(liver, lang)}
                       </span>
                       <span className="ml-auto rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
                         {liver.status === "graduated" ? "卒業" : liver.branch}

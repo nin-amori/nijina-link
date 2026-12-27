@@ -3,6 +3,7 @@ import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { getPairSummary } from "@nijina/graph-engine";
 import { displayName, formatShortDate, type Lang } from "../lib/api";
 import { StreamCard } from "../components/StreamCard";
+import { LiverAvatar } from "../components/LiverAvatar";
 
 interface PairDetailPageProps {
   snapshot: GraphSnapshot;
@@ -43,12 +44,14 @@ export function PairDetailPage({
             onClick={() => onNavigate(`/livers/${liverA.slug}`)}
             className="flex flex-col items-center gap-2 transition hover:opacity-80"
           >
-            <span
-              className="flex h-16 w-16 items-center justify-center rounded-full text-3xl text-white shadow-md"
-              style={{ backgroundColor: liverA.colorHex }}
-            >
-              {liverA.oshiMark}
-            </span>
+            <LiverAvatar
+              name={displayName(liverA, lang)}
+              avatarUrl={liverA.avatarUrl}
+              colorHex={liverA.colorHex}
+              oshiMark={liverA.oshiMark}
+              size="lg"
+              graduated={liverA.status === "graduated"}
+            />
             <span className="text-base font-extrabold text-slate-900">
               {displayName(liverA, lang)}
             </span>
@@ -76,12 +79,14 @@ export function PairDetailPage({
             onClick={() => onNavigate(`/livers/${liverB.slug}`)}
             className="flex flex-col items-center gap-2 transition hover:opacity-80"
           >
-            <span
-              className="flex h-16 w-16 items-center justify-center rounded-full text-3xl text-white shadow-md"
-              style={{ backgroundColor: liverB.colorHex }}
-            >
-              {liverB.oshiMark}
-            </span>
+            <LiverAvatar
+              name={displayName(liverB, lang)}
+              avatarUrl={liverB.avatarUrl}
+              colorHex={liverB.colorHex}
+              oshiMark={liverB.oshiMark}
+              size="lg"
+              graduated={liverB.status === "graduated"}
+            />
             <span className="text-base font-extrabold text-slate-900">
               {displayName(liverB, lang)}
             </span>
@@ -130,8 +135,15 @@ export function PairDetailPage({
                 onClick={() => onNavigate(`/livers/${liver.slug}`)}
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:border-indigo-300"
               >
-                <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: liver.colorHex }} />
-                {liver.oshiMark} {displayName(liver, lang)}
+                <LiverAvatar
+                  name={displayName(liver, lang)}
+                  avatarUrl={liver.avatarUrl}
+                  colorHex={liver.colorHex}
+                  oshiMark={liver.oshiMark}
+                  size="xs"
+                  graduated={liver.status === "graduated"}
+                />
+                {displayName(liver, lang)}
               </button>
               {idx < shortestPath.length - 1 && (
                 <ArrowRight className="h-4 w-4 text-slate-400" />
@@ -155,8 +167,15 @@ export function PairDetailPage({
                 onClick={() => onNavigate(`/livers/${liver.slug}`)}
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:border-indigo-300"
               >
-                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: liver.colorHex }} />
-                {liver.oshiMark} {displayName(liver, lang)}
+                <LiverAvatar
+                  name={displayName(liver, lang)}
+                  avatarUrl={liver.avatarUrl}
+                  colorHex={liver.colorHex}
+                  oshiMark={liver.oshiMark}
+                  size="xs"
+                  graduated={liver.status === "graduated"}
+                />
+                {displayName(liver, lang)}
               </button>
             ))}
           </div>
