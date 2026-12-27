@@ -195,8 +195,8 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-sky-200 ring-1 ring-white/15">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               {lang === "ja"
-                ? "JP・EN・卒業ライバー横断ナレッジグラフ"
-                : "JP / EN / Graduated Knowledge Graph"}
+                ? "JP・EN・ex-ID・ex-KR・卒業ライバー横断ナレッジグラフ"
+                : "JP / EN / ex-ID / ex-KR / Graduated Knowledge Graph"}
             </div>
             <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
               {lang === "ja" ? (
@@ -691,7 +691,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
       <section className="rounded-3xl border border-slate-200 bg-white p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-extrabold text-slate-900">
-            {lang === "ja" ? "収録ライバー（JP / EN / ex-ID / 卒業アーカイブ）" : "Featured Livers"}
+            {lang === "ja" ? "収録ライバー（JP / EN / ex-ID / ex-KR / 卒業アーカイブ）" : "Featured Livers"}
           </h2>
           <div className="flex flex-wrap items-center gap-3">
             <a

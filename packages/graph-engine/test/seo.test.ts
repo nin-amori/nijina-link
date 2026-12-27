@@ -130,7 +130,14 @@ describe("seo & sitemap engine", () => {
     expect(home.status).toBe(200);
     expect(home.canonicalUrl).toBe("https://nijina.link/");
     expect(home.ogImage).toBe("https://nijina.link/og-image.png");
+    expect(home.description).toContain("ex-ID");
+    expect(home.description).toContain("ex-KR");
     expect(home.jsonLd.some((x) => x["@type"] === "WebSite")).toBe(true);
+
+    const graphMeta = buildPageSeoMeta(snapshot, "/graph");
+    expect(graphMeta.status).toBe(200);
+    expect(graphMeta.description).toContain("ex-ID");
+    expect(graphMeta.description).toContain("ex-KR");
 
     const liver = buildPageSeoMeta(snapshot, "/livers/hayato-kagami");
     expect(liver.status).toBe(200);
@@ -169,6 +176,8 @@ describe("seo & sitemap engine", () => {
     const stats = buildPageSeoMeta(snapshot, "/stats");
     expect(stats.status).toBe(200);
     expect(stats.title).toContain("統計・ランキング");
+    expect(stats.description).toContain("ex-ID");
+    expect(stats.description).toContain("ex-KR");
     expect(stats.canonicalUrl).toBe("https://nijina.link/stats");
     expect(stats.jsonLd.some((x) => x["@type"] === "CollectionPage")).toBe(true);
     expect(stats.jsonLd.some((x) => x["@type"] === "BreadcrumbList")).toBe(true);

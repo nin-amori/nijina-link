@@ -377,7 +377,7 @@ export function buildPageSeoMeta(
   const defaultOgImage = `${base}/og-image.png`;
 
   const defaultDesc =
-    "にじさんじの「今」と「つながり」が見える非公式ナレッジグラフ＆活動データベース（JP・EN・卒業ライバー対応）。ANYCOLOR株式会社公式とは無関係です。";
+    "にじさんじの「今」と「つながり」が見える非公式ナレッジグラフ＆活動データベース（JP・EN・ex-ID・ex-KR・卒業ライバー対応）。ANYCOLOR株式会社公式とは無関係です。";
 
   if (path === "/") {
     return {
@@ -409,7 +409,7 @@ export function buildPageSeoMeta(
 
   if (path === "/graph") {
     const title = `関係性ナレッジグラフ | ${SITE_NAME}`;
-    const description = `にじさんじJP・EN・卒業ライバー計${snapshot.stats.totalLivers}名・${snapshot.stats.totalEdges}本のコラボ・ユニット関係性を探索できる非公式ナレッジグラフ。`;
+    const description = `にじさんじJP・EN・ex-ID・ex-KR・卒業ライバー計${snapshot.stats.totalLivers}名・${snapshot.stats.totalEdges}本のコラボ・ユニット関係性を探索できる非公式ナレッジグラフ。`;
     const url = `${base}/graph`;
     return {
       status: 200,
@@ -639,7 +639,7 @@ export function buildPageSeoMeta(
 
   if (path === "/stats") {
     const title = `統計・ランキング | ${SITE_NAME}`;
-    const description = `にじさんじJP・EN・卒業ライバー計${snapshot.stats.totalLivers}名のつながり数・コラボ回数ランキング、注目コラボペア、関係性修飾カテゴリ分布、デビュー年別統計をまとめた非公式ダッシュボード。`;
+    const description = `にじさんじJP・EN・ex-ID・ex-KR・卒業ライバー計${snapshot.stats.totalLivers}名のつながり数・コラボ回数ランキング、注目コラボペア、関係性修飾カテゴリ分布、デビュー年別統計をまとめた非公式ダッシュボード。`;
     const url = `${base}/stats`;
     return {
       status: 200,

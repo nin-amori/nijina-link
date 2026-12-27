@@ -271,6 +271,17 @@
   - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の簡素化
   - D1 の Loop C 審査保留（`submissionsHold: 2`）の内容確認
 
+### Loop 39（2026-12-28）— 日次自律ループ: `ex-KR` 支部表記統一＆D1 保留キュー確認
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,031` 件・公開配信 `3,028` 件 / `8,431` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。リモート D1 確認によりメン限混入 `0` 件、Loop C 保留 `2` 件は Loop 36 で既対応（`research_status = 'verified_tier1'`）かつ `pendingLoaded: 0` であることを確認
+- **UI・SEO 表記改善（`HomePage.tsx`, `seo.ts`, `index.html`, `seo.test.ts`）**:
+  - `apps/web/src/pages/HomePage.tsx` のヒーローピルおよび「収録ライバー」見出しへ `ex-KR` を明記（`JP / EN / ex-ID / ex-KR / 卒業アーカイブ`）
+  - `packages/graph-engine/src/seo.ts`（`/`, `/graph`, `/stats` の `description`）および `apps/web/index.html` の対応支部表記を `JP・EN・ex-ID・ex-KR・卒業ライバー` へ統一し、`packages/graph-engine/test/seo.test.ts` に検証アサーションを追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 81/81 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `433.87 kB`・gzip `123.77 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐（353 箇所）の段階的簡素化
+  - `KnowledgeGraphCanvas.tsx` の `ex-ID` / `ex-KR` ノード支部バッジ色分け（現状同一色 `#fb7185`）または凡例整理
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類頻出タイトル追加（D1 同期後スナップショットから再集計）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
