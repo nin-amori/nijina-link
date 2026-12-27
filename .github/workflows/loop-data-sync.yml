@@ -18,13 +18,46 @@ jobs:
 
       - run: pnpm install --frozen-lockfile=false
 
-      - name: Sync latest public YouTube RSS feeds
+      - name: Sync latest public YouTube RSS feeds (cumulative merge)
         run: pnpm run data:sync-rss || echo "RSS sync warning; proceeding with existing dataset."
 
       - name: Build & validate fresh snapshot
         run: |
           pnpm run data:build
           pnpm run test
+
+      - name: Shrink Guard (block publish if stream count drops >10% vs live)
+        env:
+          PRODUCTION_URL: ${{ vars.PRODUCTION_URL || 'https://nijina.link' }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const snap = JSON.parse(fs.readFileSync("apps/web/public/data/snapshot.json", "utf8"));
+            const newStreams = snap.stats.totalStreams;
+            const newLivers = snap.stats.totalLivers;
+            if (newLivers < 20 || newStreams < 20) {
+              console.error(`Shrink Guard FAIL: livers=${newLivers}, streams=${newStreams}`);
+              process.exit(1);
+            }
+            (async () => {
+              try {
+                const res = await fetch(`${process.env.PRODUCTION_URL}/api/health`);
+                if (res.ok) {
+                  const health = await res.json();
+                  const liveStreams = Number(health?.stats?.totalStreams ?? 0);
+                  const minAllowed = Math.floor(liveStreams * 0.9);
+                  console.log(`Shrink Guard check: liveStreams=${liveStreams}, newStreams=${newStreams}, minAllowed=${minAllowed}`);
+                  if (liveStreams >= 20 && newStreams < minAllowed) {
+                    console.error(`Shrink Guard BLOCKED publish: new=${newStreams} < 90% of live=${liveStreams}`);
+                    process.exit(1);
+                  }
+                }
+              } catch (err) {
+                console.warn("Could not reach live /api/health; relying on absolute minimum.", err);
+              }
+              console.log("Shrink Guard PASS");
+            })();
+          '
 
       - name: Publish snapshot to R2 & atomically flip KV pointer
         env:
