@@ -33,10 +33,26 @@ jobs:
         run: |
           if [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
             cd apps/web
+            PREV_VERSION_ID=$(npx wrangler deployments list --json 2>/dev/null | node -e '
+              let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
+                try {
+                  const arr = JSON.parse(s);
+                  const latest = Array.isArray(arr) ? arr[arr.length - 1] : null;
+                  const id = latest?.versions?.[0]?.version_id ?? "";
+                  process.stdout.write(id);
+                } catch {}
+              });
+            ' || true)
             OUTPUT=$(npx wrangler versions upload --message "deploy-${{ github.sha }}")
+            echo "$OUTPUT"
             VERSION_ID=$(echo "$OUTPUT" | grep -Eo '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | tail -n1)
+            echo "Previous version: ${PREV_VERSION_ID:-none}"
             echo "Uploaded version: $VERSION_ID"
-            npx wrangler versions deploy "$VERSION_ID@10%" --yes
+            if [ -n "$PREV_VERSION_ID" ] && [ "$PREV_VERSION_ID" != "$VERSION_ID" ]; then
+              npx wrangler versions deploy "$PREV_VERSION_ID@90%" "$VERSION_ID@10%" --yes
+            else
+              npx wrangler versions deploy "$VERSION_ID@100%" --yes
+            fi
             sleep 5
             cd ../..
             pnpm run smoke
@@ -54,7 +70,7 @@ jobs:
         run: |
           if [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
             cd apps/web
-            npx wrangler rollback --yes
+            npx wrangler rollback --yes || true
           else
             echo "No Cloudflare token configured; skipping rollback."
           fi

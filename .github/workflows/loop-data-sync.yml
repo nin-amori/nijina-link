@@ -34,8 +34,9 @@ jobs:
           KV_NAMESPACE_ID: ${{ vars.KV_FLAGS_NAMESPACE_ID }}
         run: |
           if [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ] && [ -n "${R2_BUCKET:-}" ] && [ -n "${KV_NAMESPACE_ID:-}" ]; then
+            cd apps/web
             KEY="snapshots/snapshot-${{ github.sha }}.json"
-            npx wrangler r2 object put "$R2_BUCKET/$KEY" --file apps/web/public/data/snapshot.json --content-type application/json --remote
+            npx wrangler r2 object put "$R2_BUCKET/$KEY" --file public/data/snapshot.json --content-type application/json --remote
             npx wrangler kv key put --namespace-id "$KV_NAMESPACE_ID" "active_snapshot_key" "$KEY" --remote
             echo "Switched active_snapshot_key -> $KEY"
           else
