@@ -1,0 +1,343 @@
+import { useMemo, useState } from "react";
+import { ArrowRight, Filter, Focus, Globe2, Plus } from "lucide-react";
+import type { EdgeKind, GraphEdge, GraphNode, GraphSnapshot } from "@nijina/schema";
+import { findShortestPath, getOshiCircle } from "@nijina/graph-engine";
+import { displayName, type Lang } from "../lib/api";
+import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
+
+interface GraphPageProps {
+  snapshot: GraphSnapshot;
+  lang: Lang;
+  onNavigate: (path: string) => void;
+  onOpenSubmit: (targetIds?: string[]) => void;
+}
+
+export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPageProps) {
+  const [branch, setBranch] = useState<"ALL" | "JP" | "EN">("ALL");
+  const [edgeKind, setEdgeKind] = useState<"ALL" | EdgeKind>("ALL");
+  const [includeGraduated, setIncludeGraduated] = useState(true);
+  const [focusId, setFocusId] = useState<string>("");
+  const [darkTheme, setDarkTheme] = useState(true);
+  const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null);
+  const [selectedEdge, setSelectedEdge] = useState<GraphEdge | null>(null);
+
+  const [pathFrom, setPathFrom] = useState("mito-tsukino");
+  const [pathTo, setPathTo] = useState("luca-kaneshiro");
+  const [showPath, setShowPath] = useState(false);
+
+  const filtered = useMemo(() => {
+    let nodes = snapshot.nodes.filter((n) => {
+      if (!includeGraduated && n.status === "graduated") return false;
+      if (branch === "JP" && n.branch !== "JP") return false;
+      if (branch === "EN" && n.branch === "JP") return false;
+      return true;
+    });
+    const nodeIds = new Set(nodes.map((n) => n.id));
+    let edges = snapshot.edges.filter((e) => {
+      if (!nodeIds.has(e.source) || !nodeIds.has(e.target)) return false;
+      if (edgeKind !== "ALL" && !e.kinds.includes(edgeKind)) return false;
+      return true;
+    });
+
+    if (focusId && nodeIds.has(focusId)) {
+      const circle = getOshiCircle(edges, [focusId]);
+      nodes = nodes.filter((n) => circle.has(n.id));
+      const focusedIds = new Set(nodes.map((n) => n.id));
+      edges = edges.filter((e) => focusedIds.has(e.source) && focusedIds.has(e.target));
+    }
+
+    return { nodes, edges };
+  }, [snapshot, branch, edgeKind, includeGraduated, focusId]);
+
+  const shortestPathIds = useMemo(() => {
+    if (!showPath) return null;
+    return findShortestPath(snapshot.livers, snapshot.edges, pathFrom, pathTo);
+  }, [showPath, snapshot, pathFrom, pathTo]);
+
+  const highlightNodeIds = useMemo(
+    () => (shortestPathIds ? new Set(shortestPathIds) : undefined),
+    [shortestPathIds]
+  );
+
+  const liverMap = useMemo(
+    () => new Map(snapshot.livers.map((l) => [l.id, l])),
+    [snapshot.livers]
+  );
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-extrabold text-slate-900">
+            {lang === "ja" ? "ナレッジグラフ・エクスプローラー" : "Knowledge Graph Explorer"}
+          </h1>
+          <p className="mt-1 text-xs text-slate-600">
+            {lang === "ja"
+              ? `表示中: ${filtered.nodes.length} ライバー / ${filtered.edges.length} つながり（ドラッグで移動・ホイールで拡大縮小）`
+              : `Showing ${filtered.nodes.length} livers / ${filtered.edges.length} links`}
+          </p>
+        </div>
+
+        <button
+          onClick={() => setDarkTheme((d) => !d)}
+          className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          {darkTheme ? "☀ ライト背景" : "🌙 ダーク背景"}
+        </button>
+      </div>
+
+      {/* Filter Bar */}
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
+          <Filter className="h-3.5 w-3.5" />
+          フィルタ
+        </div>
+
+        <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
+          {(["ALL", "JP", "EN"] as const).map((b) => (
+            <button
+              key={b}
+              onClick={() => setBranch(b)}
+              className={`rounded-md px-2.5 py-1 transition ${
+                branch === b ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600"
+              }`}
+            >
+              {b === "ALL" ? "ALL" : b === "EN" ? "EN / ex-ID" : "JP"}
+            </button>
+          ))}
+        </div>
+
+        <select
+          value={edgeKind}
+          onChange={(e) => setEdgeKind(e.target.value as "ALL" | EdgeKind)}
+          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+        >
+          <option value="ALL">すべての関係性</option>
+          <option value="collab">コラボ配信</option>
+          <option value="music">楽曲・歌コラボ</option>
+          <option value="unit">ユニット</option>
+          <option value="wave">同期</option>
+          <option value="event">大型企画</option>
+        </select>
+
+        <select
+          value={focusId}
+          onChange={(e) => setFocusId(e.target.value)}
+          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+        >
+          <option value="">ユニバース（全体表示）</option>
+          {snapshot.livers.map((l) => (
+            <option key={l.id} value={l.id}>
+              フォーカス: {displayName(l, lang)}
+            </option>
+          ))}
+        </select>
+
+        <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-slate-700">
+          <input
+            type="checkbox"
+            checked={includeGraduated}
+            onChange={(e) => setIncludeGraduated(e.target.checked)}
+            className="rounded border-slate-300 text-indigo-600"
+          />
+          卒業ライバーを含む
+        </label>
+      </div>
+
+      {/* Main Graph + Inspector */}
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <KnowledgeGraphCanvas
+            nodes={filtered.nodes}
+            edges={filtered.edges}
+            lang={lang}
+            selectedNodeId={selectedNode?.id}
+            selectedEdgeId={selectedEdge?.id}
+            highlightNodeIds={highlightNodeIds}
+            darkTheme={darkTheme}
+            height={560}
+            onSelectNode={(n) => {
+              setSelectedNode(n);
+              if (n) setSelectedEdge(null);
+            }}
+            onSelectEdge={(e) => {
+              setSelectedEdge(e);
+              if (e) setSelectedNode(null);
+            }}
+          />
+        </div>
+
+        <aside className="space-y-4 lg:col-span-4">
+          {/* Inspector */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 className="text-sm font-extrabold text-slate-900">
+              {lang === "ja" ? "インスペクター" : "Inspector"}
+            </h2>
+
+            {selectedNode && (
+              <div className="mt-3 space-y-3">
+                <div className="flex items-center gap-3">
+                  <span
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-xl text-white shadow"
+                    style={{ backgroundColor: selectedNode.colorHex }}
+                  >
+                    {selectedNode.oshiMark}
+                  </span>
+                  <div>
+                    <div className="text-base font-extrabold text-slate-900">
+                      {displayName(selectedNode, lang)}
+                    </div>
+                    <div className="text-xs text-slate-500">
+                      {selectedNode.branch} ·{" "}
+                      {selectedNode.status === "graduated" ? "卒業アーカイブ" : "現役"}
+                    </div>
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                  <div className="rounded-lg bg-slate-50 p-2">
+                    <div className="font-extrabold text-slate-900">{selectedNode.degree}</div>
+                    <div className="text-[10px] text-slate-500">つながり</div>
+                  </div>
+                  <div className="rounded-lg bg-slate-50 p-2">
+                    <div className="font-extrabold text-slate-900">{selectedNode.collabCount}</div>
+                    <div className="text-[10px] text-slate-500">コラボ数</div>
+                  </div>
+                  <div className="rounded-lg bg-slate-50 p-2">
+                    <div className="font-extrabold text-amber-600">{selectedNode.crossBranchCount}</div>
+                    <div className="text-[10px] text-slate-500">越境</div>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <button
+                    onClick={() => onNavigate(`/livers/${selectedNode.slug}`)}
+                    className="inline-flex items-center justify-center gap-1 rounded-xl bg-indigo-600 py-2 text-xs font-bold text-white hover:bg-indigo-700"
+                  >
+                    ライバー詳細ページへ
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    onClick={() => setFocusId(selectedNode.id)}
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    <Focus className="h-3.5 w-3.5" />
+                    この人の1ホップ圏内に絞る
+                  </button>
+                  <button
+                    onClick={() => onOpenSubmit([selectedNode.id])}
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-pink-200 bg-pink-50 py-2 text-xs font-semibold text-pink-700 hover:bg-pink-100"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    このライバーの関係性を提供
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {selectedEdge && (
+              <div className="mt-3 space-y-3">
+                <div className="text-sm font-extrabold text-slate-900">
+                  {displayName(liverMap.get(selectedEdge.source)!, lang)} ×{" "}
+                  {displayName(liverMap.get(selectedEdge.target)!, lang)}
+                </div>
+                <div className="flex flex-wrap gap-1">
+                  {selectedEdge.kinds.map((k) => (
+                    <span
+                      key={k}
+                      className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700"
+                    >
+                      {k}
+                    </span>
+                  ))}
+                  {selectedEdge.isCrossBranch && (
+                    <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-bold text-orange-700">
+                      JP×EN越境
+                    </span>
+                  )}
+                </div>
+                <div className="text-xs text-slate-600">
+                  共演回数: <strong>{selectedEdge.collabCount}</strong> 回 ／ 楽曲:{" "}
+                  <strong>{selectedEdge.musicCount}</strong> 回
+                </div>
+                <button
+                  onClick={() => onNavigate(`/pairs/${selectedEdge.source}/${selectedEdge.target}`)}
+                  className="inline-flex w-full items-center justify-center gap-1 rounded-xl bg-indigo-600 py-2 text-xs font-bold text-white hover:bg-indigo-700"
+                >
+                  2人のコラボ年表を見る
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+
+            {!selectedNode && !selectedEdge && (
+              <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                グラフ上の<strong>ライバー（丸）</strong>をクリックするとプロフィール＆フォーカス切替、
+                <strong>関係線</strong>をクリックすると2人の共演詳細と年表リンクが表示されます。
+              </p>
+            )}
+          </div>
+
+          {/* Shortest Path Finder */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
+              <Globe2 className="h-4 w-4 text-amber-500" />
+              {lang === "ja" ? "最短経路ファインダー（六次の隔たり）" : "Shortest Path Finder"}
+            </div>
+            <div className="mt-3 space-y-2">
+              <select
+                value={pathFrom}
+                onChange={(e) => setPathFrom(e.target.value)}
+                className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold"
+              >
+                {snapshot.livers.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {displayName(l, lang)}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={pathTo}
+                onChange={(e) => setPathTo(e.target.value)}
+                className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold"
+              >
+                {snapshot.livers.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {displayName(l, lang)}
+                  </option>
+                ))}
+              </select>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setShowPath(true)}
+                  className="flex-1 rounded-lg bg-amber-500 py-1.5 text-xs font-bold text-white hover:bg-amber-600"
+                >
+                  経路をハイライト
+                </button>
+                <button
+                  onClick={() => onNavigate(`/pairs/${pathFrom}/${pathTo}`)}
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  詳細
+                </button>
+              </div>
+              {showPath && shortestPathIds && (
+                <div className="mt-2 rounded-xl bg-amber-50 p-2.5 text-xs text-amber-900">
+                  <div className="font-bold">{shortestPathIds.length - 1} ホップで接続！</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-1">
+                    {shortestPathIds.map((id, i) => (
+                      <span key={id} className="inline-flex items-center gap-1">
+                        <span className="font-semibold">
+                          {displayName(liverMap.get(id)!, lang)}
+                        </span>
+                        {i < shortestPathIds.length - 1 && <span>→</span>}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}

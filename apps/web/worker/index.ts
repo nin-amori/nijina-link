@@ -1,0 +1,281 @@
+import { Hono } from "hono";
+import {
+  SubmissionInputSchema,
+  type EdgeKind,
+  type GraphSnapshot,
+} from "@nijina/schema";
+import {
+  evaluateSubmissionWithDecisionsApi,
+  getOshiCircle,
+  getPairSummary,
+  researchApprovedSubmission,
+} from "@nijina/graph-engine";
+import bundledSnapshot from "../public/data/snapshot.json";
+
+export interface Env {
+  ASSETS: Fetcher;
+  GEMINI_API_KEY?: string;
+  APP_ENV?: string;
+  NIJINA_DOMAIN?: string;
+  DB?: D1Database;
+  SNAPSHOTS?: R2Bucket;
+  FLAGS?: KVNamespace;
+}
+
+const app = new Hono<{ Bindings: Env }>();
+
+async function loadSnapshot(env: Env): Promise<GraphSnapshot> {
+  if (env.SNAPSHOTS && env.FLAGS) {
+    try {
+      const activeKey = await env.FLAGS.get("active_snapshot_key");
+      if (activeKey) {
+        const obj = await env.SNAPSHOTS.get(activeKey);
+        if (obj) {
+          return (await obj.json()) as GraphSnapshot;
+        }
+      }
+    } catch (err) {
+      console.warn(JSON.stringify({ event: "snapshot_r2_fallback", error: String(err) }));
+    }
+  }
+  return bundledSnapshot as unknown as GraphSnapshot;
+}
+
+app.get("/api/health", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  return c.json({
+    status: "ok",
+    app: "nijina.link",
+    env: c.env.APP_ENV ?? "local",
+    version: snapshot.version,
+    generatedAt: snapshot.generatedAt,
+    triageMode: c.env.GEMINI_API_KEY ? "gemini_decisions_api" : "local_fallback",
+    bindings: {
+      hasDb: Boolean(c.env.DB),
+      hasR2: Boolean(c.env.SNAPSHOTS),
+      hasKv: Boolean(c.env.FLAGS),
+    },
+    stats: snapshot.stats,
+  });
+});
+
+app.get("/api/graph", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  const branch = c.req.query("branch") ?? "ALL";
+  const includeGraduated = c.req.query("includeGraduated") !== "false";
+  const edgeType = c.req.query("edgeType") ?? "ALL";
+  const focusId = c.req.query("focusId") ?? "";
+
+  let nodes = snapshot.nodes.filter((n) => {
+    if (!includeGraduated && n.status === "graduated") return false;
+    if (branch !== "ALL" && n.branch !== branch) return false;
+    return true;
+  });
+
+  const nodeIds = new Set(nodes.map((n) => n.id));
+  let edges = snapshot.edges.filter((e) => {
+    if (!nodeIds.has(e.source) || !nodeIds.has(e.target)) return false;
+    if (edgeType !== "ALL" && !e.kinds.includes(edgeType as EdgeKind)) return false;
+    return true;
+  });
+
+  if (focusId && nodeIds.has(focusId)) {
+    const circle = getOshiCircle(edges, [focusId]);
+    nodes = nodes.filter((n) => circle.has(n.id));
+    const focusedIds = new Set(nodes.map((n) => n.id));
+    edges = edges.filter((e) => focusedIds.has(e.source) && focusedIds.has(e.target));
+  }
+
+  return c.json({
+    version: snapshot.version,
+    referenceDate: snapshot.referenceDate,
+    stats: snapshot.stats,
+    nodes,
+    edges,
+    livers: snapshot.livers,
+    groups: snapshot.groups,
+    events: snapshot.events,
+  });
+});
+
+app.get("/api/insights", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  return c.json({
+    version: snapshot.version,
+    referenceDate: snapshot.referenceDate,
+    insights: snapshot.insights,
+    stats: snapshot.stats,
+  });
+});
+
+app.get("/api/schedule", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  const oshiParam = c.req.query("oshi") ?? "";
+  const oshiIds = oshiParam
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const circle = oshiIds.length > 0 ? getOshiCircle(snapshot.edges, oshiIds) : null;
+
+  const upcomingAndLive = snapshot.streams
+    .filter((s) => s.status === "live" || s.status === "upcoming")
+    .sort((a, b) => (a.scheduledAt ?? a.publishedAt).localeCompare(b.scheduledAt ?? b.publishedAt))
+    .map((stream) => ({
+      ...stream,
+      inOshiCircle: circle ? stream.participantIds.some((id) => circle.has(id)) : false,
+    }));
+
+  return c.json({
+    version: snapshot.version,
+    referenceDate: snapshot.referenceDate,
+    streams: upcomingAndLive,
+    circleIds: circle ? Array.from(circle) : [],
+  });
+});
+
+app.get("/api/livers/:slug", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  const slug = c.req.param("slug");
+  const liver = snapshot.livers.find((l) => l.slug === slug || l.id === slug);
+  if (!liver) {
+    return c.json({ error: "Liver not found" }, 404);
+  }
+
+  const incidentEdges = snapshot.edges
+    .filter((e) => e.source === liver.id || e.target === liver.id)
+    .sort((a, b) => b.weight - a.weight);
+
+  const relations = incidentEdges
+    .map((edge) => {
+      const otherId = edge.source === liver.id ? edge.target : edge.source;
+      const other = snapshot.livers.find((l) => l.id === otherId);
+      if (!other) return null;
+      return { liver: other, edge };
+    })
+    .filter(Boolean);
+
+  const streams = snapshot.streams
+    .filter((s) => s.participantIds.includes(liver.id))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+
+  const groups = snapshot.groups.filter((g) => g.memberIds.includes(liver.id));
+  const events = snapshot.events.filter((ev) => ev.participantIds.includes(liver.id));
+
+  const gameCounts = new Map<string, number>();
+  for (const s of streams) {
+    if (s.gameTag) gameCounts.set(s.gameTag, (gameCounts.get(s.gameTag) ?? 0) + 1);
+  }
+  const topGames = Array.from(gameCounts.entries())
+    .map(([game, count]) => ({ game, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 5);
+
+  const collabStreams = streams.filter((s) => s.participantIds.length >= 2).length;
+  const crossBranchStreams = streams.filter((s) => {
+    const branches = new Set(
+      s.participantIds
+        .map((id) => snapshot.livers.find((l) => l.id === id)?.branch)
+        .filter(Boolean)
+    );
+    return branches.size >= 2;
+  }).length;
+
+  return c.json({
+    liver,
+    relations,
+    streams,
+    groups,
+    events,
+    insights: {
+      totalStreams: streams.length,
+      collabRatio: streams.length > 0 ? Math.round((collabStreams / streams.length) * 100) : 0,
+      crossBranchStreams,
+      topGames,
+    },
+  });
+});
+
+app.get("/api/pairs/:a/:b", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  const summary = getPairSummary(snapshot, c.req.param("a"), c.req.param("b"));
+  if (!summary) {
+    return c.json({ error: "Pair not found" }, 404);
+  }
+  return c.json(summary);
+});
+
+app.post("/api/submissions", async (c) => {
+  let raw: unknown;
+  try {
+    raw = await c.req.json();
+  } catch {
+    return c.json({ error: "Invalid JSON body" }, 400);
+  }
+
+  const parsed = SubmissionInputSchema.safeParse(raw);
+  if (!parsed.success) {
+    return c.json(
+      { error: "Validation failed", details: parsed.error.flatten().fieldErrors },
+      400
+    );
+  }
+
+  const input = parsed.data;
+  const triage = await evaluateSubmissionWithDecisionsApi(input, c.env.GEMINI_API_KEY);
+  const research = await researchApprovedSubmission(input, triage, c.env.GEMINI_API_KEY);
+
+  // Structured audit log (never log raw text when discardRawText is true)
+  console.log(
+    JSON.stringify({
+      event: "loop_c_submission_triage",
+      decision: triage.decision,
+      category: triage.category.choice,
+      score: triage.actionabilityScore.score,
+      violationProb: triage.isGuidelineViolation.probability,
+      spamProb: triage.isSpamOrAbuse.probability,
+      discardRawText: triage.discardRawText,
+      mode: triage.mode,
+      tier: research.tier,
+    })
+  );
+
+  // Persist to D1 if bound in production
+  if (c.env.DB) {
+    const id = `sub-${crypto.randomUUID()}`;
+    await c.env.DB.prepare(
+      `INSERT INTO submissions (
+        id, text_content, source_url, target_liver_ids_json, decision, category,
+        actionability_score, violation_prob, spam_prob, related_prob,
+        triage_model, triage_mode, research_status, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+      .bind(
+        id,
+        triage.discardRawText ? null : input.text,
+        triage.discardRawText ? null : input.sourceUrl || null,
+        JSON.stringify(input.targetLiverIds),
+        triage.decision,
+        triage.category.choice,
+        triage.actionabilityScore.score,
+        triage.isGuidelineViolation.probability,
+        triage.isSpamOrAbuse.probability,
+        triage.isNijisanjiRelated.probability,
+        triage.model,
+        triage.mode,
+        triage.discardRawText ? "discarded" : "pending",
+        triage.evaluatedAt
+      )
+      .run();
+  }
+
+  return c.json({
+    ok: true,
+    triage,
+    research,
+  });
+});
+
+// Fallback to static assets (SPA)
+app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
+
+export default app;

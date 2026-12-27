@@ -1,0 +1,37 @@
+{
+  "name": "nijina-link",
+  "version": "0.1.0",
+  "private": true,
+  "description": "にじナ！（nijina.link）— にじさんじ非公式ナレッジグラフ＆活動データベース（Loop 0）",
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "data:sync-rss": "tsx scripts/sync-youtube-rss.ts",
+    "data:build": "tsx scripts/build-graph-snapshot.ts",
+    "d1:seed-sql": "tsx scripts/generate-d1-seed.ts",
+    "dev": "pnpm run data:build && pnpm --filter @nijina/web dev",
+    "build": "pnpm run data:build && pnpm --filter @nijina/schema build && pnpm --filter @nijina/graph-engine build && pnpm --filter @nijina/web build && pnpm --filter @nijina/poller build",
+    "typecheck": "pnpm -r typecheck && tsc --noEmit -p tsconfig.scripts.json",
+    "test": "pnpm --filter @nijina/graph-engine test",
+    "smoke": "tsx scripts/smoke-test.ts",
+    "loop:triage": "tsx scripts/triage-and-research.ts"
+  },
+  "dependencies": {
+    "@nijina/graph-engine": "workspace:*",
+    "@nijina/schema": "workspace:*",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "protobufjs",
+      "workerd"
+    ]
+  }
+}

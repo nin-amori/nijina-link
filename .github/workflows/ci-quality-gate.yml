@@ -1,0 +1,47 @@
+name: Loop B - CI Quality Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches-ignore: [main]
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile=false
+
+      - name: Gate 1 - Build & validate master snapshot (schema + zero members-only)
+        run: pnpm run data:build
+
+      - name: Gate 1 - TypeScript typecheck
+        run: pnpm run typecheck
+
+      - name: Gate 2 - Golden Set regression & Loop C triage tests
+        run: pnpm run test
+
+      - name: Gate 3 - Build Web & Poller Workers
+        run: pnpm run build
+
+      - name: Upload Cloudflare Preview Version (when credentials configured)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            cd apps/web
+            npx wrangler versions upload --preview-alias "pr-${{ github.event.pull_request.number || github.run_number }}"
+          else
+            echo "Skipping Cloudflare preview upload (CLOUDFLARE_API_TOKEN not configured)."
+          fi

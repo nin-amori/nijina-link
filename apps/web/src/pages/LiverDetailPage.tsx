@@ -1,0 +1,252 @@
+import { ArrowLeft, Heart, Plus, Sparkles } from "lucide-react";
+import type { GraphSnapshot, Liver } from "@nijina/schema";
+import { getOshiCircle } from "@nijina/graph-engine";
+import { displayName, type Lang } from "../lib/api";
+import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
+import { StreamCard } from "../components/StreamCard";
+
+interface LiverDetailPageProps {
+  snapshot: GraphSnapshot;
+  slug: string;
+  lang: Lang;
+  oshiIds: string[];
+  onToggleOshi: (id: string) => void;
+  onNavigate: (path: string) => void;
+  onOpenSubmit: (targetIds?: string[]) => void;
+}
+
+export function LiverDetailPage({
+  snapshot,
+  slug,
+  lang,
+  oshiIds,
+  onToggleOshi,
+  onNavigate,
+  onOpenSubmit,
+}: LiverDetailPageProps) {
+  const liver = snapshot.livers.find((l) => l.slug === slug || l.id === slug);
+  if (!liver) {
+    return (
+      <div className="rounded-2xl bg-white p-10 text-center">
+        <p className="text-sm font-bold text-slate-700">ライバーが見つかりませんでした。</p>
+        <button
+          onClick={() => onNavigate("/")}
+          className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white"
+        >
+          ホームに戻る
+        </button>
+      </div>
+    );
+  }
+
+  const liverMap = new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l]));
+  const isOshi = oshiIds.includes(liver.id);
+  const circle = getOshiCircle(snapshot.edges, [liver.id]);
+  const miniNodes = snapshot.nodes.filter((n) => circle.has(n.id));
+  const miniNodeIds = new Set(miniNodes.map((n) => n.id));
+  const miniEdges = snapshot.edges.filter(
+    (e) => miniNodeIds.has(e.source) && miniNodeIds.has(e.target)
+  );
+
+  const relations = snapshot.edges
+    .filter((e) => e.source === liver.id || e.target === liver.id)
+    .sort((a, b) => b.weight - a.weight)
+    .map((edge) => ({
+      edge,
+      other: liverMap.get(edge.source === liver.id ? edge.target : edge.source)!,
+    }))
+    .filter((r) => Boolean(r.other));
+
+  const streams = snapshot.streams
+    .filter((s) => s.participantIds.includes(liver.id))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+
+  const groups = snapshot.groups.filter((g) => g.memberIds.includes(liver.id));
+  const events = snapshot.events.filter((ev) => ev.participantIds.includes(liver.id));
+
+  const collabCount = streams.filter((s) => s.participantIds.length >= 2).length;
+  const crossBranchCount = relations.filter((r) => r.edge.isCrossBranch).length;
+
+  return (
+    <div className="space-y-6">
+      <button
+        onClick={() => onNavigate("/graph")}
+        className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        グラフに戻る
+      </button>
+
+      {/* Profile Header */}
+      <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <div className="h-3 w-full" style={{ backgroundColor: liver.colorHex }} />
+        <div className="flex flex-col justify-between gap-6 p-6 md:flex-row md:items-center">
+          <div className="flex items-start gap-4">
+            <div
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl text-white shadow-md"
+              style={{ backgroundColor: liver.colorHex }}
+            >
+              {liver.oshiMark}
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-2xl font-extrabold text-slate-900">
+                  {displayName(liver, lang)}
+                </h1>
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                  {liver.branch}
+                </span>
+                {liver.status === "graduated" && (
+                  <span className="rounded-full bg-slate-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                    卒業アーカイブ
+                  </span>
+                )}
+              </div>
+              <p className="text-xs font-medium text-slate-500">
+                {lang === "ja" ? liver.nameEn : liver.nameJa} · デビュー {liver.debutDate} · 誕生日{" "}
+                {liver.birthday.replace("-", "/")}
+              </p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700">
+                {lang === "ja" ? liver.summaryJa : liver.summaryEn}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {groups.map((g) => (
+                  <span
+                    key={g.id}
+                    className="rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
+                    style={{ backgroundColor: g.colorHex }}
+                  >
+                    {lang === "ja" ? g.nameJa : g.nameEn}
+                  </span>
+                ))}
+                {events.map((ev) => (
+                  <span
+                    key={ev.id}
+                    className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800"
+                  >
+                    🏆 {lang === "ja" ? ev.nameJa : ev.nameEn}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2 sm:flex-row md:flex-col">
+            <button
+              onClick={() => onToggleOshi(liver.id)}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                isOshi
+                  ? "bg-pink-600 text-white shadow-sm"
+                  : "border border-pink-200 bg-pink-50 text-pink-700 hover:bg-pink-100"
+              }`}
+            >
+              <Heart className={`h-4 w-4 ${isOshi ? "fill-white" : ""}`} />
+              {isOshi ? "マイ推し登録済み" : "マイ推しに登録"}
+            </button>
+            <button
+              onClick={() => onOpenSubmit([liver.id])}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+            >
+              <Plus className="h-4 w-4" />
+              この人の情報を提供
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Positive Insights + Mini Graph */}
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="space-y-4 lg:col-span-7">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4">
+            <h2 className="mb-3 flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
+              <Sparkles className="h-4 w-4 text-indigo-500" />
+              関係性マップ（1ホップ圏内）
+            </h2>
+            <KnowledgeGraphCanvas
+              nodes={miniNodes}
+              edges={miniEdges}
+              lang={lang}
+              selectedNodeId={liver.id}
+              darkTheme
+              height={340}
+              onSelectNode={(n) => {
+                if (n && n.id !== liver.id) onNavigate(`/pairs/${liver.slug}/${n.slug}`);
+              }}
+            />
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-5">
+          <div className="grid grid-cols-3 gap-3">
+            <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
+              <div className="text-2xl font-extrabold text-slate-900">{relations.length}</div>
+              <div className="text-[11px] text-slate-500">つながり</div>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
+              <div className="text-2xl font-extrabold text-indigo-600">
+                {streams.length > 0 ? Math.round((collabCount / streams.length) * 100) : 0}%
+              </div>
+              <div className="text-[11px] text-slate-500">コラボ率</div>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
+              <div className="text-2xl font-extrabold text-amber-600">{crossBranchCount}</div>
+              <div className="text-[11px] text-slate-500">越境リンク</div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4">
+            <h2 className="mb-3 text-sm font-extrabold text-slate-900">
+              よく繋がっているライバー Top 8
+            </h2>
+            <div className="space-y-2">
+              {relations.slice(0, 8).map(({ other, edge }) => (
+                <button
+                  key={edge.id}
+                  onClick={() => onNavigate(`/pairs/${liver.slug}/${other.slug}`)}
+                  className="flex w-full items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-left transition hover:border-indigo-200 hover:bg-indigo-50"
+                >
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="h-3 w-3 rounded-full"
+                      style={{ backgroundColor: other.colorHex }}
+                    />
+                    <span className="text-sm font-bold text-slate-800">
+                      {other.oshiMark} {displayName(other, lang)}
+                    </span>
+                    {edge.isCrossBranch && (
+                      <span className="rounded bg-amber-100 px-1.5 text-[9px] font-bold text-amber-800">
+                        越境
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-xs font-semibold text-indigo-600">
+                    コラボ {edge.collabCount}回 →
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Streams */}
+      <section className="space-y-3">
+        <h2 className="text-lg font-extrabold text-slate-900">
+          出演・ゲスト配信アーカイブ ({streams.length})
+        </h2>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {streams.map((stream) => (
+            <StreamCard
+              key={stream.id}
+              stream={stream}
+              liverMap={liverMap}
+              lang={lang}
+              onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
+              onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
+            />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

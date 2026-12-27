@@ -1,0 +1,370 @@
+import Graph from "graphology";
+import { bidirectional } from "graphology-shortest-path/unweighted.js";
+import type {
+  EdgeKind,
+  GraphEdge,
+  GraphNode,
+  GraphSnapshot,
+  Liver,
+  MasterDataset,
+  Stream,
+} from "@nijina/schema";
+import { generateInsights } from "./insights.js";
+
+function pairKey(a: string, b: string): string {
+  return a < b ? `${a}__${b}` : `${b}__${a}`;
+}
+
+interface EdgeAccumulator {
+  source: string;
+  target: string;
+  kinds: Set<EdgeKind>;
+  collabCount: number;
+  musicCount: number;
+  streamIds: Set<string>;
+  sharedGroupIds: Set<string>;
+  sharedEventIds: Set<string>;
+  dates: string[];
+}
+
+export function buildGraphologyFromEdges(
+  livers: Liver[],
+  edges: GraphEdge[]
+): Graph {
+  const graph = new Graph({ type: "undirected", allowSelfLoops: false });
+  for (const liver of livers) {
+    graph.addNode(liver.id, { slug: liver.slug, branch: liver.branch, status: liver.status });
+  }
+  for (const edge of edges) {
+    if (graph.hasNode(edge.source) && graph.hasNode(edge.target) && !graph.hasEdge(edge.source, edge.target)) {
+      graph.addEdge(edge.source, edge.target, { weight: edge.weight, kinds: edge.kinds });
+    }
+  }
+  return graph;
+}
+
+export function findShortestPath(
+  livers: Liver[],
+  edges: GraphEdge[],
+  fromId: string,
+  toId: string
+): string[] | null {
+  if (fromId === toId) return [fromId];
+  const graph = buildGraphologyFromEdges(livers, edges);
+  if (!graph.hasNode(fromId) || !graph.hasNode(toId)) return null;
+  const path = bidirectional(graph, fromId, toId);
+  return path ?? null;
+}
+
+export function getOshiCircle(
+  edges: GraphEdge[],
+  oshiIds: string[]
+): Set<string> {
+  const circle = new Set<string>(oshiIds);
+  for (const edge of edges) {
+    if (oshiIds.includes(edge.source)) circle.add(edge.target);
+    if (oshiIds.includes(edge.target)) circle.add(edge.source);
+  }
+  return circle;
+}
+
+export function getPairSummary(snapshot: GraphSnapshot, slugOrIdA: string, slugOrIdB: string) {
+  const liverA = snapshot.livers.find((l) => l.id === slugOrIdA || l.slug === slugOrIdA);
+  const liverB = snapshot.livers.find((l) => l.id === slugOrIdB || l.slug === slugOrIdB);
+  if (!liverA || !liverB) return null;
+
+  const key = pairKey(liverA.id, liverB.id);
+  const edge = snapshot.edges.find((e) => e.id === key) ?? null;
+
+  const sharedStreams = snapshot.streams
+    .filter(
+      (s) => s.participantIds.includes(liverA.id) && s.participantIds.includes(liverB.id)
+    )
+    .sort((x, y) => x.publishedAt.localeCompare(y.publishedAt));
+
+  const sharedGroups = snapshot.groups.filter(
+    (g) => g.memberIds.includes(liverA.id) && g.memberIds.includes(liverB.id)
+  );
+
+  const sharedEvents = snapshot.events.filter(
+    (ev) => ev.participantIds.includes(liverA.id) && ev.participantIds.includes(liverB.id)
+  );
+
+  const neighborsA = new Set<string>();
+  const neighborsB = new Set<string>();
+  for (const e of snapshot.edges) {
+    if (e.source === liverA.id) neighborsA.add(e.target);
+    if (e.target === liverA.id) neighborsA.add(e.source);
+    if (e.source === liverB.id) neighborsB.add(e.target);
+    if (e.target === liverB.id) neighborsB.add(e.source);
+  }
+  const mutualIds = Array.from(neighborsA).filter(
+    (id) => id !== liverB.id && neighborsB.has(id)
+  );
+  const mutualLivers = mutualIds
+    .map((id) => snapshot.livers.find((l) => l.id === id))
+    .filter((l): l is Liver => Boolean(l));
+
+  const shortestPathIds = findShortestPath(snapshot.livers, snapshot.edges, liverA.id, liverB.id);
+  const shortestPath = (shortestPathIds ?? [])
+    .map((id) => snapshot.livers.find((l) => l.id === id))
+    .filter((l): l is Liver => Boolean(l));
+
+  return {
+    liverA,
+    liverB,
+    edge,
+    sharedStreams,
+    sharedGroups,
+    sharedEvents,
+    mutualLivers,
+    shortestPath,
+    isDirect: Boolean(edge && edge.collabCount > 0),
+  };
+}
+
+function computeLayout(livers: Liver[], edges: GraphEdge[]): Map<string, { x: number; y: number }> {
+  const positions = new Map<string, { x: number; y: number }>();
+  const jpLivers = livers.filter((l) => l.branch === "JP");
+  const enLivers = livers.filter((l) => l.branch !== "JP");
+
+  // Initial deterministic cluster layout: JP left-center ring, EN/ex-ID right ring
+  jpLivers.forEach((liver, i) => {
+    const angle = (i / Math.max(jpLivers.length, 1)) * Math.PI * 2 - Math.PI / 2;
+    const radius = i % 3 === 0 ? 155 : 275;
+    positions.set(liver.id, {
+      x: -170 + Math.cos(angle) * radius,
+      y: Math.sin(angle) * radius,
+    });
+  });
+
+  enLivers.forEach((liver, i) => {
+    const angle = (i / Math.max(enLivers.length, 1)) * Math.PI * 2 - Math.PI / 2;
+    const radius = 195;
+    positions.set(liver.id, {
+      x: 310 + Math.cos(angle) * radius,
+      y: Math.sin(angle) * radius,
+    });
+  });
+
+  // Deterministic lightweight force refinement (45 iterations)
+  const ids = livers.map((l) => l.id);
+  const branchMap = new Map(livers.map((l) => [l.id, l.branch]));
+
+  for (let iter = 0; iter < 45; iter++) {
+    const forces = new Map<string, { fx: number; fy: number }>();
+    for (const id of ids) forces.set(id, { fx: 0, fy: 0 });
+
+    // Repulsion
+    for (let i = 0; i < ids.length; i++) {
+      const aId = ids[i];
+      const pa = positions.get(aId)!;
+      for (let j = i + 1; j < ids.length; j++) {
+        const bId = ids[j];
+        const pb = positions.get(bId)!;
+        const dx = pa.x - pb.x;
+        const dy = pa.y - pb.y;
+        const distSq = dx * dx + dy * dy + 25;
+        const force = 26000 / distSq;
+        const dist = Math.sqrt(distSq);
+        const fx = (dx / dist) * force;
+        const fy = (dy / dist) * force;
+        forces.get(aId)!.fx += fx;
+        forces.get(aId)!.fy += fy;
+        forces.get(bId)!.fx -= fx;
+        forces.get(bId)!.fy -= fy;
+      }
+    }
+
+    // Attraction along edges
+    for (const e of edges) {
+      const pa = positions.get(e.source);
+      const pb = positions.get(e.target);
+      if (!pa || !pb) continue;
+      const dx = pb.x - pa.x;
+      const dy = pb.y - pa.y;
+      const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      const targetDist = e.isCrossBranch ? 250 : 145;
+      const pull = (dist - targetDist) * Math.min(0.06, 0.015 * e.weight);
+      const fx = (dx / dist) * pull;
+      const fy = (dy / dist) * pull;
+      forces.get(e.source)!.fx += fx;
+      forces.get(e.source)!.fy += fy;
+      forces.get(e.target)!.fx -= fx;
+      forces.get(e.target)!.fy -= fy;
+    }
+
+    // Gentle branch gravity
+    for (const id of ids) {
+      const p = positions.get(id)!;
+      const f = forces.get(id)!;
+      const anchorX = branchMap.get(id) === "JP" ? -160 : 280;
+      f.fx += (anchorX - p.x) * 0.018;
+      f.fy += (0 - p.y) * 0.022;
+      p.x += Math.max(-18, Math.min(18, f.fx * 0.25));
+      p.y += Math.max(-18, Math.min(18, f.fy * 0.25));
+    }
+  }
+
+  for (const [, p] of positions) {
+    p.x = Math.round(p.x * 10) / 10;
+    p.y = Math.round(p.y * 10) / 10;
+  }
+
+  return positions;
+}
+
+export function buildGraphSnapshot(
+  dataset: MasterDataset,
+  options?: { version?: string; referenceDate?: string; generatedAt?: string }
+): GraphSnapshot {
+  const referenceDate = options?.referenceDate ?? "2026-12-27";
+  const generatedAt = options?.generatedAt ?? new Date("2026-12-27T06:00:00Z").toISOString();
+  const version = options?.version ?? `v0.1.0-${referenceDate.replace(/-/g, "")}`;
+
+  const liverMap = new Map(dataset.livers.map((l) => [l.id, l]));
+  const accMap = new Map<string, EdgeAccumulator>();
+
+  function getAcc(a: string, b: string): EdgeAccumulator {
+    const key = pairKey(a, b);
+    let acc = accMap.get(key);
+    if (!acc) {
+      const [source, target] = a < b ? [a, b] : [b, a];
+      acc = {
+        source,
+        target,
+        kinds: new Set<EdgeKind>(),
+        collabCount: 0,
+        musicCount: 0,
+        streamIds: new Set<string>(),
+        sharedGroupIds: new Set<string>(),
+        sharedEventIds: new Set<string>(),
+        dates: [],
+      };
+      accMap.set(key, acc);
+    }
+    return acc;
+  }
+
+  // Structural edges from waves & units
+  for (const group of dataset.groups) {
+    const edgeKind: EdgeKind = group.kind === "wave" ? "wave" : "unit";
+    for (let i = 0; i < group.memberIds.length; i++) {
+      for (let j = i + 1; j < group.memberIds.length; j++) {
+        const acc = getAcc(group.memberIds[i], group.memberIds[j]);
+        acc.kinds.add(edgeKind);
+        acc.sharedGroupIds.add(group.id);
+      }
+    }
+  }
+
+  // Event edges
+  for (const ev of dataset.events) {
+    for (let i = 0; i < ev.participantIds.length; i++) {
+      for (let j = i + 1; j < ev.participantIds.length; j++) {
+        const acc = getAcc(ev.participantIds[i], ev.participantIds[j]);
+        acc.kinds.add("event");
+        acc.sharedEventIds.add(ev.id);
+      }
+    }
+  }
+
+  // Activity edges from streams
+  const sortedStreams: Stream[] = [...dataset.streams].sort((a, b) =>
+    a.publishedAt.localeCompare(b.publishedAt)
+  );
+
+  for (const stream of sortedStreams) {
+    const uniqueParticipants = Array.from(new Set(stream.participantIds));
+    if (uniqueParticipants.length < 2) continue;
+    for (let i = 0; i < uniqueParticipants.length; i++) {
+      for (let j = i + 1; j < uniqueParticipants.length; j++) {
+        const acc = getAcc(uniqueParticipants[i], uniqueParticipants[j]);
+        acc.kinds.add(stream.streamType === "music" ? "music" : "collab");
+        acc.collabCount += 1;
+        if (stream.streamType === "music") acc.musicCount += 1;
+        acc.streamIds.add(stream.id);
+        acc.dates.push(stream.scheduledAt ?? stream.publishedAt);
+      }
+    }
+  }
+
+  const edges: GraphEdge[] = Array.from(accMap.entries()).map(([id, acc]) => {
+    const srcLiver = liverMap.get(acc.source)!;
+    const tgtLiver = liverMap.get(acc.target)!;
+    const sortedDates = [...acc.dates].sort();
+    const isCrossBranch = srcLiver.branch !== tgtLiver.branch;
+    const weight =
+      acc.collabCount * 1.6 +
+      acc.musicCount * 1.0 +
+      acc.sharedGroupIds.size * 2.2 +
+      acc.sharedEventIds.size * 0.9;
+
+    return {
+      id,
+      source: acc.source,
+      target: acc.target,
+      kinds: Array.from(acc.kinds),
+      weight: Math.round(weight * 100) / 100,
+      collabCount: acc.collabCount,
+      musicCount: acc.musicCount,
+      firstCollabAt: sortedDates[0],
+      lastCollabAt: sortedDates[sortedDates.length - 1],
+      isCrossBranch,
+      streamIds: Array.from(acc.streamIds),
+      sharedGroupIds: Array.from(acc.sharedGroupIds),
+      sharedEventIds: Array.from(acc.sharedEventIds),
+    };
+  });
+
+  const positions = computeLayout(dataset.livers, edges);
+
+  const nodes: GraphNode[] = dataset.livers.map((liver) => {
+    const incident = edges.filter((e) => e.source === liver.id || e.target === liver.id);
+    const collabCount = incident.reduce((sum, e) => sum + e.collabCount, 0);
+    const crossBranchCount = incident.filter((e) => e.isCrossBranch && e.collabCount > 0).length;
+    const pos = positions.get(liver.id) ?? { x: 0, y: 0 };
+    return {
+      id: liver.id,
+      slug: liver.slug,
+      nameJa: liver.nameJa,
+      nameEn: liver.nameEn,
+      branch: liver.branch,
+      status: liver.status,
+      colorHex: liver.colorHex,
+      oshiMark: liver.oshiMark,
+      x: pos.x,
+      y: pos.y,
+      degree: incident.length,
+      collabCount,
+      crossBranchCount,
+      waveId: liver.waveId,
+      unitIds: liver.unitIds,
+    };
+  });
+
+  const insights = generateInsights(dataset, edges, referenceDate);
+
+  return {
+    version,
+    generatedAt,
+    referenceDate,
+    stats: {
+      totalLivers: dataset.livers.length,
+      activeLivers: dataset.livers.filter((l) => l.status === "active").length,
+      graduatedLivers: dataset.livers.filter((l) => l.status === "graduated").length,
+      jpLivers: dataset.livers.filter((l) => l.branch === "JP").length,
+      enLivers: dataset.livers.filter((l) => l.branch === "EN").length,
+      totalStreams: dataset.streams.length,
+      totalEdges: edges.length,
+      crossBranchEdges: edges.filter((e) => e.isCrossBranch).length,
+    },
+    livers: dataset.livers,
+    groups: dataset.groups,
+    events: dataset.events,
+    streams: dataset.streams,
+    nodes,
+    edges,
+    insights,
+  };
+}

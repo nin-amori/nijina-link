@@ -1,0 +1,164 @@
+import { useEffect, useState } from "react";
+import type { GraphSnapshot } from "@nijina/schema";
+import { fetchSnapshot, type Lang } from "./lib/api";
+import { loadOshiIds, saveOshiIds } from "./lib/oshi";
+import { Header } from "./components/Header";
+import { Footer } from "./components/Footer";
+import { SubmissionModal } from "./components/SubmissionModal";
+import { HomePage } from "./pages/HomePage";
+import { GraphPage } from "./pages/GraphPage";
+import { LiverDetailPage } from "./pages/LiverDetailPage";
+import { PairDetailPage } from "./pages/PairDetailPage";
+import { SchedulePage } from "./pages/SchedulePage";
+import { UnitsPage } from "./pages/UnitsPage";
+
+export function App() {
+  const [snapshot, setSnapshot] = useState<GraphSnapshot | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [path, setPath] = useState<string>(() => window.location.pathname || "/");
+  const [lang, setLang] = useState<Lang>("ja");
+  const [oshiIds, setOshiIds] = useState<string[]>(() => loadOshiIds());
+  const [submitModalOpen, setSubmitModalOpen] = useState(false);
+  const [submitTargetIds, setSubmitTargetIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    fetchSnapshot()
+      .then(setSnapshot)
+      .catch((err) => setError((err as Error).message));
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => setPath(window.location.pathname || "/");
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const navigate = (nextPath: string) => {
+    if (nextPath !== path) {
+      window.history.pushState({}, "", nextPath);
+      setPath(nextPath);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const toggleOshi = (id: string) => {
+    setOshiIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      saveOshiIds(next);
+      return next;
+    });
+  };
+
+  const openSubmit = (targetIds: string[] = []) => {
+    setSubmitTargetIds(targetIds);
+    setSubmitModalOpen(true);
+  };
+
+  if (error) {
+    return (
+      <div className="flex min-h-screen items-center justify-center p-6">
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-800">
+          データの読み込みに失敗しました: {error}
+        </div>
+      </div>
+    );
+  }
+
+  if (!snapshot) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+        <div className="text-center">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
+          <p className="mt-3 text-sm font-bold text-slate-600">にじナ！を読み込み中...</p>
+        </div>
+      </div>
+    );
+  }
+
+  const renderPage = () => {
+    if (path === "/graph") {
+      return (
+        <GraphPage
+          snapshot={snapshot}
+          lang={lang}
+          onNavigate={navigate}
+          onOpenSubmit={openSubmit}
+        />
+      );
+    }
+    if (path === "/schedule") {
+      return (
+        <SchedulePage
+          snapshot={snapshot}
+          lang={lang}
+          oshiIds={oshiIds}
+          onNavigate={navigate}
+        />
+      );
+    }
+    if (path === "/units") {
+      return <UnitsPage snapshot={snapshot} lang={lang} onNavigate={navigate} />;
+    }
+    const liverMatch = path.match(/^\/livers\/([^/]+)$/);
+    if (liverMatch) {
+      return (
+        <LiverDetailPage
+          snapshot={snapshot}
+          slug={decodeURIComponent(liverMatch[1])}
+          lang={lang}
+          oshiIds={oshiIds}
+          onToggleOshi={toggleOshi}
+          onNavigate={navigate}
+          onOpenSubmit={openSubmit}
+        />
+      );
+    }
+    const pairMatch = path.match(/^\/pairs\/([^/]+)\/([^/]+)$/);
+    if (pairMatch) {
+      return (
+        <PairDetailPage
+          snapshot={snapshot}
+          slugA={decodeURIComponent(pairMatch[1])}
+          slugB={decodeURIComponent(pairMatch[2])}
+          lang={lang}
+          onNavigate={navigate}
+          onOpenSubmit={openSubmit}
+        />
+      );
+    }
+    return (
+      <HomePage
+        snapshot={snapshot}
+        lang={lang}
+        oshiIds={oshiIds}
+        onNavigate={navigate}
+        onOpenSubmit={openSubmit}
+      />
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <Header
+        currentPath={path}
+        onNavigate={navigate}
+        lang={lang}
+        onToggleLang={() => setLang((l) => (l === "ja" ? "en" : "ja"))}
+        oshiCount={oshiIds.length}
+        onOpenSubmit={() => openSubmit()}
+      />
+
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">{renderPage()}</main>
+
+      <Footer snapshot={snapshot} />
+
+      <SubmissionModal
+        isOpen={submitModalOpen}
+        onClose={() => setSubmitModalOpen(false)}
+        livers={snapshot.livers}
+        defaultTargetLiverIds={submitTargetIds}
+        lang={lang}
+      />
+    </div>
+  );
+}

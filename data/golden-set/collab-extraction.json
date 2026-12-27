@@ -1,0 +1,56 @@
+[
+  {
+    "id": "collab-jp-aliases",
+    "title": "【雑談】委員長とでろーんと久々に語る夜",
+    "description": "今日も元気に配信！",
+    "hostLiverId": "rin-shizuka",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["rin-shizuka", "mito-tsukino", "kaede-higuchi"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "collab-cross-branch",
+    "title": "【Minecraft】Chill collab with Shu and Elira!",
+    "description": "Featuring @Kanae_2434 and Petra Gurin",
+    "hostLiverId": "kanae",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["kanae", "shu-yamino", "elira-pendora", "petra-gurin"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "collab-channel-id",
+    "title": "【Apex】秘密の特訓",
+    "description": "今日の相棒: https://www.youtube.com/channel/UCSFCh5NL4qXrAy9u-u2lX3g",
+    "hostLiverId": "kanae",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["kanae", "kuzuha"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "members-only-ja",
+    "title": "【メン限】葛葉と叶のここだけの話",
+    "description": "メンバーシップ限定配信です",
+    "hostLiverId": "kuzuha",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [],
+    "expectedExcluded": true
+  },
+  {
+    "id": "members-only-en",
+    "title": "[Members Only] Watchalong with Elira and Luca",
+    "description": "Thank you for joining membership!",
+    "hostLiverId": "elira-pendora",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [],
+    "expectedExcluded": true
+  },
+  {
+    "id": "members-only-flag",
+    "title": "【雑談】通常っぽいタイトルだがフラグがメン限",
+    "description": "with Kuzuha",
+    "hostLiverId": "kanae",
+    "isMembersOnly": true,
+    "expectedParticipantIds": [],
+    "expectedExcluded": true
+  }
+]

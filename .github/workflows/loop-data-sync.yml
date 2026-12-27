@@ -1,0 +1,45 @@
+name: Loop A - Daily Knowledge Graph Sync
+
+on:
+  schedule:
+    - cron: "0 18 * * *" # 03:00 JST daily
+  workflow_dispatch:
+
+jobs:
+  sync-graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile=false
+
+      - name: Sync latest public YouTube RSS feeds
+        run: pnpm run data:sync-rss || echo "RSS sync warning; proceeding with existing dataset."
+
+      - name: Build & validate fresh snapshot
+        run: |
+          pnpm run data:build
+          pnpm run test
+
+      - name: Publish snapshot to R2 & atomically flip KV pointer
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET_NAME }}
+          KV_NAMESPACE_ID: ${{ vars.KV_FLAGS_NAMESPACE_ID }}
+        run: |
+          if [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ] && [ -n "${R2_BUCKET:-}" ] && [ -n "${KV_NAMESPACE_ID:-}" ]; then
+            KEY="snapshots/snapshot-${{ github.sha }}.json"
+            npx wrangler r2 object put "$R2_BUCKET/$KEY" --file apps/web/public/data/snapshot.json --content-type application/json --remote
+            npx wrangler kv key put --namespace-id "$KV_NAMESPACE_ID" "active_snapshot_key" "$KEY" --remote
+            echo "Switched active_snapshot_key -> $KEY"
+          else
+            echo "Skipping R2/KV publish (CLOUDFLARE_API_TOKEN not configured)."
+          fi

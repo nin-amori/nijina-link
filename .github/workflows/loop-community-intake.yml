@@ -1,0 +1,45 @@
+name: Loop C - Community Intake & Auto-PR
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      tip_text:
+        description: "Submission text to test triage & research"
+        required: true
+        type: string
+      source_url:
+        description: "Optional reference URL"
+        required: false
+        type: string
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile=false
+
+      - name: Run Decisions API triage & research
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TIP_TEXT: ${{ github.event.inputs.tip_text || '2026年12月24日の甲斐田晴とペトラの初コラボ弾き語り枠が公開アーカイブにあります！' }}
+          SOURCE_URL: ${{ github.event.inputs.source_url || '' }}
+        run: |
+          pnpm run loop:triage "$TIP_TEXT" "$SOURCE_URL" > /tmp/loop-c-result.json
+          cat /tmp/loop-c-result.json
+
+      - name: Verify Golden Set remains green
+        run: pnpm run test

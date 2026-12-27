@@ -1,0 +1,191 @@
+import { ArrowRight, Plus, Route, Users } from "lucide-react";
+import type { GraphSnapshot, Liver } from "@nijina/schema";
+import { getPairSummary } from "@nijina/graph-engine";
+import { displayName, formatShortDate, type Lang } from "../lib/api";
+import { StreamCard } from "../components/StreamCard";
+
+interface PairDetailPageProps {
+  snapshot: GraphSnapshot;
+  slugA: string;
+  slugB: string;
+  lang: Lang;
+  onNavigate: (path: string) => void;
+  onOpenSubmit: (targetIds?: string[]) => void;
+}
+
+export function PairDetailPage({
+  snapshot,
+  slugA,
+  slugB,
+  lang,
+  onNavigate,
+  onOpenSubmit,
+}: PairDetailPageProps) {
+  const summary = getPairSummary(snapshot, slugA, slugB);
+  if (!summary) {
+    return (
+      <div className="rounded-2xl bg-white p-10 text-center">
+        <p className="text-sm font-bold text-slate-700">指定されたペアが見つかりませんでした。</p>
+      </div>
+    );
+  }
+
+  const { liverA, liverB, edge, sharedStreams, sharedGroups, sharedEvents, mutualLivers, shortestPath } =
+    summary;
+  const liverMap = new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l]));
+
+  return (
+    <div className="space-y-6">
+      {/* Pair Hero */}
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="flex flex-col items-center justify-center gap-4 text-center sm:flex-row sm:gap-8">
+          <button
+            onClick={() => onNavigate(`/livers/${liverA.slug}`)}
+            className="flex flex-col items-center gap-2 transition hover:opacity-80"
+          >
+            <span
+              className="flex h-16 w-16 items-center justify-center rounded-full text-3xl text-white shadow-md"
+              style={{ backgroundColor: liverA.colorHex }}
+            >
+              {liverA.oshiMark}
+            </span>
+            <span className="text-base font-extrabold text-slate-900">
+              {displayName(liverA, lang)}
+            </span>
+            <span className="text-[11px] font-semibold text-slate-500">{liverA.branch}</span>
+          </button>
+
+          <div className="space-y-1.5">
+            <div className="text-3xl font-black text-indigo-500">×</div>
+            {edge?.isCrossBranch && (
+              <span className="inline-block rounded-full bg-gradient-to-r from-indigo-500 to-amber-500 px-3 py-0.5 text-[10px] font-bold text-white">
+                JP×EN 越境ペア
+              </span>
+            )}
+            <div className="text-xs font-bold text-slate-600">
+              {edge ? `コラボ ${edge.collabCount}回 / 楽曲 ${edge.musicCount}回` : "まだ直接コラボなし"}
+            </div>
+            {edge?.firstCollabAt && (
+              <div className="text-[11px] text-slate-400">
+                初記録: {formatShortDate(edge.firstCollabAt)}
+              </div>
+            )}
+          </div>
+
+          <button
+            onClick={() => onNavigate(`/livers/${liverB.slug}`)}
+            className="flex flex-col items-center gap-2 transition hover:opacity-80"
+          >
+            <span
+              className="flex h-16 w-16 items-center justify-center rounded-full text-3xl text-white shadow-md"
+              style={{ backgroundColor: liverB.colorHex }}
+            >
+              {liverB.oshiMark}
+            </span>
+            <span className="text-base font-extrabold text-slate-900">
+              {displayName(liverB, lang)}
+            </span>
+            <span className="text-[11px] font-semibold text-slate-500">{liverB.branch}</span>
+          </button>
+        </div>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          {sharedGroups.map((g) => (
+            <span
+              key={g.id}
+              className="rounded-full px-3 py-1 text-xs font-bold text-white"
+              style={{ backgroundColor: g.colorHex }}
+            >
+              {lang === "ja" ? g.nameJa : g.nameEn}
+            </span>
+          ))}
+          {sharedEvents.map((ev) => (
+            <span
+              key={ev.id}
+              className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200"
+            >
+              🏆 {lang === "ja" ? ev.nameJa : ev.nameEn}
+            </span>
+          ))}
+          <button
+            onClick={() => onOpenSubmit([liverA.id, liverB.id])}
+            className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 hover:bg-indigo-100"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            この2人のコラボ・愛称を提供
+          </button>
+        </div>
+      </section>
+
+      {/* Shortest Path (Six Degrees) */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
+          <Route className="h-4 w-4 text-amber-500" />
+          最短経路（{shortestPath.length > 0 ? `${shortestPath.length - 1} ホップ` : "未接続"}）
+        </h2>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {shortestPath.map((liver, idx) => (
+            <div key={liver.id} className="flex items-center gap-2">
+              <button
+                onClick={() => onNavigate(`/livers/${liver.slug}`)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:border-indigo-300"
+              >
+                <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: liver.colorHex }} />
+                {liver.oshiMark} {displayName(liver, lang)}
+              </button>
+              {idx < shortestPath.length - 1 && (
+                <ArrowRight className="h-4 w-4 text-slate-400" />
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Mutual Livers */}
+      {mutualLivers.length > 0 && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
+            <Users className="h-4 w-4 text-indigo-500" />
+            共通のつながり ({mutualLivers.length}名)
+          </h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {mutualLivers.map((liver) => (
+              <button
+                key={liver.id}
+                onClick={() => onNavigate(`/livers/${liver.slug}`)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:border-indigo-300"
+              >
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: liver.colorHex }} />
+                {liver.oshiMark} {displayName(liver, lang)}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Timeline */}
+      <section className="space-y-3">
+        <h2 className="text-lg font-extrabold text-slate-900">
+          コラボ年表 ({sharedStreams.length})
+        </h2>
+        {sharedStreams.length > 0 ? (
+          <div className="grid gap-4 md:grid-cols-2">
+            {sharedStreams.map((stream) => (
+              <StreamCard
+                key={stream.id}
+                stream={stream}
+                liverMap={liverMap}
+                lang={lang}
+                onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+            直接コラボはまだ記録されていません。公開アーカイブをご存知の場合は上のボタンから情報提供できます！
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

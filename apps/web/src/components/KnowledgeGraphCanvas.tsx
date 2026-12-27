@@ -1,0 +1,414 @@
+import { useEffect, useRef, useState } from "react";
+import type { EdgeKind, GraphEdge, GraphNode } from "@nijina/schema";
+import { displayName, type Lang } from "../lib/api";
+
+interface KnowledgeGraphCanvasProps {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  lang: Lang;
+  selectedNodeId?: string | null;
+  selectedEdgeId?: string | null;
+  highlightNodeIds?: Set<string>;
+  darkTheme?: boolean;
+  height?: number;
+  onSelectNode?: (node: GraphNode | null) => void;
+  onSelectEdge?: (edge: GraphEdge | null) => void;
+}
+
+const EDGE_COLORS: Record<EdgeKind, string> = {
+  collab: "#38bdf8",
+  music: "#ec4899",
+  wave: "#94a3b8",
+  unit: "#a855f7",
+  event: "#f59e0b",
+};
+
+function getPrimaryEdgeColor(edge: GraphEdge): string {
+  if (edge.isCrossBranch && edge.collabCount > 0) return "#f97316";
+  if (edge.kinds.includes("music")) return EDGE_COLORS.music;
+  if (edge.kinds.includes("unit")) return EDGE_COLORS.unit;
+  if (edge.kinds.includes("collab")) return EDGE_COLORS.collab;
+  if (edge.kinds.includes("event")) return EDGE_COLORS.event;
+  return EDGE_COLORS.wave;
+}
+
+export function KnowledgeGraphCanvas({
+  nodes,
+  edges,
+  lang,
+  selectedNodeId,
+  selectedEdgeId,
+  highlightNodeIds,
+  darkTheme = true,
+  height = 540,
+  onSelectNode,
+  onSelectEdge,
+}: KnowledgeGraphCanvasProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [size, setSize] = useState({ width: 800, height });
+  const [zoom, setZoom] = useState(0.92);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
+  const dragRef = useRef<{
+    dragging: boolean;
+    startX: number;
+    startY: number;
+    origPanX: number;
+    origPanY: number;
+    moved: boolean;
+  }>({ dragging: false, startX: 0, startY: 0, origPanX: 0, origPanY: 0, moved: false });
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver((entries) => {
+      const rect = entries[0].contentRect;
+      setSize({ width: Math.max(300, Math.floor(rect.width)), height });
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [height]);
+
+  // Fit bounds when node set changes dramatically
+  useEffect(() => {
+    if (nodes.length === 0) return;
+    const xs = nodes.map((n) => n.x);
+    const ys = nodes.map((n) => n.y);
+    const minX = Math.min(...xs);
+    const maxX = Math.max(...xs);
+    const minY = Math.min(...ys);
+    const maxY = Math.max(...ys);
+    const spanX = Math.max(220, maxX - minX + 180);
+    const spanY = Math.max(220, maxY - minY + 160);
+    const fitZoom = Math.min(1.5, Math.max(0.45, Math.min(size.width / spanX, size.height / spanY)));
+    const centerX = (minX + maxX) / 2;
+    const centerY = (minY + maxY) / 2;
+    setZoom(fitZoom);
+    setPan({ x: -centerX * fitZoom, y: -centerY * fitZoom });
+  }, [nodes.length, size.width, size.height]);
+
+  const toScreen = (x: number, y: number) => ({
+    sx: size.width / 2 + pan.x + x * zoom,
+    sy: size.height / 2 + pan.y + y * zoom,
+  });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = size.width * dpr;
+    canvas.height = size.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Background
+    if (darkTheme) {
+      const grad = ctx.createRadialGradient(
+        size.width / 2,
+        size.height / 2,
+        40,
+        size.width / 2,
+        size.height / 2,
+        Math.max(size.width, size.height) * 0.7
+      );
+      grad.addColorStop(0, "#1e293b");
+      grad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = grad;
+    } else {
+      ctx.fillStyle = "#f8fafc";
+    }
+    ctx.fillRect(0, 0, size.width, size.height);
+
+    // Subtle grid dots
+    ctx.fillStyle = darkTheme ? "rgba(148,163,184,0.12)" : "rgba(100,116,139,0.14)";
+    for (let gx = 20; gx < size.width; gx += 32) {
+      for (let gy = 20; gy < size.height; gy += 32) {
+        ctx.fillRect(gx, gy, 1.5, 1.5);
+      }
+    }
+
+    const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+    const activeNodeId = hoveredNodeId ?? selectedNodeId;
+    const neighborIds = new Set<string>();
+    if (activeNodeId) {
+      neighborIds.add(activeNodeId);
+      for (const e of edges) {
+        if (e.source === activeNodeId) neighborIds.add(e.target);
+        if (e.target === activeNodeId) neighborIds.add(e.source);
+      }
+    }
+
+    // Draw edges
+    for (const edge of edges) {
+      const a = nodeMap.get(edge.source);
+      const b = nodeMap.get(edge.target);
+      if (!a || !b) continue;
+      const pa = toScreen(a.x, a.y);
+      const pb = toScreen(b.x, b.y);
+      const isSelected = edge.id === selectedEdgeId;
+      const isIncident =
+        Boolean(activeNodeId) && (edge.source === activeNodeId || edge.target === activeNodeId);
+      const isPathHighlighted =
+        Boolean(highlightNodeIds) &&
+        highlightNodeIds!.has(edge.source) &&
+        highlightNodeIds!.has(edge.target);
+
+      ctx.beginPath();
+      ctx.moveTo(pa.sx, pa.sy);
+      ctx.lineTo(pb.sx, pb.sy);
+      ctx.strokeStyle = getPrimaryEdgeColor(edge);
+
+      if (isSelected || isPathHighlighted) {
+        ctx.globalAlpha = 0.98;
+        ctx.lineWidth = Math.max(3, Math.min(6, edge.weight * 0.7));
+      } else if (activeNodeId) {
+        ctx.globalAlpha = isIncident ? 0.85 : 0.08;
+        ctx.lineWidth = isIncident ? Math.max(1.8, Math.min(4.5, edge.weight * 0.55)) : 1;
+      } else {
+        ctx.globalAlpha = darkTheme ? 0.42 : 0.5;
+        ctx.lineWidth = Math.max(1.1, Math.min(4, edge.weight * 0.45));
+      }
+
+      if (edge.isCrossBranch && edge.collabCount > 0) {
+        ctx.setLineDash([6, 3]);
+      } else {
+        ctx.setLineDash([]);
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+
+    // Draw nodes
+    for (const node of nodes) {
+      const { sx, sy } = toScreen(node.x, node.y);
+      const baseRadius = Math.max(11, Math.min(24, 10 + node.degree * 0.85));
+      const radius = baseRadius * Math.min(1.25, Math.max(0.72, zoom));
+      const isSelected = node.id === selectedNodeId;
+      const isHovered = node.id === hoveredNodeId;
+      const isHighlighted = highlightNodeIds?.has(node.id) ?? false;
+      const dimmed =
+        Boolean(activeNodeId) && !neighborIds.has(node.id) && !isHighlighted;
+
+      ctx.globalAlpha = dimmed ? 0.22 : node.status === "graduated" ? 0.78 : 1;
+
+      // Halo glow
+      if (isSelected || isHovered || isHighlighted) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius + 7, 0, Math.PI * 2);
+        ctx.fillStyle = `${node.colorHex}44`;
+        ctx.fill();
+      }
+
+      // Main circle
+      ctx.beginPath();
+      ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = node.colorHex;
+      ctx.fill();
+
+      // Ring border (dashed style indicator for graduated livers via double border)
+      ctx.lineWidth = isSelected || isHighlighted ? 3 : 2;
+      ctx.strokeStyle =
+        node.status === "graduated"
+          ? darkTheme
+            ? "#cbd5e1"
+            : "#64748b"
+          : darkTheme
+            ? "#ffffff"
+            : "#0f172a";
+      if (node.status === "graduated") {
+        ctx.setLineDash([3, 2]);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Oshi mark
+      ctx.font = `${Math.max(10, Math.floor(radius * 0.95))}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(node.oshiMark, sx, sy + 0.5);
+
+      // Branch badge for EN / ex-ID
+      if (node.branch !== "JP") {
+        ctx.fillStyle = node.branch === "EN" ? "#f59e0b" : "#fb7185";
+        ctx.beginPath();
+        ctx.arc(sx + radius * 0.75, sy - radius * 0.75, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = darkTheme ? "#0f172a" : "#ffffff";
+        ctx.stroke();
+      }
+
+      // Label
+      const label = displayName(node, lang);
+      ctx.font = `${isSelected || isHovered ? "700" : "600"} 11px "Inter", "Noto Sans JP", sans-serif`;
+      const textWidth = ctx.measureText(label).width;
+      const lx = sx;
+      const ly = sy + radius + 12;
+      ctx.fillStyle = darkTheme ? "rgba(15,23,42,0.78)" : "rgba(255,255,255,0.88)";
+      ctx.fillRect(lx - textWidth / 2 - 4, ly - 7, textWidth + 8, 15);
+      ctx.fillStyle = darkTheme ? "#f8fafc" : "#0f172a";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, lx, ly + 0.5);
+    }
+    ctx.globalAlpha = 1;
+  }, [nodes, edges, size, zoom, pan, hoveredNodeId, selectedNodeId, selectedEdgeId, highlightNodeIds, lang, darkTheme]);
+
+  const hitTestNode = (clientX: number, clientY: number): GraphNode | null => {
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!rect) return null;
+    const mx = clientX - rect.left;
+    const my = clientY - rect.top;
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const node = nodes[i];
+      const { sx, sy } = toScreen(node.x, node.y);
+      const radius = Math.max(14, Math.min(26, 10 + node.degree * 0.85)) * Math.min(1.25, Math.max(0.72, zoom));
+      const dx = mx - sx;
+      const dy = my - sy;
+      if (dx * dx + dy * dy <= (radius + 4) * (radius + 4)) return node;
+    }
+    return null;
+  };
+
+  const hitTestEdge = (clientX: number, clientY: number): GraphEdge | null => {
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!rect) return null;
+    const mx = clientX - rect.left;
+    const my = clientY - rect.top;
+    const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+    let best: GraphEdge | null = null;
+    let bestDist = 7;
+
+    for (const edge of edges) {
+      const a = nodeMap.get(edge.source);
+      const b = nodeMap.get(edge.target);
+      if (!a || !b) continue;
+      const pa = toScreen(a.x, a.y);
+      const pb = toScreen(b.x, b.y);
+      const dx = pb.sx - pa.sx;
+      const dy = pb.sy - pa.sy;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) continue;
+      const t = Math.max(0, Math.min(1, ((mx - pa.sx) * dx + (my - pa.sy) * dy) / lenSq));
+      const px = pa.sx + t * dx;
+      const py = pa.sy + t * dy;
+      const dist = Math.hypot(mx - px, my - py);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = edge;
+      }
+    }
+    return best;
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      className={`relative w-full overflow-hidden rounded-2xl border ${
+        darkTheme ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-slate-50"
+      }`}
+      style={{ height }}
+    >
+      <canvas
+        ref={canvasRef}
+        style={{ width: size.width, height, cursor: dragRef.current.dragging ? "grabbing" : hoveredNodeId ? "pointer" : "grab" }}
+        onPointerDown={(e) => {
+          dragRef.current = {
+            dragging: true,
+            startX: e.clientX,
+            startY: e.clientY,
+            origPanX: pan.x,
+            origPanY: pan.y,
+            moved: false,
+          };
+          (e.target as HTMLCanvasElement).setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          if (dragRef.current.dragging) {
+            const dx = e.clientX - dragRef.current.startX;
+            const dy = e.clientY - dragRef.current.startY;
+            if (Math.hypot(dx, dy) > 4) dragRef.current.moved = true;
+            setPan({ x: dragRef.current.origPanX + dx, y: dragRef.current.origPanY + dy });
+          } else {
+            const hit = hitTestNode(e.clientX, e.clientY);
+            setHoveredNodeId(hit?.id ?? null);
+          }
+        }}
+        onPointerUp={(e) => {
+          const moved = dragRef.current.moved;
+          dragRef.current.dragging = false;
+          if (!moved) {
+            const hitNode = hitTestNode(e.clientX, e.clientY);
+            if (hitNode) {
+              onSelectNode?.(hitNode);
+              return;
+            }
+            const hitEdge = hitTestEdge(e.clientX, e.clientY);
+            if (hitEdge) {
+              onSelectEdge?.(hitEdge);
+              return;
+            }
+            onSelectNode?.(null);
+            onSelectEdge?.(null);
+          }
+        }}
+        onWheel={(e) => {
+          e.preventDefault();
+          const factor = e.deltaY < 0 ? 1.09 : 0.92;
+          setZoom((z) => Math.max(0.4, Math.min(2.6, z * factor)));
+        }}
+      />
+
+      {/* Legend */}
+      <div
+        className={`pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-2 rounded-xl px-3 py-1.5 text-[10px] font-semibold ${
+          darkTheme
+            ? "bg-slate-900/80 text-slate-200 ring-1 ring-slate-700"
+            : "bg-white/90 text-slate-700 ring-1 ring-slate-200"
+        }`}
+      >
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2 w-4 rounded bg-sky-400" />
+          Collab
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2 w-4 rounded bg-pink-500" />
+          Music
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2 w-4 rounded bg-orange-500" />
+          JP×EN
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2 w-4 rounded bg-purple-500" />
+          Unit
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full border border-dashed border-slate-400 bg-slate-500" />
+          {lang === "ja" ? "卒業記録" : "Graduated"}
+        </span>
+      </div>
+
+      {/* Zoom Controls */}
+      <div className="absolute bottom-3 right-3 flex items-center gap-1">
+        <button
+          onClick={() => setZoom((z) => Math.max(0.4, z * 0.85))}
+          className="rounded-lg bg-slate-800/85 px-2.5 py-1 text-xs font-bold text-white hover:bg-slate-700"
+          aria-label="Zoom out"
+        >
+          −
+        </button>
+        <button
+          onClick={() => setZoom((z) => Math.min(2.6, z * 1.18))}
+          className="rounded-lg bg-slate-800/85 px-2.5 py-1 text-xs font-bold text-white hover:bg-slate-700"
+          aria-label="Zoom in"
+        >
+          ＋
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nijina-link-web",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-27",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    { "pattern": "nijina.link", "custom_domain": true },
+    { "pattern": "www.nijina.link", "custom_domain": true }
+  ],
+  "vars": {
+    "APP_ENV": "production",
+    "NIJINA_DOMAIN": "nijina.link"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nijina-db",
+      "database_id": "2758591c-e5fb-4740-911a-9db73edda8f0"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "SNAPSHOTS",
+      "bucket_name": "nijina-snapshots"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "FLAGS",
+      "id": "95e88406fa8846a7abafe55c9ebe90d9"
+    }
+  ]
+}

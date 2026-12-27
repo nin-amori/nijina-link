@@ -1,0 +1,4908 @@
+{
+  "version": "v0.1.0-20261227",
+  "generatedAt": "2026-12-27T06:49:55.426Z",
+  "referenceDate": "2026-12-27",
+  "stats": {
+    "totalLivers": 24,
+    "activeLivers": 21,
+    "graduatedLivers": 3,
+    "jpLivers": 17,
+    "enLivers": 6,
+    "totalStreams": 85,
+    "totalEdges": 101,
+    "crossBranchEdges": 42
+  },
+  "livers": [
+    {
+      "id": "elira-pendora",
+      "slug": "elira-pendora",
+      "nameJa": "エリーラ ペンドラ",
+      "nameEn": "Elira Pendora",
+      "aliases": [
+        "エリーラ",
+        "Elira",
+        "Ewiwa"
+      ],
+      "branch": "EN",
+      "status": "active",
+      "debutDate": "2021-05-16",
+      "birthday": "10-12",
+      "colorHex": "#93C5FD",
+      "oshiMark": "🌤",
+      "youtubeChannelId": "UCIeSUTOTkF9Hs7q3SGcO-Ow",
+      "xHandle": "EliraPendora",
+      "waveId": "lazulight",
+      "unitIds": [
+        "lazulight"
+      ],
+      "summaryJa": "LazuLight所属の太陽竜。日本語も流暢でJP×ENコラボ企画の心強い架け橋。",
+      "summaryEn": "Solar sky dragon of LazuLight; fluent in Japanese and a key JP×EN bridge."
+    },
+    {
+      "id": "pomu-rainpuff",
+      "slug": "pomu-rainpuff",
+      "nameJa": "ぽむ れいんぱふ",
+      "nameEn": "Pomu Rainpuff",
+      "aliases": [
+        "ぽむ",
+        "Pomu"
+      ],
+      "branch": "EN",
+      "status": "graduated",
+      "debutDate": "2021-05-16",
+      "graduatedDate": "2024-01-20",
+      "birthday": "05-25",
+      "colorHex": "#4ADE80",
+      "oshiMark": "🧚",
+      "youtubeChannelId": "UCP4nS671988e3v8wR_9w6XA",
+      "waveId": "lazulight",
+      "unitIds": [
+        "lazulight"
+      ],
+      "summaryJa": "元LazuLightの妖精。メタルギア愛と高い歌唱・企画力で愛された卒業ライバー。",
+      "summaryEn": "Graduated LazuLight fairy remembered for boundless passion and memorable collabs."
+    },
+    {
+      "id": "shu-yamino",
+      "slug": "shu-yamino",
+      "nameJa": "闇ノシュウ",
+      "nameEn": "Shu Yamino",
+      "aliases": [
+        "シュウ",
+        "Shu",
+        "闇ノ"
+      ],
+      "branch": "EN",
+      "status": "active",
+      "debutDate": "2021-12-20",
+      "birthday": "05-02",
+      "colorHex": "#A78BFA",
+      "oshiMark": "👟",
+      "youtubeChannelId": "UCG0rzBZV_QMP4MtWg6I78PA",
+      "xHandle": "shu_yamino",
+      "waveId": "luxiem",
+      "unitIds": [
+        "luxiem"
+      ],
+      "summaryJa": "Luxiemの呪術師。高いゲームスキルと流暢な日本語でJPライバーとも親交が深い。",
+      "summaryEn": "Sorcerer of Luxiem with fluent Japanese and frequent cross-branch collabs."
+    },
+    {
+      "id": "luca-kaneshiro",
+      "slug": "luca-kaneshiro",
+      "nameJa": "ルカ・カネシロ",
+      "nameEn": "Luca Kaneshiro",
+      "aliases": [
+        "ルカ",
+        "Luca",
+        "Pog"
+      ],
+      "branch": "EN",
+      "status": "active",
+      "debutDate": "2021-12-20",
+      "birthday": "04-10",
+      "colorHex": "#FBBF24",
+      "oshiMark": "🦁",
+      "youtubeChannelId": "UC7Gb7Uawe20QyFibhLl1lzA",
+      "xHandle": "luca_kaneshiro",
+      "waveId": "luxiem",
+      "unitIds": [
+        "luxiem"
+      ],
+      "summaryJa": "Luxiemの黄金のボス。圧倒的な明るさとJP勢との熱狂的なマイクラ/Apex絡みが名物。",
+      "summaryEn": "Energetic mafia boss of Luxiem sparking joyful collabs across JP and EN."
+    },
+    {
+      "id": "selen-tatsuki",
+      "slug": "selen-tatsuki",
+      "nameJa": "セレン 龍月",
+      "nameEn": "Selen Tatsuki",
+      "aliases": [
+        "セレン",
+        "Selen"
+      ],
+      "branch": "EN",
+      "status": "graduated",
+      "debutDate": "2021-07-18",
+      "graduatedDate": "2024-02-05",
+      "birthday": "11-30",
+      "colorHex": "#C084FC",
+      "oshiMark": "🏆",
+      "youtubeChannelId": "UCV1xUwfM2v2oBtT3JNvic3w",
+      "waveId": "obsydia",
+      "unitIds": [
+        "obsydia"
+      ],
+      "summaryJa": "元OBSYDIAの月竜。大規模国際コラボやAPEX大会で箱を越えて多くのファンを繋いだ。",
+      "summaryEn": "Graduated OBSYDIA lunar dragon remembered for ambitious cross-branch tournaments."
+    },
+    {
+      "id": "petra-gurin",
+      "slug": "petra-gurin",
+      "nameJa": "ペトラ グリン",
+      "nameEn": "Petra Gurin",
+      "aliases": [
+        "ペトラ",
+        "Petra"
+      ],
+      "branch": "EN",
+      "status": "active",
+      "debutDate": "2021-07-18",
+      "birthday": "12-04",
+      "colorHex": "#FB923C",
+      "oshiMark": "🐧",
+      "youtubeChannelId": "UCgA2jKRkQ4_8FqfE2L0q1kQ",
+      "xHandle": "Petra_Gurin",
+      "waveId": "obsydia",
+      "unitIds": [
+        "obsydia"
+      ],
+      "summaryJa": "OBSYDIAのペンギン。日本語配信や音楽コラボでJP/ENの距離をぐっと近づける。",
+      "summaryEn": "Charming penguin of OBSYDIA actively joining JP & EN music and gaming events."
+    },
+    {
+      "id": "mito-tsukino",
+      "slug": "mito-tsukino",
+      "nameJa": "月ノ美兎",
+      "nameEn": "Mito Tsukino",
+      "aliases": [
+        "委員長",
+        "みとちゃん",
+        "Mito"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2018-02-08",
+      "birthday": "09-24",
+      "colorHex": "#D93848",
+      "oshiMark": "🐰",
+      "youtubeChannelId": "UCD-miitqNY3nyukJ4Fnf4_A",
+      "xHandle": "MitoTsukino",
+      "waveId": "jp-1st",
+      "unitIds": [
+        "jk-gumi"
+      ],
+      "summaryJa": "にじさんじ1期生。独自の企画力とサブカル知識で箱の文化を切り拓いてきた委員長。",
+      "summaryEn": "1st wave pioneer known for creative projects and deep subculture curation."
+    },
+    {
+      "id": "kaede-higuchi",
+      "slug": "kaede-higuchi",
+      "nameJa": "樋口楓",
+      "nameEn": "Kaede Higuchi",
+      "aliases": [
+        "でろーん",
+        "Deron",
+        "Kaede"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2018-02-08",
+      "birthday": "09-03",
+      "colorHex": "#F59E0B",
+      "oshiMark": "🍁",
+      "youtubeChannelId": "UCsg-YqdqQ-KFF0LNk23BY4A",
+      "xHandle": "HiguchiKaede",
+      "waveId": "jp-1st",
+      "unitIds": [
+        "jk-gumi"
+      ],
+      "summaryJa": "にじさんじ1期生。音楽活動からバラエティ、ゲーム大会までパワフルにこなす頼れる先輩。",
+      "summaryEn": "Energetic 1st wave vocalist and entertainer active across music and events."
+    },
+    {
+      "id": "rin-shizuka",
+      "slug": "rin-shizuka",
+      "nameJa": "静凛",
+      "nameEn": "Rin Shizuka",
+      "aliases": [
+        "しずりん",
+        "凛先輩",
+        "Rin"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2018-02-08",
+      "birthday": "04-24",
+      "colorHex": "#7C3AED",
+      "oshiMark": "💜",
+      "youtubeChannelId": "UC6oDys1BGgBsIC3WhG1BovQ",
+      "xHandle": "Shizurin23",
+      "waveId": "jp-1st",
+      "unitIds": [
+        "jk-gumi"
+      ],
+      "summaryJa": "にじさんじ1期生。落ち着いた声と長時間のゲーム配信で愛されるJK組の一人。",
+      "summaryEn": "Calm-voiced 1st wave gamer known for cozy marathon streams."
+    },
+    {
+      "id": "kuzuha",
+      "slug": "kuzuha",
+      "nameJa": "葛葉",
+      "nameEn": "Kuzuha",
+      "aliases": [
+        "くずは",
+        "サーニャ",
+        "Kuzuha"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2018-03-08",
+      "birthday": "11-10",
+      "colorHex": "#6366F1",
+      "oshiMark": "🎲",
+      "youtubeChannelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
+      "xHandle": "Vamp_Kuzu",
+      "waveId": "gamers",
+      "unitIds": [
+        "chronoir",
+        "dokuzuhonsha"
+      ],
+      "summaryJa": "元ゲーマーズの吸血鬼。FPSから大型企画、音楽まで圧倒的な熱量で牽引する。",
+      "summaryEn": "Former Gamers vampire leading major tournaments, FPS collabs, and ChroNoiR."
+    },
+    {
+      "id": "kanae",
+      "slug": "kanae",
+      "nameJa": "叶",
+      "nameEn": "Kanae",
+      "aliases": [
+        "かなえ",
+        "かなかな",
+        "Kanae"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2018-05-02",
+      "birthday": "07-07",
+      "colorHex": "#38BDF8",
+      "oshiMark": "🔫",
+      "youtubeChannelId": "UCspv01oxUFf_MTSipURRhkA",
+      "xHandle": "Kanae_2434",
+      "waveId": "gamers",
+      "unitIds": [
+        "chronoir"
+      ],
+      "summaryJa": "元ゲーマーズ。幅広い交友関係と企画運営力、そして優しいトーンでJP・ENを越えて繋ぐハブ的存在。",
+      "summaryEn": "Social hub connecting JP and EN livers through massive collabs and ChroNoiR."
+    },
+    {
+      "id": "hayato-kagami",
+      "slug": "hayato-kagami",
+      "nameJa": "加賀美ハヤト",
+      "nameEn": "Hayato Kagami",
+      "aliases": [
+        "社長",
+        "ハヤト",
+        "Hayato"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2019-07-03",
+      "birthday": "12-02",
+      "colorHex": "#94A3B8",
+      "oshiMark": "🏢",
+      "youtubeChannelId": "UCmovZ2th3Sqpd00F5RdeigQ",
+      "xHandle": "H_KAGAMI2434",
+      "waveId": "smc-gumi",
+      "unitIds": [
+        "rof-mao"
+      ],
+      "summaryJa": "SMC組・ROF-MAO。玩具会社の若社長で、熱いロック歌唱とカードゲーム・大会実況が持ち味。",
+      "summaryEn": "CEO of Kagami Industries; rock vocalist and core host of ROF-MAO & SMC-gumi."
+    },
+    {
+      "id": "haru-kaida",
+      "slug": "haru-kaida",
+      "nameJa": "甲斐田晴",
+      "nameEn": "Haru Kaida",
+      "aliases": [
+        "甲斐田",
+        "かいだ",
+        "Haru"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2020-04-02",
+      "birthday": "10-25",
+      "colorHex": "#06B6D4",
+      "oshiMark": "🌞",
+      "youtubeChannelId": "UCo2N7C-Z91waaR6lF3LL_jw",
+      "xHandle": "Kaida_Haru",
+      "waveId": "valz",
+      "unitIds": [
+        "rof-mao"
+      ],
+      "summaryJa": "VΔLZ・ROF-MAO。作曲や弾き語りなどの音楽スキルと愛されキャラで人気。",
+      "summaryEn": "Singer-songwriter in VΔLZ and ROF-MAO with strong musical collaborations."
+    },
+    {
+      "id": "minato-fuwa",
+      "slug": "minato-fuwa",
+      "nameJa": "不破湊",
+      "nameEn": "Minato Fuwa",
+      "aliases": [
+        "ふわっち",
+        "不破っち",
+        "Fuwa"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2019-11-28",
+      "birthday": "04-18",
+      "colorHex": "#EC4899",
+      "oshiMark": "🥂",
+      "youtubeChannelId": "UC6wvdADTJ88OfIbJYIpAaDA",
+      "xHandle": "Fuwa_Minato",
+      "waveId": "夜王国",
+      "unitIds": [
+        "rof-mao",
+        "meshers"
+      ],
+      "summaryJa": "ROF-MAO・メッシャーズ。ホストならではのトーク力と音楽・ゲームセンスで幅広い層から支持。",
+      "summaryEn": "Versatile entertainer in ROF-MAO known for humor, music, and high-level gaming."
+    },
+    {
+      "id": "kenmochi-toya",
+      "slug": "kenmochi-toya",
+      "nameJa": "剣持刀也",
+      "nameEn": "Toya Kenmochi",
+      "aliases": [
+        "もちさん",
+        "刀也",
+        "剣持",
+        "Toya"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2018-03-06",
+      "birthday": "08-22",
+      "colorHex": "#8B5CF6",
+      "oshiMark": "⚔",
+      "youtubeChannelId": "UCv1fFr156jc65EMiLbaLImw",
+      "xHandle": "rei_Toya_rei",
+      "waveId": "jp-2nd",
+      "unitIds": [
+        "rof-mao"
+      ],
+      "summaryJa": "2期生・ROF-MAO・咎人。鋭いツッコミと大型企画主催・ラップバトルなどで絶大な存在感。",
+      "summaryEn": "2nd wave razor-sharp MC and host of ROF-MAO and Togabito."
+    },
+    {
+      "id": "lize-helesta",
+      "slug": "lize-helesta",
+      "nameJa": "リゼ・ヘルエスタ",
+      "nameEn": "Lize Helesta",
+      "aliases": [
+        "リゼ様",
+        "リゼちゃん",
+        "Lize"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2019-03-22",
+      "birthday": "05-25",
+      "colorHex": "#0EA5E9",
+      "oshiMark": "👑",
+      "youtubeChannelId": "UCZ1xuCK1kNmn5RzPYIZop3w",
+      "xHandle": "Lize_Helesta",
+      "waveId": "sanbaka",
+      "unitIds": [
+        "sanbaka"
+      ],
+      "summaryJa": "さんばかの第二皇女。丁寧で軽快なMCとRPG愛でファンに愛される。",
+      "summaryEn": "Second princess of Sanbaka, admired for crisp commentary and RPG love."
+    },
+    {
+      "id": "ange-katrina",
+      "slug": "ange-katrina",
+      "nameJa": "アンジュ・カトリーナ",
+      "nameEn": "Ange Katrina",
+      "aliases": [
+        "アンジュ",
+        "Ange"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2019-03-22",
+      "birthday": "09-30",
+      "colorHex": "#EF4444",
+      "oshiMark": "⚖",
+      "youtubeChannelId": "UCHVXbQzkl3rDfsXWo8xi2qw",
+      "xHandle": "Ange_Katrina_",
+      "waveId": "sanbaka",
+      "unitIds": [
+        "sanbaka"
+      ],
+      "summaryJa": "さんばかの錬金術師。抜群のワードセンスとリアクションでコラボを盛り上げる。",
+      "summaryEn": "Alchemist of Sanbaka with legendary wit and comedic timing."
+    },
+    {
+      "id": "toko-inui",
+      "slug": "toko-inui",
+      "nameJa": "戌亥とこ",
+      "nameEn": "Toko Inui",
+      "aliases": [
+        "とこちゃん",
+        "いぬいとこ",
+        "Toko"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2019-03-22",
+      "birthday": "09-09",
+      "colorHex": "#9F1239",
+      "oshiMark": "🍹",
+      "youtubeChannelId": "UCXRlIK3Cw_TijQC5kS_Q_pw",
+      "xHandle": "inui_toko",
+      "waveId": "sanbaka",
+      "unitIds": [
+        "sanbaka"
+      ],
+      "summaryJa": "さんばかのケルベロス。圧倒的な歌唱力と関西弁の親しみやすいトークが魅力。",
+      "summaryEn": "Cerberus of Sanbaka celebrated for powerhouse vocals and warm Kansai banter."
+    },
+    {
+      "id": "sara-hoshikawa",
+      "slug": "sara-hoshikawa",
+      "nameJa": "星川サラ",
+      "nameEn": "Sara Hoshikawa",
+      "aliases": [
+        "星川",
+        "サラちゃん",
+        "Sara"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2019-10-17",
+      "birthday": "08-07",
+      "colorHex": "#FACC15",
+      "oshiMark": "🌟",
+      "youtubeChannelId": "UC9V3Y3_uzU5e-usObb6IE1w",
+      "xHandle": "Sara_Hoshikawa",
+      "waveId": "fumi-yamagami-sara",
+      "unitIds": [],
+      "summaryJa": "明るいエネルギーと人懐っこさでJP・EN問わず多くのコラボを生み出すムードメーカー。",
+      "summaryEn": "Bright mood-maker sparking energetic JP and cross-branch collaborations."
+    },
+    {
+      "id": "kizuku-yashiro",
+      "slug": "kizuku-yashiro",
+      "nameJa": "社築",
+      "nameEn": "Kizuku Yashiro",
+      "aliases": [
+        "社さん",
+        "やしろ",
+        "Yashiro"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2018-06-05",
+      "birthday": "11-23",
+      "colorHex": "#10B981",
+      "oshiMark": "🖥",
+      "youtubeChannelId": "UCKMYISTJAQ8xTplUPHiABlA",
+      "xHandle": "846kizuQ",
+      "waveId": "seeds-1st",
+      "unitIds": [
+        "dokuzuhonsha"
+      ],
+      "summaryJa": "元SEのIT企業社員。音ゲー・TCG・大会監督までこなす知識と包容力の塊。",
+      "summaryEn": "Rhythm-game master, tournament coach, and trusted member of Dokuzuhonsha."
+    },
+    {
+      "id": "salome-hyakumantenbara",
+      "slug": "salome-hyakumantenbara",
+      "nameJa": "壱百満天原サロメ",
+      "nameEn": "Salome Hyakumantenbara",
+      "aliases": [
+        "サロメ嬢",
+        "サロメ",
+        "Salome"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2022-05-24",
+      "birthday": "01-01",
+      "colorHex": "#A855F7",
+      "oshiMark": "💯",
+      "youtubeChannelId": "UCgIfLpQvelloDi8I0Ycbwpg",
+      "xHandle": "1000000lome",
+      "unitIds": [],
+      "summaryJa": "一般女性として鮮烈なデビューを飾ったお嬢様系ライバー。独特の世界観で人気。",
+      "summaryEn": "Sensational solo-debut ojou-sama capturing fans with theatrical charm."
+    },
+    {
+      "id": "himawari-honma",
+      "slug": "himawari-honma",
+      "nameJa": "本間ひまわり",
+      "nameEn": "Himawari Honma",
+      "aliases": [
+        "ひまちゃん",
+        "ほんひま",
+        "Himawari"
+      ],
+      "branch": "JP",
+      "status": "active",
+      "debutDate": "2018-07-06",
+      "birthday": "08-10",
+      "colorHex": "#FDE047",
+      "oshiMark": "🌻",
+      "youtubeChannelId": "UC0g1AE0DOjBYnLHKgoRWN1w",
+      "xHandle": "honmahimawari",
+      "waveId": "gamers",
+      "unitIds": [
+        "dokuzuhonsha"
+      ],
+      "summaryJa": "元ゲーマーズ。太陽のような明るさと直感プレイで多くの先輩後輩と繋がる。",
+      "summaryEn": "Sunny former Gamers member beloved in Dokuzuhonsha and big server events."
+    },
+    {
+      "id": "mayuzumi-kai",
+      "slug": "mayuzumi-kai",
+      "nameJa": "黛灰",
+      "nameEn": "Kai Mayuzumi",
+      "aliases": [
+        "まゆゆ",
+        "黛",
+        "Mayuzumi"
+      ],
+      "branch": "JP",
+      "status": "graduated",
+      "debutDate": "2019-07-24",
+      "graduatedDate": "2022-07-28",
+      "birthday": "09-28",
+      "colorHex": "#475569",
+      "oshiMark": "💻",
+      "youtubeChannelId": "UCb5JxV6vKlYVknoJB8TnyYg",
+      "waveId": "blues",
+      "unitIds": [
+        "meshers"
+      ],
+      "summaryJa": "元ぶるーず・メッシャーズ。独自の物語展開と鋭いゲーム分析で今なお愛される卒業ライバー。",
+      "summaryEn": "Graduated Blues & Meshers hacker cherished for unforgettable storytelling."
+    },
+    {
+      "id": "hana-macchia",
+      "slug": "hana-macchia",
+      "nameJa": "ハナ・マキア",
+      "nameEn": "Hana Macchia",
+      "aliases": [
+        "ハナちゃん",
+        "Hana"
+      ],
+      "branch": "ex-ID",
+      "status": "active",
+      "debutDate": "2019-09-15",
+      "birthday": "01-19",
+      "colorHex": "#FB7185",
+      "oshiMark": "🌺",
+      "youtubeChannelId": "UCpJtk0myq5Wsp66y9-hR6cA",
+      "xHandle": "Hana_Macchia",
+      "unitIds": [],
+      "summaryJa": "元NIJISANJI ID出身。英語・インドネシア語・日本語でJPとENの架け橋になる存在。",
+      "summaryEn": "Former ID liver bridging JP, ID, and EN communities with effortless warmth."
+    }
+  ],
+  "groups": [
+    {
+      "id": "jp-1st",
+      "slug": "jp-1st",
+      "nameJa": "にじさんじ1期生（JK組含む）",
+      "nameEn": "NIJISANJI 1st Wave",
+      "kind": "wave",
+      "branch": "JP",
+      "memberIds": [
+        "mito-tsukino",
+        "kaede-higuchi",
+        "rin-shizuka"
+      ],
+      "formedDate": "2018-02-08",
+      "colorHex": "#D93848",
+      "descriptionJa": "2018年2月にデビューしたにじさんじの原点となる同期。",
+      "descriptionEn": "The original 2018 debut wave that launched Nijisanji."
+    },
+    {
+      "id": "jk-gumi",
+      "slug": "jk-gumi",
+      "nameJa": "JK組",
+      "nameEn": "JK-gumi",
+      "kind": "official_unit",
+      "branch": "JP",
+      "memberIds": [
+        "mito-tsukino",
+        "kaede-higuchi",
+        "rin-shizuka"
+      ],
+      "formedDate": "2018-03-01",
+      "colorHex": "#E11D48",
+      "descriptionJa": "月ノ美兎・樋口楓・静凛による伝説の3人ユニット。",
+      "descriptionEn": "Iconic trio of Mito, Kaede, and Rin."
+    },
+    {
+      "id": "chronoir",
+      "slug": "chronoir",
+      "nameJa": "ChroNoiR",
+      "nameEn": "ChroNoiR",
+      "kind": "official_unit",
+      "branch": "JP",
+      "memberIds": [
+        "kuzuha",
+        "kanae"
+      ],
+      "formedDate": "2018-07-17",
+      "colorHex": "#6366F1",
+      "descriptionJa": "叶と葛葉によるトップ人気ユニット。音楽・番組・ライブで多方面に活躍。",
+      "descriptionEn": "Flagship duo of Kanae and Kuzuha active in music, shows, and live concerts."
+    },
+    {
+      "id": "rof-mao",
+      "slug": "rof-mao",
+      "nameJa": "ROF-MAO",
+      "nameEn": "ROF-MAO",
+      "kind": "official_unit",
+      "branch": "JP",
+      "memberIds": [
+        "hayato-kagami",
+        "kenmochi-toya",
+        "minato-fuwa",
+        "haru-kaida"
+      ],
+      "formedDate": "2021-10-21",
+      "colorHex": "#0EA5E9",
+      "descriptionJa": "加賀美ハヤト・剣持刀也・不破湊・甲斐田晴によるカッコよさ追求型ユニット。",
+      "descriptionEn": "High-energy quartet pursuing coolness across variety shows and concerts."
+    },
+    {
+      "id": "sanbaka",
+      "slug": "sanbaka",
+      "nameJa": "さんばか",
+      "nameEn": "Sanbaka",
+      "kind": "official_unit",
+      "branch": "JP",
+      "memberIds": [
+        "lize-helesta",
+        "ange-katrina",
+        "toko-inui"
+      ],
+      "formedDate": "2019-03-22",
+      "colorHex": "#F43F5E",
+      "descriptionJa": "リゼ・ヘルエスタ、アンジュ・カトリーナ、戌亥とこの愛され同期トリオ。",
+      "descriptionEn": "Beloved sync trio of Lize, Ange, and Toko."
+    },
+    {
+      "id": "dokuzuhonsha",
+      "slug": "dokuzuhonsha",
+      "nameJa": "ド葛本社",
+      "nameEn": "Dokuzuhonsha",
+      "kind": "unofficial_combo",
+      "branch": "JP",
+      "memberIds": [
+        "kuzuha",
+        "kizuku-yashiro",
+        "himawari-honma"
+      ],
+      "formedDate": "2018-10-01",
+      "colorHex": "#10B981",
+      "descriptionJa": "葛葉・社築・本間ひまわりらによる家族のような温かい人気ユニット。",
+      "descriptionEn": "Beloved family-like unit featuring Kuzuha, Yashiro, and Himawari."
+    },
+    {
+      "id": "meshers",
+      "slug": "meshers",
+      "nameJa": "メッシャーズ",
+      "nameEn": "Meshers",
+      "kind": "unofficial_combo",
+      "branch": "JP",
+      "memberIds": [
+        "minato-fuwa",
+        "mayuzumi-kai"
+      ],
+      "formedDate": "2020-02-01",
+      "colorHex": "#EC4899",
+      "descriptionJa": "不破湊・黛灰（卒業）らによる息ぴったりの名トリオ系ユニット。",
+      "descriptionEn": "Iconic combo including Minato Fuwa and graduated member Kai Mayuzumi."
+    },
+    {
+      "id": "lazulight",
+      "slug": "lazulight",
+      "nameJa": "LazuLight",
+      "nameEn": "LazuLight",
+      "kind": "wave",
+      "branch": "EN",
+      "memberIds": [
+        "elira-pendora",
+        "pomu-rainpuff"
+      ],
+      "formedDate": "2021-05-16",
+      "colorHex": "#38BDF8",
+      "descriptionJa": "NIJISANJI EN 1期生ユニット。",
+      "descriptionEn": "NIJISANJI EN 1st wave unit."
+    },
+    {
+      "id": "obsydia",
+      "slug": "obsydia",
+      "nameJa": "OBSYDIA",
+      "nameEn": "OBSYDIA",
+      "kind": "wave",
+      "branch": "EN",
+      "memberIds": [
+        "selen-tatsuki",
+        "petra-gurin"
+      ],
+      "formedDate": "2021-07-18",
+      "colorHex": "#A855F7",
+      "descriptionJa": "NIJISANJI EN 2期生ユニット。",
+      "descriptionEn": "NIJISANJI EN 2nd wave unit."
+    },
+    {
+      "id": "luxiem",
+      "slug": "luxiem",
+      "nameJa": "Luxiem",
+      "nameEn": "Luxiem",
+      "kind": "wave",
+      "branch": "EN",
+      "memberIds": [
+        "shu-yamino",
+        "luca-kaneshiro"
+      ],
+      "formedDate": "2021-12-20",
+      "colorHex": "#F59E0B",
+      "descriptionJa": "NIJISANJI EN 4期生ユニット。世界規模でJP・ENの架け橋に。",
+      "descriptionEn": "NIJISANJI EN 4th wave sparking global JP×EN community connections."
+    }
+  ],
+  "events": [
+    {
+      "id": "nijisanji-koshien-2026",
+      "slug": "nijisanji-koshien-2026",
+      "nameJa": "にじさんじ甲子園2026",
+      "nameEn": "Nijisanji Koshien 2026",
+      "startDate": "2026-08-10",
+      "endDate": "2026-08-12",
+      "participantIds": [
+        "kenmochi-toya",
+        "kuzuha",
+        "kanae",
+        "hayato-kagami",
+        "kizuku-yashiro",
+        "lize-helesta",
+        "sara-hoshikawa",
+        "elira-pendora"
+      ],
+      "colorHex": "#F97316",
+      "descriptionJa": "毎年夏を熱狂させるパワプロ大型箱企画。監督と選手たちによるドラマが多数生まれる。",
+      "descriptionEn": "Annual flagship summer baseball tournament connecting livers across waves and branches."
+    },
+    {
+      "id": "niji-gta-2026",
+      "slug": "niji-gta-2026",
+      "nameJa": "にじさんじGTA 2026",
+      "nameEn": "NijiGTA 2026",
+      "startDate": "2026-06-15",
+      "endDate": "2026-06-24",
+      "participantIds": [
+        "kanae",
+        "kuzuha",
+        "sara-hoshikawa",
+        "minato-fuwa",
+        "shu-yamino",
+        "luca-kaneshiro",
+        "hana-macchia",
+        "petra-gurin"
+      ],
+      "colorHex": "#06B6D4",
+      "descriptionJa": "JP・EN・元IDが同じ街に集結し、無数の初コラボや名場面を生み出した大型サーバー企画。",
+      "descriptionEn": "Massive cross-branch server event sparking dozens of first-time JP×EN collaborations."
+    },
+    {
+      "id": "nijisanji-music-fest-2026",
+      "slug": "nijisanji-music-fest-2026",
+      "nameJa": "にじナ音楽祭・歌枠リレー",
+      "nameEn": "NIJISANJI Music Relay",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-27",
+      "participantIds": [
+        "kaede-higuchi",
+        "toko-inui",
+        "haru-kaida",
+        "mito-tsukino",
+        "elira-pendora",
+        "petra-gurin",
+        "salome-hyakumantenbara"
+      ],
+      "colorHex": "#EC4899",
+      "descriptionJa": "年末を彩る楽曲・歌枠リレー企画。JP/ENの歌声がリレー形式で繋がる。",
+      "descriptionEn": "Year-end vocal relay connecting JP and EN singers."
+    }
+  ],
+  "streams": [
+    {
+      "id": "rss-oCGp3N-9K2o",
+      "youtubeVideoId": "oCGp3N-9K2o",
+      "title": "【#VCRSTORY】メカニックごっこ #にじさんじ #叶 #shorts",
+      "description": "◇元配信：＃11 クリスマスだってよ今日 | #VCRSTORY【にじさんじ/叶】 https://www.youtube.com/live/g0tiHrdzcIA ◇チャンネル 叶 @Kanae https://twitter.com/Kanae_2434 https://www.twitch.tv/kanae_2434 ◇再生リスト https://youtube.com/playlist?list=PLXKMRoeWMiAk0ivg75EamHH9HnOlES1Kg https://youtube.com/playlist?list=PLXKMRoeWMiAnZRnK6hrVXOdofwGlwYRll ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors #叶 #にじさんじ #切り抜き #shorts",
+      "hostLiverId": "kanae",
+      "participantIds": [
+        "kanae"
+      ],
+      "publishedAt": "2026-12-27T05:42:25.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-RcypKQ-iVRc",
+      "youtubeVideoId": "RcypKQ-iVRc",
+      "title": "【#VCRSTORY】＃12 脚本家の橘ひなのにボイス収録のための台本を依頼する叶【にじさんじ/叶/切り抜き】",
+      "description": "◇元配信： ＃12 大型間に合うか～～？ | #VCRSTORY【にじさんじ/叶】 https://www.youtube.com/watch?v=RaD4CJpPiEI ◇チャンネル 叶 @Kanae https://twitter.com/Kanae_2434 https://www.twitch.tv/kanae_2434 ◇チャプター 00:00 ビジラン亭とボイス交渉 05:53 叶を30回●したアマル 08:57 どっちが本物? 11:42 脚本家の橘ひなの先生 14:24 大型犯罪「大型貨物船●盗」 17:19 SHAKAと命懸けのチンチロ ◇再生リスト https://youtube.com/playlist?list=PLXKMRoeWMiAk0ivg75EamHH9HnOlES1Kg https://youtube.com/playlist?list=PLXKMRoeWMiAnZRnK6hrVXOdofwGlwYRll ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors #叶 #にじさんじ #切り抜き",
+      "hostLiverId": "kanae",
+      "participantIds": [
+        "kanae"
+      ],
+      "publishedAt": "2026-12-27T05:41:59.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-LENwraYd1jA",
+      "youtubeVideoId": "LENwraYd1jA",
+      "title": "【VCR STORY】Day10｜葛葉、キッザニアで大人の偉大さを識る【葛葉/にじさんじ/切り抜き】",
+      "description": "次回⇒ 前回⇒https://www.youtube.com/watch?v=uMx5kLobp_s 元配信⇒https://www.youtube.com/watch?v=9sOytMqYLG8 ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 〇タイムスタンプ 00:00 ぷるるマ◯キー襲来 07:19 葛葉の妙案、盆踊りジジイ 12:46 キッザニアたる所以 14:54 客船強盗殲滅RTA 17:32 爆発オチなんて… ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 〇X（Twitter） https://Twitter.com/Vamp_Kuzu 〇 にじさんじ公式X（Twitter） https://Twitter.com/Nijisanji_app ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 【お願い】 ・ほかのチャンネルでは内輪ネタは控えてください ・人を不快にさせるような発言はご遠慮下さい ・話題が出ていないときに他の配信で名前を出さないでください ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 【ファンレター等の送り先】 〒107-0052 東京都港区赤坂9-7-2 ミッドタウン・イースト11F https://www.nijisanji.",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-27T03:51:05.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-GSTPoSlGFGo",
+      "youtubeVideoId": "GSTPoSlGFGo",
+      "title": "【#VCRSTORY】＃11 メリークリスマス！お嬢たちからのプレゼントに大喜びの叶じいや【にじさんじ/叶/切り抜き】",
+      "description": "◇元配信: ＃11 クリスマスだってよ今日 | #VCRSTORY【にじさんじ/叶】 https://www.youtube.com/live/g0tiHrdzcIA?si=Sy4wsf30J1uExJuv ◇チャンネル 叶 @Kanae https://twitter.com/Kanae_2434 https://www.twitch.tv/kanae_2434 ◇チャプター 00:00 メイド服の叶 03:42 白波らむねからのプレゼント 10:35 貨物船●盗に挑戦 18:21 兎咲ミミを心配しすぎる叶 23:14 エモートでお出迎え 28:58 お嬢たちからのプレゼント ◇再生リスト https://youtube.com/playlist?list=PLXKMRoeWMiAk0ivg75EamHH9HnOlES1Kg https://youtube.com/playlist?list=PLXKMRoeWMiAnZRnK6hrVXOdofwGlwYRll ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors #叶 #にじさんじ #切り抜き",
+      "hostLiverId": "kanae",
+      "participantIds": [
+        "kanae"
+      ],
+      "publishedAt": "2026-12-27T02:11:41.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-5eoW-EJ6EMQ",
+      "youtubeVideoId": "5eoW-EJ6EMQ",
+      "title": "【#VCRSTORY】ちょっと怖い白波らむね #にじさんじ #叶 #shorts",
+      "description": "◇元配信：＃10 今日は本気マジガチ | #VCRSTORY【にじさんじ/叶】 https://www.youtube.com/live/PVoOx3PQEUo?si=acx60VQ977SCKqXj ◇チャンネル 叶 @Kanae https://twitter.com/Kanae_2434 https://www.twitch.tv/kanae_2434 ◇再生リスト https://youtube.com/playlist?list=PLXKMRoeWMiAk0ivg75EamHH9HnOlES1Kg https://youtube.com/playlist?list=PLXKMRoeWMiAnZRnK6hrVXOdofwGlwYRll ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors #叶 #にじさんじ #切り抜き #shorts #叶 #にじさんじ #切り抜き #shorts",
+      "hostLiverId": "kanae",
+      "participantIds": [
+        "kanae"
+      ],
+      "publishedAt": "2026-12-27T02:04:38.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-5jL8E7Pbrgk",
+      "youtubeVideoId": "5jL8E7Pbrgk",
+      "title": "【#VCRSTORY】叶STORYの存在を疑う叢雲カゲツ #にじさんじ #叶 #shorts",
+      "description": "◇元配信：＃8 イグナスとかなえ | #VCRSTORY【にじさんじ/叶】 https://www.youtube.com/live/QFRhZEIaosw ◇チャンネル 叶 @Kanae https://twitter.com/Kanae_2434 https://www.twitch.tv/kanae_2434 ◇再生リスト https://youtube.com/playlist?list=PLXKMRoeWMiAk0ivg75EamHH9HnOlES1Kg https://youtube.com/playlist?list=PLXKMRoeWMiAnZRnK6hrVXOdofwGlwYRll ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors #叶 #にじさんじ #切り抜き #shorts",
+      "hostLiverId": "kanae",
+      "participantIds": [
+        "kanae"
+      ],
+      "publishedAt": "2026-12-27T02:04:09.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-d5-RXCdSlTg",
+      "youtubeVideoId": "d5-RXCdSlTg",
+      "title": "【VCR STORY】絶対に来ないMondo【葛葉/にじさんじ/切り抜き】",
+      "description": "〇元配信：【VCR STORY】アイリス王【GTA】#10 https://www.youtube.com/watch?v=9sOytMqYLG8 ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors #葛葉 #にじさんじ #切り抜き #shorts",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-26T22:00:11.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "gameTag": "GTA V",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-PDHgCb3q5gw",
+      "youtubeVideoId": "PDHgCb3q5gw",
+      "title": "【VCR STORY】誇張したMondo【葛葉/にじさんじ/切り抜き】",
+      "description": "〇元配信：【VCR STORY】ドゥワ貨物列車【GTA】#8 https://www.youtube.com/watch?v=xgjd-ovKr0U ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors #葛葉 #にじさんじ #切り抜き #shorts",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-26T22:00:03.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "gameTag": "GTA V",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-9sOytMqYLG8",
+      "youtubeVideoId": "9sOytMqYLG8",
+      "title": "【VCR STORY】アイリス王【GTA】#10",
+      "description": "￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 配信に関するツイートは「#くずなま」へ 【お願い】 ・ほかのチャンネルでは内輪ネタは控えてください ・人を不快にさせるような発言はご遠慮下さい ・話題が出ていないときに他の配信で名前を出さないでください ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 〇X（Twitter） https://twitter.com/Vamp_Kuzu ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 〇 にじさんじ公式X（Twitter） https://twitter.com/Nijisanji_app ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 【ファンレター等の送り先】 〒107-0052 東京都港区赤坂9-7-2 ミッドタウン・イースト11F https://www.nijisanji.jp/contact ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-26T18:33:06.000Z",
+      "status": "archive",
+      "streamType": "event",
+      "gameTag": "GTA V",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-gQHuCybVy4w",
+      "youtubeVideoId": "gQHuCybVy4w",
+      "title": "【VCR STORY】ボーナスもらった🎅💰経済をブン回す🎄✨【にじさんじ / 樋口楓】",
+      "description": "samune @ninjin_nij sama _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆メンバーシップ◆ https://bit.ly/3ILkU0e ■特典①名前の隣にチャンネルバッジが付くよ！ ■特典②オリジナル絵文字が使用可能！ ■特典③不定期の限定配信が視聴可能！ →ホーム画面の「メンバーになる」から登録できます。 _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆Infomation◆ ▼樋口楓メジャー2ndミニアルバム『PLATFORM』発売中！ ■CDのご予約・ご購入はこちら！ https://shop.nijisanji.jp/TAG_857 _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆X(旧Twitter)◆ https://twitter.com/Higuchikaede ■生放送タグ→#でろおんえあ ■創作タグ→#でろあーと ■サムネタグ→#でろさむね ◆Instagram◆ https://www.instagram.com/kaederon/ ◆LINEスタンプ◆ https://store.line.me/stickershop/prod",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-26T18:30:45.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-uD3vFOhv4hg",
+      "youtubeVideoId": "uD3vFOhv4hg",
+      "title": "【VCR STORY】今日も一日【不破湊/にじさんじ】",
+      "description": "生きる ▼お借りした素敵なイラスト https://x.com/Qnoo99/status/2135586642224406741?SJ=8A6UaDHNoBgEBgBLV1g&s=20 ━━━━━━━━━━━━━━━━━━━━━━━━━━ Twitter｜https://twitter.com/Fuwa_Minato Membership｜https://www.youtube.com/channel/UC6wvdADTJ88OfIbJYIpAaDA/join マシュマロ｜https://marshmallow-qa.com/fuwa_minato?utm_medium=url_text&utm_source=promotion お問い合わせ｜https://www.nijisanji.jp/contact ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors ━━━━━━━━━━━━━━━━━━━━━━━━━━ #不破湊 ━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "hostLiverId": "minato-fuwa",
+      "participantIds": [
+        "minato-fuwa"
+      ],
+      "publishedAt": "2026-12-26T16:26:56.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-REM93trChtY",
+      "youtubeVideoId": "REM93trChtY",
+      "title": "【完全初見】鋼の錬金術師 FULLMETAL ALCHEMIST アニメ同時視聴する！#3【星川サラ/にじさんじ】",
+      "description": "ﾋｭｰｽﾞ。； 星川はｄアニメストアでみます！ 基本毎週土曜日22:00~に同時視聴配信してます👀 チャンネル登録！高評価！通知登録おねがいします！ さむねいらすと：@Tokunaki_Nozomu様 🩷星川サラ 2nd LIVE ｢星くず Shining Day-きみと紡ぐ星の軌跡-」開催決定！ ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 【公演概要】 日程：2027年2月7日(日) 時間：OPEN 17:00 / START 18:00 会場：Kanadevia Hall 特設サイト：https://www.nijisanji.jp/events/hoshikuzu_shiningday_2nd/ #星川サラ_2ndライブ ̗̀‎🩵星川サラ 2ndミニアルバム『Stella Note』発売決定！ ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 2026/11/25(水)発売！全国のCDショップにて販売中！ ▼にじさんじオフィシャルストア https://shop.nijisanji.jp/TAG_1020 ▼CD詳細や特典会や法人特典の情報はこちら！ https://prtimes.jp/main/html/rd/p/000001631.000030865.html #星川サラ_ステラノート ◇ メンバーシップ！星くず⟡꙳ https://www.y",
+      "hostLiverId": "sara-hoshikawa",
+      "participantIds": [
+        "sara-hoshikawa"
+      ],
+      "publishedAt": "2026-12-26T15:47:44.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-6Ss9D1cnnno",
+      "youtubeVideoId": "6Ss9D1cnnno",
+      "title": "【夜の植物店｜The Plant Shop】深夜に小さな植物店を経営する、心温まるホラーゲーム【にじさんじ/加賀美ハヤト】",
+      "description": "やってみましょう。 加賀美ハヤト/Hayato Kagami【にじさんじ所属】 にじさんじ所属バーチャルライバー兼、株式会社 加賀美インダストリアル代表取締役、加賀美ハヤトと申します。 我が社の製品のPRの為ANYCOLOR様と仕事させて頂く事になりました。 まずは皆様との信頼関係を作り上げていくことから！ どうぞよろしくお願い致します！ ＜お願い＞ ・私に関連する話題の中で、他のライバーや活動者の方を攻撃したり、誹謗中傷したりする言動は厳にお控えください。 ・他のライバーや活動者の方の配信・動画にて、話題が出ていない際に私の名前を出すことはご遠慮ください。 ・私の配信の内容と余りに無関係なチャット・コメントについても、ご遠慮ください。そのようなチャット・コメントに対しては、非公開とさせていただく可能性がございます。また、そうしたコメントについての反応や指摘も控えていただくようお願いいたします。 【Twitter】 https://twitter.com/H_KAGAMI2434 【ファンレターやプレゼント、その他お問い合わせ】 https://www.nijisanji.jp/contact 【公式Twitter】 https://twitter.com/nijisanji_app 【公式HP】 https://www.nijisanji.jp/ 【公式オフィシャ",
+      "hostLiverId": "hayato-kagami",
+      "participantIds": [
+        "hayato-kagami"
+      ],
+      "publishedAt": "2026-12-26T15:44:00.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-1MtWXVcoRN4",
+      "youtubeVideoId": "1MtWXVcoRN4",
+      "title": "【恐応研式 恐怖診断】オーダーメイド恐怖体験【甲斐田晴/にじさんじ】",
+      "description": "にじさんじ所属VTuberの甲斐田晴です！ ROF-MAO(ろふまお)、VΔLZ(ヴァルツ)というユニットでも活動しています！ 自分専用の恐怖ステージが組み立てられる！？『恐応研式 恐怖診断』で遊びます！ 『くれくれ！CRAZY』MV公開中！ https://youtu.be/RKIWAv2lgaE ------------------------------------------------------------------------------------------------------------------- ▼10thデジタルシングル『AYAKASHI DAYS』リリース！ https://linkco.re/0BgyHaVN ------------------------------------------------------------------------------------------------------------------ 【2nd Mini Album『WEATHER』】 ▽詳細はこちら https://www.nijisanji.jp/news/x_tx5jid7 ▽にじさんじオフィシャルストア https://shop.nijisanji.jp/TAG_877 【1stデジタルフルアルバム『MAGIC』】 ▽詳細は",
+      "hostLiverId": "haru-kaida",
+      "participantIds": [
+        "haru-kaida"
+      ],
+      "publishedAt": "2026-12-26T14:02:51.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-HfvcBPpMmBc",
+      "youtubeVideoId": "HfvcBPpMmBc",
+      "title": "【#にじさんじハレ女部】最新の美少女ソシャゲはやった方がいいと感じた『雨のちハレ女』【月ノ美兎 / にじさんじ】",
+      "description": "提供：株式会社ゲームフリーク https://www.hare-onna.jp/lp/ 👆詳細はこちら！☀️ ーーーーーーーーーーーーーー ☔️【『雨のちハレ女』公式情報】🌈 配信予定：2026年12月17日 価格：基本無料 対応OS：iOS/ Android 公式Xアカウント：https://x.com/hareonna_info 公式サイト：https://www.hare-onna.jp/ 【ゲームフリーク公式情報】 コーポレートサイト：https://www.gamefreak.co.jp/ X：https://x.com/GAMEFREAK_info Facebook： / gamefreak.official © GAME FREAK inc. Developed by CHRONOGATE Inc. #PR #ゲームフリーク#にじさんじハレ女部 #雨のちハレ女 #ハレ女 #ハレ女リリース ーーーーーーーーーーーーーーーーーー #みとの生放送 月ノ美兎のTwitter（配信予定等はこちらで呟いています！） https://twitter.com/MitoTsukino ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "mito-tsukino",
+      "participantIds": [
+        "mito-tsukino"
+      ],
+      "publishedAt": "2026-12-26T13:31:26.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-arfjztqdGKk",
+      "youtubeVideoId": "arfjztqdGKk",
+      "title": "【＃にじなな祭り】にじなな開封対決！！【イブラヒム/葛葉】",
+      "description": "提供：タカラトミー 『にじなな』の最新情報はこちらでゲット！ ーーーーーーーーーーーーーーーーーーーー ▼『NIJISANJI 7 Colors Card Game』公式HP https://www.takaratomy.co.jp/products... ▼『NIJISANJI 7 Colors Card Game』公式X https://x.com/NIJISANJI7CCG ▼『NIJISANJI 7 Colors Card Game』公式YouTube / @nijisanji7ccg ーーーーーーーーーーーーーーーーーーーー #PR #にじなな #NIJISANJI7ColorsCardGame ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 配信に関するツイートは「#くずなま」へ 【お願い】 ・ほかのチャンネルでは内輪ネタは控えてください ・人を不快にさせるような発言はご遠慮下さい ・話題が出ていないときに他の配信で名前を出さないでください ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 〇X（Twitter） / vamp_kuzu ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 〇 にじさんじ公式X（Twitter） / nijisanji_ap",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha"
+      ],
+      "publishedAt": "2026-12-26T12:45:33.000Z",
+      "status": "archive",
+      "streamType": "event",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-pVQvleiS6TA",
+      "youtubeVideoId": "pVQvleiS6TA",
+      "title": "【トリッカル】こんばんワッフル…公式PR配信！社築のもちもち大忘年会！【にじさんじ/社築】",
+      "description": "提供：トリッカル・もちもちほっぺ大作戦 福袋キャンペーン実施中！ ≡公式X≡ https://x.com/trickcal_jp ≡公式サイト≡ https://bit.ly/450OAV3 ≡ダウンロード≡ https://bit.ly/4pZffJP ≡公式Discord≡ discord.gg/trickcal #社築のもちもち大忘年会 #トリッカル #Trickcal #PR ------------------------------------------------ 社築のチャンネル登録はコチラから： https://www.youtube.com/channel/UCKMYISTJAQ8xTplUPHiABlA?sub_confirmation=1 Twitter： https://twitter.com/846kizuQ にじさんじ公式BOOTH： https://nijisanji.booth.pm/ ↑Tシャツとか売ってます↑ お問い合わせ・プレゼント送付先： https://www.nijisanji.jp/contact ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors ------------------------------------",
+      "hostLiverId": "kizuku-yashiro",
+      "participantIds": [
+        "kizuku-yashiro"
+      ],
+      "publishedAt": "2026-12-26T11:25:26.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-_BMGMe_yRS4",
+      "youtubeVideoId": "_BMGMe_yRS4",
+      "title": "【魔法少女ノ魔女裁判】完全初見！まのさばやるぞおおおおおおおおおおおおおおお！#11【星川サラ/にじさんじ】",
+      "description": "つれぃ 再生リスト🌟魔法少女ノ魔女裁判 https://youtube.com/playlist?list=PLEneuhbtcye8&si=WdO6nE2XgPpJsuZ_ 🎮魔法少女ノ魔女裁判 Magical Girl Witch Trials https://manosaba.com/ #まのさば ※この配信にはネタバレが含まれます 🩷星川サラ 2nd LIVE ｢星くず Shining Day-きみと紡ぐ星の軌跡-」開催決定！ ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 【公演概要】 日程：2027年2月7日(日) 時間：OPEN 17:00 / START 18:00 会場：Kanadevia Hall 特設サイト：https://www.nijisanji.jp/events/hoshikuzu_shiningday_2nd/ #星川サラ_2ndライブ ̗̀‎🩵星川サラ 2ndミニアルバム『Stella Note』発売決定！ ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 2026/11/25(水)発売！全国のCDショップにて販売中！ ▼にじさんじオフィシャルストア https://shop.nijisanji.jp/TAG_1020 ▼CD詳細や特典会や法人特典の情報はこちら！ https://prtimes.jp/main/html/rd/p/",
+      "hostLiverId": "sara-hoshikawa",
+      "participantIds": [
+        "sara-hoshikawa"
+      ],
+      "publishedAt": "2026-12-26T09:44:08.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-_oHnqK4qdXs",
+      "youtubeVideoId": "_oHnqK4qdXs",
+      "title": "加賀美社長と🎶変身∠( ˙-˙ )／【星川サラ/にじさんじ】#shorts",
+      "description": "",
+      "hostLiverId": "sara-hoshikawa",
+      "participantIds": [
+        "sara-hoshikawa",
+        "hayato-kagami"
+      ],
+      "publishedAt": "2026-12-26T09:37:13.000Z",
+      "status": "archive",
+      "streamType": "collab",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-HHL3Pu1kHCk",
+      "youtubeVideoId": "HHL3Pu1kHCk",
+      "title": "【魔法少女ノ魔女裁判】完全初見！まのさばやるぞおおおおおおおおおおおおおおお！#10【星川サラ/にじさんじ】",
+      "description": "ﾅﾉｶ............. 再生リスト🌟魔法少女ノ魔女裁判 https://youtube.com/playlist?list=PLEneuhbtcye8&si=WdO6nE2XgPpJsuZ_ 🎮魔法少女ノ魔女裁判 Magical Girl Witch Trials https://manosaba.com/ #まのさば ※この配信にはネタバレが含まれます 🩷星川サラ 2nd LIVE ｢星くず Shining Day-きみと紡ぐ星の軌跡-」開催決定！ ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 【公演概要】 日程：2027年2月7日(日) 時間：OPEN 17:00 / START 18:00 会場：Kanadevia Hall 特設サイト：https://www.nijisanji.jp/events/hoshikuzu_shiningday_2nd/ #星川サラ_2ndライブ ̗̀‎🩵星川サラ 2ndミニアルバム『Stella Note』発売決定！ ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 2026/11/25(水)発売！全国のCDショップにて販売中！ ▼にじさんじオフィシャルストア https://shop.nijisanji.jp/TAG_1020 ▼CD詳細や特典会や法人特典の情報はこちら！ https://prtimes.jp/ma",
+      "hostLiverId": "sara-hoshikawa",
+      "participantIds": [
+        "sara-hoshikawa"
+      ],
+      "publishedAt": "2026-12-26T09:15:51.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-1IupMSdzW3g",
+      "youtubeVideoId": "1IupMSdzW3g",
+      "title": "リスナーに嘘をつかれるアンジュカトリーナ #にじさんじ #切り抜き",
+      "description": "編集：とだ @anju_kirinukiCh ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors #アンジュカトリーナ #にじさんじ #vtuber #切り抜き #雑談",
+      "hostLiverId": "ange-katrina",
+      "participantIds": [
+        "ange-katrina"
+      ],
+      "publishedAt": "2026-12-26T09:00:30.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-kLb_7l5X4dw",
+      "youtubeVideoId": "kLb_7l5X4dw",
+      "title": "VCRSTORY🎄まめねこパチスロ部★←勘弁して #vtuber #にじさんじ",
+      "description": "イルミネーションじゃないこれ！あたり！あたり表現！ @HiguchiKaede @LeosVincent 📹制作者さま モブおじさま https://www.youtube.com/@mobuozisan 💯🦂twitterですわ🦂💯 https://twitter.com/1000000lome ぜひフォローしてほしいですわ！ 💯ファンクラブ💯 https://fanclub.nijisanji.jp/fanclubs/hyakumantenbara-salome ブログや直接チャット、色んなコンテンツを用意しておりますわ💖 ⚠有料ですわ⚠ 💯未成年の皆様方へ！！よんでくださいまし！💯 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "salome-hyakumantenbara",
+      "participantIds": [
+        "salome-hyakumantenbara",
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-26T09:00:15.000Z",
+      "status": "archive",
+      "streamType": "collab",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-BWpjj4fbIGg",
+      "youtubeVideoId": "BWpjj4fbIGg",
+      "title": "【合唱cover】 シルエット 【にじさんじJP+EN28名】",
+      "description": "Original：「シルエット」KANA-BOON 様 https://youtu.be/ZFoJYI7Q4iA?si=mnC8bDMgLs_z_lt2 Lyrics：谷口鮪 様 Music：KANA-BOON 様 Vocals： Finana Ryugu / フィナーナ 竜宮 @FinanaRyugu Elira Pendora / エリーラ ペンドラ @EliraPendora Petra Gurin / ペトラ グリン @petragurin Millie Parfait / ミリー・パフェ @MillieParfait Luca Kaneshiro / ルカ・カネシロ @LucaKaneshiro Vox Akuma / ヴォックス・アクマ @VoxAkuma Shu Yamino / 闇ノシュウ @ShuYamino Uki Violeta / 浮奇・ヴィオレタ @UkiVioleta Scarle Yonaguni / スカーレ ヨナグニ @ScarleYonaguni Meloco Kyoran / 狂蘭 メロコ @MelocoKyoran Vantacrow Bringer / ベンタクロウ ブリンガー @VantacrowBringer Claude Clawmark / クロード クローマーク @ClaudeClawmark Klara",
+      "hostLiverId": "hayato-kagami",
+      "participantIds": [
+        "hayato-kagami",
+        "elira-pendora",
+        "shu-yamino",
+        "luca-kaneshiro",
+        "petra-gurin"
+      ],
+      "publishedAt": "2026-12-26T02:51:35.000Z",
+      "status": "archive",
+      "streamType": "music",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-fKxEp95lhv4",
+      "youtubeVideoId": "fKxEp95lhv4",
+      "title": "𝔽𝔽𝟙𝟜 | 星芒祭2026 + メリクリ🎄🎅 | ネタバレ注意【静凛/にじさんじ】",
+      "description": "ⓐⓣⓣⓔⓝⓣⓘⓞⓝ この配信は【FF14の最新コンテンツ】です。 至る場所に重大なネタバレを含みますので、ご視聴はご自身で十分お気をつけ下さい。 当配信を視聴した際の、ネタバレや不利益に関して責任を負いかねます。 🎮 FF14再生リスト ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔ 💎FF14 漆黒のヴィランズ | 暁月のフィナーレ メインストーリー https://www.youtube.com/playlist?list=PL0EE7SG9o_r96-1CZl-XXlmwrcXVDpUD_ 💎FF14 新生エオルゼア | 蒼天のイシュガルド | 紅蓮のリベレーター メインストーリー https://www.youtube.com/playlist?list=PL0EE7SG9o_r_AuFm8AoKyQGv2qblTaXLE 💎FF14 クロニクルストーリー | レイド | 極討滅 | https://www.youtube.com/playlist?list=PL0EE7SG9o_r8vZ-s6xrW703Vkbe8_LyGz 💎FF14 エトセトラ | NO PLAN https://www.youtube.com/playlist?list=PL0EE7SG9o_r9qGeF-U2cWL92s-yOHua2",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-25T17:58:27.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-BySRlSNfeiY",
+      "youtubeVideoId": "BySRlSNfeiY",
+      "title": "【シャドバWB】聖夜にピッタリな新弾「トゥインクル・スノーフェスタ」開封！！【にじさんじ/社築】",
+      "description": "前期すっ飛ばしちまったぜ！！どうなってんだいまの環境は！？！？ ------------------------------------------------ 社築のチャンネル登録はコチラから： https://www.youtube.com/channel/UCKMYISTJAQ8xTplUPHiABlA?sub_confirmation=1 Twitter： https://twitter.com/846kizuQ にじさんじ公式BOOTH： https://nijisanji.booth.pm/ ↑Tシャツとか売ってます↑ お問い合わせ・プレゼント送付先： https://www.nijisanji.jp/contact ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors ------------------------------------------------ #ゲーム",
+      "hostLiverId": "kizuku-yashiro",
+      "participantIds": [
+        "kizuku-yashiro"
+      ],
+      "publishedAt": "2026-12-25T16:47:07.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-Caw3ondkEZ0",
+      "youtubeVideoId": "Caw3ondkEZ0",
+      "title": "【バイオハザード RE:2】#4 完全初見✨️聖夜にクレア編突入だ～！！！！🧟【にじさんじ／アンジュ・カトリーナ】",
+      "description": "クレア視点の物語行くぞッ！！！！！ ©CAPCOM CO., LTD. ALL RIGHTS RESERVED. ⏩￤次回： 📝￤再生リスト：https://youtube.com/playlist?list=PLStGKIq05SOU&si=GOXA2jewaM-ucvwN 🌟￤グッズ・ボイス発売中！ ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ ちょっかいボイス - Aグループ【2026年12月31日(木)23:59まで】 ❤キービジュセット付❤ https://shop.nijisanji.jp/dig-00104_KV.html ❤ボイスはこちら❤ https://shop.nijisanji.jp/dig-00104_A.html ウィンターデート2026ボイス～White Journey～【2026年12月31日(木)23:59まで】 ❤ボイスはこちら❤ https://shop.nijisanji.jp/dig-00103_A.html 【常設ボイス】にじさんじ季節ボイス【2019年12月～2020年6月期間】 https://shop.nijisanji.jp/s/niji/item/detail/dig-00198?ima=0041 📺￤配信について ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣",
+      "hostLiverId": "ange-katrina",
+      "participantIds": [
+        "ange-katrina"
+      ],
+      "publishedAt": "2026-12-25T15:49:11.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-smyOhN3JqTk",
+      "youtubeVideoId": "smyOhN3JqTk",
+      "title": "【VCR STORY】クリぼっちによるクリぼっちのためのクリスマス開催【不破湊/にじさんじ】",
+      "description": "うおおおおおおおおおおおおお ▼お借りした素敵なイラスト https://x.com/burg_play/status/2136234316174881096?R5=5nH5akQjZMQ2qoeaBQY&s=20 ━━━━━━━━━━━━━━━━━━━━━━━━━━ Twitter｜https://twitter.com/Fuwa_Minato Membership｜https://www.youtube.com/channel/UC6wvdADTJ88OfIbJYIpAaDA/join マシュマロ｜https://marshmallow-qa.com/fuwa_minato?utm_medium=url_text&utm_source=promotion お問い合わせ｜https://www.nijisanji.jp/contact ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors ━━━━━━━━━━━━━━━━━━━━━━━━━━ #不破湊 ━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "hostLiverId": "minato-fuwa",
+      "participantIds": [
+        "minato-fuwa"
+      ],
+      "publishedAt": "2026-12-25T15:40:35.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-ihnqb4ho9w0",
+      "youtubeVideoId": "ihnqb4ho9w0",
+      "title": "刀ピークリスマス2026",
+      "description": "永遠 エッセイが出ました https://www.kadokawa.co.jp/product/322107001226/ スタンプが出ました https://store.line.me/stickershop/product/37184340/ja グッズはこちらから https://booth.pm/ja/search/%E5%89%A3%E6%8C%81%E5%88%80%E4%B9%9F%E3%80%80%E3%82%AA%E3%83%AA%E3%82%B8%E3%83%8A%E3%83%AB 詳しいことはここに https://wikiwiki.jp/nijisanji/%E5%89%A3%E6%8C%81%E5%88%80%E4%B9%9F 【Twitter】https://twitter.com/rei_Toya_rei =========================================================== ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "kenmochi-toya",
+      "participantIds": [
+        "kenmochi-toya"
+      ],
+      "publishedAt": "2026-12-25T15:13:07.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-XmmJO1lDb30",
+      "youtubeVideoId": "XmmJO1lDb30",
+      "title": "【#甲斐田晴新衣装Xmas】新衣装でシャンメリーを飲む【甲斐田晴/にじさんじ】",
+      "description": "にじさんじ所属VTuberの甲斐田晴です！ ROF-MAO(ろふまお)、VΔLZ(ヴァルツ)というユニットでも活動しています！ 新衣装お披露目をするぞ！ 『くれくれ！CRAZY』MV公開中！ https://youtu.be/RKIWAv2lgaE ------------------------------------------------------------------------------------------------------------------- ▼10thデジタルシングル『AYAKASHI DAYS』リリース！ https://linkco.re/0BgyHaVN ------------------------------------------------------------------------------------------------------------------ 【2nd Mini Album『WEATHER』】 ▽詳細はこちら https://www.nijisanji.jp/news/x_tx5jid7 ▽にじさんじオフィシャルストア https://shop.nijisanji.jp/TAG_877 【1stデジタルフルアルバム『MAGIC』】 ▽詳細はこちら https://linkco.re/CS6M",
+      "hostLiverId": "haru-kaida",
+      "participantIds": [
+        "haru-kaida"
+      ],
+      "publishedAt": "2026-12-25T13:36:00.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-A8qYnN3QzEw",
+      "youtubeVideoId": "A8qYnN3QzEw",
+      "title": "【オフコラボ】星川の家で！同期3人クリスマスパーティー🎄✨【星川サラ/フミ/山神カルタ/にじさんじ】",
+      "description": "#織姫星 @Fumi @YamagamiKaruta さむねいらすと：@super_koorice様 🩷星川サラ 2nd LIVE ｢星くず Shining Day-きみと紡ぐ星の軌跡-」開催決定！ ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 【公演概要】 日程：2027年2月7日(日) 時間：OPEN 17:00 / START 18:00 会場：Kanadevia Hall 特設サイト：https://www.nijisanji.jp/events/hoshikuzu_shiningday_2nd/ #星川サラ_2ndライブ ̗̀‎🩵星川サラ 2ndミニアルバム『Stella Note』発売決定！ ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 2026/11/25(水)発売！全国のCDショップにて販売中！ ▼にじさんじオフィシャルストア https://shop.nijisanji.jp/TAG_1020 ▼CD詳細や特典会や法人特典の情報はこちら！ https://prtimes.jp/main/html/rd/p/000001631.000030865.html #星川サラ_ステラノート ◇ メンバーシップ！星くず⟡꙳ https://www.youtube.com/channel/UC9V3Y3_uzU5e-usObb6IE1w/join",
+      "hostLiverId": "sara-hoshikawa",
+      "participantIds": [
+        "sara-hoshikawa"
+      ],
+      "publishedAt": "2026-12-25T11:42:14.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-hc6rg62dBY0",
+      "youtubeVideoId": "hc6rg62dBY0",
+      "title": "【かえみとがびと】クリスマスパーティー2026🍩🎄【Nintendo Switch Sports Resort🎾 / プレゼント交換🎁】",
+      "description": "🐰@TsukinoMito ⚔@KenmochiToya ✌@FushimiGaku ２Dです。 samune @hayashida_rnt sama _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆メンバーシップ◆ https://bit.ly/3ILkU0e ■特典①名前の隣にチャンネルバッジが付くよ！ ■特典②オリジナル絵文字が使用可能！ ■特典③不定期の限定配信が視聴可能！ →ホーム画面の「メンバーになる」から登録できます。 _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆Infomation◆ ▼樋口楓メジャー2ndミニアルバム『PLATFORM』発売中！ ■CDのご購入はこちら！ https://shop.nijisanji.jp/TAG_857 ■2026年5月4日(月・祝)のリリースイベントの情報はこちら！ https://www.animate-onlineshop.jp/contents/fair_event/detail.php?id=114422 _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆X(旧Twitter)◆ https://tw",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-25T11:04:18.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-aNBRht_FGpo",
+      "youtubeVideoId": "aNBRht_FGpo",
+      "title": "【暑すぎ】クリスマスなのに猛暑！？ #神隠高校の妖術使い#アニメ#ショートアニメ",
+      "description": "今日って……クリスマスだよな？ Shortsアニメ『神隠高校の妖術使い』番外編更新📚 続話は順次公開予定！ ▼『神隠高校の妖術使い』ストーリー 「あやかし」それは一部の人しか存在を知らない妖怪や怪異の類。 しかし、それらは知らぬ間に私たちの生活に入り込んでいる。 神隠高等学校（かみかくしこう）では昔から謎の事件が頻発しており、今日も御用聞き俱楽部には生徒達からよせられた「お悩み相談」の依頼が届いていた。 日々舞い込んでくる依頼を妖術使いのカイダハルが解決していく。 ▼制作 キャラクターデザイン、キービジュアル：KANOSE 台本、世界観設計：株式会社エレファンテ 動画制作：まあむ_Daaaa 監修：甲斐田晴 ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "haru-kaida",
+      "participantIds": [
+        "haru-kaida"
+      ],
+      "publishedAt": "2026-12-25T11:00:00.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-973-DIZn8Hw",
+      "youtubeVideoId": "973-DIZn8Hw",
+      "title": "俺得記念日を考案するも自滅してしまうアンジュカトリーナ #にじさんじ #切り抜き",
+      "description": "編集：とだ @anju_kirinukiCh ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors #アンジュカトリーナ #にじさんじ #vtuber #切り抜き #雑談",
+      "hostLiverId": "ange-katrina",
+      "participantIds": [
+        "ange-katrina"
+      ],
+      "publishedAt": "2026-12-25T09:00:35.000Z",
+      "status": "archive",
+      "streamType": "anniversary",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-7eAM226MSFY",
+      "youtubeVideoId": "7eAM226MSFY",
+      "title": "【VCR STORY】新米警察そしてクリスマス【不破湊/にじさんじ】",
+      "description": "やれるのか ▼お借りした素敵なイラスト https://x.com/AxxDiNxx/status/2135607200160878639?RO=h4vnNJ9bRtxOhlxlCeE&s=20 ━━━━━━━━━━━━━━━━━━━━━━━━━━ Twitter｜https://twitter.com/Fuwa_Minato Membership｜https://www.youtube.com/channel/UC6wvdADTJ88OfIbJYIpAaDA/join マシュマロ｜https://marshmallow-qa.com/fuwa_minato?utm_medium=url_text&utm_source=promotion お問い合わせ｜https://www.nijisanji.jp/contact ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors ━━━━━━━━━━━━━━━━━━━━━━━━━━ #不破湊 ━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "hostLiverId": "minato-fuwa",
+      "participantIds": [
+        "minato-fuwa"
+      ],
+      "publishedAt": "2026-12-24T18:22:40.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-FeuIoWIJB0A",
+      "youtubeVideoId": "FeuIoWIJB0A",
+      "title": "（ファム・スールさんとの乾杯ってグラス低くした方がいいのかな……）【PUKEY GODDESS SHOT TRICK】",
+      "description": "（多分歳上だし下げとくか…） ※本編中ゲームネタバレあり #みとの生放送 月ノ美兎のTwitter（配信予定等はこちらで呟いています！） https://twitter.com/MitoTsukino ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "mito-tsukino",
+      "participantIds": [
+        "mito-tsukino"
+      ],
+      "publishedAt": "2026-12-24T16:58:40.000Z",
+      "status": "archive",
+      "streamType": "event",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-atNU69aG54o",
+      "youtubeVideoId": "atNU69aG54o",
+      "title": "【デジモンストーリー タイムストレンジャー】 いざ、世界樹へ！ ＃７【にじさんじ/加賀美ハヤト】",
+      "description": "ギガデストロイヤー510 メタルアーム440 まもる(Aを0に)220 ※ネタバレ等々ご注意を！ 加賀美ハヤト/Hayato Kagami【にじさんじ所属】 にじさんじ所属バーチャルライバー兼、株式会社 加賀美インダストリアル代表取締役、加賀美ハヤトと申します。 我が社の製品のPRの為ANYCOLOR様と仕事させて頂く事になりました。 まずは皆様との信頼関係を作り上げていくことから！ どうぞよろしくお願い致します！ ＜お願い＞ ・私に関連する話題の中で、他のライバーや活動者の方を攻撃したり、誹謗中傷したりする言動は厳にお控えください。 ・他のライバーや活動者の方の配信・動画にて、話題が出ていない際に私の名前を出すことはご遠慮ください。 ・私の配信の内容と余りに無関係なチャット・コメントについても、ご遠慮ください。そのようなチャット・コメントに対しては、非公開とさせていただく可能性がございます。また、そうしたコメントについての反応や指摘も控えていただくようお願いいたします。 【Twitter】 https://twitter.com/H_KAGAMI2434 【ファンレターやプレゼント、その他お問い合わせ】 https://www.nijisanji.jp/contact 【公式Twitter】 https://twitter.com/nijisanji_app 【公式",
+      "hostLiverId": "hayato-kagami",
+      "participantIds": [
+        "hayato-kagami"
+      ],
+      "publishedAt": "2026-12-24T16:27:28.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-R4Kuwjt3sb4",
+      "youtubeVideoId": "R4Kuwjt3sb4",
+      "title": "メリクリ♡レッツ飲酒🌟お酒を飲みますわ！ ✦ 壱百満天原サロメですわ～",
+      "description": "Christmas♡飲酒と🍗✨ ♡かわいいわたくしをえがいてくださったかた nisikiyuno さま ⚠わたくしお嬢様を目指している過程におりますわ！ ⚠本当にゲームが下手ですわ。ご了承くださいませ！ 感想💬は #サロメ満点配信ですわ でツイート🐔❤ 💯🦂twitterですわ🦂💯 https://twitter.com/1000000lome ぜひフォローしてほしいですわ！ 💯ファンクラブ💯 https://fanclub.nijisanji.jp/fanclubs/hyakumantenbara-salome ブログや直接チャット、色んなコンテンツを用意しておりますわ💖 ⚠有料ですわ⚠ 💯わたくしとのゴージャスなお約束💯 ✦わたくしとの楽しい時間は、わたくしと過ごしている時だけ大事にしてくださりますよう、 よろしくお願いいたしますわ！ ✦ほかのライバーの方と過ごすとき、わたくし（名前・口癖など）を言及しないよう お願いいたしますわ～～！！！ ✦配信中はわたくしと配信を楽しんでほしいですわ！ 配信内容以外に言及しすぎることはお控えくださいませ！ 💯エレガントな配信への道を歩むためのお願い💯 フリーな気持ちで不安なく💖コメント💭を送っていただくために考えましたわ✨ ✦人を傷つけるコメントはお控えくださいませ💖 ✦見た目を揶揄す",
+      "hostLiverId": "salome-hyakumantenbara",
+      "participantIds": [
+        "salome-hyakumantenbara"
+      ],
+      "publishedAt": "2026-12-24T16:23:05.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-uBiC5si22JM",
+      "youtubeVideoId": "uBiC5si22JM",
+      "title": "【ゼルダの伝説 時のオカリナ リメイク #9】今日はイヴだから寂しがり屋のガノンに会いに行く男【にじさんじ/社築】",
+      "description": "順調に進行すればガノン城でデート！ボタンを押せ！！ ------------------------------------------------ 社築のチャンネル登録はコチラから：https://www.youtube.com/channel/UCKMYISTJAQ8xTplUPHiABlA?sub_confirmation=1 Twitter：https://twitter.com/846kizuQ にじさんじ公式BOOTH：https://nijisanji.booth.pm/ ↑Tシャツとか売ってます↑ お問い合わせ・プレゼント送付先：https://www.nijisanji.jp/contact/ ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors ------------------------------------------------ #ゲーム",
+      "hostLiverId": "kizuku-yashiro",
+      "participantIds": [
+        "kizuku-yashiro"
+      ],
+      "publishedAt": "2026-12-24T15:45:22.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-tp-jgjsNpEQ",
+      "youtubeVideoId": "tp-jgjsNpEQ",
+      "title": "【アズールプロミリア】このゲームにハマった男【甲斐田晴/にじさんじ】",
+      "description": "にじさんじ所属VTuberの甲斐田晴です！ ROF-MAO(ろふまお)、VΔLZ(ヴァルツ)というユニットでも活動しています！ 巷で話題の新作ゲーム『アズールプロミリア』（アズプロ）を遊ぶぞ！ #アズールプロミリア #アズプロ #azurpromilia 『くれくれ！CRAZY』MV公開中！ https://youtu.be/RKIWAv2lgaE ------------------------------------------------------------------------------------------------------------------- ▼10thデジタルシングル『AYAKASHI DAYS』リリース！ https://linkco.re/0BgyHaVN ------------------------------------------------------------------------------------------------------------------ 【2nd Mini Album『WEATHER』】 ▽詳細はこちら https://www.nijisanji.jp/news/x_tx5jid7 ▽にじさんじオフィシャルストア https://shop.nijisanji.jp/TAG_877 【",
+      "hostLiverId": "haru-kaida",
+      "participantIds": [
+        "haru-kaida"
+      ],
+      "publishedAt": "2026-12-24T14:31:50.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-mOQQYoP0NG4",
+      "youtubeVideoId": "mOQQYoP0NG4",
+      "title": "聖夜の三角関係❤クリスマス恋バナ🎄【にじさんじ/ベルモンド・バンデラス/宇佐美リト/アンジュ・カトリーナ】",
+      "description": "もー！とりあっちゃだめ！＞＜ @BelmondBanderas @UsamiRito すこやさんの恋愛取扱説明書 https://x.com/sukosuko_sukoya/status/2122980022298521661 🌟￤グッズ・ボイス発売中！ ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ ちょっかいボイス - Aグループ【2026年12月31日(木)23:59まで】 ❤キービジュセット付❤ https://shop.nijisanji.jp/dig-00104_KV.html ❤ボイスはこちら❤ https://shop.nijisanji.jp/dig-00104_A.html ウィンターデート2026ボイス～White Journey～【2026年12月31日(木)23:59まで】 ❤ボイスはこちら❤ https://shop.nijisanji.jp/dig-00103_A.html 【常設ボイス】にじさんじ季節ボイス【2019年12月～2020年6月期間】 https://shop.nijisanji.jp/s/niji/item/detail/dig-00198?ima=0041 📺￤配信について ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣ 感想ハッシュタグ：#賢者の時間 🖌️￤配信",
+      "hostLiverId": "ange-katrina",
+      "participantIds": [
+        "ange-katrina"
+      ],
+      "publishedAt": "2026-12-24T14:13:57.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-cAGzLPlRzIw",
+      "youtubeVideoId": "cAGzLPlRzIw",
+      "title": "【歌ってみた】「雪の華」Cover #雪の華 #中島美嘉 #甲斐田晴",
+      "description": "#にじさんじ #カバー #cover #歌ってみた #vtuber にじさんじ所属VTuberの甲斐田晴です！ ROF-MAO(ろふまお)、VΔLZ(ヴァルツ)というユニットでも活動しています！ 『雪の華』 https://youtu.be/mF5Qq2YheTg?si=tzVHUmLl2ePRJ9di MIX：住野雄飛 @d5_tw_d5 動画：ゆぐ @yuuugu_25",
+      "hostLiverId": "haru-kaida",
+      "participantIds": [
+        "haru-kaida"
+      ],
+      "publishedAt": "2026-12-24T11:00:19.000Z",
+      "status": "archive",
+      "streamType": "music",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-qFY-srvejiY",
+      "youtubeVideoId": "qFY-srvejiY",
+      "title": "兎鞠まりに擦り付けるアンジュカトリーナ #にじさんじ #切り抜き",
+      "description": "編集：とだ @anju_kirinukiCh ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors #アンジュカトリーナ #にじさんじ #vtuber #切り抜き #雑談",
+      "hostLiverId": "ange-katrina",
+      "participantIds": [
+        "ange-katrina"
+      ],
+      "publishedAt": "2026-12-24T10:00:54.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-qatQmvoPO1c",
+      "youtubeVideoId": "qatQmvoPO1c",
+      "title": "【VCR STORY】第二章！新人警察よろしくお願いします【不破湊/にじさんじ】",
+      "description": "うおおおおおおおおおおおおおお ▼お借りした素敵なイラスト https://x.com/wwybt1/status/2135021471944917130?a=B-Ia7ypdnbTu_nqgeMI&s=20 ━━━━━━━━━━━━━━━━━━━━━━━━━━ Twitter｜https://twitter.com/Fuwa_Minato Membership｜https://www.youtube.com/channel/UC6wvdADTJ88OfIbJYIpAaDA/join マシュマロ｜https://marshmallow-qa.com/fuwa_minato?utm_medium=url_text&utm_source=promotion お問い合わせ｜https://www.nijisanji.jp/contact ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors ━━━━━━━━━━━━━━━━━━━━━━━━━━ #不破湊 ━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "hostLiverId": "minato-fuwa",
+      "participantIds": [
+        "minato-fuwa"
+      ],
+      "publishedAt": "2026-12-23T18:39:05.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-HZH4iGI9phw",
+      "youtubeVideoId": "HZH4iGI9phw",
+      "title": "恐応研式 恐怖診断 ✦ わたくしが一番ビビるホラーゲームを作ってみた！ ✦ 壱百満天原サロメですわ～",
+      "description": "なんとわたくし特攻のお嬢様専用ホラゲーを作ってくれる⁉ 🎮恐応研式 恐怖診断 Hinan Games様 https://store.steampowered.com/app/5349710/%E6%81%90%E5%BF%9C%E7%A0%94%E5%BC%8F_%E6%81%90%E6%80%96%E8%A8%BA%E6%96%AD/?l=japanese ⚠わたくしお嬢様を目指している過程におりますわ！ ⚠本当にゲームが下手ですわ。ご了承くださいませ！ 感想💬は #サロメ満点配信ですわ でツイート🐔❤ 💯🦂twitterですわ🦂💯 https://twitter.com/1000000lome ぜひフォローしてほしいですわ！ 💯ファンクラブ💯 https://fanclub.nijisanji.jp/fanclubs/hyakumantenbara-salome ブログや直接チャット、色んなコンテンツを用意しておりますわ💖 ⚠有料ですわ⚠ 💯わたくしとのゴージャスなお約束💯 ✦わたくしとの楽しい時間は、わたくしと過ごしている時だけ大事にしてくださりますよう、 よろしくお願いいたしますわ！ ✦ほかのライバーの方と過ごすとき、わたくし（名前・口癖など）を言及しないよう お願いいたしますわ～～！！！ ✦配信中はわたくしと配信を楽しんでほしいですわ！",
+      "hostLiverId": "salome-hyakumantenbara",
+      "participantIds": [
+        "salome-hyakumantenbara"
+      ],
+      "publishedAt": "2026-12-23T14:43:44.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-Sl1q-xTo4U4",
+      "youtubeVideoId": "Sl1q-xTo4U4",
+      "title": "【デジモンストーリー タイムストレンジャー】 新たなる力！新たなる景色！ ＃６【にじさんじ/加賀美ハヤト】",
+      "description": "当時教室で「黒いインペリアルドラモンが当たった」って言い出した友達を疑ってすみません。 ※ネタバレ等々ご注意を！ 加賀美ハヤト/Hayato Kagami【にじさんじ所属】 にじさんじ所属バーチャルライバー兼、株式会社 加賀美インダストリアル代表取締役、加賀美ハヤトと申します。 我が社の製品のPRの為ANYCOLOR様と仕事させて頂く事になりました。 まずは皆様との信頼関係を作り上げていくことから！ どうぞよろしくお願い致します！ ＜お願い＞ ・私に関連する話題の中で、他のライバーや活動者の方を攻撃したり、誹謗中傷したりする言動は厳にお控えください。 ・他のライバーや活動者の方の配信・動画にて、話題が出ていない際に私の名前を出すことはご遠慮ください。 ・私の配信の内容と余りに無関係なチャット・コメントについても、ご遠慮ください。そのようなチャット・コメントに対しては、非公開とさせていただく可能性がございます。また、そうしたコメントについての反応や指摘も控えていただくようお願いいたします。 【Twitter】 https://twitter.com/H_KAGAMI2434 【ファンレターやプレゼント、その他お問い合わせ】 https://www.nijisanji.jp/contact 【公式Twitter】 https://twitter.com/nijisanji_",
+      "hostLiverId": "hayato-kagami",
+      "participantIds": [
+        "hayato-kagami"
+      ],
+      "publishedAt": "2026-12-22T18:01:49.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-aCHROgu6kMQ",
+      "youtubeVideoId": "aCHROgu6kMQ",
+      "title": "【#にじNURO】今年ってあと10日なんだってよ【にじさんじ/社築/フレン・E・ルスタリオ】",
+      "description": "提供：ソニーネットワークコミュニケーションズ株式会社 ━━━━━━━━━━━━━━━━━━ ▼NURO 光 × にじさんじ 配信限定キャンペーン ━━━━━━━━━━━━━━━━━━ 配信を見てくれた方だけの3大キャンペーン！ ① 初月無料 ② 80,000円キャッシュバック ③ 工事費実質無料 ▶まずはエリア確認＆お申込みはこちら https://www.nuro.jp/hikari/campaign/vtuber/ ※キャンペーンは上記ページからのお申込みのみ適用されます ━━━━━━━━━━━━━━━━━━ ▼配信を見た方限定 SNSキャンペーン ━━━━━━━━━━━━━━━━━━ 【キャンペーン① 合言葉で台本PDFプレゼント】 配信中に発表した「合言葉」を特設ページに入力すると、 フレン・E・ルスタリオさん、社築さんの落書き入り台本PDFを【全員】にプレゼント！ ▶合言葉の入力はこちら：https://www.nuro.jp/hikari/campaign/vtuber/ 【キャンペーン② エリア確認シェアキャンペーン】 抽選で20名様に、オリジナルQUOカード（500円分）をプレゼント！ ＜応募方法＞ 1. コラボアカウント（ https://x.com/NUROfansbysony ）をフォロー 2. LPでNURO 光のエリア確認をする 3. エリア確",
+      "hostLiverId": "kizuku-yashiro",
+      "participantIds": [
+        "kizuku-yashiro"
+      ],
+      "publishedAt": "2026-12-22T13:06:39.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-pwVSzDEcIO4",
+      "youtubeVideoId": "pwVSzDEcIO4",
+      "title": "CODE VEIN II ✦ 100年前の世界に戻って世界を救ってみせますわ！！✦壱百満天原サロメ✦",
+      "description": "提供：株式会社バンダイナムコエンターテインメント 『CODE VEIN II』発売中 対応機種：PlayStation5/STEAM/XBOX Series X|S CERO：D 日本語公式サイト：https://code-vein.com/cv2/ STEAM(R)：https://store.steampowered.com/app/2362060/ 『CODE VEIN II』リヴ・ヴォーダ（CV:悠木碧）|キャラクタートレーラー https://www.youtube.com/watch?v=fGmd2vY9uFY CODE VEIN™II & ©Bandai Namco Entertainment Inc. -------------------------------------------------------------------------------------------------- ⚠わたくしお嬢様を目指している過程におりますわ！ ⚠本当にゲームが下手ですわ。ご了承くださいませ！ 感想💬は #サロメ満点配信ですわ でツイート🐔❤ 💯🦂twitterですわ🦂💯 https://twitter.com/1000000lome ぜひフォローしてほしいですわ！ 💯ファンクラブ💯 https://fanclub.nijisanji.j",
+      "hostLiverId": "salome-hyakumantenbara",
+      "participantIds": [
+        "salome-hyakumantenbara"
+      ],
+      "publishedAt": "2026-12-22T12:43:42.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-wWWLia-tlpQ",
+      "youtubeVideoId": "wWWLia-tlpQ",
+      "title": "不可幸力／covered by 剣持刀也",
+      "description": "Welcome to the dirty night Original：https://www.youtube.com/watch?v=Gbz2C2gQREI Vocal : 剣持刀也 Inst：鶴丸雄太様 MIX：さんかくずわり様 Illust：𝗣𝗢𝗥𝗢様 Movie：MIZUKING様 Vocal Direction：保坂拓也 (More Than Words)様 ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "kenmochi-toya",
+      "participantIds": [
+        "kenmochi-toya"
+      ],
+      "publishedAt": "2026-12-22T11:00:08.000Z",
+      "status": "archive",
+      "streamType": "music",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-PlZY7btKzrI",
+      "youtubeVideoId": "PlZY7btKzrI",
+      "title": "裏切り者のレクイエム / ハセガワダイスケ【加賀美ハヤト Cover】",
+      "description": "Original： https://youtu.be/x06wB8UDxMI?si=_yY5A9iubBBA68DK ハセガワダイスケ様 Lyrics：藤林聖子様 Music：菅野祐悟様 Vocal：加賀美ハヤト Vo Rec / Vo Edit / Mix：つこ 様 https://x.com/tuko1573 https://www.tuko1573.com/ Stem Mst：Soushi Mizuno (Studio MASS) 様 https://x.com/soushimizuno Illustration：smile 様 https://x.com/dsuV4sW8qYWHQVL MV Direction/Character Motion : 川神(NEFTED) 様 https://x.com/kawasin_ MV Direction/Logo Design : 山田竜聖(NEFTED) 様 https://x.com/ryma2357 Edit : 88KS(NEFTED)様 https://x.com/KS8867454200 Edit : まるくーる(NEFTED) 様 https://x.com/m9ruru ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp",
+      "hostLiverId": "hayato-kagami",
+      "participantIds": [
+        "hayato-kagami"
+      ],
+      "publishedAt": "2026-12-22T10:00:09.000Z",
+      "status": "archive",
+      "streamType": "music",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-qAAvGL5REXs",
+      "youtubeVideoId": "qAAvGL5REXs",
+      "title": "絶対に買ってはいけません【呪ショッピング】",
+      "description": "にじさんじ所属ライバー剣持刀也 終わりの始まり エッセイが出ました https://www.kadokawa.co.jp/product/322107001226/ スタンプが出ました https://store.line.me/stickershop/product/37184340/ja グッズはこちらから https://booth.pm/ja/search/%E5%89%A3%E6%8C%81%E5%88%80%E4%B9%9F%E3%80%80%E3%82%AA%E3%83%AA%E3%82%B8%E3%83%8A%E3%83%AB 詳しいことはここに https://wikiwiki.jp/nijisanji/%E5%89%A3%E6%8C%81%E5%88%80%E4%B9%9F 【Twitter】https://twitter.com/rei_Toya_rei =========================================================== ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "kenmochi-toya",
+      "participantIds": [
+        "kenmochi-toya"
+      ],
+      "publishedAt": "2026-12-21T16:36:25.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-M2Y4zdnueWM",
+      "youtubeVideoId": "M2Y4zdnueWM",
+      "title": "【マビノギモバイル】完全初見で挑戦🥊レイドVERYHARD！！【にじさんじ / 樋口楓】",
+      "description": "マビノギモバイル ( mabinogi mobile ) 株式会社ネクソン https://mabinogimobile.nexon.co.jp/preregistration ダンバ鯖で遊びます！ #マビモバ #mabinogimobile _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆メンバーシップ◆ https://bit.ly/3ILkU0e ■特典①名前の隣にチャンネルバッジが付くよ！ ■特典②オリジナル絵文字が使用可能！ ■特典③不定期の限定配信が視聴可能！ →ホーム画面の「メンバーになる」から登録できます。 _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆Infomation◆ ▼樋口楓メジャー2ndミニアルバム『PLATFORM』発売中！ ■CDのご予約・ご購入はこちら！ https://shop.nijisanji.jp/TAG_857 _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆X(旧Twitter)◆ https://twitter.com/Higuchikaede ■生放送タグ→#でろおんえあ ■創作タグ→#でろあーと ■サムネタグ→#でろさむ",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-21T16:21:25.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-MDxUgBP9KaM",
+      "youtubeVideoId": "MDxUgBP9KaM",
+      "title": "無数の光が1秒も遅れずに届く【にじきみ振り返り】",
+      "description": "みんなにはそれができるのだ にじきみ無料本編 https://www.youtube.com/live/NSWBqAdTHW0 にじきみチケット購入 https://dwango-ticket.jp/project/AiWUI8Ggxg にじきみ視聴 https://live.nicovideo.jp/watch/lv351674411 ※チケット販売期間：2027/1/5(火) 23：59まで ※アーカイブ終了：2027/1/6(水) 23：59まで #みとの生放送 月ノ美兎のTwitter（配信予定等はこちらで呟いています！） https://twitter.com/MitoTsukino ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "mito-tsukino",
+      "participantIds": [
+        "mito-tsukino"
+      ],
+      "publishedAt": "2026-12-21T15:11:20.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-Yfv_EW1udOA",
+      "youtubeVideoId": "Yfv_EW1udOA",
+      "title": "DAYZで大暴れキッズりりむと家族愛♡ #にじONELIFE #vtuber",
+      "description": "📹制作者さま モブおじさま https://www.youtube.com/@mobuozisan 💯🦂twitterですわ🦂💯 https://twitter.com/1000000lome ぜひフォローしてほしいですわ！ 💯ファンクラブ💯 https://fanclub.nijisanji.jp/fanclubs/hyakumantenbara-salome ブログや直接チャット、色んなコンテンツを用意しておりますわ💖 ⚠有料ですわ⚠ 💯未成年の皆様方へ！！よんでくださいまし！💯 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "salome-hyakumantenbara",
+      "participantIds": [
+        "salome-hyakumantenbara"
+      ],
+      "publishedAt": "2026-12-21T09:00:36.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-VXA1iHnheVs",
+      "youtubeVideoId": "VXA1iHnheVs",
+      "title": "【オタク遍歴】誰にだって痛ヲタの時期って、あるよね…？ #極上生徒会 #ケロロ軍曹",
+      "description": "",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-21T03:00:36.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-RdXbkjHGSiI",
+      "youtubeVideoId": "RdXbkjHGSiI",
+      "title": "【VCR STORY】だからありったけを【不破湊/にじさんじ】",
+      "description": "━━━━━━━━━━━━━━━━━━━━━━━━━━ Twitter｜https://twitter.com/Fuwa_Minato Membership｜https://www.youtube.com/channel/UC6wvdADTJ88OfIbJYIpAaDA/join マシュマロ｜https://marshmallow-qa.com/fuwa_minato?utm_medium=url_text&utm_source=promotion お問い合わせ｜https://www.nijisanji.jp/contact ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors ━━━━━━━━━━━━━━━━━━━━━━━━━━ #不破湊 ━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "hostLiverId": "minato-fuwa",
+      "participantIds": [
+        "minato-fuwa"
+      ],
+      "publishedAt": "2026-12-20T18:47:24.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-OAIzIdAGoPs",
+      "youtubeVideoId": "OAIzIdAGoPs",
+      "title": "【VCR STORY】平和にお散歩👼まめねこクリスマス部🎄✨【にじさんじ / 樋口楓】",
+      "description": "@HyakumantenbaraSalome @LeosVincent samune @Suna_tea sama _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆メンバーシップ◆ https://bit.ly/3ILkU0e ■特典①名前の隣にチャンネルバッジが付くよ！ ■特典②オリジナル絵文字が使用可能！ ■特典③不定期の限定配信が視聴可能！ →ホーム画面の「メンバーになる」から登録できます。 _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆Infomation◆ ▼樋口楓メジャー2ndミニアルバム『PLATFORM』発売中！ ■CDのご予約・ご購入はこちら！ https://shop.nijisanji.jp/TAG_857 _(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)__(-ω- ´ _)⌒)_ ◆X(旧Twitter)◆ https://twitter.com/Higuchikaede ■生放送タグ→#でろおんえあ ■創作タグ→#でろあーと ■サムネタグ→#でろさむね ◆Instagram◆ https://www.instagram.com/kaederon/ ◆LINEスタンプ◆ h",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi"
+      ],
+      "publishedAt": "2026-12-20T17:10:06.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-EgDSrq82Dtw",
+      "youtubeVideoId": "EgDSrq82Dtw",
+      "title": "【PUKEY GODDESS SHOT TRICK #2】トイレで「もう飲まない」って誓った朝、また飲んでる夜 ※ネタバレ注意【にじさんじ/社築】",
+      "description": "度数高い酒 ------------------------------------------------ 社築のチャンネル登録はコチラから：https://www.youtube.com/channel/UCKMYISTJAQ8xTplUPHiABlA?sub_confirmation=1 Twitter：https://twitter.com/846kizuQ にじさんじ公式BOOTH：https://nijisanji.booth.pm/ ↑Tシャツとか売ってます↑ お問い合わせ・プレゼント送付先：https://www.nijisanji.jp/contact/ ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors ------------------------------------------------ #ゲーム",
+      "hostLiverId": "kizuku-yashiro",
+      "participantIds": [
+        "kizuku-yashiro"
+      ],
+      "publishedAt": "2026-12-20T16:25:53.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-uHQyQs0F5bs",
+      "youtubeVideoId": "uHQyQs0F5bs",
+      "title": "ヤンデレ悪魔 vs 男子高校生【PUKEY GODDESS SHOT TRICK】",
+      "description": "にじさんじ所属ライバー剣持刀也 百毒の長 エッセイが出ました https://www.kadokawa.co.jp/product/322107001226/ スタンプが出ました https://store.line.me/stickershop/product/37184340/ja グッズはこちらから https://booth.pm/ja/search/%E5%89%A3%E6%8C%81%E5%88%80%E4%B9%9F%E3%80%80%E3%82%AA%E3%83%AA%E3%82%B8%E3%83%8A%E3%83%AB 詳しいことはここに https://wikiwiki.jp/nijisanji/%E5%89%A3%E6%8C%81%E5%88%80%E4%B9%9F 【Twitter】https://twitter.com/rei_Toya_rei =========================================================== ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "kenmochi-toya",
+      "participantIds": [
+        "kenmochi-toya"
+      ],
+      "publishedAt": "2026-12-16T20:16:48.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-F670KcZdwRI",
+      "youtubeVideoId": "F670KcZdwRI",
+      "title": "#にじきみ「超次元エンカウント」コーレス練習！",
+      "description": "#にじきみ「超次元エンカウント」コーレス練習！ぜひ覚えてきてね！ 【MV】超次元エンカウント youtube.com/watch?v=OjpBZjsk5zI 「にじさんじ Girls Idol Festival 〜虹をつないで、未来を見つけて〜」 2026年12月19日、12月20日開催！ 配信視聴チケット好評発売中！ 12月19日(土) Iris Stage #石神のぞみ #ラトナ・プティ #立伝都々 #月ノ美兎 #栞葉るり #山神カルタ #倉持めると #夜見れな 12月20日(日) Prism Stage #早乙女ベリー #雲母たまこ #司賀りこ #五十嵐梨花 #リゼ・ヘルエスタ #天宮こころ #七瀬すず菜 #鈴原るる :rainbow:チケット詳細 dwango-ticket.jp/project/AiWUI8Ggxg ※購入期限：2027年1月5日(火) 23:59まで :rainbow:配信視聴チケット ・メイン配信視聴チケット ・メイン配信視聴チケット〈グッズ付き〉 ・ライバーカメラ視聴チケット ・会場定点カメラ視聴チケット ・2公演通し配信視聴チケット ・2公演通し配信視聴チケット〈グッズ付き〉 :rainbow:特設サイト nijisanji.jp/events/nijikimi ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 a",
+      "hostLiverId": "mito-tsukino",
+      "participantIds": [
+        "mito-tsukino",
+        "lize-helesta"
+      ],
+      "publishedAt": "2026-12-16T09:00:17.000Z",
+      "status": "archive",
+      "streamType": "collab",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-vC1GmmkskZQ",
+      "youtubeVideoId": "vC1GmmkskZQ",
+      "title": "【VS QuizKnock】親の声より聞いたフリーBGMのタイトル当てクイズ",
+      "description": "QuizKnockさん、普段フリーBGMを作ってくださってる皆さん、ありがとうございました！！！！！！！！ QuizKnockさんのチャンネル https://www.youtube.com/c/QuizKnock ＝＝＝＝＝ネタバレ注意！！＝＝＝＝＝ クイズに使わせていただいたBGM https://opentracks.com/bgm/detail/2445 https://opentracks.com/bgm/detail/13494 https://opentracks.com/bgm/detail/710 https://opentracks.com/bgm/detail/2862 https://opentracks.com/bgm/detail/6391 https://opentracks.com/bgm/detail/10121 https://opentracks.com/bgm/detail/20524 https://opentracks.com/bgm/detail/2738 https://opentracks.com/bgm/detail/6371 https://opentracks.com/bgm/detail/14621 オープニング https://opentracks.com/bgm/detail/10486",
+      "hostLiverId": "mito-tsukino",
+      "participantIds": [
+        "mito-tsukino"
+      ],
+      "publishedAt": "2026-12-12T11:00:06.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "rss-KmE1_D4uDI8",
+      "youtubeVideoId": "KmE1_D4uDI8",
+      "title": "自分が一番怖いものを集めたホラゲができるらしい【恐応研式 恐怖診断】",
+      "description": "にじさんじ所属ライバー剣持刀也 震えたくて震えたくて会う エッセイが出ました https://www.kadokawa.co.jp/product/322107001226/ スタンプが出ました https://store.line.me/stickershop/product/37184340/ja グッズはこちらから https://booth.pm/ja/search/%E5%89%A3%E6%8C%81%E5%88%80%E4%B9%9F%E3%80%80%E3%82%AA%E3%83%AA%E3%82%B8%E3%83%8A%E3%83%AB 詳しいことはここに https://wikiwiki.jp/nijisanji/%E5%89%A3%E6%8C%81%E5%88%80%E4%B9%9F 【Twitter】https://twitter.com/rei_Toya_rei =========================================================== ※未成年者の視聴者の方々は、下記リンク先の注意事項もご覧ください。 https://www.anycolor.co.jp/notice-for-minors",
+      "hostLiverId": "kenmochi-toya",
+      "participantIds": [
+        "kenmochi-toya"
+      ],
+      "publishedAt": "2026-12-09T17:02:25.000Z",
+      "status": "archive",
+      "streamType": "live",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-live-1",
+      "youtubeVideoId": "sample-live-001",
+      "title": "【LIVE】年末JP×ENマイクラ散歩！新しい街を一緒に観光しよう【にじさんじ / NIJISANJI EN】",
+      "description": "出演: 叶 @Kanae_2434 / Shu Yamino / Elira Pendora",
+      "hostLiverId": "kanae",
+      "participantIds": [
+        "kanae",
+        "shu-yamino",
+        "elira-pendora"
+      ],
+      "publishedAt": "2026-12-27T05:30:00Z",
+      "scheduledAt": "2026-12-27T05:30:00Z",
+      "status": "live",
+      "streamType": "collab",
+      "gameTag": "Minecraft",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-live-2",
+      "youtubeVideoId": "sample-live-002",
+      "title": "【歌枠】冬ソング＆オリ曲まったり歌うよ！【にじさんじ / 戌亥とこ】",
+      "description": "年末歌枠リレーに向けてウォームアップ！",
+      "hostLiverId": "toko-inui",
+      "participantIds": [
+        "toko-inui"
+      ],
+      "publishedAt": "2026-12-27T06:00:00Z",
+      "scheduledAt": "2026-12-27T06:00:00Z",
+      "status": "live",
+      "streamType": "music",
+      "eventId": "nijisanji-music-fest-2026",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-up-1",
+      "youtubeVideoId": "sample-up-001",
+      "title": "【初コラボ】壱百満天原サロメ×ルカ・カネシロ お嬢様とボスの英語＆日本語クッキング対戦！？",
+      "description": "ついに実現する夢の初コラボですわ〜！ w/ Luca Kaneshiro",
+      "hostLiverId": "salome-hyakumantenbara",
+      "participantIds": [
+        "salome-hyakumantenbara",
+        "luca-kaneshiro"
+      ],
+      "publishedAt": "2026-12-27T03:00:00Z",
+      "scheduledAt": "2026-12-27T11:00:00Z",
+      "status": "upcoming",
+      "streamType": "collab",
+      "gameTag": "Overcooked! 2",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-up-2",
+      "youtubeVideoId": "sample-up-002",
+      "title": "【ROF-MAO】年末忘年会SP！今年の神企画をグラフで振り返る会",
+      "description": "加賀美ハヤト / 剣持刀也 / 不破湊 / 甲斐田晴 の4人でお届け！",
+      "hostLiverId": "hayato-kagami",
+      "participantIds": [
+        "hayato-kagami",
+        "kenmochi-toya",
+        "minato-fuwa",
+        "haru-kaida"
+      ],
+      "publishedAt": "2026-12-27T04:00:00Z",
+      "scheduledAt": "2026-12-27T13:00:00Z",
+      "status": "upcoming",
+      "streamType": "event",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-up-3",
+      "youtubeVideoId": "sample-up-003",
+      "title": "【誕生日カウントダウン直前】1月の記念日に向けて歌＆雑談【ハナ・マキア / Petra】",
+      "description": "with Petra Gurin! クロスブランチおしゃべり枠",
+      "hostLiverId": "hana-macchia",
+      "participantIds": [
+        "hana-macchia",
+        "petra-gurin"
+      ],
+      "publishedAt": "2026-12-27T02:00:00Z",
+      "scheduledAt": "2026-12-28T12:00:00Z",
+      "status": "upcoming",
+      "streamType": "anniversary",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-arch-first-1",
+      "youtubeVideoId": "sample-arch-101",
+      "title": "【初コラボ】甲斐田晴 × ペトラ グリン 初めての弾き語り＆音楽トーク！",
+      "description": "音楽好きの2人による初セッション。w/ Petra Gurin",
+      "hostLiverId": "haru-kaida",
+      "participantIds": [
+        "haru-kaida",
+        "petra-gurin"
+      ],
+      "publishedAt": "2026-12-24T12:00:00Z",
+      "status": "archive",
+      "streamType": "music",
+      "eventId": "nijisanji-music-fest-2026",
+      "isMembersOnly": false,
+      "addedVia": "community_loop_c"
+    },
+    {
+      "id": "st-arch-reunion-1",
+      "youtubeVideoId": "sample-arch-102",
+      "title": "【久々コラボ】月ノ美兎 × 剣持刀也 雑談＆ホラゲ同時視聴で今年を振り返る",
+      "description": "約1年ぶりの2人きりコラボ！",
+      "hostLiverId": "mito-tsukino",
+      "participantIds": [
+        "mito-tsukino",
+        "kenmochi-toya"
+      ],
+      "publishedAt": "2026-12-22T13:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "gameTag": "Chilla's Art",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-arch-reunion-old",
+      "youtubeVideoId": "sample-arch-103",
+      "title": "【2025年】月ノ美兎 × 剣持刀也 深夜のサブカル談義",
+      "description": "懐かしい1年前の2人枠。",
+      "hostLiverId": "mito-tsukino",
+      "participantIds": [
+        "mito-tsukino",
+        "kenmochi-toya"
+      ],
+      "publishedAt": "2025-11-10T14:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "isMembersOnly": false,
+      "addedVia": "master"
+    },
+    {
+      "id": "st-arch-jk-1",
+      "youtubeVideoId": "sample-arch-104",
+      "title": "【JK組】1期生3人で年末たこ焼きパーティー＆2026年ニュース大賞",
+      "description": "月ノ美兎 / 樋口楓 / 静凛",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "mito-tsukino",
+        "kaede-higuchi",
+        "rin-shizuka"
+      ],
+      "publishedAt": "2026-12-19T12:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-arch-chronoir-1",
+      "youtubeVideoId": "sample-arch-105",
+      "title": "【ChroNoiR】新曲MV公開記念・同時視聴＆裏話トーク",
+      "description": "叶と葛葉で新曲を語ります。",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha",
+        "kanae"
+      ],
+      "publishedAt": "2026-12-18T11:00:00Z",
+      "status": "archive",
+      "streamType": "music",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-arch-chronoir-old",
+      "youtubeVideoId": "sample-arch-106",
+      "title": "【APEX】叶×葛葉 ランク回しながら雑談",
+      "description": "定番の2人コラボ。",
+      "hostLiverId": "kanae",
+      "participantIds": [
+        "kuzuha",
+        "kanae"
+      ],
+      "publishedAt": "2026-03-14T12:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "gameTag": "APEX Legends",
+      "isMembersOnly": false,
+      "addedVia": "master"
+    },
+    {
+      "id": "st-arch-doku-1",
+      "youtubeVideoId": "sample-arch-107",
+      "title": "【ド葛本社】年末年始もやっぱりこの家族！桃鉄リベンジ戦",
+      "description": "葛葉 / 社築 / 本間ひまわり",
+      "hostLiverId": "kizuku-yashiro",
+      "participantIds": [
+        "kuzuha",
+        "kizuku-yashiro",
+        "himawari-honma"
+      ],
+      "publishedAt": "2026-12-15T11:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "gameTag": "桃太郎電鉄",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-arch-sanbaka-1",
+      "youtubeVideoId": "sample-arch-108",
+      "title": "【さんばか】年末マリオパーティ大決戦！誰が王冠を奪うのか",
+      "description": "リゼ・ヘルエスタ / アンジュ・カトリーナ / 戌亥とこ",
+      "hostLiverId": "lize-helesta",
+      "participantIds": [
+        "lize-helesta",
+        "ange-katrina",
+        "toko-inui"
+      ],
+      "publishedAt": "2026-12-21T12:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "gameTag": "Mario Party",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-arch-en-jp-1",
+      "youtubeVideoId": "sample-arch-109",
+      "title": "【APEX】星川サラ × Luca Kaneshiro × Selen Tatsuki 伝説の国際トリオ（アーカイブ記録）",
+      "description": "※卒業ライバーとの思い出アーカイブ記録",
+      "hostLiverId": "sara-hoshikawa",
+      "participantIds": [
+        "sara-hoshikawa",
+        "luca-kaneshiro",
+        "selen-tatsuki"
+      ],
+      "publishedAt": "2023-08-19T12:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "gameTag": "APEX Legends",
+      "isMembersOnly": false,
+      "addedVia": "master"
+    },
+    {
+      "id": "st-arch-meshers-grad",
+      "youtubeVideoId": "sample-arch-110",
+      "title": "【メッシャーズ】不破湊 × 黛灰 深夜のApex＆雑談",
+      "description": "卒業ライバーとの思い出アーカイブ記録",
+      "hostLiverId": "minato-fuwa",
+      "participantIds": [
+        "minato-fuwa",
+        "mayuzumi-kai"
+      ],
+      "publishedAt": "2022-07-10T15:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "gameTag": "APEX Legends",
+      "isMembersOnly": false,
+      "addedVia": "master"
+    },
+    {
+      "id": "st-arch-lazulight-grad",
+      "youtubeVideoId": "sample-arch-111",
+      "title": "【LazuLight】Elira × Pomu Karaoke & Memories",
+      "description": "Forever LazuLight archive.",
+      "hostLiverId": "elira-pendora",
+      "participantIds": [
+        "elira-pendora",
+        "pomu-rainpuff"
+      ],
+      "publishedAt": "2024-01-12T04:00:00Z",
+      "status": "archive",
+      "streamType": "music",
+      "isMembersOnly": false,
+      "addedVia": "master"
+    },
+    {
+      "id": "st-arch-gta-1",
+      "youtubeVideoId": "sample-arch-112",
+      "title": "【にじGTA】叶 × 星川サラ × 闇ノシュウ × ハナ・マキア 夜間パトロール回",
+      "description": "JP×EN×ex-IDの奇跡の合流回！",
+      "hostLiverId": "kanae",
+      "participantIds": [
+        "kanae",
+        "sara-hoshikawa",
+        "shu-yamino",
+        "hana-macchia"
+      ],
+      "publishedAt": "2026-06-20T14:00:00Z",
+      "status": "archive",
+      "streamType": "event",
+      "gameTag": "GTA V",
+      "eventId": "niji-gta-2026",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-arch-gta-2",
+      "youtubeVideoId": "sample-arch-113",
+      "title": "【にじGTA】不破湊 × Luca Kaneshiro × Petra Gurin ギャング合流大騒動",
+      "description": "言語の壁を笑いでぶっ飛ばした名回。",
+      "hostLiverId": "minato-fuwa",
+      "participantIds": [
+        "minato-fuwa",
+        "luca-kaneshiro",
+        "petra-gurin"
+      ],
+      "publishedAt": "2026-06-22T13:00:00Z",
+      "status": "archive",
+      "streamType": "event",
+      "gameTag": "GTA V",
+      "eventId": "niji-gta-2026",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-arch-koshien-1",
+      "youtubeVideoId": "sample-arch-114",
+      "title": "【にじ甲2026】社築 × リゼ・ヘルエスタ × エリーラ ドラフト会議振り返り",
+      "description": "パワプロ大好きメンバーの熱い作戦会議！",
+      "hostLiverId": "kizuku-yashiro",
+      "participantIds": [
+        "kizuku-yashiro",
+        "lize-helesta",
+        "elira-pendora"
+      ],
+      "publishedAt": "2026-08-11T12:00:00Z",
+      "status": "archive",
+      "streamType": "event",
+      "gameTag": "パワプロ",
+      "eventId": "nijisanji-koshien-2026",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-arch-music-2",
+      "youtubeVideoId": "sample-arch-115",
+      "title": "【歌ってみた】樋口楓 × Elira Pendora × 戌亥とこ Cross-Branch Cover",
+      "description": "JP×ENの圧巻ハーモニー！",
+      "hostLiverId": "kaede-higuchi",
+      "participantIds": [
+        "kaede-higuchi",
+        "elira-pendora",
+        "toko-inui"
+      ],
+      "publishedAt": "2026-12-23T10:00:00Z",
+      "status": "archive",
+      "streamType": "music",
+      "eventId": "nijisanji-music-fest-2026",
+      "isMembersOnly": false,
+      "addedVia": "community_loop_c"
+    },
+    {
+      "id": "st-arch-mito-salome",
+      "youtubeVideoId": "sample-arch-116",
+      "title": "【初コラボ】月ノ美兎 × 壱百満天原サロメ お嬢様と委員長の優雅なるお茶会",
+      "description": "濃すぎるトークの2時間！",
+      "hostLiverId": "mito-tsukino",
+      "participantIds": [
+        "mito-tsukino",
+        "salome-hyakumantenbara"
+      ],
+      "publishedAt": "2026-12-25T12:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-arch-kuzuha-ange",
+      "youtubeVideoId": "sample-arch-117",
+      "title": "【久々】葛葉 × アンジュ・カトリーナ マイクラ新ダンジョン攻略",
+      "description": "約8ヶ月ぶりの2人マイクラ！",
+      "hostLiverId": "ange-katrina",
+      "participantIds": [
+        "kuzuha",
+        "ange-katrina"
+      ],
+      "publishedAt": "2026-12-23T15:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "gameTag": "Minecraft",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    },
+    {
+      "id": "st-arch-kuzuha-ange-old",
+      "youtubeVideoId": "sample-arch-118",
+      "title": "【マイクラ】葛葉 × アンジュ・カトリーナ 春の冒険",
+      "description": "前回の2人コラボ。",
+      "hostLiverId": "kuzuha",
+      "participantIds": [
+        "kuzuha",
+        "ange-katrina"
+      ],
+      "publishedAt": "2026-04-02T14:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "gameTag": "Minecraft",
+      "isMembersOnly": false,
+      "addedVia": "master"
+    },
+    {
+      "id": "st-arch-rin-shu",
+      "youtubeVideoId": "sample-arch-119",
+      "title": "【Minecraft】静凛 × 闇ノシュウ 建築＆のんびり英会話雑談",
+      "description": "静凛先輩とShuの癒やしコラボ！",
+      "hostLiverId": "rin-shizuka",
+      "participantIds": [
+        "rin-shizuka",
+        "shu-yamino"
+      ],
+      "publishedAt": "2026-12-26T12:00:00Z",
+      "status": "archive",
+      "streamType": "collab",
+      "gameTag": "Minecraft",
+      "isMembersOnly": false,
+      "addedVia": "auto_sync"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "elira-pendora",
+      "slug": "elira-pendora",
+      "nameJa": "エリーラ ペンドラ",
+      "nameEn": "Elira Pendora",
+      "branch": "EN",
+      "status": "active",
+      "colorHex": "#93C5FD",
+      "oshiMark": "🌤",
+      "x": 132.7,
+      "y": -67.9,
+      "degree": 16,
+      "collabCount": 11,
+      "crossBranchCount": 6,
+      "waveId": "lazulight",
+      "unitIds": [
+        "lazulight"
+      ]
+    },
+    {
+      "id": "pomu-rainpuff",
+      "slug": "pomu-rainpuff",
+      "nameJa": "ぽむ れいんぱふ",
+      "nameEn": "Pomu Rainpuff",
+      "branch": "EN",
+      "status": "graduated",
+      "colorHex": "#4ADE80",
+      "oshiMark": "🧚",
+      "x": 392.8,
+      "y": -102.3,
+      "degree": 1,
+      "collabCount": 1,
+      "crossBranchCount": 0,
+      "waveId": "lazulight",
+      "unitIds": [
+        "lazulight"
+      ]
+    },
+    {
+      "id": "shu-yamino",
+      "slug": "shu-yamino",
+      "nameJa": "闇ノシュウ",
+      "nameEn": "Shu Yamino",
+      "branch": "EN",
+      "status": "active",
+      "colorHex": "#A78BFA",
+      "oshiMark": "👟",
+      "x": 279,
+      "y": -5.2,
+      "degree": 10,
+      "collabCount": 10,
+      "crossBranchCount": 5,
+      "waveId": "luxiem",
+      "unitIds": [
+        "luxiem"
+      ]
+    },
+    {
+      "id": "luca-kaneshiro",
+      "slug": "luca-kaneshiro",
+      "nameJa": "ルカ・カネシロ",
+      "nameEn": "Luca Kaneshiro",
+      "branch": "EN",
+      "status": "active",
+      "colorHex": "#FBBF24",
+      "oshiMark": "🦁",
+      "x": 228.1,
+      "y": 93.5,
+      "degree": 11,
+      "collabCount": 9,
+      "crossBranchCount": 4,
+      "waveId": "luxiem",
+      "unitIds": [
+        "luxiem"
+      ]
+    },
+    {
+      "id": "selen-tatsuki",
+      "slug": "selen-tatsuki",
+      "nameJa": "セレン 龍月",
+      "nameEn": "Selen Tatsuki",
+      "branch": "EN",
+      "status": "graduated",
+      "colorHex": "#C084FC",
+      "oshiMark": "🏆",
+      "x": 214.2,
+      "y": 190.9,
+      "degree": 3,
+      "collabCount": 2,
+      "crossBranchCount": 1,
+      "waveId": "obsydia",
+      "unitIds": [
+        "obsydia"
+      ]
+    },
+    {
+      "id": "petra-gurin",
+      "slug": "petra-gurin",
+      "nameJa": "ペトラ グリン",
+      "nameEn": "Petra Gurin",
+      "branch": "EN",
+      "status": "active",
+      "colorHex": "#FB923C",
+      "oshiMark": "🐧",
+      "x": 165.3,
+      "y": 30.2,
+      "degree": 15,
+      "collabCount": 8,
+      "crossBranchCount": 4,
+      "waveId": "obsydia",
+      "unitIds": [
+        "obsydia"
+      ]
+    },
+    {
+      "id": "mito-tsukino",
+      "slug": "mito-tsukino",
+      "nameJa": "月ノ美兎",
+      "nameEn": "Mito Tsukino",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#D93848",
+      "oshiMark": "🐰",
+      "x": -148.8,
+      "y": -66.1,
+      "degree": 9,
+      "collabCount": 6,
+      "crossBranchCount": 0,
+      "waveId": "jp-1st",
+      "unitIds": [
+        "jk-gumi"
+      ]
+    },
+    {
+      "id": "kaede-higuchi",
+      "slug": "kaede-higuchi",
+      "nameJa": "樋口楓",
+      "nameEn": "Kaede Higuchi",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#F59E0B",
+      "oshiMark": "🍁",
+      "x": -114.7,
+      "y": -170.4,
+      "degree": 7,
+      "collabCount": 5,
+      "crossBranchCount": 1,
+      "waveId": "jp-1st",
+      "unitIds": [
+        "jk-gumi"
+      ]
+    },
+    {
+      "id": "rin-shizuka",
+      "slug": "rin-shizuka",
+      "nameJa": "静凛",
+      "nameEn": "Rin Shizuka",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#7C3AED",
+      "oshiMark": "💜",
+      "x": 12.1,
+      "y": -176.6,
+      "degree": 3,
+      "collabCount": 3,
+      "crossBranchCount": 1,
+      "waveId": "jp-1st",
+      "unitIds": [
+        "jk-gumi"
+      ]
+    },
+    {
+      "id": "kuzuha",
+      "slug": "kuzuha",
+      "nameJa": "葛葉",
+      "nameEn": "Kuzuha",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#6366F1",
+      "oshiMark": "🎲",
+      "x": -101.9,
+      "y": -32.4,
+      "degree": 14,
+      "collabCount": 6,
+      "crossBranchCount": 0,
+      "waveId": "gamers",
+      "unitIds": [
+        "chronoir",
+        "dokuzuhonsha"
+      ]
+    },
+    {
+      "id": "kanae",
+      "slug": "kanae",
+      "nameJa": "叶",
+      "nameEn": "Kanae",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#38BDF8",
+      "oshiMark": "🔫",
+      "x": 9.9,
+      "y": 3.3,
+      "degree": 12,
+      "collabCount": 7,
+      "crossBranchCount": 3,
+      "waveId": "gamers",
+      "unitIds": [
+        "chronoir"
+      ]
+    },
+    {
+      "id": "hayato-kagami",
+      "slug": "hayato-kagami",
+      "nameJa": "加賀美ハヤト",
+      "nameEn": "Hayato Kagami",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#94A3B8",
+      "oshiMark": "🏢",
+      "x": 30,
+      "y": 124.5,
+      "degree": 12,
+      "collabCount": 8,
+      "crossBranchCount": 4,
+      "waveId": "smc-gumi",
+      "unitIds": [
+        "rof-mao"
+      ]
+    },
+    {
+      "id": "haru-kaida",
+      "slug": "haru-kaida",
+      "nameJa": "甲斐田晴",
+      "nameEn": "Haru Kaida",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#06B6D4",
+      "oshiMark": "🌞",
+      "x": -70,
+      "y": 67.1,
+      "degree": 9,
+      "collabCount": 4,
+      "crossBranchCount": 1,
+      "waveId": "valz",
+      "unitIds": [
+        "rof-mao"
+      ]
+    },
+    {
+      "id": "minato-fuwa",
+      "slug": "minato-fuwa",
+      "nameJa": "不破湊",
+      "nameEn": "Minato Fuwa",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#EC4899",
+      "oshiMark": "🥂",
+      "x": -47.5,
+      "y": 135.7,
+      "degree": 11,
+      "collabCount": 6,
+      "crossBranchCount": 2,
+      "waveId": "夜王国",
+      "unitIds": [
+        "rof-mao",
+        "meshers"
+      ]
+    },
+    {
+      "id": "kenmochi-toya",
+      "slug": "kenmochi-toya",
+      "nameJa": "剣持刀也",
+      "nameEn": "Toya Kenmochi",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#8B5CF6",
+      "oshiMark": "⚔",
+      "x": -132.7,
+      "y": 184.9,
+      "degree": 10,
+      "collabCount": 5,
+      "crossBranchCount": 0,
+      "waveId": "jp-2nd",
+      "unitIds": [
+        "rof-mao"
+      ]
+    },
+    {
+      "id": "lize-helesta",
+      "slug": "lize-helesta",
+      "nameJa": "リゼ・ヘルエスタ",
+      "nameEn": "Lize Helesta",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#0EA5E9",
+      "oshiMark": "👑",
+      "x": -164.4,
+      "y": 114,
+      "degree": 10,
+      "collabCount": 5,
+      "crossBranchCount": 1,
+      "waveId": "sanbaka",
+      "unitIds": [
+        "sanbaka"
+      ]
+    },
+    {
+      "id": "ange-katrina",
+      "slug": "ange-katrina",
+      "nameJa": "アンジュ・カトリーナ",
+      "nameEn": "Ange Katrina",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#EF4444",
+      "oshiMark": "⚖",
+      "x": -278.8,
+      "y": 177.5,
+      "degree": 3,
+      "collabCount": 4,
+      "crossBranchCount": 0,
+      "waveId": "sanbaka",
+      "unitIds": [
+        "sanbaka"
+      ]
+    },
+    {
+      "id": "toko-inui",
+      "slug": "toko-inui",
+      "nameJa": "戌亥とこ",
+      "nameEn": "Toko Inui",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#9F1239",
+      "oshiMark": "🍹",
+      "x": -212.8,
+      "y": 34.8,
+      "degree": 8,
+      "collabCount": 4,
+      "crossBranchCount": 1,
+      "waveId": "sanbaka",
+      "unitIds": [
+        "sanbaka"
+      ]
+    },
+    {
+      "id": "sara-hoshikawa",
+      "slug": "sara-hoshikawa",
+      "nameJa": "星川サラ",
+      "nameEn": "Sara Hoshikawa",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#FACC15",
+      "oshiMark": "🌟",
+      "x": -89.8,
+      "y": 25.9,
+      "degree": 13,
+      "collabCount": 6,
+      "crossBranchCount": 4,
+      "waveId": "fumi-yamagami-sara",
+      "unitIds": []
+    },
+    {
+      "id": "kizuku-yashiro",
+      "slug": "kizuku-yashiro",
+      "nameJa": "社築",
+      "nameEn": "Kizuku Yashiro",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#10B981",
+      "oshiMark": "🖥",
+      "x": -265.8,
+      "y": 5.5,
+      "degree": 8,
+      "collabCount": 4,
+      "crossBranchCount": 1,
+      "waveId": "seeds-1st",
+      "unitIds": [
+        "dokuzuhonsha"
+      ]
+    },
+    {
+      "id": "salome-hyakumantenbara",
+      "slug": "salome-hyakumantenbara",
+      "nameJa": "壱百満天原サロメ",
+      "nameEn": "Salome Hyakumantenbara",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#A855F7",
+      "oshiMark": "💯",
+      "x": -281.9,
+      "y": -75.6,
+      "degree": 7,
+      "collabCount": 3,
+      "crossBranchCount": 1,
+      "unitIds": []
+    },
+    {
+      "id": "himawari-honma",
+      "slug": "himawari-honma",
+      "nameJa": "本間ひまわり",
+      "nameEn": "Himawari Honma",
+      "branch": "JP",
+      "status": "active",
+      "colorHex": "#FDE047",
+      "oshiMark": "🌻",
+      "x": -243.8,
+      "y": -123.1,
+      "degree": 2,
+      "collabCount": 2,
+      "crossBranchCount": 0,
+      "waveId": "gamers",
+      "unitIds": [
+        "dokuzuhonsha"
+      ]
+    },
+    {
+      "id": "mayuzumi-kai",
+      "slug": "mayuzumi-kai",
+      "nameJa": "黛灰",
+      "nameEn": "Kai Mayuzumi",
+      "branch": "JP",
+      "status": "graduated",
+      "colorHex": "#475569",
+      "oshiMark": "💻",
+      "x": -200,
+      "y": -169.2,
+      "degree": 1,
+      "collabCount": 1,
+      "crossBranchCount": 0,
+      "waveId": "blues",
+      "unitIds": [
+        "meshers"
+      ]
+    },
+    {
+      "id": "hana-macchia",
+      "slug": "hana-macchia",
+      "nameJa": "ハナ・マキア",
+      "nameEn": "Hana Macchia",
+      "branch": "ex-ID",
+      "status": "active",
+      "colorHex": "#FB7185",
+      "oshiMark": "🌺",
+      "x": 166.2,
+      "y": -168.6,
+      "degree": 7,
+      "collabCount": 4,
+      "crossBranchCount": 4,
+      "unitIds": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "kaede-higuchi__mito-tsukino",
+      "source": "kaede-higuchi",
+      "target": "mito-tsukino",
+      "kinds": [
+        "wave",
+        "unit",
+        "event",
+        "collab"
+      ],
+      "weight": 6.9,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-19T12:00:00Z",
+      "lastCollabAt": "2026-12-19T12:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-jk-1"
+      ],
+      "sharedGroupIds": [
+        "jp-1st",
+        "jk-gumi"
+      ],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "mito-tsukino__rin-shizuka",
+      "source": "mito-tsukino",
+      "target": "rin-shizuka",
+      "kinds": [
+        "wave",
+        "unit",
+        "collab"
+      ],
+      "weight": 6,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-19T12:00:00Z",
+      "lastCollabAt": "2026-12-19T12:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-jk-1"
+      ],
+      "sharedGroupIds": [
+        "jp-1st",
+        "jk-gumi"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "kaede-higuchi__rin-shizuka",
+      "source": "kaede-higuchi",
+      "target": "rin-shizuka",
+      "kinds": [
+        "wave",
+        "unit",
+        "collab"
+      ],
+      "weight": 6,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-19T12:00:00Z",
+      "lastCollabAt": "2026-12-19T12:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-jk-1"
+      ],
+      "sharedGroupIds": [
+        "jp-1st",
+        "jk-gumi"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "kanae__kuzuha",
+      "source": "kanae",
+      "target": "kuzuha",
+      "kinds": [
+        "unit",
+        "event",
+        "collab",
+        "music"
+      ],
+      "weight": 8.2,
+      "collabCount": 2,
+      "musicCount": 1,
+      "firstCollabAt": "2026-03-14T12:00:00Z",
+      "lastCollabAt": "2026-12-18T11:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-chronoir-old",
+        "st-arch-chronoir-1"
+      ],
+      "sharedGroupIds": [
+        "chronoir"
+      ],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026",
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "hayato-kagami__kenmochi-toya",
+      "source": "hayato-kagami",
+      "target": "kenmochi-toya",
+      "kinds": [
+        "unit",
+        "event",
+        "collab"
+      ],
+      "weight": 4.7,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-27T13:00:00Z",
+      "lastCollabAt": "2026-12-27T13:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-up-2"
+      ],
+      "sharedGroupIds": [
+        "rof-mao"
+      ],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "hayato-kagami__minato-fuwa",
+      "source": "hayato-kagami",
+      "target": "minato-fuwa",
+      "kinds": [
+        "unit",
+        "collab"
+      ],
+      "weight": 3.8,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-27T13:00:00Z",
+      "lastCollabAt": "2026-12-27T13:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-up-2"
+      ],
+      "sharedGroupIds": [
+        "rof-mao"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "haru-kaida__hayato-kagami",
+      "source": "haru-kaida",
+      "target": "hayato-kagami",
+      "kinds": [
+        "unit",
+        "collab"
+      ],
+      "weight": 3.8,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-27T13:00:00Z",
+      "lastCollabAt": "2026-12-27T13:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-up-2"
+      ],
+      "sharedGroupIds": [
+        "rof-mao"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "kenmochi-toya__minato-fuwa",
+      "source": "kenmochi-toya",
+      "target": "minato-fuwa",
+      "kinds": [
+        "unit",
+        "collab"
+      ],
+      "weight": 3.8,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-27T13:00:00Z",
+      "lastCollabAt": "2026-12-27T13:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-up-2"
+      ],
+      "sharedGroupIds": [
+        "rof-mao"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "haru-kaida__kenmochi-toya",
+      "source": "haru-kaida",
+      "target": "kenmochi-toya",
+      "kinds": [
+        "unit",
+        "collab"
+      ],
+      "weight": 3.8,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-27T13:00:00Z",
+      "lastCollabAt": "2026-12-27T13:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-up-2"
+      ],
+      "sharedGroupIds": [
+        "rof-mao"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "haru-kaida__minato-fuwa",
+      "source": "haru-kaida",
+      "target": "minato-fuwa",
+      "kinds": [
+        "unit",
+        "collab"
+      ],
+      "weight": 3.8,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-27T13:00:00Z",
+      "lastCollabAt": "2026-12-27T13:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-up-2"
+      ],
+      "sharedGroupIds": [
+        "rof-mao"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "ange-katrina__lize-helesta",
+      "source": "ange-katrina",
+      "target": "lize-helesta",
+      "kinds": [
+        "unit",
+        "collab"
+      ],
+      "weight": 3.8,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-21T12:00:00Z",
+      "lastCollabAt": "2026-12-21T12:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-sanbaka-1"
+      ],
+      "sharedGroupIds": [
+        "sanbaka"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "lize-helesta__toko-inui",
+      "source": "lize-helesta",
+      "target": "toko-inui",
+      "kinds": [
+        "unit",
+        "collab"
+      ],
+      "weight": 3.8,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-21T12:00:00Z",
+      "lastCollabAt": "2026-12-21T12:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-sanbaka-1"
+      ],
+      "sharedGroupIds": [
+        "sanbaka"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "ange-katrina__toko-inui",
+      "source": "ange-katrina",
+      "target": "toko-inui",
+      "kinds": [
+        "unit",
+        "collab"
+      ],
+      "weight": 3.8,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-21T12:00:00Z",
+      "lastCollabAt": "2026-12-21T12:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-sanbaka-1"
+      ],
+      "sharedGroupIds": [
+        "sanbaka"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "kizuku-yashiro__kuzuha",
+      "source": "kizuku-yashiro",
+      "target": "kuzuha",
+      "kinds": [
+        "unit",
+        "event",
+        "collab"
+      ],
+      "weight": 4.7,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-15T11:00:00Z",
+      "lastCollabAt": "2026-12-15T11:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-doku-1"
+      ],
+      "sharedGroupIds": [
+        "dokuzuhonsha"
+      ],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "himawari-honma__kuzuha",
+      "source": "himawari-honma",
+      "target": "kuzuha",
+      "kinds": [
+        "unit",
+        "collab"
+      ],
+      "weight": 3.8,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-15T11:00:00Z",
+      "lastCollabAt": "2026-12-15T11:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-doku-1"
+      ],
+      "sharedGroupIds": [
+        "dokuzuhonsha"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "himawari-honma__kizuku-yashiro",
+      "source": "himawari-honma",
+      "target": "kizuku-yashiro",
+      "kinds": [
+        "unit",
+        "collab"
+      ],
+      "weight": 3.8,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-15T11:00:00Z",
+      "lastCollabAt": "2026-12-15T11:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-doku-1"
+      ],
+      "sharedGroupIds": [
+        "dokuzuhonsha"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "mayuzumi-kai__minato-fuwa",
+      "source": "mayuzumi-kai",
+      "target": "minato-fuwa",
+      "kinds": [
+        "unit",
+        "collab"
+      ],
+      "weight": 3.8,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2022-07-10T15:00:00Z",
+      "lastCollabAt": "2022-07-10T15:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-meshers-grad"
+      ],
+      "sharedGroupIds": [
+        "meshers"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "elira-pendora__pomu-rainpuff",
+      "source": "elira-pendora",
+      "target": "pomu-rainpuff",
+      "kinds": [
+        "wave",
+        "music"
+      ],
+      "weight": 4.8,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2024-01-12T04:00:00Z",
+      "lastCollabAt": "2024-01-12T04:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-lazulight-grad"
+      ],
+      "sharedGroupIds": [
+        "lazulight"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "petra-gurin__selen-tatsuki",
+      "source": "petra-gurin",
+      "target": "selen-tatsuki",
+      "kinds": [
+        "wave"
+      ],
+      "weight": 2.2,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [
+        "obsydia"
+      ],
+      "sharedEventIds": []
+    },
+    {
+      "id": "luca-kaneshiro__shu-yamino",
+      "source": "luca-kaneshiro",
+      "target": "shu-yamino",
+      "kinds": [
+        "wave",
+        "event",
+        "music"
+      ],
+      "weight": 5.7,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-26T02:51:35.000Z",
+      "lastCollabAt": "2026-12-26T02:51:35.000Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "rss-BWpjj4fbIGg"
+      ],
+      "sharedGroupIds": [
+        "luxiem"
+      ],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "kenmochi-toya__kuzuha",
+      "source": "kenmochi-toya",
+      "target": "kuzuha",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kanae__kenmochi-toya",
+      "source": "kanae",
+      "target": "kenmochi-toya",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kenmochi-toya__kizuku-yashiro",
+      "source": "kenmochi-toya",
+      "target": "kizuku-yashiro",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kenmochi-toya__lize-helesta",
+      "source": "kenmochi-toya",
+      "target": "lize-helesta",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kenmochi-toya__sara-hoshikawa",
+      "source": "kenmochi-toya",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__kenmochi-toya",
+      "source": "elira-pendora",
+      "target": "kenmochi-toya",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "hayato-kagami__kuzuha",
+      "source": "hayato-kagami",
+      "target": "kuzuha",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kuzuha__lize-helesta",
+      "source": "kuzuha",
+      "target": "lize-helesta",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kuzuha__sara-hoshikawa",
+      "source": "kuzuha",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "event"
+      ],
+      "weight": 1.8,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026",
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__kuzuha",
+      "source": "elira-pendora",
+      "target": "kuzuha",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "hayato-kagami__kanae",
+      "source": "hayato-kagami",
+      "target": "kanae",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kanae__kizuku-yashiro",
+      "source": "kanae",
+      "target": "kizuku-yashiro",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kanae__lize-helesta",
+      "source": "kanae",
+      "target": "lize-helesta",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kanae__sara-hoshikawa",
+      "source": "kanae",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 3.4,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-06-20T14:00:00Z",
+      "lastCollabAt": "2026-06-20T14:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-gta-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026",
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__kanae",
+      "source": "elira-pendora",
+      "target": "kanae",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-27T05:30:00Z",
+      "lastCollabAt": "2026-12-27T05:30:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-live-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "hayato-kagami__kizuku-yashiro",
+      "source": "hayato-kagami",
+      "target": "kizuku-yashiro",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "hayato-kagami__lize-helesta",
+      "source": "hayato-kagami",
+      "target": "lize-helesta",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "hayato-kagami__sara-hoshikawa",
+      "source": "hayato-kagami",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-26T09:37:13.000Z",
+      "lastCollabAt": "2026-12-26T09:37:13.000Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "rss-_oHnqK4qdXs"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__hayato-kagami",
+      "source": "elira-pendora",
+      "target": "hayato-kagami",
+      "kinds": [
+        "event",
+        "music"
+      ],
+      "weight": 3.5,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-26T02:51:35.000Z",
+      "lastCollabAt": "2026-12-26T02:51:35.000Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "rss-BWpjj4fbIGg"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kizuku-yashiro__lize-helesta",
+      "source": "kizuku-yashiro",
+      "target": "lize-helesta",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-08-11T12:00:00Z",
+      "lastCollabAt": "2026-08-11T12:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-koshien-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kizuku-yashiro__sara-hoshikawa",
+      "source": "kizuku-yashiro",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__kizuku-yashiro",
+      "source": "elira-pendora",
+      "target": "kizuku-yashiro",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-08-11T12:00:00Z",
+      "lastCollabAt": "2026-08-11T12:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-koshien-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "lize-helesta__sara-hoshikawa",
+      "source": "lize-helesta",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__lize-helesta",
+      "source": "elira-pendora",
+      "target": "lize-helesta",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-08-11T12:00:00Z",
+      "lastCollabAt": "2026-08-11T12:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-koshien-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__sara-hoshikawa",
+      "source": "elira-pendora",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-koshien-2026"
+      ]
+    },
+    {
+      "id": "kanae__minato-fuwa",
+      "source": "kanae",
+      "target": "minato-fuwa",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "kanae__shu-yamino",
+      "source": "kanae",
+      "target": "shu-yamino",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 4.1,
+      "collabCount": 2,
+      "musicCount": 0,
+      "firstCollabAt": "2026-06-20T14:00:00Z",
+      "lastCollabAt": "2026-12-27T05:30:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-gta-1",
+        "st-live-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "kanae__luca-kaneshiro",
+      "source": "kanae",
+      "target": "luca-kaneshiro",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "hana-macchia__kanae",
+      "source": "hana-macchia",
+      "target": "kanae",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-06-20T14:00:00Z",
+      "lastCollabAt": "2026-06-20T14:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-gta-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "kanae__petra-gurin",
+      "source": "kanae",
+      "target": "petra-gurin",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "kuzuha__minato-fuwa",
+      "source": "kuzuha",
+      "target": "minato-fuwa",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "kuzuha__shu-yamino",
+      "source": "kuzuha",
+      "target": "shu-yamino",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "kuzuha__luca-kaneshiro",
+      "source": "kuzuha",
+      "target": "luca-kaneshiro",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "hana-macchia__kuzuha",
+      "source": "hana-macchia",
+      "target": "kuzuha",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "kuzuha__petra-gurin",
+      "source": "kuzuha",
+      "target": "petra-gurin",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "minato-fuwa__sara-hoshikawa",
+      "source": "minato-fuwa",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "sara-hoshikawa__shu-yamino",
+      "source": "sara-hoshikawa",
+      "target": "shu-yamino",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-06-20T14:00:00Z",
+      "lastCollabAt": "2026-06-20T14:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-gta-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "luca-kaneshiro__sara-hoshikawa",
+      "source": "luca-kaneshiro",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2023-08-19T12:00:00Z",
+      "lastCollabAt": "2023-08-19T12:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-en-jp-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "hana-macchia__sara-hoshikawa",
+      "source": "hana-macchia",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-06-20T14:00:00Z",
+      "lastCollabAt": "2026-06-20T14:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-gta-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "petra-gurin__sara-hoshikawa",
+      "source": "petra-gurin",
+      "target": "sara-hoshikawa",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "minato-fuwa__shu-yamino",
+      "source": "minato-fuwa",
+      "target": "shu-yamino",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "luca-kaneshiro__minato-fuwa",
+      "source": "luca-kaneshiro",
+      "target": "minato-fuwa",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-06-22T13:00:00Z",
+      "lastCollabAt": "2026-06-22T13:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-gta-2"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "hana-macchia__minato-fuwa",
+      "source": "hana-macchia",
+      "target": "minato-fuwa",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "minato-fuwa__petra-gurin",
+      "source": "minato-fuwa",
+      "target": "petra-gurin",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-06-22T13:00:00Z",
+      "lastCollabAt": "2026-06-22T13:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-gta-2"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "hana-macchia__shu-yamino",
+      "source": "hana-macchia",
+      "target": "shu-yamino",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-06-20T14:00:00Z",
+      "lastCollabAt": "2026-06-20T14:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-gta-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "petra-gurin__shu-yamino",
+      "source": "petra-gurin",
+      "target": "shu-yamino",
+      "kinds": [
+        "event",
+        "music"
+      ],
+      "weight": 3.5,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-26T02:51:35.000Z",
+      "lastCollabAt": "2026-12-26T02:51:35.000Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "rss-BWpjj4fbIGg"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "hana-macchia__luca-kaneshiro",
+      "source": "hana-macchia",
+      "target": "luca-kaneshiro",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "luca-kaneshiro__petra-gurin",
+      "source": "luca-kaneshiro",
+      "target": "petra-gurin",
+      "kinds": [
+        "event",
+        "collab",
+        "music"
+      ],
+      "weight": 5.1,
+      "collabCount": 2,
+      "musicCount": 1,
+      "firstCollabAt": "2026-06-22T13:00:00Z",
+      "lastCollabAt": "2026-12-26T02:51:35.000Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-gta-2",
+        "rss-BWpjj4fbIGg"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "hana-macchia__petra-gurin",
+      "source": "hana-macchia",
+      "target": "petra-gurin",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-28T12:00:00Z",
+      "lastCollabAt": "2026-12-28T12:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-up-3"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "niji-gta-2026"
+      ]
+    },
+    {
+      "id": "kaede-higuchi__toko-inui",
+      "source": "kaede-higuchi",
+      "target": "toko-inui",
+      "kinds": [
+        "event",
+        "music"
+      ],
+      "weight": 3.5,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-23T10:00:00Z",
+      "lastCollabAt": "2026-12-23T10:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-music-2"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "haru-kaida__kaede-higuchi",
+      "source": "haru-kaida",
+      "target": "kaede-higuchi",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__kaede-higuchi",
+      "source": "elira-pendora",
+      "target": "kaede-higuchi",
+      "kinds": [
+        "event",
+        "music"
+      ],
+      "weight": 3.5,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-23T10:00:00Z",
+      "lastCollabAt": "2026-12-23T10:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-music-2"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "kaede-higuchi__petra-gurin",
+      "source": "kaede-higuchi",
+      "target": "petra-gurin",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "kaede-higuchi__salome-hyakumantenbara",
+      "source": "kaede-higuchi",
+      "target": "salome-hyakumantenbara",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-26T09:00:15.000Z",
+      "lastCollabAt": "2026-12-26T09:00:15.000Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "rss-kLb_7l5X4dw"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "haru-kaida__toko-inui",
+      "source": "haru-kaida",
+      "target": "toko-inui",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "mito-tsukino__toko-inui",
+      "source": "mito-tsukino",
+      "target": "toko-inui",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__toko-inui",
+      "source": "elira-pendora",
+      "target": "toko-inui",
+      "kinds": [
+        "event",
+        "music"
+      ],
+      "weight": 3.5,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-23T10:00:00Z",
+      "lastCollabAt": "2026-12-23T10:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-music-2"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "petra-gurin__toko-inui",
+      "source": "petra-gurin",
+      "target": "toko-inui",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "salome-hyakumantenbara__toko-inui",
+      "source": "salome-hyakumantenbara",
+      "target": "toko-inui",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "haru-kaida__mito-tsukino",
+      "source": "haru-kaida",
+      "target": "mito-tsukino",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__haru-kaida",
+      "source": "elira-pendora",
+      "target": "haru-kaida",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "haru-kaida__petra-gurin",
+      "source": "haru-kaida",
+      "target": "petra-gurin",
+      "kinds": [
+        "event",
+        "music"
+      ],
+      "weight": 3.5,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-24T12:00:00Z",
+      "lastCollabAt": "2026-12-24T12:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-first-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "haru-kaida__salome-hyakumantenbara",
+      "source": "haru-kaida",
+      "target": "salome-hyakumantenbara",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": false,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__mito-tsukino",
+      "source": "elira-pendora",
+      "target": "mito-tsukino",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "mito-tsukino__petra-gurin",
+      "source": "mito-tsukino",
+      "target": "petra-gurin",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "mito-tsukino__salome-hyakumantenbara",
+      "source": "mito-tsukino",
+      "target": "salome-hyakumantenbara",
+      "kinds": [
+        "event",
+        "collab"
+      ],
+      "weight": 2.5,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-25T12:00:00Z",
+      "lastCollabAt": "2026-12-25T12:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-mito-salome"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__petra-gurin",
+      "source": "elira-pendora",
+      "target": "petra-gurin",
+      "kinds": [
+        "event",
+        "music"
+      ],
+      "weight": 3.5,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-26T02:51:35.000Z",
+      "lastCollabAt": "2026-12-26T02:51:35.000Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "rss-BWpjj4fbIGg"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "elira-pendora__salome-hyakumantenbara",
+      "source": "elira-pendora",
+      "target": "salome-hyakumantenbara",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "petra-gurin__salome-hyakumantenbara",
+      "source": "petra-gurin",
+      "target": "salome-hyakumantenbara",
+      "kinds": [
+        "event"
+      ],
+      "weight": 0.9,
+      "collabCount": 0,
+      "musicCount": 0,
+      "isCrossBranch": true,
+      "streamIds": [],
+      "sharedGroupIds": [],
+      "sharedEventIds": [
+        "nijisanji-music-fest-2026"
+      ]
+    },
+    {
+      "id": "sara-hoshikawa__selen-tatsuki",
+      "source": "sara-hoshikawa",
+      "target": "selen-tatsuki",
+      "kinds": [
+        "collab"
+      ],
+      "weight": 1.6,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2023-08-19T12:00:00Z",
+      "lastCollabAt": "2023-08-19T12:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-en-jp-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "luca-kaneshiro__selen-tatsuki",
+      "source": "luca-kaneshiro",
+      "target": "selen-tatsuki",
+      "kinds": [
+        "collab"
+      ],
+      "weight": 1.6,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2023-08-19T12:00:00Z",
+      "lastCollabAt": "2023-08-19T12:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-en-jp-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "kenmochi-toya__mito-tsukino",
+      "source": "kenmochi-toya",
+      "target": "mito-tsukino",
+      "kinds": [
+        "collab"
+      ],
+      "weight": 3.2,
+      "collabCount": 2,
+      "musicCount": 0,
+      "firstCollabAt": "2025-11-10T14:00:00Z",
+      "lastCollabAt": "2026-12-22T13:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-reunion-old",
+        "st-arch-reunion-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "ange-katrina__kuzuha",
+      "source": "ange-katrina",
+      "target": "kuzuha",
+      "kinds": [
+        "collab"
+      ],
+      "weight": 3.2,
+      "collabCount": 2,
+      "musicCount": 0,
+      "firstCollabAt": "2026-04-02T14:00:00Z",
+      "lastCollabAt": "2026-12-23T15:00:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "st-arch-kuzuha-ange-old",
+        "st-arch-kuzuha-ange"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "lize-helesta__mito-tsukino",
+      "source": "lize-helesta",
+      "target": "mito-tsukino",
+      "kinds": [
+        "collab"
+      ],
+      "weight": 1.6,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-16T09:00:17.000Z",
+      "lastCollabAt": "2026-12-16T09:00:17.000Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "rss-F670KcZdwRI"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "hayato-kagami__shu-yamino",
+      "source": "hayato-kagami",
+      "target": "shu-yamino",
+      "kinds": [
+        "music"
+      ],
+      "weight": 2.6,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-26T02:51:35.000Z",
+      "lastCollabAt": "2026-12-26T02:51:35.000Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "rss-BWpjj4fbIGg"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "hayato-kagami__luca-kaneshiro",
+      "source": "hayato-kagami",
+      "target": "luca-kaneshiro",
+      "kinds": [
+        "music"
+      ],
+      "weight": 2.6,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-26T02:51:35.000Z",
+      "lastCollabAt": "2026-12-26T02:51:35.000Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "rss-BWpjj4fbIGg"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "hayato-kagami__petra-gurin",
+      "source": "hayato-kagami",
+      "target": "petra-gurin",
+      "kinds": [
+        "music"
+      ],
+      "weight": 2.6,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-26T02:51:35.000Z",
+      "lastCollabAt": "2026-12-26T02:51:35.000Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "rss-BWpjj4fbIGg"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "elira-pendora__shu-yamino",
+      "source": "elira-pendora",
+      "target": "shu-yamino",
+      "kinds": [
+        "music",
+        "collab"
+      ],
+      "weight": 4.2,
+      "collabCount": 2,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-26T02:51:35.000Z",
+      "lastCollabAt": "2026-12-27T05:30:00Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "rss-BWpjj4fbIGg",
+        "st-live-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "elira-pendora__luca-kaneshiro",
+      "source": "elira-pendora",
+      "target": "luca-kaneshiro",
+      "kinds": [
+        "music"
+      ],
+      "weight": 2.6,
+      "collabCount": 1,
+      "musicCount": 1,
+      "firstCollabAt": "2026-12-26T02:51:35.000Z",
+      "lastCollabAt": "2026-12-26T02:51:35.000Z",
+      "isCrossBranch": false,
+      "streamIds": [
+        "rss-BWpjj4fbIGg"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "rin-shizuka__shu-yamino",
+      "source": "rin-shizuka",
+      "target": "shu-yamino",
+      "kinds": [
+        "collab"
+      ],
+      "weight": 1.6,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-26T12:00:00Z",
+      "lastCollabAt": "2026-12-26T12:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-arch-rin-shu"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    },
+    {
+      "id": "luca-kaneshiro__salome-hyakumantenbara",
+      "source": "luca-kaneshiro",
+      "target": "salome-hyakumantenbara",
+      "kinds": [
+        "collab"
+      ],
+      "weight": 1.6,
+      "collabCount": 1,
+      "musicCount": 0,
+      "firstCollabAt": "2026-12-27T11:00:00Z",
+      "lastCollabAt": "2026-12-27T11:00:00Z",
+      "isCrossBranch": true,
+      "streamIds": [
+        "st-up-1"
+      ],
+      "sharedGroupIds": [],
+      "sharedEventIds": []
+    }
+  ],
+  "insights": [
+    {
+      "id": "ins-first-hana-macchia__petra-gurin",
+      "kind": "first_collab",
+      "titleJa": "初コラボ誕生：ハナ・マキア × ペトラ グリン",
+      "titleEn": "First Collab: Hana Macchia × Petra Gurin",
+      "bodyJa": "JP×EN越境の新しいつながりが生まれました！「【誕生日カウントダウン直前】1月の記念日に向けて歌＆雑談【ハナ・マキア / Petra】」",
+      "bodyEn": "A brand-new cross-branch link formed via \"【誕生日カウントダウン直前】1月の記念日に向けて歌＆雑談【ハナ・マキア / Petra】\".",
+      "liverIds": [
+        "hana-macchia",
+        "petra-gurin"
+      ],
+      "streamId": "st-up-3",
+      "occurredAt": "2026-12-28T12:00:00Z",
+      "badge": "NEW · JP×EN",
+      "accentHex": "#EC4899"
+    },
+    {
+      "id": "ins-first-luca-kaneshiro__salome-hyakumantenbara",
+      "kind": "first_collab",
+      "titleJa": "初コラボ誕生：ルカ・カネシロ × 壱百満天原サロメ",
+      "titleEn": "First Collab: Luca Kaneshiro × Salome Hyakumantenbara",
+      "bodyJa": "JP×EN越境の新しいつながりが生まれました！「【初コラボ】壱百満天原サロメ×ルカ・カネシロ お嬢様とボスの英語＆日本語クッキング対戦！？」",
+      "bodyEn": "A brand-new cross-branch link formed via \"【初コラボ】壱百満天原サロメ×ルカ・カネシロ お嬢様とボスの英語＆日本語クッキング対戦！？\".",
+      "liverIds": [
+        "luca-kaneshiro",
+        "salome-hyakumantenbara"
+      ],
+      "streamId": "st-up-1",
+      "occurredAt": "2026-12-27T11:00:00Z",
+      "badge": "NEW · JP×EN",
+      "accentHex": "#EC4899"
+    },
+    {
+      "id": "ins-topic-minecraft",
+      "kind": "trending_topic",
+      "titleJa": "話題のハブ：Minecraft",
+      "titleEn": "Trending Hub: Minecraft",
+      "bodyJa": "直近30日で 6 名のライバーを繋いだ注目トピックです。",
+      "bodyEn": "Connected 6 livers across streams in the last 30 days.",
+      "liverIds": [
+        "kanae",
+        "shu-yamino",
+        "elira-pendora",
+        "kuzuha",
+        "ange-katrina",
+        "rin-shizuka"
+      ],
+      "occurredAt": "2026-12-27T00:00:00Z",
+      "badge": "TREND · 6名",
+      "accentHex": "#06B6D4"
+    },
+    {
+      "id": "ins-topic------",
+      "kind": "trending_topic",
+      "titleJa": "話題のハブ：桃太郎電鉄",
+      "titleEn": "Trending Hub: 桃太郎電鉄",
+      "bodyJa": "直近30日で 3 名のライバーを繋いだ注目トピックです。",
+      "bodyEn": "Connected 3 livers across streams in the last 30 days.",
+      "liverIds": [
+        "kuzuha",
+        "kizuku-yashiro",
+        "himawari-honma"
+      ],
+      "occurredAt": "2026-12-27T00:00:00Z",
+      "badge": "TREND · 3名",
+      "accentHex": "#06B6D4"
+    },
+    {
+      "id": "ins-bday-salome-hyakumantenbara",
+      "kind": "upcoming_milestone",
+      "titleJa": "💯 壱百満天原サロメ 誕生日まであと 5 日",
+      "titleEn": "💯 Salome Hyakumantenbara's Birthday in 5 days",
+      "bodyJa": "01/01 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-01! Explore past milestones and collabs.",
+      "liverIds": [
+        "salome-hyakumantenbara"
+      ],
+      "occurredAt": "2026-12-27T00:00:00Z",
+      "badge": "D-5",
+      "accentHex": "#A855F7"
+    },
+    {
+      "id": "ins-bday-hana-macchia",
+      "kind": "upcoming_milestone",
+      "titleJa": "🌺 ハナ・マキア 誕生日まであと 23 日",
+      "titleEn": "🌺 Hana Macchia's Birthday in 23 days",
+      "bodyJa": "01/19 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-19! Explore past milestones and collabs.",
+      "liverIds": [
+        "hana-macchia"
+      ],
+      "occurredAt": "2026-12-27T00:00:00Z",
+      "badge": "D-23",
+      "accentHex": "#FB7185"
+    },
+    {
+      "id": "ins-first-rin-shizuka__shu-yamino",
+      "kind": "first_collab",
+      "titleJa": "初コラボ誕生：静凛 × 闇ノシュウ",
+      "titleEn": "First Collab: Rin Shizuka × Shu Yamino",
+      "bodyJa": "JP×EN越境の新しいつながりが生まれました！「【Minecraft】静凛 × 闇ノシュウ 建築＆のんびり英会話雑談」",
+      "bodyEn": "A brand-new cross-branch link formed via \"【Minecraft】静凛 × 闇ノシュウ 建築＆のんびり英会話雑談\".",
+      "liverIds": [
+        "rin-shizuka",
+        "shu-yamino"
+      ],
+      "streamId": "st-arch-rin-shu",
+      "occurredAt": "2026-12-26T12:00:00Z",
+      "badge": "NEW · JP×EN",
+      "accentHex": "#EC4899"
+    },
+    {
+      "id": "ins-first-hayato-kagami__sara-hoshikawa",
+      "kind": "first_collab",
+      "titleJa": "初コラボ誕生：加賀美ハヤト × 星川サラ",
+      "titleEn": "First Collab: Hayato Kagami × Sara Hoshikawa",
+      "bodyJa": "新しいつながりが生まれました！「加賀美社長と🎶変身∠( ˙-˙ )／【星川サラ/にじさんじ】#shorts」",
+      "bodyEn": "A brand-new link formed via \"加賀美社長と🎶変身∠( ˙-˙ )／【星川サラ/にじさんじ】#shorts\".",
+      "liverIds": [
+        "hayato-kagami",
+        "sara-hoshikawa"
+      ],
+      "streamId": "rss-_oHnqK4qdXs",
+      "occurredAt": "2026-12-26T09:37:13.000Z",
+      "badge": "NEW COLLAB",
+      "accentHex": "#EC4899"
+    },
+    {
+      "id": "ins-first-kaede-higuchi__salome-hyakumantenbara",
+      "kind": "first_collab",
+      "titleJa": "初コラボ誕生：樋口楓 × 壱百満天原サロメ",
+      "titleEn": "First Collab: Kaede Higuchi × Salome Hyakumantenbara",
+      "bodyJa": "新しいつながりが生まれました！「VCRSTORY🎄まめねこパチスロ部★←勘弁して #vtuber #にじさんじ」",
+      "bodyEn": "A brand-new link formed via \"VCRSTORY🎄まめねこパチスロ部★←勘弁して #vtuber #にじさんじ\".",
+      "liverIds": [
+        "kaede-higuchi",
+        "salome-hyakumantenbara"
+      ],
+      "streamId": "rss-kLb_7l5X4dw",
+      "occurredAt": "2026-12-26T09:00:15.000Z",
+      "badge": "NEW COLLAB",
+      "accentHex": "#EC4899"
+    },
+    {
+      "id": "ins-first-mito-tsukino__salome-hyakumantenbara",
+      "kind": "first_collab",
+      "titleJa": "初コラボ誕生：月ノ美兎 × 壱百満天原サロメ",
+      "titleEn": "First Collab: Mito Tsukino × Salome Hyakumantenbara",
+      "bodyJa": "新しいつながりが生まれました！「【初コラボ】月ノ美兎 × 壱百満天原サロメ お嬢様と委員長の優雅なるお茶会」",
+      "bodyEn": "A brand-new link formed via \"【初コラボ】月ノ美兎 × 壱百満天原サロメ お嬢様と委員長の優雅なるお茶会\".",
+      "liverIds": [
+        "mito-tsukino",
+        "salome-hyakumantenbara"
+      ],
+      "streamId": "st-arch-mito-salome",
+      "occurredAt": "2026-12-25T12:00:00Z",
+      "badge": "NEW COLLAB",
+      "accentHex": "#EC4899"
+    },
+    {
+      "id": "ins-first-haru-kaida__petra-gurin",
+      "kind": "first_collab",
+      "titleJa": "初コラボ誕生：甲斐田晴 × ペトラ グリン",
+      "titleEn": "First Collab: Haru Kaida × Petra Gurin",
+      "bodyJa": "JP×EN越境の新しいつながりが生まれました！「【初コラボ】甲斐田晴 × ペトラ グリン 初めての弾き語り＆音楽トーク！」",
+      "bodyEn": "A brand-new cross-branch link formed via \"【初コラボ】甲斐田晴 × ペトラ グリン 初めての弾き語り＆音楽トーク！\".",
+      "liverIds": [
+        "haru-kaida",
+        "petra-gurin"
+      ],
+      "streamId": "st-arch-first-1",
+      "occurredAt": "2026-12-24T12:00:00Z",
+      "badge": "NEW · JP×EN",
+      "accentHex": "#EC4899"
+    },
+    {
+      "id": "ins-community-st-arch-first-1",
+      "kind": "community_update",
+      "titleJa": "集合知で追加：甲斐田晴 × ペトラ グリン",
+      "titleEn": "Community Update: 【初コラボ】甲斐田晴 × ペトラ グリン 初めての弾き語り＆音楽トーク！",
+      "bodyJa": "情報提供 → Decisions API審査 → 裏取り調査を経てグラフに反映されました。",
+      "bodyEn": "Verified through Loop C triage & research pipeline.",
+      "liverIds": [
+        "haru-kaida",
+        "petra-gurin"
+      ],
+      "streamId": "st-arch-first-1",
+      "occurredAt": "2026-12-24T12:00:00Z",
+      "badge": "LOOP C VERIFIED",
+      "accentHex": "#10B981"
+    },
+    {
+      "id": "ins-reunion-ange-katrina__kuzuha",
+      "kind": "long_time_reunion",
+      "titleJa": "お久しぶり再会：アンジュ・カトリーナ × 葛葉",
+      "titleEn": "Reunion: Ange Katrina × Kuzuha",
+      "bodyJa": "約9ヶ月ぶり（265日ぶり）の2人コラボが実現しました！",
+      "bodyEn": "Reunited on stream after 265 days (~9 months)!",
+      "liverIds": [
+        "ange-katrina",
+        "kuzuha"
+      ],
+      "streamId": "st-arch-kuzuha-ange",
+      "occurredAt": "2026-12-23T15:00:00Z",
+      "badge": "REUNION 9M",
+      "accentHex": "#F59E0B"
+    },
+    {
+      "id": "ins-community-st-arch-music-2",
+      "kind": "community_update",
+      "titleJa": "集合知で追加：樋口楓 × エリーラ ペンドラ × 戌亥とこ",
+      "titleEn": "Community Update: 【歌ってみた】樋口楓 × Elira Pendora × 戌亥とこ Cross-Branch Cover",
+      "bodyJa": "情報提供 → Decisions API審査 → 裏取り調査を経てグラフに反映されました。",
+      "bodyEn": "Verified through Loop C triage & research pipeline.",
+      "liverIds": [
+        "kaede-higuchi",
+        "elira-pendora",
+        "toko-inui"
+      ],
+      "streamId": "st-arch-music-2",
+      "occurredAt": "2026-12-23T10:00:00Z",
+      "badge": "LOOP C VERIFIED",
+      "accentHex": "#10B981"
+    },
+    {
+      "id": "ins-reunion-kenmochi-toya__mito-tsukino",
+      "kind": "long_time_reunion",
+      "titleJa": "お久しぶり再会：剣持刀也 × 月ノ美兎",
+      "titleEn": "Reunion: Toya Kenmochi × Mito Tsukino",
+      "bodyJa": "約14ヶ月ぶり（407日ぶり）の2人コラボが実現しました！",
+      "bodyEn": "Reunited on stream after 407 days (~14 months)!",
+      "liverIds": [
+        "kenmochi-toya",
+        "mito-tsukino"
+      ],
+      "streamId": "st-arch-reunion-1",
+      "occurredAt": "2026-12-22T13:00:00Z",
+      "badge": "REUNION 14M",
+      "accentHex": "#F59E0B"
+    },
+    {
+      "id": "ins-reunion-kanae__kuzuha",
+      "kind": "long_time_reunion",
+      "titleJa": "お久しぶり再会：叶 × 葛葉",
+      "titleEn": "Reunion: Kanae × Kuzuha",
+      "bodyJa": "約9ヶ月ぶり（279日ぶり）の2人コラボが実現しました！",
+      "bodyEn": "Reunited on stream after 279 days (~9 months)!",
+      "liverIds": [
+        "kanae",
+        "kuzuha"
+      ],
+      "streamId": "st-arch-chronoir-1",
+      "occurredAt": "2026-12-18T11:00:00Z",
+      "badge": "REUNION 9M",
+      "accentHex": "#F59E0B"
+    },
+    {
+      "id": "ins-first-lize-helesta__mito-tsukino",
+      "kind": "first_collab",
+      "titleJa": "初コラボ誕生：リゼ・ヘルエスタ × 月ノ美兎",
+      "titleEn": "First Collab: Lize Helesta × Mito Tsukino",
+      "bodyJa": "新しいつながりが生まれました！「#にじきみ「超次元エンカウント」コーレス練習！」",
+      "bodyEn": "A brand-new link formed via \"#にじきみ「超次元エンカウント」コーレス練習！\".",
+      "liverIds": [
+        "lize-helesta",
+        "mito-tsukino"
+      ],
+      "streamId": "rss-F670KcZdwRI",
+      "occurredAt": "2026-12-16T09:00:17.000Z",
+      "badge": "NEW COLLAB",
+      "accentHex": "#EC4899"
+    }
+  ]
+}

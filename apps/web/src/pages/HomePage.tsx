@@ -1,0 +1,296 @@
+import { ArrowRight, Flame, Heart, Network, Radio, Sparkles } from "lucide-react";
+import type { GraphSnapshot, Liver } from "@nijina/schema";
+import { getOshiCircle } from "@nijina/graph-engine";
+import { useState } from "react";
+import { displayName, type Lang } from "../lib/api";
+import { StreamCard } from "../components/StreamCard";
+import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
+
+interface HomePageProps {
+  snapshot: GraphSnapshot;
+  lang: Lang;
+  oshiIds: string[];
+  onNavigate: (path: string) => void;
+  onOpenSubmit: (targetIds?: string[]) => void;
+}
+
+export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: HomePageProps) {
+  const [onlyOshiCircle, setOnlyOshiCircle] = useState(false);
+  const liverMap = new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l]));
+  const oshiCircle = getOshiCircle(snapshot.edges, oshiIds);
+
+  const liveAndUpcoming = snapshot.streams
+    .filter((s) => s.status === "live" || s.status === "upcoming")
+    .sort((a, b) => {
+      if (a.status !== b.status) return a.status === "live" ? -1 : 1;
+      return (a.scheduledAt ?? a.publishedAt).localeCompare(b.scheduledAt ?? b.publishedAt);
+    })
+    .filter((s) => !onlyOshiCircle || s.participantIds.some((id) => oshiCircle.has(id)));
+
+  const firstAndReunion = snapshot.insights.filter(
+    (i) => i.kind === "first_collab" || i.kind === "long_time_reunion"
+  );
+  const otherInsights = snapshot.insights.filter(
+    (i) => i.kind !== "first_collab" && i.kind !== "long_time_reunion"
+  );
+
+  return (
+    <div className="space-y-10">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 text-white shadow-xl sm:p-10">
+        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-pink-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 left-10 h-72 w-72 rounded-full bg-sky-500/20 blur-3xl" />
+
+        <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-5 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-sky-200 ring-1 ring-white/15">
+              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+              {lang === "ja"
+                ? "JP・EN・卒業ライバー横断ナレッジグラフ"
+                : "Cross-branch JP / EN / Graduated Graph"}
+            </div>
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+              {lang === "ja" ? (
+                <>
+                  にじさんじの「今」と
+                  <span className="bg-gradient-to-r from-sky-300 via-pink-300 to-amber-200 bg-clip-text text-transparent">
+                    「つながり」
+                  </span>
+                  を、ひと目で。
+                </>
+              ) : (
+                <>
+                  Explore NIJISANJI&apos;s{" "}
+                  <span className="bg-gradient-to-r from-sky-300 via-pink-300 to-amber-200 bg-clip-text text-transparent">
+                    Now &amp; Links
+                  </span>
+                </>
+              )}
+            </h1>
+            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+              {lang === "ja"
+                ? "初コラボ誕生・お久しぶり再会・推し圏内スケジュール・A×Bペア年表・最短経路探索を、3つの自律ループと集合知トリアージで育て続ける非公式ファンハブ。"
+                : "Track live schedules, first-time collabs, reunions, pair timelines, and shortest paths across the entire community."}
+            </p>
+
+            <div className="flex flex-wrap gap-3">
+              <button
+                onClick={() => onNavigate("/graph")}
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-slate-900 shadow-sm transition hover:bg-sky-50"
+              >
+                <Network className="h-4 w-4 text-indigo-600" />
+                {lang === "ja" ? "関係性グラフを開く" : "Open Graph Explorer"}
+              </button>
+              <button
+                onClick={() => onNavigate("/pairs/mito-tsukino/luca-kaneshiro")}
+                className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/20"
+              >
+                {lang === "ja" ? "六次の隔たりを試す" : "Try Shortest Path"}
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
+              {[
+                { label: lang === "ja" ? "収録ライバー" : "Livers", value: snapshot.stats.totalLivers },
+                { label: lang === "ja" ? "関係性エッジ" : "Edges", value: snapshot.stats.totalEdges },
+                { label: lang === "ja" ? "JP×EN越境" : "Cross-Branch", value: snapshot.stats.crossBranchEdges },
+                { label: lang === "ja" ? "卒業記録" : "Graduated", value: snapshot.stats.graduatedLivers },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10"
+                >
+                  <div className="text-xl font-extrabold text-white">{stat.value}</div>
+                  <div className="text-[11px] font-medium text-slate-300">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <KnowledgeGraphCanvas
+              nodes={snapshot.nodes}
+              edges={snapshot.edges}
+              lang={lang}
+              darkTheme
+              height={320}
+              onSelectNode={(node) => {
+                if (node) onNavigate(`/livers/${node.slug}`);
+              }}
+              onSelectEdge={(edge) => {
+                if (edge) onNavigate(`/pairs/${edge.source}/${edge.target}`);
+              }}
+            />
+            <p className="mt-2 text-right text-[11px] text-slate-400">
+              {lang === "ja"
+                ? "ノードクリックで詳細、線クリックでペア年表へ移動"
+                : "Click a node for profile or an edge for pair timeline"}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* LIVE & Upcoming Schedule with Oshi Circle Filter */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Radio className="h-5 w-5 text-rose-500" />
+            <h2 className="text-xl font-extrabold text-slate-900">
+              {lang === "ja" ? "LIVE・本日の注目スケジュール" : "LIVE & Upcoming Streams"}
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setOnlyOshiCircle((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                onlyOshiCircle
+                  ? "bg-pink-600 text-white shadow-sm"
+                  : "border border-slate-200 bg-white text-slate-700 hover:border-pink-300 hover:text-pink-700"
+              }`}
+            >
+              <Heart className={`h-3.5 w-3.5 ${onlyOshiCircle ? "fill-white" : "text-pink-500"}`} />
+              {lang === "ja"
+                ? `マイ推し圏内のみ (${oshiCircle.size}名)`
+                : `Oshi Circle (${oshiCircle.size})`}
+            </button>
+            <button
+              onClick={() => onNavigate("/schedule")}
+              className="text-xs font-bold text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "すべて見る →" : "View all →"}
+            </button>
+          </div>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {liveAndUpcoming.map((stream) => (
+            <StreamCard
+              key={stream.id}
+              stream={stream}
+              liverMap={liverMap}
+              lang={lang}
+              inOshiCircle={stream.participantIds.some((id) => oshiCircle.has(id))}
+              onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
+              onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
+            />
+          ))}
+        </div>
+        {liveAndUpcoming.length === 0 && (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+            {lang === "ja"
+              ? "現在のマイ推し圏内に該当する予定はありません。ライバー詳細画面からマイ推しを追加できます。"
+              : "No streams match your current oshi circle."}
+          </div>
+        )}
+      </section>
+
+      {/* Relationship Insights */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-2">
+          <Flame className="h-5 w-5 text-amber-500" />
+          <h2 className="text-xl font-extrabold text-slate-900">
+            {lang === "ja" ? "関係性インサイト・お知らせ" : "Relationship Insights"}
+          </h2>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {firstAndReunion.map((ins) => (
+            <div
+              key={ins.id}
+              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
+            >
+              <div
+                className="absolute inset-y-0 left-0 w-1.5"
+                style={{ backgroundColor: ins.accentHex }}
+              />
+              <div className="flex items-start justify-between gap-3">
+                <span
+                  className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white"
+                  style={{ backgroundColor: ins.accentHex }}
+                >
+                  {ins.badge}
+                </span>
+                {ins.liverIds.length >= 2 && (
+                  <button
+                    onClick={() => onNavigate(`/pairs/${ins.liverIds[0]}/${ins.liverIds[1]}`)}
+                    className="text-xs font-bold text-indigo-600 hover:underline"
+                  >
+                    {lang === "ja" ? "年表を見る →" : "Timeline →"}
+                  </button>
+                )}
+              </div>
+              <h3 className="mt-2.5 text-base font-extrabold text-slate-900">
+                {lang === "ja" ? ins.titleJa : ins.titleEn}
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                {lang === "ja" ? ins.bodyJa : ins.bodyEn}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {otherInsights.slice(0, 6).map((ins) => (
+            <div
+              key={ins.id}
+              className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-indigo-200"
+            >
+              <span
+                className="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold"
+                style={{ backgroundColor: `${ins.accentHex}1f`, color: ins.accentHex }}
+              >
+                {ins.badge}
+              </span>
+              <h3 className="mt-2 text-sm font-bold text-slate-900">
+                {lang === "ja" ? ins.titleJa : ins.titleEn}
+              </h3>
+              <p className="mt-1 text-xs text-slate-600">
+                {lang === "ja" ? ins.bodyJa : ins.bodyEn}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Livers Quick Picker */}
+      <section className="rounded-3xl border border-slate-200 bg-white p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-extrabold text-slate-900">
+            {lang === "ja" ? "収録ライバー（JP / EN / ex-ID / 卒業アーカイブ）" : "Featured Livers"}
+          </h2>
+          <button
+            onClick={() => onOpenSubmit()}
+            className="text-xs font-bold text-indigo-600 hover:underline"
+          >
+            {lang === "ja" ? "＋ 他の関係性・情報を提供する" : "+ Suggest a link"}
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {snapshot.livers.map((liver) => (
+            <button
+              key={liver.id}
+              onClick={() => onNavigate(`/livers/${liver.slug}`)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-indigo-300 hover:bg-indigo-50"
+            >
+              <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: liver.colorHex }} />
+              <span>{liver.oshiMark}</span>
+              <span>{displayName(liver, lang)}</span>
+              {liver.branch !== "JP" && (
+                <span className="rounded bg-amber-100 px-1 text-[9px] font-bold text-amber-800">
+                  {liver.branch}
+                </span>
+              )}
+              {liver.status === "graduated" && (
+                <span className="rounded bg-slate-200 px-1 text-[9px] font-bold text-slate-600">
+                  卒業
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

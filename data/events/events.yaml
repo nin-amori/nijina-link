@@ -1,0 +1,32 @@
+- id: "nijisanji-koshien-2026"
+  slug: "nijisanji-koshien-2026"
+  nameJa: "にじさんじ甲子園2026"
+  nameEn: "Nijisanji Koshien 2026"
+  startDate: "2026-08-10"
+  endDate: "2026-08-12"
+  participantIds: ["kenmochi-toya", "kuzuha", "kanae", "hayato-kagami", "kizuku-yashiro", "lize-helesta", "sara-hoshikawa", "elira-pendora"]
+  colorHex: "#F97316"
+  descriptionJa: "毎年夏を熱狂させるパワプロ大型箱企画。監督と選手たちによるドラマが多数生まれる。"
+  descriptionEn: "Annual flagship summer baseball tournament connecting livers across waves and branches."
+
+- id: "niji-gta-2026"
+  slug: "niji-gta-2026"
+  nameJa: "にじさんじGTA 2026"
+  nameEn: "NijiGTA 2026"
+  startDate: "2026-06-15"
+  endDate: "2026-06-24"
+  participantIds: ["kanae", "kuzuha", "sara-hoshikawa", "minato-fuwa", "shu-yamino", "luca-kaneshiro", "hana-macchia", "petra-gurin"]
+  colorHex: "#06B6D4"
+  descriptionJa: "JP・EN・元IDが同じ街に集結し、無数の初コラボや名場面を生み出した大型サーバー企画。"
+  descriptionEn: "Massive cross-branch server event sparking dozens of first-time JP×EN collaborations."
+
+- id: "nijisanji-music-fest-2026"
+  slug: "nijisanji-music-fest-2026"
+  nameJa: "にじナ音楽祭・歌枠リレー"
+  nameEn: "NIJISANJI Music Relay"
+  startDate: "2026-12-20"
+  endDate: "2026-12-27"
+  participantIds: ["kaede-higuchi", "toko-inui", "haru-kaida", "mito-tsukino", "elira-pendora", "petra-gurin", "salome-hyakumantenbara"]
+  colorHex: "#EC4899"
+  descriptionJa: "年末を彩る楽曲・歌枠リレー企画。JP/ENの歌声がリレー形式で繋がる。"
+  descriptionEn: "Year-end vocal relay connecting JP and EN singers."
