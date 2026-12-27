@@ -12,10 +12,11 @@
     - hajime-shibuya
     - moira
     - aki-suzuya
+    - chihiro-yuki
   formedDate: 2018-02-08
   colorHex: "#D93848"
-  descriptionJa: 2018年2月にデビューしたにじさんじの原点となる1期生（現役6名・卒業アーカイブ1名）。
-  descriptionEn: The original 2018 1st debut wave that launched Nijisanji (6 active, 1 graduated archive).
+  descriptionJa: 2018年2月にデビューしたにじさんじの原点となる1期生（現役6名・卒業アーカイブ2名）。
+  descriptionEn: The original 2018 1st debut wave that launched Nijisanji (6 active, 2 graduated archive).
 - id: jk-gumi
   slug: jk-gumi
   nameJa: JK組
@@ -225,6 +226,7 @@
     - oliver-evans
     - leos-vincent
     - lain-paterson
+    - axia-krone
   formedDate: 2021-07-19
   colorHex: "#DC2626"
   descriptionJa: ローレン・イロアス、オリバー・エバンス、レオス・ヴィンセント、レイン・パターソンらによる同期ユニット。
@@ -428,6 +430,7 @@
     - doppio-dropscythe
     - ver-vermillion
     - kotoka-torahime
+    - hex-haywire
   formedDate: 2022-12-10
   colorHex: "#A09BD8"
   descriptionJa: NIJISANJI EN 7期生ユニット。狂蘭 メロコ、ドッピオ ドロップサイト、ヴェール ヴァーミリオンらが所属。
@@ -851,6 +854,7 @@
     - rine-yaguruma
     - sayo-amemori
     - hina-asuka
+    - naru-naruse
   formedDate: 2018-08-09
   colorHex: "#F59E0B"
   descriptionJa: 2018年8〜9月にデビューしたにじさんじSEEDs2期生の同期グループ。個性豊かな企画・音楽・トークの宝庫。
@@ -883,3 +887,131 @@
   colorHex: "#6E3FE7"
   descriptionJa: 2019年11月28日デビューの不破湊・白雪巴・グウェル・オス・ガール（卒業）による同期3名ユニット。
   descriptionEn: November 2019 debut trio uniting Minato Fuwa, Tomoe Shirayuki, and graduated member Gwelu Os Gar.
+- id: mayfu
+  slug: mayfu
+  nameJa: メイフ
+  nameEn: Mayfu
+  kind: wave
+  branch: JP
+  memberIds:
+    - melissa-kinrenka
+    - ibrahim
+    - furen-e-lustario
+  formedDate: "2020-01-30"
+  colorHex: "#F59E0B"
+  descriptionJa: 2020年1月30日デビューのメリッサ・キンレンカ（卒業）、イブラヒム、フレン・E・ルスタリオによる同期トリオ。
+  descriptionEn: January 2020 debut trio uniting Ibrahim, Furen E Lustario, and graduated member Melissa Kinrenka.
+- id: rain-drops
+  slug: rain-drops
+  nameJa: Rain Drops
+  nameEn: Rain Drops
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - eru
+    - masaru-suzuki
+    - ryushen
+    - rikiichi-joe
+    - meiji-warabeda
+    - akina-saegusa
+  formedDate: "2020-01-23"
+  colorHex: "#38BDF8"
+  descriptionJa: える・鈴木勝・緑仙・ジョー・力一・童田明治（卒業）・三枝明那からなる6名メジャーデビュー音楽ユニット。
+  descriptionEn: Six-member major-label vocal unit formed in January 2020 uniting Eru, Masaru, Ryushen, Rikiichi, Akina, and graduated member Meiji Warabeda.
+- id: harumiyatsumu
+  slug: harumiyatsumu
+  nameJa: はるみやつむ
+  nameEn: Harumiyatsumu
+  kind: wave
+  branch: JP
+  memberIds:
+    - haruka-onomachi
+    - miyako-seto
+    - tsumugu-kataribe
+  formedDate: "2019-01-28"
+  colorHex: "#EC4899"
+  descriptionJa: 2019年1月28日デビューの小野町春香（卒業）・瀬戸美夜子（卒業）・語部紡による同期3名ユニット。
+  descriptionEn: January 28, 2019 debut trio of Tsumugu Kataribe and graduated members Haruka Onomachi and Miyako Seto.
+- id: ttt
+  slug: ttt
+  nameJa: TTT
+  nameEn: TTT
+  kind: wave
+  branch: EN
+  memberIds:
+    - claude-clawmark
+    - kunai-nakasato
+    - victoria-brightshield
+  formedDate: "2023-10-25"
+  colorHex: "#3D6E64"
+  descriptionJa: NIJISANJI EN 9期生ユニット。クロード クローマークと卒業メンバーの中里 苦無、ヴィクトリア ブライトシールドの3名。
+  descriptionEn: NIJISANJI EN 9th wave trio uniting Claude Clawmark with graduated members Kunai Nakasato and Victoria Brightshield.
+- id: 3setbbq
+  slug: 3setbbq
+  nameJa: 3SetBBQ
+  nameEn: 3SetBBQ
+  kind: wave
+  branch: ex-ID
+  memberIds:
+    - taka-radjiman
+    - zea-cornelia
+    - hana-macchia
+  formedDate: "2019-09-13"
+  colorHex: "#303764"
+  descriptionJa: 元NIJISANJI ID 1期生ユニット（現役：ハナ・マキア／卒業：タカ・ラジマン、ゼア・コルネリア）。
+  descriptionEn: ex-NIJISANJI ID 1st wave uniting active member Hana Macchia with graduated members Taka Radjiman and ZEA Cornelia.
+- id: clovermcover
+  slug: clovermcover
+  nameJa: CloverMcOver
+  nameEn: CloverMcOver
+  kind: wave
+  branch: ex-ID
+  memberIds:
+    - rai-galilei
+    - amicia-michella
+    - riksa-dhirendra
+  formedDate: "2019-12-20"
+  colorHex: "#22C55E"
+  descriptionJa: 元NIJISANJI ID 2期生ユニット（ライ・ガリレイ、アミシア・ミシェラ、リクサ・ディレンドラ）。
+  descriptionEn: ex-NIJISANJI ID 2nd wave featuring active member Rai Galilei and graduated members Amicia Michella and Riksa Dhirendra.
+- id: lan-nee3s
+  slug: lan-nee3s
+  nameJa: LAN_Nee3s
+  nameEn: LAN_Nee3s
+  kind: wave
+  branch: ex-ID
+  memberIds:
+    - layla-alstroemeria
+    - nara-haramaung
+  formedDate: "2020-03-15"
+  colorHex: "#F97316"
+  descriptionJa: 元NIJISANJI ID 3期生ユニット（ライラ・アルストロエメリア、卒業メンバー：ナラ・ハラマウン）。
+  descriptionEn: ex-NIJISANJI ID 3rd wave featuring Layla Alstroemeria and graduated member Nara Haramaung.
+- id: 53renade
+  slug: 53renade
+  nameJa: 53ReNaDe
+  nameEn: 53ReNaDe
+  kind: wave
+  branch: ex-ID
+  memberIds:
+    - nagisa-arcinia
+    - derem-kado
+    - reza-avanluna
+  formedDate: "2020-11-14"
+  colorHex: "#765CB8"
+  descriptionJa: 元NIJISANJI ID 5期生ユニット（ナギサ・アルシニア、デレム・カド、卒業メンバー：レザ・アヴァンルナ）。
+  descriptionEn: ex-NIJISANJI ID 5th wave uniting Nagisa Arcinia, Derem Kado, and graduated member Reza Avanluna.
+- id: kr-5th
+  slug: kr-5th
+  nameJa: 元NIJISANJI KR 5期生
+  nameEn: ex-NIJISANJI KR 5th Wave
+  kind: wave
+  branch: ex-KR
+  memberIds:
+    - seffyna
+    - ban-hada
+    - song-mia
+  formedDate: "2021-04-30"
+  colorHex: "#DDBC0B"
+  descriptionJa: 元NIJISANJI KR 5期生ユニット（現役：セフィナ／卒業：バン・ハダ、ソン・ミア）。
+  descriptionEn: ex-NIJISANJI KR 5th wave uniting active member Seffyna with graduated members Ban Hada and Song Mia.

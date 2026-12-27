@@ -8,13 +8,45 @@ function daysBetween(isoA: string, isoB: string): number {
   return Math.round(Math.abs(b - a) / DAY_MS);
 }
 
-function nextOccurrenceDays(mmdd: string, referenceDate: string): number {
-  const [refY, refM, refD] = referenceDate.split("-").map(Number);
-  const [m, d] = mmdd.split("-").map(Number);
-  const ref = Date.UTC(refY, refM - 1, refD);
-  let target = Date.UTC(refY, m - 1, d);
+function isLeapYear(year: number): boolean {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+function nextOccurrenceDays(mmdd: string, referenceDate: string): number | null {
+  const refMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(referenceDate);
+  const bdayMatch = /^(\d{2})-(\d{2})$/.exec(mmdd);
+  if (!refMatch || !bdayMatch) return null;
+
+  const refY = Number(refMatch[1]);
+  const refM = Number(refMatch[2]);
+  const refD = Number(refMatch[3]);
+  if (refM < 1 || refM > 12 || refD < 1 || refD > 31) return null;
+  const refDate = new Date(Date.UTC(refY, refM - 1, refD));
+  if (
+    refDate.getUTCFullYear() !== refY ||
+    refDate.getUTCMonth() !== refM - 1 ||
+    refDate.getUTCDate() !== refD
+  ) {
+    return null;
+  }
+
+  const m = Number(bdayMatch[1]);
+  const d = Number(bdayMatch[2]);
+  if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+  const checkDate = new Date(Date.UTC(2024, m - 1, d));
+  if (checkDate.getUTCMonth() !== m - 1 || checkDate.getUTCDate() !== d) {
+    return null;
+  }
+
+  const ref = refDate.getTime();
+  const targetDayInYear = (year: number): number => {
+    const day = m === 2 && d === 29 && !isLeapYear(year) ? 28 : d;
+    return Date.UTC(year, m - 1, day);
+  };
+
+  let target = targetDayInYear(refY);
   if (target < ref) {
-    target = Date.UTC(refY + 1, m - 1, d);
+    target = targetDayInYear(refY + 1);
   }
   return Math.round((target - ref) / DAY_MS);
 }
@@ -124,20 +156,24 @@ export function generateInsights(
   for (const liver of dataset.livers) {
     if (liver.status !== "active") continue;
     const inDays = nextOccurrenceDays(liver.birthday, referenceDate);
-    if (inDays <= 35) {
-      insights.push({
-        id: `ins-bday-${liver.id}`,
-        kind: "upcoming_milestone",
-        titleJa: `${liver.oshiMark} ${liver.nameJa} 誕生日まであと ${inDays} 日`,
-        titleEn: `${liver.oshiMark} ${liver.nameEn}'s Birthday in ${inDays} days`,
-        bodyJa: `${liver.birthday.replace("-", "/")} はお祝い日！過去のコラボや記念枠を振り返ろう。`,
-        bodyEn: `Celebrate on ${liver.birthday}! Explore past milestones and collabs.`,
-        liverIds: [liver.id],
-        occurredAt: `${referenceDate}T00:00:00Z`,
-        badge: inDays === 0 ? "HAPPY BIRTHDAY!" : `D-${inDays}`,
-        accentHex: liver.colorHex,
-      });
-    }
+    if (inDays === null || inDays > 35) continue;
+    const isToday = inDays === 0;
+    insights.push({
+      id: `ins-bday-${liver.id}`,
+      kind: "upcoming_milestone",
+      titleJa: isToday
+        ? `${liver.oshiMark} ${liver.nameJa} 本日お誕生日！`
+        : `${liver.oshiMark} ${liver.nameJa} 誕生日まであと ${inDays} 日`,
+      titleEn: isToday
+        ? `${liver.oshiMark} Happy Birthday ${liver.nameEn}!`
+        : `${liver.oshiMark} ${liver.nameEn}'s Birthday in ${inDays} days`,
+      bodyJa: `${liver.birthday.replace("-", "/")} はお祝い日！過去のコラボや記念枠を振り返ろう。`,
+      bodyEn: `Celebrate on ${liver.birthday}! Explore past milestones and collabs.`,
+      liverIds: [liver.id],
+      occurredAt: `${referenceDate}T00:00:00Z`,
+      badge: isToday ? "HAPPY BIRTHDAY!" : `D-${inDays}`,
+      accentHex: liver.colorHex,
+    });
   }
 
   // 5. Recent Loop C community additions

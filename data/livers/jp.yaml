@@ -4033,3 +4033,381 @@
   summaryJa: 元NIJISANJI KR 1期生。多言語での優しい交流とゲーム配信で親しまれた卒業ライバー。
   summaryEn: Graduated NIJISANJI KR 1st-wave liver remembered for warm
     multilingual chats and gaming streams.
+- id: chihiro-yuki
+  slug: chihiro-yuki
+  nameJa: 勇気ちひろ
+  nameEn: Chihiro Yuki
+  aliases:
+    - ちーちゃん
+    - Chihiro
+    - Yuki Chihiro
+  branch: JP
+  status: graduated
+  debutDate: 2018-02-08
+  graduatedDate: 2024-01-31
+  birthday: 07-16
+  colorHex: "#7BB3EE"
+  oshiMark: 🎀💙
+  youtubeChannelId: UCLO9QDxVL4bnvRRsz6K4bsQ
+  avatarUrl: https://yt3.googleusercontent.com/134qz8E69-yriS2GWV8S61b8SNA-SgaH9IKMR0snD6aBq_q7nHLRa5W9GjwcZURoNEEVIKqk=s176-c-k-c0x00ffffff-no-rj
+  waveId: jp-1st
+  unitIds: []
+  summaryJa: 元にじさんじ1期生。FPSシーンや大会でも圧倒的な存在感と熱量で愛された卒業ライバー。
+  summaryEn: Graduated 1st wave icon beloved for tireless FPS passion and
+    tournament energy.
+- id: haruka-onomachi
+  slug: haruka-onomachi
+  nameJa: 小野町春香
+  nameEn: Haruka Onomachi
+  aliases:
+    - はるか
+    - 若女将
+    - Haruka
+  branch: JP
+  status: graduated
+  debutDate: 2019-01-28
+  graduatedDate: 2026-02-25
+  birthday: 04-08
+  colorHex: "#FF336E"
+  oshiMark: ♨️
+  youtubeChannelId: UCg63a3lk6PNeWhVvMRM_mrQ
+  avatarUrl: https://yt3.googleusercontent.com/YUn1_t7bZZCnzsOs8xNStQDbT6iO1uIdiQhtKEBMbMUzZkFw8TLl4g81aH-znMXnXkZHVPap5w=s176-c-k-c0x00ffffff-no-rj
+  waveId: harumiyatsumu
+  unitIds:
+    - harumiyatsumu
+  summaryJa: 小野町旅館の若女将として親しまれた2019年1月デビューの卒業ライバー。野球や歌・ASMR配信でも人気を集めた。
+  summaryEn: Graduated January 2019 liver cherished as a hot-spring inn hostess
+    known for baseball, singing, and ASMR.
+- id: miyako-seto
+  slug: miyako-seto
+  nameJa: 瀬戸美夜子
+  nameEn: Miyako Seto
+  aliases:
+    - みやこ
+    - せとみや
+    - Miyako
+  branch: JP
+  status: graduated
+  debutDate: 2019-01-28
+  graduatedDate: 2025-03-04
+  birthday: 08-03
+  colorHex: "#C4FF2B"
+  oshiMark: 📷💚
+  youtubeChannelId: UCHK5wkevfaGrPr7j3g56Jmw
+  avatarUrl: https://yt3.googleusercontent.com/OV-t5-p4aFsCzdzTemJfYczPIUYN_fVjXuo5ioafGLRbb3nj0Co9pC6oHf1rpA9_W2uhE-RC=s176-c-k-c0x00ffffff-no-rj
+  waveId: harumiyatsumu
+  unitIds:
+    - harumiyatsumu
+  summaryJa: 写真部所属の元気なキャラクターと軽快なトークで親しまれた2019年1月デビューの卒業ライバー。
+  summaryEn: Graduated January 2019 photography-club liver remembered for bright
+    humor and lively banter.
+- id: naru-naruse
+  slug: naru-naruse
+  nameJa: 成瀬鳴
+  nameEn: Naru Naruse
+  aliases:
+    - なるせ
+    - なるくん
+    - Naru
+  branch: JP
+  status: graduated
+  debutDate: 2018-06-08
+  graduatedDate: 2024-08-31
+  birthday: 06-08
+  colorHex: "#E06489"
+  oshiMark: 🎙
+  youtubeChannelId: UCoM_XmK45j504hfUWvN06Qg
+  avatarUrl: https://yt3.googleusercontent.com/4mjGmfaGkCGpP4MWPqUDlZMKiBodtlBnfR52h6D70nOERuAQnPCtlY_DcdfnZatT3uHg6WIQh7g=s176-c-k-c0x00ffffff-no-rj
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元VOIZ・SEEDs2期生。誠実なトークと多彩なゲーム・企画・歌活動で親しまれた卒業ライバー。
+  summaryEn: Graduated former VOIZ and SEEDs 2nd wave liver respected for warm
+    hosting, gaming, and music.
+- id: meiji-warabeda
+  slug: meiji-warabeda
+  nameJa: 童田明治
+  nameEn: Meiji Warabeda
+  aliases:
+    - めいじー
+    - Meiji
+  branch: JP
+  status: graduated
+  debutDate: 2019-01-08
+  graduatedDate: 2022-04-30
+  birthday: 05-04
+  colorHex: "#E34E4F"
+  oshiMark: 🐺🍎
+  youtubeChannelId: UCveZ9Ic1VtcXbsyaBgxPMvg
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_nke6bbvby6Gf2tjyQ5lwVLZQHj5kRxkRpKjqD7fgfU1Q=s176-c-k-c0x00ffffff-no-rj
+  waveId: jp-2019-01
+  unitIds:
+    - rain-drops
+  summaryJa: 赤ずきん姿の元気な小学生で、音楽ユニットRain Dropsのメンバーとしても活躍した卒業ライバー。
+  summaryEn: Graduated 2019 debut liver known for cheerful streams and powerhouse
+    vocals in Rain Drops.
+- id: axia-krone
+  slug: axia-krone
+  nameJa: アクシア・クローネ
+  nameEn: Axia Krone
+  aliases:
+    - アクシア
+    - Axia
+  branch: JP
+  status: graduated
+  debutDate: 2021-07-19
+  graduatedDate: 2022-11-30
+  birthday: 10-27
+  colorHex: "#00A6FE"
+  oshiMark: 🐈‍⬛
+  youtubeChannelId: UC8oPnditPSp5lZu45fnXWCA
+  avatarUrl: https://yt3.googleusercontent.com/_QYI08LniJL8exKzW9aCobI5UcMpH0gRHerNXJXLS5_69n1UGSZANRStV8IQkZAa678SYf15cQ=s176-c-k-c0x00ffffff-no-rj
+  waveId: eden-gumi
+  unitIds: []
+  summaryJa: エデン組の槍使いとしてデビュー。高いFPSの腕前と爽やかな掛け合いで愛された卒業ライバー。
+  summaryEn: Graduated Eden-gumi lancer remembered for sharp FPS skill and upbeat
+    camaraderie.
+- id: melissa-kinrenka
+  slug: melissa-kinrenka
+  nameJa: メリッサ・キンレンカ
+  nameEn: Melissa Kinrenka
+  aliases:
+    - メリッサ
+    - メリちゃん
+    - Melissa
+  branch: JP
+  status: graduated
+  debutDate: 2020-01-30
+  graduatedDate: 2022-05-31
+  birthday: 05-11
+  colorHex: "#D3F377"
+  oshiMark: 🐝
+  youtubeChannelId: UCwcyyxn6h9ex4sMXGtpQE_g
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lbWvywlcCS3Z_dEZNP3Lwr9FzA7FViTRL5WDHuDMQBNA=s176-c-k-c0x00ffffff-no-rj
+  waveId: mayfu
+  unitIds:
+    - mayfu
+  summaryJa: メイフの同期として活動。圧倒的な歌唱力と独特のセンスで音楽ファンを魅了した卒業ライバー。
+  summaryEn: Graduated Mayfu trio member celebrated for soaring vocals and
+    artistic originality.
+- id: chitose-kudou
+  slug: chitose-kudou
+  nameJa: 久遠千歳
+  nameEn: Chitose Kudou
+  aliases:
+    - くどちと
+    - ちとせ
+    - Chitose
+  branch: JP
+  status: graduated
+  debutDate: 2019-01-08
+  graduatedDate: 2019-08-31
+  birthday: 03-04
+  colorHex: "#FBD5F1"
+  oshiMark: 🧠
+  youtubeChannelId: UCP2o-o6u4uX3uq1hXspl0rg
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_nq1Ijm5FqHWLSr3xxOQEEEOZiRPZw5VAYKf-Pti_BSlzo=s176-c-k-c0x00ffffff-no-rj
+  waveId: jp-2019-01
+  unitIds: []
+  summaryJa: 2019年1月デビュー。クールな魅力と印象的な歌動画・同期コラボで今も語り継がれる卒業ライバー。
+  summaryEn: Graduated January 2019 liver fondly remembered for cool charm, songs,
+    and sync collabs.
+- id: taka-radjiman
+  slug: taka-radjiman
+  nameJa: タカ・ラジマン
+  nameEn: Taka Radjiman
+  aliases:
+    - タカ
+    - Taka
+  branch: ex-ID
+  status: graduated
+  debutDate: 2019-09-13
+  graduatedDate: 2023-05-28
+  birthday: 03-14
+  colorHex: "#303764"
+  oshiMark: 🥩
+  youtubeChannelId: UCZ5dNZsqBjBzbBl0l_IdmXg
+  avatarUrl: https://yt3.googleusercontent.com/W31p8zFBph5k5viUHMRniPagdd28gtVlll4BX7l8I_zrqMhLlXaxirX6X8dZimHvhk7EZ0z0CQ=s176-c-k-c0x00ffffff-no-rj
+  waveId: 3setbbq
+  unitIds:
+    - 3setbbq
+  summaryJa: 元NIJISANJI ID 1期生（3SetBBQ）。穏やかな兄貴分としてID初期から統合後まで支えた卒業ライバー。
+  summaryEn: Graduated ex-NIJISANJI ID 1st wave (3SetBBQ) veteran loved as a
+    steady, supportive leader.
+- id: zea-cornelia
+  slug: zea-cornelia
+  nameJa: ゼア・コルネリア
+  nameEn: ZEA Cornelia
+  aliases:
+    - ゼア
+    - ZEA
+  branch: ex-ID
+  status: graduated
+  debutDate: 2019-09-13
+  graduatedDate: 2023-05-14
+  birthday: 08-29
+  colorHex: "#F59E0B"
+  oshiMark: 🔶
+  youtubeChannelId: UCA3WE2WRSpoIvtnoVGq4VAw
+  avatarUrl: https://yt3.googleusercontent.com/OxruSByUM5QM1VSTJO6_wu98cJmd3-F8lznFCUKbmLsqCqgFsUi0pl8FRapQXg_6WWYOQrWy=s176-c-k-c0x00ffffff-no-rj
+  waveId: 3setbbq
+  unitIds:
+    - 3setbbq
+  summaryJa: 元NIJISANJI ID 1期生（3SetBBQ）。明るくエネルギッシュなトークと多言語交流で愛された卒業ライバー。
+  summaryEn: Graduated ex-NIJISANJI ID 1st wave (3SetBBQ) android liver known for
+    bright energy and multilingual chats.
+- id: amicia-michella
+  slug: amicia-michella
+  nameJa: アミシア・ミシェラ
+  nameEn: Amicia Michella
+  aliases:
+    - アミシア
+    - Amicia
+    - Cia
+  branch: ex-ID
+  status: graduated
+  debutDate: 2019-12-20
+  graduatedDate: 2023-07-16
+  birthday: 09-27
+  colorHex: "#45E101"
+  oshiMark: 🐧
+  youtubeChannelId: UCrR7JxkbeLY82e8gsj_I0pQ
+  avatarUrl: https://yt3.googleusercontent.com/Rxgsklq9sHdp8K9kBP_SJ9AmKLBfcPNIE6_odNEyyb8lMTcfDlTY5fQBFoweFvpzCf8oI2TKn2k=s176-c-k-c0x00ffffff-no-rj
+  waveId: clovermcover
+  unitIds:
+    - clovermcover
+  summaryJa: 元NIJISANJI ID 2期生（CloverMcOver）。愛嬌あふれる声とゲーム配信で親しまれた卒業ライバー。
+  summaryEn: Graduated ex-NIJISANJI ID 2nd wave (CloverMcOver) liver loved for
+    cozy charm and gaming streams.
+- id: riksa-dhirendra
+  slug: riksa-dhirendra
+  nameJa: リクサ・ディレンドラ
+  nameEn: Riksa Dhirendra
+  aliases:
+    - リクサ
+    - Riksa
+  branch: ex-ID
+  status: graduated
+  debutDate: 2019-12-20
+  graduatedDate: 2024-01-11
+  birthday: 05-01
+  colorHex: "#FF0103"
+  oshiMark: 💥
+  youtubeChannelId: UCkL9OLKjIQbKk2CztbpOCFg
+  avatarUrl: https://yt3.googleusercontent.com/JZL_L9hrvE6YOlfzCwpHZPKCA_mETIWBuSkc4Jcnvcs29QoA10iAi2vmqYCu1e2mqKjRC9Tkww=s176-c-k-c0x00ffffff-no-rj
+  waveId: clovermcover
+  unitIds:
+    - clovermcover
+  summaryJa: 元NIJISANJI ID 2期生（CloverMcOver）。軽快なユーモアと多言語雑談・コラボで人気を集めた卒業ライバー。
+  summaryEn: Graduated ex-NIJISANJI ID 2nd wave (CloverMcOver) entertainer praised
+    for sharp humor and collabs.
+- id: nara-haramaung
+  slug: nara-haramaung
+  nameJa: ナラ・ハラマウン
+  nameEn: Nara Haramaung
+  aliases:
+    - ナラ
+    - Nara
+  branch: ex-ID
+  status: graduated
+  debutDate: 2020-03-15
+  graduatedDate: 2023-09-03
+  birthday: 07-29
+  colorHex: "#F97316"
+  oshiMark: 🐯
+  youtubeChannelId: UCoWH3sDpeXG1aXmOxveX4KA
+  avatarUrl: https://yt3.googleusercontent.com/n9ABdhrEx1fyT-Ea_8Ck1cBLPCZSytiGeZkJUBpsO1UNQZ0UHn_Mg2YJFOfgX1bFmoiesE62Gr4=s176-c-k-c0x00ffffff-no-rj
+  waveId: lan-nee3s
+  unitIds:
+    - lan-nee3s
+  summaryJa: 元NIJISANJI ID 3期生（LAN_Nee3s）。温かく親しみやすい配信とゲーム実況で愛された卒業ライバー。
+  summaryEn: Graduated ex-NIJISANJI ID 3rd wave (LAN_Nee3s) tiger liver fondly
+    remembered for warm gaming streams.
+- id: reza-avanluna
+  slug: reza-avanluna
+  nameJa: レザ・アヴァンルナ
+  nameEn: Reza Avanluna
+  aliases:
+    - レザ
+    - Reza
+  branch: ex-ID
+  status: graduated
+  debutDate: 2020-11-14
+  graduatedDate: 2023-09-30
+  birthday: 02-29
+  colorHex: "#765CB8"
+  oshiMark: 🌒☁
+  youtubeChannelId: UC5yckZliCkuaEFbqzLBD7hQ
+  avatarUrl: https://yt3.googleusercontent.com/L9pvv5YXYy6CPhhIrVhhJ2HWNamSM13HPHKU_iWeun38G_CUyLwylbD_AgU3MRcPou6NMDztNQ=s176-c-k-c0x00ffffff-no-rj
+  waveId: 53renade
+  unitIds:
+    - 53renade
+  summaryJa: 元NIJISANJI ID 5期生（53ReNaDe）。歌とRPG・雑談配信で多くのリスナーを惹きつけた卒業ライバー。
+  summaryEn: Graduated ex-NIJISANJI ID 5th wave (53ReNaDe) dreamer celebrated for
+    music and expressive storytelling.
+- id: hyona-elatiora
+  slug: hyona-elatiora
+  nameJa: ヒョナ・エラティオラ
+  nameEn: Hyona Elatiora
+  aliases:
+    - ヒョナ
+    - Hyona
+  branch: ex-ID
+  status: graduated
+  debutDate: 2021-07-31
+  graduatedDate: 2023-10-29
+  birthday: 10-24
+  colorHex: "#800020"
+  oshiMark: 🐾🏵
+  youtubeChannelId: UCIBj1-d71vKjRftiauF50pg
+  avatarUrl: https://yt3.googleusercontent.com/l_qHShNQzpETAYrlNJY0jJya1Vd-k5-yRxZvkuOdZBWwM8JNi7fXPUhBG_1yapKX4JU6-_FWCuY=s176-c-k-c0x00ffffff-no-rj
+  waveId: id-6ws
+  unitIds: []
+  summaryJa: 元NIJISANJI ID 6期生（6WS）。知的なトークと歌唱・イラスト活動で国際的に親しまれた卒業ライバー。
+  summaryEn: Graduated ex-NIJISANJI ID 6th wave (6WS) liver appreciated for
+    articulate banter, art, and music.
+- id: ban-hada
+  slug: ban-hada
+  nameJa: バン・ハダ
+  nameEn: Ban Hada
+  aliases:
+    - ハダ
+    - Hada
+    - Ban Hada
+  branch: ex-KR
+  status: graduated
+  debutDate: 2021-04-30
+  graduatedDate: 2025-03-31
+  birthday: 08-30
+  colorHex: "#DDBC0B"
+  oshiMark: 🏴‍☠️
+  youtubeChannelId: UCLjx3lqIkYkPCBJop8czJ2A
+  avatarUrl: https://yt3.googleusercontent.com/HokE9rp728v7gKmSHi9IqFXMKG1IsGdrRf0Q_Cj4y6aYCRKjW0E7dssemKhxYsHBq8TAQphLYQ=s176-c-k-c0x00ffffff-no-rj
+  waveId: kr-5th
+  unitIds:
+    - kr-5th
+  summaryJa: 元NIJISANJI KR 5期生。韓国語・英語・日本語を操り越境コラボで活躍した陽気な海賊キャップテン。
+  summaryEn: Graduated ex-NIJISANJI KR 5th wave captain who bridged Korean,
+    English, and Japanese communities.
+- id: song-mia
+  slug: song-mia
+  nameJa: ソン・ミア
+  nameEn: Song Mia
+  aliases:
+    - ミア
+    - Mia
+    - Song Mia
+  branch: ex-KR
+  status: graduated
+  debutDate: 2021-04-23
+  graduatedDate: 2022-05-01
+  birthday: 11-23
+  colorHex: "#FFD9DA"
+  oshiMark: 🍡
+  youtubeChannelId: UCyqzU2nq7eGNi4kN0uHx7TA
+  avatarUrl: https://yt3.googleusercontent.com/2RcvW2Cqw8iu_5j4ADmz8APCAVMuJN2pXPX8RRwfhwo7aQT4i1aI02F6XTI4BtxxyQmgGi28WQ=s176-c-k-c0x00ffffff-no-rj
+  waveId: kr-5th
+  unitIds:
+    - kr-5th
+  summaryJa: 元NIJISANJI KR 5期生。柔らかな雰囲気と歌・雑談配信で愛された卒業ライバー。
+  summaryEn: Graduated ex-NIJISANJI KR 5th wave liver remembered for gentle
+    warmth, singing, and cozy chats.

@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+import type { MasterDataset } from "@nijina/schema";
 import { describe, expect, it } from "vitest";
 import {
   buildGraphSnapshot,
@@ -6,6 +7,7 @@ import {
   getOshiCircle,
   getPairSummary,
 } from "../src/graph-builder.js";
+import { generateInsights } from "../src/insights.js";
 import { loadMasterDataset } from "../src/loader.js";
 
 const dataDir = resolve(import.meta.dirname, "../../../data");
@@ -76,5 +78,94 @@ describe("knowledge graph builder & insights", () => {
     expect(tcgPair!.qualifiers.some((q) => q.kind === "shared_hobby" && q.scale === "minor")).toBe(
       true
     );
+  });
+
+  it("emits celebratory titles when referenceDate matches a liver birthday", () => {
+    const fixture: MasterDataset = {
+      livers: [
+        {
+          id: "bday-liver",
+          slug: "bday-liver",
+          nameJa: "誕生日ライバー",
+          nameEn: "Birthday Liver",
+          aliases: [],
+          branch: "JP",
+          status: "active",
+          debutDate: "2024-01-01",
+          birthday: "06-15",
+          colorHex: "#38BDF8",
+          oshiMark: "🎂",
+          youtubeChannelId: "UCtest000000000000000001",
+          unitIds: [],
+          summaryJa: "",
+          summaryEn: "",
+        },
+        {
+          id: "invalid-bday-liver",
+          slug: "invalid-bday-liver",
+          nameJa: "無効誕生日",
+          nameEn: "Invalid Birthday",
+          aliases: [],
+          branch: "JP",
+          status: "active",
+          debutDate: "2024-01-01",
+          birthday: "02-30",
+          colorHex: "#EC4899",
+          oshiMark: "❓",
+          youtubeChannelId: "UCtest000000000000000002",
+          unitIds: [],
+          summaryJa: "",
+          summaryEn: "",
+        },
+      ],
+      groups: [],
+      events: [],
+      streams: [],
+      relations: [],
+    };
+
+    const insights = generateInsights(fixture, [], "2026-06-15");
+    expect(insights).toHaveLength(1);
+    expect(insights[0]!.badge).toBe("HAPPY BIRTHDAY!");
+    expect(insights[0]!.titleJa).toBe("🎂 誕生日ライバー 本日お誕生日！");
+    expect(insights[0]!.titleEn).toBe("🎂 Happy Birthday Birthday Liver!");
+    expect(insights[0]!.titleJa).not.toContain("0 日");
+    expect(insights[0]!.titleJa).not.toContain("NaN");
+  });
+
+  it("clamps 02-29 birthdays to 02-28 in non-leap years", () => {
+    const leapFixture: MasterDataset = {
+      livers: [
+        {
+          id: "leap-liver",
+          slug: "leap-liver",
+          nameJa: "閏年ライバー",
+          nameEn: "Leap Liver",
+          aliases: [],
+          branch: "JP",
+          status: "active",
+          debutDate: "2024-02-29",
+          birthday: "02-29",
+          colorHex: "#10B981",
+          oshiMark: "🌟",
+          youtubeChannelId: "UCtest000000000000000003",
+          unitIds: [],
+          summaryJa: "",
+          summaryEn: "",
+        },
+      ],
+      groups: [],
+      events: [],
+      streams: [],
+      relations: [],
+    };
+
+    const insights = generateInsights(leapFixture, [], "2027-02-28");
+    expect(insights).toHaveLength(1);
+    expect(insights[0]!.badge).toBe("HAPPY BIRTHDAY!");
+    expect(insights[0]!.titleJa).toContain("本日お誕生日！");
+    expect(insights[0]!.titleEn).toContain("Happy Birthday Leap Liver!");
+    expect(insights[0]!.titleJa).not.toContain("NaN");
+    expect(insights[0]!.titleEn).not.toContain("NaN");
   });
 });

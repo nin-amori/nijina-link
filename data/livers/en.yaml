@@ -831,3 +831,70 @@
   summaryJa: 元XSOLEIL所属のギャル。流暢な日本語と明るいエネルギーでJP×ENコラボを彩った卒業ライバー。
   summaryEn: Graduated XSOLEIL liver remembered for fluent Japanese and vibrant
     JP×EN collaborations.
+- id: hex-haywire
+  slug: hex-haywire
+  nameJa: ヘックス ヘイワイヤー
+  nameEn: Hex Haywire
+  aliases:
+    - ヘックス
+    - Hex
+  branch: EN
+  status: graduated
+  debutDate: 2022-12-10
+  graduatedDate: 2024-08-23
+  birthday: 05-07
+  colorHex: "#007199"
+  oshiMark: ❗
+  youtubeChannelId: UCz_ZRw6ak4Foy8zZy0kEprQ
+  avatarUrl: https://yt3.googleusercontent.com/uW2AX3mqwhGmwToxmdmHABsEyuB7zRJN7oWUuUCY3gBJxIUkUhzCfZNykFZIkx4aE1h94QBnPA=s176-c-k-c0x00ffffff-no-rj
+  waveId: xsoleil
+  unitIds:
+    - xsoleil
+  summaryJa: 元XSOLEILメンバー。落ち着いた低音ボイスと音楽・雑談・企画配信で愛された卒業ライバー。
+  summaryEn: Graduated XSOLEIL member remembered for soothing vocals, music, and
+    heartfelt chats.
+- id: kunai-nakasato
+  slug: kunai-nakasato
+  nameJa: 中里 苦無
+  nameEn: Kunai Nakasato
+  aliases:
+    - 苦無
+    - Kunai
+  branch: EN
+  status: graduated
+  debutDate: 2023-10-25
+  graduatedDate: 2024-09-21
+  birthday: 07-09
+  colorHex: "#3D6E64"
+  oshiMark: 🍡🐱
+  youtubeChannelId: UCwqtK-m6954_aHEvOYtZpyQ
+  avatarUrl: https://yt3.googleusercontent.com/MWPX3VFhjwjXxJ5ukZF3AVMdmAb9eXtzdzSahB2FWsoXleHVPN1BmiWKKirbEMN0Yk7WqnIyXg=s176-c-k-c0x00ffffff-no-rj
+  waveId: ttt
+  unitIds:
+    - ttt
+  summaryJa: 元NIJISANJI EN「TTT」メンバー。鋭いツッコミとイラスト・FPS配信で親しまれた卒業ライバー。
+  summaryEn: Graduated NIJISANJI EN TTT member known for dry wit, art streams, and
+    FPS gaming.
+- id: victoria-brightshield
+  slug: victoria-brightshield
+  nameJa: ヴィクトリア ブライトシールド
+  nameEn: Victoria Brightshield
+  aliases:
+    - ヴィクトリア
+    - Vivi
+    - Victoria
+  branch: EN
+  status: graduated
+  debutDate: 2023-10-25
+  graduatedDate: 2024-11-09
+  birthday: 03-18
+  colorHex: "#D7D2EB"
+  oshiMark: 🧋
+  youtubeChannelId: UChTA8kHyInr2rKZ2aBv5ULw
+  avatarUrl: https://yt3.googleusercontent.com/h6BoZbcWWd5TqFY3QSZWQKXYkQynNmPDGXaTnCh5qG2x3Y5aqNn8rMSuG6qTZTS8jo43H_eG=s176-c-k-c0x00ffffff-no-rj
+  waveId: ttt
+  unitIds:
+    - ttt
+  summaryJa: 元NIJISANJI EN「TTT」メンバー。明るい笑顔とアクションゲーム・雑談配信で愛された卒業ライバー。
+  summaryEn: Graduated NIJISANJI EN TTT member cherished for bright energy, RPGs,
+    and community warmth.

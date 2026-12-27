@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, Check, Copy, ExternalLink, Heart, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Copy, ExternalLink, Heart, Network, Plus, Sparkles } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { displayName, type Lang } from "../lib/api";
@@ -112,6 +112,15 @@ export function LiverDetailPage({
     }
   };
 
+  const handleOpenInGraph = () => {
+    try {
+      sessionStorage.setItem("nijina_graph_preset", JSON.stringify({ focus: liver.id }));
+    } catch {
+      // ignore storage failures in restricted contexts
+    }
+    onNavigate("/graph");
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -123,6 +132,14 @@ export function LiverDetailPage({
           グラフに戻る
         </button>
         <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleOpenInGraph}
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+          >
+            <Network className="h-3.5 w-3.5" />
+            {lang === "ja" ? "相関グラフで開く" : "Open in Graph"}
+          </button>
           <button
             type="button"
             onClick={handleCopySummary}

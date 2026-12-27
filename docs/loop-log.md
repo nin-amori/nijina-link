@@ -175,6 +175,12 @@
 - **Track C（直近30日誕生日カレンダー＆詳細→グラフ直行）**: `HomePage.tsx`（Hero 無変更）の LIVE 予定直下に「直近30日の誕生日カレンダー（現役ライバー）」（`snapshot.referenceDate` 基準・年跨ぎ/閏年安全処理・最大8枚・`/schedule` 導線）を追加。`UnitDetailPage.tsx` / `EventDetailPage.tsx` に `<ShareButtons />` 横の「相関グラフで開く」ボタン（`nijina_graph_preset` 経由）を追加
 - **ローカル検証**: `vitest` **6/6 files 37/37 PASS**、全パッケージ・スクリプト `typecheck` PASS、Worker SSR `1,463.55 kB`・クライアントエントリ `423.02 kB`（gzip `121.43 kB`・500kB超警告 0件）
 
+### Loop 29（2026-12-27）— 並列実行: Poller 並列化・240ライバー＆15大型企画・検索⌘K＆クイック移動
+- **Track A（Poller 並列取得＆誕生日インサイト堅牢化）**: `workers/poller/src/rss.ts` に純粋ヘルパー `selectBatchSlot` を抽出し、`workers/poller/src/index.ts` を `BATCH_SIZE = 40`（現役200名を5スロット＝75分周回）・`CONCURRENCY = 5`・チャンネル別 `6000ms` タイムアウト・`failedChannels`/`timedOutChannels` 計測へ刷新。`packages/graph-engine/src/insights.ts` の `nextOccurrenceDays` を `YYYY-MM-DD`/`MM-DD` 厳密検証＋非閏年 `02-29 → 02-28` クランプ＋当日 `本日お誕生日！` 表記へ強化。`poller.test.ts` / `graph.test.ts` にテスト 4 件追加（`vitest` **41/41 PASS**）
+- **Track B（卒業アーカイブ拡充 220 → 240 名・大型企画 10 → 15 件）**: YouTube RSS HTTP 200＋`<author>` 一致＋公開誕生日実測確認済みの卒業アーカイブ **20 名**（JP 8・ex-ID 7・ex-KR 2・EN 3 → **現役 200 名＋卒業 40 名＝計 240 名**）、新規 **9 グループ**（`mayfu`, `rain-drops`, `harumiyatsumu`, `ttt`, `3setbbq`, `clovermcover`, `lan-nee3s`, `53renade`, `kr-5th` → 計 **67**）、既存 4 グループ更新、大型企画 **5 件**（にじさんじ歌謡祭2024・遊戯王MD祭2024・VSにじARK・NIJISANJI EN AR LIVE "COLORS"・KZHCUP SF6 2026 → 計 **15**）、キュレーション修飾 **15 件**（計 **173**）を追加。公式アイコン **239/240**、現役 RSS **200/200 成功・失敗 0**
+- **Track C（オムニ検索キーボード UX・ライバー詳細→グラフ直行・UIスモーク拡張）**: `Header.tsx` に `⌘K`/`Ctrl+K`/`/` ショートカット、デスクトップ `/` キーキャップヒント、空クエリ時の「クイック移動」5ルート、`ArrowUp`/`ArrowDown`/`Enter`/`Escape` 操作を実装。`LiverDetailPage.tsx` に「相関グラフで開く」ボタン（`{ focus: liver.id }`）を追加。`scripts/ui-smoke.ts` に `/events/nijisanji-koshien-2026` を追加し **18 チェック（9ルート × 2ビューポート）** へ拡張
+- **ローカル検証**: 全パッケージ・スクリプト `typecheck` PASS、`vitest` **6/6 files 41/41 PASS**、Worker SSR `1,463.55 kB`・クライアントエントリ `426.60 kB`（gzip `122.24 kB`・500kB超警告 0件）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

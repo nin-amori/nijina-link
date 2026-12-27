@@ -16,6 +16,7 @@ const ROUTES = [
   "/livers",
   "/pairs/hayato-kagami/kenmochi-toya",
   "/units/idios",
+  "/events/nijisanji-koshien-2026",
   "/livers/toru-koshimizu",
 ] as const;
 

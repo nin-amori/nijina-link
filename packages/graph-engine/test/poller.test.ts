@@ -3,6 +3,7 @@ import {
   computeDiffEntries,
   decodeXmlEntities,
   parseYouTubeRssXml,
+  selectBatchSlot,
 } from "../../../workers/poller/src/rss";
 
 describe("poller RSS parsing and diff-only D1 writes", () => {
@@ -118,5 +119,34 @@ describe("poller RSS parsing and diff-only D1 writes", () => {
     expect(diff.unchangedSkipped).toBe(1);
     expect(diff.insertedNew).toBe(0);
     expect(diff.updatedTitle).toBe(0);
+  });
+
+  it("partitions 200 items into 5 exact non-overlapping slots with batchSize 40", () => {
+    const items = Array.from({ length: 200 }, (_, i) => `liver-${String(i).padStart(3, "0")}`);
+    const intervalMs = 15 * 60 * 1000;
+    const collected: string[] = [];
+
+    for (let slotIndex = 0; slotIndex < 5; slotIndex += 1) {
+      const result = selectBatchSlot(items, 40, slotIndex * intervalMs, intervalMs);
+      expect(result.numBatches).toBe(5);
+      expect(result.slot).toBe(slotIndex);
+      expect(result.batch).toHaveLength(40);
+      collected.push(...result.batch);
+    }
+
+    expect(new Set(collected).size).toBe(200);
+    expect(collected).toEqual(items);
+
+    const wrapped = selectBatchSlot(items, 40, 5 * intervalMs, intervalMs);
+    expect(wrapped.slot).toBe(0);
+    expect(wrapped.batch).toEqual(items.slice(0, 40));
+  });
+
+  it("handles empty lists and clamps invalid inputs in selectBatchSlot", () => {
+    const empty = selectBatchSlot([], 40, 15 * 60 * 1000);
+    expect(empty).toEqual({ slot: 0, numBatches: 1, batch: [] });
+
+    const clamped = selectBatchSlot(["a", "b", "c"], 0, -5000, 0);
+    expect(clamped).toEqual({ slot: 0, numBatches: 3, batch: ["a"] });
   });
 });

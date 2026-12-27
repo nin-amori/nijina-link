@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Calendar, Globe, Heart, Home, Network, Plus, Search, Trophy, Users, X } from "lucide-react";
+import { BarChart3, Calendar, Globe, Heart, Home, Network, Plus, Search, Trophy, User, Users, X } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
@@ -32,8 +32,10 @@ export function Header({
 }: HeaderProps) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const desktopInputRef = useRef<HTMLInputElement>(null);
   const mobileSearchRef = useRef<HTMLDivElement>(null);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const mobileInputRef = useRef<HTMLInputElement>(null);
@@ -57,6 +59,45 @@ export function Header({
       mobileInputRef.current?.focus();
     }
   }, [mobileSearchOpen]);
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query]);
+
+  useEffect(() => {
+    const onGlobalKeyDown = (e: globalThis.KeyboardEvent) => {
+      const isCmdK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+      const isSlash = e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey;
+      if (!isCmdK && !isSlash) return;
+
+      if (isSlash) {
+        const el = document.activeElement as HTMLElement | null;
+        if (el) {
+          const tag = el.tagName;
+          if (
+            tag === "INPUT" ||
+            tag === "TEXTAREA" ||
+            tag === "SELECT" ||
+            el.isContentEditable
+          ) {
+            return;
+          }
+        }
+      }
+
+      e.preventDefault();
+      if (window.innerWidth >= 640) {
+        setOpen(true);
+        desktopInputRef.current?.focus();
+      } else {
+        setMobileSearchOpen(true);
+        setOpen(true);
+        mobileInputRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onGlobalKeyDown);
+    return () => document.removeEventListener("keydown", onGlobalKeyDown);
+  }, []);
 
   const { liverMatches, groupMatches, eventMatches, topPath } = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -111,12 +152,40 @@ export function Header({
     };
   }, [query, livers, groups, events]);
 
+  const isQueryEmpty = query.trim().length === 0;
+
+  const quickJumpItems = useMemo(
+    () => [
+      { path: "/livers", labelJa: "ライバー一覧", labelEn: "Livers", icon: User },
+      { path: "/stats", labelJa: "統計・ランキング", labelEn: "Stats & Rankings", icon: BarChart3 },
+      { path: "/graph", labelJa: "相関グラフ", labelEn: "Knowledge Graph", icon: Network },
+      { path: "/units", labelJa: "ユニット一覧", labelEn: "Units", icon: Users },
+      { path: "/events", labelJa: "大型企画", labelEn: "Events", icon: Trophy },
+    ],
+    []
+  );
+
+  const navPaths = useMemo(() => {
+    if (isQueryEmpty) {
+      return quickJumpItems.map((item) => item.path);
+    }
+    return [
+      ...liverMatches.map((l) => `/livers/${l.slug}`),
+      ...groupMatches.map((g) => `/units/${g.slug}`),
+      ...eventMatches.map((ev) => `/events/${ev.slug}`),
+    ];
+  }, [isQueryEmpty, quickJumpItems, liverMatches, groupMatches, eventMatches]);
+
+  const safeActiveIndex =
+    navPaths.length > 0 ? Math.min(activeIndex, navPaths.length - 1) : -1;
+
   const hasResults =
     liverMatches.length > 0 || groupMatches.length > 0 || eventMatches.length > 0;
 
   const selectResult = (path: string) => {
     onNavigate(path);
     setQuery("");
+    setActiveIndex(0);
     setOpen(false);
     setMobileSearchOpen(false);
   };
@@ -125,9 +194,26 @@ export function Header({
     if (e.key === "Escape") {
       setOpen(false);
       if (isMobile) setMobileSearchOpen(false);
-    } else if (e.key === "Enter" && topPath) {
+      e.currentTarget.blur();
+    } else if (e.key === "ArrowDown") {
+      if (navPaths.length === 0) return;
       e.preventDefault();
-      selectResult(topPath);
+      setOpen(true);
+      setActiveIndex((prev) => (prev + 1) % navPaths.length);
+    } else if (e.key === "ArrowUp") {
+      if (navPaths.length === 0) return;
+      e.preventDefault();
+      setOpen(true);
+      setActiveIndex((prev) => (prev - 1 + navPaths.length) % navPaths.length);
+    } else if (e.key === "Enter") {
+      const targetPath =
+        safeActiveIndex >= 0 && navPaths[safeActiveIndex]
+          ? navPaths[safeActiveIndex]
+          : topPath;
+      if (targetPath) {
+        e.preventDefault();
+        selectResult(targetPath);
+      }
     }
   };
 
@@ -136,6 +222,39 @@ export function Header({
     if (kind === "official_unit") return lang === "ja" ? "公式" : "Official";
     return lang === "ja" ? "非公式" : "Combo";
   };
+
+  const renderQuickJump = () => (
+    <div className="py-1">
+      <div className="bg-slate-50/80 px-3 py-1 text-[10px] font-bold tracking-wide text-slate-400">
+        {lang === "ja" ? "クイック移動" : "Quick Jump"}
+      </div>
+      {quickJumpItems.map((item, idx) => {
+        const Icon = item.icon;
+        const isActive = safeActiveIndex === idx;
+        return (
+          <button
+            key={item.path}
+            type="button"
+            onMouseEnter={() => setActiveIndex(idx)}
+            onClick={() => selectResult(item.path)}
+            className={`flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition ${
+              isActive ? "bg-indigo-50 ring-1 ring-inset ring-indigo-200" : "hover:bg-indigo-50"
+            }`}
+          >
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600">
+              <Icon className="h-3.5 w-3.5" />
+            </span>
+            <span className="min-w-0 truncate font-bold text-slate-900">
+              {lang === "ja" ? item.labelJa : item.labelEn}
+            </span>
+            <span className="ml-auto shrink-0 font-mono text-[10px] text-slate-400">
+              {item.path}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
 
   const renderResults = () => {
     if (!hasResults) {
@@ -146,6 +265,9 @@ export function Header({
       );
     }
 
+    const groupOffset = liverMatches.length;
+    const eventOffset = liverMatches.length + groupMatches.length;
+
     return (
       <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
         {liverMatches.length > 0 && (
@@ -153,28 +275,37 @@ export function Header({
             <div className="bg-slate-50/80 px-3 py-1 text-[10px] font-bold tracking-wide text-slate-400">
               {lang === "ja" ? "ライバー" : "Livers"}
             </div>
-            {liverMatches.map((liver) => (
-              <button
-                key={liver.id}
-                onClick={() => selectResult(`/livers/${liver.slug}`)}
-                className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition hover:bg-indigo-50"
-              >
-                <LiverAvatar
-                  name={displayName(liver, lang)}
-                  avatarUrl={liver.avatarUrl}
-                  colorHex={liver.colorHex}
-                  oshiMark={liver.oshiMark}
-                  size="sm"
-                  graduated={liver.status === "graduated"}
-                />
-                <span className="min-w-0 truncate font-bold text-slate-900">
-                  {displayName(liver, lang)}
-                </span>
-                <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
-                  {liver.status === "graduated" ? (lang === "ja" ? "卒業" : "Graduated") : liver.branch}
-                </span>
-              </button>
-            ))}
+            {liverMatches.map((liver, idx) => {
+              const isActive = safeActiveIndex === idx;
+              return (
+                <button
+                  key={liver.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => selectResult(`/livers/${liver.slug}`)}
+                  className={`flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition ${
+                    isActive
+                      ? "bg-indigo-50 ring-1 ring-inset ring-indigo-200"
+                      : "hover:bg-indigo-50"
+                  }`}
+                >
+                  <LiverAvatar
+                    name={displayName(liver, lang)}
+                    avatarUrl={liver.avatarUrl}
+                    colorHex={liver.colorHex}
+                    oshiMark={liver.oshiMark}
+                    size="sm"
+                    graduated={liver.status === "graduated"}
+                  />
+                  <span className="min-w-0 truncate font-bold text-slate-900">
+                    {displayName(liver, lang)}
+                  </span>
+                  <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
+                    {liver.status === "graduated" ? (lang === "ja" ? "卒業" : "Graduated") : liver.branch}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -183,26 +314,36 @@ export function Header({
             <div className="bg-slate-50/80 px-3 py-1 text-[10px] font-bold tracking-wide text-slate-400">
               {lang === "ja" ? "ユニット・同期" : "Units & Waves"}
             </div>
-            {groupMatches.map((group) => (
-              <button
-                key={group.id}
-                onClick={() => selectResult(`/units/${group.slug}`)}
-                className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition hover:bg-indigo-50"
-              >
-                <span
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white"
-                  style={{ backgroundColor: group.colorHex }}
+            {groupMatches.map((group, idx) => {
+              const flatIdx = groupOffset + idx;
+              const isActive = safeActiveIndex === flatIdx;
+              return (
+                <button
+                  key={group.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(flatIdx)}
+                  onClick={() => selectResult(`/units/${group.slug}`)}
+                  className={`flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition ${
+                    isActive
+                      ? "bg-indigo-50 ring-1 ring-inset ring-indigo-200"
+                      : "hover:bg-indigo-50"
+                  }`}
                 >
-                  <Users className="h-3.5 w-3.5" />
-                </span>
-                <span className="min-w-0 truncate font-bold text-slate-900">
-                  {displayName(group, lang)}
-                </span>
-                <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
-                  {groupKindLabel(group.kind)}
-                </span>
-              </button>
-            ))}
+                  <span
+                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white"
+                    style={{ backgroundColor: group.colorHex }}
+                  >
+                    <Users className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="min-w-0 truncate font-bold text-slate-900">
+                    {displayName(group, lang)}
+                  </span>
+                  <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
+                    {groupKindLabel(group.kind)}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -211,26 +352,36 @@ export function Header({
             <div className="bg-slate-50/80 px-3 py-1 text-[10px] font-bold tracking-wide text-slate-400">
               {lang === "ja" ? "大型企画" : "Events"}
             </div>
-            {eventMatches.map((ev) => (
-              <button
-                key={ev.id}
-                onClick={() => selectResult(`/events/${ev.slug}`)}
-                className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition hover:bg-indigo-50"
-              >
-                <span
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white"
-                  style={{ backgroundColor: ev.colorHex }}
+            {eventMatches.map((ev, idx) => {
+              const flatIdx = eventOffset + idx;
+              const isActive = safeActiveIndex === flatIdx;
+              return (
+                <button
+                  key={ev.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(flatIdx)}
+                  onClick={() => selectResult(`/events/${ev.slug}`)}
+                  className={`flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition ${
+                    isActive
+                      ? "bg-indigo-50 ring-1 ring-inset ring-indigo-200"
+                      : "hover:bg-indigo-50"
+                  }`}
                 >
-                  <Trophy className="h-3.5 w-3.5" />
-                </span>
-                <span className="min-w-0 truncate font-bold text-slate-900">
-                  {displayName(ev, lang)}
-                </span>
-                <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
-                  {ev.startDate}
-                </span>
-              </button>
-            ))}
+                  <span
+                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white"
+                    style={{ backgroundColor: ev.colorHex }}
+                  >
+                    <Trophy className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="min-w-0 truncate font-bold text-slate-900">
+                    {displayName(ev, lang)}
+                  </span>
+                  <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
+                    {ev.startDate}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
@@ -284,6 +435,7 @@ export function Header({
           <div ref={searchRef} className="relative hidden sm:block">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <input
+              ref={desktopInputRef}
               type="search"
               value={query}
               onFocus={() => setOpen(true)}
@@ -294,11 +446,18 @@ export function Header({
               onKeyDown={(e) => handleKeyDown(e, false)}
               placeholder={lang === "ja" ? "検索..." : "Search..."}
               aria-label={lang === "ja" ? "全体検索" : "Omni search"}
-              className="w-36 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2.5 text-xs font-medium text-slate-800 outline-none transition focus:w-48 focus:border-indigo-400 focus:bg-white xl:w-44 xl:focus:w-52"
+              className={`w-36 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 text-xs font-medium text-slate-800 outline-none transition focus:w-48 focus:border-indigo-400 focus:bg-white xl:w-44 xl:focus:w-52 ${
+                !query && !open ? "pr-7" : "pr-2.5"
+              }`}
             />
-            {open && query.trim().length > 0 && (
+            {!query && !open && (
+              <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 py-0.5 font-sans text-[10px] font-semibold leading-none text-slate-400">
+                /
+              </kbd>
+            )}
+            {open && (
               <div className="absolute right-0 top-full z-50 mt-1.5 w-72 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
-                {renderResults()}
+                {isQueryEmpty ? renderQuickJump() : renderResults()}
               </div>
             )}
           </div>
@@ -391,9 +550,9 @@ export function Header({
               aria-label={lang === "ja" ? "全体検索" : "Omni search"}
               className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-indigo-400 focus:bg-white"
             />
-            {open && query.trim().length > 0 && (
+            {open && (
               <div className="absolute left-0 right-0 top-full z-50 mt-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
-                {renderResults()}
+                {isQueryEmpty ? renderQuickJump() : renderResults()}
               </div>
             )}
           </div>

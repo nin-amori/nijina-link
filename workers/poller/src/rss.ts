@@ -50,6 +50,20 @@ export function parseYouTubeRssXml(xml: string): ParsedRssEntry[] {
   return entries;
 }
 
+export function selectBatchSlot<T>(
+  items: readonly T[],
+  batchSize: number,
+  scheduledTimeMs: number,
+  intervalMs = 15 * 60 * 1000
+): { slot: number; numBatches: number; batch: T[] } {
+  const safeBatchSize = Math.max(1, Math.floor(batchSize));
+  const numBatches = Math.max(1, Math.ceil(items.length / safeBatchSize));
+  const safeInterval = Math.max(1, intervalMs);
+  const slot = Math.floor(Math.max(0, scheduledTimeMs) / safeInterval) % numBatches;
+  const batch = items.slice(slot * safeBatchSize, (slot + 1) * safeBatchSize);
+  return { slot, numBatches, batch };
+}
+
 export function computeDiffEntries(
   candidates: PollerCandidateStream[],
   existingTitles: Map<string, string>

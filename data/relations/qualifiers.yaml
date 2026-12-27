@@ -1978,3 +1978,185 @@
   detailEn: Founding ex-NIJISANJI KR 1st-wave peers who launched the branch together in January 2020.
   autoDerived: false
   addedVia: master
+
+# === Loop 29 curated qualifiers (240-liver milestone) ===
+- id: rel-wave-jp1-chihiro-mito
+  fromLiverId: chihiro-yuki
+  toLiverId: mito-tsukino
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: にじさんじ1期生同期
+  labelEn: NIJISANJI 1st Wave sync
+  detailJa: 2018年2月に共にデビューし、初期のにじさんじを象徴した1期生同士。
+  detailEn: Fellow 1st wave pioneers who debuted together in February 2018.
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-mayfu-melissa-ibrahim
+  fromLiverId: melissa-kinrenka
+  toLiverId: ibrahim
+  directed: false
+  kind: same_unit
+  scale: major
+  labelJa: メイフ同期
+  labelEn: Mayfu unit sync
+  detailJa: 2020年1月30日デビューの同期ユニット「メイフ」のメンバー同士。
+  detailEn: Sync members of the January 2020 debut trio Mayfu.
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-mayfu-melissa-furen
+  fromLiverId: melissa-kinrenka
+  toLiverId: furen-e-lustario
+  directed: false
+  kind: same_unit
+  scale: major
+  labelJa: メイフ同期
+  labelEn: Mayfu unit sync
+  detailJa: 同期ユニット「メイフ」で歌や雑談コラボを多数重ねた仲。
+  detailEn: Fellow Mayfu debutmates celebrated for music and banter collabs.
+  autoDerived: false
+  addedVia: master
+- id: rel-unit-raindrops-meiji-ryushen
+  fromLiverId: meiji-warabeda
+  toLiverId: ryushen
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: Rain Dropsメンバー
+  labelEn: Rain Drops bandmates
+  detailJa: メジャーデビュー音楽ユニット「Rain Drops」で共に歌声を響かせた仲間。
+  detailEn: Co-members of the major-label vocal unit Rain Drops.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-kouhaku-meiji-chitose
+  fromLiverId: meiji-warabeda
+  toLiverId: chitose-kudou
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: 紅白アホ合戦
+  labelEn: Kouhaku Aho Gassen
+  detailJa: 2019年1月8日同時デビューの同期コンビとして親しまれた人気ペア。
+  detailEn: Beloved sync duo who debuted together on January 8, 2019.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-2019jan-haruka-miyako
+  fromLiverId: haruka-onomachi
+  toLiverId: miyako-seto
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: 2019年1月28日同期（はるみや）
+  labelEn: Harumiya sync duo
+  detailJa: 同じ2019年1月28日にデビューし、温かなコラボを多数届けた同期コンビ。
+  detailEn: Debutmates from January 28, 2019 known for warm collaborative streams.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-seeds2-naru-kakeru
+  fromLiverId: naru-naruse
+  toLiverId: kakeru-yumeoi
+  directed: false
+  kind: same_wave
+  scale: medium
+  labelJa: SEEDs2期生同期
+  labelEn: SEEDs 2nd Wave sync
+  detailJa: にじさんじSEEDs2期生として共に活動し、企画や歌でも共演した同期。
+  detailEn: Fellow SEEDs 2nd wave members who shared music and project collaborations.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-eden-axia-lauren
+  fromLiverId: axia-krone
+  toLiverId: lauren-iroas
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: エデン組同期（スローンズ）
+  labelEn: Eden-gumi sync (Thrones)
+  detailJa: エデン組として同時デビューし、FPSや雑談の熱い掛け合いで人気を集めたコンビ。
+  detailEn: Eden-gumi debutmates remembered as the high-energy FPS duo Thrones.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-xsoleil-hex-meloco
+  fromLiverId: hex-haywire
+  toLiverId: meloco-kyoran
+  directed: false
+  kind: same_wave
+  scale: medium
+  labelJa: XSOLEIL同期
+  labelEn: XSOLEIL wave sync
+  detailJa: NIJISANJI EN 7期生ユニット「XSOLEIL」の同期メンバー同士。
+  detailEn: Wave-mates from NIJISANJI EN's 7th generation unit XSOLEIL.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-ttt-kunai-victoria
+  fromLiverId: kunai-nakasato
+  toLiverId: victoria-brightshield
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: TTT同期
+  labelEn: TTT wave sync
+  detailJa: NIJISANJI EN 9期生「TTT」として同時デビューし、多くの思い出を残した同期。
+  detailEn: Fellow NIJISANJI EN 9th wave members of TTT.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-3setbbq-taka-hana
+  fromLiverId: taka-radjiman
+  toLiverId: hana-macchia
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: 3SetBBQ同期
+  labelEn: 3SetBBQ wave sync
+  detailJa: 元NIJISANJI ID 1期生として共に立ち上げ期を支えた信頼の同期。
+  detailEn: Founding ex-NIJISANJI ID 1st wave members of 3SetBBQ.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-3setbbq-zea-taka
+  fromLiverId: zea-cornelia
+  toLiverId: taka-radjiman
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: 3SetBBQ同期
+  labelEn: 3SetBBQ wave sync
+  detailJa: 元NIJISANJI ID 1期生「3SetBBQ」の同期として数多くのコラボを届けた間柄。
+  detailEn: Founding 3SetBBQ wave-mates from ex-NIJISANJI ID's debut generation.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-clovermcover-amicia-riksa
+  fromLiverId: amicia-michella
+  toLiverId: riksa-dhirendra
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: CloverMcOver同期
+  labelEn: CloverMcOver wave sync
+  detailJa: 元NIJISANJI ID 2期生「CloverMcOver」で軽快な掛け合いを見せた同期同士。
+  detailEn: Fellow ex-NIJISANJI ID 2nd wave members of CloverMcOver.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-53renade-reza-derem
+  fromLiverId: reza-avanluna
+  toLiverId: derem-kado
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: 53ReNaDe同期
+  labelEn: 53ReNaDe wave sync
+  detailJa: 元NIJISANJI ID 5期生「53ReNaDe」の同期メンバーとして親しまれた間柄。
+  detailEn: Fellow ex-NIJISANJI ID 5th wave members of 53ReNaDe.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-kr5-banhada-seffyna
+  fromLiverId: ban-hada
+  toLiverId: seffyna
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: 元KR 5期生同期
+  labelEn: ex-KR 5th Wave sync
+  detailJa: 元NIJISANJI KR 5期生として共に活動し、多言語・歌・雑談で交流を深めた同期。
+  detailEn: Fellow ex-NIJISANJI KR 5th wave debutmates active across multilingual streams and music.
+  autoDerived: false
+  addedVia: master

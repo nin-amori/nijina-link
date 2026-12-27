@@ -107,3 +107,58 @@
   colorHex: "#EAB308"
   descriptionJa: "大晦日から新年にかけて豪華ユニット・ライバーが歌とパフォーマンスで一年を締めくくる年越しライブ企画。"
   descriptionEn: "Star-studded New Year's Eve countdown live bringing together flagship units and vocalists to ring in the new year."
+
+- id: "nijisanji-kayousai-2024"
+  slug: "nijisanji-kayousai-2024"
+  nameJa: "にじさんじ歌謡祭2024"
+  nameEn: "Nijisanji Song Festival 2024"
+  startDate: "2024-12-20"
+  endDate: "2024-12-22"
+  participantIds: ["ryushen", "kakeru-yumeoi", "mito-tsukino", "kaede-higuchi", "rin-shizuka", "kenmochi-toya", "hayato-kagami", "minato-fuwa", "haru-kaida", "kuzuha", "kanae", "lize-helesta", "ange-katrina", "toko-inui", "chima-machita", "akina-saegusa", "sara-hoshikawa", "fumi", "karuta-yamagami", "kanato-fura", "hibari-watarai", "akira-shikinagi", "seraph-dazzlegarden", "sango-suo", "chigusa-nishizono", "rikiichi-joe", "maimoto-keisuke", "leos-vincent", "sister-claire", "eru", "elira-pendora", "enna-alouette", "shu-yamino", "meloco-kyoran", "suha-min", "seffyna", "ban-hada"]
+  colorHex: "#DB2777"
+  descriptionJa: "3日間にわたり豪華ユニットとソロの歌声で年末を彩った大型音楽祭。世代や支部を越えたコラボレーションが多数披露された。"
+  descriptionEn: "Three-day flagship year-end music festival uniting iconic units, vocalists, and cross-branch collaborations."
+
+- id: "nijisanji-yugioh-md-2024"
+  slug: "nijisanji-yugioh-md-2024"
+  nameJa: "にじさんじ遊戯王マスターデュエル祭2024"
+  nameEn: "Nijisanji Yu-Gi-Oh! Master Duel Festival 2024"
+  startDate: "2024-11-02"
+  endDate: "2024-11-04"
+  participantIds: ["ibrahim", "oliver-evans", "hayato-kagami", "kuzuha", "kei-nagao", "chaika-hanabatake", "air-harusaki", "salome-hyakumantenbara", "fumi", "sara-hoshikawa", "sho-hoshirube", "himawari-honma", "mao-matsukai", "kizuku-yashiro", "karuta-yamagami", "mahiro-yukishiro", "nozomi-ishigami", "roco-kaburaki", "akari-shishido", "rika-igarashi", "meruto-kuramochi", "toru-koshimizu", "sophia-valentine"]
+  colorHex: "#7C3AED"
+  descriptionJa: "3日間開催された遊戯王マスターデュエル大型箱企画。本戦16名の熱戦に加え、特別企画「Idios東西戦」も大きな盛り上がりを見せた。"
+  descriptionEn: "Three-day Yu-Gi-Oh! Master Duel box tournament featuring a 16-liver main bracket and the Idios East vs. West exhibition."
+
+- id: "vs-niji-ark-2025"
+  slug: "vs-niji-ark-2025"
+  nameJa: "VSにじARK"
+  nameEn: "VS NijiARK 2025"
+  startDate: "2025-01-20"
+  endDate: "2025-01-23"
+  participantIds: ["rena-yorumi", "mashiro-meme", "toru-koshimizu", "kaisei", "mikoto-rindo", "rika-igarashi", "rou-koyanagi", "soma-sakayori", "himawari-honma", "sho-hoshirube", "riko-shiga", "kotoka-torahime", "ars-almal", "kanato-fura", "roco-kaburaki", "rai-inami", "ex-albio", "mao-matsukai", "kagetsu-murakumo", "toto-tachitsute", "kokoro-amamiya", "saku-sasaki", "yuika-shiina", "chaika-hanabatake"]
+  colorHex: "#16A34A"
+  descriptionJa: "竜胆尊と夜見れな主催による5チーム×4名のARK対抗戦企画。闇の商人や助っ人も加わり、3日間の劇的なボス討伐レースが繰り広げられた。"
+  descriptionEn: "Team-vs-team ARK survival showdown hosted by Mikoto Rindo and Rena Yorumi pitting five squads against Island bosses."
+
+- id: "nijisanji-en-ar-live-colors"
+  slug: "nijisanji-en-ar-live-colors"
+  nameJa: "NIJISANJI EN AR LIVE \"COLORS\""
+  nameEn: "NIJISANJI EN AR LIVE \"COLORS\""
+  startDate: "2024-04-14"
+  endDate: "2024-04-14"
+  participantIds: ["elira-pendora", "finana-ryugu", "petra-gurin", "rosemi-lovelock", "reimu-endou", "enna-alouette", "millie-parfait", "vox-akuma", "luca-kaneshiro", "ike-eveland", "shu-yamino", "alban-knox", "sonny-brisko", "uki-violeta", "fulgur-ovid"]
+  colorHex: "#06B6D4"
+  descriptionJa: "PASTEL STAGEとVIVID STAGEの二部構成で開催されたNIJISANJI EN初のARライブ。初期5期生の豪華パフォーマンスが集結した。"
+  descriptionEn: "NIJISANJI EN's first full AR live concert uniting LazuLight, OBSYDIA, Ethyria, Luxiem, and Noctyx across Pastel and Vivid stages."
+
+- id: "kzhcup-sf6-2026"
+  slug: "kzhcup-sf6-2026"
+  nameJa: "KZHCUP RUMBLE in STREET FIGHTER 6"
+  nameEn: "KZHCUP RUMBLE in STREET FIGHTER 6"
+  startDate: "2025-12-16"
+  endDate: "2026-01-23"
+  participantIds: ["kuzuha", "leos-vincent", "kirame-sorahoshi", "kanae", "yusei-kitami", "minato-fuwa", "himawari-honma", "meruto-kuramochi", "sophia-valentine", "lauren-iroas", "kanato-fura", "kei-nagao", "oliver-evans", "akari-shishido", "roco-kaburaki", "hibari-watarai", "rika-igarashi", "nozomi-ishigami", "toru-koshimizu", "rou-koyanagi", "shoichi-kanda", "rai-inami", "nes-sakaki", "saku-sasaki", "kagetsu-murakumo", "ibrahim", "rito-usami"]
+  colorHex: "#DC2626"
+  descriptionJa: "葛葉主催の大型『ストリートファイター6』大会。全8チームの交流戦・予選を経て、パシフィコ横浜で決勝戦とエキシビションが開催された。"
+  descriptionEn: "Kuzuha's flagship Street Fighter 6 team tournament culminating in live finals and exhibition matches at Pacifico Yokohama."
