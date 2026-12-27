@@ -199,6 +199,7 @@
   waveId: jp-2nd
   unitIds:
     - rof-mao
+    - togabito
   summaryJa: 2期生・ROF-MAO・咎人。鋭いツッコミと大型企画主催・ラップバトルなどで絶大な存在感。
   summaryEn: 2nd wave razor-sharp MC and host of ROF-MAO and Togabito.
   avatarUrl: https://yt3.googleusercontent.com/SYp2K7WUSmClwK-zWThT1dPtSY0o0Y_CqP4dtgs8scezlXXzP0HjEo9aoLtdIyXuWFq-rk1B-g=s176-c-k-c0x00ffffff-no-rj
@@ -472,7 +473,9 @@
   oshiMark: 🗝
   youtubeChannelId: UCgmFrRcyH7d1zR9sIVQhFow
   xHandle: Lauren_iroas
-  unitIds: []
+  waveId: eden-gumi
+  unitIds:
+    - eden-gumi
   summaryJa: エデン組の警備部隊。圧倒的FPSスキルと熱いリアクション、音楽面でも存在感抜群。
   summaryEn: Eden-gumi FPS powerhouse known for passionate reactions and standout vocals.
   avatarUrl: https://yt3.googleusercontent.com/Qquqkmt5fFj3F-dtO2J9uR7IykqlfU00Ujv0vVm5qkQdpoupnuS14FIAJP4Zkxf46SyLPJic=s176-c-k-c0x00ffffff-no-rj
@@ -652,3 +655,395 @@
   summaryJa: VOLTACTIONの暗殺者。バイオリンや高難度ゲーム、透き通った歌声が魅力。
   summaryEn: Violinist, vocalist, and skilled gamer of VOLTACTION.
   avatarUrl: https://yt3.googleusercontent.com/WQWhoRjo3ctqsgi8JjJlnuXO_4WlnxQsoKiCdao4-119zULaqNAbV8U-Y9B2lJMH9YeNTHly=s176-c-k-c0x00ffffff-no-rj
+- id: dola
+  slug: dola
+  nameJa: ドーラ
+  nameEn: Dola
+  aliases:
+    - ドーラ様
+    - Dola
+  branch: JP
+  status: active
+  debutDate: 2018-06-03
+  birthday: 08-19
+  colorHex: "#DC2626"
+  oshiMark: 🔥
+  youtubeChannelId: UC53UDnhAAYwvNO7j_2Ju1cQ
+  xHandle: ___Dola
+  waveId: seeds-1st
+  unitIds:
+    - dokuzuhonsha
+  summaryJa: 元SEEDs1期生のファイアードレイク。ド葛本社の頼れる母ポジションでゲームや歌配信も大人気。
+  summaryEn: Firedrake from SEEDs 1st wave; warm pillar of Dokuzuhonsha loved for
+    gaming and vocals.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lhYG4sK8nzyhknFqTpq23-g2GWZ3cOaCC-TJ-3NpJgubM=s176-c-k-c0x00ffffff-no-rj
+- id: akina-saegusa
+  slug: akina-saegusa
+  nameJa: 三枝明那
+  nameEn: Akina Saegusa
+  aliases:
+    - アッキーナ
+    - 明那
+    - Akina
+  branch: JP
+  status: active
+  debutDate: 2019-04-02
+  birthday: 09-01
+  colorHex: "#EF4444"
+  oshiMark: 🌶
+  youtubeChannelId: UCNW1Ex0r6HsWRD4LCtPwvoQ
+  xHandle: 333akina
+  waveId: benizuwaigani
+  unitIds:
+    - meshers
+  summaryJa: メッシャーズ・紅ズワイガニ。圧倒的な歌唱力と明るいトーク、熱いゲーム配信で幅広いファンに支持。
+  summaryEn: Energetic vocalist and entertainer in Meshers known for heartfelt
+    music and variety streams.
+  avatarUrl: https://yt3.googleusercontent.com/1gWkGOLFKaJmO5TnkdQGTSaelBY-lRtgPoo8ZS_bk_4vJt7wZ1ZT-k6MH60Ia-Oq9bgQVvlTyw=s176-c-k-c0x00ffffff-no-rj
+- id: gaku-fushimi
+  slug: gaku-fushimi
+  nameJa: 伏見ガク
+  nameEn: Gaku Fushimi
+  aliases:
+    - ガッくん
+    - がく
+    - Gaku
+  branch: JP
+  status: active
+  debutDate: 2018-03-15
+  birthday: 10-05
+  colorHex: "#F97316"
+  oshiMark: 🦊
+  youtubeChannelId: UCXU7YYxy_iQd3ulXyO-zC2w
+  xHandle: gaku_fushimi
+  waveId: jp-2nd
+  unitIds:
+    - togabito
+  summaryJa: 2期生・咎人。朝活「おはガク」やホラー・TCG配信で親しまれるピースな先輩ライバー。
+  summaryEn: 2nd wave liver and Togabito duo partner cherished for cheerful
+    morning streams and games.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kkT3jDljNPbm4xkVN6CEdPkO-nvWoAoDehkcJvdLcql8I=s176-c-k-c0x00ffffff-no-rj
+- id: oliver-evans
+  slug: oliver-evans
+  nameJa: オリバー・エバンス
+  nameEn: Oliver Evans
+  aliases:
+    - オリバー
+    - 教授
+    - Oliver
+  branch: JP
+  status: active
+  debutDate: 2021-07-19
+  birthday: 02-21
+  colorHex: "#15803D"
+  oshiMark: 🍵
+  youtubeChannelId: UCqjTqdVlvIipZXIKeCkHKUA
+  xHandle: oliverD_23
+  waveId: eden-gumi
+  unitIds:
+    - eden-gumi
+  summaryJa: エデン組の教授。英語・日本語のバイリンガル力を活かし、JP×ENの国際コラボや同時通訳でも大活躍。
+  summaryEn: Bilingual professor of Eden-gumi bridging JP and EN collaborations
+    effortlessly.
+  avatarUrl: https://yt3.googleusercontent.com/pwYpjeLgDelm7RdI-mOTv1sWbOalyDvdz-fQYRMiWVUOb81nDV38Bg0ave8Rnk80XZMMsD5xARI=s176-c-k-c0x00ffffff-no-rj
+- id: leos-vincent
+  slug: leos-vincent
+  nameJa: レオス・ヴィンセント
+  nameEn: Leos Vincent
+  aliases:
+    - レオス
+    - まめねこ
+    - Leos
+  branch: JP
+  status: active
+  debutDate: 2021-07-19
+  birthday: 03-08
+  colorHex: "#2563EB"
+  oshiMark: 🥼
+  youtubeChannelId: UC-6rZgmxZSIbq786j3RD5ow
+  xHandle: Leos_Vincent
+  waveId: eden-gumi
+  unitIds:
+    - eden-gumi
+  summaryJa: エデン組のマッドサイエンティスト。全力のエンタメ精神と甲子園・大型企画での熱いドラマが魅力。
+  summaryEn: Mad scientist of Eden-gumi known for explosive humor and passionate
+    tournament arcs.
+  avatarUrl: https://yt3.googleusercontent.com/uzScWSzhSMgT_47g_vDMnycVhkg54EMNLhvHu8dzQqz-k5EdOIce2MCLT5OyeKZAXemj0vTRQQ=s176-c-k-c0x00ffffff-no-rj
+- id: lain-paterson
+  slug: lain-paterson
+  nameJa: レイン・パターソン
+  nameEn: Lain Paterson
+  aliases:
+    - レインパタ
+    - パタ姐
+    - Lain
+  branch: JP
+  status: active
+  debutDate: 2021-07-19
+  birthday: 01-13
+  colorHex: "#E11D48"
+  oshiMark: ❤️‍🔥
+  youtubeChannelId: UCRm6lqtdxs_Qo6HeL-SRQ-w
+  xHandle: Lain_Paterson
+  waveId: eden-gumi
+  unitIds:
+    - eden-gumi
+  summaryJa: エデン組のボディーガード。頼れる姐御肌と豊かなリアクションでコラボを明るく盛り上げる。
+  summaryEn: Bodyguard of Eden-gumi loved for big-sister warmth and lively gaming
+    reactions.
+  avatarUrl: https://yt3.googleusercontent.com/1fYjvgJs9JX0cTvlhOSOyW4TSRLnUb-5qgz9kKKIyNRgZ16Kxw75gV_u1fJZafUSpq3caTjuSw=s176-c-k-c0x00ffffff-no-rj
+- id: ittetsu-saiki
+  slug: ittetsu-saiki
+  nameJa: 佐伯イッテツ
+  nameEn: Ittetsu Saiki
+  aliases:
+    - イッテツ
+    - 佐伯
+    - Ittetsu
+  branch: JP
+  status: active
+  debutDate: 2023-03-30
+  birthday: 12-01
+  colorHex: "#EAB308"
+  oshiMark: 🤝
+  youtubeChannelId: UCy8P3o5XlMpJGQY4WugzdNA
+  xHandle: Saiki_Supadari
+  waveId: oriens
+  unitIds:
+    - oriens
+    - mechatu-a
+  summaryJa: Oriens・MECHATU-A。鋭い例えツッコミと高いエンタメ力で同期コラボを牽引する東のヒーロー。
+  summaryEn: Hero of Oriens and MECHATU-A celebrated for razor-sharp comedic banter.
+  avatarUrl: https://yt3.googleusercontent.com/4qnmsfZZXzXPkwb2y3cpKoTssjpp6u8Ss9Jc42EGmTuH_xWAOi8fjHNV7ailW49aGWQoHF75QA=s176-c-k-c0x00ffffff-no-rj
+- id: wen-akagi
+  slug: wen-akagi
+  nameJa: 赤城ウェン
+  nameEn: Wen Akagi
+  aliases:
+    - ウェン
+    - 赤城
+    - Wen
+  branch: JP
+  status: active
+  debutDate: 2023-03-30
+  birthday: 12-06
+  colorHex: "#FB7185"
+  oshiMark: 🍱
+  youtubeChannelId: UC1vawzfbCnRpHT9SJ5pHlHw
+  xHandle: akagi_wen
+  waveId: oriens
+  unitIds:
+    - oriens
+    - mechatu-a
+  summaryJa: Oriens・MECHATU-A。料理配信や明るいトークで周囲を笑顔にするムードメーカー系ヒーロー。
+  summaryEn: Cheerful Oriens and MECHATU-A hero known for cooking streams and warm energy.
+  avatarUrl: https://yt3.googleusercontent.com/WqcOc1fDhtgE2A6eHrZiaOWwNbH7IbaX-nv-PDd1Gk4G41wwKpc0mXCcKIWq_64uLyaGiJsMHQ=s176-c-k-c0x00ffffff-no-rj
+- id: rito-usami
+  slug: rito-usami
+  nameJa: 宇佐美リト
+  nameEn: Rito Usami
+  aliases:
+    - リト
+    - 宇佐美
+    - Rito
+  branch: JP
+  status: active
+  debutDate: 2023-03-30
+  birthday: 08-17
+  colorHex: "#FACC15"
+  oshiMark: 🦒
+  youtubeChannelId: UCambvP8yxNDot4FzQc9cgiw
+  xHandle: Usami_Rito
+  waveId: oriens
+  unitIds:
+    - oriens
+    - mechatu-a
+  summaryJa: Oriens・MECHATU-A。パワフルな声量と真っ直ぐなリアクションで愛される東のヒーロー。
+  summaryEn: Boisterous Oriens and MECHATU-A hero bringing big laughs and sincere
+    gameplay.
+  avatarUrl: https://yt3.googleusercontent.com/jkGfABx8MsuaknGO2_22QTUW-Pr8KDY0Mh2H178BQfxaJakeeHsYW8_7-pv1_SUkYwXK4kywr9Q=s176-c-k-c0x00ffffff-no-rj
+- id: mana-hibachi
+  slug: mana-hibachi
+  nameJa: 緋八マナ
+  nameEn: Mana Hibachi
+  aliases:
+    - マナ
+    - 緋八
+    - Mana
+  branch: JP
+  status: active
+  debutDate: 2023-03-30
+  birthday: 06-29
+  colorHex: "#38BDF8"
+  oshiMark: 🐝
+  youtubeChannelId: UCqXxS-9x9Ha_UiH6hG4kh5Q
+  xHandle: Hibachi_Mana
+  waveId: oriens
+  unitIds:
+    - oriens
+    - mechatu-a
+  summaryJa: Oriens・MECHATU-A。軽快な関西弁トークと多彩な歌唱・バラエティ企画が光るヒーロー。
+  summaryEn: Kansai-voiced Oriens and MECHATU-A hero shining in music, variety,
+    and collabs.
+  avatarUrl: https://yt3.googleusercontent.com/k1aBj2y8MU03gU5RXhHDN_J7ou1otAfxWhqAUTfad04RYYirsErlS5OufFrhgnbRAY7H8aw8fw=s176-c-k-c0x00ffffff-no-rj
+- id: sho-hoshirube
+  slug: sho-hoshirube
+  nameJa: 星導ショウ
+  nameEn: Sho Hoshirube
+  aliases:
+    - 星導
+    - ショウ
+    - Hoshirube
+  branch: JP
+  status: active
+  debutDate: 2023-04-26
+  birthday: 09-10
+  colorHex: "#7C3AED"
+  oshiMark: 🐙
+  youtubeChannelId: UCgZ0pH7j6c9z-pkOG3PYw1Q
+  xHandle: Show_SylveSTAR
+  waveId: dytica
+  unitIds:
+    - dytica
+    - mechatu-a
+  summaryJa: Dytica・MECHATU-A。ミステリアスな雰囲気と切れ味抜群のワードセンス、歌唱力で大人気。
+  summaryEn: Mysterious Dytica and MECHATU-A hero loved for witty quips and
+    standout vocals.
+  avatarUrl: https://yt3.googleusercontent.com/c6WtGLZBsH2vt2NMenfAhg0JQFVzdkirDVDyLJhCbWXDUSytE1fWj_KzyPT3AyEIpsK4xfpl1yo=s176-c-k-c0x00ffffff-no-rj
+- id: kagetsu-murakumo
+  slug: kagetsu-murakumo
+  nameJa: 叢雲カゲツ
+  nameEn: Kagetsu Murakumo
+  aliases:
+    - カゲツ
+    - 叢雲
+    - Kagetsu
+  branch: JP
+  status: active
+  debutDate: 2023-04-26
+  birthday: 02-26
+  colorHex: "#34D399"
+  oshiMark: 🥷
+  youtubeChannelId: UChdY64fJb14Nfnbs8EGdQig
+  xHandle: Kagetsu_2434
+  waveId: dytica
+  unitIds:
+    - dytica
+    - mechatu-a
+  summaryJa: Dytica・MECHATU-A。高いFPSスキルと親しみやすい人柄でコラボの輪を広げる忍者ヒーロー。
+  summaryEn: Skilled FPS ninja hero of Dytica and MECHATU-A connecting with peers
+    across branches.
+  avatarUrl: https://yt3.googleusercontent.com/ccsV50VKchjBHrGbVhni0RklmLctZzgQHXGcH5WgVgjzDF_DlyLwVUWOaiWfqbnAzVTvXM-ycA=s176-c-k-c0x00ffffff-no-rj
+- id: rou-koyanagi
+  slug: rou-koyanagi
+  nameJa: 小柳ロウ
+  nameEn: Rou Koyanagi
+  aliases:
+    - ロウ
+    - 小柳
+    - Rou
+  branch: JP
+  status: active
+  debutDate: 2023-04-26
+  birthday: 11-25
+  colorHex: "#4F46E5"
+  oshiMark: 👻
+  youtubeChannelId: UC6WFKwYptsxVue56Lx218vg
+  xHandle: Rou_2434
+  waveId: dytica
+  unitIds:
+    - dytica
+    - mechatu-a
+  summaryJa: Dytica・MECHATU-A。落ち着いた低音ボイスと鋭いゲームセンス、クールなツッコミが魅力。
+  summaryEn: Cool-voiced Dytica and MECHATU-A hero shining in FPS tournaments and
+    duo banter.
+  avatarUrl: https://yt3.googleusercontent.com/lINArwNssLkTikpY-w6FX9R75bWw-5esiwcl80deu7wDcQ-UR8yFGwIODK_e5P0zOya_lhCoTw=s176-c-k-c0x00ffffff-no-rj
+- id: rai-inami
+  slug: rai-inami
+  nameJa: 伊波ライ
+  nameEn: Rai Inami
+  aliases:
+    - ライ
+    - 伊波
+    - Rai
+  branch: JP
+  status: active
+  debutDate: 2023-04-26
+  birthday: 10-23
+  colorHex: "#22C55E"
+  oshiMark: 💡
+  youtubeChannelId: UCz89MGFBrAqwJ5xMr5weSuA
+  xHandle: rai_inami
+  waveId: dytica
+  unitIds:
+    - dytica
+    - mechatu-a
+  summaryJa: Dytica・MECHATU-A。メカニック兼マルチクリエイターで、音楽・編集・大型コラボ企画でも活躍。
+  summaryEn: Creative mechanic hero of Dytica and MECHATU-A active in music and
+    game collabs.
+  avatarUrl: https://yt3.googleusercontent.com/eu_JpkZlswVvvT-d_mkQEP-SIv4Z31zM04ZOxT2scQFneMUjGGbQ6h9snLC39G8F2CcfVL9bndQ=s176-c-k-c0x00ffffff-no-rj
+- id: yusei-kitami
+  slug: yusei-kitami
+  nameJa: 北見遊征
+  nameEn: Yusei Kitami
+  aliases:
+    - 北見
+    - 遊征
+    - Yusei
+  branch: JP
+  status: active
+  debutDate: 2024-03-12
+  birthday: 08-04
+  colorHex: "#F97316"
+  oshiMark: 🛞
+  youtubeChannelId: UCcx3crxPFi006DUhb_YU-tw
+  xHandle: Kitami_Coolguy
+  waveId: 3skm
+  unitIds:
+    - 3skm
+  summaryJa: 3SKMの新米呪術師。豪快で熱いリアクションと愛されキャラで同期を盛り上げる。
+  summaryEn: Enthusiastic young sorcerer of 3SKM energizing collabs and variety streams.
+  avatarUrl: https://yt3.googleusercontent.com/RGOFsNbuxwueJwCb8q9h6tji7XwRadNvxgfqV9AuprLp_y2yDIQXybA_bGBRBdqXA6_esKFLDJY=s176-c-k-c0x00ffffff-no-rj
+- id: kaisei
+  slug: kaisei
+  nameJa: 魁星
+  nameEn: Kaisei
+  aliases:
+    - かいせい
+    - Kaisei
+  branch: JP
+  status: active
+  debutDate: 2024-03-12
+  birthday: 06-09
+  colorHex: "#0EA5E9"
+  oshiMark: 🔑
+  youtubeChannelId: UC8SJPcLpIM3x8RdBJFfiluw
+  xHandle: Kaisei_2434
+  waveId: 3skm
+  unitIds:
+    - 3skm
+  summaryJa: 3SKMの鍵屋。落ち着いた色気のある声とユーモアで雑談・ゲーム・音楽まで幅広く活動。
+  summaryEn: Smooth-voiced locksmith of 3SKM spanning cozy chats, gaming, and vocals.
+  avatarUrl: https://yt3.googleusercontent.com/MskKAUPlGD8_PrThxhgOzhoMh-AC0CCdxREfPNeab4m7IiMzAKmZlrAL6m2DT6l5r6JcguysaA=s176-c-k-c0x00ffffff-no-rj
+- id: nes-sakaki
+  slug: nes-sakaki
+  nameJa: 榊ネス
+  nameEn: Ness Sakaki
+  aliases:
+    - ネス
+    - 榊
+    - Ness
+  branch: JP
+  status: active
+  debutDate: 2024-03-12
+  birthday: 11-01
+  colorHex: "#6366F1"
+  oshiMark: 🫖
+  youtubeChannelId: UCyXBNgCulibV9pRm3ZKpmoQ
+  xHandle: Ness_Sakaki
+  waveId: 3skm
+  unitIds:
+    - 3skm
+  summaryJa: 3SKMの執事。丁寧な物腰と鋭いツッコミ、高い歌唱力でファンを魅了する。
+  summaryEn: Poised butler of 3SKM admired for sharp wit and polished vocals.
+  avatarUrl: https://yt3.googleusercontent.com/DdXSgvqpRZij5FeUtkUKgTjj6hpN-sbraFaLcbWxRAinCBEdS3LJ9j9wEc3NaC9xTenLdptXVg=s176-c-k-c0x00ffffff-no-rj

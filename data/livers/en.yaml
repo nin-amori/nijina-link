@@ -41,7 +41,6 @@
   summaryJa: 元LazuLightの妖精。メタルギア愛と高い歌唱・企画力で愛された卒業ライバー。
   summaryEn: Graduated LazuLight fairy remembered for boundless passion and
     memorable collabs.
-  avatarUrl: https://yt3.googleusercontent.com/a
 - id: shu-yamino
   slug: shu-yamino
   nameJa: 闇ノシュウ
@@ -216,3 +215,70 @@
   summaryJa: 元OBSYDIAの薔薇の乙女。明るく純粋なリアクションで愛された卒業ライバー。
   summaryEn: Graduated OBSYDIA rose maiden cherished for joyful energy and humor.
   avatarUrl: https://yt3.googleusercontent.com/4Ay8lJB9IAcN9YF0xH5k_NywDJi2OJsxqIdtSj9qA7V8CYIOpf7P7Py0sRuZIxVCgaKyCg4MOUE=s176-c-k-c0x00ffffff-no-rj
+- id: alban-knox
+  slug: alban-knox
+  nameJa: アルバーン・ノックス
+  nameEn: Alban Knox
+  aliases:
+    - アルバーン
+    - Alban
+  branch: EN
+  status: active
+  debutDate: 2022-02-22
+  birthday: 05-26
+  colorHex: "#F97316"
+  oshiMark: 🎭
+  youtubeChannelId: UCQ1zGxHrfEmmW4CPpBx9-qw
+  xHandle: alban_knox
+  waveId: noctyx
+  unitIds:
+    - noctyx
+  summaryJa: Noctyxの怪盗。日本語学習やJP勢とのコラボにも積極的な明るいムードメーカー。
+  summaryEn: Phantom thief of Noctyx bringing bright energy to EN and JP×EN
+    collaborations.
+  avatarUrl: https://yt3.googleusercontent.com/seL5IxcrXydLiLrqoJdZ1ShXJyQh5yjtRU8sr69K_lEXMfOvRV0XCkwgEhOl9snpoe3wwb_N=s176-c-k-c0x00ffffff-no-rj
+- id: sonny-brisko
+  slug: sonny-brisko
+  nameJa: サニー・ブリスコー
+  nameEn: Sonny Brisko
+  aliases:
+    - サニー
+    - Sonny
+  branch: EN
+  status: active
+  debutDate: 2022-02-22
+  birthday: 03-26
+  colorHex: "#EAB308"
+  oshiMark: 🔗
+  youtubeChannelId: UCuuAb_72QzK0M1USPMEl1yw
+  xHandle: sonny_brisko
+  waveId: noctyx
+  unitIds:
+    - noctyx
+  summaryJa: Noctyxの特殊隊員。流暢な日本語と兄貴肌なトークでJP/ENを繋ぐ頼れる存在。
+  summaryEn: Special officer of Noctyx with fluent Japanese and warm cross-branch
+    camaraderie.
+  avatarUrl: https://yt3.googleusercontent.com/f9e1apz6Pgrbx9tD0EEKDDmSCMo7Zcopq2lo-_snLXG6Al-i63HsWxa1WHWBiUJ3iih8fK_5xk0=s176-c-k-c0x00ffffff-no-rj
+- id: uki-violeta
+  slug: uki-violeta
+  nameJa: 浮奇・ヴィオレタ
+  nameEn: Uki Violeta
+  aliases:
+    - 浮奇
+    - ウキ
+    - Uki
+  branch: EN
+  status: active
+  debutDate: 2022-02-22
+  birthday: 07-17
+  colorHex: "#A855F7"
+  oshiMark: 🔮
+  youtubeChannelId: UChJ5FTsHOu72_5OVx0rvsvQ
+  xHandle: uki_violeta
+  waveId: noctyx
+  unitIds:
+    - noctyx
+  summaryJa: Noctyxのサイキック。優しい声と洗練された音楽・雑談配信で世界中のファンを癒やす。
+  summaryEn: Psychic of Noctyx admired for soothing vocals, music, and cozy
+    variety streams.
+  avatarUrl: https://yt3.googleusercontent.com/EOhdbdcntWg50PqiDk5wqe1c29qx3Cb7LTKYgco4EDBVFSedPSzfULwlB7uxrgXMK8g7xFumnQ=s176-c-k-c0x00ffffff-no-rj

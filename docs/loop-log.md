@@ -69,9 +69,17 @@
 - `Footer.tsx` に `/terms`・`/privacy`・運営者 X リンクを追加し、`SubmissionModal.tsx` に送信前の同意案内リンクを追加
 - `wrangler.jsonc` の `run_worker_first`・`seo.ts`（`sitemap.xml` / `WebPage` JSON-LD / OGP）・単体テスト・スモークテストへ `/terms`・`/privacy` を追加
 
+### Loop 11（2026-12-27）— ライバー大幅拡充（40 → 60名）・+7ユニット・Poller ラウンドロビン化
+- JP +17名（ドーラ・三枝明那・伏見ガク・エデン組・Oriens・Dytica・3SKM）、EN +3名（Noctyx: アルバーン・サニー・浮奇）を公式チャンネル ID 実検証済みで追加（計 **60ライバー** / 現役55・卒業5）
+- 既存ユニット補完（`dokuzuhonsha`・`meshers`・`kenmochi-toya`・`lauren-iroas`）＋ **7ユニット新設**（`togabito`, `eden-gumi`, `oriens`, `dytica`, `mechatu-a`, `3skm`, `noctyx`、計 **21グループ**）
+- `pomu-rainpuff` の壊れたプレースホルダー `avatarUrl`（`/a`）を掃除し、全60名中 **58/60** の公式 YouTube アイコン URL を取得
+- `sync-youtube-rss.ts` / `sync-from-d1.ts` の保持上限を `500 → 800` へ引き上げ、`workers/poller` を 15分 Cron ごとに最大35ch のラウンドロビン方式へ拡張
+- 同期結果: **配信 `434 → 596件`（コラボ `42 → 116件`、メン限39件除外）・エッジ `239 → 361本`（JP×EN横断 `84 → 100本`）・インサイト `29 → 37件`・`sitemap.xml` `285 → 427 URL`**
+- （メモ）既知の `himawari-honma` チャンネルIDのみ RSS 404 → 次回修正候補
+
 ---
 
-## 次回改善候補キュー（Loop 11 以降）
+## 次回改善候補キュー（Loop 12 以降）
 
 - [x] **UI小改善**: ヘッダー検索欄プレースホルダーを「検索...」等に短縮し、狭い画面での見切れを解消
 - [x] **UI小改善**: ライバー詳細ページ（`LiverDetailPage.tsx`）の「マイ推しに登録」「この人の情報を提供」ボタンに `whitespace-nowrap` を付与

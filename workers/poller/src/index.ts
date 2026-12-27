@@ -55,14 +55,19 @@ export default {
     }
 
     const { results } = await env.DB.prepare(
-      "SELECT id, youtube_channel_id FROM livers WHERE status = 'active' LIMIT 50"
+      "SELECT id, youtube_channel_id FROM livers WHERE status = 'active' ORDER BY id ASC"
     ).all<{ id: string; youtube_channel_id: string }>();
+
+    const batchSize = 35;
+    const numBatches = Math.max(1, Math.ceil(results.length / batchSize));
+    const slot = Math.floor((controller.scheduledTime || Date.now()) / (15 * 60 * 1000)) % numBatches;
+    const batch = results.slice(slot * batchSize, (slot + 1) * batchSize);
 
     const rssBase = env.RSS_BASE_URL ?? "https://www.youtube.com/feeds/videos.xml?channel_id=";
     let acceptedCount = 0;
     let excludedMembersCount = 0;
 
-    for (const liver of results) {
+    for (const liver of batch) {
       try {
         const res = await fetch(`${rssBase}${encodeURIComponent(liver.youtube_channel_id)}`);
         if (!res.ok) continue;
@@ -107,7 +112,10 @@ export default {
     console.log(
       JSON.stringify({
         event: "poller_cron_completed",
-        checkedChannels: results.length,
+        totalActiveLivers: results.length,
+        batchSlot: slot,
+        numBatches,
+        checkedChannels: batch.length,
         acceptedCount,
         excludedMembersCount,
       })

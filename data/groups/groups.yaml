@@ -64,11 +64,11 @@
   nameEn: "Dokuzuhonsha"
   kind: "unofficial_combo"
   branch: "JP"
-  memberIds: ["kuzuha", "kizuku-yashiro", "himawari-honma"]
+  memberIds: ["dola", "kuzuha", "kizuku-yashiro", "himawari-honma"]
   formedDate: "2018-10-01"
   colorHex: "#10B981"
-  descriptionJa: "葛葉・社築・本間ひまわりらによる家族のような温かい人気ユニット。"
-  descriptionEn: "Beloved family-like unit featuring Kuzuha, Yashiro, and Himawari."
+  descriptionJa: "ドーラ・葛葉・社築・本間ひまわりによる家族のような温かい人気ユニット。"
+  descriptionEn: "Beloved family-like unit of Dola, Kuzuha, Yashiro, and Himawari."
 
 - id: "meshers"
   slug: "meshers"
@@ -76,11 +76,11 @@
   nameEn: "Meshers"
   kind: "unofficial_combo"
   branch: "JP"
-  memberIds: ["minato-fuwa", "mayuzumi-kai"]
+  memberIds: ["akina-saegusa", "minato-fuwa", "mayuzumi-kai"]
   formedDate: "2020-02-01"
   colorHex: "#EC4899"
-  descriptionJa: "不破湊・黛灰（卒業）らによる息ぴったりの名トリオ系ユニット。"
-  descriptionEn: "Iconic combo including Minato Fuwa and graduated member Kai Mayuzumi."
+  descriptionJa: "三枝明那・不破湊・黛灰（卒業）による息ぴったりの名トリオユニット。"
+  descriptionEn: "Iconic trio of Akina Saegusa, Minato Fuwa, and graduated member Kai Mayuzumi."
 
 - id: "lazulight"
   slug: "lazulight"
@@ -165,3 +165,87 @@
   colorHex: "#F472B6"
   descriptionJa: "笹木咲と椎名唯華による元ゲーマーズの鉄板親友コンビ。"
   descriptionEn: "Beloved chaotic best-friend duo of Saku Sasaki and Yuika Shiina."
+
+- id: "togabito"
+  slug: "togabito"
+  nameJa: "咎人"
+  nameEn: "Togabito"
+  kind: "unofficial_combo"
+  branch: "JP"
+  memberIds: ["kenmochi-toya", "gaku-fushimi"]
+  formedDate: "2018-04-01"
+  colorHex: "#8B5CF6"
+  descriptionJa: "剣持刀也と伏見ガクによる2期生の人気コンビ。"
+  descriptionEn: "Fan-favorite 2nd wave duo of Toya Kenmochi and Gaku Fushimi."
+
+- id: "eden-gumi"
+  slug: "eden-gumi"
+  nameJa: "エデン組"
+  nameEn: "Eden-gumi"
+  kind: "wave"
+  branch: "JP"
+  memberIds: ["lauren-iroas", "oliver-evans", "leos-vincent", "lain-paterson"]
+  formedDate: "2021-07-19"
+  colorHex: "#DC2626"
+  descriptionJa: "ローレン・イロアス、オリバー・エバンス、レオス・ヴィンセント、レイン・パターソンらによる同期ユニット。"
+  descriptionEn: "2021 debut wave featuring Lauren, Oliver, Leos, and Lain."
+
+- id: "oriens"
+  slug: "oriens"
+  nameJa: "Oriens"
+  nameEn: "Oriens"
+  kind: "wave"
+  branch: "JP"
+  memberIds: ["ittetsu-saiki", "wen-akagi", "rito-usami", "mana-hibachi"]
+  formedDate: "2023-03-30"
+  colorHex: "#EAB308"
+  descriptionJa: "佐伯イッテツ・赤城ウェン・宇佐美リト・緋八マナによる「東の英雄」同期ユニット。"
+  descriptionEn: "Eastern heroes debut wave of Ittetsu, Wen, Rito, and Mana."
+
+- id: "dytica"
+  slug: "dytica"
+  nameJa: "Dytica"
+  nameEn: "Dytica"
+  kind: "wave"
+  branch: "JP"
+  memberIds: ["sho-hoshirube", "kagetsu-murakumo", "rou-koyanagi", "rai-inami"]
+  formedDate: "2023-04-26"
+  colorHex: "#7C3AED"
+  descriptionJa: "星導ショウ・叢雲カゲツ・小柳ロウ・伊波ライによる「西の英雄」同期ユニット。"
+  descriptionEn: "Western heroes debut wave of Sho, Kagetsu, Rou, and Rai."
+
+- id: "mechatu-a"
+  slug: "mechatu-a"
+  nameJa: "MECHATU-A"
+  nameEn: "MECHATU-A"
+  kind: "official_unit"
+  branch: "JP"
+  memberIds: ["ittetsu-saiki", "wen-akagi", "rito-usami", "mana-hibachi", "sho-hoshirube", "kagetsu-murakumo", "rou-koyanagi", "rai-inami"]
+  formedDate: "2023-04-26"
+  colorHex: "#4F46E5"
+  descriptionJa: "OriensとDyticaの8名で構成されるヒーロー同期グループ「めちゃつえー」。"
+  descriptionEn: "Eight-member hero alliance uniting Oriens and Dytica."
+
+- id: "3skm"
+  slug: "3skm"
+  nameJa: "3SKM"
+  nameEn: "3SKM"
+  kind: "wave"
+  branch: "JP"
+  memberIds: ["yusei-kitami", "kaisei", "nes-sakaki"]
+  formedDate: "2024-03-12"
+  colorHex: "#0EA5E9"
+  descriptionJa: "北見遊征・魁星・榊ネスの3名による新進気鋭の同期ユニット。"
+  descriptionEn: "2024 trio wave of Yusei Kitami, Kaisei, and Ness Sakaki."
+
+- id: "noctyx"
+  slug: "noctyx"
+  nameJa: "Noctyx"
+  nameEn: "Noctyx"
+  kind: "wave"
+  branch: "EN"
+  memberIds: ["alban-knox", "sonny-brisko", "uki-violeta"]
+  formedDate: "2022-02-22"
+  colorHex: "#A855F7"
+  descriptionJa: "NIJISANJI EN 5期生ユニット。アルバーン・サニー・浮奇らが所属。"
+  descriptionEn: "NIJISANJI EN 5th wave including Alban Knox, Sonny Brisko, and Uki Violeta."

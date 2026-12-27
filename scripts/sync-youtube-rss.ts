@@ -218,7 +218,7 @@ async function main() {
 
   const collected = Array.from(mergedMap.values())
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 500);
+    .slice(0, 800);
 
   mkdirSync(dirname(outPath), { recursive: true });
   if (collected.length > 0) {
