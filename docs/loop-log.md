@@ -282,6 +282,17 @@
   - `KnowledgeGraphCanvas.tsx` の `ex-ID` / `ex-KR` ノード支部バッジ色分け（現状同一色 `#fb7185`）または凡例整理
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類頻出タイトル追加（D1 同期後スナップショットから再集計）
 
+### Loop 40（2026-12-28）— 日次自律ループ: グラフ支部バッジ色分け（`ex-ID`/`ex-KR`）＆凡例拡充
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,033` 件・公開配信 `3,032` 件 / `8,433` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、本番 `/api/snapshot` 監査でメン限混入 `0` 件・公式アイコン `240/240` を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。`KnowledgeGraphCanvas.tsx` で `ex-ID` と `ex-KR` が同一色 `#fb7185` となり、凡例に支部バッジの説明が未表示だった
+- **UI 改善（`apps/web/src/components/KnowledgeGraphCanvas.tsx`）**:
+  - `BRANCH_BADGE_COLORS` を導入し、`EN`（`#f59e0b`）・`ex-ID`（`#fb7185`）・`ex-KR`（`#10b981`）のノード支部バッジを明確に色分け
+  - 表示中ノードに含まれる非 `JP` 支部のみを抽出する `visibleBranchBadges` を追加し、凡例に支部バッジ色見本を表示（`max-w-[calc(100%-5.5rem)]` によりモバイル幅でもズーム操作ボタンとの重なりを防止）
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 81/81 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `434.34 kB`・gzip `123.90 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐（353 箇所）の段階的簡素化
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類頻出タイトル追加（`プチプラネット`, `OUTLIER`, `Path of Exile 2`, `パラノマサイト`, `メタファー` 等）
+  - `KnowledgeGraphCanvas` や一覧ページの細部 UX 調整（例：支部バッジ色と各ページバッジ色の統一・モバイル操作性改善）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

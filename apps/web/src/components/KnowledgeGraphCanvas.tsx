@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { EdgeKind, GraphEdge, GraphNode } from "@nijina/schema";
+import type { Branch, EdgeKind, GraphEdge, GraphNode } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
 
 interface KnowledgeGraphCanvasProps {
@@ -22,6 +22,16 @@ const EDGE_COLORS: Record<EdgeKind, string> = {
   unit: "#a855f7",
   event: "#f59e0b",
   relation: "#e11d48",
+};
+
+type NonJpBranch = Exclude<Branch, "JP">;
+
+const NON_JP_BRANCH_ORDER: readonly NonJpBranch[] = ["EN", "ex-ID", "ex-KR"];
+
+const BRANCH_BADGE_COLORS: Record<NonJpBranch, string> = {
+  EN: "#f59e0b",
+  "ex-ID": "#fb7185",
+  "ex-KR": "#10b981",
 };
 
 const EDGE_VIEWPORT_MARGIN = 16;
@@ -141,6 +151,14 @@ export function KnowledgeGraphCanvas({
   }, [nodes.length, size.width, size.height]);
 
   const nodeMap = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
+
+  const visibleBranchBadges = useMemo(() => {
+    const present = new Set<Branch>();
+    for (const node of nodes) {
+      if (node.branch !== "JP") present.add(node.branch);
+    }
+    return NON_JP_BRANCH_ORDER.filter((branch) => present.has(branch));
+  }, [nodes]);
 
   const { nonEventEdges, eventOnlyEdges } = useMemo(() => {
     const nonEvent: GraphEdge[] = [];
@@ -385,9 +403,9 @@ export function KnowledgeGraphCanvas({
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Branch badge for EN / ex-ID
+      // Branch badge for EN / ex-ID / ex-KR
       if (node.branch !== "JP") {
-        ctx.fillStyle = node.branch === "EN" ? "#f59e0b" : "#fb7185";
+        ctx.fillStyle = BRANCH_BADGE_COLORS[node.branch];
         ctx.beginPath();
         ctx.arc(sx + radius * 0.75, sy - radius * 0.75, 5.5, 0, Math.PI * 2);
         ctx.fill();
@@ -583,7 +601,7 @@ export function KnowledgeGraphCanvas({
 
       {/* Legend */}
       <div
-        className={`pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-2 rounded-xl px-3 py-1.5 text-[10px] font-semibold ${
+        className={`pointer-events-none absolute bottom-3 left-3 flex max-w-[calc(100%-5.5rem)] flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl px-3 py-1.5 text-[10px] font-semibold ${
           darkTheme
             ? "bg-slate-900/80 text-slate-200 ring-1 ring-slate-700"
             : "bg-white/90 text-slate-700 ring-1 ring-slate-200"
@@ -605,6 +623,17 @@ export function KnowledgeGraphCanvas({
           <span className="h-2.5 w-2.5 rounded-full border border-dashed border-slate-400 bg-slate-500" />
           {lang === "ja" ? "卒業記録" : "Graduated"}
         </span>
+        {visibleBranchBadges.map((branch) => (
+          <span key={branch} className="inline-flex items-center gap-1">
+            <span
+              className={`h-2.5 w-2.5 rounded-full ring-1 ${
+                darkTheme ? "ring-slate-950/80" : "ring-white"
+              }`}
+              style={{ backgroundColor: BRANCH_BADGE_COLORS[branch] }}
+            />
+            {branch}
+          </span>
+        ))}
       </div>
 
       {/* Zoom Controls */}
