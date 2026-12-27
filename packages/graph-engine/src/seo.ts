@@ -147,6 +147,12 @@ export function generateSitemapXml(
     priority: "0.7",
   });
   pushEntry({
+    loc: `${base}/events`,
+    lastmod: snapshotLastmod,
+    changefreq: "weekly",
+    priority: "0.7",
+  });
+  pushEntry({
     loc: `${base}/terms`,
     lastmod: snapshotLastmod,
     changefreq: "monthly",
@@ -158,6 +164,32 @@ export function generateSitemapXml(
     changefreq: "monthly",
     priority: "0.3",
   });
+
+  // Unit detail pages (sorted by slug)
+  const sortedGroups = [...snapshot.groups].sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+  for (const group of sortedGroups) {
+    const memberDates = group.memberIds.map((id) => latestStreamByLiverId.get(id));
+    pushEntry({
+      loc: `${base}/units/${encodeURIComponent(group.slug)}`,
+      lastmod: pickLatestIsoDate(memberDates, snapshotLastmod),
+      changefreq: "weekly",
+      priority: "0.75",
+    });
+  }
+
+  // Event detail pages (sorted by slug)
+  const sortedEvents = [...snapshot.events].sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+  for (const ev of sortedEvents) {
+    const eventStreamDates = snapshot.streams
+      .filter((s) => s.eventId === ev.id)
+      .map((s) => s.publishedAt);
+    pushEntry({
+      loc: `${base}/events/${encodeURIComponent(ev.slug)}`,
+      lastmod: pickLatestIsoDate([...eventStreamDates, ev.endDate, ev.startDate], snapshotLastmod),
+      changefreq: "monthly",
+      priority: "0.7",
+    });
+  }
 
   // Liver detail pages (sorted by slug for deterministic XML diffs)
   const sortedLivers = [...snapshot.livers].sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
@@ -362,6 +394,149 @@ export function buildPageSeoMeta(
         buildBreadcrumbList([
           { name: SITE_NAME, url: `${base}/` },
           { name: "ユニット一覧", url },
+        ]),
+      ],
+    };
+  }
+
+  if (path === "/events") {
+    const title = `大型企画・イベント一覧 | ${SITE_NAME}`;
+    const description = `にじさんじ甲子園・にじさんじGTA・マリカ杯・麻雀杯など、大型箱企画・イベント（${snapshot.events.length}件）の参加ライバーと関係性を一覧表示。`;
+    const url = `${base}/events`;
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "website",
+      ogImage: defaultOgImage,
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: title,
+          url,
+          description,
+          inLanguage: "ja",
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "企画一覧", url },
+        ]),
+      ],
+    };
+  }
+
+  const unitMatch = path.match(/^\/units\/([^/]+)$/);
+  if (unitMatch) {
+    const rawSlug = safeDecodeSegment(unitMatch[1]);
+    const group = rawSlug
+      ? snapshot.groups.find((g) => g.slug === rawSlug || g.id === rawSlug)
+      : undefined;
+    if (!group) {
+      return {
+        status: 404,
+        title: `ユニットが見つかりません | ${SITE_NAME}`,
+        description: "指定されたユニットページは存在しません。",
+        canonicalUrl: `${base}${path}`,
+        ogType: "website",
+        robots: "noindex, nofollow",
+        jsonLd: [],
+      };
+    }
+
+    const url = `${base}/units/${encodeURIComponent(group.slug)}`;
+    const memberLivers = group.memberIds
+      .map((id) => snapshot.livers.find((l) => l.id === id))
+      .filter((l): l is Liver => Boolean(l));
+    const title = `${group.nameJa}（${group.nameEn}）のメンバー・コラボ関係性 | ${SITE_NAME}`;
+    const descPrefix = group.descriptionJa ? `${group.descriptionJa} ` : "";
+    const description = `${descPrefix}${memberLivers.map((l) => l.nameJa).join("・")}の${memberLivers.length}名によるユニット内コラボ履歴と関係性グラフ（非公式）。`;
+
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "article",
+      ogImage: defaultOgImage,
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: group.nameJa,
+          alternateName: group.nameEn,
+          url,
+          description,
+          ...(group.formedDate ? { foundingDate: group.formedDate } : {}),
+          member: memberLivers.map((l) => ({
+            "@type": "Person",
+            name: l.nameJa,
+            url: `${base}/livers/${encodeURIComponent(l.slug)}`,
+          })),
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "ユニット一覧", url: `${base}/units` },
+          { name: group.nameJa, url },
+        ]),
+      ],
+    };
+  }
+
+  const eventMatch = path.match(/^\/events\/([^/]+)$/);
+  if (eventMatch) {
+    const rawSlug = safeDecodeSegment(eventMatch[1]);
+    const ev = rawSlug
+      ? snapshot.events.find((e) => e.slug === rawSlug || e.id === rawSlug)
+      : undefined;
+    if (!ev) {
+      return {
+        status: 404,
+        title: `企画・イベントが見つかりません | ${SITE_NAME}`,
+        description: "指定された企画・イベントページは存在しません。",
+        canonicalUrl: `${base}${path}`,
+        ogType: "website",
+        robots: "noindex, nofollow",
+        jsonLd: [],
+      };
+    }
+
+    const url = `${base}/events/${encodeURIComponent(ev.slug)}`;
+    const title = `${ev.nameJa} の参加ライバー・関係性・関連配信 | ${SITE_NAME}`;
+    const descPrefix = ev.descriptionJa ? `${ev.descriptionJa} ` : "";
+    const description = `${descPrefix}参加ライバー${ev.participantIds.length}名の相関グラフと関連アーカイブをまとめた非公式ページ。`;
+
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "article",
+      ogImage: defaultOgImage,
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Event",
+          name: ev.nameJa,
+          alternateName: ev.nameEn,
+          startDate: ev.startDate,
+          ...(ev.endDate ? { endDate: ev.endDate } : {}),
+          url,
+          description,
+          eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+          location: {
+            "@type": "VirtualLocation",
+            url,
+          },
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "企画一覧", url: `${base}/events` },
+          { name: ev.nameJa, url },
         ]),
       ],
     };

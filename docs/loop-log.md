@@ -82,11 +82,17 @@
 - 背景に深いオブシディアンインディゴ＋デュアルオーロラ光＋上部ガラスリフレクションを採用
 - N 字を3セグメント連続調和グラデーション（Cyan→Indigo / Indigo→Orchid→Rose / Rose→Amber→Emerald）化し、斜めブリッジに立体ドロップシャドウを付与
 - ノードの太い黒枠を廃し、ラジアルグラデーション＆微細ハイライトの発光オーブへ刷新（16px〜512px、ライト/ダーク両背景のコンタクトシートで視認性確認済み）
-- `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `og-image.png` を再生成
+- `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `og-image.png` を再生成し、ユーザー要望により星装飾を削除（`f776964`）
+
+### Loop 13（2026-12-27）— ユニット詳細（`/units/:slug`）・企画一覧/詳細（`/events`, `/events/:slug`）新設
+- `data/events/events.yaml` を拡充（既存3企画へ新規ライバー反映＋「にじさんじマリカ杯2026」「にじさんじ麻雀杯2026」追加で計 **5企画**）
+- `UnitDetailPage.tsx`・`EventsPage.tsx`・`EventDetailPage.tsx` を新設し、相関サブグラフ・メンバー/参加者一覧・ペアショートカット・配信タブ切替を実装
+- `UnitsPage.tsx`（種別/支部フィルタ＋詳細カード導線）・`LiverDetailPage.tsx`（ユニット/企画バッジのクリック遷移）・`Header.tsx`（5項目化: ホーム/グラフ/予定/ユニット/企画）を更新
+- `worker/index.ts`（`/api/units`, `/api/units/:slug`, `/api/events`, `/api/events/:slug`）・`wrangler.jsonc`・`seo.ts`（`Organization`/`Event` JSON-LD & `sitemap.xml` 登録 & Soft 404 防止）・単体/スモークテストを拡充
 
 ---
 
-## 次回改善候補キュー（Loop 13 以降）
+## 次回改善候補キュー（Loop 14 以降）
 
 - [x] **UI小改善**: ヘッダー検索欄プレースホルダーを「検索...」等に短縮し、狭い画面での見切れを解消
 - [x] **UI小改善**: ライバー詳細ページ（`LiverDetailPage.tsx`）の「マイ推しに登録」「この人の情報を提供」ボタンに `whitespace-nowrap` を付与

@@ -35,6 +35,9 @@ describe("seo & sitemap engine", () => {
     expect(locs).toContain("https://nijina.link/graph");
     expect(locs).toContain("https://nijina.link/schedule");
     expect(locs).toContain("https://nijina.link/units");
+    expect(locs).toContain("https://nijina.link/events");
+    expect(locs).toContain("https://nijina.link/units/rof-mao");
+    expect(locs).toContain("https://nijina.link/events/nijisanji-koshien-2026");
     expect(locs).toContain("https://nijina.link/terms");
     expect(locs).toContain("https://nijina.link/privacy");
     for (const liver of snapshot.livers) {
@@ -110,6 +113,24 @@ describe("seo & sitemap engine", () => {
     expect(privacy.title).toContain("プライバシーポリシー");
     expect(privacy.canonicalUrl).toBe("https://nijina.link/privacy");
     expect(privacy.jsonLd.some((x) => x["@type"] === "WebPage")).toBe(true);
+
+    const events = buildPageSeoMeta(snapshot, "/events");
+    expect(events.status).toBe(200);
+    expect(events.title).toContain("大型企画");
+    expect(events.canonicalUrl).toBe("https://nijina.link/events");
+    expect(events.jsonLd.some((x) => x["@type"] === "CollectionPage")).toBe(true);
+
+    const unit = buildPageSeoMeta(snapshot, "/units/rof-mao");
+    expect(unit.status).toBe(200);
+    expect(unit.title).toContain("ROF-MAO");
+    expect(unit.canonicalUrl).toBe("https://nijina.link/units/rof-mao");
+    expect(unit.jsonLd.some((x) => x["@type"] === "Organization")).toBe(true);
+
+    const ev = buildPageSeoMeta(snapshot, "/events/nijisanji-koshien-2026");
+    expect(ev.status).toBe(200);
+    expect(ev.title).toContain("にじさんじ甲子園2026");
+    expect(ev.canonicalUrl).toBe("https://nijina.link/events/nijisanji-koshien-2026");
+    expect(ev.jsonLd.some((x) => x["@type"] === "Event")).toBe(true);
   });
 
   it("returns 404 and noindex for nonexistent liver, pair, or unknown path", () => {
@@ -124,6 +145,14 @@ describe("seo & sitemap engine", () => {
     const unknown = buildPageSeoMeta(snapshot, "/unknown/path");
     expect(unknown.status).toBe(404);
     expect(unknown.robots).toBe("noindex, nofollow");
+
+    const badUnit = buildPageSeoMeta(snapshot, "/units/non-existent-seo-check");
+    expect(badUnit.status).toBe(404);
+    expect(badUnit.robots).toBe("noindex, nofollow");
+
+    const badEvent = buildPageSeoMeta(snapshot, "/events/non-existent-seo-check");
+    expect(badEvent.status).toBe(404);
+    expect(badEvent.robots).toBe("noindex, nofollow");
   });
 
   it("injects escaped SEO tags and JSON-LD without duplicating title or description", () => {

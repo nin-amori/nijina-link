@@ -123,21 +123,23 @@ export function LiverDetailPage({
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {groups.map((g) => (
-                  <span
+                  <button
                     key={g.id}
-                    className="rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
+                    onClick={() => onNavigate(`/units/${g.slug}`)}
+                    className="rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white transition hover:opacity-85"
                     style={{ backgroundColor: g.colorHex }}
                   >
                     {lang === "ja" ? g.nameJa : g.nameEn}
-                  </span>
+                  </button>
                 ))}
                 {events.map((ev) => (
-                  <span
+                  <button
                     key={ev.id}
-                    className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800"
+                    onClick={() => onNavigate(`/events/${ev.slug}`)}
+                    className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 transition hover:bg-amber-100"
                   >
                     🏆 {lang === "ja" ? ev.nameJa : ev.nameEn}
-                  </span>
+                  </button>
                 ))}
               </div>
             </div>

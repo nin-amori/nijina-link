@@ -77,6 +77,58 @@ async function run() {
       }
     });
 
+    await assertOk("/api/units/rof-mao", (body) => {
+      const data = JSON.parse(body);
+      if (data.group?.slug !== "rof-mao" || !Array.isArray(data.members)) {
+        throw new Error("Unexpected /api/units/rof-mao payload");
+      }
+    });
+
+    await assertOk("/api/events/nijisanji-koshien-2026", (body) => {
+      const data = JSON.parse(body);
+      if (data.event?.slug !== "nijisanji-koshien-2026" || !Array.isArray(data.participants)) {
+        throw new Error("Unexpected /api/events/nijisanji-koshien-2026 payload");
+      }
+    });
+
+    await assertOk("/units/rof-mao", (html) => {
+      if (
+        !html.includes("ROF-MAO") ||
+        !html.includes("https://nijina.link/units/rof-mao") ||
+        !html.includes("application/ld+json")
+      ) {
+        throw new Error("Unit detail page missing expected SEO metadata or JSON-LD");
+      }
+    });
+
+    await assertOk("/events", (html) => {
+      if (!html.includes("企画") || !html.includes("https://nijina.link/events")) {
+        throw new Error("Events page missing expected title or canonical URL");
+      }
+    });
+
+    await assertOk("/events/nijisanji-koshien-2026", (html) => {
+      if (
+        !html.includes("にじさんじ甲子園2026") ||
+        !html.includes("https://nijina.link/events/nijisanji-koshien-2026") ||
+        !html.includes("application/ld+json")
+      ) {
+        throw new Error("Event detail page missing expected SEO metadata or JSON-LD");
+      }
+    });
+
+    for (const missingPath of [
+      "/units/non-existent-seo-check",
+      "/events/non-existent-seo-check",
+    ]) {
+      const res404 = await fetch(`${baseUrl}${missingPath}`);
+      const html404 = await res404.text();
+      if (res404.status !== 404 || !html404.includes("noindex")) {
+        throw new Error(`Expected HTTP 404 + noindex for ${missingPath}, got status=${res404.status}`);
+      }
+      console.log(`PASS GET ${missingPath} (404 + noindex)`);
+    }
+
     // Soft 404 prevention: unknown liver must return real HTTP 404 + noindex
     const badLiverRes = await fetch(`${baseUrl}/livers/non-existent-seo-check`);
     const badLiverHtml = await badLiverRes.text();

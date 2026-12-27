@@ -12,6 +12,9 @@ import { LiverDetailPage } from "./pages/LiverDetailPage";
 import { PairDetailPage } from "./pages/PairDetailPage";
 import { SchedulePage } from "./pages/SchedulePage";
 import { UnitsPage } from "./pages/UnitsPage";
+import { UnitDetailPage } from "./pages/UnitDetailPage";
+import { EventsPage } from "./pages/EventsPage";
+import { EventDetailPage } from "./pages/EventDetailPage";
 import { TermsPage } from "./pages/TermsPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 
@@ -132,6 +135,33 @@ export function App() {
     }
     if (path === "/units") {
       return <UnitsPage snapshot={snapshot} lang={lang} onNavigate={navigate} />;
+    }
+    const unitMatch = path.match(/^\/units\/([^/]+)$/);
+    if (unitMatch) {
+      return (
+        <UnitDetailPage
+          snapshot={snapshot}
+          slug={decodeURIComponent(unitMatch[1])}
+          lang={lang}
+          onNavigate={navigate}
+          onOpenSubmit={openSubmit}
+        />
+      );
+    }
+    if (path === "/events") {
+      return <EventsPage snapshot={snapshot} lang={lang} onNavigate={navigate} />;
+    }
+    const eventMatch = path.match(/^\/events\/([^/]+)$/);
+    if (eventMatch) {
+      return (
+        <EventDetailPage
+          snapshot={snapshot}
+          slug={decodeURIComponent(eventMatch[1])}
+          lang={lang}
+          onNavigate={navigate}
+          onOpenSubmit={openSubmit}
+        />
+      );
     }
     if (path === "/terms") {
       return <TermsPage lang={lang} onNavigate={navigate} />;

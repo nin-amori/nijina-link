@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Calendar, Globe, Heart, Home, Network, Plus, Search, Users } from "lucide-react";
+import { Calendar, Globe, Heart, Home, Network, Plus, Search, Trophy, Users } from "lucide-react";
 import type { Liver } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
@@ -53,9 +53,10 @@ export function Header({
 
   const navItems = [
     { path: "/", labelJa: "ホーム", labelEn: "Home", icon: Home },
-    { path: "/graph", labelJa: "関係性グラフ", labelEn: "Graph", icon: Network },
-    { path: "/schedule", labelJa: "予定・記念日", labelEn: "Schedule", icon: Calendar },
-    { path: "/units", labelJa: "ユニット・企画", labelEn: "Units", icon: Users },
+    { path: "/graph", labelJa: "グラフ", labelEn: "Graph", icon: Network },
+    { path: "/schedule", labelJa: "予定", labelEn: "Schedule", icon: Calendar },
+    { path: "/units", labelJa: "ユニット", labelEn: "Units", icon: Users },
+    { path: "/events", labelJa: "企画", labelEn: "Events", icon: Trophy },
   ];
 
   return (

@@ -4,7 +4,7 @@
   nameEn: "Nijisanji Koshien 2026"
   startDate: "2026-08-10"
   endDate: "2026-08-12"
-  participantIds: ["kenmochi-toya", "kuzuha", "kanae", "hayato-kagami", "kizuku-yashiro", "lize-helesta", "sara-hoshikawa", "elira-pendora", "saku-sasaki", "yuika-shiina", "ibrahim", "fuyuki-hakase", "rena-yorumi"]
+  participantIds: ["kenmochi-toya", "kuzuha", "kanae", "hayato-kagami", "kizuku-yashiro", "lize-helesta", "sara-hoshikawa", "elira-pendora", "saku-sasaki", "yuika-shiina", "ibrahim", "fuyuki-hakase", "rena-yorumi", "leos-vincent", "akina-saegusa", "dola", "ittetsu-saiki", "sho-hoshirube"]
   colorHex: "#F97316"
   descriptionJa: "毎年夏を熱狂させるパワプロ大型箱企画。監督と選手たちによるドラマが多数生まれる。"
   descriptionEn: "Annual flagship summer baseball tournament connecting livers across waves and branches."
@@ -15,7 +15,7 @@
   nameEn: "NijiGTA 2026"
   startDate: "2026-06-15"
   endDate: "2026-06-24"
-  participantIds: ["kanae", "kuzuha", "sara-hoshikawa", "minato-fuwa", "shu-yamino", "luca-kaneshiro", "hana-macchia", "petra-gurin", "lauren-iroas", "ibrahim", "kanato-fura", "hibari-watarai", "vox-akuma", "finana-ryugu"]
+  participantIds: ["kanae", "kuzuha", "sara-hoshikawa", "minato-fuwa", "shu-yamino", "luca-kaneshiro", "hana-macchia", "petra-gurin", "lauren-iroas", "ibrahim", "kanato-fura", "hibari-watarai", "vox-akuma", "finana-ryugu", "oliver-evans", "lain-paterson", "alban-knox", "sonny-brisko", "kagetsu-murakumo", "rou-koyanagi"]
   colorHex: "#06B6D4"
   descriptionJa: "JP・EN・元IDが同じ街に集結し、無数の初コラボや名場面を生み出した大型サーバー企画。"
   descriptionEn: "Massive cross-branch server event sparking dozens of first-time JP×EN collaborations."
@@ -26,7 +26,29 @@
   nameEn: "NIJISANJI Music Relay"
   startDate: "2026-12-20"
   endDate: "2026-12-27"
-  participantIds: ["kaede-higuchi", "toko-inui", "haru-kaida", "mito-tsukino", "elira-pendora", "petra-gurin", "salome-hyakumantenbara"]
+  participantIds: ["kaede-higuchi", "toko-inui", "haru-kaida", "mito-tsukino", "elira-pendora", "petra-gurin", "salome-hyakumantenbara", "akina-saegusa", "hibari-watarai", "mana-hibachi", "uki-violeta", "nes-sakaki"]
   colorHex: "#EC4899"
   descriptionJa: "年末を彩る楽曲・歌枠リレー企画。JP/ENの歌声がリレー形式で繋がる。"
   descriptionEn: "Year-end vocal relay connecting JP and EN singers."
+
+- id: "nijisanji-mario-kart-2026"
+  slug: "nijisanji-mario-kart-2026"
+  nameJa: "にじさんじマリカ杯2026"
+  nameEn: "Nijisanji Mario Kart Cup 2026"
+  startDate: "2026-05-03"
+  endDate: "2026-05-05"
+  participantIds: ["kenmochi-toya", "kuzuha", "saku-sasaki", "yuika-shiina", "minato-fuwa", "haru-kaida", "ange-katrina", "lize-helesta", "fuyuki-hakase", "rena-yorumi", "gaku-fushimi", "wen-akagi", "rito-usami", "rai-inami", "yusei-kitami", "kaisei", "shu-yamino", "luca-kaneshiro"]
+  colorHex: "#EF4444"
+  descriptionJa: "剣持刀也らの主催で盛り上がる年末・春の定番レース大会。世代や支部を越えた名勝負が集結。"
+  descriptionEn: "High-speed flagship racing tournament uniting JP and EN contenders across generations."
+
+- id: "nijisanji-mahjong-2026"
+  slug: "nijisanji-mahjong-2026"
+  nameJa: "にじさんじ麻雀杯2026"
+  nameEn: "Nijisanji Mahjong Cup 2026"
+  startDate: "2026-01-11"
+  endDate: "2026-01-12"
+  participantIds: ["mito-tsukino", "rin-shizuka", "kizuku-yashiro", "hayato-kagami", "toko-inui", "kanae", "dola", "himawari-honma", "akira-shikinagi", "seraph-dazzlegarden", "tojiro-genzuki", "kei-nagao", "oliver-evans", "elira-pendora", "alban-knox"]
+  colorHex: "#10B981"
+  descriptionJa: "新春を彩る大型雀魂トーナメント。初対面同士の卓から熱戦と交流が生まれる恒例企画。"
+  descriptionEn: "New Year Mahjong Soul championship sparking unexpected cross-branch tables and stories."

@@ -264,6 +264,80 @@ app.get("/api/livers/:slug", async (c) => {
   });
 });
 
+app.get("/api/units", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  return c.json({
+    version: snapshot.version,
+    groups: snapshot.groups,
+  });
+});
+
+app.get("/api/units/:slug", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  const slug = c.req.param("slug");
+  const group = snapshot.groups.find((g) => g.slug === slug || g.id === slug);
+  if (!group) {
+    return c.json({ error: "Unit not found" }, 404);
+  }
+  const memberSet = new Set(group.memberIds);
+  const members = group.memberIds
+    .map((id) => snapshot.livers.find((l) => l.id === id))
+    .filter(Boolean);
+  const edges = snapshot.edges.filter(
+    (e) => memberSet.has(e.source) && memberSet.has(e.target)
+  );
+  const memberStreams = snapshot.streams
+    .filter((s) => s.participantIds.some((id) => memberSet.has(id)))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const unitCollabStreams = memberStreams.filter(
+    (s) => s.participantIds.filter((id) => memberSet.has(id)).length >= 2
+  );
+  return c.json({
+    group,
+    members,
+    edges,
+    unitCollabStreams,
+    memberStreams,
+  });
+});
+
+app.get("/api/events", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  return c.json({
+    version: snapshot.version,
+    events: snapshot.events,
+  });
+});
+
+app.get("/api/events/:slug", async (c) => {
+  const snapshot = await loadSnapshot(c.env);
+  const slug = c.req.param("slug");
+  const event = snapshot.events.find((e) => e.slug === slug || e.id === slug);
+  if (!event) {
+    return c.json({ error: "Event not found" }, 404);
+  }
+  const participantSet = new Set(event.participantIds);
+  const participants = event.participantIds
+    .map((id) => snapshot.livers.find((l) => l.id === id))
+    .filter(Boolean);
+  const edges = snapshot.edges.filter(
+    (e) => participantSet.has(e.source) && participantSet.has(e.target)
+  );
+  const taggedStreams = snapshot.streams
+    .filter((s) => s.eventId === event.id)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const participantCollabStreams = snapshot.streams
+    .filter((s) => s.participantIds.filter((id) => participantSet.has(id)).length >= 2)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  return c.json({
+    event,
+    participants,
+    edges,
+    taggedStreams,
+    participantCollabStreams,
+  });
+});
+
 app.get("/api/pairs/:a/:b", async (c) => {
   const snapshot = await loadSnapshot(c.env);
   const summary = getPairSummary(snapshot, c.req.param("a"), c.req.param("b"));
