@@ -170,6 +170,27 @@ async function run() {
       }
     });
 
+    const snapRes = await fetch(`${baseUrl}/api/snapshot`);
+    const snapText = await snapRes.text();
+    const snapEtag = snapRes.headers.get("etag");
+    if (!snapRes.ok) {
+      throw new Error(`GET /api/snapshot failed with ${snapRes.status}: ${snapText.slice(0, 200)}`);
+    }
+    if (!snapEtag) {
+      throw new Error("GET /api/snapshot missing ETag header");
+    }
+    const snapData = JSON.parse(snapText) as { stats?: { totalLivers?: number } };
+    if (!snapData.stats?.totalLivers || snapData.stats.totalLivers < 20) {
+      throw new Error(`Unexpected /api/snapshot payload stats: ${JSON.stringify(snapData.stats)}`);
+    }
+    const snap304Res = await fetch(`${baseUrl}/api/snapshot`, {
+      headers: { "If-None-Match": snapEtag },
+    });
+    if (snap304Res.status !== 304) {
+      throw new Error(`Expected 304 Not Modified for /api/snapshot with If-None-Match, got ${snap304Res.status}`);
+    }
+    console.log("PASS GET /api/snapshot (200 + ETag + 304)");
+
     // Soft 404 prevention: unknown liver must return real HTTP 404 + noindex
     const badLiverRes = await fetch(`${baseUrl}/livers/non-existent-seo-check`);
     const badLiverHtml = await badLiverRes.text();

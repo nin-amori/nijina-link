@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, Film, Flame, Heart, Network, Radio, Sparkles } from "lucide-react";
+import { ArrowRight, Cake, Compass, Film, Flame, Heart, Network, Radio, Sparkles } from "lucide-react";
 import type { GraphEdge, GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { useState } from "react";
@@ -14,6 +14,57 @@ interface HomePageProps {
   oshiIds: string[];
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
+}
+
+const MS_PER_DAY = 86_400_000;
+const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
+
+function isLeapYear(year: number): boolean {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+function isValidMonthDay(month: number, day: number): boolean {
+  if (!Number.isInteger(month) || !Number.isInteger(day) || month < 1 || month > 12 || day < 1) {
+    return false;
+  }
+  return day <= DAYS_IN_MONTH[month - 1];
+}
+
+function resolveBirthdayUtc(year: number, month: number, day: number): number {
+  const resolvedDay = month === 2 && day === 29 && !isLeapYear(year) ? 28 : day;
+  return Date.UTC(year, month - 1, resolvedDay);
+}
+
+function getDaysUntilBirthday(referenceDate: string, birthday: string): number | null {
+  const refMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(referenceDate);
+  const bdayMatch = /^(\d{2})-(\d{2})$/.exec(birthday);
+  if (!refMatch || !bdayMatch) return null;
+
+  const refYear = Number(refMatch[1]);
+  const refMonth = Number(refMatch[2]);
+  const refDay = Number(refMatch[3]);
+  const bMonth = Number(bdayMatch[1]);
+  const bDay = Number(bdayMatch[2]);
+
+  if (!isValidMonthDay(refMonth, refDay) || !isValidMonthDay(bMonth, bDay)) return null;
+
+  const refUtc = Date.UTC(refYear, refMonth - 1, refDay);
+  const refCheck = new Date(refUtc);
+  if (
+    refCheck.getUTCFullYear() !== refYear ||
+    refCheck.getUTCMonth() !== refMonth - 1 ||
+    refCheck.getUTCDate() !== refDay
+  ) {
+    return null;
+  }
+
+  let targetUtc = resolveBirthdayUtc(refYear, bMonth, bDay);
+  if (targetUtc < refUtc) {
+    targetUtc = resolveBirthdayUtc(refYear + 1, bMonth, bDay);
+  }
+  const diffDays = Math.round((targetUtc - refUtc) / MS_PER_DAY);
+  if (!Number.isFinite(diffDays) || diffDays < 0 || diffDays > 30) return null;
+  return diffDays;
 }
 
 export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: HomePageProps) {
@@ -68,6 +119,21 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
     .slice()
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, 6);
+
+  // Active liver birthdays within the next 30 days relative to snapshot.referenceDate
+  const upcomingBirthdays = snapshot.livers
+    .filter((liver) => liver.status === "active")
+    .map((liver) => ({
+      liver,
+      daysUntil: getDaysUntilBirthday(snapshot.referenceDate, liver.birthday),
+    }))
+    .filter((entry): entry is { liver: Liver; daysUntil: number } => entry.daysUntil !== null)
+    .sort(
+      (a, b) =>
+        a.daysUntil - b.daysUntil ||
+        displayName(a.liver, lang).localeCompare(displayName(b.liver, lang), lang)
+    )
+    .slice(0, 8);
 
   return (
     <div className="space-y-10">
@@ -231,6 +297,92 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             {lang === "ja"
               ? "現在のマイ推し圏内に該当する予定はありません。ライバー詳細画面からマイ推しを追加できます。"
               : "No streams match your current oshi circle."}
+          </div>
+        )}
+      </section>
+
+      {/* Upcoming Birthdays (Next 30 Days, Active Livers) */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <Cake className="h-5 w-5 shrink-0 text-pink-500" />
+            <h2 className="text-xl font-extrabold text-slate-900">
+              {lang === "ja"
+                ? "直近30日の誕生日カレンダー（現役ライバー）"
+                : "Upcoming Birthdays (Next 30 Days)"}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate("/schedule")}
+            className="shrink-0 text-xs font-bold text-indigo-600 hover:underline"
+          >
+            {lang === "ja" ? "誕生日一覧を見る →" : "All birthdays →"}
+          </button>
+        </div>
+
+        {upcomingBirthdays.length > 0 ? (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {upcomingBirthdays.map(({ liver, daysUntil }) => {
+              const isToday = daysUntil === 0;
+              return (
+                <button
+                  key={liver.id}
+                  type="button"
+                  onClick={() => onNavigate(`/livers/${liver.slug}`)}
+                  className={`flex min-w-0 items-center gap-3 rounded-2xl border p-3 text-left shadow-sm transition hover:shadow-md ${
+                    isToday
+                      ? "border-pink-300 bg-gradient-to-br from-pink-50 via-white to-amber-50 hover:border-pink-400"
+                      : "border-slate-200 bg-white hover:border-indigo-200"
+                  }`}
+                >
+                  <LiverAvatar
+                    name={displayName(liver, lang)}
+                    avatarUrl={liver.avatarUrl}
+                    colorHex={liver.colorHex}
+                    oshiMark={liver.oshiMark}
+                    size="md"
+                    graduated={false}
+                  />
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <span className="truncate text-sm font-extrabold text-slate-900">
+                        {displayName(liver, lang)}
+                      </span>
+                      <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-600">
+                        {liver.branch}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="shrink-0 text-[11px] font-bold text-slate-500">
+                        {liver.birthday.replace("-", "/")}
+                      </span>
+                      <span
+                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                          isToday
+                            ? "bg-pink-600 text-white"
+                            : "bg-indigo-50 text-indigo-700"
+                        }`}
+                      >
+                        {isToday
+                          ? lang === "ja"
+                            ? "🎂 今日が誕生日！"
+                            : "🎂 Birthday Today!"
+                          : lang === "ja"
+                            ? `あと ${daysUntil} 日`
+                            : `In ${daysUntil}d`}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-slate-200 bg-white px-4 py-6 text-center text-xs font-medium text-slate-500">
+            {lang === "ja"
+              ? "直近30日以内に誕生日を迎える現役ライバーの登録はありません。"
+              : "No active livers have birthdays in the next 30 days."}
           </div>
         )}
       </section>

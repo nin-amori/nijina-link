@@ -129,6 +129,46 @@ async function loadSnapshot(env: Env, requestUrl: string): Promise<GraphSnapshot
   }
 }
 
+const SNAPSHOT_CACHE_CONTROL = "public, max-age=120, stale-while-revalidate=300";
+
+function stripWeakPrefix(tag: string): string {
+  const trimmed = tag.trim();
+  return trimmed.startsWith("W/") ? trimmed.slice(2) : trimmed;
+}
+
+function matchesIfNoneMatch(ifNoneMatch: string | undefined, etag: string): boolean {
+  if (!ifNoneMatch) return false;
+  const trimmed = ifNoneMatch.trim();
+  if (!trimmed) return false;
+  if (trimmed === "*") return true;
+
+  const targetOpaque = stripWeakPrefix(etag);
+  const candidates = trimmed.match(/(?:W\/)?"[^"]*"|\*/g);
+  if (!candidates) return false;
+
+  return candidates.some(
+    (candidate) => candidate === "*" || stripWeakPrefix(candidate) === targetOpaque
+  );
+}
+
+app.get("/api/snapshot", async (c) => {
+  const snapshot = await loadSnapshot(c.env, c.req.url);
+  const etag = `W/"${snapshot.version}-${snapshot.generatedAt}-${snapshot.stats.totalStreams}"`;
+
+  if (matchesIfNoneMatch(c.req.header("If-None-Match"), etag)) {
+    return c.body(null, 304, {
+      ETag: etag,
+      "Cache-Control": SNAPSHOT_CACHE_CONTROL,
+    });
+  }
+
+  return c.body(JSON.stringify(snapshot), 200, {
+    "Content-Type": "application/json; charset=utf-8",
+    ETag: etag,
+    "Cache-Control": SNAPSHOT_CACHE_CONTROL,
+  });
+});
+
 app.get("/api/health", async (c) => {
   const snapshot = await loadSnapshot(c.env, c.req.url);
   let liveTelemetry:

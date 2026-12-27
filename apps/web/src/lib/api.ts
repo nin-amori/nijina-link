@@ -14,9 +14,20 @@ export function displayName(liver: { nameJa: string; nameEn: string }, lang: Lan
 }
 
 export async function fetchSnapshot(): Promise<GraphSnapshot> {
-  const res = await fetch("/data/snapshot.json");
-  if (!res.ok) throw new Error(`Failed to fetch snapshot: ${res.status}`);
-  return (await res.json()) as GraphSnapshot;
+  try {
+    const res = await fetch("/api/snapshot");
+    if (res.ok) {
+      return (await res.json()) as GraphSnapshot;
+    }
+  } catch {
+    // Fall back to static snapshot asset when /api/snapshot is unavailable or invalid
+  }
+
+  const fallbackRes = await fetch("/data/snapshot.json");
+  if (!fallbackRes.ok) {
+    throw new Error(`Failed to fetch snapshot: ${fallbackRes.status}`);
+  }
+  return (await fallbackRes.json()) as GraphSnapshot;
 }
 
 export interface SubmissionApiResponse {

@@ -169,6 +169,12 @@
 - **Track B（Worker バンドル 84% 軽量化）**: `apps/web/worker/index.ts` から静的 `snapshot.json` import を除去し、KVポインタ連動インメモリキャッシュ＋R2＋`ASSETS`（30秒TTL）フォールバックへ刷新。Worker SSR バンドルが `9,089.00 kB → 1,462.36 kB`（**-83.9%**）／gzip `882.51 kB → 206.30 kB`（**-76.6%**）へ大幅削減
 - **Track C（高密度グラフ最適化）**: `GraphPage.tsx`（「大型企画のみの線を省略」トグル・省略件数表示）および `KnowledgeGraphCanvas.tsx`（画面外バウンディングボックスカリング・1,200本超の受動純イベント線抑制・ヒットテスト高速化）を実装し、5,205エッジ環境での滑らかな操作性を確保
 
+### Loop 28（2026-12-27）— 並列実行: ライブ `/api/snapshot` R2配信・220ライバー到達・直近30日誕生日＆グラフ直行導線
+- **Track A（ライブ `/api/snapshot` R2 配信＋ETag/304）**: `apps/web/worker/index.ts` に `GET /api/snapshot`（`loadSnapshot` 連動・弱 `ETag` `W/"${version}-${generatedAt}-${totalStreams}"`・`Cache-Control: public, max-age=120, stale-while-revalidate=300`・RFC 9110 弱比較による `If-None-Match` → `304 Not Modified`）を追加。`apps/web/src/lib/api.ts` の `fetchSnapshot()` を `/api/snapshot` 優先＋`/data/snapshot.json` フォールバックへ更新。`scripts/smoke-test.ts` に `/api/snapshot` 200/ETag/304 検証を追加
+- **Track B（データ拡充 200 → 220 名到達 / 現役非双子全件網羅＋卒業アーカイブ20名）**: `nijisanji.jp/talents` ＆ YouTube `/about` ＆ RSS `<author>` 一致＆HTTP 200 実測検証済みの新規 **20 名**（残りの現役非双子全 **7 名**: 夢月ロア・物述有栖・雨森小夜・ギルザレンⅢ世・語部紡・飛鳥ひな・ソ・ナギ ＋ 卒業アーカイブ **13 名**: 鈴谷アキ・鈴鹿詩子・相羽ういは・グウェル・オス・ガール・安土桃・出雲霞・朝日南アカネ・シン・ユヤ・ミスタ・リアス・狐坂ニナ・ファルガー・オーヴィド・金子鏡・虎姫コトカ）を追加し **現役 200 名＋卒業 20 名＝計 220 名** を達成。新規 **4 グループ**（`seeds-1st`, `seeds-2nd`, `blues`, `yoru-okoku` → 計 **58**）、既存 10 グループ更新、キュレーション修飾 **15 件**（計 **158**）。現役 **200/200 RSS 成功・0 失敗**、公式アイコン **219/220**、配信上限を `2200 → 2400` に拡張
+- **Track C（直近30日誕生日カレンダー＆詳細→グラフ直行）**: `HomePage.tsx`（Hero 無変更）の LIVE 予定直下に「直近30日の誕生日カレンダー（現役ライバー）」（`snapshot.referenceDate` 基準・年跨ぎ/閏年安全処理・最大8枚・`/schedule` 導線）を追加。`UnitDetailPage.tsx` / `EventDetailPage.tsx` に `<ShareButtons />` 横の「相関グラフで開く」ボタン（`nijina_graph_preset` 経由）を追加
+- **ローカル検証**: `vitest` **6/6 files 37/37 PASS**、全パッケージ・スクリプト `typecheck` PASS、Worker SSR `1,463.55 kB`・クライアントエントリ `423.02 kB`（gzip `121.43 kB`・500kB超警告 0件）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

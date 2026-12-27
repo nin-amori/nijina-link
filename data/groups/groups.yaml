@@ -11,10 +11,11 @@
     - eru
     - hajime-shibuya
     - moira
+    - aki-suzuya
   formedDate: 2018-02-08
   colorHex: "#D93848"
-  descriptionJa: 2018年2月にデビューしたにじさんじの原点となる1期生（現役6名）。
-  descriptionEn: The original 2018 1st debut wave that launched Nijisanji (6 active members).
+  descriptionJa: 2018年2月にデビューしたにじさんじの原点となる1期生（現役6名・卒業アーカイブ1名）。
+  descriptionEn: The original 2018 1st debut wave that launched Nijisanji (6 active, 1 graduated archive).
 - id: jk-gumi
   slug: jk-gumi
   nameJa: JK組
@@ -139,6 +140,7 @@
     - luca-kaneshiro
     - vox-akuma
     - ike-eveland
+    - mysta-rias
   formedDate: 2021-12-20
   colorHex: "#F59E0B"
   descriptionJa: NIJISANJI EN 4期生ユニット。世界規模でJP・ENの架け橋に。
@@ -300,6 +302,7 @@
     - alban-knox
     - sonny-brisko
     - uki-violeta
+    - fulgur-ovid
   formedDate: 2022-02-22
   colorHex: "#A855F7"
   descriptionJa: NIJISANJI EN 5期生ユニット。アルバーン・サニー・浮奇らが所属。
@@ -348,6 +351,7 @@
     - enna-alouette
     - millie-parfait
     - reimu-endou
+    - nina-kosaka
   formedDate: 2021-10-09
   colorHex: "#858ED1"
   descriptionJa: NIJISANJI EN 3期生ユニット。エナー・アールウェット、ミリー・パフェ、遠藤霊夢（卒業）らが所属。
@@ -392,11 +396,11 @@
   memberIds:
     - toko-inui
     - chima-machita
+    - akane-asahina
   formedDate: 2022-06-23
   colorHex: "#80C8EF"
-  descriptionJa: 戌亥とこと町田ちまによる実力派ボーカルユニット。2022年6月結成、2026年6月8日活動終了（両名は個人として継続活動）。
-  descriptionEn: Vocal duo of Toko Inui and Chima Machita active from June 2022
-    until June 2026.
+  descriptionJa: 戌亥とこ・町田ちま（初期メンバーに朝日南アカネ）による実力派ボーカルユニット。2022年6月結成、2026年6月8日活動終了（両名は個人として継続活動）。
+  descriptionEn: Vocal unit of Toko Inui, Chima Machita, and founding member Akane Asahina (active June 2022 until June 2026).
 - id: iluna
   slug: iluna
   nameJa: ILUNA
@@ -408,6 +412,7 @@
     - scarle-yonaguni
     - aia-amare
     - ren-zotto
+    - kyo-kaneko
   formedDate: 2022-07-25
   colorHex: "#E55A9B"
   descriptionJa: NIJISANJI EN 6期生ユニット。マリア・スカーレ・アイア・レンらが所属。
@@ -422,6 +427,7 @@
     - meloco-kyoran
     - doppio-dropscythe
     - ver-vermillion
+    - kotoka-torahime
   formedDate: 2022-12-10
   colorHex: "#A09BD8"
   descriptionJa: NIJISANJI EN 7期生ユニット。狂蘭 メロコ、ドッピオ ドロップサイト、ヴェール ヴァーミリオンらが所属。
@@ -568,10 +574,11 @@
     - chigusa-nishizono
     - hisui-kitakoji
     - kohaku-todo
+    - akane-asahina
   formedDate: 2020-08-06
   colorHex: "#3A8FB7"
-  descriptionJa: 2020年8月デビューの世怜音女学院同期メンバー（現役4名）。通称セレじょ。
-  descriptionEn: August 2020 debut wave featuring the four active members of Selejo.
+  descriptionJa: 2020年8月デビューの世怜音女学院同期メンバー（現役4名・卒業アーカイブ1名）。通称セレじょ。
+  descriptionEn: August 2020 debut wave of Selejo (4 active members and 1 graduated archive member).
 - id: nanajigen-seitokai
   slug: nanajigen-seitokai
   nameJa: 七次元生徒会！
@@ -618,6 +625,9 @@
     - mugi-ienaga
     - ichigo-ushimi
     - tamaki-fumino
+    - alice-mononobe
+    - gilzaren-iii
+    - utako-suzuka
   formedDate: 2018-03-15
   colorHex: "#8B5CF6"
   descriptionJa: 2018年3月にデビューしたにじさんじ2期生の同期メンバー。箱の初期文化を築いた個性派ぞろい。
@@ -782,10 +792,11 @@
   memberIds:
     - suha-min
     - gaon
+    - shin-yuya
   formedDate: 2020-01-25
   colorHex: "#5AC8FF"
-  descriptionJa: 2020年1月デビューの元NIJISANJI KR 1期生（現役2名：ミン・スゥーハ、ガオン）。
-  descriptionEn: "Two active members of former NIJISANJI KR 1st wave: Min Suha and Gaon."
+  descriptionJa: 2020年1月デビューの元NIJISANJI KR 1期生（現役2名：ミン・スゥーハ、ガオン／卒業アーカイブ1名：シン・ユヤ）。
+  descriptionEn: "Former NIJISANJI KR 1st wave: active members Min Suha and Gaon, plus graduated member Shin Yuya."
 - id: kr-3rd
   slug: kr-3rd
   nameJa: 元NIJISANJI KR 3期生
@@ -799,3 +810,76 @@
   colorHex: "#A9CEEC"
   descriptionJa: 2020年8月デビューの元NIJISANJI KR 3期生（現役2名：イ・ロハ、明楽レイ）。
   descriptionEn: "Two active members of former NIJISANJI KR 3rd wave: Lee Roha and Akira Ray."
+- id: seeds-1st
+  slug: seeds-1st
+  nameJa: にじさんじSEEDs1期生
+  nameEn: NIJISANJI SEEDs 1st Wave
+  kind: wave
+  branch: JP
+  memberIds:
+    - kizuku-yashiro
+    - dola
+    - ryushen
+    - chaika-hanabatake
+    - sister-claire
+    - kou-uzuki
+    - kyoko-todoroki
+    - momo-azuchi
+    - kasumi-izumo
+  formedDate: 2018-06-03
+  colorHex: "#10B981"
+  descriptionJa: 2018年6月にデビューしたにじさんじSEEDs1期生の同期グループ（現役・卒業アーカイブ9名）。
+  descriptionEn: June 2018 NIJISANJI SEEDs 1st wave uniting nine active and graduated archive members.
+- id: seeds-2nd
+  slug: seeds-2nd
+  nameJa: にじさんじSEEDs2期生
+  nameEn: NIJISANJI SEEDs 2nd Wave
+  kind: wave
+  branch: JP
+  memberIds:
+    - debidebi-debiru
+    - rikiichi-joe
+    - maimoto-keisuke
+    - kakeru-yumeoi
+    - chima-machita
+    - belmond-banderas
+    - mikoto-rindo
+    - rion-takamiya
+    - shoichi-kanda
+    - ritsuki-sakura
+    - air-harusaki
+    - rine-yaguruma
+    - sayo-amemori
+    - hina-asuka
+  formedDate: 2018-08-09
+  colorHex: "#F59E0B"
+  descriptionJa: 2018年8〜9月にデビューしたにじさんじSEEDs2期生の同期グループ。個性豊かな企画・音楽・トークの宝庫。
+  descriptionEn: August–September 2018 NIJISANJI SEEDs 2nd wave spanning iconic hosts, musicians, and creators.
+- id: blues
+  slug: blues
+  nameJa: ぶるーず
+  nameEn: Blues
+  kind: wave
+  branch: JP
+  memberIds:
+    - ars-almal
+    - mayuzumi-kai
+    - uiha-aiba
+  formedDate: 2019-07-24
+  colorHex: "#3B82F6"
+  descriptionJa: 2019年7月24日デビューのアルス・アルマル、黛灰（卒業）、相羽ういは（卒業）による同期3名ユニット。
+  descriptionEn: July 2019 debut trio of Ars Almal and graduated members Kai Mayuzumi and Uiha Aiba.
+- id: yoru-okoku
+  slug: yoru-okoku
+  nameJa: 夜王国
+  nameEn: Yoru Okoku
+  kind: wave
+  branch: JP
+  memberIds:
+    - minato-fuwa
+    - tomoe-shirayuki
+    - gwelu-os-gar
+  formedDate: 2019-11-28
+  colorHex: "#6E3FE7"
+  descriptionJa: 2019年11月28日デビューの不破湊・白雪巴・グウェル・オス・ガール（卒業）による同期3名ユニット。
+  descriptionEn: November 2019 debut trio uniting Minato Fuwa, Tomoe Shirayuki, and graduated member Gwelu Os Gar.

@@ -719,3 +719,115 @@
   summaryEn: Charismatic BY THE BEAT member known for lively commentary, music,
     and collabs.
   avatarUrl: https://yt3.googleusercontent.com/vSNfGh98Eg-eOYukdn9YcFuzY-i0cRQ0cJGv3JUFiW2v6-Pcx092CXt1KPR_k2QI2aoGgREQbA=s176-c-k-c0x00ffffff-no-rj
+- id: mysta-rias
+  slug: mysta-rias
+  nameJa: ミスタ・リアス
+  nameEn: Mysta Rias
+  aliases:
+    - ミスタ
+    - Mysta
+  branch: EN
+  status: graduated
+  debutDate: 2021-12-20
+  graduatedDate: 2023-08-27
+  birthday: 01-20
+  colorHex: "#C3552B"
+  oshiMark: 🕵🦊
+  youtubeChannelId: UCIM92Ok_spNKLVB5TsgwseQ
+  avatarUrl: https://yt3.googleusercontent.com/poFnH_5AgAQoTbBtHrSxhFGLyVRCS0rduc0-5akrrnF3bZwqEvLAE-2lK_8TlFno59uqvLGjEQ=s176-c-k-c0x00ffffff-no-rj
+  waveId: luxiem
+  unitIds:
+    - luxiem
+  summaryJa: 元Luxiemの探偵。ユーモアあふれるリアクションと企画力で世界中に笑顔を届けた卒業ライバー。
+  summaryEn: Graduated Luxiem detective remembered for infectious laughter and
+    unforgettable variety streams.
+- id: nina-kosaka
+  slug: nina-kosaka
+  nameJa: 狐坂ニナ
+  nameEn: Nina Kosaka
+  aliases:
+    - ニナ
+    - Nina
+  branch: EN
+  status: graduated
+  debutDate: 2021-10-09
+  graduatedDate: 2023-07-08
+  birthday: 11-22
+  colorHex: "#660000"
+  oshiMark: 🎰
+  youtubeChannelId: UCkieJGn3pgJikVW8gmMXE2w
+  avatarUrl: https://yt3.googleusercontent.com/CHKODAgX2VALXv5pIgCCJDtGO3Fgc56yJsUaQtt3wgPiDaRiehOc6dZwsQmH3pIgRdXdUzoM=s176-c-k-c0x00ffffff-no-rj
+  waveId: ethyria
+  unitIds:
+    - ethyria
+  summaryJa: 元Ethyriaの九尾の狐。包容力のあるトークでJP/EN多くの後輩を繋いだ卒業ライバー。
+  summaryEn: Graduated Ethyria nine-tailed fox cherished for warm hosting and
+    cross-branch hospitality.
+- id: fulgur-ovid
+  slug: fulgur-ovid
+  nameJa: ファルガー・オーヴィド
+  nameEn: Fulgur Ovid
+  aliases:
+    - ファルガー
+    - ふーちゃん
+    - Fulgur
+  branch: EN
+  status: graduated
+  debutDate: 2022-02-27
+  graduatedDate: 2025-05-05
+  birthday: 03-26
+  colorHex: "#FF0000"
+  oshiMark: ⚡️🐏
+  youtubeChannelId: UCGhqxhovNfaPBpxfCruy9EA
+  avatarUrl: https://yt3.googleusercontent.com/pubqT6sYLzsAsAj8tNh8rLwZwtfvZHQybIhOpu97MkCqDPbaq4T-DApLqFgtCatXjPS3BmtHaF4=s176-c-k-c0x00ffffff-no-rj
+  waveId: noctyx
+  unitIds:
+    - noctyx
+  summaryJa: 元Noctyxのサイボーグ。深みのあるストーリーテリングと温かい仲間愛で親しまれた卒業ライバー。
+  summaryEn: Graduated Noctyx cyborg admired for rich storytelling, literature
+    love, and loyal camaraderie.
+- id: kyo-kaneko
+  slug: kyo-kaneko
+  nameJa: 金子 鏡
+  nameEn: Kyo Kaneko
+  aliases:
+    - キョウ
+    - 鏡
+    - Kyo
+  branch: EN
+  status: graduated
+  debutDate: 2022-07-25
+  graduatedDate: 2024-02-17
+  birthday: 12-29
+  colorHex: "#00AFCC"
+  oshiMark: 🤟
+  youtubeChannelId: UCsb-1aJgiJXJH2feV-zlZRw
+  avatarUrl: https://yt3.googleusercontent.com/Ox0CfbHFejnp2R9tbSpi0WwFKHj6MQIlBTJfyqinX8s16Blb7IFjmFBIi91oaMd5_EbKS3edrg=s176-c-k-c0x00ffffff-no-rj
+  waveId: iluna
+  unitIds:
+    - iluna
+  summaryJa: 元ILUNA所属。軽快なトークとキレのあるツッコミでENファンを笑顔にした卒業ライバー。
+  summaryEn: Graduated ILUNA liver remembered for razor-sharp banter and lively
+    collaborative energy.
+- id: kotoka-torahime
+  slug: kotoka-torahime
+  nameJa: 虎姫 コトカ
+  nameEn: Kotoka Torahime
+  aliases:
+    - コトカ
+    - Kotoka
+  branch: EN
+  status: graduated
+  debutDate: 2022-12-10
+  graduatedDate: 2025-05-28
+  birthday: 08-14
+  colorHex: "#DC6B9A"
+  oshiMark: ⚡️💖
+  youtubeChannelId: UCggO2c1unS-oLwTLT0ICywg
+  avatarUrl: https://yt3.googleusercontent.com/n5xzv4Y_C7ijCAaLSH7gnqn6W9QnRbHdJMF8D0UqGyjv0P7_9a8G587_3RCKfypaWxNIAEz9Jw=s176-c-k-c0x00ffffff-no-rj
+  waveId: xsoleil
+  unitIds:
+    - xsoleil
+  summaryJa: 元XSOLEIL所属のギャル。流暢な日本語と明るいエネルギーでJP×ENコラボを彩った卒業ライバー。
+  summaryEn: Graduated XSOLEIL liver remembered for fluent Japanese and vibrant
+    JP×EN collaborations.

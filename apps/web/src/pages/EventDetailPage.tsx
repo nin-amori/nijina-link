@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, Calendar, Plus, Sparkles, Trophy, Users } from "lucide-react";
+import { ArrowLeft, Calendar, Network, Plus, Sparkles, Trophy, Users } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
@@ -67,6 +67,15 @@ export function EventDetailPage({
   const eventUrl = `https://nijina.link/events/${encodeURIComponent(ev.slug)}`;
   const eventShareText = `${ev.nameJa}（参加${participants.length}名・関連コラボ${collabStreams.length}件）の相関グラフ | にじナ！`;
 
+  const handleOpenInGraph = () => {
+    try {
+      sessionStorage.setItem("nijina_graph_preset", JSON.stringify({ event: ev.id }));
+    } catch {
+      // ignore storage errors in restricted contexts
+    }
+    onNavigate("/graph");
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -77,7 +86,17 @@ export function EventDetailPage({
           <ArrowLeft className="h-3.5 w-3.5" />
           {lang === "ja" ? "企画一覧に戻る" : "Back to Events"}
         </button>
-        <ShareButtons url={eventUrl} text={eventShareText} lang={lang} />
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleOpenInGraph}
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
+          >
+            <Network className="h-3.5 w-3.5" />
+            {lang === "ja" ? "相関グラフで開く" : "Open in Graph"}
+          </button>
+          <ShareButtons url={eventUrl} text={eventShareText} lang={lang} />
+        </div>
       </div>
 
       {/* Header */}

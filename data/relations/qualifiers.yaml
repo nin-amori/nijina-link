@@ -1796,3 +1796,185 @@
   detailEn: Original SEEDs 1st-wave debut mates from June 3, 2018.
   autoDerived: false
   addedVia: master
+
+# === Loop 28 curated qualifiers (220-liver milestone) ===
+- id: rel-wave-blues-ars-uiha
+  fromLiverId: ars-almal
+  toLiverId: uiha-aiba
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: ぶるーず"
+  labelEn: "Same Wave: Blues"
+  detailJa: 2019年7月24日デビューの同期ユニット「ぶるーず」として配信や企画で共演した大切な仲間。
+  detailEn: Debut wave mates from July 2019 unit Blues remembered for warm collaborative moments.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-blues-mayuzumi-uiha
+  fromLiverId: mayuzumi-kai
+  toLiverId: uiha-aiba
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: ぶるーず"
+  labelEn: "Same Wave: Blues"
+  detailJa: 「ぶるーず」の同期として記念配信やコラボを重ねた卒業アーカイブの絆。
+  detailEn: Blues wave mates whose shared anniversary streams and banter remain beloved archives.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-yoruokoku-fuwa-gwelu
+  fromLiverId: minato-fuwa
+  toLiverId: gwelu-os-gar
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 夜王国"
+  labelEn: "Same Wave: Yoru Okoku"
+  detailJa: 2019年11月28日デビューの同期「夜王国」として周年企画や雑談で共演。
+  detailEn: November 2019 Yoru Okoku wave mates who celebrated anniversaries and variety projects together.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-yoruokoku-tomoe-gwelu
+  fromLiverId: tomoe-shirayuki
+  toLiverId: gwelu-os-gar
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 夜王国"
+  labelEn: "Same Wave: Yoru Okoku"
+  detailJa: 同期ユニット「夜王国」のメンバーとしてイベントや記念配信で息の合った掛け合いを見せた。
+  detailEn: Yoru Okoku wave partners remembered for cheerful anniversary streams and group collabs.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-suzuyasuzuki-aki-masaru
+  fromLiverId: aki-suzuya
+  toLiverId: masaru-suzuki
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コンビ愛称: 鈴谷と鈴木"
+  labelEn: "Combo: Suzuya to Suzuki"
+  detailJa: 穏やかな雰囲気と可愛らしい掛け合いで長年ファンに親しまれた名コンビ。
+  detailEn: Endearing duo celebrated for cozy, gentle banter across streams and collaborations.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-jp2-alice-gilzaren
+  fromLiverId: alice-mononobe
+  toLiverId: gilzaren-iii
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: にじさんじ2期生"
+  labelEn: "Same Wave: NIJISANJI 2nd Wave"
+  detailJa: 2018年3月デビューのにじさんじ2期生同期として黎明期から支え合う仲間。
+  detailEn: Fellow March 2018 2nd-wave livers helping shape Nijisanji's early history.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-jp2-utako-toya
+  fromLiverId: utako-suzuka
+  toLiverId: kenmochi-toya
+  directed: false
+  kind: same_wave
+  scale: medium
+  labelJa: "同期: にじさんじ2期生"
+  labelEn: "Same Wave: NIJISANJI 2nd Wave"
+  detailJa: 2期生同期として大型企画や周年配信で印象的な掛け合いを重ねた関係。
+  detailEn: 2nd-wave colleagues remembered for spirited anniversary banter and group specials.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-seeds2-sayo-hina
+  fromLiverId: sayo-amemori
+  toLiverId: hina-asuka
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: SEEDs2期生（2018年8月組）"
+  labelEn: "Same Wave: SEEDs 2nd (Aug 2018)"
+  detailJa: 2018年8月9日に同時デビューしたSEEDs2期生の同期。
+  detailEn: Same-day August 9, 2018 debut mates from SEEDs 2nd wave.
+  autoDerived: false
+  addedVia: master
+- id: rel-music-nornis-akane-toko
+  fromLiverId: akane-asahina
+  toLiverId: toko-inui
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "音楽パートナー: Nornis 初期メンバー"
+  labelEn: "Music Partner: Founding Nornis"
+  detailJa: 2022年結成時のボーカルユニット「Nornis」初期メンバーとしてハーモニーを響かせた仲間。
+  detailEn: Founding Nornis vocalists whose rich harmonies launched the official music unit in 2022.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-psyborg-fulgur-uki
+  fromLiverId: fulgur-ovid
+  toLiverId: uki-violeta
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: PsyBorg"
+  labelEn: "Combo: PsyBorg"
+  detailJa: Noctyx同期のファルガーと浮奇による、世界中で愛された象徴的デュオ。
+  detailEn: Beloved Noctyx duo of Fulgur Ovid and Uki Violeta cherished by global fans.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-luxiem-mysta-vox
+  fromLiverId: mysta-rias
+  toLiverId: vox-akuma
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: Luxiem"
+  labelEn: "Same Wave: Luxiem"
+  detailJa: NIJISANJI EN 4期生Luxiemとして数々の配信・音楽で世界を沸かせた同期。
+  detailEn: Luxiem wave mates remembered for iconic banter, games, and music releases.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-ethyria-nina-enna
+  fromLiverId: nina-kosaka
+  toLiverId: enna-alouette
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: Ethyria"
+  labelEn: "Same Wave: Ethyria"
+  detailJa: NIJISANJI EN 3期生Ethyriaの同期として歌と軽快なトークで絆を深めた仲間。
+  detailEn: Ethyria wave mates bonded through memorable vocal projects and lively talks.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-iluna-kyo-ren
+  fromLiverId: kyo-kaneko
+  toLiverId: ren-zotto
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: ILUNA"
+  labelEn: "Same Wave: ILUNA"
+  detailJa: NIJISANJI EN 6期生ILUNAの同期として音楽・ゲームコラボで盛り上げた仲間。
+  detailEn: ILUNA wave partners who sparked joyful gaming and music collaborations.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-xsoleil-kotoka-meloco
+  fromLiverId: kotoka-torahime
+  toLiverId: meloco-kyoran
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: XSOLEIL"
+  labelEn: "Same Wave: XSOLEIL"
+  detailJa: NIJISANJI EN 7期生XSOLEILの同期であり、日英バイリンガルとして国際コラボでも共演。
+  detailEn: Bilingual XSOLEIL wave mates who brightened cross-branch JP×EN collaborations.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-kr1-yuya-suha
+  fromLiverId: shin-yuya
+  toLiverId: suha-min
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: 元NIJISANJI KR 1期生"
+  labelEn: "Same Wave: ex-NIJISANJI KR 1st Wave"
+  detailJa: 2020年1月デビューの元NIJISANJI KR 1期生同期として活動の礎を築いた仲間。
+  detailEn: Founding ex-NIJISANJI KR 1st-wave peers who launched the branch together in January 2020.
+  autoDerived: false
+  addedVia: master

@@ -3705,3 +3705,331 @@
   summaryJa: 元NIJISANJI KR 3期生。日韓バイリンガルの強みで朝活雑談や歌、交流コラボを展開する。
   summaryEn: Bilingual ex-NIJISANJI KR 3rd-wave liver active with morning talks,
     covers, and collabs.
+- id: roa-yuzuki
+  slug: roa-yuzuki
+  nameJa: 夢月ロア
+  nameEn: Yuzuki Roa
+  aliases:
+    - ロア
+    - ロアちゃん
+    - Roa
+  branch: JP
+  status: active
+  debutDate: 2019-01-19
+  birthday: 07-04
+  colorHex: "#D8368D"
+  oshiMark: 🌖
+  youtubeChannelId: UCCVwhI5trmaSxfcze_Ovzfw
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_mCZ_p16rRjDuOuQqt_aeqFMmXH5HRgGtAVwoEhgp2hxgo=s176-c-k-c0x00ffffff-no-rj
+  xHandle: yuzuki_roa
+  unitIds: []
+  summaryJa: 魔界からやってきた13歳の悪魔。独特な語尾と愛らしい声で人助けをしてしまう人気ライバー。
+  summaryEn: Thirteen-year-old demon from the underworld known for her charming
+    voice and kindhearted antics.
+- id: alice-mononobe
+  slug: alice-mononobe
+  nameJa: 物述有栖
+  nameEn: Mononobe Alice
+  aliases:
+    - 有栖
+    - ありす
+    - Alice
+  branch: JP
+  status: active
+  debutDate: 2018-03-15
+  birthday: 11-16
+  colorHex: "#81D4E2"
+  oshiMark: ♥️♠️♦️♣️
+  youtubeChannelId: UCt0clH12Xk1-Ej5PXKGfdPA
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_m3UXmxLT0bzTl7bRPXa1Z5bBEVg_k9G_O2f1PUunG5Ug=s176-c-k-c0x00ffffff-no-rj
+  xHandle: alicemononobe
+  waveId: jp-2nd
+  unitIds: []
+  summaryJa: にじさんじ2期生。歌や雑談、企画配信を幅広くこなすお茶目な高校1年生ライバー。
+  summaryEn: Cheerful 2nd-wave high school student loved for singing, chats, and
+    lively variety streams.
+- id: sayo-amemori
+  slug: sayo-amemori
+  nameJa: 雨森小夜
+  nameEn: Amemori Sayo
+  aliases:
+    - 雨森
+    - さよ
+    - Sayo
+  branch: JP
+  status: active
+  debutDate: 2018-08-09
+  birthday: 06-11
+  colorHex: "#756F7D"
+  oshiMark: ☔
+  youtubeChannelId: UCRWOdwLRsenx2jLaiCAIU4A
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kSvH2lZLaRC1SUWb_J6i_TgXy6qt1zap3ay_NFFSuKlw=s176-c-k-c0x00ffffff-no-rj
+  xHandle: sayo_amemori
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs2期生。図書委員らしい静けさと独創的なトーク・歌配信が魅力のライバー。
+  summaryEn: Former SEEDs 2nd-wave librarian admired for imaginative talks and
+    memorable vocal streams.
+- id: gilzaren-iii
+  slug: gilzaren-iii
+  nameJa: ギルザレンⅢ世
+  nameEn: Gilzaren III
+  aliases:
+    - ギル様
+    - ギルザレン
+    - Gilzaren
+  branch: JP
+  status: active
+  debutDate: 2018-03-15
+  birthday: 06-06
+  colorHex: "#002FA7"
+  oshiMark: 🏰🌕
+  youtubeChannelId: UCUzJ90o1EjqUbk2pBAy0_aw
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kgkVXmEB0rkwrKywUr0mB_QjOjhw4oWOFkkA7NynlE9sg=s176-c-k-c0x00ffffff-no-rj
+  xHandle: gilzaren_iii
+  waveId: jp-2nd
+  unitIds: []
+  summaryJa: にじさんじ2期生。4000歳の高貴なヴァンパイアで、レアな配信や2期生同期との絡みで愛される存在。
+  summaryEn: Noble 4,000-year-old vampire from the 2nd wave, beloved for rare
+    appearances and classic banter.
+- id: tsumugu-kataribe
+  slug: tsumugu-kataribe
+  nameJa: 語部紡
+  nameEn: Kataribe Tsumugu
+  aliases:
+    - 語部
+    - つむぐ
+    - Tsumugu
+  branch: JP
+  status: active
+  debutDate: 2019-01-28
+  birthday: 08-15
+  colorHex: "#07A4E3"
+  oshiMark: 🧂📘
+  youtubeChannelId: UCufQu4q65z63IgE4cfKs1BQ
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lFgDFJR10baYuym3cHoNm_b1e1t2Y02GOuN-rJL4AhDmQ=s176-c-k-c0x00ffffff-no-rj
+  xHandle: KataribeTsumugu
+  unitIds: []
+  summaryJa: 学園の図書室にいる地縛霊ライバー。本や未知の話題への好奇心と軽快な語りが印象的。
+  summaryEn: Library ghost liver known for deep curiosity about books and quirky
+    storytelling.
+- id: hina-asuka
+  slug: hina-asuka
+  nameJa: 飛鳥ひな
+  nameEn: Asuka Hina
+  aliases:
+    - ひなちゃん
+    - 飛鳥
+    - Hina
+  branch: JP
+  status: active
+  debutDate: 2018-08-09
+  birthday: 03-03
+  colorHex: "#FAD8DC"
+  oshiMark: 🐤
+  youtubeChannelId: UCiSRx1a2k-0tOg-fs6gAolQ
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_mSgTNkwH_UWtDYJSUL4g0WCe5jOJMacOQmodCkjHQRVFw=s176-c-k-c0x00ffffff-no-rj
+  xHandle: hina__asuka
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs2期生。グミ好きでマイペースな高校2年生。朗読や小説・企画執筆など創作力も光る。
+  summaryEn: Former SEEDs 2nd-wave storyteller celebrated for gentle chats,
+    creative writing, and variety streams.
+- id: so-nagi
+  slug: so-nagi
+  nameJa: ソ・ナギ
+  nameEn: So Nagi
+  aliases:
+    - ナギ
+    - 소나기
+    - Nagi
+  branch: ex-KR
+  status: active
+  debutDate: 2020-06-01
+  birthday: 11-13
+  colorHex: "#7C86DE"
+  oshiMark: 🌧
+  youtubeChannelId: UC5ek2GWKvUKFgnKSHuuCFrw
+  avatarUrl: https://yt3.googleusercontent.com/ISBQgKP-meWXoECia7-8SNVok8DNXjsGd6Oxz8EC2-nbwQbCCC1aBeae7GOomN9tzl80edRV=s176-c-k-c0x00ffffff-no-rj
+  xHandle: NagiSo2434
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 2期生。流暢な日本語と明るいリアクションでJP/KRの架け橋として活躍。
+  summaryEn: Former NIJISANJI KR 2nd-wave liver loved for fluent Japanese and
+    cheerful cross-branch energy.
+- id: aki-suzuya
+  slug: aki-suzuya
+  nameJa: 鈴谷アキ
+  nameEn: Aki Suzuya
+  aliases:
+    - アキくん
+    - 鈴谷
+    - Aki
+  branch: JP
+  status: graduated
+  debutDate: 2018-02-08
+  graduatedDate: 2024-08-31
+  birthday: 11-28
+  colorHex: "#F2F9C3"
+  oshiMark: ☪
+  youtubeChannelId: UCpnvhOIJ6BN-vPkYU9ls-Eg
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lquFG0vGUBriBjR07YG-ng_-H3eoiK3DKoZ9wZKcPtLg=s176-c-k-c0x00ffffff-no-rj
+  waveId: jp-1st
+  unitIds: []
+  summaryJa: 元にじさんじ1期生。穏やかな話し方と温かな配信空間で長く愛された卒業ライバー。
+  summaryEn: Graduated 1st-wave pioneer cherished for cozy streams and gentle warmth.
+- id: utako-suzuka
+  slug: utako-suzuka
+  nameJa: 鈴鹿詩子
+  nameEn: Utako Suzuka
+  aliases:
+    - 詩子お姉さん
+    - うたこ
+    - Utako
+  branch: JP
+  status: graduated
+  debutDate: 2018-03-15
+  graduatedDate: 2024-06-12
+  birthday: 02-24
+  colorHex: "#FA4F62"
+  oshiMark: 🎶
+  youtubeChannelId: UCwokZsOK_uEre70XayaFnzA
+  avatarUrl: https://yt3.googleusercontent.com/2Cf2JpP4QbGb9LTpVkpyo9Iw14k22x_RqEFTCq8HB4qG0QKeDbLESUZ-sTXcDGcUb05YC2rT=s176-c-k-c0x00ffffff-no-rj
+  waveId: jp-2nd
+  unitIds: []
+  summaryJa: 元にじさんじ2期生のうたのおねえさん。明るい歌唱と個性的なトークで親しまれた卒業ライバー。
+  summaryEn: Graduated 2nd-wave singing host remembered for expressive vocals and
+    lively humor.
+- id: uiha-aiba
+  slug: uiha-aiba
+  nameJa: 相羽ういは
+  nameEn: Uiha Aiba
+  aliases:
+    - ういは
+    - ばうちゃん
+    - Uiha
+  branch: JP
+  status: graduated
+  debutDate: 2019-07-24
+  graduatedDate: 2023-12-31
+  birthday: 11-22
+  colorHex: "#324CAC"
+  oshiMark: ☯
+  youtubeChannelId: UCnRQYHTnRLSF0cLJwMnedCg
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lpU0o5s4Ppy9cj7ZfT8pyswd49rajAcsqNUlAcJo1B0Tg=s176-c-k-c0x00ffffff-no-rj
+  waveId: blues
+  unitIds: []
+  summaryJa: 元ぶるーずの元気なアイドルライバー。高いダンス・パフォーマンス力とひたむきさで愛された卒業ライバー。
+  summaryEn: Graduated Blues idol admired for dazzling dance, stage presence, and
+    boundless energy.
+- id: gwelu-os-gar
+  slug: gwelu-os-gar
+  nameJa: グウェル・オス・ガール
+  nameEn: Gwelu Os Gar
+  aliases:
+    - グウェル
+    - 司会のお兄さん
+    - Gwelu
+  branch: JP
+  status: graduated
+  debutDate: 2019-11-28
+  graduatedDate: 2025-10-09
+  birthday: 04-22
+  colorHex: "#F04B2D"
+  oshiMark: 🕶️
+  youtubeChannelId: UC1QgXt46-GEvtNjEC1paHnw
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_m_Mjyy-vd9yDyTByG0FXlJgTR0J261Qfc-J5ykC78-RPI=s176-c-k-c0x00ffffff-no-rj
+  waveId: yoru-okoku
+  unitIds: []
+  summaryJa: 元夜王国のエルフ。大型企画のMCや実況、ユニークな検証動画で箱を盛り上げた卒業ライバー。
+  summaryEn: Graduated Yoru Okoku elf remembered for hosting creative events and
+    witty variety projects.
+- id: momo-azuchi
+  slug: momo-azuchi
+  nameJa: 安土桃
+  nameEn: Momo Azuchi
+  aliases:
+    - 桃ちゃん
+    - あづもも
+    - Momo
+  branch: JP
+  status: graduated
+  debutDate: 2018-06-03
+  graduatedDate: 2024-01-31
+  birthday: 03-03
+  colorHex: "#F295CE"
+  oshiMark: 🍑
+  youtubeChannelId: UC6TfqY40Xt1Y0J-N18c85qQ
+  avatarUrl: https://yt3.googleusercontent.com/9TeAK6fDwWvHWzKjzZ2yER1O4NtLCRUJrQfZ-PtBqyk6g_ovXcKr-C9BQbAHPK0uh-j1-rdbIg=s176-c-k-c0x00ffffff-no-rj
+  waveId: seeds-1st
+  unitIds: []
+  summaryJa: 元SEEDs1期生。格闘ゲーム愛とイラスト・独創的な感性で愛された卒業ライバー。
+  summaryEn: Graduated SEEDs 1st-wave liver remembered for fighting-game passion
+    and artistic flair.
+- id: kasumi-izumo
+  slug: kasumi-izumo
+  nameJa: 出雲霞
+  nameEn: Kasumi Izumo
+  aliases:
+    - 霞
+    - かすみん
+    - Kasumi
+  branch: JP
+  status: graduated
+  debutDate: 2018-06-03
+  graduatedDate: 2020-10-31
+  birthday: 10-13
+  colorHex: "#A9D6E3"
+  oshiMark: 🦑
+  youtubeChannelId: UCLpYMk5h1bq8_GAFVBgXhPQ
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kKOO5w9gFxzzvFsLD9Gp4fDC4QbSGQRTk3553yR2HrgQo=s176-c-k-c0x00ffffff-no-rj
+  waveId: seeds-1st
+  unitIds: []
+  summaryJa: 元SEEDs1期生。AIをテーマにした壮大な物語プロジェクトを完結させた伝説の卒業ライバー。
+  summaryEn: Graduated SEEDs 1st-wave pioneer who brought an unforgettable AI
+    story project to completion.
+- id: akane-asahina
+  slug: akane-asahina
+  nameJa: 朝日南アカネ
+  nameEn: Akane Asahina
+  aliases:
+    - あーこ
+    - アカネ
+    - Akane
+  branch: JP
+  status: graduated
+  debutDate: 2020-08-06
+  graduatedDate: 2023-05-24
+  birthday: 12-15
+  colorHex: "#B7282E"
+  oshiMark: 🦖🎖
+  youtubeChannelId: UCe_p3YEuYJb8Np0Ip9dk-FQ
+  avatarUrl: https://yt3.googleusercontent.com/ReUJrzDGF7YcEMDYT8bgQa1C45Pn4Ad5HTbPYyFG1N8kbEPOYeG3lWYOJgUaqi5LkfxS6bfb=s176-c-k-c0x00ffffff-no-rj
+  waveId: selejo
+  unitIds:
+    - selejo
+    - nornis
+  summaryJa: 元世怜音女学院演劇同好会・Nornis初期メンバー。力強い歌声と明るいトークで愛された卒業ライバー。
+  summaryEn: Graduated Selejo member and founding Nornis vocalist admired for
+    soaring vocals and charm.
+- id: shin-yuya
+  slug: shin-yuya
+  nameJa: シン・ユヤ
+  nameEn: Shin Yuya
+  aliases:
+    - ユヤ
+    - 신유야
+    - Yuya
+  branch: ex-KR
+  status: graduated
+  debutDate: 2020-01-23
+  graduatedDate: 2021-06-14
+  birthday: 07-07
+  colorHex: "#7ACFAD"
+  oshiMark: 🌛🌱
+  youtubeChannelId: UCjGE11ZnF0JSR8egVAwh-3A
+  avatarUrl: https://yt3.googleusercontent.com/j7IysdaE-Bv1fiDKTbKjBlwN2ACgIhIM1bx46Y95pKQFxv-Z-dm8oD87-YAfAthwfGAv35r4ng=s176-c-k-c0x00ffffff-no-rj
+  waveId: kr-1st
+  unitIds: []
+  summaryJa: 元NIJISANJI KR 1期生。多言語での優しい交流とゲーム配信で親しまれた卒業ライバー。
+  summaryEn: Graduated NIJISANJI KR 1st-wave liver remembered for warm
+    multilingual chats and gaming streams.
