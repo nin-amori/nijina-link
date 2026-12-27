@@ -1,4 +1,4 @@
-import { ArrowRight, Cake, Compass, Film, Flame, Heart, Network, Radio, Sparkles } from "lucide-react";
+import { ArrowRight, Cake, Compass, Film, Flame, Heart, Network, Radio, Shuffle, Sparkles } from "lucide-react";
 import type { GraphEdge, GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { useState } from "react";
@@ -119,6 +119,52 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
     .slice()
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, 6);
+
+  // Popular game tags sorted by frequency descending (top 6)
+  const gameTagCounts = new Map<string, number>();
+  for (const stream of snapshot.streams) {
+    const tag = stream.gameTag?.trim();
+    if (!tag) continue;
+    gameTagCounts.set(tag, (gameTagCounts.get(tag) ?? 0) + 1);
+  }
+  const popularGameTags = [...gameTagCounts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 6);
+
+  const featuredEdges = snapshot.edges.filter(
+    (edge) => edge.collabCount >= 1 || (edge.qualifiers && edge.qualifiers.length > 0)
+  );
+  const candidateEdges = featuredEdges.length > 0 ? featuredEdges : snapshot.edges;
+
+  const handleRandomLiver = () => {
+    if (snapshot.livers.length === 0) return;
+    const picked = snapshot.livers[Math.floor(Math.random() * snapshot.livers.length)];
+    onNavigate(`/livers/${picked.slug}`);
+  };
+
+  const handleRandomPair = () => {
+    if (candidateEdges.length === 0) return;
+    const picked = candidateEdges[Math.floor(Math.random() * candidateEdges.length)];
+    const liverA = liverMap.get(picked.source);
+    const liverB = liverMap.get(picked.target);
+    if (!liverA || !liverB) return;
+    onNavigate(`/pairs/${liverA.slug}/${liverB.slug}`);
+  };
+
+  const handleRandomUnit = () => {
+    if (snapshot.groups.length === 0) return;
+    const picked = snapshot.groups[Math.floor(Math.random() * snapshot.groups.length)];
+    onNavigate(`/units/${picked.slug}`);
+  };
+
+  const handleJumpToGame = (tag: string) => {
+    try {
+      sessionStorage.setItem("nijina_schedule_game_preset", tag);
+    } catch {
+      // Ignore storage access errors (e.g. private browsing restrictions)
+    }
+    onNavigate("/schedule");
+  };
 
   // Active liver birthdays within the next 30 days relative to snapshot.referenceDate
   const upcomingBirthdays = snapshot.livers
@@ -500,6 +546,74 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
           </div>
         </section>
       )}
+
+      {/* Serendipity & Game Tag Archives */}
+      <section className="min-w-0 space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <Shuffle className="h-5 w-5 shrink-0 text-indigo-500" />
+            <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">
+              {lang === "ja" ? "おまかせ発見＆ゲーム別アーカイブ" : "Serendipity & Game Archives"}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate("/schedule")}
+            className="shrink-0 text-xs font-bold text-indigo-600 hover:underline"
+          >
+            {lang === "ja" ? "アーカイブ検索へ →" : "Search archives →"}
+          </button>
+        </div>
+
+        <div className="flex min-w-0 flex-wrap gap-2.5">
+          <button
+            type="button"
+            onClick={handleRandomLiver}
+            disabled={snapshot.livers.length === 0}
+            className="inline-flex min-w-0 items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Shuffle className="h-3.5 w-3.5 shrink-0" />
+            <span>{lang === "ja" ? "ランダムにライバーを見る" : "Random Liver"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleRandomPair}
+            disabled={candidateEdges.length === 0}
+            className="inline-flex min-w-0 items-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-4 py-2 text-xs font-bold text-pink-700 transition hover:bg-pink-100 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Shuffle className="h-3.5 w-3.5 shrink-0" />
+            <span>{lang === "ja" ? "ランダムに注目ペアを見る" : "Random Featured Pair"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleRandomUnit}
+            disabled={snapshot.groups.length === 0}
+            className="inline-flex min-w-0 items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-bold text-sky-700 transition hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Shuffle className="h-3.5 w-3.5 shrink-0" />
+            <span>{lang === "ja" ? "ランダムにユニットを見る" : "Random Unit"}</span>
+          </button>
+        </div>
+
+        {popularGameTags.length > 0 && (
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3">
+            <span className="mr-0.5 text-[11px] font-bold text-slate-500">
+              {lang === "ja" ? "人気ゲーム:" : "Popular games:"}
+            </span>
+            {popularGameTags.map(([tag, count]) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => handleJumpToGame(tag)}
+                className="inline-flex max-w-full items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-bold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+              >
+                <span className="truncate">{tag}</span>
+                <span className="shrink-0 text-slate-400">({count})</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* Relationship Insights */}
       <section className="space-y-4">

@@ -1,5 +1,19 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { BarChart3, Calendar, Heart, Home, Network, Plus, Search, Trophy, User, Users, X } from "lucide-react";
+import {
+  BarChart3,
+  Calendar,
+  Film,
+  Heart,
+  History,
+  Home,
+  Network,
+  Plus,
+  Search,
+  Trophy,
+  User,
+  Users,
+  X,
+} from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { displayName, type Lang } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
@@ -12,9 +26,11 @@ interface HeaderProps {
   oshiCount: number;
   onOpenOshi?: () => void;
   onOpenSubmit: () => void;
+  onOpenSubmissionHistory?: () => void;
   livers: Liver[];
   groups?: GraphSnapshot["groups"];
   events?: GraphSnapshot["events"];
+  streams?: GraphSnapshot["streams"];
 }
 
 export function Header({
@@ -24,9 +40,11 @@ export function Header({
   oshiCount,
   onOpenOshi,
   onOpenSubmit,
+  onOpenSubmissionHistory,
   livers,
   groups = [],
   events = [],
+  streams = [],
 }: HeaderProps) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -97,13 +115,14 @@ export function Header({
     return () => document.removeEventListener("keydown", onGlobalKeyDown);
   }, []);
 
-  const { liverMatches, groupMatches, eventMatches, topPath } = useMemo(() => {
+  const { liverMatches, groupMatches, eventMatches, streamMatches, topPath } = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
       return {
         liverMatches: [] as Liver[],
         groupMatches: [] as GraphSnapshot["groups"],
         eventMatches: [] as GraphSnapshot["events"],
+        streamMatches: [] as GraphSnapshot["streams"],
         topPath: null as string | null,
       };
     }
@@ -133,6 +152,15 @@ export function Header({
       })
       .slice(0, 2);
 
+    const matchedStreams = streams
+      .filter((s) => {
+        if (s.isMembersOnly) return false;
+        if (s.title.toLowerCase().includes(q)) return true;
+        return (s.gameTag ?? "").toLowerCase().includes(q);
+      })
+      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+      .slice(0, 3);
+
     const first =
       matchedLivers.length > 0
         ? `/livers/${matchedLivers[0].slug}`
@@ -140,15 +168,18 @@ export function Header({
           ? `/units/${matchedGroups[0].slug}`
           : matchedEvents.length > 0
             ? `/events/${matchedEvents[0].slug}`
-            : null;
+            : matchedStreams.length > 0
+              ? `/streams/${encodeURIComponent(matchedStreams[0].id)}`
+              : null;
 
     return {
       liverMatches: matchedLivers,
       groupMatches: matchedGroups,
       eventMatches: matchedEvents,
+      streamMatches: matchedStreams,
       topPath: first,
     };
-  }, [query, livers, groups, events]);
+  }, [query, livers, groups, events, streams]);
 
   const isQueryEmpty = query.trim().length === 0;
 
@@ -171,14 +202,18 @@ export function Header({
       ...liverMatches.map((l) => `/livers/${l.slug}`),
       ...groupMatches.map((g) => `/units/${g.slug}`),
       ...eventMatches.map((ev) => `/events/${ev.slug}`),
+      ...streamMatches.map((s) => `/streams/${encodeURIComponent(s.id)}`),
     ];
-  }, [isQueryEmpty, quickJumpItems, liverMatches, groupMatches, eventMatches]);
+  }, [isQueryEmpty, quickJumpItems, liverMatches, groupMatches, eventMatches, streamMatches]);
 
   const safeActiveIndex =
     navPaths.length > 0 ? Math.min(activeIndex, navPaths.length - 1) : -1;
 
   const hasResults =
-    liverMatches.length > 0 || groupMatches.length > 0 || eventMatches.length > 0;
+    liverMatches.length > 0 ||
+    groupMatches.length > 0 ||
+    eventMatches.length > 0 ||
+    streamMatches.length > 0;
 
   const selectResult = (path: string) => {
     onNavigate(path);
@@ -265,6 +300,7 @@ export function Header({
 
     const groupOffset = liverMatches.length;
     const eventOffset = liverMatches.length + groupMatches.length;
+    const streamOffset = liverMatches.length + groupMatches.length + eventMatches.length;
 
     return (
       <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
@@ -377,6 +413,43 @@ export function Header({
                   <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
                     {ev.startDate}
                   </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {streamMatches.length > 0 && (
+          <div>
+            <div className="bg-slate-50/80 px-3 py-1 text-[10px] font-bold tracking-wide text-slate-400">
+              {lang === "ja" ? "公開配信・動画" : "Public Streams"}
+            </div>
+            {streamMatches.map((stream, idx) => {
+              const flatIdx = streamOffset + idx;
+              const isActive = safeActiveIndex === flatIdx;
+              return (
+                <button
+                  key={stream.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(flatIdx)}
+                  onClick={() => selectResult(`/streams/${encodeURIComponent(stream.id)}`)}
+                  className={`flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition ${
+                    isActive
+                      ? "bg-indigo-50 ring-1 ring-inset ring-indigo-200"
+                      : "hover:bg-indigo-50"
+                  }`}
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
+                    <Film className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="min-w-0 truncate font-bold text-slate-900">
+                    {stream.title}
+                  </span>
+                  {stream.gameTag && (
+                    <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
+                      {stream.gameTag}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -502,6 +575,18 @@ export function Header({
             <Heart className="h-3.5 w-3.5 shrink-0 fill-pink-500 text-pink-500" />
             <span>{lang === "ja" ? `マイ推し ${oshiCount}` : `Oshi ${oshiCount}`}</span>
           </button>
+
+          {onOpenSubmissionHistory && (
+            <button
+              type="button"
+              onClick={onOpenSubmissionHistory}
+              aria-label="自分の投稿履歴"
+              title="自分の投稿履歴"
+              className="flex shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-1.5 text-slate-700 transition hover:bg-slate-50"
+            >
+              <History className="h-4 w-4 shrink-0" />
+            </button>
+          )}
 
           <button
             onClick={onOpenSubmit}

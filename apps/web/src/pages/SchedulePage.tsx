@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Calendar, ChevronDown, Heart, Radio, RotateCcw, Search, X } from "lucide-react";
 import type { GraphSnapshot, Liver, StreamType } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
@@ -79,6 +79,23 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
     }
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [snapshot.streams]);
+
+  useEffect(() => {
+    let preset: string | null = null;
+    try {
+      preset = sessionStorage.getItem("nijina_schedule_game_preset");
+      if (preset !== null) {
+        sessionStorage.removeItem("nijina_schedule_game_preset");
+      }
+    } catch {
+      return;
+    }
+    if (!preset) return;
+    if (gameTagOptions.some(([tag]) => tag === preset)) {
+      setGameTag(preset);
+      setVisibleArchiveCount(ARCHIVE_PAGE_SIZE);
+    }
+  }, []);
 
   // Distinct years from archive publishedAt sorted descending
   const yearOptions = useMemo(() => {

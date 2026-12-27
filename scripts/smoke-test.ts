@@ -1,7 +1,7 @@
 const baseUrl = (process.env.SMOKE_BASE_URL ?? "http://127.0.0.1:5173").replace(/\/$/, "");
 const smokeStage = process.env.SMOKE_STAGE ?? "full";
 
-async function assertOk(path: string, check?: (body: string) => void) {
+async function assertOk(path: string, check?: (body: string) => void): Promise<Response> {
   const res = await fetch(`${baseUrl}${path}`);
   const text = await res.text();
   if (!res.ok) {
@@ -9,16 +9,25 @@ async function assertOk(path: string, check?: (body: string) => void) {
   }
   if (check) check(text);
   console.log(`PASS GET ${path} (${res.status})`);
+  return res;
 }
 
 async function run() {
-  await assertOk("/", (html) => {
+  const homeRes = await assertOk("/", (html) => {
     if (!html.includes("にじナ")) {
       throw new Error("Homepage missing expected brand text 'にじナ'");
     }
   });
 
   if (smokeStage !== "canary") {
+    const xContentType = homeRes.headers.get("x-content-type-options");
+    const referrerPolicy = homeRes.headers.get("referrer-policy");
+    if (xContentType !== "nosniff" || referrerPolicy !== "strict-origin-when-cross-origin") {
+      throw new Error(
+        `Missing or unexpected security headers on /: x-content-type-options=${xContentType}, referrer-policy=${referrerPolicy}`
+      );
+    }
+    console.log("PASS security headers on /");
     await assertOk("/robots.txt", (body) => {
       if (!body.includes("Sitemap: https://nijina.link/sitemap.xml")) {
         throw new Error(`Unexpected /robots.txt payload: ${body}`);
@@ -51,15 +60,31 @@ async function run() {
       }
     });
 
-    await assertOk("/feed.xml", (body) => {
-      if (
-        !body.includes("<feed") ||
-        !body.includes("<entry>") ||
-        !body.includes("https://nijina.link/streams/")
-      ) {
-        throw new Error("Unexpected /feed.xml payload");
-      }
+    const feedRes = await fetch(`${baseUrl}/feed.xml`);
+    const feedText = await feedRes.text();
+    const feedEtag = feedRes.headers.get("etag");
+    if (!feedRes.ok) {
+      throw new Error(`GET /feed.xml failed with ${feedRes.status}: ${feedText.slice(0, 200)}`);
+    }
+    if (
+      !feedText.includes("<feed") ||
+      !feedText.includes("<entry>") ||
+      !feedText.includes("https://nijina.link/streams/")
+    ) {
+      throw new Error("Unexpected /feed.xml payload");
+    }
+    if (!feedEtag) {
+      throw new Error("GET /feed.xml missing ETag header");
+    }
+    const feed304Res = await fetch(`${baseUrl}/feed.xml`, {
+      headers: { "If-None-Match": feedEtag },
     });
+    if (feed304Res.status !== 304) {
+      throw new Error(
+        `Expected 304 Not Modified for /feed.xml with If-None-Match, got ${feed304Res.status}`
+      );
+    }
+    console.log("PASS GET /feed.xml (200 + ETag + 304)");
 
     await assertOk("/livers/hayato-kagami", (html) => {
       if (

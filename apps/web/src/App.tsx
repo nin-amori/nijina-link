@@ -58,6 +58,7 @@ export function App() {
   const [sharedOshiIds, setSharedOshiIds] = useState<string[] | null>(null);
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
   const [submitTargetIds, setSubmitTargetIds] = useState<string[]>([]);
+  const [submitInitialTab, setSubmitInitialTab] = useState<"submit" | "history">("submit");
   const oshiIdsRef = useRef(oshiIds);
   const handledOshiSearchRef = useRef(false);
 
@@ -158,8 +159,9 @@ export function App() {
     });
   };
 
-  const openSubmit = (targetIds: string[] = []) => {
+  const openSubmit = (targetIds: string[] = [], tab: "submit" | "history" = "submit") => {
     setSubmitTargetIds(targetIds);
+    setSubmitInitialTab(tab);
     setSubmitModalOpen(true);
   };
 
@@ -314,9 +316,11 @@ export function App() {
         oshiCount={oshiIds.length}
         onOpenOshi={() => setOshiModalOpen(true)}
         onOpenSubmit={() => openSubmit()}
+        onOpenSubmissionHistory={() => openSubmit([], "history")}
         livers={snapshot.livers}
         groups={snapshot.groups}
         events={snapshot.events}
+        streams={snapshot.streams}
       />
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -408,6 +412,7 @@ export function App() {
             defaultTargetLiverIds={submitTargetIds}
             lang={lang}
             onNavigate={navigate}
+            initialTab={submitInitialTab}
           />
         </Suspense>
       )}

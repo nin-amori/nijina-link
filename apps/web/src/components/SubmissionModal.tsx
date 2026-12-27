@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -33,6 +33,7 @@ interface SubmissionModalProps {
   defaultTargetLiverIds?: string[];
   lang: Lang;
   onNavigate?: (path: string) => void;
+  initialTab?: "submit" | "history";
 }
 
 type ModalTab = "submit" | "history";
@@ -107,8 +108,9 @@ export function SubmissionModal({
   livers,
   defaultTargetLiverIds = [],
   onNavigate,
+  initialTab = "submit",
 }: SubmissionModalProps) {
-  const [activeTab, setActiveTab] = useState<ModalTab>("submit");
+  const [activeTab, setActiveTab] = useState<ModalTab>(initialTab);
   const [text, setText] = useState("");
   const [sourceUrl, setSourceUrl] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -143,6 +145,14 @@ export function SubmissionModal({
       }
     }
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setActiveTab(initialTab);
+    if (initialTab === "history") {
+      void loadHistory();
+    }
+  }, [isOpen, initialTab, loadHistory]);
 
   if (!isOpen) return null;
 

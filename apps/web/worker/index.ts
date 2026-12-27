@@ -53,23 +53,86 @@ app.use("*", async (c, next) => {
   if (url.hostname.endsWith(".workers.dev")) {
     c.header("X-Robots-Tag", "noindex, nofollow");
   }
+  if (c.res.status < 300 || c.res.status >= 400) {
+    if (!c.res.headers.has("X-Content-Type-Options")) {
+      c.header("X-Content-Type-Options", "nosniff");
+    }
+    if (!c.res.headers.has("Referrer-Policy")) {
+      c.header("Referrer-Policy", "strict-origin-when-cross-origin");
+    }
+    if (!c.res.headers.has("Permissions-Policy")) {
+      c.header("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    }
+    if (!c.res.headers.has("X-Frame-Options")) {
+      c.header("X-Frame-Options", "DENY");
+    }
+  }
 });
+
+const SITEMAP_CACHE_CONTROL = "public, max-age=600";
+const FEED_CACHE_CONTROL = "public, max-age=300, stale-while-revalidate=600";
+
+let cachedSnapshotJson: { cacheKey: string; json: string; etag: string } | null = null;
+let cachedSitemap: { cacheKey: string; xml: string; etag: string } | null = null;
+let cachedAtomFeed: { cacheKey: string; xml: string; etag: string } | null = null;
+
+function getSnapshotCacheKey(snapshot: GraphSnapshot): string {
+  return `${snapshot.version}-${snapshot.generatedAt}-${snapshot.stats.totalStreams}`;
+}
 
 app.get("/sitemap.xml", async (c) => {
   const snapshot = await loadSnapshot(c.env, c.req.url);
-  const xml = generateSitemapXml(snapshot, getCanonicalBaseUrl(c.env));
-  return c.body(xml, 200, {
+  const snapshotKey = getSnapshotCacheKey(snapshot);
+  const baseUrl = getCanonicalBaseUrl(c.env);
+  const cacheKey = `${snapshotKey}|${baseUrl}`;
+  const etag = `W/"sitemap-${snapshotKey}"`;
+
+  if (matchesIfNoneMatch(c.req.header("If-None-Match"), etag)) {
+    return c.body(null, 304, {
+      ETag: etag,
+      "Cache-Control": SITEMAP_CACHE_CONTROL,
+    });
+  }
+
+  if (!cachedSitemap || cachedSitemap.cacheKey !== cacheKey) {
+    cachedSitemap = {
+      cacheKey,
+      xml: generateSitemapXml(snapshot, baseUrl),
+      etag,
+    };
+  }
+
+  return c.body(cachedSitemap.xml, 200, {
     "Content-Type": "application/xml; charset=utf-8",
-    "Cache-Control": "public, max-age=600",
+    ETag: cachedSitemap.etag,
+    "Cache-Control": SITEMAP_CACHE_CONTROL,
   });
 });
 
 app.get("/feed.xml", async (c) => {
   const snapshot = await loadSnapshot(c.env, c.req.url);
-  const xml = generateAtomFeedXml(snapshot);
-  return c.body(xml, 200, {
+  const snapshotKey = getSnapshotCacheKey(snapshot);
+  const etag = `W/"feed-${snapshotKey}"`;
+
+  if (matchesIfNoneMatch(c.req.header("If-None-Match"), etag)) {
+    return c.body(null, 304, {
+      ETag: etag,
+      "Cache-Control": FEED_CACHE_CONTROL,
+    });
+  }
+
+  if (!cachedAtomFeed || cachedAtomFeed.cacheKey !== snapshotKey) {
+    cachedAtomFeed = {
+      cacheKey: snapshotKey,
+      xml: generateAtomFeedXml(snapshot),
+      etag,
+    };
+  }
+
+  return c.body(cachedAtomFeed.xml, 200, {
     "Content-Type": "application/atom+xml; charset=utf-8",
-    "Cache-Control": "public, max-age=300, stale-while-revalidate=600",
+    ETag: cachedAtomFeed.etag,
+    "Cache-Control": FEED_CACHE_CONTROL,
   });
 });
 
@@ -170,7 +233,8 @@ function matchesIfNoneMatch(ifNoneMatch: string | undefined, etag: string): bool
 
 app.get("/api/snapshot", async (c) => {
   const snapshot = await loadSnapshot(c.env, c.req.url);
-  const etag = `W/"${snapshot.version}-${snapshot.generatedAt}-${snapshot.stats.totalStreams}"`;
+  const cacheKey = getSnapshotCacheKey(snapshot);
+  const etag = `W/"${cacheKey}"`;
 
   if (matchesIfNoneMatch(c.req.header("If-None-Match"), etag)) {
     return c.body(null, 304, {
@@ -179,9 +243,17 @@ app.get("/api/snapshot", async (c) => {
     });
   }
 
-  return c.body(JSON.stringify(snapshot), 200, {
+  if (!cachedSnapshotJson || cachedSnapshotJson.cacheKey !== cacheKey) {
+    cachedSnapshotJson = {
+      cacheKey,
+      json: JSON.stringify(snapshot),
+      etag,
+    };
+  }
+
+  return c.body(cachedSnapshotJson.json, 200, {
     "Content-Type": "application/json; charset=utf-8",
-    ETag: etag,
+    ETag: cachedSnapshotJson.etag,
     "Cache-Control": SNAPSHOT_CACHE_CONTROL,
   });
 });

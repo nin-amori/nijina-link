@@ -203,6 +203,12 @@
 - **Track C（一覧＆アーカイブフィルタ UX 強化）**: `UnitsPage.tsx` を 5 支部（`ALL / JP / EN / ex-ID / ex-KR`）フィルタへ拡張、`EventsPage.tsx` に年別ピルを追加、`SchedulePage.tsx` に人気ゲームタグ TOP 8 クイックチップを追加、`Footer.tsx` に `RSS / Atom` リンクを追加
 - **ローカル検証**: `typecheck` 全パス、`vitest` **7/7 files 72/72 PASS**、Worker SSR `1,475.09 kB`・クライアントエントリ `427.55 kB`（gzip `122.46 kB`・500kB超警告 0件）
 
+### Loop 33（2026-12-28）— 3並列実行: セキュリティヘッダー＆ETagキャッシュ・配信オムニ検索＆履歴直行・おまかせ発見＆UIスモーク22件
+- **Track A（エッジキャッシュ＆セキュリティヘッダー）**: `apps/web/worker/index.ts` の全非 3xx 応答に `X-Content-Type-Options: nosniff` / `Referrer-Policy: strict-origin-when-cross-origin` / `Permissions-Policy` / `X-Frame-Options: DENY` を付与。`/api/snapshot`（`JSON.stringify` 再利用＋304 時シリアライズ省略）・`/sitemap.xml`・`/feed.xml` に isolate メモ化と弱 `ETag` / `304 Not Modified` を実装。`smoke-test.ts` にセキュリティヘッダーおよび `/feed.xml` 304 検証を追加
+- **Track B（配信オムニ検索＆投稿履歴ショートカット）**: `Header.tsx` の `⌘K` / `/` 検索対象に公開配信・動画（最新順最大 3 件、矢印キー移動統合）を追加し、`情報を提供` 横に「自分の投稿履歴」1 クリックボタン（`SubmissionModal` の `initialTab="history"` 連動）を配置
+- **Track C（おまかせ発見＆UIスモーク拡張）**: `HomePage.tsx`（Hero 無変更）に「おまかせ発見＆ゲーム別アーカイブ」（ランダムライバー/注目ペア/ユニット＋人気ゲームタグ TOP 6 ジャンプ）を追加、`SchedulePage.tsx` に `nijina_schedule_game_preset` 連携を追加、`ui-smoke.ts` に `/units`・`/events` を追加（11 ルート × 2 ビューポート＝**22 チェック**）
+- **ローカル検証**: `typecheck` 全パス、`vitest` **7/7 files 72/72 PASS**、Worker SSR `1,477.08 kB`・クライアントエントリ `433.73 kB`（gzip `123.76 kB`・500kB超警告 0件）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
