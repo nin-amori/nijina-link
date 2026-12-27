@@ -326,6 +326,19 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類頻出タイトル追加（`Grand Theft Auto` / `ドラゴンボール` / `Bloodborne` / `SEKIRO` / `UNDERTALE` / `ウマ娘` / `トモダチコレクション` 等）
   - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
 
+### Loop 44（2026-12-28）— 日次自律ループ: メンバーシップ特典案内による公開配信誤除外の解消（`isMembersOnlyStream` 導入）
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,039` 件・公開配信 `3,039` 件 / `8,433` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。現役 200 チャンネルの実 RSS 走査により、`isMembersOnlyText` に一致する `143` 件中 `141` 件超がチャンネル概要欄テンプレートの「メンバーシップ特典案内（スタンプ・絵文字・不定期メンバー限定配信等）」による通常公開配信の誤除外であることを実測確認
+- **抽出・除外精度改善（`packages/graph-engine/src/extractor.ts`, `loader.ts`, `scripts/sync-youtube-rss.ts`, `scripts/sync-from-d1.ts`）**:
+  - `isMembersOnlyStream` を新設（`isMembersOnly` フラグ・`title` のメン限キーワードは従来通り無条件除外し、`description` は狭く明確な特典案内フレーズのみを前処理で除去した上でメン限判定を継続し、メン限混入ゼロを維持）
+  - `extractCollaborators`・`loader.ts`・`sync-youtube-rss.ts`・`sync-from-d1.ts` を `isMembersOnlyStream` へ統一（`workers/poller/src/rss.ts` は `title` 専用のため `isMembersOnlyText` 維持）
+  - 現役 200 チャンネル実 RSS 照合で誤除外ヒットが `143 → 2` 件（タイトル `[メン限]` 1 件＋概要欄 `メン限出張占いです` 1 件のみ）へ改善を確認
+  - `packages/graph-engine/test/extractor.test.ts` に特典案内テンプレート非除外＆特典案内併記時の本物メン限除外テスト 2 件を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 83/83 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `434.81 kB`・gzip `124.10 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類頻出タイトル追加（`Grand Theft Auto` / `ドラゴンボール` / `Bloodborne` / `SEKIRO` / `UNDERTALE` / `ウマ娘` / `トモダチコレクション` 等）
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
+  - `apps/web/public/feed.xml` や `/api/health` 等の定期観測に基づく微細な UI/UX 改善
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

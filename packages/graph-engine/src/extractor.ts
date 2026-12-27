@@ -15,6 +15,69 @@ export function isMembersOnlyText(text: string): boolean {
   return MEMBERS_ONLY_PATTERNS.some((pattern) => pattern.test(text));
 }
 
+/**
+ * Strips unambiguous channel-membership perk/promo boilerplate from stream
+ * descriptions so regular public streams are not misclassified as members-only,
+ * while preserving stream-level members-only declarations.
+ */
+function stripMembershipPromoFromDescription(description: string): string {
+  let s = description.replace(/\s+/g, " ").trim();
+  // 1. Non-stream perks (stamps, emoji, wallpaper, posts, blogs, plans, FC content)
+  s = s.replace(
+    /(?:メンバー(?:シップ)?|ファンクラブ|FC|メン)(?:限定|限)(?:の|で|での)?(?:スタンプ|絵文字|イラスト|壁紙|コミュニティ(?:投稿)?|投稿|コンテンツ|特典|プラン|先行公開|おたより|日記|ブログ|ボイス)/gi,
+    " "
+  );
+  s = s.replace(/メン限(?:スタンダード|クリエイティブ)?プラン/gi, " ");
+  s = s.replace(/(?:スタンプ|絵文字|バッジ|バッチ)[＋+]メン限配信/gi, " ");
+  // 2. Non-current-stream references (archive policy, past streams, conditional)
+  s = s.replace(/アーカイブは?時と場合によってメン限/gi, " ");
+  s = s.replace(/(?:飲酒配信|雑談配信)は基本メン限/gi, " ");
+  s = s.replace(
+    /(?:メンバー(?:シップ)?|メン)限(?:定)?(?:配信|の配信)?で(?:決めた|描いた|セリフ(?:を募り|読み配信を実施))/gi,
+    " "
+  );
+  // 3. Explicit membership perk / recurring schedule items (narrow, phrase-bounded)
+  s = s.replace(
+    /(?:【?特典[^】\n]{0,8}】?|\b[Ll]evel\s*[0-9０-９]+[^\n]{0,30}?)[：:»\s]*(?:不定期(?:で|の)?\/?)?(?:メンバー(?:シップ)?|メン)限(?:定)?(?:の)?(?:雑談)?(?:配信|動画|歌枠)?/gi,
+    " "
+  );
+  s = s.replace(
+    /(?:月(?:数|[0-9０-９]+)回(?:以上)?の?|週[0-9０-９]+回の?|きまぐれで行われる|不定期(?:で|の)?\/?(?:月[0-9０-９]+回以上開催の)?)(?:メンバー(?:シップ)?|メン)限(?:定)?(?:の)?(?:雑談|歌枠)?(?:配信|動画|歌枠|配)?/gi,
+    " "
+  );
+  s = s.replace(
+    /(?:メンバー(?:シップ)?|メン)限(?:定)?(?:の)?(?:雑談|歌枠)?(?:配信|動画|歌枠)(?:[や、,・も]*(?:動画|同時視聴|Shorts投稿|ごはん日記|ブログ投稿|うみゃみー交換日記|その他色々|【[^】\n]{1,30}】))*?(?:[（(][^）)\n]{1,40}[）)])?(?:が|を|も|など)?(?:月に[0-9０-９]*回(?:行ってい)?|週に[0-9０-９]*回|不定期で|コミュニティ投稿してい|見られ|見れ|見れたり|視聴でき|視聴できる|やってます|やって|あります|行い|行って|して|しており|投稿中|予定して)/gi,
+    " "
+  );
+  s = s.replace(
+    /(?:メンバー(?:シップ)?|メン)限(?:定)?(?:の)?(?:配信|動画|歌枠)(?:（不定期）)?[：:]\s*[^\n]{1,60}(?:雑談|同時視聴|配信)/gi,
+    " "
+  );
+  s = s.replace(
+    /(?:メンバー(?:シップ)?|メン)限(?:定)?(?:の)?(?:配信|動画|歌枠)\s*(?:→|⇒)[^\n]{1,60}(?:見れる|見れ|視聴)/gi,
+    " "
+  );
+  // 4. Numbered/bulleted perk items in channel membership lists
+  s = s.replace(
+    /(?:[・•]|(?:①|②|➂|③|④|1\.|2\.|3\.))\s*(?:メンバー(?:シップ)?|メン)限(?:定)?(?:の)?(?:配信|動画|歌枠)(?:[、,やも\s]*(?:同時視聴|動画|その他色々?[.…]*|その$))*(?:[（(][^）)\n]{1,40}[）)])?(?=\s*(?:[・•]|①|②|➂|③|④|\d\.|【|💡|▼|▽|✦|◆|$|！|\())/gi,
+    " "
+  );
+  s = s.replace(/メンバー限定で、オリジナル絵文字がつかえたり、限定配信や/gi, " ");
+  s = s.replace(/メン限配信では、[^）)\n]{1,80}(?:予定|行っていく|雑談)/gi, " ");
+  return s;
+}
+
+export function isMembersOnlyStream(stream: {
+  title: string;
+  description?: string;
+  isMembersOnly?: boolean;
+}): boolean {
+  if (stream.isMembersOnly) return true;
+  if (isMembersOnlyText(stream.title)) return true;
+  if (!stream.description) return false;
+  return isMembersOnlyText(stripMembershipPromoFromDescription(stream.description));
+}
+
 export interface RawStreamMetadata {
   title: string;
   description: string;
@@ -120,7 +183,7 @@ export function extractCollaborators(
 ): ExtractionResult {
   const combined = `${stream.title}\n${stream.description}`;
 
-  if (stream.isMembersOnly || isMembersOnlyText(combined)) {
+  if (isMembersOnlyStream(stream)) {
     return {
       excluded: true,
       reason: "members_only_excluded",

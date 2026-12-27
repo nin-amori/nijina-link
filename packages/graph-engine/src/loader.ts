@@ -10,7 +10,7 @@ import {
   type MasterDataset,
   type RelationQualifier,
 } from "@nijina/schema";
-import { isMembersOnlyText } from "./extractor.js";
+import { isMembersOnlyStream } from "./extractor.js";
 
 function readYamlArray<T>(filePath: string, parseItem: (raw: unknown) => T): T[] {
   const rawText = readFileSync(filePath, "utf8");
@@ -129,11 +129,8 @@ export function validateDatasetIntegrity(dataset: MasterDataset): void {
     streamIds.add(stream.id);
     videoIds.add(stream.youtubeVideoId);
 
-    if (stream.isMembersOnly) {
+    if (isMembersOnlyStream(stream)) {
       errors.push(`Members-only stream prohibited: ${stream.id}`);
-    }
-    if (isMembersOnlyText(`${stream.title} ${stream.description}`)) {
-      errors.push(`Members-only keyword detected in stream: ${stream.id}`);
     }
     if (!liverIds.has(stream.hostLiverId)) {
       errors.push(`Stream ${stream.id} references unknown hostLiverId: ${stream.hostLiverId}`);

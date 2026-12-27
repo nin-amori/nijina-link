@@ -1,7 +1,12 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { extractCollaborators, inferGameTag, inferStreamType } from "../src/extractor.js";
+import {
+  extractCollaborators,
+  inferGameTag,
+  inferStreamType,
+  isMembersOnlyStream,
+} from "../src/extractor.js";
 import { loadMasterDataset } from "../src/loader.js";
 
 const dataDir = resolve(import.meta.dirname, "../../../data");
@@ -62,6 +67,75 @@ describe("collaborator extraction golden set", () => {
       dataset.livers
     );
     expect(res.participantIds).toEqual(["rai-galilei"]);
+  });
+
+  it("does not exclude public streams with channel membership perk boilerplate", () => {
+    const promoCases = [
+      {
+        title: "POE2 13 | シャドウ | #pathofexile2",
+        description:
+          "🥦専用の絵文字が使える！ 🥦名前の横にバッジがつくよ！ 🥦メンバー限定の配信や、動画も投稿中！",
+        hostLiverId: "rin-shizuka",
+      },
+      {
+        title: "【#にじ24ラジオ】ラジオタイトルは（仮）です",
+        description:
+          "【特典②】オリジナルの絵文字が使えます 【特典③】不定期メンバー限定配信を視聴できます",
+        hostLiverId: "lize-helesta",
+      },
+      {
+        title: "【恐応研式 恐怖診断】ちゃんとホラゲがしたい",
+        description:
+          "③メンバー限定配信を月に2回行っています。 32メン限でセリフを募り、16メン限でセリフ読み配信を実施しています。",
+        hostLiverId: "kei-nagao",
+      },
+      {
+        title: "【VCR STORY】ロマンを追い求めロマンに生きる。Day13",
+        description:
+          "①名前の後ろにバッチがつきます ②メンバー限定のスタンプが使えます ③メン限配信やメン限での先行公開やその他色々... ▽SNS▽",
+        hostLiverId: "daichi-tsukahara",
+      },
+      {
+        title: "【 深夜焼肉 】日本の焼肉店 不気味ホラーゲーム",
+        description:
+          "・月１回のメンバー限定配信 ・メンバー限定のコミュニティ投稿 ・名前の横にメンバーバッジ",
+        hostLiverId: "mao-matsukai",
+      },
+      {
+        title: "【 プチプラネット 】星礼祭だ～✨",
+        description: "アーカイブは時と場合によってメン限になります！",
+        hostLiverId: "chigusa-nishizono",
+      },
+    ];
+
+    for (const tc of promoCases) {
+      expect(isMembersOnlyStream(tc)).toBe(false);
+      const res = extractCollaborators(tc, dataset.livers);
+      expect(res.excluded).toBe(false);
+      expect(res.participantIds).toContain(tc.hostLiverId);
+    }
+  });
+
+  it("still excludes genuine members-only streams even when promo text is also present", () => {
+    expect(
+      isMembersOnlyStream({
+        title: "【メン限】まったり雑談",
+        description: "【特典③】不定期メンバー限定配信を視聴できます",
+      })
+    ).toBe(true);
+    expect(
+      isMembersOnlyStream({
+        title: "【雑談】今夜の秘密トーク",
+        description:
+          "特典①スタンプが使えます。この配信はメンバー限定配信です！お楽しみください。",
+      })
+    ).toBe(true);
+    expect(
+      isMembersOnlyStream({
+        title: "【雑談】深夜トーク",
+        description: "Members only stream. Thank you for joining!",
+      })
+    ).toBe(true);
   });
 });
 

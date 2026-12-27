@@ -7,7 +7,7 @@ import {
   extractCollaborators,
   inferGameTag,
   inferStreamType,
-  isMembersOnlyText,
+  isMembersOnlyStream,
 } from "@nijina/graph-engine";
 import { loadMasterDataset } from "@nijina/graph-engine/loader";
 
@@ -86,7 +86,7 @@ async function main() {
           if (
             parsed.success &&
             !nonRssVideoIds.has(parsed.data.youtubeVideoId) &&
-            !isMembersOnlyText(`${parsed.data.title} ${parsed.data.description}`)
+            !isMembersOnlyStream(parsed.data)
           ) {
             const gameTag = inferGameTag(parsed.data.title, parsed.data.gameTag);
             const streamType = inferStreamType(
