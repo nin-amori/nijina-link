@@ -58,7 +58,8 @@ jobs:
             SMOKE_STAGE=canary pnpm run smoke
             cd apps/web
             npx wrangler versions deploy "$VERSION_ID@100%" --yes
-            sleep 5
+            echo "Waiting 20s for global edge propagation..."
+            sleep 20
             cd ../..
             SMOKE_STAGE=full pnpm run smoke
           else
