@@ -35,6 +35,8 @@ describe("seo & sitemap engine", () => {
     expect(locs).toContain("https://nijina.link/graph");
     expect(locs).toContain("https://nijina.link/schedule");
     expect(locs).toContain("https://nijina.link/units");
+    expect(locs).toContain("https://nijina.link/terms");
+    expect(locs).toContain("https://nijina.link/privacy");
     for (const liver of snapshot.livers) {
       expect(locs).toContain(`https://nijina.link/livers/${liver.slug}`);
     }
@@ -96,6 +98,18 @@ describe("seo & sitemap engine", () => {
     expect(pairBA.status).toBe(200);
     expect(pairAB.canonicalUrl).toBe("https://nijina.link/pairs/kenmochi-toya/mito-tsukino");
     expect(pairBA.canonicalUrl).toBe(pairAB.canonicalUrl);
+
+    const terms = buildPageSeoMeta(snapshot, "/terms");
+    expect(terms.status).toBe(200);
+    expect(terms.title).toContain("利用規約");
+    expect(terms.canonicalUrl).toBe("https://nijina.link/terms");
+    expect(terms.jsonLd.some((x) => x["@type"] === "WebPage")).toBe(true);
+
+    const privacy = buildPageSeoMeta(snapshot, "/privacy");
+    expect(privacy.status).toBe(200);
+    expect(privacy.title).toContain("プライバシーポリシー");
+    expect(privacy.canonicalUrl).toBe("https://nijina.link/privacy");
+    expect(privacy.jsonLd.some((x) => x["@type"] === "WebPage")).toBe(true);
   });
 
   it("returns 404 and noindex for nonexistent liver, pair, or unknown path", () => {

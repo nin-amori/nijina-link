@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import type { GraphSnapshot } from "@nijina/schema";
+import type { Lang } from "../lib/api";
 import { BrandIcon } from "./BrandLogo";
 
 interface FooterProps {
   snapshot: GraphSnapshot;
+  onNavigate: (path: string) => void;
+  lang?: Lang;
 }
 
 interface LiveTelemetry {
@@ -13,7 +16,7 @@ interface LiveTelemetry {
   submissionsHold: number;
 }
 
-export function Footer({ snapshot }: FooterProps) {
+export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
   const [telemetry, setTelemetry] = useState<LiveTelemetry | null>(null);
   const [triageMode, setTriageMode] = useState<string | null>(null);
 
@@ -78,6 +81,40 @@ export function Footer({ snapshot }: FooterProps) {
                 : "Cloudflare Workers + Decisions API"}
             </span>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <a
+              href="/terms"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/terms");
+              }}
+              className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "利用規約" : "Terms of Service"}
+            </a>
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/privacy");
+              }}
+              className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "プライバシーポリシー" : "Privacy Policy"}
+            </a>
+            <a
+              href="https://x.com/nin_amori"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
+            >
+              {lang === "ja" ? "運営: Amori (@nin_amori)" : "Operator: Amori (@nin_amori)"}
+            </a>
+          </div>
+          <p className="text-[11px] text-slate-400">© 2026 Amori · nijina.link</p>
         </div>
       </div>
     </footer>

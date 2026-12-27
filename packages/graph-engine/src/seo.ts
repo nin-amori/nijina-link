@@ -146,6 +146,18 @@ export function generateSitemapXml(
     changefreq: "weekly",
     priority: "0.7",
   });
+  pushEntry({
+    loc: `${base}/terms`,
+    lastmod: snapshotLastmod,
+    changefreq: "monthly",
+    priority: "0.3",
+  });
+  pushEntry({
+    loc: `${base}/privacy`,
+    lastmod: snapshotLastmod,
+    changefreq: "monthly",
+    priority: "0.3",
+  });
 
   // Liver detail pages (sorted by slug for deterministic XML diffs)
   const sortedLivers = [...snapshot.livers].sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
@@ -350,6 +362,66 @@ export function buildPageSeoMeta(
         buildBreadcrumbList([
           { name: SITE_NAME, url: `${base}/` },
           { name: "ユニット一覧", url },
+        ]),
+      ],
+    };
+  }
+
+  if (path === "/terms") {
+    const title = `利用規約 | ${SITE_NAME}`;
+    const description =
+      "にじナ！（nijina.link）の利用規約。非公式ファンサイトの位置づけ、著作権・出典明記、情報提供機能（Loop C）のルール、禁止事項、運営者情報（Amori）を記載しています。";
+    const url = `${base}/terms`;
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "website",
+      ogImage: defaultOgImage,
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: title,
+          url,
+          description,
+          inLanguage: "ja",
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "利用規約", url },
+        ]),
+      ],
+    };
+  }
+
+  if (path === "/privacy") {
+    const title = `プライバシーポリシー | ${SITE_NAME}`;
+    const description =
+      "にじナ！（nijina.link）のプライバシーポリシー。localStorage利用、情報提供フォーム（Gemini API審査・原文破棄ルール）、外部サービス、運営者連絡先（Amori）について記載しています。";
+    const url = `${base}/privacy`;
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "website",
+      ogImage: defaultOgImage,
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: title,
+          url,
+          description,
+          inLanguage: "ja",
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "プライバシーポリシー", url },
         ]),
       ],
     };

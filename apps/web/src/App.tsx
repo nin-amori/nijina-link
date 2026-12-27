@@ -12,6 +12,8 @@ import { LiverDetailPage } from "./pages/LiverDetailPage";
 import { PairDetailPage } from "./pages/PairDetailPage";
 import { SchedulePage } from "./pages/SchedulePage";
 import { UnitsPage } from "./pages/UnitsPage";
+import { TermsPage } from "./pages/TermsPage";
+import { PrivacyPage } from "./pages/PrivacyPage";
 
 export function App() {
   const [snapshot, setSnapshot] = useState<GraphSnapshot | null>(null);
@@ -131,6 +133,12 @@ export function App() {
     if (path === "/units") {
       return <UnitsPage snapshot={snapshot} lang={lang} onNavigate={navigate} />;
     }
+    if (path === "/terms") {
+      return <TermsPage lang={lang} onNavigate={navigate} />;
+    }
+    if (path === "/privacy") {
+      return <PrivacyPage lang={lang} onNavigate={navigate} />;
+    }
     const liverMatch = path.match(/^\/livers\/([^/]+)$/);
     if (liverMatch) {
       return (
@@ -183,7 +191,7 @@ export function App() {
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">{renderPage()}</main>
 
-      <Footer snapshot={snapshot} />
+      <Footer snapshot={snapshot} onNavigate={navigate} lang={lang} />
 
       <SubmissionModal
         isOpen={submitModalOpen}
@@ -191,6 +199,7 @@ export function App() {
         livers={snapshot.livers}
         defaultTargetLiverIds={submitTargetIds}
         lang={lang}
+        onNavigate={navigate}
       />
     </div>
   );

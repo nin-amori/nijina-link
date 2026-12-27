@@ -9,6 +9,7 @@ interface SubmissionModalProps {
   livers: Liver[];
   defaultTargetLiverIds?: string[];
   lang: Lang;
+  onNavigate?: (path: string) => void;
 }
 
 export function SubmissionModal({
@@ -17,6 +18,7 @@ export function SubmissionModal({
   livers,
   defaultTargetLiverIds = [],
   lang,
+  onNavigate,
 }: SubmissionModalProps) {
   const [text, setText] = useState("");
   const [sourceUrl, setSourceUrl] = useState("");
@@ -170,6 +172,74 @@ export function SubmissionModal({
               {error}
             </div>
           )}
+
+          <p className="text-[11px] leading-relaxed text-slate-500">
+            {lang === "ja" ? (
+              <>
+                送信により、
+                <a
+                  href="/terms"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      resetAndClose();
+                      onNavigate("/terms");
+                    }
+                  }}
+                  className="font-semibold text-indigo-600 underline hover:text-indigo-800"
+                >
+                  利用規約
+                </a>
+                および
+                <a
+                  href="/privacy"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      resetAndClose();
+                      onNavigate("/privacy");
+                    }
+                  }}
+                  className="font-semibold text-indigo-600 underline hover:text-indigo-800"
+                >
+                  プライバシーポリシー
+                </a>
+                （Gemini APIによる自動審査を含む）に同意したものとみなします。個人情報は入力しないでください。
+              </>
+            ) : (
+              <>
+                By submitting, you agree to the{" "}
+                <a
+                  href="/terms"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      resetAndClose();
+                      onNavigate("/terms");
+                    }
+                  }}
+                  className="font-semibold text-indigo-600 underline hover:text-indigo-800"
+                >
+                  Terms
+                </a>{" "}
+                and{" "}
+                <a
+                  href="/privacy"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      resetAndClose();
+                      onNavigate("/privacy");
+                    }
+                  }}
+                  className="font-semibold text-indigo-600 underline hover:text-indigo-800"
+                >
+                  Privacy Policy
+                </a>
+                . Do not include personal information.
+              </>
+            )}
+          </p>
 
           <button
             type="submit"

@@ -20,6 +20,8 @@
       "/graph",
       "/schedule",
       "/units",
+      "/terms",
+      "/privacy",
       "/livers/*",
       "/pairs/*"
     ]

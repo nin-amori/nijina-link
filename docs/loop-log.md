@@ -64,9 +64,14 @@
 - 再利用コンポーネント `apps/web/src/components/BrandLogo.tsx` を新設し、`Header.tsx`・`Footer.tsx`・`index.html`（favicon / apple-touch-icon / manifest / theme-color）へ統合
 - `packages/graph-engine/src/seo.ts` の全ページにデフォルト OGP 画像（`https://nijina.link/og-image.png`）を設定し、単体テスト・スモークテストを拡充
 
+### Loop 10（2026-12-27）— 利用規約（`/terms`）・プライバシーポリシー（`/privacy`）整備
+- 運営者 **Amori**（`https://x.com/nin_amori`）を明記した利用規約（`TermsPage.tsx`）とプライバシーポリシー（`PrivacyPage.tsx`）を新設
+- `Footer.tsx` に `/terms`・`/privacy`・運営者 X リンクを追加し、`SubmissionModal.tsx` に送信前の同意案内リンクを追加
+- `wrangler.jsonc` の `run_worker_first`・`seo.ts`（`sitemap.xml` / `WebPage` JSON-LD / OGP）・単体テスト・スモークテストへ `/terms`・`/privacy` を追加
+
 ---
 
-## 次回改善候補キュー（Loop 10 以降）
+## 次回改善候補キュー（Loop 11 以降）
 
 - [x] **UI小改善**: ヘッダー検索欄プレースホルダーを「検索...」等に短縮し、狭い画面での見切れを解消
 - [x] **UI小改善**: ライバー詳細ページ（`LiverDetailPage.tsx`）の「マイ推しに登録」「この人の情報を提供」ボタンに `whitespace-nowrap` を付与

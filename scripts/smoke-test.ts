@@ -62,6 +62,21 @@ async function run() {
       }
     });
 
+    await assertOk("/terms", (html) => {
+      if (!html.includes("利用規約") || !html.includes("https://nijina.link/terms")) {
+        throw new Error("Terms page missing expected title or canonical URL");
+      }
+    });
+
+    await assertOk("/privacy", (html) => {
+      if (
+        !html.includes("プライバシーポリシー") ||
+        !html.includes("https://nijina.link/privacy")
+      ) {
+        throw new Error("Privacy page missing expected title or canonical URL");
+      }
+    });
+
     // Soft 404 prevention: unknown liver must return real HTTP 404 + noindex
     const badLiverRes = await fetch(`${baseUrl}/livers/non-existent-seo-check`);
     const badLiverHtml = await badLiverRes.text();
