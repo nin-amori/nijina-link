@@ -7,9 +7,11 @@ import type {
   GraphSnapshot,
   Liver,
   MasterDataset,
+  RelationQualifier,
   Stream,
 } from "@nijina/schema";
 import { generateInsights } from "./insights.js";
+import { getQualifierScaleWeight, sortQualifiers } from "./qualifiers.js";
 
 function pairKey(a: string, b: string): string {
   return a < b ? `${a}__${b}` : `${b}__${a}`;
@@ -24,6 +26,7 @@ interface EdgeAccumulator {
   streamIds: Set<string>;
   sharedGroupIds: Set<string>;
   sharedEventIds: Set<string>;
+  qualifiers: RelationQualifier[];
   dates: string[];
 }
 
@@ -114,6 +117,7 @@ export function getPairSummary(snapshot: GraphSnapshot, slugOrIdA: string, slugO
     liverA,
     liverB,
     edge,
+    qualifiers: edge?.qualifiers ?? [],
     sharedStreams,
     sharedGroups,
     sharedEvents,
@@ -242,6 +246,7 @@ export function buildGraphSnapshot(
         streamIds: new Set<string>(),
         sharedGroupIds: new Set<string>(),
         sharedEventIds: new Set<string>(),
+        qualifiers: [],
         dates: [],
       };
       accMap.set(key, acc);
@@ -292,16 +297,126 @@ export function buildGraphSnapshot(
     }
   }
 
+  // Curated relation qualifiers (respect, show, team, hobby, mentor/junior, etc.)
+  for (const rel of dataset.relations ?? []) {
+    if (rel.fromLiverId === rel.toLiverId) continue;
+    const acc = getAcc(rel.fromLiverId, rel.toLiverId);
+    acc.kinds.add("relation");
+    acc.qualifiers.push(rel);
+  }
+
+  const groupMap = new Map(dataset.groups.map((g) => [g.id, g]));
+  const eventMap = new Map(dataset.events.map((ev) => [ev.id, ev]));
+
   const edges: GraphEdge[] = Array.from(accMap.entries()).map(([id, acc]) => {
     const srcLiver = liverMap.get(acc.source)!;
     const tgtLiver = liverMap.get(acc.target)!;
     const sortedDates = [...acc.dates].sort();
     const isCrossBranch = srcLiver.branch !== tgtLiver.branch;
+
+    // Auto-derive structural & activity qualifiers alongside curated tags
+    const derivedQualifiers: RelationQualifier[] = [];
+    for (const groupId of acc.sharedGroupIds) {
+      const group = groupMap.get(groupId);
+      if (!group) continue;
+      const kind =
+        group.kind === "wave"
+          ? "same_wave"
+          : group.kind === "official_unit"
+            ? "same_unit"
+            : "combo_nickname";
+      const scale = group.kind === "unofficial_combo" ? "medium" : "major";
+      const prefixJa =
+        group.kind === "wave" ? "同期" : group.kind === "official_unit" ? "同ユニット" : "コンビ";
+      const prefixEn =
+        group.kind === "wave" ? "Same Wave" : group.kind === "official_unit" ? "Same Unit" : "Combo";
+      derivedQualifiers.push({
+        id: `auto-grp-${id}-${groupId}`,
+        fromLiverId: acc.source,
+        toLiverId: acc.target,
+        directed: false,
+        kind,
+        scale,
+        labelJa: `${prefixJa}: ${group.nameJa}`,
+        labelEn: `${prefixEn}: ${group.nameEn}`,
+        detailJa: group.descriptionJa,
+        detailEn: group.descriptionEn,
+        autoDerived: true,
+        addedVia: "auto_derived",
+      });
+    }
+
+    for (const eventId of acc.sharedEventIds) {
+      const ev = eventMap.get(eventId);
+      if (!ev) continue;
+      derivedQualifiers.push({
+        id: `auto-ev-${id}-${eventId}`,
+        fromLiverId: acc.source,
+        toLiverId: acc.target,
+        directed: false,
+        kind: "same_event",
+        scale: "medium",
+        labelJa: `同企画: ${ev.nameJa}`,
+        labelEn: `Same Event: ${ev.nameEn}`,
+        detailJa: ev.descriptionJa,
+        detailEn: ev.descriptionEn,
+        autoDerived: true,
+        addedVia: "auto_derived",
+      });
+    }
+
+    if (acc.musicCount >= 1) {
+      derivedQualifiers.push({
+        id: `auto-music-${id}`,
+        fromLiverId: acc.source,
+        toLiverId: acc.target,
+        directed: false,
+        kind: "music_partner",
+        scale: "medium",
+        labelJa: `音楽コラボ ${acc.musicCount}回`,
+        labelEn: `Music Collab x${acc.musicCount}`,
+        detailJa: "歌枠・歌ってみた・音楽企画での共演記録があります。",
+        detailEn: "Collaborated on music or vocal streams.",
+        autoDerived: true,
+        addedVia: "auto_derived",
+      });
+    }
+
+    if (isCrossBranch && acc.collabCount >= 1) {
+      derivedQualifiers.push({
+        id: `auto-cross-${id}`,
+        fromLiverId: acc.source,
+        toLiverId: acc.target,
+        directed: false,
+        kind: "language_bridge",
+        scale: "minor",
+        labelJa: "JP×EN 越境コラボ",
+        labelEn: "JP×EN Cross-Branch",
+        detailJa: "支部の壁を越えて配信で共演しています。",
+        detailEn: "Collaborated directly across branches.",
+        autoDerived: true,
+        addedVia: "auto_derived",
+      });
+    }
+
+    const seenQualIds = new Set<string>();
+    const mergedQualifiers = [...acc.qualifiers, ...derivedQualifiers].filter((q) => {
+      if (seenQualIds.has(q.id)) return false;
+      seenQualIds.add(q.id);
+      return true;
+    });
+    const qualifiers = sortQualifiers(mergedQualifiers);
+    const curatedWeight = acc.qualifiers.reduce(
+      (sum, q) => sum + getQualifierScaleWeight(q.scale),
+      0
+    );
+
     const weight =
       acc.collabCount * 1.6 +
       acc.musicCount * 1.0 +
       acc.sharedGroupIds.size * 2.2 +
-      acc.sharedEventIds.size * 0.9;
+      acc.sharedEventIds.size * 0.9 +
+      curatedWeight;
 
     return {
       id,
@@ -317,6 +432,7 @@ export function buildGraphSnapshot(
       streamIds: Array.from(acc.streamIds),
       sharedGroupIds: Array.from(acc.sharedGroupIds),
       sharedEventIds: Array.from(acc.sharedEventIds),
+      qualifiers,
     };
   });
 

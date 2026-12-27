@@ -97,9 +97,16 @@
 - `worker/index.ts`（`GET /api/streams`, `GET /api/streams/:id`）・`wrangler.jsonc`（`run_worker_first` に `/streams/*` 追加）
 - `seo.ts` に `VideoObject` JSON-LD・`og:type="video.other"`・YouTube サムネイル `og:image`・`sitemap.xml` 全配信登録・Soft 404 防止を追加
 
+### Loop 15（2026-12-27）— 関係性修飾システム（大小・双方向/片方向）実装
+- スキーマ（`RelationQualifierKindSchema` 13種 / `RelationScaleSchema` 大・中・小 / `RelationQualifierSchema`）および `GraphEdge.qualifiers` を新設
+- `packages/graph-engine/src/qualifiers.ts` と `loader.ts`（`data/relations/*.yaml` 検証読み込み）を追加
+- `graph-builder.ts` でキュレーション修飾（`data/relations/qualifiers.yaml` 37件: 尊敬・番組一緒・大会チーム・ゲームチーム・同じ趣味・先輩後輩・びーぴーえむ等）と構造からの自動抽出（`same_unit` / `same_wave` / `combo_nickname` / `same_event` / `music_partner` / `language_bridge`）を統合
+- `RelationQualifierBadge.tsx`（バッジ＋詳細カード）を新設し、`PairDetailPage`（大/中/小フィルタ＋リンク付き共有ユニット/企画）・`GraphPage`（修飾タグフィルタ＋エッジインスペクター）・`LiverDetailPage`（上位2タグ表示）・`SubmissionModal`（関係性タグ提案デモ）へ統合
+- `/api/graph?qualifierKind=...`・ペア詳細 SEO description 反映・単体/スモークテスト拡充
+
 ---
 
-## 次回改善候補キュー（Loop 15 以降）
+## 次回改善候補キュー（Loop 16 以降）
 
 - [x] **UI小改善**: ヘッダー検索欄プレースホルダーを「検索...」等に短縮し、狭い画面での見切れを解消
 - [x] **UI小改善**: ライバー詳細ページ（`LiverDetailPage.tsx`）の「マイ推しに登録」「この人の情報を提供」ボタンに `whitespace-nowrap` を付与

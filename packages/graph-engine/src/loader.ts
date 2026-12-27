@@ -1,12 +1,14 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
 import {
   EventSchema,
   GroupSchema,
   LiverSchema,
+  RelationQualifierSchema,
   StreamSchema,
   type MasterDataset,
+  type RelationQualifier,
 } from "@nijina/schema";
 import { isMembersOnlyText } from "./extractor.js";
 
@@ -53,7 +55,18 @@ export function loadMasterDataset(dataDir: string): MasterDataset {
       return true;
     });
 
-  const dataset: MasterDataset = { livers, groups, events, streams };
+  const relationsDir = join(dataDir, "relations");
+  let relations: RelationQualifier[] = [];
+  if (existsSync(relationsDir)) {
+    const relationFiles = readdirSync(relationsDir)
+      .filter((f) => f.endsWith(".yaml") || f.endsWith(".yml"))
+      .sort();
+    relations = relationFiles.flatMap((file) =>
+      readYamlArray(join(relationsDir, file), (item) => RelationQualifierSchema.parse(item))
+    );
+  }
+
+  const dataset: MasterDataset = { livers, groups, events, streams, relations };
   validateDatasetIntegrity(dataset);
   return dataset;
 }
@@ -132,6 +145,21 @@ export function validateDatasetIntegrity(dataset: MasterDataset): void {
     }
     if (stream.eventId && !eventIds.has(stream.eventId)) {
       errors.push(`Stream ${stream.id} references unknown eventId: ${stream.eventId}`);
+    }
+  }
+
+  const relationIds = new Set<string>();
+  for (const rel of dataset.relations ?? []) {
+    if (relationIds.has(rel.id)) errors.push(`Duplicate relation id: ${rel.id}`);
+    relationIds.add(rel.id);
+    if (rel.fromLiverId === rel.toLiverId) {
+      errors.push(`Self-loop relation prohibited: ${rel.id}`);
+    }
+    if (!liverIds.has(rel.fromLiverId)) {
+      errors.push(`Relation ${rel.id} references unknown fromLiverId: ${rel.fromLiverId}`);
+    }
+    if (!liverIds.has(rel.toLiverId)) {
+      errors.push(`Relation ${rel.id} references unknown toLiverId: ${rel.toLiverId}`);
     }
   }
 

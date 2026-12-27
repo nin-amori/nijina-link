@@ -5,6 +5,7 @@ import { displayName, type Lang } from "../lib/api";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { StreamCard } from "../components/StreamCard";
 import { LiverAvatar } from "../components/LiverAvatar";
+import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
 
 interface LiverDetailPageProps {
   snapshot: GraphSnapshot;
@@ -217,29 +218,38 @@ export function LiverDetailPage({
                 <button
                   key={edge.id}
                   onClick={() => onNavigate(`/pairs/${liver.slug}/${other.slug}`)}
-                  className="flex w-full items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-left transition hover:border-indigo-200 hover:bg-indigo-50"
+                  className="flex w-full flex-col gap-1.5 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-left transition hover:border-indigo-200 hover:bg-indigo-50"
                 >
-                  <div className="flex items-center gap-2">
-                    <LiverAvatar
-                      name={displayName(other, lang)}
-                      avatarUrl={other.avatarUrl}
-                      colorHex={other.colorHex}
-                      oshiMark={other.oshiMark}
-                      size="sm"
-                      graduated={other.status === "graduated"}
-                    />
-                    <span className="text-sm font-bold text-slate-800">
-                      {displayName(other, lang)}
-                    </span>
-                    {edge.isCrossBranch && (
-                      <span className="rounded bg-amber-100 px-1.5 text-[9px] font-bold text-amber-800">
-                        越境
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <LiverAvatar
+                        name={displayName(other, lang)}
+                        avatarUrl={other.avatarUrl}
+                        colorHex={other.colorHex}
+                        oshiMark={other.oshiMark}
+                        size="sm"
+                        graduated={other.status === "graduated"}
+                      />
+                      <span className="text-sm font-bold text-slate-800">
+                        {displayName(other, lang)}
                       </span>
-                    )}
+                      {edge.isCrossBranch && (
+                        <span className="rounded bg-amber-100 px-1.5 text-[9px] font-bold text-amber-800">
+                          越境
+                        </span>
+                      )}
+                    </div>
+                    <span className="shrink-0 text-xs font-semibold text-indigo-600">
+                      コラボ {edge.collabCount}回 →
+                    </span>
                   </div>
-                  <span className="text-xs font-semibold text-indigo-600">
-                    コラボ {edge.collabCount}回 →
-                  </span>
+                  {(edge.qualifiers ?? []).length > 0 && (
+                    <div className="flex flex-wrap gap-1 pl-9">
+                      {edge.qualifiers.slice(0, 2).map((q) => (
+                        <RelationQualifierBadge key={q.id} qualifier={q} lang={lang} compact />
+                      ))}
+                    </div>
+                  )}
                 </button>
               ))}
             </div>

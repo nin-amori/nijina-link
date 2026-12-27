@@ -89,8 +89,45 @@ export const StreamSchema = z.object({
 });
 export type Stream = z.infer<typeof StreamSchema>;
 
-export const EdgeKindSchema = z.enum(["collab", "wave", "unit", "music", "event"]);
+export const EdgeKindSchema = z.enum(["collab", "wave", "unit", "music", "event", "relation"]);
 export type EdgeKind = z.infer<typeof EdgeKindSchema>;
+
+export const RelationQualifierKindSchema = z.enum([
+  "same_unit",
+  "same_wave",
+  "same_event",
+  "respect",
+  "same_show",
+  "game_team",
+  "tournament_team",
+  "shared_hobby",
+  "mentor_junior",
+  "combo_nickname",
+  "music_partner",
+  "language_bridge",
+  "other",
+]);
+export type RelationQualifierKind = z.infer<typeof RelationQualifierKindSchema>;
+
+export const RelationScaleSchema = z.enum(["major", "medium", "minor"]);
+export type RelationScale = z.infer<typeof RelationScaleSchema>;
+
+export const RelationQualifierSchema = z.object({
+  id: z.string().min(1),
+  fromLiverId: z.string().min(1),
+  toLiverId: z.string().min(1),
+  directed: z.boolean().default(false),
+  kind: RelationQualifierKindSchema,
+  scale: RelationScaleSchema.default("medium"),
+  labelJa: z.string().min(1),
+  labelEn: z.string().min(1),
+  detailJa: z.string().default(""),
+  detailEn: z.string().default(""),
+  sourceUrl: z.string().url().optional(),
+  autoDerived: z.boolean().default(false),
+  addedVia: z.enum(["master", "auto_derived", "community_loop_c"]).default("master"),
+});
+export type RelationQualifier = z.infer<typeof RelationQualifierSchema>;
 
 export const GraphNodeSchema = z.object({
   id: z.string(),
@@ -126,6 +163,7 @@ export const GraphEdgeSchema = z.object({
   streamIds: z.array(z.string()),
   sharedGroupIds: z.array(z.string()),
   sharedEventIds: z.array(z.string()),
+  qualifiers: z.array(RelationQualifierSchema).default([]),
 });
 export type GraphEdge = z.infer<typeof GraphEdgeSchema>;
 
@@ -257,5 +295,6 @@ export const MasterDatasetSchema = z.object({
   groups: z.array(GroupSchema),
   events: z.array(EventSchema),
   streams: z.array(StreamSchema),
+  relations: z.array(RelationQualifierSchema).default([]),
 });
 export type MasterDataset = z.infer<typeof MasterDatasetSchema>;

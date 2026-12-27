@@ -165,6 +165,18 @@ export function SubmissionModal({
             >
               NG例（メン限・前世）
             </button>
+            <button
+              type="button"
+              onClick={() =>
+                fillPreset(
+                  "加賀美ハヤトと社築はカードゲーム（TCG）という同じ趣味で何度も対戦コラボしています！関係性タグ『同じ趣味』を追加してほしいです。",
+                  "https://www.youtube.com/channel/UCmovZ2th3Sqpd00F5RdeigQ"
+                )
+              }
+              className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700 hover:bg-indigo-100"
+            >
+              関係性タグ提案（趣味・尊敬等）
+            </button>
           </div>
 
           {error && (

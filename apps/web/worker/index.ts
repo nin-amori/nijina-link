@@ -133,6 +133,7 @@ app.get("/api/graph", async (c) => {
   const branch = c.req.query("branch") ?? "ALL";
   const includeGraduated = c.req.query("includeGraduated") !== "false";
   const edgeType = c.req.query("edgeType") ?? "ALL";
+  const qualifierKind = c.req.query("qualifierKind") ?? "ALL";
   const focusId = c.req.query("focusId") ?? "";
 
   let nodes = snapshot.nodes.filter((n) => {
@@ -145,8 +146,23 @@ app.get("/api/graph", async (c) => {
   let edges = snapshot.edges.filter((e) => {
     if (!nodeIds.has(e.source) || !nodeIds.has(e.target)) return false;
     if (edgeType !== "ALL" && !e.kinds.includes(edgeType as EdgeKind)) return false;
+    if (
+      qualifierKind !== "ALL" &&
+      !(e.qualifiers ?? []).some((q) => q.kind === qualifierKind)
+    ) {
+      return false;
+    }
     return true;
   });
+
+  if (qualifierKind !== "ALL") {
+    const activeIds = new Set<string>();
+    for (const e of edges) {
+      activeIds.add(e.source);
+      activeIds.add(e.target);
+    }
+    nodes = nodes.filter((n) => activeIds.has(n.id));
+  }
 
   if (focusId && nodeIds.has(focusId)) {
     const circle = getOshiCircle(edges, [focusId]);

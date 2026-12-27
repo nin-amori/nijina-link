@@ -1,0 +1,490 @@
+# Curated relation qualifiers (public facts only; zero private/members-only content)
+# Scales: major (大), medium (中), minor (小)
+
+# === 尊敬・憧れ (respect, directed: true) ===
+- id: rel-respect-toya-mito
+  fromLiverId: kenmochi-toya
+  toLiverId: mito-tsukino
+  directed: true
+  kind: respect
+  scale: medium
+  labelJa: 企画力・先駆者への尊敬
+  labelEn: Respects as pioneer & creator
+  detailJa: にじさんじ1期生の先輩である月ノ美兎の企画力・トーク力に深い敬意を抱いており、名コラボを多数生み出している。
+  detailEn: Deeply respects 1st-wave pioneer Mito Tsukino for her creative projects and banter.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-respect-salome-mito
+  fromLiverId: salome-hyakumantenbara
+  toLiverId: mito-tsukino
+  directed: true
+  kind: respect
+  scale: medium
+  labelJa: 憧れの先輩
+  labelEn: Looks up to as senpai
+  detailJa: 公開配信等でたびたび月ノ美兎への憧れとリスペクトを語っている。
+  detailEn: Frequently expresses admiration for Mito Tsukino in public streams.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-respect-haru-hayato
+  fromLiverId: haru-kaida
+  toLiverId: hayato-kagami
+  directed: true
+  kind: respect
+  scale: medium
+  labelJa: 頼れる先輩・社長
+  labelEn: Respects as mentor-like senpai
+  detailJa: ROF-MAO で共演する先輩・加賀美ハヤトの包容力やパフォーマンスに厚い信頼と尊敬を寄せている。
+  detailEn: Admires ROF-MAO bandmate and senpai Hayato Kagami for his leadership and stage energy.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-respect-ittetsu-toya
+  fromLiverId: ittetsu-saiki
+  toLiverId: kenmochi-toya
+  directed: true
+  kind: respect
+  scale: medium
+  labelJa: ツッコミ・トークへの憧れ
+  labelEn: Admires sharp MC style
+  detailJa: 剣持刀也の鋭いトークや企画運営スタイルに強いリスペクトを持っている。
+  detailEn: Strongly respects Toya Kenmochi's razor-sharp commentary and hosting.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-respect-petra-toko
+  fromLiverId: petra-gurin
+  toLiverId: toko-inui
+  directed: true
+  kind: respect
+  scale: medium
+  labelJa: 歌声への憧れ
+  labelEn: Admires powerhouse vocals
+  detailJa: 戌亥とこの圧倒的な歌唱力に憧れており、JP×ENの音楽交流でも親しまれている。
+  detailEn: Admires Toko Inui's remarkable vocal talent across JP×EN music scenes.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-respect-sho-kuzuha
+  fromLiverId: sho-hoshirube
+  toLiverId: kuzuha
+  directed: true
+  kind: respect
+  scale: medium
+  labelJa: 憧れの先輩
+  labelEn: Respects as gaming senpai
+  detailJa: ゲーム実況や大会シーンを牽引する先輩・葛葉をリスペクトしている。
+  detailEn: Looks up to Kuzuha's presence across major gaming and tournament events.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-respect-kaisei-kanae
+  fromLiverId: kaisei
+  toLiverId: kanae
+  directed: true
+  kind: respect
+  scale: minor
+  labelJa: 配信スタイルへの敬意
+  labelEn: Respects streaming craft
+  detailJa: 長時間の丁寧な企画運営と幅広い交友を持つ先輩・叶へ敬意を持っている。
+  detailEn: Appreciates Kanae's calm hosting and wide cross-branch network.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-respect-alban-kuzuha
+  fromLiverId: alban-knox
+  toLiverId: kuzuha
+  directed: true
+  kind: respect
+  scale: minor
+  labelJa: 憧れのFPS先輩
+  labelEn: Admires as FPS senpai
+  detailJa: 国際コラボや大会を通じて葛葉のプレイスタイルにリスペクトを抱いている。
+  detailEn: Respects Kuzuha from international FPS and server scenes.
+  autoDerived: false
+  addedVia: master
+
+# === 番組一緒 (same_show, major) ===
+- id: rel-show-rofmaojuku-hayato-toya
+  fromLiverId: hayato-kagami
+  toLiverId: kenmochi-toya
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: 木10!ろふまお塾"
+  labelEn: "Co-host: Mokuju ROF-MAO Juku"
+  detailJa: ROF-MAO レギュラー冠番組で毎週共演。
+  detailEn: Weekly co-hosts on the flagship variety show ROF-MAO Juku.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-rofmaojuku-hayato-fuwa
+  fromLiverId: hayato-kagami
+  toLiverId: minato-fuwa
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: 木10!ろふまお塾"
+  labelEn: "Co-host: Mokuju ROF-MAO Juku"
+  detailJa: ROF-MAO レギュラー冠番組で毎週共演。
+  detailEn: Weekly co-hosts on the flagship variety show ROF-MAO Juku.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-rofmaojuku-hayato-haru
+  fromLiverId: hayato-kagami
+  toLiverId: haru-kaida
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: 木10!ろふまお塾"
+  labelEn: "Co-host: Mokuju ROF-MAO Juku"
+  detailJa: ROF-MAO レギュラー冠番組で毎週共演。
+  detailEn: Weekly co-hosts on the flagship variety show ROF-MAO Juku.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-rofmaojuku-toya-fuwa
+  fromLiverId: kenmochi-toya
+  toLiverId: minato-fuwa
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: 木10!ろふまお塾"
+  labelEn: "Co-host: Mokuju ROF-MAO Juku"
+  detailJa: ROF-MAO レギュラー冠番組で毎週共演。
+  detailEn: Weekly co-hosts on the flagship variety show ROF-MAO Juku.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-rofmaojuku-toya-haru
+  fromLiverId: kenmochi-toya
+  toLiverId: haru-kaida
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: 木10!ろふまお塾"
+  labelEn: "Co-host: Mokuju ROF-MAO Juku"
+  detailJa: ROF-MAO レギュラー冠番組で毎週共演。
+  detailEn: Weekly co-hosts on the flagship variety show ROF-MAO Juku.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-rofmaojuku-fuwa-haru
+  fromLiverId: minato-fuwa
+  toLiverId: haru-kaida
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: 木10!ろふまお塾"
+  labelEn: "Co-host: Mokuju ROF-MAO Juku"
+  detailJa: ROF-MAO レギュラー冠番組で毎週共演。
+  detailEn: Weekly co-hosts on the flagship variety show ROF-MAO Juku.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-chronoir-kanae-kuzuha
+  fromLiverId: kanae
+  toLiverId: kuzuha
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: くろのわーるが何かやる"
+  labelEn: "Co-host: ChroNoiR Variety Show"
+  detailJa: ChroNoiR 冠レギュラー番組で数々の名企画を共同進行。
+  detailEn: Regular co-hosts of the popular ChroNoiR variety show.
+  autoDerived: false
+  addedVia: master
+
+# === 大会チーム (tournament_team) ===
+- id: rel-tourney-koshien-kuzuha-kanae
+  fromLiverId: kuzuha
+  toLiverId: kanae
+  directed: false
+  kind: tournament_team
+  scale: major
+  labelJa: 大会常連ライバル＆共闘
+  labelEn: Tournament rivals & teammates
+  detailJa: にじさんじ甲子園やFPSカスタムなど数々の大型大会で切磋琢磨。
+  detailEn: Frequent rivals and teammates in major Koshien and FPS tournaments.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-fps-lauren-kuzuha
+  fromLiverId: lauren-iroas
+  toLiverId: kuzuha
+  directed: false
+  kind: tournament_team
+  scale: major
+  labelJa: "大会チーム: FPSカスタム"
+  labelEn: FPS Tournament Teammates
+  detailJa: VALORANT や APEX 等の大型大会・カスタムで度々チームを組む熱量コンビ。
+  detailEn: High-energy FPS teammates across major custom tournaments.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-fps-kagetsu-rou
+  fromLiverId: kagetsu-murakumo
+  toLiverId: rou-koyanagi
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: Dytica FPS勢"
+  labelEn: Dytica FPS Duo
+  detailJa: FPS系カスタムやスクリムで抜群の連携を見せる同期コンビ。
+  detailEn: Strong tactical synergy in FPS custom lobbies and scrims.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-koshien-saku-yuika
+  fromLiverId: saku-sasaki
+  toLiverId: yuika-shiina
+  directed: false
+  kind: tournament_team
+  scale: major
+  labelJa: "大会チーム: 甲子園名監督ライバル"
+  labelEn: Iconic Koshien Rivals
+  detailJa: にじさんじ甲子園を象徴する名監督・選手コンビとして毎年盛り上げている。
+  detailEn: Signature friendly rivalry energizing Nijisanji Koshien every summer.
+  autoDerived: false
+  addedVia: master
+
+# === 同じゲームチーム (game_team) ===
+- id: rel-game-gta-kanae-sara
+  fromLiverId: kanae
+  toLiverId: sara-hoshikawa
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同じゲームチーム: にじGTA 警察組"
+  labelEn: "Game Team: NijiGTA Police"
+  detailJa: にじさんじGTA等の大型サーバー企画で連携し、名シーンを多数生み出した。
+  detailEn: Teamed up memorably in major server events like NijiGTA.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-gta-lauren-ibrahim
+  fromLiverId: lauren-iroas
+  toLiverId: ibrahim
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同じゲームチーム: サーバー企画固定班"
+  labelEn: "Game Team: Server Event Squad"
+  detailJa: 大型GTA・マイクラ等のサーバー企画で度々行動を共にする名コンビ。
+  detailEn: Frequent partners in large-scale GTA and Minecraft server projects.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-fps-hibari-kanato
+  fromLiverId: hibari-watarai
+  toLiverId: kanato-fura
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同じゲームチーム: FPSデュオ"
+  labelEn: "Game Team: FPS Duo"
+  detailJa: VOLTACTION 同期としてFPS・アクションゲームで高いチームワークを発揮。
+  detailEn: High-chemistry FPS and co-op gaming duo within VOLTACTION.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-gta-shu-luca
+  fromLiverId: shu-yamino
+  toLiverId: luca-kaneshiro
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同じゲームチーム: 国際サーバー企画"
+  labelEn: "Game Team: Cross-Branch Server"
+  detailJa: マイクラ・GTA等の国際コラボでJP/ENの枠を越えて共闘。
+  detailEn: Joined forces across EN and JP Minecraft / GTA server sessions.
+  autoDerived: false
+  addedVia: master
+
+# === 同じ趣味 (shared_hobby, minor) ===
+- id: rel-hobby-tcg-hayato-yashiro
+  fromLiverId: hayato-kagami
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: カードゲーム（TCG）"
+  labelEn: "Shared Hobby: TCG"
+  detailJa: デュエマやMTG等のTCG愛が共通しており、開封・対戦・大会実況で共演が多い。
+  detailEn: Bond over deep trading card game passion, box openings, and matches.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-hobby-tcg-hayato-gaku
+  fromLiverId: hayato-kagami
+  toLiverId: gaku-fushimi
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: カードゲーム（TCG）"
+  labelEn: "Shared Hobby: TCG"
+  detailJa: カードゲーム好きの先輩後輩として熱く語り合うコラボが人気。
+  detailEn: Share enthusiastic trading card game chats and collabs.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-hobby-music-haru-tojiro
+  fromLiverId: haru-kaida
+  toLiverId: tojiro-genzuki
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: 作曲・DTM・楽器"
+  labelEn: "Shared Hobby: Music Production"
+  detailJa: VΔLZ の音楽組として作曲や編曲・演奏のこだわりを共有。
+  detailEn: Share deep craft in composition, arranging, and instrumental performance.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-hobby-music-haru-seraph
+  fromLiverId: haru-kaida
+  toLiverId: seraph-dazzlegarden
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: 楽器演奏・弾き語り"
+  labelEn: "Shared Hobby: Instruments & Vocals"
+  detailJa: ギターとバイオリンなど楽器演奏スキルが共通しており音楽談義でも盛り上がる。
+  detailEn: Bond over live instruments and acoustic musical performance.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-hobby-horror-rin-gaku
+  fromLiverId: rin-shizuka
+  toLiverId: gaku-fushimi
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: ホラーゲーム"
+  labelEn: "Shared Hobby: Horror Games"
+  detailJa: 深夜ホラーゲーム実況や同時視聴で親しまれる共通の趣味仲間。
+  detailEn: Share a fondness for late-night horror games and watch-alongs.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-hobby-mahjong-yashiro-dola
+  fromLiverId: kizuku-yashiro
+  toLiverId: dola
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: 麻雀・ボードゲーム"
+  labelEn: "Shared Hobby: Mahjong & Board Games"
+  detailJa: SEEDs 1期生同期であり、麻雀やアナログゲームでもたびたび卓を囲む。
+  detailEn: SEEDs 1st-wave friends frequently meeting at Mahjong and tabletop games.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-hobby-lang-oliver-elira
+  fromLiverId: oliver-evans
+  toLiverId: elira-pendora
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: 英語・日本語バイリンガル交流"
+  labelEn: "Shared Hobby: Bilingual Exchange"
+  detailJa: 日英バイリンガルとしてJP×ENの国際コラボや雑談の架け橋を担う。
+  detailEn: Bilingual hosts smoothing communication across JP and EN collaborations.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-hobby-lang-oliver-sonny
+  fromLiverId: oliver-evans
+  toLiverId: sonny-brisko
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: 語学・国際トーク"
+  labelEn: "Shared Hobby: Cross-Cultural Chat"
+  detailJa: 英語・日本語を交えた軽快なトークでJP/ENの距離を縮める仲。
+  detailEn: Natural bilingual banter bridging Japanese and global viewers.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-hobby-cooking-wen-yashiro
+  fromLiverId: wen-akagi
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "同じ趣味: 食・料理トーク"
+  labelEn: "Shared Hobby: Food & Cooking"
+  detailJa: グルメ・料理配信へのこだわりが共通点。
+  detailEn: Both appreciated for enthusiastic cooking and food talk.
+  autoDerived: false
+  addedVia: master
+
+# === 先輩・後輩 (mentor_junior, directed: true) ===
+- id: rel-mentor-kaede-mito
+  fromLiverId: mito-tsukino
+  toLiverId: sara-hoshikawa
+  directed: true
+  kind: mentor_junior
+  scale: minor
+  labelJa: 良き相談相手・先輩
+  labelEn: Senior guide
+  detailJa: にじさんじ初期から支えてきた1期生として後輩たちの目標・相談相手になっている。
+  detailEn: Acts as a pioneering senpai inspiring newer waves like Sara Hoshikawa.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-mentor-yashiro-akira
+  fromLiverId: kizuku-yashiro
+  toLiverId: akira-shikinagi
+  directed: true
+  kind: mentor_junior
+  scale: minor
+  labelJa: 企画MC・大会の先輩
+  labelEn: Senior MC figure
+  detailJa: 大会実況や幅広い知識のトークで後輩世代からも頼られる存在。
+  detailEn: Respected veteran voice guiding younger MC-focused livers.
+  autoDerived: false
+  addedVia: master
+
+# === コンビ・その他 (other, minor) ===
+- id: rel-other-bpm-oliver-leos
+  fromLiverId: oliver-evans
+  toLiverId: leos-vincent
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "トリオ通称: びーぴーえむ"
+  labelEn: "Trio: BPM"
+  detailJa: エデン組の教授（P）・マッドサイエンティスト（M）・ボディガード（B）による人気トリオ。
+  detailEn: Iconic Eden-gumi trio combining Bodyguard, Professor, and Mad Scientist.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-other-bpm-oliver-lain
+  fromLiverId: oliver-evans
+  toLiverId: lain-paterson
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "トリオ通称: びーぴーえむ"
+  labelEn: "Trio: BPM"
+  detailJa: エデン組の教授（P）とボディガード（B）の名掛け合いコンビ。
+  detailEn: Lively banter between Eden-gumi's Professor and Bodyguard.
+  autoDerived: false
+  addedVia: master
+
+- id: rel-other-bpm-leos-lain
+  fromLiverId: leos-vincent
+  toLiverId: lain-paterson
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "トリオ通称: びーぴーえむ"
+  labelEn: "Trio: BPM"
+  detailJa: エデン組のマッドサイエンティスト（M）とボディガード（B）の鉄板ツッコミ関係。
+  detailEn: Classic comedic synergy inside Eden-gumi's BPM trio.
+  autoDerived: false
+  addedVia: master

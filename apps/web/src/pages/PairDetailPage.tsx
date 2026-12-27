@@ -1,9 +1,11 @@
-import { ArrowRight, Plus, Route, Users } from "lucide-react";
-import type { GraphSnapshot, Liver } from "@nijina/schema";
+import { useState } from "react";
+import { ArrowRight, Plus, Route, Tags, Users } from "lucide-react";
+import type { GraphSnapshot, Liver, RelationScale } from "@nijina/schema";
 import { getPairSummary } from "@nijina/graph-engine";
 import { displayName, formatShortDate, type Lang } from "../lib/api";
 import { StreamCard } from "../components/StreamCard";
 import { LiverAvatar } from "../components/LiverAvatar";
+import { RelationQualifierCard } from "../components/RelationQualifierBadge";
 
 interface PairDetailPageProps {
   snapshot: GraphSnapshot;
@@ -22,6 +24,7 @@ export function PairDetailPage({
   onNavigate,
   onOpenSubmit,
 }: PairDetailPageProps) {
+  const [scaleFilter, setScaleFilter] = useState<"ALL" | RelationScale>("ALL");
   const summary = getPairSummary(snapshot, slugA, slugB);
   if (!summary) {
     return (
@@ -31,9 +34,20 @@ export function PairDetailPage({
     );
   }
 
-  const { liverA, liverB, edge, sharedStreams, sharedGroups, sharedEvents, mutualLivers, shortestPath } =
-    summary;
+  const {
+    liverA,
+    liverB,
+    edge,
+    qualifiers,
+    sharedStreams,
+    sharedGroups,
+    sharedEvents,
+    mutualLivers,
+    shortestPath,
+  } = summary;
   const liverMap = new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l]));
+  const filteredQualifiers =
+    scaleFilter === "ALL" ? qualifiers : qualifiers.filter((q) => q.scale === scaleFilter);
 
   return (
     <div className="space-y-6">
@@ -96,30 +110,82 @@ export function PairDetailPage({
 
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           {sharedGroups.map((g) => (
-            <span
+            <button
               key={g.id}
-              className="rounded-full px-3 py-1 text-xs font-bold text-white"
+              onClick={() => onNavigate(`/units/${g.slug}`)}
+              className="rounded-full px-3 py-1 text-xs font-bold text-white transition hover:opacity-85"
               style={{ backgroundColor: g.colorHex }}
             >
               {lang === "ja" ? g.nameJa : g.nameEn}
-            </span>
+            </button>
           ))}
           {sharedEvents.map((ev) => (
-            <span
+            <button
               key={ev.id}
-              className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200"
+              onClick={() => onNavigate(`/events/${ev.slug}`)}
+              className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200 transition hover:bg-amber-100"
             >
               🏆 {lang === "ja" ? ev.nameJa : ev.nameEn}
-            </span>
+            </button>
           ))}
           <button
             onClick={() => onOpenSubmit([liverA.id, liverB.id])}
             className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 hover:bg-indigo-100"
           >
             <Plus className="h-3.5 w-3.5" />
-            この2人のコラボ・愛称を提供
+            関係性タグ・コラボを提供
           </button>
         </div>
+      </section>
+
+      {/* Relation Qualifiers (Major / Medium / Minor) */}
+      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
+            <Tags className="h-4 w-4 text-rose-500" />
+            関係性修飾タグ（{filteredQualifiers.length}件）
+          </h2>
+          <div className="inline-flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-bold">
+            {(
+              [
+                ["ALL", `すべて (${qualifiers.length})`],
+                ["major", "大"],
+                ["medium", "中"],
+                ["minor", "小"],
+              ] as const
+            ).map(([k, label]) => (
+              <button
+                key={k}
+                onClick={() => setScaleFilter(k)}
+                className={`rounded-md px-2.5 py-1 transition ${
+                  scaleFilter === k
+                    ? "bg-white text-indigo-700 shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {filteredQualifiers.length > 0 ? (
+          <div className="grid gap-3 md:grid-cols-2">
+            {filteredQualifiers.map((q) => (
+              <RelationQualifierCard
+                key={q.id}
+                qualifier={q}
+                liverMap={liverMap}
+                lang={lang}
+                onNavigate={onNavigate}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-slate-500">
+            この規模の関係性修飾タグはまだ登録されていません。「関係性タグ・コラボを提供」から尊敬・番組・チーム・趣味などを提案できます！
+          </div>
+        )}
       </section>
 
       {/* Shortest Path (Six Degrees) */}

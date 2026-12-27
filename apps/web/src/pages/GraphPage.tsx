@@ -1,10 +1,21 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, Filter, Focus, Globe2, Plus } from "lucide-react";
-import type { EdgeKind, GraphEdge, GraphNode, GraphSnapshot } from "@nijina/schema";
-import { findShortestPath, getOshiCircle } from "@nijina/graph-engine";
+import type {
+  EdgeKind,
+  GraphEdge,
+  GraphNode,
+  GraphSnapshot,
+  RelationQualifierKind,
+} from "@nijina/schema";
+import {
+  findShortestPath,
+  getOshiCircle,
+  RELATION_QUALIFIER_META,
+} from "@nijina/graph-engine";
 import { displayName, type Lang } from "../lib/api";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
+import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
 
 interface GraphPageProps {
   snapshot: GraphSnapshot;
@@ -16,6 +27,7 @@ interface GraphPageProps {
 export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPageProps) {
   const [branch, setBranch] = useState<"ALL" | "JP" | "EN">("ALL");
   const [edgeKind, setEdgeKind] = useState<"ALL" | EdgeKind>("ALL");
+  const [qualifierKind, setQualifierKind] = useState<"ALL" | RelationQualifierKind>("ALL");
   const [period, setPeriod] = useState<"ALL" | "1Y" | "30D">("ALL");
   const [includeGraduated, setIncludeGraduated] = useState(true);
   const [focusId, setFocusId] = useState<string>("");
@@ -46,6 +58,12 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
     let edges = snapshot.edges.filter((e) => {
       if (!nodeIds.has(e.source) || !nodeIds.has(e.target)) return false;
       if (edgeKind !== "ALL" && !e.kinds.includes(edgeKind)) return false;
+      if (
+        qualifierKind !== "ALL" &&
+        !(e.qualifiers ?? []).some((q) => q.kind === qualifierKind)
+      ) {
+        return false;
+      }
       if (maxAgeMs !== null) {
         if (!e.lastCollabAt) return false;
         const ts = new Date(e.lastCollabAt).getTime();
@@ -53,6 +71,15 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
       }
       return true;
     });
+
+    if (qualifierKind !== "ALL") {
+      const connectedIds = new Set<string>();
+      for (const e of edges) {
+        connectedIds.add(e.source);
+        connectedIds.add(e.target);
+      }
+      nodes = nodes.filter((n) => connectedIds.has(n.id));
+    }
 
     if (focusId && nodeIds.has(focusId)) {
       const circle = getOshiCircle(edges, [focusId]);
@@ -62,7 +89,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
     }
 
     return { nodes, edges };
-  }, [snapshot, branch, edgeKind, period, includeGraduated, focusId]);
+  }, [snapshot, branch, edgeKind, qualifierKind, period, includeGraduated, focusId]);
 
   const shortestPathIds = useMemo(() => {
     if (!showPath) return null;
@@ -133,6 +160,37 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           <option value="unit">ユニット</option>
           <option value="wave">同期</option>
           <option value="event">大型企画</option>
+          <option value="relation">関係性修飾</option>
+        </select>
+
+        <select
+          value={qualifierKind}
+          onChange={(e) => setQualifierKind(e.target.value as "ALL" | RelationQualifierKind)}
+          className="rounded-lg border border-rose-200 bg-rose-50/40 px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+          aria-label="関係性修飾タグフィルタ"
+        >
+          <option value="ALL">すべての修飾タグ</option>
+          {(
+            [
+              "respect",
+              "same_show",
+              "tournament_team",
+              "game_team",
+              "shared_hobby",
+              "same_unit",
+              "same_wave",
+              "same_event",
+              "mentor_junior",
+              "combo_nickname",
+              "music_partner",
+              "language_bridge",
+              "other",
+            ] as const
+          ).map((k) => (
+            <option key={k} value={k}>
+              {RELATION_QUALIFIER_META[k].labelJa}
+            </option>
+          ))}
         </select>
 
         <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold" role="group" aria-label="Period filter">
@@ -295,6 +353,23 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                   共演回数: <strong>{selectedEdge.collabCount}</strong> 回 ／ 楽曲:{" "}
                   <strong>{selectedEdge.musicCount}</strong> 回
                 </div>
+                {(selectedEdge.qualifiers ?? []).length > 0 && (
+                  <div className="space-y-1.5 border-t border-slate-100 pt-2">
+                    <div className="text-[11px] font-bold text-slate-500">
+                      関係性修飾タグ ({selectedEdge.qualifiers.length})
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {selectedEdge.qualifiers.slice(0, 6).map((q) => (
+                        <RelationQualifierBadge key={q.id} qualifier={q} lang={lang} />
+                      ))}
+                      {selectedEdge.qualifiers.length > 6 && (
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">
+                          +{selectedEdge.qualifiers.length - 6}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
                 <button
                   onClick={() => onNavigate(`/pairs/${selectedEdge.source}/${selectedEdge.target}`)}
                   className="inline-flex w-full items-center justify-center gap-1 rounded-xl bg-indigo-600 py-2 text-xs font-bold text-white hover:bg-indigo-700"

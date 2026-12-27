@@ -21,6 +21,7 @@ const EDGE_COLORS: Record<EdgeKind, string> = {
   wave: "#94a3b8",
   unit: "#a855f7",
   event: "#f59e0b",
+  relation: "#e11d48",
 };
 
 function getPrimaryEdgeColor(edge: GraphEdge): string {
@@ -29,6 +30,7 @@ function getPrimaryEdgeColor(edge: GraphEdge): string {
   if (edge.kinds.includes("unit")) return EDGE_COLORS.unit;
   if (edge.kinds.includes("collab")) return EDGE_COLORS.collab;
   if (edge.kinds.includes("event")) return EDGE_COLORS.event;
+  if (edge.kinds.includes("relation")) return EDGE_COLORS.relation;
   return EDGE_COLORS.wave;
 }
 

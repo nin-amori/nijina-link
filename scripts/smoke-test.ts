@@ -156,6 +156,20 @@ async function run() {
       }
     });
 
+    await assertOk("/api/pairs/hayato-kagami/kenmochi-toya", (body) => {
+      const data = JSON.parse(body);
+      if (!Array.isArray(data.qualifiers) || data.qualifiers.length < 2) {
+        throw new Error("Expected relation qualifiers on /api/pairs/hayato-kagami/kenmochi-toya");
+      }
+    });
+
+    await assertOk("/api/graph?qualifierKind=respect", (body) => {
+      const data = JSON.parse(body);
+      if (!Array.isArray(data.edges) || data.edges.length === 0) {
+        throw new Error("Expected filtered respect edges from /api/graph?qualifierKind=respect");
+      }
+    });
+
     // Soft 404 prevention: unknown liver must return real HTTP 404 + noindex
     const badLiverRes = await fetch(`${baseUrl}/livers/non-existent-seo-check`);
     const badLiverHtml = await badLiverRes.text();

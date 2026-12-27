@@ -704,8 +704,10 @@ export function buildPageSeoMeta(
         (e.source === orderedB.id && e.target === orderedA.id)
     );
     const edgeNote = edge && edge.collabCount > 0 ? `コラボ配信${edge.collabCount}件・` : "";
+    const topQualifiers = (edge?.qualifiers ?? []).slice(0, 3).map((q) => q.labelJa);
+    const qualNote = topQualifiers.length > 0 ? ` 関係性: ${topQualifiers.join(" / ")}。` : "";
     const title = `${orderedA.nameJa} × ${orderedB.nameJa} の関係性・コラボ履歴 | ${SITE_NAME}`;
-    const description = `${orderedA.nameJa}（${orderedA.nameEn}）と${orderedB.nameJa}（${orderedB.nameEn}）の${edgeNote}共通ユニット・最短つながり経路をまとめた非公式ページ。`;
+    const description = `${orderedA.nameJa}（${orderedA.nameEn}）と${orderedB.nameJa}（${orderedB.nameEn}）の${edgeNote}共通ユニット・最短つながり経路をまとめた非公式ページ。${qualNote}`;
 
     return {
       status: 200,
