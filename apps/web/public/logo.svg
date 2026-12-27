@@ -1,36 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 168" width="680" height="168" role="img" aria-label="にじナ！ nijina.link">
   <defs>
     <linearGradient id="lBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F172A" />
-      <stop offset="52%" stop-color="#1E1B4B" />
-      <stop offset="100%" stop-color="#312E81" />
+      <stop offset="0%" stop-color="#090D1F" />
+      <stop offset="50%" stop-color="#17163E" />
+      <stop offset="100%" stop-color="#2B1B54" />
     </linearGradient>
-    <radialGradient id="lGlowTL" cx="22%" cy="22%" r="55%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32" />
+    <radialGradient id="lAuroraCyan" cx="24%" cy="72%" r="58%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="lGlowBR" cx="80%" cy="78%" r="58%">
-      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.30" />
+    <radialGradient id="lAuroraPink" cx="76%" cy="28%" r="54%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.22" />
+      <stop offset="48%" stop-color="#EC4899" stop-opacity="0.14" />
       <stop offset="100%" stop-color="#EC4899" stop-opacity="0" />
     </radialGradient>
+    <radialGradient id="lAuroraWarm" cx="76%" cy="78%" r="48%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="lGlassSheen" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
     <linearGradient id="lRim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.7" />
-      <stop offset="50%" stop-color="#A5B4FC" stop-opacity="0.25" />
-      <stop offset="100%" stop-color="#F9A8D4" stop-opacity="0.6" />
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.50" />
+      <stop offset="38%" stop-color="#A5B4FC" stop-opacity="0.14" />
+      <stop offset="72%" stop-color="#F9A8D4" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.44" />
+    </linearGradient>
+    <linearGradient id="lArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.08" />
+      <stop offset="22%" stop-color="#38BDF8" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#D946EF" stop-opacity="0.58" />
+      <stop offset="78%" stop-color="#FBBF24" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.08" />
     </linearGradient>
     <linearGradient id="lRainbow" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38BDF8" />
       <stop offset="28%" stop-color="#818CF8" />
-      <stop offset="55%" stop-color="#EC4899" />
+      <stop offset="55%" stop-color="#D946EF" />
       <stop offset="80%" stop-color="#F59E0B" />
-      <stop offset="100%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#34D399" />
     </linearGradient>
-    <linearGradient id="lNStroke" x1="15%" y1="10%" x2="88%" y2="90%">
+    <linearGradient id="lLeftPillar" x1="152" y1="364" x2="152" y2="164" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="34%" stop-color="#818CF8" />
-      <stop offset="62%" stop-color="#EC4899" />
-      <stop offset="85%" stop-color="#F59E0B" />
-      <stop offset="100%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+    <linearGradient id="lDiagBridge" x1="152" y1="164" x2="360" y2="364" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8" />
+      <stop offset="48%" stop-color="#D946EF" />
+      <stop offset="100%" stop-color="#F43F5E" />
+    </linearGradient>
+    <linearGradient id="lRightPillar" x1="360" y1="364" x2="360" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB7185" />
+      <stop offset="52%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <radialGradient id="lOrbBL" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#BAE6FD" />
+      <stop offset="45%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </radialGradient>
+    <radialGradient id="lOrbTL" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#E0E7FF" />
+      <stop offset="45%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </radialGradient>
+    <radialGradient id="lOrbBR" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#FFE4E6" />
+      <stop offset="45%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#BE123C" />
+    </radialGradient>
+    <radialGradient id="lOrbTR" cx="36%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ECFDF5" />
+      <stop offset="45%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </radialGradient>
+    <linearGradient id="lSparkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#FEF08A" />
+      <stop offset="100%" stop-color="#FBBF24" />
     </linearGradient>
     <linearGradient id="lBang" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#F59E0B" />
@@ -40,30 +89,53 @@
     <clipPath id="lSquircle">
       <rect x="0" y="0" width="512" height="512" rx="116" ry="116" />
     </clipPath>
+    <filter id="lDiagShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#050712" flood-opacity="0.55" />
+    </filter>
+    <filter id="lOrbShadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#050712" flood-opacity="0.50" />
+    </filter>
   </defs>
 
   <!-- Left Icon Mark (scaled from 512 -> 128 at x=20, y=20) -->
   <g transform="translate(20, 20) scale(0.25)" clip-path="url(#lSquircle)">
     <rect x="0" y="0" width="512" height="512" fill="url(#lBg)" />
-    <rect x="0" y="0" width="512" height="512" fill="url(#lGlowTL)" />
-    <rect x="0" y="0" width="512" height="512" fill="url(#lGlowBR)" />
-    <path d="M 88 214 Q 256 62 424 214" fill="none" stroke="url(#lRainbow)" stroke-width="14" stroke-linecap="round" opacity="0.48" />
-    <path d="M 152 366 L 152 168 L 356 366 L 356 168" fill="none" stroke="url(#lNStroke)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M 152 366 L 152 168 L 356 366 L 356 168" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="152" cy="366" r="38" fill="#0F172A" />
-    <circle cx="152" cy="366" r="31" fill="#38BDF8" />
-    <circle cx="152" cy="366" r="14" fill="#FFFFFF" />
-    <circle cx="152" cy="168" r="38" fill="#0F172A" />
-    <circle cx="152" cy="168" r="31" fill="#818CF8" />
-    <circle cx="152" cy="168" r="14" fill="#FFFFFF" />
-    <circle cx="356" cy="366" r="38" fill="#0F172A" />
-    <circle cx="356" cy="366" r="31" fill="#EC4899" />
-    <circle cx="356" cy="366" r="14" fill="#FFFFFF" />
-    <circle cx="356" cy="168" r="40" fill="#0F172A" />
-    <circle cx="356" cy="168" r="33" fill="url(#lRainbow)" />
-    <circle cx="356" cy="168" r="15" fill="#FFFFFF" />
-    <path d="M 416 74 Q 419 102 446 105 Q 419 108 416 136 Q 413 108 386 105 Q 413 102 416 74 Z" fill="#FDE68A" />
-    <rect x="6" y="6" width="500" height="500" rx="110" ry="110" fill="none" stroke="url(#lRim)" stroke-width="6" />
+    <rect x="0" y="0" width="512" height="512" fill="url(#lAuroraCyan)" />
+    <rect x="0" y="0" width="512" height="512" fill="url(#lAuroraPink)" />
+    <rect x="0" y="0" width="512" height="512" fill="url(#lAuroraWarm)" />
+    <path d="M 0 0 H 512 V 168 Q 256 238 0 168 Z" fill="url(#lGlassSheen)" />
+    <path d="M 66 244 Q 256 44 446 244" fill="none" stroke="url(#lArcGrad)" stroke-width="6" stroke-linecap="round" />
+    <line x1="152" y1="364" x2="152" y2="164" stroke="url(#lLeftPillar)" stroke-width="46" stroke-linecap="round" />
+    <line x1="152" y1="358" x2="152" y2="170" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="6" stroke-linecap="round" />
+    <line x1="360" y1="364" x2="360" y2="164" stroke="url(#lRightPillar)" stroke-width="46" stroke-linecap="round" />
+    <line x1="360" y1="358" x2="360" y2="170" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="6" stroke-linecap="round" />
+    <g filter="url(#lDiagShadow)">
+      <line x1="152" y1="164" x2="360" y2="364" stroke="url(#lDiagBridge)" stroke-width="46" stroke-linecap="round" />
+      <line x1="158" y1="170" x2="354" y2="358" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="6" stroke-linecap="round" />
+    </g>
+    <g filter="url(#lOrbShadow)">
+      <circle cx="152" cy="364" r="35" fill="url(#lOrbBL)" />
+      <circle cx="152" cy="364" r="34" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2" />
+      <circle cx="152" cy="364" r="14.5" fill="#FFFFFF" />
+    </g>
+    <g filter="url(#lOrbShadow)">
+      <circle cx="152" cy="164" r="35" fill="url(#lOrbTL)" />
+      <circle cx="152" cy="164" r="34" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2" />
+      <circle cx="152" cy="164" r="14.5" fill="#FFFFFF" />
+    </g>
+    <g filter="url(#lOrbShadow)">
+      <circle cx="360" cy="364" r="35" fill="url(#lOrbBR)" />
+      <circle cx="360" cy="364" r="34" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2" />
+      <circle cx="360" cy="364" r="14.5" fill="#FFFFFF" />
+    </g>
+    <g filter="url(#lOrbShadow)">
+      <circle cx="360" cy="164" r="37" fill="url(#lOrbTR)" />
+      <circle cx="360" cy="164" r="36" fill="none" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="2.2" />
+      <circle cx="360" cy="164" r="15.5" fill="#FFFFFF" />
+    </g>
+    <path d="M 424 64 L 430 92 L 458 98 L 430 104 L 424 132 L 418 104 L 390 98 L 418 92 Z" fill="url(#lSparkGrad)" />
+    <path d="M 96 106 L 99 117 L 110 120 L 99 123 L 96 134 L 93 123 L 82 120 L 93 117 Z" fill="#FDE68A" opacity="0.82" />
+    <rect x="2.5" y="2.5" width="507" height="507" rx="113.5" ry="113.5" fill="none" stroke="url(#lRim)" stroke-width="4" />
   </g>
 
   <!-- Wordmark -->
