@@ -209,6 +209,19 @@
 - **Track C（おまかせ発見＆UIスモーク拡張）**: `HomePage.tsx`（Hero 無変更）に「おまかせ発見＆ゲーム別アーカイブ」（ランダムライバー/注目ペア/ユニット＋人気ゲームタグ TOP 6 ジャンプ）を追加、`SchedulePage.tsx` に `nijina_schedule_game_preset` 連携を追加、`ui-smoke.ts` に `/units`・`/events` を追加（11 ルート × 2 ビューポート＝**22 チェック**）
 - **ローカル検証**: `typecheck` 全パス、`vitest` **7/7 files 72/72 PASS**、Worker SSR `1,477.08 kB`・クライアントエントリ `433.73 kB`（gzip `123.76 kB`・500kB超警告 0件）
 
+### Loop 34（2026-12-28）— 日次自律ループ: コラボ抽出精度改善（誤検出ノイズ除去）
+- **観測**: `/api/health` 正常（`240` ライバー / `2,854` D1配信 / `9,150` エッジ / Loop C審査 `29` 件: 承認12・却下12・保留5）、オープン PR 0件・未解決 Issue 0件・直近 Loop A/B 正常。`rss-streams.yaml` の抽出理由分析で、`ライ`/`イブ`/`える`/`レン`/`レイ`/`Ver`/`Ex`/`魔王`/`かいせい` 等の短カナ・一般語・URL・他ライバー共有エイリアスによる大量誤検出（ローカル 1,323 マッチ中 863 件、`伊波ライ` コラボ数 645 肥大化等）を発見
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`）**:
+  - 名前・エイリアス照合前に `https?://\S+` を除去（`youtubeChannelId` / `@xHandle` 照合は元テキストで維持）
+  - 複数ライバー共有エイリアス（`ライ`, `Rai`, `セラ`）および一般語エイリアス（`魔王`, `探偵`, `王子`, `女神`, `教授`, `イブ`, `ver`, `ex`, `air`, `ray`, `petit`, `pog`）を自動コラボ抽出から除外
+  - 3文字以下の ASCII は大文字小文字区別境界、3文字以下のカタカナはカタカナ境界（`(?<![\u30A0-\u30FFー])`）、4文字以下の純ひらがなはひらがな/漢字境界（敬称後続のみ許可）を適用
+  - `data/golden-set/collab-extraction.json` に回帰ケース 3 件・`extractor.test.ts` に単体テスト 2 件を追加（`vitest` **7/7 files 77/77 PASS**）
+  - `data/streams/rss-streams.yaml`（1,226件）を再抽出し、425件の誤検出参加者を除去・306件の誤分類 `collab` を修正（メン限 0件、ローカルエッジ `8,991 → 8,522`）
+- **次回候補**:
+  - `HomePage.tsx` の「収録ライバー」見出しに `ex-KR` を明記（現状 `JP / EN / ex-ID / 卒業アーカイブ` 表記）
+  - `packages/graph-engine/src/insights.ts` の `ins-topic-...` ID 生成で日本語ゲームタグ（例: `雀魂`, `パワプロ`）が `ins-topic---` に衝突しないようエンコード改善
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` に未分類タイトル頻出ゲーム（`DELTARUNE`, `バイオハザード`, `あつまれどうぶつの森`, `逆転裁判` 等）を追加
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

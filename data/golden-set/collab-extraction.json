@@ -52,5 +52,32 @@
     "isMembersOnly": true,
     "expectedParticipantIds": [],
     "expectedExcluded": true
+  },
+  {
+    "id": "no-false-positive-kana-substrings",
+    "title": "【朝活ラジオ】ライブやイラストやガイドラインの話をする枠【魁星/にじさんじ】",
+    "description": "見える変化、始まる挑戦、クリスマスイブに魔王魂様BGMでお届け。https://example.com/ex/sukoya Ado ver.",
+    "hostLiverId": "kaisei",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["kaisei"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-host-shared-alias",
+    "title": "【雑談】メリクリおしゃべり！【ナ セラ/にじさんじ】",
+    "description": "セラちゃんのWelcomeグッズはこちら！",
+    "hostLiverId": "na-sera",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["na-sera"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "real-short-name-with-boundary-and-honorific",
+    "title": "【コラボ】えるさんと伊波ライとApex！【葉加瀬冬雪/にじさんじ】",
+    "description": "ライくんとえるさんの3人でお届け！",
+    "hostLiverId": "fuyuki-hakase",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["fuyuki-hakase", "eru", "rai-inami"],
+    "expectedExcluded": false
   }
 ]

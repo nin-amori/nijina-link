@@ -57,10 +57,9 @@
   hostLiverId: fuyuki-hakase
   participantIds:
     - fuyuki-hakase
-    - luca-kaneshiro
   publishedAt: 2026-12-27T14:28:35.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: ポケモン
   isMembersOnly: false
   addedVia: auto_sync
@@ -179,12 +178,9 @@
   hostLiverId: lunlun
   participantIds:
     - lunlun
-    - rai-inami
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-27T14:06:42.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-1EzhohpkxLY
@@ -203,11 +199,9 @@
   hostLiverId: madoka-minamo
   participantIds:
     - madoka-minamo
-    - shino-yagyu
-    - ayane-shirasa
   publishedAt: 2026-12-27T14:04:02.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-aeFNoBJ-gqI
@@ -225,10 +219,9 @@
   hostLiverId: reo-sumeragi
   participantIds:
     - reo-sumeragi
-    - eru
   publishedAt: 2026-12-27T13:59:08.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Splatoon
   isMembersOnly: false
   addedVia: auto_sync
@@ -248,11 +241,9 @@
   hostLiverId: sophia-valentine
   participantIds:
     - sophia-valentine
-    - ren-zotto
-    - emma-august
   publishedAt: 2026-12-27T13:50:02.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-YddOevcbtpg
@@ -270,12 +261,9 @@
   hostLiverId: kaisei
   participantIds:
     - kaisei
-    - rai-inami
-    - layla-alstroemeria
-    - rai-galilei
   publishedAt: 2026-12-27T13:44:29.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-P4iFMvSOdaI
@@ -316,10 +304,9 @@
   hostLiverId: marin-hayama
   participantIds:
     - marin-hayama
-    - akira-ray
   publishedAt: 2026-12-27T13:31:16.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss--gg5PARjH1U
@@ -337,11 +324,9 @@
   hostLiverId: sango-suo
   participantIds:
     - sango-suo
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-27T13:22:35.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-AtqfiVGNbJQ
@@ -359,11 +344,9 @@
   hostLiverId: mahiro-yukishiro
   participantIds:
     - mahiro-yukishiro
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-27T13:13:58.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-JxokxcI1JGI
@@ -383,12 +366,9 @@
   hostLiverId: salome-hyakumantenbara
   participantIds:
     - salome-hyakumantenbara
-    - rai-inami
-    - miku-nekoyashiki
-    - rai-galilei
   publishedAt: 2026-12-27T13:06:37.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-FsZIDBYi3yE
@@ -406,10 +386,9 @@
   hostLiverId: himawari-honma
   participantIds:
     - himawari-honma
-    - eru
   publishedAt: 2026-12-27T12:49:05.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-U4V7brIhwr8
@@ -428,10 +407,9 @@
   hostLiverId: air-harusaki
   participantIds:
     - air-harusaki
-    - akira-ray
   publishedAt: 2026-12-27T12:44:13.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Xvjv3vv2YZ8
@@ -570,12 +548,9 @@
   hostLiverId: onotora
   participantIds:
     - onotora
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-27T12:14:10.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-FzEIuFYYH3U
@@ -669,10 +644,9 @@
   hostLiverId: ittetsu-saiki
   participantIds:
     - ittetsu-saiki
-    - emma-august
   publishedAt: 2026-12-27T12:02:51.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-fxtgD3S3sHw
@@ -809,11 +783,9 @@
   hostLiverId: sango-suo
   participantIds:
     - sango-suo
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-27T11:23:52.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-2QvlP4TtQ-s
@@ -832,12 +804,9 @@
   hostLiverId: ryuichiro-yamada
   participantIds:
     - ryuichiro-yamada
-    - nes-sakaki
-    - eru
-    - akira-ray
   publishedAt: 2026-12-27T11:13:32.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-BNlBqJuqbqg
@@ -975,11 +944,9 @@
   hostLiverId: lee-roha
   participantIds:
     - lee-roha
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-27T10:37:59.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-7M1K9JruS6o
@@ -1033,10 +1000,9 @@
   hostLiverId: shellin-burgundy
   participantIds:
     - shellin-burgundy
-    - mana-hibachi
   publishedAt: 2026-12-27T10:14:03.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-TxVEwCqWcRI
@@ -1078,7 +1044,6 @@
   hostLiverId: sakyo-itsuki
   participantIds:
     - sakyo-itsuki
-    - ruri-shioriha
     - ayato-hitotsubashi
   publishedAt: 2026-12-27T10:07:06.000Z
   status: archive
@@ -1123,11 +1088,9 @@
   hostLiverId: purin-lala-mode
   participantIds:
     - purin-lala-mode
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-27T10:00:20.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-NMb3rpaKErk
@@ -1219,11 +1182,9 @@
   hostLiverId: oliver-evans
   participantIds:
     - oliver-evans
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-27T09:25:44.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-RW8B-z_QrNI
@@ -1240,11 +1201,6 @@
   hostLiverId: lauren-iroas
   participantIds:
     - lauren-iroas
-    - ren-zotto
-    - rai-inami
-    - eru
-    - rai-galilei
-    - roa-yuzuki
   publishedAt: 2026-12-27T09:25:24.000Z
   status: archive
   streamType: event
@@ -1267,12 +1223,9 @@
   hostLiverId: sara-hoshikawa
   participantIds:
     - sara-hoshikawa
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-27T09:19:41.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-rdbTtBPAkcs
@@ -1348,10 +1301,9 @@
   hostLiverId: ex-albio
   participantIds:
     - ex-albio
-    - eru
   publishedAt: 2026-12-27T09:03:56.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-yiQqfP5Keqs
@@ -1405,12 +1357,9 @@
   hostLiverId: chigusa-nishizono
   participantIds:
     - chigusa-nishizono
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-27T09:00:27.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-I_zPAYwgKaQ
@@ -1552,11 +1501,9 @@
   hostLiverId: elira-pendora
   participantIds:
     - elira-pendora
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-27T08:16:03.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-0YLLj03wQ_Y
@@ -1600,10 +1547,9 @@
   hostLiverId: marin-hayama
   participantIds:
     - marin-hayama
-    - akira-ray
   publishedAt: 2026-12-27T07:51:20.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-LfDireCfypM
@@ -1642,10 +1588,9 @@
   hostLiverId: ars-almal
   participantIds:
     - ars-almal
-    - eru
   publishedAt: 2026-12-27T07:18:28.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-gATnVlSq160
@@ -1664,10 +1609,7 @@
   hostLiverId: nes-sakaki
   participantIds:
     - nes-sakaki
-    - ibrahim
-    - rai-inami
     - rion-takamiya
-    - rai-galilei
   publishedAt: 2026-12-27T07:08:29.000Z
   status: archive
   streamType: anniversary
@@ -1713,7 +1655,6 @@
   hostLiverId: rion-takamiya
   participantIds:
     - rion-takamiya
-    - ibrahim
   publishedAt: 2026-12-27T07:06:46.000Z
   status: archive
   streamType: anniversary
@@ -1756,11 +1697,8 @@
   hostLiverId: kokoro-amamiya
   participantIds:
     - kokoro-amamiya
-    - ibrahim
-    - rai-inami
     - nes-sakaki
     - rion-takamiya
-    - rai-galilei
   publishedAt: 2026-12-27T07:03:23.000Z
   status: archive
   streamType: anniversary
@@ -1794,10 +1732,9 @@
   hostLiverId: tamako-kirara
   participantIds:
     - tamako-kirara
-    - eru
   publishedAt: 2026-12-27T06:53:46.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-fUJeAJ41ieA
@@ -1816,9 +1753,7 @@
   hostLiverId: yusei-kitami
   participantIds:
     - yusei-kitami
-    - rai-inami
     - kaisei
-    - rai-galilei
   publishedAt: 2026-12-27T06:08:34.000Z
   status: archive
   streamType: collab
@@ -1999,11 +1934,9 @@
   hostLiverId: shu-yamino
   participantIds:
     - shu-yamino
-    - rai-inami
     - seffyna
     - mikaru-kadou
     - nonoha-togawa
-    - rai-galilei
   publishedAt: 2026-12-27T05:07:18.000Z
   status: archive
   streamType: collab
@@ -2030,8 +1963,6 @@
     - chaika-hanabatake
     - rikiichi-joe
     - maimoto-keisuke
-    - ryu-hari
-    - akira-ray
   publishedAt: 2026-12-27T05:01:17.000Z
   status: archive
   streamType: collab
@@ -2056,14 +1987,9 @@
   hostLiverId: eru
   participantIds:
     - eru
-    - ibrahim
-    - oliver-evans
-    - rai-inami
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-27T05:00:06.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-WBz9VdWAWH0
@@ -2083,10 +2009,9 @@
   hostLiverId: finana-ryugu
   participantIds:
     - finana-ryugu
-    - ratna-petit
   publishedAt: 2026-12-27T04:54:01.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-0vFmQXcj7IQ
@@ -2145,13 +2070,9 @@
   hostLiverId: tojiro-genzuki
   participantIds:
     - tojiro-genzuki
-    - ibrahim
-    - rai-inami
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-27T03:29:49.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: ポケモン
   isMembersOnly: false
   addedVia: auto_sync
@@ -2175,7 +2096,6 @@
     - shu-yamino
     - meloco-kyoran
     - kaisei
-    - sakyo-itsuki
   publishedAt: 2026-12-27T03:06:58.000Z
   status: archive
   streamType: collab
@@ -2241,12 +2161,9 @@
   hostLiverId: kotone-mikogami
   participantIds:
     - kotone-mikogami
-    - rai-inami
-    - eli-conifer
-    - rai-galilei
   publishedAt: 2026-12-27T03:00:05.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-GSTPoSlGFGo
@@ -2285,10 +2202,7 @@
   hostLiverId: kaisei
   participantIds:
     - kaisei
-    - rai-inami
-    - layla-alstroemeria
     - sakyo-itsuki
-    - rai-galilei
   publishedAt: 2026-12-27T02:08:01.000Z
   status: archive
   streamType: collab
@@ -2388,12 +2302,9 @@
   hostLiverId: shoichi-kanda
   participantIds:
     - shoichi-kanda
-    - rai-inami
-    - shellin-burgundy
-    - rai-galilei
   publishedAt: 2026-12-27T01:18:53.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-zSlBjIKZ3XI
@@ -2405,12 +2316,9 @@
   hostLiverId: shoichi-kanda
   participantIds:
     - shoichi-kanda
-    - rai-inami
-    - shellin-burgundy
-    - rai-galilei
   publishedAt: 2026-12-27T01:13:22.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-kv7vdOr4gKk
@@ -2472,7 +2380,6 @@
   hostLiverId: madoka-minamo
   participantIds:
     - madoka-minamo
-    - shino-yagyu
     - ayane-shirasa
   publishedAt: 2026-12-26T23:46:27.000Z
   status: archive
@@ -2558,12 +2465,9 @@
   hostLiverId: gaku-fushimi
   participantIds:
     - gaku-fushimi
-    - rai-inami
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-26T22:37:59.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-c-Fv3-JvIcM
@@ -2583,10 +2487,9 @@
   hostLiverId: marin-hayama
   participantIds:
     - marin-hayama
-    - akira-ray
   publishedAt: 2026-12-26T22:10:34.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-d5-RXCdSlTg
@@ -2638,10 +2541,9 @@
   hostLiverId: doppio-dropscythe
   participantIds:
     - doppio-dropscythe
-    - ratna-petit
   publishedAt: 2026-12-26T21:36:24.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-qkwoelXSe6Q
@@ -2681,11 +2583,9 @@
   hostLiverId: lee-roha
   participantIds:
     - lee-roha
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T20:33:25.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-IRaYHmFeqo4
@@ -2703,11 +2603,9 @@
   hostLiverId: ayane-shirasa
   participantIds:
     - ayane-shirasa
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T20:02:28.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-xXmUIiT5c80
@@ -2727,7 +2625,6 @@
   participantIds:
     - maria-marionette
     - millie-parfait
-    - sayo-amemori
   publishedAt: 2026-12-26T19:54:42.000Z
   status: archive
   streamType: collab
@@ -2748,14 +2645,9 @@
   hostLiverId: lulu-suzuhara
   participantIds:
     - lulu-suzuhara
-    - ren-zotto
-    - ibrahim
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-26T19:33:14.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-02fmqZUyXSs
@@ -2795,13 +2687,9 @@
   hostLiverId: shoichi-kanda
   participantIds:
     - shoichi-kanda
-    - rai-inami
-    - ars-almal
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-26T19:21:45.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-bcA4MV2TXx8
@@ -2844,26 +2732,18 @@
     - hayato-kagami
     - kanato-fura
     - seraph-dazzlegarden
-    - dola
-    - leos-vincent
     - kagetsu-murakumo
-    - rai-inami
     - toru-koshimizu
     - nozomi-ishigami
-    - debidebi-debiru
     - chima-machita
     - nui-sociere
     - trout-nagisa
     - ruri-shioriha
-    - milan-kestrel
-    - fumi
     - chigusa-nishizono
     - rion-takamiya
     - marin-hayama
-    - na-sera
     - mikaru-kadou
     - sakyo-itsuki
-    - rai-galilei
     - air-harusaki
   publishedAt: 2026-12-26T19:02:50.000Z
   status: archive
@@ -2886,10 +2766,9 @@
   hostLiverId: scarle-yonaguni
   participantIds:
     - scarle-yonaguni
-    - ver-vermillion
   publishedAt: 2026-12-26T19:00:08.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-RaD4CJpPiEI
@@ -2920,11 +2799,9 @@
   hostLiverId: maria-marionette
   participantIds:
     - maria-marionette
-    - ratna-petit
-    - sayo-amemori
   publishedAt: 2026-12-26T18:53:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-3hMJRvYWE8g
@@ -2939,11 +2816,9 @@
   hostLiverId: ryu-hari
   participantIds:
     - ryu-hari
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T18:48:25.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-RTbR5JmfDhw
@@ -3051,14 +2926,9 @@
   hostLiverId: lauren-iroas
   participantIds:
     - lauren-iroas
-    - ren-zotto
-    - rai-inami
-    - eru
-    - rai-galilei
-    - roa-yuzuki
   publishedAt: 2026-12-26T18:27:52.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ag74L0Q1cPs
@@ -3120,10 +2990,9 @@
   hostLiverId: ars-almal
   participantIds:
     - ars-almal
-    - eru
   publishedAt: 2026-12-26T18:18:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-NcRG6xgFMU0
@@ -3163,13 +3032,9 @@
   hostLiverId: kana-sukoya
   participantIds:
     - kana-sukoya
-    - ibrahim
-    - mana-hibachi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T18:08:04.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-6SfByM65NAs
@@ -3187,11 +3052,9 @@
   hostLiverId: purin-lala-mode
   participantIds:
     - purin-lala-mode
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T17:34:15.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Splatoon
   isMembersOnly: false
   addedVia: auto_sync
@@ -3211,10 +3074,6 @@
   participantIds:
     - hibari-watarai
     - kanato-fura
-    - emma-august
-    - eru
-    - miku-nekoyashiki
-    - yang-nari
   publishedAt: 2026-12-26T17:33:22.000Z
   status: archive
   streamType: collab
@@ -3236,10 +3095,9 @@
   hostLiverId: yuno-shinomiya
   participantIds:
     - yuno-shinomiya
-    - shino-yagyu
   publishedAt: 2026-12-26T17:23:41.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Ud9MVcaJ4Gg
@@ -3276,10 +3134,9 @@
   hostLiverId: ittetsu-saiki
   participantIds:
     - ittetsu-saiki
-    - emma-august
   publishedAt: 2026-12-26T17:18:15.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-kbn-F7kJkQo
@@ -3298,11 +3155,9 @@
   hostLiverId: fumi
   participantIds:
     - fumi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T16:49:40.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-XQzdq1t3AWs
@@ -3320,12 +3175,9 @@
   hostLiverId: madoka-minamo
   participantIds:
     - madoka-minamo
-    - emma-august
-    - shino-yagyu
-    - ayane-shirasa
   publishedAt: 2026-12-26T16:42:59.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Street Fighter 6
   isMembersOnly: false
   addedVia: auto_sync
@@ -3345,7 +3197,6 @@
   hostLiverId: miku-nekoyashiki
   participantIds:
     - miku-nekoyashiki
-    - shino-yagyu
     - sakyo-itsuki
   publishedAt: 2026-12-26T16:42:57.000Z
   status: archive
@@ -3389,11 +3240,9 @@
   hostLiverId: wen-akagi
   participantIds:
     - wen-akagi
-    - luca-kaneshiro
-    - ars-almal
   publishedAt: 2026-12-26T16:37:19.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-uD3vFOhv4hg
@@ -3537,12 +3386,9 @@
   hostLiverId: sara-hoshikawa
   participantIds:
     - sara-hoshikawa
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T15:47:44.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-7ec58VXmMTM
@@ -3560,12 +3406,9 @@
   hostLiverId: chigusa-nishizono
   participantIds:
     - chigusa-nishizono
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-26T15:46:45.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-55u_jInNeeQ
@@ -3585,10 +3428,9 @@
   hostLiverId: maria-marionette
   participantIds:
     - maria-marionette
-    - sayo-amemori
   publishedAt: 2026-12-26T15:46:32.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-6Ss9D1cnnno
@@ -3606,12 +3448,9 @@
   hostLiverId: hayato-kagami
   participantIds:
     - hayato-kagami
-    - rai-inami
-    - ars-almal
-    - rai-galilei
   publishedAt: 2026-12-26T15:44:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-PbTVU8xy6Hs
@@ -3642,13 +3481,9 @@
   hostLiverId: nes-sakaki
   participantIds:
     - nes-sakaki
-    - rai-inami
-    - eru
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-26T15:31:20.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: ポケモン
   isMembersOnly: false
   addedVia: auto_sync
@@ -3733,7 +3568,6 @@
   participantIds:
     - kakeru-yumeoi
     - chima-machita
-    - ruri-shioriha
     - shiba-kuroi
   publishedAt: 2026-12-26T15:21:22.000Z
   status: archive
@@ -3799,13 +3633,9 @@
   hostLiverId: kotone-mikogami
   participantIds:
     - kotone-mikogami
-    - rai-inami
-    - eli-conifer
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-26T14:59:22.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-FBxgSdEtaUY
@@ -3824,11 +3654,9 @@
   hostLiverId: fumi
   participantIds:
     - fumi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T14:54:14.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-p3JXT5reBlA
@@ -3846,10 +3674,9 @@
   hostLiverId: himawari-honma
   participantIds:
     - himawari-honma
-    - eru
   publishedAt: 2026-12-26T14:54:08.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Street Fighter 6
   isMembersOnly: false
   addedVia: auto_sync
@@ -3870,10 +3697,7 @@
   participantIds:
     - rena-yorumi
     - kanae
-    - rai-inami
     - lunlun
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-26T14:35:04.000Z
   status: archive
   streamType: collab
@@ -3895,8 +3719,6 @@
   hostLiverId: riko-shiga
   participantIds:
     - riko-shiga
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T14:11:03.000Z
   status: archive
   streamType: music
@@ -3917,8 +3739,6 @@
   hostLiverId: vezalius-bandage
   participantIds:
     - vezalius-bandage
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T14:09:03.000Z
   status: archive
   streamType: music
@@ -3939,10 +3759,9 @@
   hostLiverId: haru-kaida
   participantIds:
     - haru-kaida
-    - mao-matsukai
   publishedAt: 2026-12-26T14:02:51.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-HfvcBPpMmBc
@@ -4021,7 +3840,6 @@
   hostLiverId: ryuichiro-yamada
   participantIds:
     - ryuichiro-yamada
-    - yu-q-wilson
   publishedAt: 2026-12-26T12:30:08.000Z
   status: archive
   streamType: music
@@ -4103,11 +3921,9 @@
   hostLiverId: fumi
   participantIds:
     - fumi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T12:04:15.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-KijipQlNwXE
@@ -4126,7 +3942,6 @@
   hostLiverId: rika-igarashi
   participantIds:
     - rika-igarashi
-    - eru
     - toto-tachitsute
   publishedAt: 2026-12-26T12:02:52.000Z
   status: archive
@@ -4148,11 +3963,9 @@
   hostLiverId: kei-nagao
   participantIds:
     - kei-nagao
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T11:50:25.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-afERv1oYiKg
@@ -4229,10 +4042,9 @@
   hostLiverId: roco-kaburaki
   participantIds:
     - roco-kaburaki
-    - rika-igarashi
   publishedAt: 2026-12-26T11:29:03.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-pVQvleiS6TA
@@ -4293,11 +4105,9 @@
   hostLiverId: kisara
   participantIds:
     - kisara
-    - ibrahim
-    - akira-ray
   publishedAt: 2026-12-26T10:42:01.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Y1Tp8zNCOh4
@@ -4323,12 +4133,9 @@
   hostLiverId: pomelo-punch
   participantIds:
     - pomelo-punch
-    - rai-inami
-    - moira
-    - rai-galilei
   publishedAt: 2026-12-26T10:30:25.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-l6Nr4LOzPp8
@@ -4376,11 +4183,6 @@
   participantIds:
     - lulu-suzuhara
     - luca-kaneshiro
-    - ren-zotto
-    - ibrahim
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-26T10:00:26.000Z
   status: archive
   streamType: collab
@@ -4402,8 +4204,6 @@
   hostLiverId: natsume-kurusu
   participantIds:
     - natsume-kurusu
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T10:00:23.000Z
   status: archive
   streamType: anniversary
@@ -4470,10 +4270,9 @@
   hostLiverId: tamako-kirara
   participantIds:
     - tamako-kirara
-    - eru
   publishedAt: 2026-12-26T09:17:03.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-HHL3Pu1kHCk
@@ -4493,12 +4292,9 @@
   hostLiverId: sara-hoshikawa
   participantIds:
     - sara-hoshikawa
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T09:15:51.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-NqG3IpMfo_c
@@ -4560,10 +4356,9 @@
   hostLiverId: kohaku-todo
   participantIds:
     - kohaku-todo
-    - ver-vermillion
   publishedAt: 2026-12-26T09:00:12.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-GmFXQrByH0c
@@ -4573,11 +4368,9 @@
   hostLiverId: riko-shiga
   participantIds:
     - riko-shiga
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T09:00:11.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-TORuZd3TnZ4
@@ -4597,9 +4390,6 @@
   participantIds:
     - yuika-shiina
     - kenmochi-toya
-    - rai-inami
-    - layla-alstroemeria
-    - rai-galilei
   publishedAt: 2026-12-26T09:00:06.000Z
   status: archive
   streamType: music
@@ -4620,11 +4410,9 @@
   hostLiverId: natsume-kurusu
   participantIds:
     - natsume-kurusu
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-26T09:00:02.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-UaseZ_FUPUU
@@ -4712,12 +4500,9 @@
   hostLiverId: sango-suo
   participantIds:
     - sango-suo
-    - rai-inami
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-26T08:00:07.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-HuTfxCgaLw4
@@ -4795,9 +4580,10 @@
   hostLiverId: kanae
   participantIds:
     - kanae
+    - lunlun
   publishedAt: 2026-12-26T06:18:46.000Z
   status: archive
-  streamType: live
+  streamType: collab
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-hWdZuSGMEGM
@@ -4877,9 +4663,10 @@
   hostLiverId: kuzuha
   participantIds:
     - kuzuha
+    - akira-ray
   publishedAt: 2026-12-26T05:24:35.000Z
   status: archive
-  streamType: live
+  streamType: collab
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss--XX9KBkV9bY
@@ -4897,10 +4684,9 @@
   hostLiverId: reo-sumeragi
   participantIds:
     - reo-sumeragi
-    - eru
   publishedAt: 2026-12-26T05:02:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-U9VDNK0VGJ8
@@ -4976,10 +4762,9 @@
   hostLiverId: marin-hayama
   participantIds:
     - marin-hayama
-    - akira-ray
   publishedAt: 2026-12-26T03:56:51.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-R5H7yWybx2I
@@ -4998,12 +4783,9 @@
   hostLiverId: madoka-minamo
   participantIds:
     - madoka-minamo
-    - emma-august
-    - shino-yagyu
-    - ayane-shirasa
   publishedAt: 2026-12-26T03:21:55.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-MYxSGEl8ocM
@@ -5084,8 +4866,6 @@
     - meloco-kyoran
     - klara-charmwood
     - claude-clawmark
-    - rou-koyanagi
-    - eli-conifer
     - kana-sukoya
   publishedAt: 2026-12-26T02:51:35.000Z
   status: archive
@@ -5148,12 +4928,9 @@
   hostLiverId: chigusa-nishizono
   participantIds:
     - chigusa-nishizono
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-26T01:38:23.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-n7CVji1lj-A
@@ -5171,10 +4948,9 @@
   hostLiverId: na-sera
   participantIds:
     - na-sera
-    - seraph-dazzlegarden
   publishedAt: 2026-12-26T00:55:58.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-iQGBflFKwZA
@@ -5194,10 +4970,9 @@
   hostLiverId: belmond-banderas
   participantIds:
     - belmond-banderas
-    - akira-ray
   publishedAt: 2026-12-25T23:29:04.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-q0fyZO4xNT4
@@ -5207,9 +4982,10 @@
   hostLiverId: kuzuha
   participantIds:
     - kuzuha
+    - akira-ray
   publishedAt: 2026-12-25T22:31:37.000Z
   status: archive
-  streamType: live
+  streamType: collab
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-DUlOEv4Md-k
@@ -5252,10 +5028,9 @@
   hostLiverId: yuno-shinomiya
   participantIds:
     - yuno-shinomiya
-    - shino-yagyu
   publishedAt: 2026-12-25T22:09:38.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-wgE3CtwSXTE
@@ -5295,10 +5070,9 @@
   hostLiverId: eli-conifer
   participantIds:
     - eli-conifer
-    - ibrahim
   publishedAt: 2026-12-25T20:10:52.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-tidbgjm0QGw
@@ -5316,12 +5090,9 @@
   hostLiverId: vezalius-bandage
   participantIds:
     - vezalius-bandage
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-25T19:48:07.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ufa4SZA5byU
@@ -5339,10 +5110,9 @@
   hostLiverId: na-sera
   participantIds:
     - na-sera
-    - seraph-dazzlegarden
   publishedAt: 2026-12-25T19:38:21.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-6j_hOXxlVrA
@@ -5382,10 +5152,9 @@
   hostLiverId: fumi
   participantIds:
     - fumi
-    - shino-yagyu
   publishedAt: 2026-12-25T19:31:05.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: 遊戯王マスターデュエル
   isMembersOnly: false
   addedVia: auto_sync
@@ -5426,11 +5195,9 @@
   hostLiverId: leos-vincent
   participantIds:
     - leos-vincent
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-25T19:04:51.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-5zypKMXYpeU
@@ -5524,14 +5291,9 @@
   hostLiverId: lauren-iroas
   participantIds:
     - lauren-iroas
-    - ren-zotto
-    - rai-inami
-    - eru
-    - rai-galilei
-    - roa-yuzuki
   publishedAt: 2026-12-25T18:29:24.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-iu0xOZj3s-c
@@ -5549,12 +5311,9 @@
   hostLiverId: karuta-yamagami
   participantIds:
     - karuta-yamagami
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-25T18:25:31.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-zKhmKNN_Y3A
@@ -5673,10 +5432,9 @@
   hostLiverId: belmond-banderas
   participantIds:
     - belmond-banderas
-    - akira-ray
   publishedAt: 2026-12-25T18:18:41.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-_4Mv2z5wxlo
@@ -5736,15 +5494,9 @@
   hostLiverId: lulu-suzuhara
   participantIds:
     - lulu-suzuhara
-    - ren-zotto
-    - ibrahim
-    - rai-inami
-    - eru
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-25T18:02:17.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-WTMn2O_zvXs
@@ -5762,10 +5514,9 @@
   hostLiverId: uki-violeta
   participantIds:
     - uki-violeta
-    - ratna-petit
   publishedAt: 2026-12-25T17:59:22.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-fKxEp95lhv4
@@ -5784,11 +5535,9 @@
   hostLiverId: rin-shizuka
   participantIds:
     - rin-shizuka
-    - akira-ray
-    - zea-cornelia
   publishedAt: 2026-12-25T17:58:27.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-PPovIH3KYCM
@@ -5868,9 +5617,7 @@
   hostLiverId: yusei-kitami
   participantIds:
     - yusei-kitami
-    - rai-inami
     - kaisei
-    - rai-galilei
   publishedAt: 2026-12-25T17:08:37.000Z
   status: archive
   streamType: collab
@@ -5973,12 +5720,9 @@
   hostLiverId: yuno-shinomiya
   participantIds:
     - yuno-shinomiya
-    - rai-inami
-    - shino-yagyu
-    - rai-galilei
   publishedAt: 2026-12-25T16:08:34.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-CGi5u_zWnkY
@@ -6222,11 +5966,9 @@
   hostLiverId: oliver-evans
   participantIds:
     - oliver-evans
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-25T14:56:02.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ZHGE_l2rIR4
@@ -6242,11 +5984,9 @@
   hostLiverId: ittetsu-saiki
   participantIds:
     - ittetsu-saiki
-    - ver-vermillion
-    - emma-august
   publishedAt: 2026-12-25T14:54:26.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-IID_ivAAepM
@@ -6265,8 +6005,6 @@
   hostLiverId: purin-lala-mode
   participantIds:
     - purin-lala-mode
-    - rai-inami
-    - rai-galilei
     - pomelo-punch
   publishedAt: 2026-12-25T14:49:42.000Z
   status: archive
@@ -6331,10 +6069,9 @@
   hostLiverId: emma-august
   participantIds:
     - emma-august
-    - gaku-fushimi
   publishedAt: 2026-12-25T14:30:08.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss--KUqPk21MGc
@@ -6394,12 +6131,9 @@
   hostLiverId: akira-shikinagi
   participantIds:
     - akira-shikinagi
-    - seraph-dazzlegarden
-    - mana-hibachi
-    - na-sera
   publishedAt: 2026-12-25T14:09:50.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Z9Warcmb3lo
@@ -6417,9 +6151,7 @@
   hostLiverId: hibari-watarai
   participantIds:
     - hibari-watarai
-    - nina-kosaka
     - seraph-dazzlegarden
-    - na-sera
   publishedAt: 2026-12-25T14:08:23.000Z
   status: archive
   streamType: collab
@@ -6437,13 +6169,9 @@
   hostLiverId: seraph-dazzlegarden
   participantIds:
     - seraph-dazzlegarden
-    - rai-inami
-    - emma-august
-    - na-sera
-    - rai-galilei
   publishedAt: 2026-12-25T14:06:59.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-_lWfZdrDgJ8
@@ -6460,10 +6188,9 @@
   hostLiverId: kanato-fura
   participantIds:
     - kanato-fura
-    - eru
   publishedAt: 2026-12-25T14:04:28.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-lVzL96wkcdk
@@ -6481,9 +6208,6 @@
   hostLiverId: chima-machita
   participantIds:
     - chima-machita
-    - rai-inami
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-25T13:50:21.000Z
   status: archive
   streamType: music
@@ -6535,7 +6259,6 @@
     - yuika-shiina
     - ririmu-makaino
     - youko-akabane
-    - taka-radjiman
   publishedAt: 2026-12-25T13:38:53.000Z
   status: archive
   streamType: event
@@ -6555,10 +6278,9 @@
   hostLiverId: haru-kaida
   participantIds:
     - haru-kaida
-    - mao-matsukai
   publishedAt: 2026-12-25T13:36:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-yX9Ft-Hwk6s
@@ -6575,9 +6297,6 @@
   hostLiverId: chigusa-nishizono
   participantIds:
     - chigusa-nishizono
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-25T13:25:20.000Z
   status: archive
   streamType: music
@@ -6662,12 +6381,9 @@
   hostLiverId: kotone-mikogami
   participantIds:
     - kotone-mikogami
-    - rai-inami
-    - eli-conifer
-    - rai-galilei
   publishedAt: 2026-12-25T12:27:48.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-CYGI8r1qfv8
@@ -6705,7 +6421,6 @@
   hostLiverId: wen-akagi
   participantIds:
     - wen-akagi
-    - luca-kaneshiro
     - rito-usami
     - sho-hoshirube
     - kagetsu-murakumo
@@ -6729,10 +6444,9 @@
   hostLiverId: tamako-kirara
   participantIds:
     - tamako-kirara
-    - eru
   publishedAt: 2026-12-25T12:17:02.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-FByJjjDYagc
@@ -6774,10 +6488,9 @@
   hostLiverId: yang-nari
   participantIds:
     - yang-nari
-    - kaisei
   publishedAt: 2026-12-25T12:13:43.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-rYsww86g2V4
@@ -6842,11 +6555,9 @@
   hostLiverId: mahiro-yukishiro
   participantIds:
     - mahiro-yukishiro
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-25T11:48:31.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-A8qYnN3QzEw
@@ -6864,8 +6575,8 @@
   hostLiverId: sara-hoshikawa
   participantIds:
     - sara-hoshikawa
-    - ibrahim
-    - rai-inami
+    - fumi
+    - karuta-yamagami
   publishedAt: 2026-12-25T11:42:14.000Z
   status: archive
   streamType: collab
@@ -6924,10 +6635,9 @@
   hostLiverId: chima-machita
   participantIds:
     - chima-machita
-    - ver-vermillion
   publishedAt: 2026-12-25T11:00:14.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-aNBRht_FGpo
@@ -6976,10 +6686,9 @@
   hostLiverId: na-sera
   participantIds:
     - na-sera
-    - seraph-dazzlegarden
   publishedAt: 2026-12-25T10:33:03.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-8JPa4lotWjw
@@ -6998,10 +6707,9 @@
   hostLiverId: maria-marionette
   participantIds:
     - maria-marionette
-    - sayo-amemori
   publishedAt: 2026-12-25T10:32:49.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-wsb4Ryc7Xn8
@@ -7023,7 +6731,6 @@
     - rito-usami
     - sho-hoshirube
     - kagetsu-murakumo
-    - ars-almal
     - ryuichiro-yamada
   publishedAt: 2026-12-25T10:30:08.000Z
   status: archive
@@ -7046,10 +6753,9 @@
   hostLiverId: himawari-honma
   participantIds:
     - himawari-honma
-    - eru
   publishedAt: 2026-12-25T10:23:57.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-pg0Xc626UCo
@@ -7067,10 +6773,7 @@
   hostLiverId: ayane-shirasa
   participantIds:
     - ayane-shirasa
-    - ibrahim
-    - rai-inami
     - shino-yagyu
-    - rai-galilei
   publishedAt: 2026-12-25T10:07:20.000Z
   status: archive
   streamType: collab
@@ -7127,7 +6830,6 @@
   hostLiverId: madoka-minamo
   participantIds:
     - madoka-minamo
-    - shino-yagyu
     - ayane-shirasa
   publishedAt: 2026-12-25T10:00:11.000Z
   status: archive
@@ -7150,8 +6852,6 @@
   participantIds:
     - masaru-suzuki
     - ren-zotto
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-25T10:00:08.000Z
   status: archive
   streamType: music
@@ -7172,11 +6872,9 @@
   hostLiverId: purin-lala-mode
   participantIds:
     - purin-lala-mode
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-25T10:00:07.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Mario Kart
   isMembersOnly: false
   addedVia: auto_sync
@@ -7195,12 +6893,9 @@
   hostLiverId: ratna-petit
   participantIds:
     - ratna-petit
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-25T09:51:05.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Ns7FsIpymj4
@@ -7223,7 +6918,6 @@
     - ars-almal
     - debidebi-debiru
     - maimoto-keisuke
-    - akira-ray
   publishedAt: 2026-12-25T09:41:49.000Z
   status: archive
   streamType: anniversary
@@ -7248,7 +6942,6 @@
     - sango-suo
     - hayato-kagami
     - lize-helesta
-    - akira-ray
   publishedAt: 2026-12-25T09:31:01.000Z
   status: archive
   streamType: collab
@@ -7496,9 +7189,7 @@
   hostLiverId: akira-shikinagi
   participantIds:
     - akira-shikinagi
-    - rai-inami
     - kaisei
-    - rai-galilei
   publishedAt: 2026-12-25T08:00:31.000Z
   status: archive
   streamType: collab
@@ -7547,7 +7238,6 @@
   hostLiverId: tojiro-genzuki
   participantIds:
     - tojiro-genzuki
-    - seraph-dazzlegarden
     - na-sera
   publishedAt: 2026-12-25T07:30:37.000Z
   status: archive
@@ -7669,10 +7359,9 @@
   hostLiverId: finana-ryugu
   participantIds:
     - finana-ryugu
-    - ratna-petit
   publishedAt: 2026-12-25T03:59:53.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Nem_YEx-YWA
@@ -7731,12 +7420,9 @@
   hostLiverId: elira-pendora
   participantIds:
     - elira-pendora
-    - rai-inami
-    - ratna-petit
-    - rai-galilei
   publishedAt: 2026-12-25T01:07:54.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-2VvjZ17A7Zo
@@ -7756,11 +7442,9 @@
   hostLiverId: shoichi-kanda
   participantIds:
     - shoichi-kanda
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-25T01:07:52.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-swQiwKKGvYU
@@ -7790,11 +7474,9 @@
   hostLiverId: na-sera
   participantIds:
     - na-sera
-    - ibrahim
-    - seraph-dazzlegarden
   publishedAt: 2026-12-25T00:02:08.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-nDqzkinUBXM
@@ -7855,13 +7537,9 @@
   hostLiverId: gaku-fushimi
   participantIds:
     - gaku-fushimi
-    - rai-inami
-    - emma-august
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-24T23:07:44.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-jz6yc7CQ_mo
@@ -7879,10 +7557,9 @@
   hostLiverId: reo-sumeragi
   participantIds:
     - reo-sumeragi
-    - eru
   publishedAt: 2026-12-24T22:53:35.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ek8TOOd6i34
@@ -7900,12 +7577,9 @@
   hostLiverId: masaru-suzuki
   participantIds:
     - masaru-suzuki
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-24T22:24:53.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-_arkA8CG_QY
@@ -7977,11 +7651,9 @@
   hostLiverId: toko-inui
   participantIds:
     - toko-inui
-    - emma-august
-    - akira-ray
   publishedAt: 2026-12-24T20:38:20.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-K81hZ_mU9wA
@@ -7999,11 +7671,9 @@
   hostLiverId: eli-conifer
   participantIds:
     - eli-conifer
-    - ibrahim
-    - shino-yagyu
   publishedAt: 2026-12-24T19:28:48.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Q2Oc7xuSvC0
@@ -8022,10 +7692,9 @@
   hostLiverId: yuno-shinomiya
   participantIds:
     - yuno-shinomiya
-    - shino-yagyu
   publishedAt: 2026-12-24T19:25:25.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-vghFBpzsB0s
@@ -8043,7 +7712,6 @@
   hostLiverId: isumi-shirose
   participantIds:
     - isumi-shirose
-    - ibrahim
   publishedAt: 2026-12-24T18:54:06.000Z
   status: archive
   streamType: anniversary
@@ -8098,14 +7766,9 @@
   hostLiverId: lauren-iroas
   participantIds:
     - lauren-iroas
-    - ren-zotto
-    - rai-inami
-    - eru
-    - rai-galilei
-    - roa-yuzuki
   publishedAt: 2026-12-24T18:31:36.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss--GeSr2BTiwE
@@ -8120,11 +7783,9 @@
   hostLiverId: ryu-hari
   participantIds:
     - ryu-hari
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-24T18:28:48.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-aUdFWEUzuZA
@@ -8281,15 +7942,9 @@
   hostLiverId: lulu-suzuhara
   participantIds:
     - lulu-suzuhara
-    - ren-zotto
-    - ibrahim
-    - rai-inami
-    - eru
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-24T18:15:19.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-lorcDU1_YxY
@@ -8330,15 +7985,9 @@
   hostLiverId: kana-sukoya
   participantIds:
     - kana-sukoya
-    - ibrahim
-    - seraph-dazzlegarden
-    - mana-hibachi
-    - rai-inami
-    - na-sera
-    - rai-galilei
   publishedAt: 2026-12-24T18:08:54.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-V_HXkWdzdJo
@@ -8357,11 +8006,9 @@
   hostLiverId: ars-almal
   participantIds:
     - ars-almal
-    - ibrahim
-    - eru
   publishedAt: 2026-12-24T18:06:16.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss--tLs2X1J2gc
@@ -8378,11 +8025,9 @@
   hostLiverId: ritsuki-sakura
   participantIds:
     - ritsuki-sakura
-    - ibrahim
-    - akira-ray
   publishedAt: 2026-12-24T18:06:11.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-USTq7IdJF_8
@@ -8400,10 +8045,9 @@
   hostLiverId: seible
   participantIds:
     - seible
-    - ibrahim
   publishedAt: 2026-12-24T17:59:20.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-RJRU_dpm6EQ
@@ -8442,10 +8086,9 @@
   hostLiverId: petra-gurin
   participantIds:
     - petra-gurin
-    - ichigo-ushimi
   publishedAt: 2026-12-24T17:32:19.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ekWWFV9Rno4
@@ -8463,10 +8106,9 @@
   hostLiverId: nonoha-togawa
   participantIds:
     - nonoha-togawa
-    - akira-ray
   publishedAt: 2026-12-24T17:31:33.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-WENIP2pKEFM
@@ -8544,11 +8186,9 @@
   hostLiverId: leos-vincent
   participantIds:
     - leos-vincent
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-24T17:12:53.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-9hmhS3l6EHo
@@ -8594,12 +8234,9 @@
   hostLiverId: vezalius-bandage
   participantIds:
     - vezalius-bandage
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-24T16:57:58.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-_mbsWwuqK4M
@@ -8615,10 +8252,9 @@
   hostLiverId: ittetsu-saiki
   participantIds:
     - ittetsu-saiki
-    - emma-august
   publishedAt: 2026-12-24T16:48:16.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Street Fighter 6
   isMembersOnly: false
   addedVia: auto_sync
@@ -8639,11 +8275,9 @@
   hostLiverId: oliver-evans
   participantIds:
     - oliver-evans
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-24T16:44:46.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Jdd9NV7MX-k
@@ -8661,12 +8295,9 @@
   hostLiverId: kotone-mikogami
   participantIds:
     - kotone-mikogami
-    - rai-inami
-    - eli-conifer
-    - rai-galilei
   publishedAt: 2026-12-24T16:42:20.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-dV-No2CCT5Y
@@ -8729,10 +8360,9 @@
   hostLiverId: air-harusaki
   participantIds:
     - air-harusaki
-    - ibrahim
   publishedAt: 2026-12-24T16:29:14.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-atNU69aG54o
@@ -8750,12 +8380,9 @@
   hostLiverId: hayato-kagami
   participantIds:
     - hayato-kagami
-    - ren-zotto
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-24T16:27:28.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-DVhJVMJrNQA
@@ -8792,10 +8419,9 @@
   hostLiverId: uki-violeta
   participantIds:
     - uki-violeta
-    - ratna-petit
   publishedAt: 2026-12-24T16:24:53.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-R4Kuwjt3sb4
@@ -8813,12 +8439,9 @@
   hostLiverId: salome-hyakumantenbara
   participantIds:
     - salome-hyakumantenbara
-    - rai-inami
-    - emma-august
-    - rai-galilei
   publishedAt: 2026-12-24T16:23:05.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Tp9KbrFGqEY
@@ -8858,10 +8481,9 @@
   hostLiverId: pomelo-punch
   participantIds:
     - pomelo-punch
-    - ibrahim
   publishedAt: 2026-12-24T16:06:47.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-uYrACLChJ2g
@@ -8880,9 +8502,7 @@
   hostLiverId: tomoe-shirayuki
   participantIds:
     - tomoe-shirayuki
-    - ibrahim
     - natsume-kurusu
-    - akira-ray
   publishedAt: 2026-12-24T15:49:03.000Z
   status: archive
   streamType: collab
@@ -8938,11 +8558,9 @@
   hostLiverId: reo-sumeragi
   participantIds:
     - reo-sumeragi
-    - ibrahim
-    - eru
   publishedAt: 2026-12-24T15:25:36.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-h1jE1DLM_Jk
@@ -8982,10 +8600,9 @@
   hostLiverId: hibari-watarai
   participantIds:
     - hibari-watarai
-    - nina-kosaka
   publishedAt: 2026-12-24T15:14:04.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-eQKLZKn-GVY
@@ -9036,10 +8653,9 @@
   hostLiverId: yuno-shinomiya
   participantIds:
     - yuno-shinomiya
-    - shino-yagyu
   publishedAt: 2026-12-24T14:39:13.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-tp-jgjsNpEQ
@@ -9058,10 +8674,9 @@
   hostLiverId: haru-kaida
   participantIds:
     - haru-kaida
-    - mao-matsukai
   publishedAt: 2026-12-24T14:31:50.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-CViDw9Ax4QY
@@ -9101,6 +8716,8 @@
   participantIds:
     - ange-katrina
     - rito-usami
+    - belmond-banderas
+    - kana-sukoya
   publishedAt: 2026-12-24T14:13:57.000Z
   status: archive
   streamType: collab
@@ -9122,12 +8739,9 @@
   hostLiverId: kaisei
   participantIds:
     - kaisei
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-24T14:12:10.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-mL6HufFaI2U
@@ -9163,7 +8777,6 @@
   hostLiverId: nana-tamanoi
   participantIds:
     - nana-tamanoi
-    - ibrahim
     - toto-tachitsute
   publishedAt: 2026-12-24T13:50:09.000Z
   status: archive
@@ -9185,10 +8798,9 @@
   hostLiverId: kou-uzuki
   participantIds:
     - kou-uzuki
-    - ibrahim
   publishedAt: 2026-12-24T13:36:50.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-NXpDOoa3Gxk
@@ -9206,7 +8818,6 @@
   hostLiverId: kazaki-morinaka
   participantIds:
     - kazaki-morinaka
-    - ren-zotto
     - kenmochi-toya
     - gaku-fushimi
     - yuhi-riri
@@ -9234,13 +8845,9 @@
   hostLiverId: yotsuha-umise
   participantIds:
     - yotsuha-umise
-    - ibrahim
-    - mana-hibachi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-24T13:24:33.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-LPocgviLPJ8
@@ -9259,10 +8866,8 @@
   hostLiverId: rena-yorumi
   participantIds:
     - rena-yorumi
-    - rai-inami
     - debidebi-debiru
     - lunlun
-    - rai-galilei
   publishedAt: 2026-12-24T13:18:46.000Z
   status: archive
   streamType: collab
@@ -9301,7 +8906,6 @@
   hostLiverId: lunlun
   participantIds:
     - lunlun
-    - ibrahim
     - rena-yorumi
   publishedAt: 2026-12-24T13:14:51.000Z
   status: archive
@@ -9323,10 +8927,9 @@
   hostLiverId: himawari-honma
   participantIds:
     - himawari-honma
-    - eru
   publishedAt: 2026-12-24T13:01:08.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: ARK
   isMembersOnly: false
   addedVia: auto_sync
@@ -9343,7 +8946,6 @@
   participantIds:
     - ittetsu-saiki
     - mana-hibachi
-    - emma-august
   publishedAt: 2026-12-24T12:58:22.000Z
   status: archive
   streamType: collab
@@ -9364,12 +8966,9 @@
   hostLiverId: lize-helesta
   participantIds:
     - lize-helesta
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-24T12:52:34.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-62xEzfBakfY
@@ -9389,14 +8988,9 @@
   hostLiverId: lauren-iroas
   participantIds:
     - lauren-iroas
-    - ren-zotto
-    - rai-inami
-    - eru
-    - rai-galilei
-    - roa-yuzuki
   publishedAt: 2026-12-24T12:48:19.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-5WrlgaL38S8
@@ -9414,10 +9008,9 @@
   hostLiverId: freodore
   participantIds:
     - freodore
-    - eru
   publishedAt: 2026-12-24T12:25:39.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-K6cUfPkx7Jk
@@ -9436,13 +9029,9 @@
   hostLiverId: kana-sukoya
   participantIds:
     - kana-sukoya
-    - ibrahim
-    - mana-hibachi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-24T11:41:30.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-XOcsfBSEAf8
@@ -9459,7 +9048,6 @@
   hostLiverId: rayon
   participantIds:
     - rayon
-    - ibrahim
     - daichi-tsukahara
   publishedAt: 2026-12-24T11:27:07.000Z
   status: archive
@@ -9518,11 +9106,8 @@
   hostLiverId: yusei-kitami
   participantIds:
     - yusei-kitami
-    - ibrahim
-    - rai-inami
     - kaisei
     - nes-sakaki
-    - rai-galilei
   publishedAt: 2026-12-24T11:02:12.000Z
   status: archive
   streamType: collab
@@ -9538,7 +9123,6 @@
   hostLiverId: haru-kaida
   participantIds:
     - haru-kaida
-    - mao-matsukai
   publishedAt: 2026-12-24T11:00:19.000Z
   status: archive
   streamType: music
@@ -9603,10 +9187,7 @@
   hostLiverId: karuta-yamagami
   participantIds:
     - karuta-yamagami
-    - rai-inami
-    - eru
     - natsume-kurusu
-    - rai-galilei
   publishedAt: 2026-12-24T10:29:58.000Z
   status: archive
   streamType: collab
@@ -9707,12 +9288,8 @@
   hostLiverId: rion-takamiya
   participantIds:
     - rion-takamiya
-    - ren-zotto
-    - ibrahim
     - fuyuki-hakase
-    - rai-inami
     - furen-e-lustario
-    - rai-galilei
   publishedAt: 2026-12-24T10:00:08.000Z
   status: archive
   streamType: music
@@ -9734,11 +9311,8 @@
   hostLiverId: furen-e-lustario
   participantIds:
     - furen-e-lustario
-    - ren-zotto
     - sara-hoshikawa
     - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-24T10:00:03.000Z
   status: archive
   streamType: collab
@@ -9856,11 +9430,9 @@
   hostLiverId: elira-pendora
   participantIds:
     - elira-pendora
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-24T06:17:28.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-lAp6IEhe0ZM
@@ -9879,7 +9451,6 @@
   hostLiverId: shino-yagyu
   participantIds:
     - shino-yagyu
-    - kokoro-amamiya
     - ayane-shirasa
   publishedAt: 2026-12-24T05:50:15.000Z
   status: archive
@@ -9924,11 +9495,9 @@
   hostLiverId: belmond-banderas
   participantIds:
     - belmond-banderas
-    - emma-august
-    - akira-ray
   publishedAt: 2026-12-24T05:22:05.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ghrJ7MLrgEY
@@ -9943,11 +9512,9 @@
   hostLiverId: ryu-hari
   participantIds:
     - ryu-hari
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-24T04:29:09.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-lvOaXXINBCY
@@ -9988,9 +9555,7 @@
   hostLiverId: rena-yorumi
   participantIds:
     - rena-yorumi
-    - rai-inami
     - debidebi-debiru
-    - rai-galilei
   publishedAt: 2026-12-24T00:07:51.000Z
   status: archive
   streamType: collab
@@ -10054,10 +9619,9 @@
   hostLiverId: taiga-kaminaga
   participantIds:
     - taiga-kaminaga
-    - ibrahim
   publishedAt: 2026-12-23T23:17:48.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-x1bad4-ptiY
@@ -10077,10 +9641,9 @@
   hostLiverId: roco-kaburaki
   participantIds:
     - roco-kaburaki
-    - eru
   publishedAt: 2026-12-23T23:05:07.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-mWMMFa2pNp8
@@ -10181,10 +9744,9 @@
   hostLiverId: ars-almal
   participantIds:
     - ars-almal
-    - eru
   publishedAt: 2026-12-23T20:36:03.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-uPyf-P83wFk
@@ -10204,10 +9766,9 @@
   hostLiverId: emma-august
   participantIds:
     - emma-august
-    - ren-zotto
   publishedAt: 2026-12-23T19:52:44.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-hRPUzLgr0sY
@@ -10249,12 +9810,9 @@
   hostLiverId: mahiro-yukishiro
   participantIds:
     - mahiro-yukishiro
-    - rai-inami
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-23T19:23:52.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-354d38x_8uc
@@ -10273,10 +9831,9 @@
   hostLiverId: himawari-honma
   participantIds:
     - himawari-honma
-    - eru
   publishedAt: 2026-12-23T19:02:01.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-V_OKJ7E9OAM
@@ -10294,12 +9851,9 @@
   hostLiverId: toko-inui
   participantIds:
     - toko-inui
-    - ibrahim
-    - eru
-    - akira-ray
   publishedAt: 2026-12-23T18:44:51.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-qatQmvoPO1c
@@ -10358,10 +9912,9 @@
   hostLiverId: lauren-iroas
   participantIds:
     - lauren-iroas
-    - rai-inami
   publishedAt: 2026-12-23T18:33:51.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-VCKE3Vk1CTY
@@ -10438,10 +9991,9 @@
   hostLiverId: na-sera
   participantIds:
     - na-sera
-    - seraph-dazzlegarden
   publishedAt: 2026-12-23T18:25:34.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-6uKsWjpt5Pc
@@ -10490,13 +10042,9 @@
   hostLiverId: kana-sukoya
   participantIds:
     - kana-sukoya
-    - ibrahim
-    - mana-hibachi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-23T18:09:09.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-cbMFtXxk7L0
@@ -10568,12 +10116,9 @@
   hostLiverId: lunlun
   participantIds:
     - lunlun
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-23T16:43:33.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-5ESodXwN-Gg
@@ -10612,13 +10157,9 @@
   hostLiverId: nes-sakaki
   participantIds:
     - nes-sakaki
-    - rai-inami
-    - eru
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-23T16:30:38.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: ポケモン
   isMembersOnly: false
   addedVia: auto_sync
@@ -10658,12 +10199,9 @@
   hostLiverId: rika-igarashi
   participantIds:
     - rika-igarashi
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-23T16:23:52.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-5N8MuEwXepI
@@ -10682,11 +10220,9 @@
   hostLiverId: ponto-nei
   participantIds:
     - ponto-nei
-    - ren-zotto
-    - ibrahim
   publishedAt: 2026-12-23T16:10:57.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-t1ZPazcju4g
@@ -10705,11 +10241,9 @@
   hostLiverId: oliver-evans
   participantIds:
     - oliver-evans
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-23T16:09:43.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-53tuoB1Vn1E
@@ -10727,10 +10261,9 @@
   hostLiverId: leos-vincent
   participantIds:
     - leos-vincent
-    - akira-ray
   publishedAt: 2026-12-23T16:03:38.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: ポケモン
   isMembersOnly: false
   addedVia: auto_sync
@@ -10750,10 +10283,9 @@
   hostLiverId: uki-violeta
   participantIds:
     - uki-violeta
-    - ratna-petit
   publishedAt: 2026-12-23T16:00:46.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-cjdT0v92wBI
@@ -10871,10 +10403,9 @@
   hostLiverId: taiga-kaminaga
   participantIds:
     - taiga-kaminaga
-    - ren-zotto
   publishedAt: 2026-12-23T15:31:07.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Street Fighter 6
   isMembersOnly: false
   addedVia: auto_sync
@@ -10885,9 +10416,10 @@
   hostLiverId: ange-katrina
   participantIds:
     - ange-katrina
+    - furen-e-lustario
   publishedAt: 2026-12-23T15:25:52.000Z
   status: archive
-  streamType: live
+  streamType: collab
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-RsdPK8pVaUo
@@ -10906,12 +10438,9 @@
   hostLiverId: vezalius-bandage
   participantIds:
     - vezalius-bandage
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-23T15:19:32.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-5ggY4H8mYuk
@@ -10949,7 +10478,6 @@
   hostLiverId: trout-nagisa
   participantIds:
     - trout-nagisa
-    - taka-radjiman
   publishedAt: 2026-12-23T15:00:11.000Z
   status: archive
   streamType: music
@@ -11013,11 +10541,9 @@
   hostLiverId: salome-hyakumantenbara
   participantIds:
     - salome-hyakumantenbara
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-23T14:43:44.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-VeHigwo1n9I
@@ -11035,12 +10561,9 @@
   hostLiverId: hibari-watarai
   participantIds:
     - hibari-watarai
-    - ren-zotto
-    - nina-kosaka
-    - emma-august
   publishedAt: 2026-12-23T14:41:05.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Street Fighter 6
   isMembersOnly: false
   addedVia: auto_sync
@@ -11060,7 +10583,6 @@
   hostLiverId: kirame-sorahoshi
   participantIds:
     - kirame-sorahoshi
-    - ren-zotto
     - kei-nagao
     - hibari-watarai
     - belmond-banderas
@@ -11090,10 +10612,9 @@
   hostLiverId: roco-kaburaki
   participantIds:
     - roco-kaburaki
-    - eru
   publishedAt: 2026-12-23T14:40:28.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-7K8VLHssylE
@@ -11125,9 +10646,7 @@
   hostLiverId: belmond-banderas
   participantIds:
     - belmond-banderas
-    - ren-zotto
     - onotora
-    - akira-ray
   publishedAt: 2026-12-23T14:34:53.000Z
   status: archive
   streamType: collab
@@ -11149,11 +10668,7 @@
   hostLiverId: onotora
   participantIds:
     - onotora
-    - ren-zotto
-    - ibrahim
     - kei-nagao
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-23T14:32:12.000Z
   status: archive
   streamType: collab
@@ -11175,13 +10690,10 @@
   hostLiverId: kokoro-amamiya
   participantIds:
     - kokoro-amamiya
-    - ibrahim
-    - rai-inami
     - rika-igarashi
     - riko-shiga
     - berry-saotome
     - tamako-kirara
-    - rai-galilei
   publishedAt: 2026-12-23T14:22:09.000Z
   status: archive
   streamType: collab
@@ -11202,10 +10714,7 @@
   hostLiverId: sango-suo
   participantIds:
     - sango-suo
-    - rai-inami
-    - eru
     - kohaku-todo
-    - rai-galilei
   publishedAt: 2026-12-23T14:07:45.000Z
   status: archive
   streamType: collab
@@ -11271,10 +10780,9 @@
   hostLiverId: sho-hoshirube
   participantIds:
     - sho-hoshirube
-    - akira-ray
   publishedAt: 2026-12-23T12:52:10.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-MeHK447IDX4
@@ -11316,10 +10824,9 @@
   hostLiverId: rion-takamiya
   participantIds:
     - rion-takamiya
-    - ibrahim
   publishedAt: 2026-12-23T12:27:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-rNejQzwZGTE
@@ -11370,7 +10877,6 @@
   hostLiverId: fuyuki-hakase
   participantIds:
     - fuyuki-hakase
-    - luca-kaneshiro
     - akira-ray
   publishedAt: 2026-12-23T11:28:30.000Z
   status: archive
@@ -11441,6 +10947,7 @@
   participantIds:
     - lunlun
     - debidebi-debiru
+    - shiba-kuroi
   publishedAt: 2026-12-23T10:06:40.000Z
   status: archive
   streamType: collab
@@ -11475,9 +10982,6 @@
   participantIds:
     - yuhi-riri
     - himawari-honma
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-23T09:04:27.000Z
   status: archive
   streamType: collab
@@ -11499,11 +11003,9 @@
   hostLiverId: masaru-suzuki
   participantIds:
     - masaru-suzuki
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-23T09:03:35.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ayMZ2Nl3wkw
@@ -11525,10 +11027,9 @@
   hostLiverId: ange-katrina
   participantIds:
     - ange-katrina
-    - rai-inami
   publishedAt: 2026-12-23T09:00:20.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss--m2WoCR9Bo4
@@ -11579,11 +11080,9 @@
   hostLiverId: akira-shikinagi
   participantIds:
     - akira-shikinagi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-23T08:00:15.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-SM7QfWzjMMg
@@ -11623,11 +11122,9 @@
   hostLiverId: masaru-suzuki
   participantIds:
     - masaru-suzuki
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-23T07:33:43.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss--m3VhZkG0bM
@@ -11657,10 +11154,9 @@
   hostLiverId: tojiro-genzuki
   participantIds:
     - tojiro-genzuki
-    - mana-hibachi
   publishedAt: 2026-12-23T07:15:07.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-b4wv8EllUks
@@ -11678,10 +11174,9 @@
   hostLiverId: rai-galilei
   participantIds:
     - rai-galilei
-    - rai-inami
   publishedAt: 2026-12-23T06:33:40.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Gif7EqNBaRw
@@ -11833,11 +11328,9 @@
   hostLiverId: mahiro-yukishiro
   participantIds:
     - mahiro-yukishiro
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-22T19:18:29.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-txNw2T1dDl0
@@ -11852,11 +11345,9 @@
   hostLiverId: ryu-hari
   participantIds:
     - ryu-hari
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-22T19:06:21.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-9SrLaWcRCJ4
@@ -11960,12 +11451,9 @@
   hostLiverId: hayato-kagami
   participantIds:
     - hayato-kagami
-    - ren-zotto
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-22T18:01:49.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-mi4KNinRriQ
@@ -11984,11 +11472,9 @@
   hostLiverId: sophia-valentine
   participantIds:
     - sophia-valentine
-    - ren-zotto
-    - emma-august
   publishedAt: 2026-12-22T17:32:56.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-irv9AEUjPuI
@@ -12001,12 +11487,9 @@
   hostLiverId: pomelo-punch
   participantIds:
     - pomelo-punch
-    - rai-inami
-    - moira
-    - rai-galilei
   publishedAt: 2026-12-22T16:36:48.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-URNSl1G6qSY
@@ -12037,14 +11520,9 @@
   hostLiverId: kotone-mikogami
   participantIds:
     - kotone-mikogami
-    - rai-inami
-    - eli-conifer
-    - layla-alstroemeria
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-22T16:17:46.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Ef-zA2XnLsk
@@ -12062,11 +11540,9 @@
   hostLiverId: masaru-suzuki
   participantIds:
     - masaru-suzuki
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-22T16:12:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-gS9Ca16nQZo
@@ -12129,7 +11605,6 @@
   hostLiverId: rion-takamiya
   participantIds:
     - rion-takamiya
-    - ibrahim
     - rikiichi-joe
     - mikoto-rindo
   publishedAt: 2026-12-22T15:13:15.000Z
@@ -12152,12 +11627,9 @@
   hostLiverId: gaku-fushimi
   participantIds:
     - gaku-fushimi
-    - rai-inami
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-22T15:02:22.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Rk6gPgZ6RcY
@@ -12229,10 +11701,9 @@
   hostLiverId: tamako-kirara
   participantIds:
     - tamako-kirara
-    - eru
   publishedAt: 2026-12-22T14:39:47.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-SCJRTMlGdg4
@@ -12274,10 +11745,7 @@
     - rena-yorumi
     - meloco-kyoran
     - kanae
-    - rai-inami
     - lunlun
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-22T14:32:19.000Z
   status: archive
   streamType: collab
@@ -12348,10 +11816,9 @@
   hostLiverId: toko-inui
   participantIds:
     - toko-inui
-    - akira-ray
   publishedAt: 2026-12-22T13:09:50.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-i8LbmzbfAB8
@@ -12369,11 +11836,9 @@
   hostLiverId: wen-akagi
   participantIds:
     - wen-akagi
-    - luca-kaneshiro
-    - shellin-burgundy
   publishedAt: 2026-12-22T13:07:10.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-aCHROgu6kMQ
@@ -12391,7 +11856,6 @@
   hostLiverId: kizuku-yashiro
   participantIds:
     - kizuku-yashiro
-    - ren-zotto
     - furen-e-lustario
   publishedAt: 2026-12-22T13:06:39.000Z
   status: archive
@@ -12461,10 +11925,9 @@
   hostLiverId: seraph-dazzlegarden
   participantIds:
     - seraph-dazzlegarden
-    - na-sera
   publishedAt: 2026-12-22T12:07:42.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-bOoZOxHUXTc
@@ -12531,7 +11994,6 @@
   hostLiverId: levi-elipha
   participantIds:
     - levi-elipha
-    - ex-albio
     - rikiichi-joe
     - mikoto-rindo
     - rion-takamiya
@@ -12666,7 +12128,6 @@
   hostLiverId: hayato-kagami
   participantIds:
     - hayato-kagami
-    - ars-almal
     - ryuichiro-yamada
   publishedAt: 2026-12-22T10:00:09.000Z
   status: archive
@@ -12753,7 +12214,6 @@
   participantIds:
     - luis-cammy
     - tomoe-shirayuki
-    - akira-ray
   publishedAt: 2026-12-22T08:22:23.000Z
   status: archive
   streamType: collab
@@ -12775,7 +12235,6 @@
   hostLiverId: trout-nagisa
   participantIds:
     - trout-nagisa
-    - rou-koyanagi
     - sango-suo
   publishedAt: 2026-12-22T06:03:28.000Z
   status: archive
@@ -12855,7 +12314,6 @@
   hostLiverId: wen-akagi
   participantIds:
     - wen-akagi
-    - luca-kaneshiro
     - yusei-kitami
   publishedAt: 2026-12-22T01:32:00.000Z
   status: archive
@@ -12919,12 +12377,9 @@
   hostLiverId: vezalius-bandage
   participantIds:
     - vezalius-bandage
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-21T18:32:21.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ifQHKWG-K40
@@ -13000,11 +12455,9 @@
   hostLiverId: sophia-valentine
   participantIds:
     - sophia-valentine
-    - ren-zotto
-    - emma-august
   publishedAt: 2026-12-21T17:09:37.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-r-UYslbY3eU
@@ -13043,10 +12496,9 @@
   hostLiverId: toko-inui
   participantIds:
     - toko-inui
-    - akira-ray
   publishedAt: 2026-12-21T16:48:11.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-qAAvGL5REXs
@@ -13064,11 +12516,9 @@
   hostLiverId: kenmochi-toya
   participantIds:
     - kenmochi-toya
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-21T16:36:25.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-M2Y4zdnueWM
@@ -13086,10 +12536,9 @@
   hostLiverId: kaede-higuchi
   participantIds:
     - kaede-higuchi
-    - akira-ray
   publishedAt: 2026-12-21T16:21:25.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-wa793k-dAFY
@@ -13156,10 +12605,9 @@
   hostLiverId: mito-tsukino
   participantIds:
     - mito-tsukino
-    - ibrahim
   publishedAt: 2026-12-21T15:11:20.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-99BRY7D0618
@@ -13198,10 +12646,9 @@
   hostLiverId: ayato-hitotsubashi
   participantIds:
     - ayato-hitotsubashi
-    - eru
   publishedAt: 2026-12-21T14:08:43.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-muoohKp3o4o
@@ -13301,11 +12748,9 @@
   hostLiverId: karuta-yamagami
   participantIds:
     - karuta-yamagami
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-21T11:28:29.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-FN7h70ceW2M
@@ -13348,11 +12793,8 @@
   hostLiverId: furen-e-lustario
   participantIds:
     - furen-e-lustario
-    - ren-zotto
     - sara-hoshikawa
     - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-21T10:10:26.000Z
   status: archive
   streamType: collab
@@ -13385,12 +12827,9 @@
   hostLiverId: ratna-petit
   participantIds:
     - ratna-petit
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-21T09:57:09.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-l-wC8MXTGQc
@@ -13400,10 +12839,9 @@
   hostLiverId: akari-shishido
   participantIds:
     - akari-shishido
-    - akira-ray
   publishedAt: 2026-12-21T09:49:23.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ISpMWnd4weM
@@ -13497,10 +12935,9 @@
   hostLiverId: tamako-kirara
   participantIds:
     - tamako-kirara
-    - lauren-iroas
   publishedAt: 2026-12-21T09:00:14.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Wx9X8z4a--U
@@ -13516,12 +12953,9 @@
   hostLiverId: onotora
   participantIds:
     - onotora
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-21T06:25:45.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-04jcRkfmR0w
@@ -13570,11 +13004,9 @@
   hostLiverId: ryu-hari
   participantIds:
     - ryu-hari
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-21T03:31:51.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-VXA1iHnheVs
@@ -13605,10 +13037,9 @@
   hostLiverId: mahiro-yukishiro
   participantIds:
     - mahiro-yukishiro
-    - rai-inami
   publishedAt: 2026-12-20T23:15:01.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-GHlNrDOlmjs
@@ -13627,11 +13058,9 @@
   hostLiverId: lee-roha
   participantIds:
     - lee-roha
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-20T21:09:30.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-R__GmfYTea0
@@ -13649,10 +13078,9 @@
   hostLiverId: toko-inui
   participantIds:
     - toko-inui
-    - akira-ray
   publishedAt: 2026-12-20T20:45:16.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ggWlUwsDwLY
@@ -13781,10 +13209,9 @@
   hostLiverId: air-harusaki
   participantIds:
     - air-harusaki
-    - akira-ray
   publishedAt: 2026-12-20T17:54:59.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-QoIdff4CRzU
@@ -13803,11 +13230,9 @@
   hostLiverId: sophia-valentine
   participantIds:
     - sophia-valentine
-    - ren-zotto
-    - emma-august
   publishedAt: 2026-12-20T17:51:17.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-OAIzIdAGoPs
@@ -13847,11 +13272,9 @@
   hostLiverId: leos-vincent
   participantIds:
     - leos-vincent
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-20T17:01:57.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-WQ9yEDCu1v4
@@ -13977,10 +13400,9 @@
   hostLiverId: haru-kaida
   participantIds:
     - haru-kaida
-    - rai-inami
   publishedAt: 2026-12-20T14:59:38.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-DTy1CZI9rSE
@@ -14039,10 +13461,9 @@
   hostLiverId: nonoha-togawa
   participantIds:
     - nonoha-togawa
-    - miku-nekoyashiki
   publishedAt: 2026-12-20T13:47:46.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-TPuMMndM3Bc
@@ -14083,9 +13504,6 @@
   hostLiverId: eli-conifer
   participantIds:
     - eli-conifer
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-20T12:38:05.000Z
   status: archive
   streamType: event
@@ -14135,9 +13553,6 @@
   hostLiverId: soma-sakayori
   participantIds:
     - soma-sakayori
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-20T10:57:24.000Z
   status: archive
   streamType: event
@@ -14233,10 +13648,9 @@
   hostLiverId: mugi-ienaga
   participantIds:
     - mugi-ienaga
-    - nes-sakaki
   publishedAt: 2026-12-20T08:53:31.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-3LlelG4YJuw
@@ -14255,7 +13669,6 @@
   participantIds:
     - vantacrow-bringer
     - vezalius-bandage
-    - ratna-petit
   publishedAt: 2026-12-20T08:39:04.000Z
   status: archive
   streamType: collab
@@ -14272,7 +13685,6 @@
     - ren-zotto
     - lain-paterson
     - ayumu-senri
-    - akira-ray
   publishedAt: 2026-12-20T08:00:37.000Z
   status: archive
   streamType: collab
@@ -14351,11 +13763,9 @@
   hostLiverId: elira-pendora
   participantIds:
     - elira-pendora
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-20T02:27:38.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-0nSU7tf-87g
@@ -14472,9 +13882,7 @@
   hostLiverId: fuyuki-hakase
   participantIds:
     - fuyuki-hakase
-    - luca-kaneshiro
     - akira-ray
-    - sayo-amemori
   publishedAt: 2026-12-19T19:12:41.000Z
   status: archive
   streamType: collab
@@ -14667,12 +14075,9 @@
   hostLiverId: rikiichi-joe
   participantIds:
     - rikiichi-joe
-    - rai-inami
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-19T15:33:22.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-MysyzI9LJ2k
@@ -14703,12 +14108,9 @@
   hostLiverId: gaku-fushimi
   participantIds:
     - gaku-fushimi
-    - rai-inami
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-19T15:17:32.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-bqtq_NeIdHc
@@ -14807,9 +14209,6 @@
   hostLiverId: eli-conifer
   participantIds:
     - eli-conifer
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-19T13:17:59.000Z
   status: archive
   streamType: event
@@ -14912,9 +14311,11 @@
   hostLiverId: kei-nagao
   participantIds:
     - kei-nagao
+    - toru-koshimizu
+    - yotsuha-umise
   publishedAt: 2026-12-19T09:18:16.000Z
   status: archive
-  streamType: live
+  streamType: collab
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-dquMPQHZ1CA
@@ -14964,9 +14365,10 @@
   hostLiverId: finana-ryugu
   participantIds:
     - finana-ryugu
+    - vantacrow-bringer
   publishedAt: 2026-12-19T08:26:02.000Z
   status: archive
-  streamType: live
+  streamType: collab
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-BXdtSuAVnYY
@@ -15061,11 +14463,9 @@
   hostLiverId: elira-pendora
   participantIds:
     - elira-pendora
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-19T06:43:13.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-GZJ8dqDG3ms
@@ -15084,12 +14484,9 @@
   hostLiverId: kokoro-amamiya
   participantIds:
     - kokoro-amamiya
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-19T06:20:08.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-A_a1AayrOJA
@@ -15293,11 +14690,9 @@
   hostLiverId: manami-aizono
   participantIds:
     - manami-aizono
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-18T20:21:36.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-0k4h3ZmN5Yo
@@ -15352,7 +14747,6 @@
   hostLiverId: levi-elipha
   participantIds:
     - levi-elipha
-    - ex-albio
     - rikiichi-joe
     - mikoto-rindo
     - rion-takamiya
@@ -15379,11 +14773,9 @@
   hostLiverId: oliver-evans
   participantIds:
     - oliver-evans
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-18T16:11:36.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Br7dXy0TNI0
@@ -15414,12 +14806,9 @@
   hostLiverId: kokoro-amamiya
   participantIds:
     - kokoro-amamiya
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-18T15:50:43.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-1PBbj37oYZI
@@ -15451,10 +14840,9 @@
   hostLiverId: sara-hoshikawa
   participantIds:
     - sara-hoshikawa
-    - kanae
   publishedAt: 2026-12-18T14:39:56.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-hEbjlgJiztk
@@ -15472,12 +14860,9 @@
   hostLiverId: gaku-fushimi
   participantIds:
     - gaku-fushimi
-    - rai-inami
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-12-18T14:29:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-jFl0hX1R7nU
@@ -15512,11 +14897,9 @@
   hostLiverId: leos-vincent
   participantIds:
     - leos-vincent
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-18T13:35:45.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-xlzBcClRb4A
@@ -15551,7 +14934,6 @@
     - mikaru-kadou
     - nonoha-togawa
     - ayato-hitotsubashi
-    - rai-galilei
     - purin-lala-mode
     - pomelo-punch
     - iruka-kokonami
@@ -15674,11 +15056,9 @@
   hostLiverId: lize-helesta
   participantIds:
     - lize-helesta
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-18T13:06:28.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-NU8-9kk6sf0
@@ -15757,7 +15137,6 @@
   hostLiverId: nana-tamanoi
   participantIds:
     - nana-tamanoi
-    - song-mia
   publishedAt: 2026-12-18T11:38:46.000Z
   status: archive
   streamType: music
@@ -15783,6 +15162,7 @@
   participantIds:
     - kei-nagao
     - kuzuha
+    - sakyo-itsuki
   publishedAt: 2026-12-18T10:45:47.000Z
   status: archive
   streamType: collab
@@ -15800,10 +15180,9 @@
   hostLiverId: shellin-burgundy
   participantIds:
     - shellin-burgundy
-    - mana-hibachi
   publishedAt: 2026-12-18T10:09:33.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-rCnQy94WXUI
@@ -15816,8 +15195,6 @@
   participantIds:
     - yotsuha-umise
     - kuzuha
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-18T10:00:39.000Z
   status: archive
   streamType: collab
@@ -15843,9 +15220,10 @@
   hostLiverId: ange-katrina
   participantIds:
     - ange-katrina
+    - chaika-hanabatake
   publishedAt: 2026-12-18T09:00:33.000Z
   status: archive
-  streamType: live
+  streamType: collab
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-thff-SKvPPU
@@ -15958,10 +15336,9 @@
   hostLiverId: luis-cammy
   participantIds:
     - luis-cammy
-    - eru
   publishedAt: 2026-12-18T04:59:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: 雀魂
   isMembersOnly: false
   addedVia: auto_sync
@@ -16066,12 +15443,9 @@
   hostLiverId: ratna-petit
   participantIds:
     - ratna-petit
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-18T01:29:27.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-2qF4rYHpt9k
@@ -16247,10 +15621,9 @@
   hostLiverId: hibari-watarai
   participantIds:
     - hibari-watarai
-    - luca-kaneshiro
   publishedAt: 2026-12-17T16:50:26.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: APEX Legends
   isMembersOnly: false
   addedVia: auto_sync
@@ -16333,12 +15706,9 @@
   hostLiverId: karuta-yamagami
   participantIds:
     - karuta-yamagami
-    - rai-inami
-    - eru
-    - rai-galilei
   publishedAt: 2026-12-17T15:56:46.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-WXFoExJHOK8
@@ -16361,11 +15731,9 @@
   hostLiverId: chaika-hanabatake
   participantIds:
     - chaika-hanabatake
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-17T14:39:50.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-i6UJ5dmv7-E
@@ -16391,10 +15759,9 @@
   hostLiverId: kanato-fura
   participantIds:
     - kanato-fura
-    - luca-kaneshiro
   publishedAt: 2026-12-17T14:17:03.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: APEX Legends
   isMembersOnly: false
   addedVia: auto_sync
@@ -16415,7 +15782,6 @@
   participantIds:
     - toto-tachitsute
     - rika-igarashi
-    - eru
   publishedAt: 2026-12-17T12:26:01.000Z
   status: archive
   streamType: collab
@@ -16461,9 +15827,10 @@
   hostLiverId: ange-katrina
   participantIds:
     - ange-katrina
+    - gilzaren-iii
   publishedAt: 2026-12-17T09:00:04.000Z
   status: archive
-  streamType: live
+  streamType: collab
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-V_BAFGr2wy8
@@ -16548,10 +15915,7 @@
   hostLiverId: ratna-petit
   participantIds:
     - ratna-petit
-    - ibrahim
-    - rai-inami
     - eru
-    - rai-galilei
   publishedAt: 2026-12-17T05:27:13.000Z
   status: archive
   streamType: collab
@@ -16574,12 +15938,9 @@
   hostLiverId: ratna-petit
   participantIds:
     - ratna-petit
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-17T05:08:17.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-qlUC4nsMNEw
@@ -16660,11 +16021,9 @@
   hostLiverId: kenmochi-toya
   participantIds:
     - kenmochi-toya
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-16T20:16:48.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-g3g553VT1x0
@@ -16707,10 +16066,9 @@
   hostLiverId: enna-alouette
   participantIds:
     - enna-alouette
-    - kana-sukoya
   publishedAt: 2026-12-16T18:24:40.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-wE8Y9J5qv3I
@@ -16805,12 +16163,9 @@
   hostLiverId: rika-igarashi
   participantIds:
     - rika-igarashi
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-16T15:54:58.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-c8KUDFmjC6o
@@ -16865,10 +16220,9 @@
   hostLiverId: oliver-evans
   participantIds:
     - oliver-evans
-    - rai-inami
   publishedAt: 2026-12-16T14:16:52.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-eqaSohTawI4
@@ -16886,10 +16240,9 @@
   hostLiverId: dola
   participantIds:
     - dola
-    - akira-ray
   publishedAt: 2026-12-16T14:05:14.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-AZYURNlGjdA
@@ -17010,7 +16363,6 @@
     - mito-tsukino
     - lize-helesta
     - rena-yorumi
-    - rai-inami
     - rika-igarashi
     - nozomi-ishigami
     - meruto-kuramochi
@@ -17024,7 +16376,6 @@
     - ruri-shioriha
     - karuta-yamagami
     - lulu-suzuhara
-    - rai-galilei
   publishedAt: 2026-12-16T09:00:17.000Z
   status: archive
   streamType: collab
@@ -17071,10 +16422,9 @@
   hostLiverId: luis-cammy
   participantIds:
     - luis-cammy
-    - eru
   publishedAt: 2026-12-16T04:33:50.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: 雀魂
   isMembersOnly: false
   addedVia: auto_sync
@@ -17298,10 +16648,9 @@
   hostLiverId: kaede-higuchi
   participantIds:
     - kaede-higuchi
-    - rai-inami
   publishedAt: 2026-12-15T13:56:21.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-hfx_L2htN5c
@@ -17323,10 +16672,9 @@
   hostLiverId: rena-yorumi
   participantIds:
     - rena-yorumi
-    - rai-inami
   publishedAt: 2026-12-15T13:53:06.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-BROMQzI5ojk
@@ -17358,11 +16706,9 @@
   hostLiverId: yotsuha-umise
   participantIds:
     - yotsuha-umise
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-15T12:00:15.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-kszGFktmruU
@@ -17380,10 +16726,9 @@
   hostLiverId: rai-galilei
   participantIds:
     - rai-galilei
-    - rai-inami
   publishedAt: 2026-12-15T11:43:58.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-gGLdCD0CBYI
@@ -17431,10 +16776,9 @@
   hostLiverId: shellin-burgundy
   participantIds:
     - shellin-burgundy
-    - mana-hibachi
   publishedAt: 2026-12-15T10:25:19.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-eMyj1Aor6DQ
@@ -17686,12 +17030,9 @@
   hostLiverId: rika-igarashi
   participantIds:
     - rika-igarashi
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-14T12:35:50.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Monster Hunter
   isMembersOnly: false
   addedVia: auto_sync
@@ -17717,10 +17058,9 @@
   hostLiverId: maimoto-keisuke
   participantIds:
     - maimoto-keisuke
-    - akira-ray
   publishedAt: 2026-12-14T10:54:59.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-GtgSssUrFJU
@@ -17751,10 +17091,9 @@
   hostLiverId: nozomi-ishigami
   participantIds:
     - nozomi-ishigami
-    - akira-ray
   publishedAt: 2026-12-14T10:54:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-_oRJKxhE0Uw
@@ -17769,10 +17108,9 @@
   hostLiverId: shellin-burgundy
   participantIds:
     - shellin-burgundy
-    - mana-hibachi
   publishedAt: 2026-12-14T10:08:41.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-yD5NLB4eeE4
@@ -17817,12 +17155,9 @@
   hostLiverId: yotsuha-umise
   participantIds:
     - yotsuha-umise
-    - mana-hibachi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-14T06:10:36.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-3xd8CWNoImk
@@ -17920,9 +17255,6 @@
   participantIds:
     - yotsuha-umise
     - kei-nagao
-    - mana-hibachi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-13T18:47:31.000Z
   status: archive
   streamType: collab
@@ -18077,9 +17409,10 @@
   hostLiverId: shu-yamino
   participantIds:
     - shu-yamino
+    - millie-parfait
   publishedAt: 2026-12-13T06:25:16.000Z
   status: archive
-  streamType: live
+  streamType: collab
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-zuOsOjSgSVw
@@ -18252,10 +17585,9 @@
   hostLiverId: emma-august
   participantIds:
     - emma-august
-    - ratna-petit
   publishedAt: 2026-12-12T13:30:06.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-367BOhBffzI
@@ -18277,10 +17609,9 @@
   hostLiverId: minato-fuwa
   participantIds:
     - minato-fuwa
-    - rai-inami
   publishedAt: 2026-12-12T13:09:51.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-0FYQTlm79UM
@@ -18394,10 +17725,9 @@
   hostLiverId: shellin-burgundy
   participantIds:
     - shellin-burgundy
-    - mana-hibachi
   publishedAt: 2026-12-12T10:52:58.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-prgq-_5VeeI
@@ -18417,12 +17747,9 @@
   hostLiverId: rika-igarashi
   participantIds:
     - rika-igarashi
-    - ibrahim
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-12T10:49:49.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Splatoon
   isMembersOnly: false
   addedVia: auto_sync
@@ -18986,11 +18313,9 @@
   hostLiverId: kenmochi-toya
   participantIds:
     - kenmochi-toya
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-12-09T17:02:25.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ohiWeXgtg-k
@@ -19002,7 +18327,6 @@
   hostLiverId: enna-alouette
   participantIds:
     - enna-alouette
-    - ver-vermillion
     - lauren-iroas
     - ayato-hitotsubashi
   publishedAt: 2026-12-09T15:48:39.000Z
@@ -19191,10 +18515,9 @@
   hostLiverId: kanato-fura
   participantIds:
     - kanato-fura
-    - hibari-watarai
   publishedAt: 2026-12-07T15:13:16.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: APEX Legends
   isMembersOnly: false
   addedVia: auto_sync
@@ -19250,7 +18573,6 @@
   hostLiverId: luca-kaneshiro
   participantIds:
     - luca-kaneshiro
-    - ver-vermillion
     - lauren-iroas
     - ayato-hitotsubashi
   publishedAt: 2026-12-07T13:00:25.000Z
@@ -19536,10 +18858,9 @@
   hostLiverId: dola
   participantIds:
     - dola
-    - ver-vermillion
   publishedAt: 2026-12-05T15:30:49.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-93wJTw837GI
@@ -19549,9 +18870,10 @@
   hostLiverId: kenmochi-toya
   participantIds:
     - kenmochi-toya
+    - sango-suo
   publishedAt: 2026-12-05T14:38:30.000Z
   status: archive
-  streamType: live
+  streamType: collab
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ZI3DHsvMbg8
@@ -19662,10 +18984,9 @@
   hostLiverId: luca-kaneshiro
   participantIds:
     - luca-kaneshiro
-    - kana-sukoya
   publishedAt: 2026-12-04T07:13:50.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Hbli6412ZG0
@@ -19925,10 +19246,9 @@
   hostLiverId: gaon
   participantIds:
     - gaon
-    - kana-sukoya
   publishedAt: 2026-11-29T01:00:09.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-_WBeBp1B7bw
@@ -19946,8 +19266,6 @@
   hostLiverId: dola
   participantIds:
     - dola
-    - nes-sakaki
-    - kirame-sorahoshi
     - gaon
   publishedAt: 2026-11-28T16:27:57.000Z
   status: archive
@@ -20017,9 +19335,6 @@
   participantIds:
     - eli-conifer
     - kaede-higuchi
-    - rai-inami
-    - shellin-burgundy
-    - rai-galilei
   publishedAt: 2026-11-26T13:26:24.000Z
   status: archive
   streamType: collab
@@ -20132,10 +19447,9 @@
   hostLiverId: tamaki-fumino
   participantIds:
     - tamaki-fumino
-    - kokoro-amamiya
   publishedAt: 2026-11-22T04:18:03.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-r7hXYE4pkTQ
@@ -20201,9 +19515,7 @@
   hostLiverId: dola
   participantIds:
     - dola
-    - miku-nekoyashiki
     - ayumu-senri
-    - akira-ray
   publishedAt: 2026-11-19T11:00:27.000Z
   status: archive
   streamType: collab
@@ -20257,10 +19569,9 @@
   hostLiverId: dola
   participantIds:
     - dola
-    - akira-ray
   publishedAt: 2026-11-18T22:55:54.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Z9DIPJnWGDw
@@ -20381,7 +19692,9 @@
     - lize-helesta
     - sara-hoshikawa
     - salome-hyakumantenbara
-    - rai-inami
+    - rika-igarashi
+    - meruto-kuramochi
+    - lulu-suzuhara
   publishedAt: 2026-11-14T08:00:31.000Z
   status: archive
   streamType: music
@@ -20465,10 +19778,9 @@
   hostLiverId: etna-crimson
   participantIds:
     - etna-crimson
-    - ex-albio
   publishedAt: 2026-11-11T17:29:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-TaywC4Koi38
@@ -20498,7 +19810,6 @@
   hostLiverId: etna-crimson
   participantIds:
     - etna-crimson
-    - ex-albio
   publishedAt: 2026-11-10T18:48:21.000Z
   status: archive
   streamType: anniversary
@@ -20531,11 +19842,9 @@
   hostLiverId: yang-nari
   participantIds:
     - yang-nari
-    - kaisei
-    - eru
   publishedAt: 2026-11-10T12:59:20.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-KlWgLRWcU8c
@@ -20565,10 +19874,9 @@
   hostLiverId: yang-nari
   participantIds:
     - yang-nari
-    - kaisei
   publishedAt: 2026-11-09T13:19:45.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-EXw5qWLVxwU
@@ -20610,7 +19918,6 @@
   hostLiverId: yang-nari
   participantIds:
     - yang-nari
-    - kaisei
   publishedAt: 2026-11-07T21:24:33.000Z
   status: archive
   streamType: event
@@ -20632,8 +19939,6 @@
   hostLiverId: manami-aizono
   participantIds:
     - manami-aizono
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-11-07T09:30:18.000Z
   status: archive
   streamType: event
@@ -20654,8 +19959,6 @@
   hostLiverId: manami-aizono
   participantIds:
     - manami-aizono
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-11-06T21:50:41.000Z
   status: archive
   streamType: event
@@ -20688,7 +19991,6 @@
   hostLiverId: yang-nari
   participantIds:
     - yang-nari
-    - kaisei
   publishedAt: 2026-11-06T18:46:16.000Z
   status: archive
   streamType: event
@@ -20711,8 +20013,6 @@
   hostLiverId: manami-aizono
   participantIds:
     - manami-aizono
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-11-04T16:00:54.000Z
   status: archive
   streamType: event
@@ -20734,8 +20034,6 @@
   hostLiverId: manami-aizono
   participantIds:
     - manami-aizono
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-11-03T19:29:33.000Z
   status: archive
   streamType: event
@@ -20755,10 +20053,9 @@
   hostLiverId: akina-saegusa
   participantIds:
     - akina-saegusa
-    - eru
   publishedAt: 2026-11-03T13:05:14.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-rJFzh2y22vQ
@@ -20804,7 +20101,6 @@
   hostLiverId: gilzaren-iii
   participantIds:
     - gilzaren-iii
-    - ren-zotto
     - gaku-fushimi
     - youko-akabane
     - kazaki-morinaka
@@ -20831,12 +20127,8 @@
     - youko-akabane
     - mito-tsukino
     - yuika-shiina
-    - ibrahim
-    - rai-inami
-    - eru
     - fumi
     - lulu-suzuhara
-    - rai-galilei
   publishedAt: 2026-10-30T15:00:07.000Z
   status: archive
   streamType: music
@@ -20859,9 +20151,6 @@
     - ichigo-ushimi
     - kuzuha
     - ibrahim
-    - rai-inami
-    - ex-albio
-    - rai-galilei
   publishedAt: 2026-10-25T14:50:12.000Z
   status: archive
   streamType: collab
@@ -20884,10 +20173,9 @@
   hostLiverId: etna-crimson
   participantIds:
     - etna-crimson
-    - ex-albio
   publishedAt: 2026-10-24T20:09:00.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-CEnwNRr46bc
@@ -20906,11 +20194,9 @@
   hostLiverId: ichigo-ushimi
   participantIds:
     - ichigo-ushimi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-10-24T20:04:34.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Overwatch
   isMembersOnly: false
   addedVia: auto_sync
@@ -20930,11 +20216,9 @@
   hostLiverId: ichigo-ushimi
   participantIds:
     - ichigo-ushimi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-10-24T07:22:13.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Overwatch
   isMembersOnly: false
   addedVia: auto_sync
@@ -20955,11 +20239,9 @@
   hostLiverId: ichigo-ushimi
   participantIds:
     - ichigo-ushimi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-10-23T23:07:40.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Overwatch
   isMembersOnly: false
   addedVia: auto_sync
@@ -20990,11 +20272,9 @@
   hostLiverId: ichigo-ushimi
   participantIds:
     - ichigo-ushimi
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-10-22T23:06:08.000Z
   status: archive
-  streamType: collab
+  streamType: live
   gameTag: Overwatch
   isMembersOnly: false
   addedVia: auto_sync
@@ -21010,7 +20290,6 @@
   hostLiverId: tamaki-fumino
   participantIds:
     - tamaki-fumino
-    - kokoro-amamiya
   publishedAt: 2026-10-22T13:09:54.000Z
   status: archive
   streamType: music
@@ -21032,10 +20311,9 @@
   hostLiverId: etna-crimson
   participantIds:
     - etna-crimson
-    - ex-albio
   publishedAt: 2026-10-21T16:32:03.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-zoyoGOEDO5Y
@@ -21054,10 +20332,9 @@
   hostLiverId: etna-crimson
   participantIds:
     - etna-crimson
-    - ex-albio
   publishedAt: 2026-10-17T08:26:50.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-G2JKmIXACDQ
@@ -21087,14 +20364,9 @@
   hostLiverId: youko-akabane
   participantIds:
     - youko-akabane
-    - rai-inami
-    - ruri-shioriha
-    - layla-alstroemeria
-    - rai-galilei
-    - akira-ray
   publishedAt: 2026-10-11T02:37:29.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-uuSmErOGJws
@@ -21104,10 +20376,9 @@
   hostLiverId: gilzaren-iii
   participantIds:
     - gilzaren-iii
-    - ren-zotto
   publishedAt: 2026-10-02T11:38:35.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-WeFqyahzk84
@@ -21163,7 +20434,6 @@
   hostLiverId: tamaki-fumino
   participantIds:
     - tamaki-fumino
-    - ren-zotto
     - gilzaren-iii
   publishedAt: 2026-09-21T14:39:05.000Z
   status: archive
@@ -21177,10 +20447,9 @@
   hostLiverId: mito-tsukino
   participantIds:
     - mito-tsukino
-    - rai-inami
   publishedAt: 2026-09-18T13:30:06.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-q1Qj3AOZOcs
@@ -21198,11 +20467,9 @@
   hostLiverId: moira
   participantIds:
     - moira
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-09-15T14:27:29.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ogHta1VPBGA
@@ -21216,10 +20483,9 @@
   hostLiverId: tamaki-fumino
   participantIds:
     - tamaki-fumino
-    - kokoro-amamiya
   publishedAt: 2026-09-15T13:35:22.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-hRRhZ3veAs8
@@ -21233,10 +20499,9 @@
   hostLiverId: tamaki-fumino
   participantIds:
     - tamaki-fumino
-    - kokoro-amamiya
   publishedAt: 2026-09-15T04:12:57.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-92VGZHwtS1U
@@ -21254,11 +20519,9 @@
   hostLiverId: moira
   participantIds:
     - moira
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-09-14T14:34:25.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-1Kd9e6xCu2Q
@@ -21280,9 +20543,10 @@
   hostLiverId: mito-tsukino
   participantIds:
     - mito-tsukino
+    - ex-albio
   publishedAt: 2026-09-08T10:00:06.000Z
   status: archive
-  streamType: live
+  streamType: collab
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-0iJ2VZC395c
@@ -21334,7 +20598,6 @@
     - himawari-honma
     - saku-sasaki
     - yuika-shiina
-    - ars-almal
     - ririmu-makaino
   publishedAt: 2026-08-30T15:00:06.000Z
   status: archive
@@ -21361,7 +20624,6 @@
     - kanae
     - himawari-honma
     - saku-sasaki
-    - ex-albio
     - kotone-mikogami
     - reina
     - onotora
@@ -21370,7 +20632,6 @@
     - rayon
     - iruka-kokonami
     - eita-kuri
-    - akira-ray
   publishedAt: 2026-08-24T15:12:21.000Z
   status: archive
   streamType: collab
@@ -21434,9 +20695,7 @@
   hostLiverId: youko-akabane
   participantIds:
     - youko-akabane
-    - ex-albio
     - chigusa-nishizono
-    - miku-nekoyashiki
     - daichi-tsukahara
   publishedAt: 2026-08-17T15:15:34.000Z
   status: archive
@@ -21484,11 +20743,9 @@
   hostLiverId: moira
   participantIds:
     - moira
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-07-29T13:33:25.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-R5f5wDbLqlQ
@@ -21506,11 +20763,9 @@
   hostLiverId: moira
   participantIds:
     - moira
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-07-29T13:26:23.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-PuoLsvrXCgY
@@ -21528,11 +20783,9 @@
   hostLiverId: moira
   participantIds:
     - moira
-    - rai-inami
-    - rai-galilei
   publishedAt: 2026-07-29T13:25:46.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-gbdMKPcc5SY
@@ -21597,10 +20850,9 @@
   hostLiverId: nagisa-arcinia
   participantIds:
     - nagisa-arcinia
-    - so-nagi
   publishedAt: 2026-06-04T03:51:57.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-3QntwnYM4eE
@@ -21648,10 +20900,9 @@
   hostLiverId: gilzaren-iii
   participantIds:
     - gilzaren-iii
-    - ibrahim
   publishedAt: 2026-04-01T03:22:29.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-l6j8SgZerEw
@@ -21670,11 +20921,9 @@
   hostLiverId: hina-asuka
   participantIds:
     - hina-asuka
-    - eru
-    - iruka-kokonami
   publishedAt: 2026-03-26T09:12:38.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-2rFa2iryC2E
@@ -21860,7 +21109,6 @@
   hostLiverId: gilzaren-iii
   participantIds:
     - gilzaren-iii
-    - ren-zotto
   publishedAt: 2025-08-31T00:25:09.000Z
   status: archive
   streamType: anniversary
@@ -21879,10 +21127,8 @@
   hostLiverId: gilzaren-iii
   participantIds:
     - gilzaren-iii
-    - ren-zotto
     - kenmochi-toya
     - gaku-fushimi
-    - eru
     - yuhi-riri
     - youko-akabane
     - kazaki-morinaka
@@ -21890,7 +21136,6 @@
     - ichigo-ushimi
     - tamaki-fumino
     - alice-mononobe
-    - song-mia
   publishedAt: 2025-05-16T16:10:58.000Z
   status: archive
   streamType: anniversary
@@ -21948,10 +21193,9 @@
   hostLiverId: so-nagi
   participantIds:
     - so-nagi
-    - ren-zotto
   publishedAt: 2025-02-14T08:14:37.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-jdfZe_6P_zo
@@ -21987,11 +21231,9 @@
   hostLiverId: muyu-amagase
   participantIds:
     - muyu-amagase
-    - rai-inami
-    - rai-galilei
   publishedAt: 2024-09-27T09:00:34.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-qP2gLasZ26U
@@ -22010,12 +21252,9 @@
   hostLiverId: muyu-amagase
   participantIds:
     - muyu-amagase
-    - ren-zotto
-    - rai-inami
-    - rai-galilei
   publishedAt: 2024-08-31T08:59:47.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-jndTp9sJYfU
@@ -22032,9 +21271,7 @@
   hostLiverId: muyu-amagase
   participantIds:
     - muyu-amagase
-    - rai-inami
     - yotsuha-umise
-    - rai-galilei
   publishedAt: 2024-08-24T08:30:25.000Z
   status: archive
   streamType: collab
@@ -22054,7 +21291,6 @@
   hostLiverId: muyu-amagase
   participantIds:
     - muyu-amagase
-    - ver-vermillion
     - yotsuha-umise
   publishedAt: 2024-08-20T10:00:23.000Z
   status: archive
@@ -22076,11 +21312,9 @@
   hostLiverId: muyu-amagase
   participantIds:
     - muyu-amagase
-    - rai-inami
-    - rai-galilei
   publishedAt: 2024-08-15T10:00:40.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-9fgLWVa1-Us
@@ -22099,10 +21333,9 @@
   hostLiverId: alice-mononobe
   participantIds:
     - alice-mononobe
-    - ren-zotto
   publishedAt: 2024-01-31T14:00:08.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-YNontk5QDJo
@@ -22121,10 +21354,9 @@
   hostLiverId: alice-mononobe
   participantIds:
     - alice-mononobe
-    - ren-zotto
   publishedAt: 2024-01-18T19:56:49.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-tC2qfXR3u9M
@@ -22143,10 +21375,9 @@
   hostLiverId: alice-mononobe
   participantIds:
     - alice-mononobe
-    - ren-zotto
   publishedAt: 2024-01-11T16:45:06.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-ar5CLm6Gzxk
@@ -22165,7 +21396,6 @@
   hostLiverId: alice-mononobe
   participantIds:
     - alice-mononobe
-    - ren-zotto
     - meruto-kuramochi
     - chima-machita
     - kirame-sorahoshi
@@ -22191,7 +21421,6 @@
   hostLiverId: alice-mononobe
   participantIds:
     - alice-mononobe
-    - ren-zotto
     - oliver-evans
     - rion-takamiya
     - kyoko-todoroki
@@ -22216,13 +21445,9 @@
   hostLiverId: hana-macchia
   participantIds:
     - hana-macchia
-    - rai-inami
-    - rai-galilei
-    - taka-radjiman
-    - zea-cornelia
   publishedAt: 2022-03-15T07:00:13.000Z
   status: archive
-  streamType: collab
+  streamType: live
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-X6MRMxbp2_g
@@ -22282,7 +21507,6 @@
   hostLiverId: hana-macchia
   participantIds:
     - hana-macchia
-    - taka-radjiman
   publishedAt: 2022-03-13T12:20:27.000Z
   status: archive
   streamType: music
@@ -22388,7 +21612,7 @@
   hostLiverId: hana-macchia
   participantIds:
     - hana-macchia
-    - rai-inami
+    - zea-cornelia
   publishedAt: 2022-01-28T07:00:06.000Z
   status: archive
   streamType: collab

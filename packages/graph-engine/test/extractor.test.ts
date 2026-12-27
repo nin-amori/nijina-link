@@ -37,6 +37,32 @@ describe("collaborator extraction golden set", () => {
       expect([...result.participantIds].sort()).toEqual([...tc.expectedParticipantIds].sort());
     });
   }
+
+  it("ignores URL paths and generic common words while matching explicit mentions", () => {
+    const res = extractCollaborators(
+      {
+        title: "【歌ってみた】オリジナル曲 Ado ver. / Petit Planet プレイ",
+        description:
+          "詳細: https://www.pokemon.co.jp/ex/pocoapokemon/ja/ 魔王魂様 せかいせいふく ヴァレンタイン",
+        hostLiverId: "kaisei",
+      },
+      dataset.livers
+    );
+    expect(res.excluded).toBe(false);
+    expect(res.participantIds).toEqual(["kaisei"]);
+  });
+
+  it("prevents shared short aliases on host streams from matching other livers", () => {
+    const res = extractCollaborators(
+      {
+        title: "【Valheim】Rai Galilei solo stream",
+        description: "Support Rai on stream!",
+        hostLiverId: "rai-galilei",
+      },
+      dataset.livers
+    );
+    expect(res.participantIds).toEqual(["rai-galilei"]);
+  });
 });
 
 describe("inferGameTag", () => {
