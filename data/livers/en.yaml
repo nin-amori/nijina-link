@@ -282,3 +282,136 @@
   summaryEn: Psychic of Noctyx admired for soothing vocals, music, and cozy
     variety streams.
   avatarUrl: https://yt3.googleusercontent.com/EOhdbdcntWg50PqiDk5wqe1c29qx3Cb7LTKYgco4EDBVFSedPSzfULwlB7uxrgXMK8g7xFumnQ=s176-c-k-c0x00ffffff-no-rj
+- id: yu-q-wilson
+  slug: yu-q-wilson
+  nameJa: ユウ Q ウィルソン
+  nameEn: Yu Q. Wilson
+  aliases:
+    - ウィルソン
+    - ユウ
+    - Wilson
+  branch: EN
+  status: active
+  debutDate: 2023-06-25
+  birthday: 09-04
+  colorHex: "#F5EB28"
+  oshiMark: 🥽
+  youtubeChannelId: UCKpKC3M5fkcEvtOr06dmYlA
+  xHandle: YuQWilson
+  waveId: krisis
+  unitIds:
+    - krisis
+  summaryJa: NIJISANJI EN 8期生Krisis所属。高いゲームセンスと軽快なユーモアでENコミュニティを盛り上げる。
+  summaryEn: Energetic Krisis hero bringing sharp gameplay and bright humor to
+    NIJISANJI EN.
+  avatarUrl: https://yt3.googleusercontent.com/n8tJ8T8KblFSEzZsLD-mKXKkPQ_kttRM48IHkujR6cYt0dJNZtYdWIGF_RklG2R4hKVzS99ha4Q=s176-c-k-c0x00ffffff-no-rj
+- id: vantacrow-bringer
+  slug: vantacrow-bringer
+  nameJa: ベンタクロウ ブリンガー
+  nameEn: Vantacrow Bringer
+  aliases:
+    - ベンタ
+    - Vanta
+    - Vantacrow
+  branch: EN
+  status: active
+  debutDate: 2023-06-25
+  birthday: 02-06
+  colorHex: "#8728E1"
+  oshiMark: 🃏🔪
+  youtubeChannelId: UCpYf6C9QsP_BRf97vLuXlIA
+  xHandle: Tyrant_Vanta
+  waveId: krisis
+  unitIds:
+    - krisis
+  summaryJa: NIJISANJI EN 8期生Krisis所属。キレのあるワードセンスと配信テンポ、音楽・企画力で存在感抜群。
+  summaryEn: Theatrical Krisis entertainer known for quick wit, music, and
+    high-energy streams.
+  avatarUrl: https://yt3.googleusercontent.com/5C2Pd2GdbBFGmWqv1H4RBtBPppTYvY7Bcpad_iuOuNQC4dJm45NB53lNnCuUMVLMkYT3e50_yA=s176-c-k-c0x00ffffff-no-rj
+- id: vezalius-bandage
+  slug: vezalius-bandage
+  nameJa: ヴェザリウス バンデージ
+  nameEn: Vezalius Bandage
+  aliases:
+    - ヴェズ
+    - Vez
+    - Vezalius
+  branch: EN
+  status: active
+  debutDate: 2023-06-25
+  birthday: 11-17
+  colorHex: "#C34196"
+  oshiMark: 🩹
+  youtubeChannelId: UCK9l6rTwU3hiSZijIMq51Gw
+  xHandle: VezaliusBandage
+  waveId: krisis
+  unitIds:
+    - krisis
+  summaryJa: NIJISANJI EN 8期生Krisis所属のメディック。英語・フランス語・日本語に堪能でJP×EN交流でも活躍。
+  summaryEn: Multilingual Krisis medic fluent in English, French, and Japanese
+    across JP×EN collabs.
+  avatarUrl: https://yt3.googleusercontent.com/Hlfo0rYDRlJ-zWyxUolixiJqZoEhzp2WAWmj5u5rfsHqeFTEHUR7osK_RA84m20kye5lSu2iEw=s176-c-k-c0x00ffffff-no-rj
+- id: enna-alouette
+  slug: enna-alouette
+  nameJa: エナー・アールウェット
+  nameEn: Enna Alouette
+  aliases:
+    - エナー
+    - Enna
+  branch: EN
+  status: active
+  debutDate: 2021-10-09
+  birthday: 02-20
+  colorHex: "#858ED1"
+  oshiMark: 🕊️
+  youtubeChannelId: UCR6qhsLpn62WVxCBK1dkLow
+  xHandle: EnnaAlouette
+  waveId: ethyria
+  unitIds:
+    - ethyria
+  summaryJa: NIJISANJI EN 3期生Ethyria所属。圧倒的な歌唱力と歯に衣着せぬユーモアで世界中のファンを魅了。
+  summaryEn: Ethyria songbird admired for powerhouse vocals and candid comedic charm.
+  avatarUrl: https://yt3.googleusercontent.com/O_VIu7wM7A6yWXoLzNPhpQvd9YYmO9vvybCWPTUlI1mc7w1qg1xLA_VwqHolpZ_Oz4Nr-NOjYi8=s176-c-k-c0x00ffffff-no-rj
+- id: millie-parfait
+  slug: millie-parfait
+  nameJa: ミリー・パフェ
+  nameEn: Millie Parfait
+  aliases:
+    - ミリー
+    - Millie
+  branch: EN
+  status: active
+  debutDate: 2021-10-09
+  birthday: 12-12
+  colorHex: "#FEBC87"
+  oshiMark: ⏳🪄
+  youtubeChannelId: UC47rNmkDcNgbOcM-2BwzJTQ
+  xHandle: MillieParfait
+  waveId: ethyria
+  unitIds:
+    - ethyria
+  summaryJa: NIJISANJI EN 3期生Ethyria所属の災厄の魔女。表現力豊かな歌声と明るい掛け合いで愛される。
+  summaryEn: Mischievous Ethyria witch beloved for expressive vocals and lively banter.
+  avatarUrl: https://yt3.googleusercontent.com/XAVW0LNleQkCRkQijHuHpBpHPzM3yEQIaMID3AT_Og2UNEUI9ANCgNfoIza8J0ycvBu0m2Al5bQ=s176-c-k-c0x00ffffff-no-rj
+- id: reimu-endou
+  slug: reimu-endou
+  nameJa: 遠藤霊夢
+  nameEn: Reimu Endou
+  aliases:
+    - 霊夢
+    - Reimu
+  branch: EN
+  status: graduated
+  debutDate: 2021-10-09
+  graduatedDate: 2025-08-17
+  birthday: 11-02
+  colorHex: "#B90B4A"
+  oshiMark: 👻
+  youtubeChannelId: UCBURM8S4LH7cRZ0Clea9RDA
+  waveId: ethyria
+  unitIds:
+    - ethyria
+  summaryJa: 元NIJISANJI EN 3期生Ethyriaのゴースト。多言語配信と熱い歌・ゲーム愛で記憶に残る卒業ライバー。
+  summaryEn: Graduated Ethyria ghost remembered for heartfelt vocals, multilingual
+    charm, and collabs.
+  avatarUrl: https://yt3.googleusercontent.com/Fw6qR6eyTMQMn8dqHO0mecsNm8PzTQ9pqNZNFnfmlVvN4sd84yJfl8-ohvjt_ZA2Ouu_8wfG=s176-c-k-c0x00ffffff-no-rj

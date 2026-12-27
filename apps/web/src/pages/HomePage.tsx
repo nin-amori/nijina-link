@@ -77,7 +77,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
         <div className="pointer-events-none absolute -bottom-24 left-10 h-72 w-72 rounded-full bg-sky-500/20 blur-3xl" />
 
         <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-5 lg:col-span-6">
+          <div className="min-w-0 space-y-5 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-sky-200 ring-1 ring-white/15">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               {lang === "ja"
@@ -143,7 +143,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <KnowledgeGraphCanvas
               nodes={snapshot.nodes}
               edges={snapshot.edges}

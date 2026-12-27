@@ -48,7 +48,10 @@ export function KnowledgeGraphCanvas({
 }: KnowledgeGraphCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [size, setSize] = useState({ width: 800, height });
+  const [size, setSize] = useState(() => ({
+    width: Math.max(300, typeof window !== "undefined" ? Math.min(800, window.innerWidth - 32) : 800),
+    height,
+  }));
   const [zoom, setZoom] = useState(0.92);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
@@ -66,6 +69,9 @@ export function KnowledgeGraphCanvas({
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+    if (el.clientWidth > 0) {
+      setSize({ width: Math.max(300, Math.floor(el.clientWidth)), height });
+    }
     const observer = new ResizeObserver((entries) => {
       const rect = entries[0].contentRect;
       setSize({ width: Math.max(300, Math.floor(rect.width)), height });
@@ -114,12 +120,12 @@ export function KnowledgeGraphCanvas({
     const minY = Math.min(...ys);
     const maxY = Math.max(...ys);
     const spanX = Math.max(220, maxX - minX + 180);
-    const spanY = Math.max(220, maxY - minY + 160);
-    const fitZoom = Math.min(1.5, Math.max(0.45, Math.min(size.width / spanX, size.height / spanY)));
+    const spanY = Math.max(220, maxY - minY + 210);
+    const fitZoom = Math.min(1.5, Math.max(0.45, Math.min(size.width / spanX, (size.height - 28) / spanY)));
     const centerX = (minX + maxX) / 2;
     const centerY = (minY + maxY) / 2;
     setZoom(fitZoom);
-    setPan({ x: -centerX * fitZoom, y: -centerY * fitZoom });
+    setPan({ x: -centerX * fitZoom, y: -centerY * fitZoom - 16 });
   }, [nodes.length, size.width, size.height]);
 
   const toScreen = (x: number, y: number) => ({
@@ -410,7 +416,8 @@ export function KnowledgeGraphCanvas({
     >
       <canvas
         ref={canvasRef}
-        style={{ width: size.width, height, cursor: dragRef.current.dragging ? "grabbing" : hoveredNodeId ? "pointer" : "grab" }}
+        className="block w-full"
+        style={{ height, cursor: dragRef.current.dragging ? "grabbing" : hoveredNodeId ? "pointer" : "grab" }}
         onPointerDown={(e) => {
           dragRef.current = {
             dragging: true,

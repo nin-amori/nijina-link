@@ -67,7 +67,7 @@ async function main() {
   let rows: D1StreamRow[] = [];
   try {
     const sql =
-      "SELECT id, youtube_video_id, title, description, host_liver_id, published_at, status, stream_type, game_tag, event_id, added_via FROM streams WHERE is_members_only = 0 ORDER BY published_at DESC LIMIT 700";
+      "SELECT id, youtube_video_id, title, description, host_liver_id, published_at, status, stream_type, game_tag, event_id, added_via FROM streams WHERE is_members_only = 0 ORDER BY published_at DESC LIMIT 950";
     const stdout = execSync(
       `npx wrangler d1 execute nijina-db --remote --command "${sql}" --json`,
       {
@@ -178,7 +178,7 @@ async function main() {
 
   const collected = Array.from(mergedMap.values())
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 800);
+    .slice(0, 1000);
 
   mkdirSync(dirname(outPath), { recursive: true });
   if (collected.length > 0) {

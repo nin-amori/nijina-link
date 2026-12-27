@@ -1,23 +1,42 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import type { GraphSnapshot } from "@nijina/schema";
 import { buildPageSeoMeta } from "@nijina/graph-engine/seo";
 import { fetchSnapshot, type Lang } from "./lib/api";
 import { loadOshiIds, saveOshiIds } from "./lib/oshi";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { SubmissionModal } from "./components/SubmissionModal";
 import { HomePage } from "./pages/HomePage";
-import { GraphPage } from "./pages/GraphPage";
-import { LiverDetailPage } from "./pages/LiverDetailPage";
-import { PairDetailPage } from "./pages/PairDetailPage";
-import { SchedulePage } from "./pages/SchedulePage";
-import { UnitsPage } from "./pages/UnitsPage";
-import { UnitDetailPage } from "./pages/UnitDetailPage";
-import { EventsPage } from "./pages/EventsPage";
-import { EventDetailPage } from "./pages/EventDetailPage";
-import { StreamDetailPage } from "./pages/StreamDetailPage";
-import { TermsPage } from "./pages/TermsPage";
-import { PrivacyPage } from "./pages/PrivacyPage";
+
+const SubmissionModal = lazy(() =>
+  import("./components/SubmissionModal").then((m) => ({ default: m.SubmissionModal }))
+);
+const GraphPage = lazy(() => import("./pages/GraphPage").then((m) => ({ default: m.GraphPage })));
+const LiverDetailPage = lazy(() =>
+  import("./pages/LiverDetailPage").then((m) => ({ default: m.LiverDetailPage }))
+);
+const PairDetailPage = lazy(() =>
+  import("./pages/PairDetailPage").then((m) => ({ default: m.PairDetailPage }))
+);
+const SchedulePage = lazy(() =>
+  import("./pages/SchedulePage").then((m) => ({ default: m.SchedulePage }))
+);
+const UnitsPage = lazy(() => import("./pages/UnitsPage").then((m) => ({ default: m.UnitsPage })));
+const UnitDetailPage = lazy(() =>
+  import("./pages/UnitDetailPage").then((m) => ({ default: m.UnitDetailPage }))
+);
+const EventsPage = lazy(() =>
+  import("./pages/EventsPage").then((m) => ({ default: m.EventsPage }))
+);
+const EventDetailPage = lazy(() =>
+  import("./pages/EventDetailPage").then((m) => ({ default: m.EventDetailPage }))
+);
+const StreamDetailPage = lazy(() =>
+  import("./pages/StreamDetailPage").then((m) => ({ default: m.StreamDetailPage }))
+);
+const TermsPage = lazy(() => import("./pages/TermsPage").then((m) => ({ default: m.TermsPage })));
+const PrivacyPage = lazy(() =>
+  import("./pages/PrivacyPage").then((m) => ({ default: m.PrivacyPage }))
+);
 
 export function App() {
   const [snapshot, setSnapshot] = useState<GraphSnapshot | null>(null);
@@ -232,18 +251,37 @@ export function App() {
         livers={snapshot.livers}
       />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">{renderPage()}</main>
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        <Suspense
+          fallback={
+            <div className="flex min-h-[40vh] items-center justify-center">
+              <div className="text-center">
+                <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
+                <p className="mt-2 text-xs font-bold text-slate-500">
+                  {lang === "ja" ? "読み込み中..." : "Loading..."}
+                </p>
+              </div>
+            </div>
+          }
+        >
+          {renderPage()}
+        </Suspense>
+      </main>
 
       <Footer snapshot={snapshot} onNavigate={navigate} lang={lang} />
 
-      <SubmissionModal
-        isOpen={submitModalOpen}
-        onClose={() => setSubmitModalOpen(false)}
-        livers={snapshot.livers}
-        defaultTargetLiverIds={submitTargetIds}
-        lang={lang}
-        onNavigate={navigate}
-      />
+      {submitModalOpen && (
+        <Suspense fallback={null}>
+          <SubmissionModal
+            isOpen={submitModalOpen}
+            onClose={() => setSubmitModalOpen(false)}
+            livers={snapshot.livers}
+            defaultTargetLiverIds={submitTargetIds}
+            lang={lang}
+            onNavigate={navigate}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

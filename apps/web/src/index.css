@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../../../packages/graph-engine/src/qualifiers.ts";
 
 @theme {
   --font-sans: "Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif;

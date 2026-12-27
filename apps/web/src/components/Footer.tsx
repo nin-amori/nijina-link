@@ -40,7 +40,7 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
   return (
     <footer className="mt-16 border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <BrandIcon className="h-6 w-6 shrink-0" />
@@ -61,7 +61,7 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap gap-2 text-[11px] font-medium text-slate-600 md:justify-end">
+          <div className="flex shrink-0 flex-wrap gap-2 text-[11px] font-medium text-slate-600 lg:justify-end">
             <span className="rounded-full bg-slate-100 px-3 py-1">
               Snapshot: {snapshot.version}
             </span>

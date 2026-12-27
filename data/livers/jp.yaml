@@ -1048,3 +1048,313 @@
   summaryJa: 3SKMの執事。丁寧な物腰と鋭いツッコミ、高い歌唱力でファンを魅了する。
   summaryEn: Poised butler of 3SKM admired for sharp wit and polished vocals.
   avatarUrl: https://yt3.googleusercontent.com/DdXSgvqpRZij5FeUtkUKgTjj6hpN-sbraFaLcbWxRAinCBEdS3LJ9j9wEc3NaC9xTenLdptXVg=s176-c-k-c0x00ffffff-no-rj
+- id: toru-koshimizu
+  slug: toru-koshimizu
+  nameJa: 小清水透
+  nameEn: Toru Koshimizu
+  aliases:
+    - しーちゃん
+    - 小清水
+    - 透
+    - Toru
+  branch: JP
+  status: active
+  debutDate: 2023-01-16
+  birthday: 06-03
+  colorHex: "#CDA5FF"
+  oshiMark: 🫧
+  youtubeChannelId: UCUP8TmlO7NNra88AMqGU_vQ
+  xHandle: toru_2434
+  waveId: idios
+  unitIds:
+    - idios
+  summaryJa: Idios所属のゲーム配信者。FPSやRPG、長時間配信をマイペースに楽しむ愛されニート。
+  summaryEn: Laid-back Idios gamer known for FPS, RPG marathons, and cozy humor.
+  avatarUrl: https://yt3.googleusercontent.com/_NbxY0LXXt_9V71OMoUPaAOSWa9vrdXhxGlLewxfHh8sHTVN84me6ZKDql1CewrQR-vM1-WngEo=s176-c-k-c0x00ffffff-no-rj
+- id: akari-shishido
+  slug: akari-shishido
+  nameJa: 獅子堂あかり
+  nameEn: Akari Shishido
+  aliases:
+    - あかりん
+    - 獅子堂
+    - Akari
+  branch: JP
+  status: active
+  debutDate: 2023-01-16
+  birthday: 07-31
+  colorHex: "#FFD728"
+  oshiMark: 🐱💫
+  youtubeChannelId: UCWRPqA0ehhWV4Hnp27PJCkQ
+  xHandle: 44do_akari
+  waveId: idios
+  unitIds:
+    - idios
+  summaryJa: Idios所属。高いFPSスキルと真っ直ぐなトークで大会シーンでも存在感を放つムードメーカー。
+  summaryEn: Energetic Idios FPS standout shining in major VALORANT tournaments
+    and collabs.
+  avatarUrl: https://yt3.googleusercontent.com/OX3eFBO94jsfw-Y-lpWF63n375JEQgrvT_f1pwo0sKEIHI-Ktgn_dxMmVV8jpcDkt-uVoCgwcQ=s176-c-k-c0x00ffffff-no-rj
+- id: roco-kaburaki
+  slug: roco-kaburaki
+  nameJa: 鏑木ろこ
+  nameEn: Roco Kaburaki
+  aliases:
+    - ろこちゃん
+    - 鏑木
+    - Roco
+  branch: JP
+  status: active
+  debutDate: 2023-01-16
+  birthday: 07-18
+  colorHex: "#198CAA"
+  oshiMark: 🍕🎢
+  youtubeChannelId: UClrQ7xhRBxS_v_-WuudGKmA
+  xHandle: 65_kaburaki
+  waveId: idios
+  unitIds:
+    - idios
+  summaryJa: Idios所属の遊園地再建を目指す大学生。豊かなリアクションと多彩な企画力で場を盛り上げる。
+  summaryEn: Lively Idios entertainer known for creative ideas and expressive reactions.
+  avatarUrl: https://yt3.googleusercontent.com/x5jFUEyUsMGOCGmPfMKtJ0-vuzJjV6vlGPhf7mpBWNUjJ6DC8_xdp-SoKcYHAPl3mI3KIRI8=s176-c-k-c0x00ffffff-no-rj
+- id: rika-igarashi
+  slug: rika-igarashi
+  nameJa: 五十嵐梨花
+  nameEn: Rika Igarashi
+  aliases:
+    - りかしぃ
+    - 五十嵐
+    - Rika
+  branch: JP
+  status: active
+  debutDate: 2023-01-16
+  birthday: 04-14
+  colorHex: "#FF8C3C"
+  oshiMark: ⚾🧡
+  youtubeChannelId: UCu-rV2gPtJ-CsGxe71z_BrQ
+  xHandle: 1garashi_Rika
+  waveId: idios
+  unitIds:
+    - idios
+  summaryJa: Idios所属の野球とゲームが大好きな元気系ギャル。親しみやすいトークで先輩後輩とも交流が広い。
+  summaryEn: Bright, baseball-loving Idios liver bringing warm energy to gaming
+    and collabs.
+  avatarUrl: https://yt3.googleusercontent.com/eEQ47Y7htFzPBeN0ijDNg-u0fCVYkFYKC7Ji4oYKcC725_aVx4jW8w9YKLtJrBJQTviOOivjEg=s176-c-k-c0x00ffffff-no-rj
+- id: nozomi-ishigami
+  slug: nozomi-ishigami
+  nameJa: 石神のぞみ
+  nameEn: Nozomi Ishigami
+  aliases:
+    - 石神
+    - のぞめる
+    - Nozomi
+  branch: JP
+  status: active
+  debutDate: 2023-01-16
+  birthday: 10-29
+  colorHex: "#E6325F"
+  oshiMark: ❤️‍🩹
+  youtubeChannelId: UCtLfA_qUqCJtjXJM2ZR_keg
+  xHandle: I_Nozomi_
+  waveId: idios
+  unitIds:
+    - idios
+  summaryJa: Idios所属の悪魔と人間のハーフ。抜群のワードセンスと切れ味のあるトーク・企画力で大人気。
+  summaryEn: Quick-witted Idios storyteller loved for sharp humor and memorable
+    stream bits.
+  avatarUrl: https://yt3.googleusercontent.com/XxOEKuwoRXgwJI7TlGK2EiKxTiMsj0KVXxTzpQevz4ljZd8Bfr8m9gc-KKCzy0fdmnT4hcuUoFw=s176-c-k-c0x00ffffff-no-rj
+- id: sophia-valentine
+  slug: sophia-valentine
+  nameJa: ソフィア・ヴァレンタイン
+  nameEn: Sophia Valentine
+  aliases:
+    - ソフィ
+    - ソフィア
+    - Sophia
+  branch: JP
+  status: active
+  debutDate: 2023-01-16
+  birthday: 02-14
+  colorHex: "#C8C3DC"
+  oshiMark: 🐰🗞
+  youtubeChannelId: UCivwPlOp0ojnMPZj5pNOPPA
+  xHandle: SophiaV214
+  waveId: idios
+  unitIds:
+    - idios
+  summaryJa: Idios所属のスパイ見習い。穏やかな声と芯のあるトーク、丁寧なゲーム実況でファンを癒やす。
+  summaryEn: Gentle-voiced Idios spy-in-training loved for cozy games and warm banter.
+  avatarUrl: https://yt3.googleusercontent.com/BwJ3Gl4oGFP4zbALsktUlfjs1tBddguMEFD3FbXMjNU1IHIzLjtHMwpc_olH5eQuZy2MHzEWVA=s176-c-k-c0x00ffffff-no-rj
+- id: meruto-kuramochi
+  slug: meruto-kuramochi
+  nameJa: 倉持めると
+  nameEn: Meruto Kuramochi
+  aliases:
+    - 倉持
+    - めると
+    - Meruto
+  branch: JP
+  status: active
+  debutDate: 2023-01-16
+  birthday: 05-19
+  colorHex: "#EB4682"
+  oshiMark: 🧸🌙
+  youtubeChannelId: UCiA-trSZfB0i92V_-dyDqBw
+  xHandle: k_meruto
+  waveId: idios
+  unitIds:
+    - idios
+  summaryJa: Idios所属。高いダンス・パフォーマンス力と明るいリーダー気質で同期企画やライブを牽引。
+  summaryEn: Bright Idios performer shining in live stages, dance, and group collabs.
+  avatarUrl: https://yt3.googleusercontent.com/TsnQIzAes9ibl0R2ZgRxxlwvtEe8w748U3JKXQDt8fjLIFJQpWiYCW10euMJp9tYNwl3kRhFiXE=s176-c-k-c0x00ffffff-no-rj
+- id: ex-albio
+  slug: ex-albio
+  nameJa: エクス・アルビオ
+  nameEn: Ex Albio
+  aliases:
+    - エビオ
+    - エクス
+    - Ex
+  branch: JP
+  status: active
+  debutDate: 2019-05-17
+  birthday: 08-01
+  colorHex: "#5C9BBC"
+  oshiMark: 🛡️
+  youtubeChannelId: UCIytNcoz4pWzXfLda0DoULQ
+  xHandle: Ex_Albio
+  unitIds: []
+  summaryJa: 異世界から来た英雄。FPS大会の主催やマイクラ・大型企画の常連で、エビマルでもおなじみのハブ的存在。
+  summaryEn: Heroic FPS tournament organizer and staple hub across major Minecraft
+    and server collabs.
+  avatarUrl: https://yt3.googleusercontent.com/ifjvFmg6KG_0HXcjzYi5eMgdClO8jwLtCywU_nGbR99aVFnnPa__ZgUURJe-xbPyV7ctAgwSLA=s176-c-k-c0x00ffffff-no-rj
+- id: ars-almal
+  slug: ars-almal
+  nameJa: アルス・アルマル
+  nameEn: Ars Almal
+  aliases:
+    - アルス
+    - まる
+    - Ars
+  branch: JP
+  status: active
+  debutDate: 2019-07-24
+  birthday: 03-21
+  colorHex: "#7FD6E2"
+  oshiMark: 📕
+  youtubeChannelId: UCdpUojq0KWZCN9bxXnZwz5w
+  xHandle: ars_almal
+  unitIds: []
+  summaryJa: 駆け出しの魔法使い。マイクラやRPGの長時間配信、そしてエビマルをはじめとする軽快な掛け合いで人気。
+  summaryEn: Beloved fledgling mage known for marathon RPG/Minecraft streams and
+    Ebimaru banter.
+  avatarUrl: https://yt3.googleusercontent.com/xXPoojHtlJiAwVLth6LzV6Yc6qkOrMURwGTp2izbMrrY19KR4gvMcx6I4Dp4hJUKrlMguubfQA=s176-c-k-c0x00ffffff-no-rj
+- id: sango-suo
+  slug: sango-suo
+  nameJa: 周央サンゴ
+  nameEn: Sango Suo
+  aliases:
+    - ンゴ
+    - サンゴ
+    - Sango
+  branch: JP
+  status: active
+  debutDate: 2020-08-06
+  birthday: 03-06
+  colorHex: "#EF8468"
+  oshiMark: 💞🦩
+  youtubeChannelId: UCL_O_HXgLJx3Auteer0n0pA
+  xHandle: Suo_Sango
+  waveId: selejo
+  unitIds: []
+  summaryJa: 世怜音女学院演劇同好会所属。圧倒的なトーク力と演技力、志摩スペイン村アンバサダーなど幅広く活躍。
+  summaryEn: Expressive theater-club storyteller and ambassador famed for
+    razor-sharp banter.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lqukeXju4vDeUAm1lQYYR4fVXcy9C1BrO6ZkbGQ7uw3A=s176-c-k-c0x00ffffff-no-rj
+- id: ryushen
+  slug: ryushen
+  nameJa: 緑仙
+  nameEn: Ryushen
+  aliases:
+    - ゆーしぇん
+    - 緑仙
+    - Ryushen
+  branch: JP
+  status: active
+  debutDate: 2018-06-05
+  birthday: 03-28
+  colorHex: "#5DCCAB"
+  oshiMark: 🐼
+  youtubeChannelId: UCt5-0i4AVHXaWJrL8Wql3mw
+  xHandle: midori_2434
+  waveId: seeds-1st
+  unitIds: []
+  summaryJa: 元SEEDs1期生。圧倒的な歌唱力と大型音楽・企画プロデュース力で箱全体をつなぐ存在。
+  summaryEn: SEEDs 1st-wave vocalist and producer connecting livers through music
+    and big events.
+  avatarUrl: https://yt3.googleusercontent.com/gqKMT95qDCACrpgG3iGrTOfELcpwIkIao4PFK-3vnmQusaS_1RW7yxjBXOVpXs3B_iNOegIT=s176-c-k-c0x00ffffff-no-rj
+- id: chaika-hanabatake
+  slug: chaika-hanabatake
+  nameJa: 花畑チャイカ
+  nameEn: Chaika Hanabatake
+  aliases:
+    - チャイカ
+    - チャイちゃん
+    - Chaika
+  branch: JP
+  status: active
+  debutDate: 2018-06-05
+  birthday: 06-27
+  colorHex: "#40CF84"
+  oshiMark: 🌵
+  youtubeChannelId: UCsFn_ueskBkMCEyzCEqAOvg
+  xHandle: ZulmIhP1nlMOT5y
+  waveId: seeds-1st
+  unitIds: []
+  summaryJa: 元SEEDs1期生。独特の世界観と高いアドリブ力・トークセンスで先輩後輩問わずコラボを盛り上げる名バイプレイヤー。
+  summaryEn: SEEDs 1st-wave comedic powerhouse elevating collaborations across
+    generations.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_l-wu3p92xmXE3mvIUlqXsBtfFL1mgdPJOYjHvcoE_onA=s176-c-k-c0x00ffffff-no-rj
+- id: debidebi-debiru
+  slug: debidebi-debiru
+  nameJa: でびでび・でびる
+  nameEn: Debidebi Debiru
+  aliases:
+    - でび様
+    - でびる
+    - Debiru
+  branch: JP
+  status: active
+  debutDate: 2018-08-31
+  birthday: 12-18
+  colorHex: "#444C7D"
+  oshiMark: 🚪👿
+  youtubeChannelId: UCjlmCrq4TP1I4xguOtJ-31w
+  xHandle: debidebiru_sama
+  waveId: seeds-2nd
+  unitIds: []
+  summaryJa: 元SEEDs2期生の悪魔。公式番組「にじバラ仮」リポーターやTRPG、幅広いコラボで絶大な存在感。
+  summaryEn: Iconic SEEDs 2nd-wave demon active in official variety shows, TRPGs,
+    and collabs.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_nltvcPyj3gerZdJMq5GFgvneH-lSoSMXdBOCpLRNx5UVc=s176-c-k-c0x00ffffff-no-rj
+- id: furen-e-lustario
+  slug: furen-e-lustario
+  nameJa: フレン・E・ルスタリオ
+  nameEn: Furen E Lustario
+  aliases:
+    - フレン
+    - ふれん
+    - Furen
+  branch: JP
+  status: active
+  debutDate: 2020-01-30
+  birthday: 03-10
+  colorHex: "#EC1D2F"
+  oshiMark: 🎠
+  youtubeChannelId: UCuep1JCrMvSxOGgGhBfJuYw
+  xHandle: furen_2434
+  waveId: mayfu
+  unitIds: []
+  summaryJa: コーヴァス帝国出身の女騎士。明るい笑顔と抜群のエンタメ性、メイフや大会企画での活躍で大人気。
+  summaryEn: Cheerful knight of Mayfu lighting up variety streams, collabs, and
+    tournaments.
+  avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kY5Q-Wbbkj21heUheTG1mBKz7h0lqbXa2zxFau7dkFwA=s176-c-k-c0x00ffffff-no-rj

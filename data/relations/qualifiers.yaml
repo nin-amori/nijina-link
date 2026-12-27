@@ -488,3 +488,189 @@
   detailEn: Classic comedic synergy inside Eden-gumi's BPM trio.
   autoDerived: false
   addedVia: master
+
+# === Loop 17 curated qualifiers (Idios, Krisis, Ethyria, JP hubs) ===
+- id: rel-combo-ebimaru-ex-ars
+  fromLiverId: ex-albio
+  toLiverId: ars-almal
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: エビマル"
+  labelEn: "Combo: Ebimaru"
+  detailJa: 2019年の爆弾解除コラボやマイクラでの師弟関係から続く定番人気コンビ。
+  detailEn: Iconic mentor-apprentice duo originating from 2019 bomb-defusal and
+    Minecraft collabs.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-salomengo-salome-sango
+  fromLiverId: salome-hyakumantenbara
+  toLiverId: sango-suo
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: サロメンゴ"
+  labelEn: "Combo: Salomengo"
+  detailJa: 志摩スペイン村バーチャルアンバサダーや企業・公的タイアップでも息の合った名コンビ。
+  detailEn: Popular duo serving together as Shima Spain Village virtual
+    ambassadors and tie-in hosts.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-debirize-debiru-lize
+  fromLiverId: debidebi-debiru
+  toLiverId: lize-helesta
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コンビ愛称: でびリゼ"
+  labelEn: "Combo: DebiLize"
+  detailJa: ゲームコラボや番組共演で軽快な掛け合いを見せる人気コンビ。
+  detailEn: Well-loved duo known for witty exchanges across game streams and
+    official shows.
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-debisango-debiru-sango
+  fromLiverId: debidebi-debiru
+  toLiverId: sango-suo
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コンビ愛称: でびンゴ"
+  labelEn: "Combo: Debingo"
+  detailJa: TRPG配信や雑談コラボで独特な空気感を生み出す組み合わせ。
+  detailEn: Memorable pairing celebrated for lively TRPG sessions and banter.
+  autoDerived: false
+  addedVia: master
+- id: rel-show-nijibara-ibrahim-debiru
+  fromLiverId: ibrahim
+  toLiverId: debidebi-debiru
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "番組一緒: にじさんじのB級バラエティ（仮）"
+  labelEn: "Co-host: Nijisanji B-Grade Variety"
+  detailJa: 公式バラエティ番組でメインMC（イブラヒム）とチーフリポーター（でびでび・でびる）としてレギュラー共演。
+  detailEn: Regular co-stars on the official variety show as main MC and chief reporter.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-mayfu-furen-ibrahim
+  fromLiverId: furen-e-lustario
+  toLiverId: ibrahim
+  directed: false
+  kind: same_wave
+  scale: major
+  labelJa: "同期: メイフ"
+  labelEn: "Same Wave: Mayfu"
+  detailJa: 2020年1月30日デビューの同期ユニット「メイフ」メンバー。
+  detailEn: Debut wave mates from January 30, 2020 unit Mayfu.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-seeds1-ryushen-chaika
+  fromLiverId: ryushen
+  toLiverId: chaika-hanabatake
+  directed: false
+  kind: same_wave
+  scale: medium
+  labelJa: "同期: SEEDs1期生（たねいち）"
+  labelEn: "Same Wave: SEEDs 1st"
+  detailJa: 2018年6月デビューのにじさんじSEEDs1期生同期として長年共演。
+  detailEn: Longtime SEEDs 1st-wave peers active together since June 2018.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-seeds1-chaika-yashiro
+  fromLiverId: chaika-hanabatake
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: same_wave
+  scale: medium
+  labelJa: "同期: SEEDs1期生（たねいち）"
+  labelEn: "Same Wave: SEEDs 1st"
+  detailJa: にじさんじSEEDs1期生として黎明期からコラボやオフ企画で親交が深い。
+  detailEn: Close SEEDs 1st-wave colleagues collaborating since Nijisanji's early days.
+  autoDerived: false
+  addedVia: master
+- id: rel-wave-seeds1-ryushen-dola
+  fromLiverId: ryushen
+  toLiverId: dola
+  directed: false
+  kind: same_wave
+  scale: medium
+  labelJa: "同期: SEEDs1期生（たねいち）"
+  labelEn: "Same Wave: SEEDs 1st"
+  detailJa: SEEDs1期生同期として雑談・企画・音楽など幅広く共演。
+  detailEn: SEEDs 1st-wave companions sharing years of talks, variety events, and music.
+  autoDerived: false
+  addedVia: master
+- id: rel-tourney-nzval-lauren-akari
+  fromLiverId: lauren-iroas
+  toLiverId: akari-shishido
+  directed: false
+  kind: tournament_team
+  scale: major
+  labelJa: "大会チーム: Qルトガ（VALORANT）"
+  labelEn: "Tournament Team: Q-rutoga (VALORANT)"
+  detailJa: NIJISANJI Extreme Match / VALORANT で優勝を果たしたチームメンバー。
+  detailEn: Championship-winning teammates in NIJISANJI Extreme Match / VALORANT.
+  autoDerived: false
+  addedVia: master
+- id: rel-tourney-nzval-ibrahim-akari
+  fromLiverId: ibrahim
+  toLiverId: akari-shishido
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: Qルトガ（VALORANT）"
+  labelEn: "Tournament Team: Q-rutoga (VALORANT)"
+  detailJa: NIJISANJI Extreme Match / VALORANT で優勝を果たしたチーム「Qルトガ」仲間。
+  detailEn: Teammates on champion squad Q-rutoga in NIJISANJI Extreme Match / VALORANT.
+  autoDerived: false
+  addedVia: master
+- id: rel-tourney-nzval-rai-akari
+  fromLiverId: rai-inami
+  toLiverId: akari-shishido
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: Qルトガ（VALORANT）"
+  labelEn: "Tournament Team: Q-rutoga (VALORANT)"
+  detailJa: NIJISANJI Extreme Match / VALORANT で優勝したチーム「Qルトガ」メンバー。
+  detailEn: Teammates on champion squad Q-rutoga in NIJISANJI Extreme Match / VALORANT.
+  autoDerived: false
+  addedVia: master
+- id: rel-music-ethyria-enna-millie
+  fromLiverId: enna-alouette
+  toLiverId: millie-parfait
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "音楽パートナー: Ethyria"
+  labelEn: "Music Partner: Ethyria"
+  detailJa: ユニット楽曲や歌コラボで高い表現力と息の合ったハーモニーを響かせる同期パートナー。
+  detailEn: Ethyria wave vocal partners celebrated for expressive duets and unit tracks.
+  autoDerived: false
+  addedVia: master
+- id: rel-music-ethyria-enna-reimu
+  fromLiverId: enna-alouette
+  toLiverId: reimu-endou
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽パートナー: Ethyria"
+  labelEn: "Music Partner: Ethyria"
+  detailJa: 「God sees all」やカバー楽曲等で共演したEthyriaの同期ボーカリスト。
+  detailEn: Ethyria wave vocalists who performed together on original tracks and covers.
+  autoDerived: false
+  addedVia: master
+- id: rel-bridge-vezalius-oliver
+  fromLiverId: vezalius-bandage
+  toLiverId: oliver-evans
+  directed: false
+  kind: language_bridge
+  scale: medium
+  labelJa: "越境の架け橋: 多言語トーク"
+  labelEn: "Cross-Branch Bridge: Multilingual"
+  detailJa: 英語・フランス語・日本語に堪能なヴェザリウスとバイリンガルのオリバーによる国際交流の架け橋。
+  detailEn: Multilingual bridge pairing French/EN/JP speaker Vezalius with
+    bilingual Oliver.
+  autoDerived: false
+  addedVia: master

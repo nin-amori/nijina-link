@@ -249,3 +249,54 @@
   colorHex: "#A855F7"
   descriptionJa: "NIJISANJI EN 5期生ユニット。アルバーン・サニー・浮奇らが所属。"
   descriptionEn: "NIJISANJI EN 5th wave including Alban Knox, Sonny Brisko, and Uki Violeta."
+
+# Loop 17 additions: Idios, Krisis, Ethyria
+- id: idios
+  slug: idios
+  nameJa: Idios
+  nameEn: Idios
+  kind: official_unit
+  branch: JP
+  memberIds:
+    - toru-koshimizu
+    - akari-shishido
+    - roco-kaburaki
+    - rika-igarashi
+    - nozomi-ishigami
+    - sophia-valentine
+    - meruto-kuramochi
+  formedDate: 2023-01-16
+  colorHex: "#EB4682"
+  descriptionJa: 2023年1月デビューの小清水透・獅子堂あかり・鏑木ろこ・五十嵐梨花・石神のぞみ・ソフィア・ヴァレンタイン・倉持めるとによる7名ユニット。
+  descriptionEn: Seven-member 2023 debut unit uniting Toru, Akari, Roco, Rika,
+    Nozomi, Sophia, and Meruto.
+- id: krisis
+  slug: krisis
+  nameJa: Krisis
+  nameEn: Krisis
+  kind: wave
+  branch: EN
+  memberIds:
+    - yu-q-wilson
+    - vantacrow-bringer
+    - vezalius-bandage
+  formedDate: 2023-06-25
+  colorHex: "#8728E1"
+  descriptionJa: NIJISANJI EN 8期生ユニット。ユウ Q ウィルソン、ベンタクロウ ブリンガー、ヴェザリウス バンデージの3名が所属。
+  descriptionEn: NIJISANJI EN 8th wave trio of Yu Q. Wilson, Vantacrow Bringer,
+    and Vezalius Bandage.
+- id: ethyria
+  slug: ethyria
+  nameJa: Ethyria
+  nameEn: Ethyria
+  kind: wave
+  branch: EN
+  memberIds:
+    - enna-alouette
+    - millie-parfait
+    - reimu-endou
+  formedDate: 2021-10-09
+  colorHex: "#858ED1"
+  descriptionJa: NIJISANJI EN 3期生ユニット。エナー・アールウェット、ミリー・パフェ、遠藤霊夢（卒業）らが所属。
+  descriptionEn: NIJISANJI EN 3rd wave featuring Enna Alouette, Millie Parfait,
+    and graduated member Reimu Endou.

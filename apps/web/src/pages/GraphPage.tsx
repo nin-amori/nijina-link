@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, Filter, Focus, Globe2, Plus } from "lucide-react";
+import { ArrowRight, ExternalLink, Filter, Focus, Globe2, Plus, X } from "lucide-react";
 import type {
   EdgeKind,
   GraphEdge,
@@ -16,6 +16,7 @@ import { displayName, type Lang } from "../lib/api";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
+import { ShareButtons } from "../components/ShareButtons";
 
 interface GraphPageProps {
   snapshot: GraphSnapshot;
@@ -31,6 +32,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
   const [period, setPeriod] = useState<"ALL" | "1Y" | "30D">("ALL");
   const [includeGraduated, setIncludeGraduated] = useState(true);
   const [focusId, setFocusId] = useState<string>("");
+  const [groupOrEventFocus, setGroupOrEventFocus] = useState<string>("");
   const [darkTheme, setDarkTheme] = useState(true);
   const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null);
   const [selectedEdge, setSelectedEdge] = useState<GraphEdge | null>(null);
@@ -39,11 +41,59 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
   const [pathTo, setPathTo] = useState("luca-kaneshiro");
   const [showPath, setShowPath] = useState(false);
 
+  const handleFocusChange = (nextFocusId: string) => {
+    setFocusId(nextFocusId);
+    if (nextFocusId) {
+      setGroupOrEventFocus("");
+    }
+  };
+
+  const handleGroupOrEventChange = (nextValue: string) => {
+    setGroupOrEventFocus(nextValue);
+    if (nextValue) {
+      setFocusId("");
+    }
+  };
+
+  const activeGroupOrEvent = useMemo(() => {
+    if (groupOrEventFocus.startsWith("group:")) {
+      const id = groupOrEventFocus.slice("group:".length);
+      const group = snapshot.groups.find((g) => g.id === id);
+      if (group) {
+        return {
+          kind: "group" as const,
+          id: group.id,
+          slug: group.slug,
+          name: displayName(group, lang),
+          memberIds: new Set(group.memberIds),
+          href: `/units/${group.slug}`,
+          colorHex: group.colorHex,
+        };
+      }
+    } else if (groupOrEventFocus.startsWith("event:")) {
+      const id = groupOrEventFocus.slice("event:".length);
+      const ev = snapshot.events.find((e) => e.id === id);
+      if (ev) {
+        return {
+          kind: "event" as const,
+          id: ev.id,
+          slug: ev.slug,
+          name: displayName(ev, lang),
+          memberIds: new Set(ev.participantIds),
+          href: `/events/${ev.slug}`,
+          colorHex: ev.colorHex,
+        };
+      }
+    }
+    return null;
+  }, [groupOrEventFocus, snapshot.groups, snapshot.events, lang]);
+
   const filtered = useMemo(() => {
     let nodes = snapshot.nodes.filter((n) => {
       if (!includeGraduated && n.status === "graduated") return false;
       if (branch === "JP" && n.branch !== "JP") return false;
       if (branch === "EN" && n.branch === "JP") return false;
+      if (activeGroupOrEvent && !activeGroupOrEvent.memberIds.has(n.id)) return false;
       return true;
     });
     const nodeIds = new Set(nodes.map((n) => n.id));
@@ -89,7 +139,29 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
     }
 
     return { nodes, edges };
-  }, [snapshot, branch, edgeKind, qualifierKind, period, includeGraduated, focusId]);
+  }, [
+    snapshot,
+    branch,
+    edgeKind,
+    qualifierKind,
+    period,
+    includeGraduated,
+    focusId,
+    activeGroupOrEvent,
+  ]);
+
+  const visibleNodeIds = useMemo(
+    () => new Set(filtered.nodes.map((n) => n.id)),
+    [filtered.nodes]
+  );
+  const visibleEdgeIds = useMemo(
+    () => new Set(filtered.edges.map((e) => e.id)),
+    [filtered.edges]
+  );
+  const activeSelectedNode =
+    selectedNode && visibleNodeIds.has(selectedNode.id) ? selectedNode : null;
+  const activeSelectedEdge =
+    selectedEdge && visibleEdgeIds.has(selectedEdge.id) ? selectedEdge : null;
 
   const shortestPathIds = useMemo(() => {
     if (!showPath) return null;
@@ -105,6 +177,28 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
     () => new Map(snapshot.livers.map((l) => [l.id, l])),
     [snapshot.livers]
   );
+
+  const pathShare = useMemo(() => {
+    if (!shortestPathIds || shortestPathIds.length === 0) return null;
+    const hopCount = shortestPathIds.length - 1;
+    const names = shortestPathIds.map((id) => {
+      const liver = liverMap.get(id);
+      return liver ? displayName(liver, lang) : id;
+    });
+    const chain = names.join(" → ");
+    const fromName = names[0];
+    const toName = names[names.length - 1];
+    const url = `https://nijina.link/pairs/${pathFrom}/${pathTo}`;
+    const text =
+      lang === "ja"
+        ? hopCount === 0
+          ? `${fromName} のつながりをにじナ！でチェック！ #にじナ #にじさんじ`
+          : `${fromName} と ${toName} は ${hopCount} ホップで接続！（${chain}） #にじナ #にじさんじ`
+        : hopCount === 0
+          ? `Check out ${fromName}'s connections on Nijina! #にじナ #にじさんじ`
+          : `${fromName} and ${toName} are connected in ${hopCount} hop${hopCount === 1 ? "" : "s"}! (${chain}) #にじナ #にじさんじ`;
+    return { hopCount, url, text };
+  }, [shortestPathIds, liverMap, lang, pathFrom, pathTo]);
 
   return (
     <div className="space-y-5">
@@ -215,7 +309,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
 
         <select
           value={focusId}
-          onChange={(e) => setFocusId(e.target.value)}
+          onChange={(e) => handleFocusChange(e.target.value)}
           className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
         >
           <option value="">ユニバース（全体表示）</option>
@@ -224,6 +318,29 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
               フォーカス: {displayName(l, lang)}
             </option>
           ))}
+        </select>
+
+        <select
+          value={groupOrEventFocus}
+          onChange={(e) => handleGroupOrEventChange(e.target.value)}
+          className="rounded-lg border border-indigo-200 bg-indigo-50/40 px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+          aria-label="ユニット・企画フォーカス"
+        >
+          <option value="">ユニット・企画指定なし</option>
+          <optgroup label="ユニット・同期">
+            {snapshot.groups.map((g) => (
+              <option key={g.id} value={`group:${g.id}`}>
+                {displayName(g, lang)}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="大型企画">
+            {snapshot.events.map((ev) => (
+              <option key={ev.id} value={`event:${ev.id}`}>
+                {displayName(ev, lang)}
+              </option>
+            ))}
+          </optgroup>
         </select>
 
         <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-slate-700">
@@ -235,6 +352,47 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           />
           卒業ライバーを含む
         </label>
+
+        {activeGroupOrEvent && (
+          <div className="flex basis-full flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-800">
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: activeGroupOrEvent.colorHex }}
+              />
+              {activeGroupOrEvent.kind === "group"
+                ? lang === "ja"
+                  ? "ユニット・同期"
+                  : "Unit / Wave"
+                : lang === "ja"
+                  ? "大型企画"
+                  : "Event"}
+              : {activeGroupOrEvent.name}
+            </span>
+            <button
+              type="button"
+              onClick={() => onNavigate(activeGroupOrEvent.href)}
+              className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-indigo-700"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              {lang === "ja"
+                ? activeGroupOrEvent.kind === "group"
+                  ? "ユニット詳細へ"
+                  : "企画詳細へ"
+                : activeGroupOrEvent.kind === "group"
+                  ? "Open unit page"
+                  : "Open event page"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setGroupOrEventFocus("")}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+            >
+              <X className="h-3.5 w-3.5" />
+              {lang === "ja" ? "解除" : "Clear"}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Main Graph + Inspector */}
@@ -244,8 +402,8 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
             nodes={filtered.nodes}
             edges={filtered.edges}
             lang={lang}
-            selectedNodeId={selectedNode?.id}
-            selectedEdgeId={selectedEdge?.id}
+            selectedNodeId={activeSelectedNode?.id}
+            selectedEdgeId={activeSelectedEdge?.id}
             highlightNodeIds={highlightNodeIds}
             darkTheme={darkTheme}
             height={560}
@@ -267,58 +425,58 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
               {lang === "ja" ? "インスペクター" : "Inspector"}
             </h2>
 
-            {selectedNode && (
+            {activeSelectedNode && (
               <div className="mt-3 space-y-3">
                 <div className="flex items-center gap-3">
                   <LiverAvatar
-                    name={displayName(selectedNode, lang)}
-                    avatarUrl={selectedNode.avatarUrl}
-                    colorHex={selectedNode.colorHex}
-                    oshiMark={selectedNode.oshiMark}
+                    name={displayName(activeSelectedNode, lang)}
+                    avatarUrl={activeSelectedNode.avatarUrl}
+                    colorHex={activeSelectedNode.colorHex}
+                    oshiMark={activeSelectedNode.oshiMark}
                     size="md"
-                    graduated={selectedNode.status === "graduated"}
+                    graduated={activeSelectedNode.status === "graduated"}
                   />
                   <div>
                     <div className="text-base font-extrabold text-slate-900">
-                      {displayName(selectedNode, lang)}
+                      {displayName(activeSelectedNode, lang)}
                     </div>
                     <div className="text-xs text-slate-500">
-                      {selectedNode.branch} ·{" "}
-                      {selectedNode.status === "graduated" ? "卒業アーカイブ" : "現役"}
+                      {activeSelectedNode.branch} ·{" "}
+                      {activeSelectedNode.status === "graduated" ? "卒業アーカイブ" : "現役"}
                     </div>
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center text-xs">
                   <div className="rounded-lg bg-slate-50 p-2">
-                    <div className="font-extrabold text-slate-900">{selectedNode.degree}</div>
+                    <div className="font-extrabold text-slate-900">{activeSelectedNode.degree}</div>
                     <div className="text-[10px] text-slate-500">つながり</div>
                   </div>
                   <div className="rounded-lg bg-slate-50 p-2">
-                    <div className="font-extrabold text-slate-900">{selectedNode.collabCount}</div>
+                    <div className="font-extrabold text-slate-900">{activeSelectedNode.collabCount}</div>
                     <div className="text-[10px] text-slate-500">コラボ数</div>
                   </div>
                   <div className="rounded-lg bg-slate-50 p-2">
-                    <div className="font-extrabold text-amber-600">{selectedNode.crossBranchCount}</div>
+                    <div className="font-extrabold text-amber-600">{activeSelectedNode.crossBranchCount}</div>
                     <div className="text-[10px] text-slate-500">越境</div>
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
                   <button
-                    onClick={() => onNavigate(`/livers/${selectedNode.slug}`)}
+                    onClick={() => onNavigate(`/livers/${activeSelectedNode.slug}`)}
                     className="inline-flex items-center justify-center gap-1 rounded-xl bg-indigo-600 py-2 text-xs font-bold text-white hover:bg-indigo-700"
                   >
                     ライバー詳細ページへ
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                   <button
-                    onClick={() => setFocusId(selectedNode.id)}
+                    onClick={() => handleFocusChange(activeSelectedNode.id)}
                     className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                   >
                     <Focus className="h-3.5 w-3.5" />
                     この人の1ホップ圏内に絞る
                   </button>
                   <button
-                    onClick={() => onOpenSubmit([selectedNode.id])}
+                    onClick={() => onOpenSubmit([activeSelectedNode.id])}
                     className="inline-flex items-center justify-center gap-1 rounded-xl border border-pink-200 bg-pink-50 py-2 text-xs font-semibold text-pink-700 hover:bg-pink-100"
                   >
                     <Plus className="h-3.5 w-3.5" />
@@ -328,14 +486,14 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
               </div>
             )}
 
-            {selectedEdge && (
+            {activeSelectedEdge && (
               <div className="mt-3 space-y-3">
                 <div className="text-sm font-extrabold text-slate-900">
-                  {displayName(liverMap.get(selectedEdge.source)!, lang)} ×{" "}
-                  {displayName(liverMap.get(selectedEdge.target)!, lang)}
+                  {displayName(liverMap.get(activeSelectedEdge.source)!, lang)} ×{" "}
+                  {displayName(liverMap.get(activeSelectedEdge.target)!, lang)}
                 </div>
                 <div className="flex flex-wrap gap-1">
-                  {selectedEdge.kinds.map((k) => (
+                  {activeSelectedEdge.kinds.map((k) => (
                     <span
                       key={k}
                       className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700"
@@ -343,35 +501,37 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                       {k}
                     </span>
                   ))}
-                  {selectedEdge.isCrossBranch && (
+                  {activeSelectedEdge.isCrossBranch && (
                     <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-bold text-orange-700">
                       JP×EN越境
                     </span>
                   )}
                 </div>
                 <div className="text-xs text-slate-600">
-                  共演回数: <strong>{selectedEdge.collabCount}</strong> 回 ／ 楽曲:{" "}
-                  <strong>{selectedEdge.musicCount}</strong> 回
+                  共演回数: <strong>{activeSelectedEdge.collabCount}</strong> 回 ／ 楽曲:{" "}
+                  <strong>{activeSelectedEdge.musicCount}</strong> 回
                 </div>
-                {(selectedEdge.qualifiers ?? []).length > 0 && (
+                {(activeSelectedEdge.qualifiers ?? []).length > 0 && (
                   <div className="space-y-1.5 border-t border-slate-100 pt-2">
                     <div className="text-[11px] font-bold text-slate-500">
-                      関係性修飾タグ ({selectedEdge.qualifiers.length})
+                      関係性修飾タグ ({activeSelectedEdge.qualifiers.length})
                     </div>
                     <div className="flex flex-wrap gap-1.5">
-                      {selectedEdge.qualifiers.slice(0, 6).map((q) => (
+                      {activeSelectedEdge.qualifiers.slice(0, 6).map((q) => (
                         <RelationQualifierBadge key={q.id} qualifier={q} lang={lang} />
                       ))}
-                      {selectedEdge.qualifiers.length > 6 && (
+                      {activeSelectedEdge.qualifiers.length > 6 && (
                         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">
-                          +{selectedEdge.qualifiers.length - 6}
+                          +{activeSelectedEdge.qualifiers.length - 6}
                         </span>
                       )}
                     </div>
                   </div>
                 )}
                 <button
-                  onClick={() => onNavigate(`/pairs/${selectedEdge.source}/${selectedEdge.target}`)}
+                  onClick={() =>
+                    onNavigate(`/pairs/${activeSelectedEdge.source}/${activeSelectedEdge.target}`)
+                  }
                   className="inline-flex w-full items-center justify-center gap-1 rounded-xl bg-indigo-600 py-2 text-xs font-bold text-white hover:bg-indigo-700"
                 >
                   2人のコラボ年表を見る
@@ -380,7 +540,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
               </div>
             )}
 
-            {!selectedNode && !selectedEdge && (
+            {!activeSelectedNode && !activeSelectedEdge && (
               <p className="mt-2 text-xs leading-relaxed text-slate-500">
                 グラフ上の<strong>ライバー（丸）</strong>をクリックするとプロフィール＆フォーカス切替、
                 <strong>関係線</strong>をクリックすると2人の共演詳細と年表リンクが表示されます。
@@ -431,19 +591,42 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                   詳細
                 </button>
               </div>
-              {showPath && shortestPathIds && (
+              {showPath && shortestPathIds && pathShare && (
                 <div className="mt-2 rounded-xl bg-amber-50 p-2.5 text-xs text-amber-900">
-                  <div className="font-bold">{shortestPathIds.length - 1} ホップで接続！</div>
+                  <div className="font-bold">
+                    {pathShare.hopCount === 0
+                      ? lang === "ja"
+                        ? "同一ライバーです（0 ホップ）"
+                        : "Same liver (0 hops)"
+                      : lang === "ja"
+                        ? `${pathShare.hopCount} ホップで接続！`
+                        : `Connected in ${pathShare.hopCount} hop${pathShare.hopCount === 1 ? "" : "s"}!`}
+                  </div>
                   <div className="mt-1 flex flex-wrap items-center gap-1">
                     {shortestPathIds.map((id, i) => (
                       <span key={id} className="inline-flex items-center gap-1">
                         <span className="font-semibold">
-                          {displayName(liverMap.get(id)!, lang)}
+                          {liverMap.get(id) ? displayName(liverMap.get(id)!, lang) : id}
                         </span>
                         {i < shortestPathIds.length - 1 && <span>→</span>}
                       </span>
                     ))}
                   </div>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-amber-200/70 pt-2">
+                    <ShareButtons
+                      compact
+                      lang={lang}
+                      url={pathShare.url}
+                      text={pathShare.text}
+                    />
+                  </div>
+                </div>
+              )}
+              {showPath && !shortestPathIds && (
+                <div className="mt-2 rounded-xl bg-slate-100 p-2.5 text-xs text-slate-600">
+                  {lang === "ja"
+                    ? "現在のデータでは接続経路が見つかりませんでした"
+                    : "No path found in current data"}
                 </div>
               )}
             </div>
