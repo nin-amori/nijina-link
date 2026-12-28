@@ -6,6 +6,7 @@ import {
   DEFAULT_SITE_URL,
   generateRobotsTxt,
   generateSitemapXml,
+  resolveSnapshotReferenceDate,
 } from "@nijina/graph-engine";
 import { loadMasterDataset } from "@nijina/graph-engine/loader";
 import { generateAtomFeedXml } from "@nijina/graph-engine/seo";
@@ -17,10 +18,11 @@ const sitemapPath = resolve(rootDir, "apps/web/public/sitemap.xml");
 const feedPath = resolve(rootDir, "apps/web/public/feed.xml");
 const robotsPath = resolve(rootDir, "apps/web/public/robots.txt");
 
+const now = new Date();
 const dataset = loadMasterDataset(dataDir);
 const snapshot = buildGraphSnapshot(dataset, {
-  referenceDate: "2026-12-27",
-  generatedAt: new Date().toISOString(),
+  referenceDate: resolveSnapshotReferenceDate(process.env.NIJINA_REFERENCE_DATE, now),
+  generatedAt: now.toISOString(),
 });
 
 // Strict schema gate before emitting snapshot

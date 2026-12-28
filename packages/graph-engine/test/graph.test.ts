@@ -4,8 +4,10 @@ import { describe, expect, it } from "vitest";
 import {
   buildGraphSnapshot,
   findShortestPath,
+  formatJstDate,
   getOshiCircle,
   getPairSummary,
+  resolveSnapshotReferenceDate,
 } from "../src/graph-builder.js";
 import { generateInsights, toTopicInsightId } from "../src/insights.js";
 import { loadMasterDataset } from "../src/loader.js";
@@ -374,5 +376,17 @@ describe("knowledge graph builder & insights", () => {
     );
     expect(topicInsights).toHaveLength(2);
     expect(new Set(topicInsights.map((i) => i.id)).size).toBe(2);
+  });
+
+  it("formats JST calendar dates and validates referenceDate overrides", () => {
+    expect(formatJstDate(new Date("2026-12-28T14:59:59Z"))).toBe("2026-12-28");
+    expect(formatJstDate(new Date("2026-12-28T15:00:00Z"))).toBe("2026-12-29");
+
+    const now = new Date("2026-12-28T06:00:00Z");
+    expect(resolveSnapshotReferenceDate(undefined, now)).toBe("2026-12-28");
+    expect(resolveSnapshotReferenceDate("2026-12-31", now)).toBe("2026-12-31");
+    expect(resolveSnapshotReferenceDate(" 2026-12-29 ", now)).toBe("2026-12-29");
+    expect(resolveSnapshotReferenceDate("2026-02-30", now)).toBe("2026-12-28");
+    expect(resolveSnapshotReferenceDate("not-a-date", now)).toBe("2026-12-28");
   });
 });

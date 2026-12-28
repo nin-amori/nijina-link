@@ -410,6 +410,18 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新規 D1 配信タイトルの点検）
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
 
+### Loop 51（2026-12-28）— 日次自律ループ: スナップショット `referenceDate` の JST 日次自動追従修正
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,048` 件・公開配信 `3,048` 件 / `8,436` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、本番 `/api/snapshot`（`3,048` 件）・`/feed.xml`（HTTP 200）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,504 / 3,048` 件を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 10 run（Loop B `52234309558`・Loop C `52226229220` 等）すべて Green。一方、`scripts/build-graph-snapshot.ts` に `referenceDate: "2026-12-27"` が固定されていたため、`2026-12-28` 時点の本番 `version`（`v0.1.0-20261227`）・`referenceDate`・誕生日カレンダー・期間フィルタ（`30d` / `1y`）・インサイト基準日が前日のまま据え置きになっていた
+- **不具合修正（`packages/graph-engine/src/graph-builder.ts`, `scripts/build-graph-snapshot.ts`, `packages/graph-engine/test/graph.test.ts`）**:
+  - `formatJstDate`（UTC+9 / Asia/Tokyo 基準の `YYYY-MM-DD` 整形）および `resolveSnapshotReferenceDate`（`NIJINA_REFERENCE_DATE` オーバーライドの `YYYY-MM-DD` カレンダー妥当性検証＋JST 当日フォールバック）を新設
+  - `scripts/build-graph-snapshot.ts` の固定値 `"2026-12-27"` を `resolveSnapshotReferenceDate(process.env.NIJINA_REFERENCE_DATE, now)` へ置き換え、ビルド時に `version: v0.1.0-20261228`・`referenceDate: 2026-12-28` へ日次自動追従するよう修正
+  - `packages/graph-engine/test/graph.test.ts` に JST 日跨ぎ境界およびオーバーライド検証の単体テストを追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 87/87 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `435.20 kB`・gzip `124.17 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新規 D1 配信タイトルの点検）
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

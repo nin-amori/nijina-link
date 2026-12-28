@@ -221,6 +221,38 @@ function computeLayout(livers: Liver[], edges: GraphEdge[]): Map<string, { x: nu
   return positions;
 }
 
+const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+
+/** Format a Date into a YYYY-MM-DD calendar date in Asia/Tokyo (UTC+9, no DST). */
+export function formatJstDate(date: Date = new Date()): string {
+  return new Date(date.getTime() + JST_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+/** Resolve snapshot referenceDate from a valid YYYY-MM-DD override or today's JST date. */
+export function resolveSnapshotReferenceDate(
+  override?: string,
+  now: Date = new Date()
+): string {
+  const trimmed = override?.trim();
+  if (trimmed) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+    if (match) {
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      const day = Number(match[3]);
+      const parsed = new Date(Date.UTC(year, month - 1, day));
+      if (
+        parsed.getUTCFullYear() === year &&
+        parsed.getUTCMonth() === month - 1 &&
+        parsed.getUTCDate() === day
+      ) {
+        return trimmed;
+      }
+    }
+  }
+  return formatJstDate(now);
+}
+
 export function buildGraphSnapshot(
   dataset: MasterDataset,
   options?: { version?: string; referenceDate?: string; generatedAt?: string }

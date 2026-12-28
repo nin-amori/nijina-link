@@ -1,7 +1,7 @@
 {
-  "version": "v0.1.0-20261227",
-  "generatedAt": "2026-12-28T05:46:52.688Z",
-  "referenceDate": "2026-12-27",
+  "version": "v0.1.0-20261228",
+  "generatedAt": "2026-12-28T06:46:51.703Z",
+  "referenceDate": "2026-12-28",
   "stats": {
     "totalLivers": 240,
     "activeLivers": 200,
@@ -411007,6 +411007,321 @@
   ],
   "insights": [
     {
+      "id": "ins-topic-mario-kart",
+      "kind": "trending_topic",
+      "titleJa": "話題のハブ：Mario Kart",
+      "titleEn": "Trending Hub: Mario Kart",
+      "bodyJa": "直近30日で 24 名のライバーを繋いだ注目トピックです。",
+      "bodyEn": "Connected 24 livers across streams in the last 30 days.",
+      "liverIds": [
+        "purin-lala-mode",
+        "sho-hoshirube",
+        "meloco-kyoran",
+        "ange-katrina",
+        "kei-nagao",
+        "wen-akagi",
+        "rai-inami",
+        "chaika-hanabatake",
+        "luis-cammy",
+        "trout-nagisa",
+        "eru",
+        "yuhi-riri",
+        "ponto-nei",
+        "kohaku-todo",
+        "seffyna",
+        "tsubasa-hanakago",
+        "yuno-shinomiya",
+        "mikaru-kadou",
+        "nonoha-togawa",
+        "ayato-hitotsubashi",
+        "pomelo-punch",
+        "iruka-kokonami",
+        "eita-kuri",
+        "air-harusaki"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "TREND · 24名",
+      "accentHex": "#06B6D4"
+    },
+    {
+      "id": "ins-topic-d0bf40f8",
+      "kind": "trending_topic",
+      "titleJa": "話題のハブ：ポケモン",
+      "titleEn": "Trending Hub: ポケモン",
+      "bodyJa": "直近30日で 13 名のライバーを繋いだ注目トピックです。",
+      "bodyEn": "Connected 13 livers across streams in the last 30 days.",
+      "liverIds": [
+        "fuyuki-hakase",
+        "tojiro-genzuki",
+        "nes-sakaki",
+        "hayato-kagami",
+        "rena-yorumi",
+        "leos-vincent",
+        "akira-ray",
+        "levi-elipha",
+        "rikiichi-joe",
+        "mikoto-rindo",
+        "rion-takamiya",
+        "saku-sasaki",
+        "kou-uzuki"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "TREND · 13名",
+      "accentHex": "#06B6D4"
+    },
+    {
+      "id": "ins-bday-doppio-dropscythe",
+      "kind": "upcoming_milestone",
+      "titleJa": "✂️ ドッピオ ドロップサイト 誕生日まであと 34 日",
+      "titleEn": "✂️ Doppio Dropscythe's Birthday in 34 days",
+      "bodyJa": "01/31 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-31! Explore past milestones and collabs.",
+      "liverIds": [
+        "doppio-dropscythe"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-34",
+      "accentHex": "#A50082"
+    },
+    {
+      "id": "ins-bday-claude-clawmark",
+      "kind": "upcoming_milestone",
+      "titleJa": "❔ クロード クローマーク 誕生日まであと 25 日",
+      "titleEn": "❔ Claude Clawmark's Birthday in 25 days",
+      "bodyJa": "01/22 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-22! Explore past milestones and collabs.",
+      "liverIds": [
+        "claude-clawmark"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-25",
+      "accentHex": "#7D3CAF"
+    },
+    {
+      "id": "ins-bday-salome-hyakumantenbara",
+      "kind": "upcoming_milestone",
+      "titleJa": "💯 壱百満天原サロメ 誕生日まであと 4 日",
+      "titleEn": "💯 Salome Hyakumantenbara's Birthday in 4 days",
+      "bodyJa": "01/01 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-01! Explore past milestones and collabs.",
+      "liverIds": [
+        "salome-hyakumantenbara"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-4",
+      "accentHex": "#A855F7"
+    },
+    {
+      "id": "ins-bday-hana-macchia",
+      "kind": "upcoming_milestone",
+      "titleJa": "🌺 ハナ・マキア 誕生日まであと 22 日",
+      "titleEn": "🌺 Hana Macchia's Birthday in 22 days",
+      "bodyJa": "01/19 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-19! Explore past milestones and collabs.",
+      "liverIds": [
+        "hana-macchia"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-22",
+      "accentHex": "#FB7185"
+    },
+    {
+      "id": "ins-bday-lain-paterson",
+      "kind": "upcoming_milestone",
+      "titleJa": "❤️‍🔥 レイン・パターソン 誕生日まであと 16 日",
+      "titleEn": "❤️‍🔥 Lain Paterson's Birthday in 16 days",
+      "bodyJa": "01/13 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-13! Explore past milestones and collabs.",
+      "liverIds": [
+        "lain-paterson"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-16",
+      "accentHex": "#E11D48"
+    },
+    {
+      "id": "ins-bday-riko-shiga",
+      "kind": "upcoming_milestone",
+      "titleJa": "📒 司賀りこ 誕生日まであと 22 日",
+      "titleEn": "📒 Riko Shiga's Birthday in 22 days",
+      "bodyJa": "01/19 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-19! Explore past milestones and collabs.",
+      "liverIds": [
+        "riko-shiga"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-22",
+      "accentHex": "#FFE36C"
+    },
+    {
+      "id": "ins-bday-suzuna-nanase",
+      "kind": "upcoming_milestone",
+      "titleJa": "🥗 七瀬すず菜 誕生日まであと 11 日",
+      "titleEn": "🥗 Suzuna Nanase's Birthday in 11 days",
+      "bodyJa": "01/08 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-08! Explore past milestones and collabs.",
+      "liverIds": [
+        "suzuna-nanase"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-11",
+      "accentHex": "#9DD9B9"
+    },
+    {
+      "id": "ins-bday-eru",
+      "kind": "upcoming_milestone",
+      "titleJa": "🗼 える 誕生日まであと 27 日",
+      "titleEn": "🗼 Elu's Birthday in 27 days",
+      "bodyJa": "01/24 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-24! Explore past milestones and collabs.",
+      "liverIds": [
+        "eru"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-27",
+      "accentHex": "#EB6391"
+    },
+    {
+      "id": "ins-bday-yuhi-riri",
+      "kind": "upcoming_milestone",
+      "titleJa": "🌇 夕陽リリ 誕生日まであと 24 日",
+      "titleEn": "🌇 Riri Yuhi's Birthday in 24 days",
+      "bodyJa": "01/21 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-21! Explore past milestones and collabs.",
+      "liverIds": [
+        "yuhi-riri"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-24",
+      "accentHex": "#BFFFFF"
+    },
+    {
+      "id": "ins-bday-rion-takamiya",
+      "kind": "upcoming_milestone",
+      "titleJa": "🦅 鷹宮リオン 誕生日まであと 10 日",
+      "titleEn": "🦅 Rion Takamiya's Birthday in 10 days",
+      "bodyJa": "01/07 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-07! Explore past milestones and collabs.",
+      "liverIds": [
+        "rion-takamiya"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-10",
+      "accentHex": "#CC3D7B"
+    },
+    {
+      "id": "ins-bday-shellin-burgundy",
+      "kind": "upcoming_milestone",
+      "titleJa": "🧐 シェリン・バーガンディ 誕生日まであと 9 日",
+      "titleEn": "🧐 Shellin Burgundy's Birthday in 9 days",
+      "bodyJa": "01/06 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-06! Explore past milestones and collabs.",
+      "liverIds": [
+        "shellin-burgundy"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-9",
+      "accentHex": "#6C2735"
+    },
+    {
+      "id": "ins-bday-ririmu-makaino",
+      "kind": "upcoming_milestone",
+      "titleJa": "🍼 魔界ノりりむ 誕生日まであと 18 日",
+      "titleEn": "🍼 Ririmu Makaino's Birthday in 18 days",
+      "bodyJa": "01/15 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-15! Explore past milestones and collabs.",
+      "liverIds": [
+        "ririmu-makaino"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-18",
+      "accentHex": "#EF6F94"
+    },
+    {
+      "id": "ins-bday-derem-kado",
+      "kind": "upcoming_milestone",
+      "titleJa": "🎁 デレム カド 誕生日まであと 17 日",
+      "titleEn": "🎁 Derem Kado's Birthday in 17 days",
+      "bodyJa": "01/14 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-14! Explore past milestones and collabs.",
+      "liverIds": [
+        "derem-kado"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-17",
+      "accentHex": "#F6D4DF"
+    },
+    {
+      "id": "ins-bday-yuno-shinomiya",
+      "kind": "upcoming_milestone",
+      "titleJa": "💍📘 篠宮ゆの 誕生日まであと 12 日",
+      "titleEn": "💍📘 Yuno Shinomiya's Birthday in 12 days",
+      "bodyJa": "01/09 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-09! Explore past milestones and collabs.",
+      "liverIds": [
+        "yuno-shinomiya"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-12",
+      "accentHex": "#AAD9F4"
+    },
+    {
+      "id": "ins-bday-sakyo-itsuki",
+      "kind": "upcoming_milestone",
+      "titleJa": "💼📊 五木左京 誕生日まであと 28 日",
+      "titleEn": "💼📊 Sakyo Itsuki's Birthday in 28 days",
+      "bodyJa": "01/25 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-25! Explore past milestones and collabs.",
+      "liverIds": [
+        "sakyo-itsuki"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-28",
+      "accentHex": "#F3A4A9"
+    },
+    {
+      "id": "ins-bday-shiba-kuroi",
+      "kind": "upcoming_milestone",
+      "titleJa": "🐕🐾 黒井しば 誕生日まであと 14 日",
+      "titleEn": "🐕🐾 Shiba Kuroi's Birthday in 14 days",
+      "bodyJa": "01/11 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-11! Explore past milestones and collabs.",
+      "liverIds": [
+        "shiba-kuroi"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-14",
+      "accentHex": "#585C82"
+    },
+    {
+      "id": "ins-bday-yang-nari",
+      "kind": "upcoming_milestone",
+      "titleJa": "📌 ヤン・ナリ 誕生日まであと 30 日",
+      "titleEn": "📌 Yang Nari's Birthday in 30 days",
+      "bodyJa": "01/27 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-27! Explore past milestones and collabs.",
+      "liverIds": [
+        "yang-nari"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-30",
+      "accentHex": "#FAD1D6"
+    },
+    {
+      "id": "ins-bday-ayumu-senri",
+      "kind": "upcoming_milestone",
+      "titleJa": "💜🗯️ 千凛あゆむ 誕生日まであと 8 日",
+      "titleEn": "💜🗯️ Ayumu Senri's Birthday in 8 days",
+      "bodyJa": "01/05 はお祝い日！過去のコラボや記念枠を振り返ろう。",
+      "bodyEn": "Celebrate on 01-05! Explore past milestones and collabs.",
+      "liverIds": [
+        "ayumu-senri"
+      ],
+      "occurredAt": "2026-12-28T00:00:00Z",
+      "badge": "D-8",
+      "accentHex": "#543298"
+    },
+    {
       "id": "ins-first-purin-lala-mode__rion-takamiya",
       "kind": "first_collab",
       "titleJa": "初コラボ誕生：ぷりん・らら・もーど × 鷹宮リオン",
@@ -411085,321 +411400,6 @@
       "occurredAt": "2026-12-27T02:04:09.000Z",
       "badge": "NEW COLLAB",
       "accentHex": "#EC4899"
-    },
-    {
-      "id": "ins-topic-mario-kart",
-      "kind": "trending_topic",
-      "titleJa": "話題のハブ：Mario Kart",
-      "titleEn": "Trending Hub: Mario Kart",
-      "bodyJa": "直近30日で 24 名のライバーを繋いだ注目トピックです。",
-      "bodyEn": "Connected 24 livers across streams in the last 30 days.",
-      "liverIds": [
-        "purin-lala-mode",
-        "sho-hoshirube",
-        "meloco-kyoran",
-        "ange-katrina",
-        "kei-nagao",
-        "wen-akagi",
-        "rai-inami",
-        "chaika-hanabatake",
-        "luis-cammy",
-        "trout-nagisa",
-        "eru",
-        "yuhi-riri",
-        "ponto-nei",
-        "kohaku-todo",
-        "seffyna",
-        "tsubasa-hanakago",
-        "yuno-shinomiya",
-        "mikaru-kadou",
-        "nonoha-togawa",
-        "ayato-hitotsubashi",
-        "pomelo-punch",
-        "iruka-kokonami",
-        "eita-kuri",
-        "air-harusaki"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "TREND · 24名",
-      "accentHex": "#06B6D4"
-    },
-    {
-      "id": "ins-topic-d0bf40f8",
-      "kind": "trending_topic",
-      "titleJa": "話題のハブ：ポケモン",
-      "titleEn": "Trending Hub: ポケモン",
-      "bodyJa": "直近30日で 13 名のライバーを繋いだ注目トピックです。",
-      "bodyEn": "Connected 13 livers across streams in the last 30 days.",
-      "liverIds": [
-        "fuyuki-hakase",
-        "tojiro-genzuki",
-        "nes-sakaki",
-        "hayato-kagami",
-        "rena-yorumi",
-        "leos-vincent",
-        "akira-ray",
-        "levi-elipha",
-        "rikiichi-joe",
-        "mikoto-rindo",
-        "rion-takamiya",
-        "saku-sasaki",
-        "kou-uzuki"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "TREND · 13名",
-      "accentHex": "#06B6D4"
-    },
-    {
-      "id": "ins-bday-doppio-dropscythe",
-      "kind": "upcoming_milestone",
-      "titleJa": "✂️ ドッピオ ドロップサイト 誕生日まであと 35 日",
-      "titleEn": "✂️ Doppio Dropscythe's Birthday in 35 days",
-      "bodyJa": "01/31 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-31! Explore past milestones and collabs.",
-      "liverIds": [
-        "doppio-dropscythe"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-35",
-      "accentHex": "#A50082"
-    },
-    {
-      "id": "ins-bday-claude-clawmark",
-      "kind": "upcoming_milestone",
-      "titleJa": "❔ クロード クローマーク 誕生日まであと 26 日",
-      "titleEn": "❔ Claude Clawmark's Birthday in 26 days",
-      "bodyJa": "01/22 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-22! Explore past milestones and collabs.",
-      "liverIds": [
-        "claude-clawmark"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-26",
-      "accentHex": "#7D3CAF"
-    },
-    {
-      "id": "ins-bday-salome-hyakumantenbara",
-      "kind": "upcoming_milestone",
-      "titleJa": "💯 壱百満天原サロメ 誕生日まであと 5 日",
-      "titleEn": "💯 Salome Hyakumantenbara's Birthday in 5 days",
-      "bodyJa": "01/01 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-01! Explore past milestones and collabs.",
-      "liverIds": [
-        "salome-hyakumantenbara"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-5",
-      "accentHex": "#A855F7"
-    },
-    {
-      "id": "ins-bday-hana-macchia",
-      "kind": "upcoming_milestone",
-      "titleJa": "🌺 ハナ・マキア 誕生日まであと 23 日",
-      "titleEn": "🌺 Hana Macchia's Birthday in 23 days",
-      "bodyJa": "01/19 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-19! Explore past milestones and collabs.",
-      "liverIds": [
-        "hana-macchia"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-23",
-      "accentHex": "#FB7185"
-    },
-    {
-      "id": "ins-bday-lain-paterson",
-      "kind": "upcoming_milestone",
-      "titleJa": "❤️‍🔥 レイン・パターソン 誕生日まであと 17 日",
-      "titleEn": "❤️‍🔥 Lain Paterson's Birthday in 17 days",
-      "bodyJa": "01/13 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-13! Explore past milestones and collabs.",
-      "liverIds": [
-        "lain-paterson"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-17",
-      "accentHex": "#E11D48"
-    },
-    {
-      "id": "ins-bday-riko-shiga",
-      "kind": "upcoming_milestone",
-      "titleJa": "📒 司賀りこ 誕生日まであと 23 日",
-      "titleEn": "📒 Riko Shiga's Birthday in 23 days",
-      "bodyJa": "01/19 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-19! Explore past milestones and collabs.",
-      "liverIds": [
-        "riko-shiga"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-23",
-      "accentHex": "#FFE36C"
-    },
-    {
-      "id": "ins-bday-suzuna-nanase",
-      "kind": "upcoming_milestone",
-      "titleJa": "🥗 七瀬すず菜 誕生日まであと 12 日",
-      "titleEn": "🥗 Suzuna Nanase's Birthday in 12 days",
-      "bodyJa": "01/08 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-08! Explore past milestones and collabs.",
-      "liverIds": [
-        "suzuna-nanase"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-12",
-      "accentHex": "#9DD9B9"
-    },
-    {
-      "id": "ins-bday-eru",
-      "kind": "upcoming_milestone",
-      "titleJa": "🗼 える 誕生日まであと 28 日",
-      "titleEn": "🗼 Elu's Birthday in 28 days",
-      "bodyJa": "01/24 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-24! Explore past milestones and collabs.",
-      "liverIds": [
-        "eru"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-28",
-      "accentHex": "#EB6391"
-    },
-    {
-      "id": "ins-bday-yuhi-riri",
-      "kind": "upcoming_milestone",
-      "titleJa": "🌇 夕陽リリ 誕生日まであと 25 日",
-      "titleEn": "🌇 Riri Yuhi's Birthday in 25 days",
-      "bodyJa": "01/21 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-21! Explore past milestones and collabs.",
-      "liverIds": [
-        "yuhi-riri"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-25",
-      "accentHex": "#BFFFFF"
-    },
-    {
-      "id": "ins-bday-rion-takamiya",
-      "kind": "upcoming_milestone",
-      "titleJa": "🦅 鷹宮リオン 誕生日まであと 11 日",
-      "titleEn": "🦅 Rion Takamiya's Birthday in 11 days",
-      "bodyJa": "01/07 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-07! Explore past milestones and collabs.",
-      "liverIds": [
-        "rion-takamiya"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-11",
-      "accentHex": "#CC3D7B"
-    },
-    {
-      "id": "ins-bday-shellin-burgundy",
-      "kind": "upcoming_milestone",
-      "titleJa": "🧐 シェリン・バーガンディ 誕生日まであと 10 日",
-      "titleEn": "🧐 Shellin Burgundy's Birthday in 10 days",
-      "bodyJa": "01/06 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-06! Explore past milestones and collabs.",
-      "liverIds": [
-        "shellin-burgundy"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-10",
-      "accentHex": "#6C2735"
-    },
-    {
-      "id": "ins-bday-ririmu-makaino",
-      "kind": "upcoming_milestone",
-      "titleJa": "🍼 魔界ノりりむ 誕生日まであと 19 日",
-      "titleEn": "🍼 Ririmu Makaino's Birthday in 19 days",
-      "bodyJa": "01/15 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-15! Explore past milestones and collabs.",
-      "liverIds": [
-        "ririmu-makaino"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-19",
-      "accentHex": "#EF6F94"
-    },
-    {
-      "id": "ins-bday-derem-kado",
-      "kind": "upcoming_milestone",
-      "titleJa": "🎁 デレム カド 誕生日まであと 18 日",
-      "titleEn": "🎁 Derem Kado's Birthday in 18 days",
-      "bodyJa": "01/14 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-14! Explore past milestones and collabs.",
-      "liverIds": [
-        "derem-kado"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-18",
-      "accentHex": "#F6D4DF"
-    },
-    {
-      "id": "ins-bday-yuno-shinomiya",
-      "kind": "upcoming_milestone",
-      "titleJa": "💍📘 篠宮ゆの 誕生日まであと 13 日",
-      "titleEn": "💍📘 Yuno Shinomiya's Birthday in 13 days",
-      "bodyJa": "01/09 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-09! Explore past milestones and collabs.",
-      "liverIds": [
-        "yuno-shinomiya"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-13",
-      "accentHex": "#AAD9F4"
-    },
-    {
-      "id": "ins-bday-sakyo-itsuki",
-      "kind": "upcoming_milestone",
-      "titleJa": "💼📊 五木左京 誕生日まであと 29 日",
-      "titleEn": "💼📊 Sakyo Itsuki's Birthday in 29 days",
-      "bodyJa": "01/25 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-25! Explore past milestones and collabs.",
-      "liverIds": [
-        "sakyo-itsuki"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-29",
-      "accentHex": "#F3A4A9"
-    },
-    {
-      "id": "ins-bday-shiba-kuroi",
-      "kind": "upcoming_milestone",
-      "titleJa": "🐕🐾 黒井しば 誕生日まであと 15 日",
-      "titleEn": "🐕🐾 Shiba Kuroi's Birthday in 15 days",
-      "bodyJa": "01/11 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-11! Explore past milestones and collabs.",
-      "liverIds": [
-        "shiba-kuroi"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-15",
-      "accentHex": "#585C82"
-    },
-    {
-      "id": "ins-bday-yang-nari",
-      "kind": "upcoming_milestone",
-      "titleJa": "📌 ヤン・ナリ 誕生日まであと 31 日",
-      "titleEn": "📌 Yang Nari's Birthday in 31 days",
-      "bodyJa": "01/27 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-27! Explore past milestones and collabs.",
-      "liverIds": [
-        "yang-nari"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-31",
-      "accentHex": "#FAD1D6"
-    },
-    {
-      "id": "ins-bday-ayumu-senri",
-      "kind": "upcoming_milestone",
-      "titleJa": "💜🗯️ 千凛あゆむ 誕生日まであと 9 日",
-      "titleEn": "💜🗯️ Ayumu Senri's Birthday in 9 days",
-      "bodyJa": "01/05 はお祝い日！過去のコラボや記念枠を振り返ろう。",
-      "bodyEn": "Celebrate on 01-05! Explore past milestones and collabs.",
-      "liverIds": [
-        "ayumu-senri"
-      ],
-      "occurredAt": "2026-12-27T00:00:00Z",
-      "badge": "D-9",
-      "accentHex": "#543298"
     },
     {
       "id": "ins-first-roco-kaburaki__yotsuha-umise",
@@ -412006,22 +412006,6 @@
       ],
       "streamId": "rss-Io5OMa0FBEY",
       "occurredAt": "2026-12-14T03:00:30.000Z",
-      "badge": "NEW COLLAB",
-      "accentHex": "#EC4899"
-    },
-    {
-      "id": "ins-first-kagetsu-murakumo__minato-fuwa",
-      "kind": "first_collab",
-      "titleJa": "初コラボ誕生：叢雲カゲツ × 不破湊",
-      "titleEn": "First Collab: Kagetsu Murakumo × Minato Fuwa",
-      "bodyJa": "新しいつながりが生まれました！「【APEX】深夜ゲーム部【不破湊/るべ/カゲツ/にじさんじ】」",
-      "bodyEn": "A brand-new link formed via \"【APEX】深夜ゲーム部【不破湊/るべ/カゲツ/にじさんじ】\".",
-      "liverIds": [
-        "kagetsu-murakumo",
-        "minato-fuwa"
-      ],
-      "streamId": "rss-8c1jRtInN-4",
-      "occurredAt": "2026-12-07T19:48:40.000Z",
       "badge": "NEW COLLAB",
       "accentHex": "#EC4899"
     }
