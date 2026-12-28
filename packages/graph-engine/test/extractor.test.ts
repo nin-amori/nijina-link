@@ -468,6 +468,57 @@ describe("inferGameTag", () => {
     expect(inferGameTag("【 VILLAGE IN THE SHADE #6 *SPOILERS* 】")).toBe("VILLAGE IN THE SHADE");
   });
 
+  it("matches Loop 64 expanded game rules, notation variants, and avoids false positives", () => {
+    expect(
+      inferGameTag("happy lil uma stream c: [Umamusume: Pretty Derby]【NIJISANJI EN | Doppio Dropscythe】")
+    ).toBe("ウマ娘");
+    expect(
+      inferGameTag("【地獄怨根】「レンコン」ではなく「エンコン」を食べに行く【北見遊征/にじさんじ】")
+    ).toBe("地獄怨恨");
+    expect(inferGameTag("【OW】新キャラ来たらしい！！！早朝FPS")).toBe("Overwatch");
+    expect(inferGameTag("how now brown cow")).toBeUndefined();
+    expect(
+      inferGameTag("【BLOODSTAINED: RITUAL OF THE NIGHT】 ZANGETSU GOT HANDS (part 3)")
+    ).toBe("Bloodstained");
+    expect(
+      inferGameTag("【トリッカル】こんばんワッフル…公式PR配信！社築のもちもち大忘年会！")
+    ).toBe("トリッカル");
+    expect(inferGameTag("【#にじ声優マダミス】M-PLAYER PC1 はるあ視点")).toBe("マーダーミステリー");
+    expect(inferGameTag("🐭04 | ねずみの王国をつくります！ | Ratopia【静凛/にじさんじ】")).toBe(
+      "Ratopia"
+    );
+    expect(inferGameTag("【Maplestory】dailies w/ friends !")).toBe("MapleStory");
+    expect(inferGameTag("【Leviathan: Rhino】Existential Elderly Horror")).toBe("Leviathan: Rhino");
+    expect(
+      inferGameTag("【Megastore: Tidy Up Together】ゆる~と深夜のお片付け配信ッ！！！！")
+    ).toBe("Megastore: Tidy Up Together");
+    expect(inferGameTag("【RATATAN】BEATING THE BEATS WITH @RaiGalilei")).toBe("RATATAN");
+    expect(inferGameTag("[DAVE THE DIVER] HI GAME TIME")).toBe("Dave the Diver");
+    expect(inferGameTag("[CORAL ISLAND] FARMING NO HUSTLE")).toBe("Coral Island");
+    expect(inferGameTag("【UNDERWARD】【にじさんじオカルト研究部／ギルザレンIII世視点】")).toBe(
+      "UNDERWARD"
+    );
+    expect(inferGameTag("夜間警備 ❙ 過去最恐⁉和製サイコロジカルホラー")).toBe("夜間警備");
+    expect(inferGameTag("【CHANTS OF SENNAAR】 THE LANGUAGE OF WARRIORS! (part 3)")).toBe(
+      "Chants of Sennaar"
+    );
+    expect(
+      inferGameTag("【Cold Shelter】Maid Takes Shelter From A Blizzard With You")
+    ).toBe("Cold Shelter");
+    expect(inferGameTag("🍓とうやおにーちゃんにけんかうりにきた カニノケンカ・二🍓")).toBe(
+      "カニノケンカ"
+    );
+    expect(inferGameTag("【漢字でGOGO!】")).toBe("漢字でGO!");
+    expect(inferGameTag("漢字テスト配信")).toBeUndefined();
+    expect(inferGameTag("【 妖怪ウォッチ1 】ついに最終回なのか！？ ボスに挑むぜ #4")).toBe(
+      "妖怪ウォッチ"
+    );
+    expect(inferGameTag("【Aotenjo #2 + FREETALK】Braining While Talking")).toBe("Aotenjo");
+    expect(inferGameTag("【ポケコロツイン】「spira ft.うごんば」を紹介するよ！！")).toBe(
+      "ポケコロツイン"
+    );
+  });
+
   it("matches ポケモン", () => {
     expect(inferGameTag("ポケモンSV 色違い厳選")).toBe("ポケモン");
     expect(inferGameTag("Pokémon Scarlet playthrough")).toBe("ポケモン");

@@ -566,6 +566,18 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信点検（`Umamusume`, `Bloodstained`, `地獄怨根` 表記ゆれ等）
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health`・疎結合ノード（`tsumugu-kataribe`, `song-mia`）の定期観測
 
+### Loop 64（2026-12-29）— 日次自律ループ: `inferGameTag` 表記ゆれ補完＆ゲームタグ抽出ルール拡充（+20ルール）
+- **観測**: `/api/health` 正常（`240` ライバー / 公開配信 `3,193` 件・D1配信 `3,193` 件 / `8,721` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分、`Loop C` 直近 run `52326967535` 成功・`pendingLoaded: 0`）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,769 / 3,193` 件（`55.4%`）・`degree <= 2` 疎結合ノード `2` 件（`tsumugu-kataribe`, `song-mia`）を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。一方、本番未分類タイトルの中に `Umamusume`・`地獄怨根`・`【OW】`・`Bloodstained`・`トリッカル`・`マダミス`・`Ratopia`・`MapleStory`・`RATATAN`・`Dave the Diver` 等のゲーム配信が残存していた
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - 既設ルールへ表記ゆれ・大文字境界ルールを補完（`ウマ娘` ← `umamusume`、`地獄怨恨` ← `地獄怨[恨根]`、`Overwatch` ← 大文字境界付き `(?<![A-Za-z0-9])OW(?![A-Za-z0-9])`）
+  - `GAME_TAG_RULES` に実測確認済みの **19 ゲームタイトル**（`Bloodstained`, `トリッカル`, `マーダーミステリー`, `Ratopia`, `MapleStory`, `Leviathan: Rhino`, `Megastore: Tidy Up Together`, `RATATAN`, `Dave the Diver`, `Coral Island`, `UNDERWARD`, `夜間警備`, `Chants of Sennaar`, `Cold Shelter`, `カニノケンカ`, `漢字でGO!`, `妖怪ウォッチ`, `Aotenjo`, `ポケコロツイン`）を追加（上記 `OW` ルール含む計 `+20` ルール追加）
+  - 本番 `3,193` 件に対する実モジュール照合で `+24` 件の追加タグ付与（`1,769 → 1,793` 件、誤検出 `0` 件）を確認し、`extractor.test.ts` に新規テスト（`how now brown cow`・`漢字テスト配信` 誤検出防止含む 24 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 96/96 PASS**、`pnpm run build` PASS（ローカル `1,245` 配信 / `8,658` エッジ / Worker SSR `1,477.13 kB`・クライアントエントリ `448.54 kB`・gzip `126.44 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等の未コミット変更）の整理・検証・PR 化検討
+  - `packages/graph-engine/src/extractor.ts` の `inferStreamType`（`ミニライブ` / `演奏動画` 等の音楽分類）および `inferGameTag` 未分類新着配信の継続点検
+  - D1 の Loop C キューおよび `/api/health`・`/feed.xml`・疎結合ノード（`tsumugu-kataribe`, `song-mia`）の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
