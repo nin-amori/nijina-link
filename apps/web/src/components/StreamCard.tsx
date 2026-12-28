@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { Clock, ExternalLink, Play, Radio, Sparkles, X } from "lucide-react";
 import type { Liver, Stream } from "@nijina/schema";
-import { formatDateTimeJst, type Lang } from "../lib/api";
+import { formatDateTimeJst } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
 
 interface StreamCardProps {
   stream: Stream;
   liverMap: Map<string, Liver>;
-  lang?: Lang;
   inOshiCircle?: boolean;
   onSelectLiver: (slug: string) => void;
   onSelectPair?: (slugA: string, slugB: string) => void;

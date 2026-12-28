@@ -25,7 +25,6 @@ import {
   normalizePairSlugs,
   sortQualifiers,
 } from "@nijina/graph-engine";
-import { displayName, type Lang } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
@@ -33,7 +32,6 @@ import { ShareButtons } from "../components/ShareButtons";
 
 interface StatsPageProps {
   snapshot: GraphSnapshot;
-  lang: Lang;
   onNavigate: (path: string) => void;
 }
 
@@ -51,7 +49,7 @@ function rankBadgeClass(rank: number): string {
 const BRANCH_FILTER_OPTIONS = ["ALL", "JP", "EN", "ex-ID", "ex-KR"] as const;
 type StatsBranchFilter = "ALL" | Branch;
 
-export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
+export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
   const [branchFilter, setBranchFilter] = useState<StatsBranchFilter>("ALL");
   const [pairA, setPairA] = useState<string>(() =>
     snapshot.livers.some((l) => l.id === "mito-tsukino")
@@ -201,51 +199,48 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
   const maxDegreeInView = Math.max(1, ...filteredTopConnected.map((n) => n.degree));
   const maxCollabInView = Math.max(1, ...topCollaborators.map((n) => n.collabCount));
 
-  const shareText =
-    lang === "ja"
-      ? `にじナ！統計・ランキング：ライバー${snapshot.stats.totalLivers}名・関係性${snapshot.stats.totalEdges}本・修飾タグ${totalQualifiers}件 #にじナ #nijina`
-      : `NIJINA Stats & Rankings: ${snapshot.stats.totalLivers} livers, ${snapshot.stats.totalEdges} edges, ${totalQualifiers} qualifier tags #nijina`;
+  const shareText = `にじナ！統計・ランキング：ライバー${snapshot.stats.totalLivers}名・関係性${snapshot.stats.totalEdges}本・修飾タグ${totalQualifiers}件 #にじナ #nijina`;
 
   const kpis = [
     {
-      label: lang === "ja" ? "総ライバー数" : "Total Livers",
+      label: "総ライバー数",
       value: snapshot.stats.totalLivers,
       sub: `JP ${snapshot.stats.jpLivers} / EN ${snapshot.stats.enLivers} / ID ${exIdLivers} / KR ${exKrLivers}`,
       icon: Users,
       iconClass: "bg-indigo-50 text-indigo-600",
     },
     {
-      label: lang === "ja" ? "現役 / 卒業" : "Active / Graduated",
+      label: "現役 / 卒業",
       value: `${snapshot.stats.activeLivers} / ${snapshot.stats.graduatedLivers}`,
-      sub: lang === "ja" ? "卒業記録も保持" : "Includes archives",
+      sub: "卒業記録も保持",
       icon: Layers,
       iconClass: "bg-emerald-50 text-emerald-600",
     },
     {
-      label: lang === "ja" ? "関係性エッジ" : "Graph Edges",
+      label: "関係性エッジ",
       value: snapshot.stats.totalEdges,
-      sub: lang === "ja" ? "コラボ・同期・企画" : "Collabs & links",
+      sub: "コラボ・同期・企画",
       icon: Network,
       iconClass: "bg-sky-50 text-sky-600",
     },
     {
-      label: lang === "ja" ? "ユニット・企画数" : "Units / Events",
+      label: "ユニット・企画数",
       value: `${snapshot.groups.length} / ${snapshot.events.length}`,
-      sub: lang === "ja" ? "ユニット / 大型企画" : "Units / Events",
+      sub: "ユニット / 大型企画",
       icon: Trophy,
       iconClass: "bg-cyan-50 text-cyan-600",
     },
     {
-      label: lang === "ja" ? "関係性修飾タグ総数" : "Qualifier Tags",
+      label: "関係性修飾タグ総数",
       value: totalQualifiers,
-      sub: lang === "ja" ? "全13カテゴリ" : "13 categories",
+      sub: "全13カテゴリ",
       icon: Tags,
       iconClass: "bg-pink-50 text-pink-600",
     },
     {
-      label: lang === "ja" ? "公開配信数" : "Public Streams",
+      label: "公開配信数",
       value: snapshot.stats.totalStreams,
-      sub: lang === "ja" ? "メンバー限定除外" : "Public only",
+      sub: "メンバー限定除外",
       icon: Radio,
       iconClass: "bg-amber-50 text-amber-600",
     },
@@ -283,20 +278,18 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
         <div className="min-w-0 space-y-1.5">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-bold text-indigo-700">
             <BarChart3 className="h-3.5 w-3.5" />
-            {lang === "ja" ? "リアルタイム集計スナップショット" : "Snapshot Analytics"}
+            リアルタイム集計スナップショット
           </div>
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            {lang === "ja" ? "統計・ランキング" : "Stats & Rankings"}
+            統計・ランキング
           </h1>
           <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
-            {lang === "ja"
-              ? `にじナ！収録データ（${snapshot.referenceDate}時点・${snapshot.version}）から算出したライバーつながり・コラボ回数・関係性ペア・修飾タグの集計ダッシュボードです。`
-              : `Rankings and distributions computed directly from the nijina.link graph snapshot (${snapshot.referenceDate}, ${snapshot.version}).`}
+            {`にじナ！収録データ（${snapshot.referenceDate}時点・${snapshot.version}）から算出したライバーつながり・コラボ回数・関係性ペア・修飾タグの集計ダッシュボードです。`}
           </p>
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <ShareButtons url="https://nijina.link/stats" text={shareText} lang={lang} />
+          <ShareButtons url="https://nijina.link/stats" text={shareText} />
         </div>
       </section>
 
@@ -336,32 +329,28 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
           <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-900 sm:text-lg">
             <Search className="h-5 w-5 shrink-0 text-indigo-600" />
             <span className="min-w-0 break-words">
-              {lang === "ja"
-                ? "2人の関係性クイック比較（ペア検索）"
-                : "Quick Pair Comparison"}
+              2人の関係性クイック比較（ペア検索）
             </span>
           </h2>
           <p className="text-[11px] text-slate-600 sm:text-xs">
-            {lang === "ja"
-              ? "任意の2人のライバーを選んで、ペア年表やグラフ上の最短経路をすぐ確認できます。"
-              : "Pick any two livers to jump straight to their pair timeline or shortest graph path."}
+            任意の2人のライバーを選んで、ペア年表やグラフ上の最短経路をすぐ確認できます。
           </p>
         </div>
 
         <div className="mt-4 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center">
           <label className="min-w-0 space-y-1">
             <span className="block text-[10px] font-bold text-slate-500">
-              {lang === "ja" ? "ライバー A" : "Liver A"}
+              ライバー A
             </span>
             <select
               value={pairA}
               onChange={(e) => setPairA(e.target.value)}
-              aria-label={lang === "ja" ? "比較するライバーA" : "Liver A"}
+              aria-label="比較するライバーA"
               className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 shadow-sm focus:border-indigo-400 focus:outline-none sm:text-sm"
             >
               {snapshot.livers.map((l) => (
                 <option key={l.id} value={l.id}>
-                  {displayName(l, lang)} ({l.branch})
+                  {l.nameJa} ({l.branch})
                 </option>
               ))}
             </select>
@@ -373,17 +362,17 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
 
           <label className="min-w-0 space-y-1">
             <span className="block text-[10px] font-bold text-slate-500">
-              {lang === "ja" ? "ライバー B" : "Liver B"}
+              ライバー B
             </span>
             <select
               value={pairB}
               onChange={(e) => setPairB(e.target.value)}
-              aria-label={lang === "ja" ? "比較するライバーB" : "Liver B"}
+              aria-label="比較するライバーB"
               className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 shadow-sm focus:border-indigo-400 focus:outline-none sm:text-sm"
             >
               {snapshot.livers.map((l) => (
                 <option key={l.id} value={l.id}>
-                  {displayName(l, lang)} ({l.branch})
+                  {l.nameJa} ({l.branch})
                 </option>
               ))}
             </select>
@@ -397,7 +386,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
             disabled={!selectedPairLiverA || !selectedPairLiverB}
             className="inline-flex w-full min-w-0 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
-            {lang === "ja" ? "ペア年表を見る →" : "Open Pair Timeline →"}
+            ペア年表を見る →
           </button>
           <button
             type="button"
@@ -406,7 +395,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
             className="inline-flex w-full min-w-0 items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-900 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
             <Network className="h-3.5 w-3.5 shrink-0 text-amber-600" />
-            {lang === "ja" ? "最短経路をグラフで見る" : "View Shortest Path on Graph"}
+            最短経路をグラフで見る
           </button>
         </div>
       </section>
@@ -420,13 +409,11 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
               <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
                 <Trophy className="h-5 w-5 shrink-0 text-amber-500" />
                 <span className="truncate">
-                  {lang === "ja" ? "つながり数ランキング TOP 15" : "Most Connected Livers TOP 15"}
+                  つながり数ランキング TOP 15
                 </span>
               </h2>
               <p className="mt-0.5 text-[11px] text-slate-500">
-                {lang === "ja"
-                  ? "グラフの次数（直接つながりのあるライバー数）順"
-                  : "Sorted by graph degree (direct liver connections)"}
+                グラフの次数（直接つながりのあるライバー数）順
               </p>
             </div>
 
@@ -469,7 +456,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                   </span>
 
                   <LiverAvatar
-                    name={displayName(node, lang)}
+                    name={node.nameJa}
                     avatarUrl={node.avatarUrl}
                     colorHex={node.colorHex}
                     oshiMark={node.oshiMark}
@@ -480,12 +467,12 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       <span className="truncate text-sm font-bold text-slate-900 group-hover:text-indigo-700">
-                        {displayName(node, lang)}
+                        {node.nameJa}
                       </span>
                       <BranchBadge branch={node.branch} size="xs" />
                       {liver?.status === "graduated" && (
                         <span className="shrink-0 rounded bg-slate-200 px-1 py-0.5 text-[9px] font-bold text-slate-600">
-                          {lang === "ja" ? "卒業" : "Grad"}
+                          卒業
                         </span>
                       )}
                     </div>
@@ -496,9 +483,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                       />
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] font-medium text-slate-500">
-                      <span>
-                        {lang === "ja" ? `コラボ ${node.collabCount}回` : `${node.collabCount} collabs`}
-                      </span>
+                      <span>{`コラボ ${node.collabCount}回`}</span>
                     </div>
                   </div>
 
@@ -507,7 +492,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                       {node.degree}
                     </div>
                     <div className="text-[9px] font-bold text-slate-400">
-                      {lang === "ja" ? "つながり" : "links"}
+                      つながり
                     </div>
                   </div>
                 </button>
@@ -515,9 +500,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
             })}
             {filteredTopConnected.length === 0 && (
               <p className="py-6 text-center text-xs text-slate-500">
-                {lang === "ja"
-                  ? "該当支部のランキングデータがありません。"
-                  : "No ranking data for this branch."}
+                該当支部のランキングデータがありません。
               </p>
             )}
           </div>
@@ -529,13 +512,11 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
               <Handshake className="h-5 w-5 shrink-0 text-cyan-600" />
               <span className="truncate">
-                {lang === "ja" ? "コラボ回数ランキング TOP 10" : "Top Collaborators TOP 10"}
+                コラボ回数ランキング TOP 10
               </span>
             </h2>
             <p className="mt-0.5 text-[11px] text-slate-500">
-              {lang === "ja"
-                ? "記録されたコラボ共演回数順"
-                : "Sorted by recorded collab count"}
+              記録されたコラボ共演回数順
             </p>
           </div>
 
@@ -559,7 +540,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                   </span>
 
                   <LiverAvatar
-                    name={displayName(node, lang)}
+                    name={node.nameJa}
                     avatarUrl={node.avatarUrl}
                     colorHex={node.colorHex}
                     oshiMark={node.oshiMark}
@@ -570,7 +551,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       <span className="truncate text-sm font-bold text-slate-900 group-hover:text-cyan-700">
-                        {displayName(node, lang)}
+                        {node.nameJa}
                       </span>
                       <BranchBadge branch={node.branch} size="xs" />
                     </div>
@@ -581,9 +562,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                       />
                     </div>
                     <div className="mt-1 text-[10px] font-medium text-slate-500">
-                      {lang === "ja"
-                        ? `つながり ${node.degree}名`
-                        : `${node.degree} links`}
+                      {`つながり ${node.degree}名`}
                     </div>
                   </div>
 
@@ -592,7 +571,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                       {node.collabCount}
                     </div>
                     <div className="text-[9px] font-bold text-slate-400">
-                      {lang === "ja" ? "コラボ" : "collabs"}
+                      コラボ
                     </div>
                   </div>
                 </button>
@@ -600,7 +579,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
             })}
             {topCollaborators.length === 0 && (
               <p className="py-6 text-center text-xs text-slate-500">
-                {lang === "ja" ? "コラボデータがまだありません。" : "No collab data yet."}
+                コラボデータがまだありません。
               </p>
             )}
           </div>
@@ -614,13 +593,11 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
               <Handshake className="h-5 w-5 shrink-0 text-pink-500" />
               <span className="truncate">
-                {lang === "ja" ? "注目コラボ・関係性ペア TOP 15" : "Top Featured Pairs TOP 15"}
+                注目コラボ・関係性ペア TOP 15
               </span>
             </h2>
             <p className="mt-0.5 text-[11px] text-slate-500">
-              {lang === "ja"
-                ? "エッジの重み（コラボ回数・同期/ユニット・音楽・修飾タグを総合評価）順"
-                : "Sorted by composite graph edge weight"}
+              エッジの重み（コラボ回数・同期/ユニット・音楽・修飾タグを総合評価）順
             </p>
           </div>
           <button
@@ -628,7 +605,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
             onClick={() => onNavigate("/graph")}
             className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-indigo-600 hover:underline"
           >
-            {lang === "ja" ? "グラフで探索" : "Open Graph"}
+            グラフで探索
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -658,7 +635,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
 
                   <div className="flex shrink-0 items-center -space-x-2">
                     <LiverAvatar
-                      name={displayName(src, lang)}
+                      name={src.nameJa}
                       avatarUrl={src.avatarUrl}
                       colorHex={src.colorHex}
                       oshiMark={src.oshiMark}
@@ -666,7 +643,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                       graduated={srcNode?.status === "graduated" || src.status === "graduated"}
                     />
                     <LiverAvatar
-                      name={displayName(tgt, lang)}
+                      name={tgt.nameJa}
                       avatarUrl={tgt.avatarUrl}
                       colorHex={tgt.colorHex}
                       oshiMark={tgt.oshiMark}
@@ -677,12 +654,10 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
 
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-xs font-extrabold text-slate-900 group-hover:text-indigo-700 sm:text-sm">
-                      {displayName(src, lang)} × {displayName(tgt, lang)}
+                      {src.nameJa} × {tgt.nameJa}
                     </div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] font-semibold text-slate-500">
-                      <span>
-                        {lang === "ja" ? `コラボ ${edge.collabCount}件` : `${edge.collabCount} collabs`}
-                      </span>
+                      <span>{`コラボ ${edge.collabCount}件`}</span>
                       <span>·</span>
                       <span>weight {edge.weight.toFixed(1)}</span>
                     </div>
@@ -692,7 +667,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                 {topQualifiers.length > 0 && (
                   <div className="flex min-w-0 flex-wrap gap-1">
                     {topQualifiers.map((q) => (
-                      <RelationQualifierBadge key={q.id} qualifier={q} lang={lang} compact />
+                      <RelationQualifierBadge key={q.id} qualifier={q} compact />
                     ))}
                   </div>
                 )}
@@ -711,13 +686,11 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
               <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
                 <Tags className="h-5 w-5 shrink-0 text-indigo-500" />
                 <span className="truncate">
-                  {lang === "ja" ? "関係性修飾カテゴリ分布" : "Relation Qualifier Distribution"}
+                  関係性修飾カテゴリ分布
                 </span>
               </h2>
               <p className="mt-0.5 text-[11px] text-slate-500">
-                {lang === "ja"
-                  ? `全13カテゴリ・計 ${totalQualifiers} 件の関係性修飾タグ`
-                  : `All 13 categories (${totalQualifiers} total tags)`}
+                {`全13カテゴリ・計 ${totalQualifiers} 件の関係性修飾タグ`}
               </p>
             </div>
             <button
@@ -725,7 +698,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
               onClick={() => onNavigate("/graph")}
               className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-bold text-indigo-700 transition hover:bg-indigo-100"
             >
-              {lang === "ja" ? "グラフで見る" : "View Graph"}
+              グラフで見る
               <ArrowRight className="h-3 w-3" />
             </button>
           </div>
@@ -746,7 +719,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                         style={{ backgroundColor: meta.accentHex }}
                       />
                       <span className="truncate">
-                        {lang === "ja" ? meta.labelJa : meta.labelEn}
+                        {meta.labelJa}
                       </span>
                     </span>
                     <span className="shrink-0 text-[11px] font-bold text-slate-700">
@@ -768,9 +741,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
             })}
             {filteredTopConnected.length === 0 && (
               <p className="py-6 text-center text-xs text-slate-500">
-                {lang === "ja"
-                  ? "該当支部のランキングデータがありません。"
-                  : "No ranking data for this branch."}
+                該当支部のランキングデータがありません。
               </p>
             )}
           </div>
@@ -782,24 +753,22 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
               <Calendar className="h-5 w-5 shrink-0 text-emerald-600" />
               <span className="truncate">
-                {lang === "ja" ? "デビュー年別ライバー分布" : "Livers by Debut Year"}
+                デビュー年別ライバー分布
               </span>
             </h2>
             <p className="mt-0.5 text-[11px] text-slate-500">
-              {lang === "ja"
-                ? "デビュー年（debutDate）別の収録人数"
-                : "Registered livers grouped by debut year"}
+              デビュー年（debutDate）別の収録人数
             </p>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-indigo-500" />
-              {lang === "ja" ? "現役" : "Active"}
+              現役
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-slate-400" />
-              {lang === "ja" ? "卒業" : "Graduated"}
+              卒業
             </span>
           </div>
 
@@ -844,9 +813,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
             })}
             {filteredTopConnected.length === 0 && (
               <p className="py-6 text-center text-xs text-slate-500">
-                {lang === "ja"
-                  ? "該当支部のランキングデータがありません。"
-                  : "No ranking data for this branch."}
+                該当支部のランキングデータがありません。
               </p>
             )}
           </div>
@@ -859,9 +826,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
               >
                 <span className="font-bold text-slate-700">{entry.year}</span>
                 <span className="truncate font-semibold text-slate-500">
-                  {entry.total}
-                  {lang === "ja" ? "名" : ""}
-                  {entry.graduated > 0 ? ` (${lang === "ja" ? "卒" : "g"}${entry.graduated})` : ""}
+                  {entry.total}名{entry.graduated > 0 ? ` (卒${entry.graduated})` : ""}
                 </span>
               </div>
             ))}

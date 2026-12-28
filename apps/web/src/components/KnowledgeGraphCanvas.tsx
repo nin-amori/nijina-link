@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EdgeKind, GraphEdge, GraphNode } from "@nijina/schema";
-import type { Lang } from "../lib/api";
 import {
   BRANCH_BADGE_COLORS,
   NON_JP_BRANCH_ORDER,
@@ -10,7 +9,6 @@ import {
 interface KnowledgeGraphCanvasProps {
   nodes: GraphNode[];
   edges: GraphEdge[];
-  lang?: Lang;
   selectedNodeId?: string | null;
   selectedEdgeId?: string | null;
   highlightNodeIds?: Set<string>;

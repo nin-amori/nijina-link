@@ -1,5 +1,4 @@
 import { useId } from "react";
-import type { Lang } from "../lib/api";
 
 interface BrandIconProps {
   className?: string;
@@ -191,7 +190,6 @@ export function BrandIcon({ className = "h-9 w-9" }: BrandIconProps) {
 
 interface BrandLogoProps {
   size?: "sm" | "md";
-  lang?: Lang;
   showSubtitle?: boolean;
 }
 

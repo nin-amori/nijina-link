@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Check, Copy, Network, Plus, Route, Tags, Users } from "lucide-react";
 import type { GraphSnapshot, Liver, RelationScale } from "@nijina/schema";
 import { getPairSummary } from "@nijina/graph-engine";
-import { formatShortDate, navigateToScheduleGame, type Lang } from "../lib/api";
+import { formatShortDate, navigateToScheduleGame } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { StreamCard } from "../components/StreamCard";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -13,7 +13,6 @@ interface PairDetailPageProps {
   snapshot: GraphSnapshot;
   slugA: string;
   slugB: string;
-  lang?: Lang;
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
 }

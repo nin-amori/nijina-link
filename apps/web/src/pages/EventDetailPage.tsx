@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, Calendar, Network, Plus, Sparkles, Trophy, Users } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
-import { navigateToScheduleGame, type Lang } from "../lib/api";
+import { navigateToScheduleGame } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -11,7 +11,6 @@ import { ShareButtons } from "../components/ShareButtons";
 interface EventDetailPageProps {
   snapshot: GraphSnapshot;
   slug: string;
-  lang?: Lang;
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
 }

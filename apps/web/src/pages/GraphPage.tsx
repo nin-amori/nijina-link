@@ -23,7 +23,6 @@ import {
   getOshiCircle,
   RELATION_QUALIFIER_META,
 } from "@nijina/graph-engine";
-import { displayName, type Lang } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -32,7 +31,6 @@ import { ShareButtons } from "../components/ShareButtons";
 
 interface GraphPageProps {
   snapshot: GraphSnapshot;
-  lang: Lang;
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
 }
@@ -57,7 +55,7 @@ const ALLOWED_QUALIFIERS = [
 ] as const satisfies readonly RelationQualifierKind[];
 const ALLOWED_QUALIFIER_SET = new Set<string>(ALLOWED_QUALIFIERS);
 
-export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPageProps) {
+export function GraphPage({ snapshot, onNavigate, onOpenSubmit }: GraphPageProps) {
   const [branch, setBranch] = useState<BranchFilter>("ALL");
   const [edgeKind, setEdgeKind] = useState<"ALL" | EdgeKind>("ALL");
   const [qualifierKind, setQualifierKind] = useState<"ALL" | RelationQualifierKind>("ALL");
@@ -225,7 +223,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           kind: "group" as const,
           id: group.id,
           slug: group.slug,
-          name: displayName(group, lang),
+          name: group.nameJa,
           memberIds: new Set(group.memberIds),
           href: `/units/${group.slug}`,
           colorHex: group.colorHex,
@@ -239,7 +237,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           kind: "event" as const,
           id: ev.id,
           slug: ev.slug,
-          name: displayName(ev, lang),
+          name: ev.nameJa,
           memberIds: new Set(ev.participantIds),
           href: `/events/${ev.slug}`,
           colorHex: ev.colorHex,
@@ -247,7 +245,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
       }
     }
     return null;
-  }, [groupOrEventFocus, snapshot.groups, snapshot.events, lang]);
+  }, [groupOrEventFocus, snapshot.groups, snapshot.events]);
 
   const filtered = useMemo(() => {
     let nodes = snapshot.nodes.filter((n) => {
@@ -364,34 +362,28 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
     const hopCount = shortestPathIds.length - 1;
     const names = shortestPathIds.map((id) => {
       const liver = liverMap.get(id);
-      return liver ? displayName(liver, lang) : id;
+      return liver ? liver.nameJa : id;
     });
     const chain = names.join(" → ");
     const fromName = names[0];
     const toName = names[names.length - 1];
     const url = `https://nijina.link/pairs/${pathFrom}/${pathTo}`;
     const text =
-      lang === "ja"
-        ? hopCount === 0
-          ? `${fromName} のつながりをにじナ！でチェック！ #にじナ #にじさんじ`
-          : `${fromName} と ${toName} は ${hopCount} ホップで接続！（${chain}） #にじナ #にじさんじ`
-        : hopCount === 0
-          ? `Check out ${fromName}'s connections on Nijina! #にじナ #にじさんじ`
-          : `${fromName} and ${toName} are connected in ${hopCount} hop${hopCount === 1 ? "" : "s"}! (${chain}) #にじナ #にじさんじ`;
+      hopCount === 0
+        ? `${fromName} のつながりをにじナ！でチェック！ #にじナ #にじさんじ`
+        : `${fromName} と ${toName} は ${hopCount} ホップで接続！（${chain}） #にじナ #にじさんじ`;
     return { hopCount, url, text };
-  }, [shortestPathIds, liverMap, lang, pathFrom, pathTo]);
+  }, [shortestPathIds, liverMap, pathFrom, pathTo]);
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900">
-            {lang === "ja" ? "ナレッジグラフ・エクスプローラー" : "Knowledge Graph Explorer"}
+            ナレッジグラフ・エクスプローラー
           </h1>
           <p className="mt-1 text-xs text-slate-600">
-            {lang === "ja"
-              ? `表示中: ${filtered.nodes.length} ライバー / ${filtered.edges.length} つながり（ドラッグで移動・ホイールで拡大縮小）`
-              : `Showing ${filtered.nodes.length} livers / ${filtered.edges.length} links`}
+            {`表示中: ${filtered.nodes.length} ライバー / ${filtered.edges.length} つながり（ドラッグで移動・ホイールで拡大縮小）`}
           </p>
         </div>
 
@@ -404,12 +396,12 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
             {viewCopied ? (
               <>
                 <Check className="h-3.5 w-3.5 text-emerald-600" />
-                {lang === "ja" ? "コピー済み" : "Copied"}
+                コピー済み
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" />
-                {lang === "ja" ? "この表示を共有" : "Copy view URL"}
+                この表示を共有
               </>
             )}
           </button>
@@ -499,7 +491,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           <option value="">ユニバース（全体表示）</option>
           {snapshot.livers.map((l) => (
             <option key={l.id} value={l.id}>
-              フォーカス: {displayName(l, lang)}
+              フォーカス: {l.nameJa}
             </option>
           ))}
         </select>
@@ -514,14 +506,14 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           <optgroup label="ユニット・同期">
             {snapshot.groups.map((g) => (
               <option key={g.id} value={`group:${g.id}`}>
-                {displayName(g, lang)}
+                {g.nameJa}
               </option>
             ))}
           </optgroup>
           <optgroup label="大型企画">
             {snapshot.events.map((ev) => (
               <option key={ev.id} value={`event:${ev.id}`}>
-                {displayName(ev, lang)}
+                {ev.nameJa}
               </option>
             ))}
           </optgroup>
@@ -545,12 +537,10 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
             className="rounded border-slate-300 text-indigo-600"
           />
           <span>
-            {lang === "ja" ? "大型企画のみの線を省略" : "Hide event-only links"}
+            大型企画のみの線を省略
             {filtered.omittedEventOnlyCount > 0 && (
               <span className="ml-1 text-[11px] font-normal text-slate-500">
-                {lang === "ja"
-                  ? `（${filtered.omittedEventOnlyCount}件省略中）`
-                  : `(${filtered.omittedEventOnlyCount} hidden)`}
+                {`（${filtered.omittedEventOnlyCount}件省略中）`}
               </span>
             )}
           </span>
@@ -574,13 +564,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: activeGroupOrEvent.colorHex }}
               />
-              {activeGroupOrEvent.kind === "group"
-                ? lang === "ja"
-                  ? "ユニット・同期"
-                  : "Unit / Wave"
-                : lang === "ja"
-                  ? "大型企画"
-                  : "Event"}
+              {activeGroupOrEvent.kind === "group" ? "ユニット・同期" : "大型企画"}
               : {activeGroupOrEvent.name}
             </span>
             <button
@@ -589,13 +573,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
               className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-indigo-700"
             >
               <ExternalLink className="h-3.5 w-3.5" />
-              {lang === "ja"
-                ? activeGroupOrEvent.kind === "group"
-                  ? "ユニット詳細へ"
-                  : "企画詳細へ"
-                : activeGroupOrEvent.kind === "group"
-                  ? "Open unit page"
-                  : "Open event page"}
+              {activeGroupOrEvent.kind === "group" ? "ユニット詳細へ" : "企画詳細へ"}
             </button>
             <button
               type="button"
@@ -603,7 +581,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50"
             >
               <X className="h-3.5 w-3.5" />
-              {lang === "ja" ? "解除" : "Clear"}
+              解除
             </button>
           </div>
         )}
@@ -615,7 +593,6 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           <KnowledgeGraphCanvas
             nodes={filtered.nodes}
             edges={filtered.edges}
-            lang={lang}
             selectedNodeId={activeSelectedNode?.id}
             selectedEdgeId={activeSelectedEdge?.id}
             highlightNodeIds={highlightNodeIds}
@@ -636,14 +613,14 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           {/* Inspector */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <h2 className="text-sm font-extrabold text-slate-900">
-              {lang === "ja" ? "インスペクター" : "Inspector"}
+              インスペクター
             </h2>
 
             {activeSelectedNode && (
               <div className="mt-3 space-y-3">
                 <div className="flex items-center gap-3">
                   <LiverAvatar
-                    name={displayName(activeSelectedNode, lang)}
+                    name={activeSelectedNode.nameJa}
                     avatarUrl={activeSelectedNode.avatarUrl}
                     colorHex={activeSelectedNode.colorHex}
                     oshiMark={activeSelectedNode.oshiMark}
@@ -652,7 +629,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                   />
                   <div>
                     <div className="text-base font-extrabold text-slate-900">
-                      {displayName(activeSelectedNode, lang)}
+                      {activeSelectedNode.nameJa}
                     </div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
                       <BranchBadge branch={activeSelectedNode.branch} size="xs" />
@@ -701,8 +678,8 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
             {activeSelectedEdge && (
               <div className="mt-3 space-y-3">
                 <div className="text-sm font-extrabold text-slate-900">
-                  {displayName(liverMap.get(activeSelectedEdge.source)!, lang)} ×{" "}
-                  {displayName(liverMap.get(activeSelectedEdge.target)!, lang)}
+                  {liverMap.get(activeSelectedEdge.source)!.nameJa} ×{" "}
+                  {liverMap.get(activeSelectedEdge.target)!.nameJa}
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {activeSelectedEdge.kinds.map((k) => (
@@ -725,7 +702,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {activeSelectedEdge.qualifiers.slice(0, 6).map((q) => (
-                        <RelationQualifierBadge key={q.id} qualifier={q} lang={lang} />
+                        <RelationQualifierBadge key={q.id} qualifier={q} />
                       ))}
                       {activeSelectedEdge.qualifiers.length > 6 && (
                         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">
@@ -759,7 +736,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
               <Globe2 className="h-4 w-4 text-amber-500" />
-              {lang === "ja" ? "最短経路ファインダー（六次の隔たり）" : "Shortest Path Finder"}
+              最短経路ファインダー（六次の隔たり）
             </div>
             <div className="mt-3 space-y-2">
               <select
@@ -769,7 +746,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
               >
                 {snapshot.livers.map((l) => (
                   <option key={l.id} value={l.id}>
-                    {displayName(l, lang)}
+                    {l.nameJa}
                   </option>
                 ))}
               </select>
@@ -780,7 +757,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
               >
                 {snapshot.livers.map((l) => (
                   <option key={l.id} value={l.id}>
-                    {displayName(l, lang)}
+                    {l.nameJa}
                   </option>
                 ))}
               </select>
@@ -802,18 +779,14 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                 <div className="mt-2 rounded-xl bg-amber-50 p-2.5 text-xs text-amber-900">
                   <div className="font-bold">
                     {pathShare.hopCount === 0
-                      ? lang === "ja"
-                        ? "同一ライバーです（0 ホップ）"
-                        : "Same liver (0 hops)"
-                      : lang === "ja"
-                        ? `${pathShare.hopCount} ホップで接続！`
-                        : `Connected in ${pathShare.hopCount} hop${pathShare.hopCount === 1 ? "" : "s"}!`}
+                      ? "同一ライバーです（0 ホップ）"
+                      : `${pathShare.hopCount} ホップで接続！`}
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-1">
                     {shortestPathIds.map((id, i) => (
                       <span key={id} className="inline-flex items-center gap-1">
                         <span className="font-semibold">
-                          {liverMap.get(id) ? displayName(liverMap.get(id)!, lang) : id}
+                          {liverMap.get(id)?.nameJa ?? id}
                         </span>
                         {i < shortestPathIds.length - 1 && <span>→</span>}
                       </span>
@@ -822,7 +795,6 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
                   <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-amber-200/70 pt-2">
                     <ShareButtons
                       compact
-                      lang={lang}
                       url={pathShare.url}
                       text={pathShare.text}
                     />
@@ -831,9 +803,7 @@ export function GraphPage({ snapshot, lang, onNavigate, onOpenSubmit }: GraphPag
               )}
               {showPath && !shortestPathIds && (
                 <div className="mt-2 rounded-xl bg-slate-100 p-2.5 text-xs text-slate-600">
-                  {lang === "ja"
-                    ? "現在のデータでは接続経路が見つかりませんでした"
-                    : "No path found in current data"}
+                  現在のデータでは接続経路が見つかりませんでした
                 </div>
               )}
             </div>

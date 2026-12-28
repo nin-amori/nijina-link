@@ -15,7 +15,6 @@ import {
   X,
 } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
-import type { Lang } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
 import { BrandLogo } from "./BrandLogo";
 import { BranchBadge } from "./BranchBadge";
@@ -23,7 +22,6 @@ import { BranchBadge } from "./BranchBadge";
 interface HeaderProps {
   currentPath: string;
   onNavigate: (path: string) => void;
-  lang?: Lang;
   oshiCount: number;
   onOpenOshi?: () => void;
   onOpenSubmit: () => void;

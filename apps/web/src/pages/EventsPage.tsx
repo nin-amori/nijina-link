@@ -1,16 +1,14 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, BarChart3, Calendar, Network, Search, Trophy, Users, X } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
-import { displayName, type Lang } from "../lib/api";
 import { LiverAvatar } from "../components/LiverAvatar";
 
 interface EventsPageProps {
   snapshot: GraphSnapshot;
-  lang: Lang;
   onNavigate: (path: string) => void;
 }
 
-export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
+export function EventsPage({ snapshot, onNavigate }: EventsPageProps) {
   const [query, setQuery] = useState("");
   const [yearFilter, setYearFilter] = useState<string>("ALL");
   const liverMap = useMemo(
@@ -60,22 +58,18 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
         <div className="min-w-0 flex-1 basis-64">
           <h1 className="flex flex-wrap items-center gap-2 text-2xl font-extrabold text-slate-900">
             <Trophy className="h-6 w-6 shrink-0 text-amber-500" />
-            <span>{lang === "ja" ? "大型箱企画・イベント一覧" : "Box-Wide Events & Projects"}</span>
+            <span>大型箱企画・イベント一覧</span>
             <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-extrabold text-amber-700 ring-1 ring-amber-200">
-              {lang === "ja"
-                ? `${filteredEvents.length} / ${sortedEvents.length}件`
-                : `${filteredEvents.length} / ${sortedEvents.length}`}
+              {`${filteredEvents.length} / ${sortedEvents.length}件`}
             </span>
           </h1>
           <p className="mt-1 text-xs leading-relaxed text-slate-600">
-            {lang === "ja"
-              ? `にじさんじの世代・支部を越えて交流が生まれる大型企画（${sortedEvents.length}件）の一覧です。`
-              : `Major events and collaborations uniting livers across waves and branches (${sortedEvents.length}).`}
+            {`にじさんじの世代・支部を越えて交流が生まれる大型企画（${sortedEvents.length}件）の一覧です。`}
           </p>
         </div>
 
         <nav
-          aria-label={lang === "ja" ? "関連ページ" : "Related pages"}
+          aria-label="関連ページ"
           className="flex min-w-0 flex-wrap items-center gap-1.5"
         >
           <button
@@ -84,7 +78,7 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
             className="inline-flex min-w-0 items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
           >
             <Users className="h-3.5 w-3.5 shrink-0 text-indigo-500" />
-            <span className="truncate">{lang === "ja" ? "ライバー一覧" : "Livers"}</span>
+            <span className="truncate">ライバー一覧</span>
           </button>
           <button
             type="button"
@@ -92,7 +86,7 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
             className="inline-flex min-w-0 items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
           >
             <BarChart3 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
-            <span className="truncate">{lang === "ja" ? "統計・ランキング" : "Stats"}</span>
+            <span className="truncate">統計・ランキング</span>
           </button>
           <button
             type="button"
@@ -100,14 +94,14 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
             className="inline-flex min-w-0 items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
           >
             <Network className="h-3.5 w-3.5 shrink-0 text-sky-500" />
-            <span className="truncate">{lang === "ja" ? "相関グラフ" : "Graph"}</span>
+            <span className="truncate">相関グラフ</span>
           </button>
           <button
             type="button"
             onClick={() => onNavigate("/units")}
             className="inline-flex min-w-0 items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-sm transition hover:bg-slate-100"
           >
-            <span className="truncate">{lang === "ja" ? "ユニット一覧" : "Units"}</span>
+            <span className="truncate">ユニット一覧</span>
           </button>
         </nav>
       </header>
@@ -119,18 +113,14 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              lang === "ja"
-                ? "企画名・説明・参加ライバー名で検索..."
-                : "Search events, descriptions, or participants..."
-            }
+            placeholder="企画名・説明・参加ライバー名で検索..."
             className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-9 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
           />
           {query.length > 0 && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              aria-label={lang === "ja" ? "検索をクリア" : "Clear search"}
+              aria-label="検索をクリア"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-slate-400 transition hover:bg-slate-200 hover:text-slate-700"
             >
               <X className="h-3.5 w-3.5" />
@@ -149,7 +139,7 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
                   : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700"
               }`}
             >
-              {lang === "ja" ? "すべて" : "All"}
+              すべて
             </button>
             {eventYears.map((y) => {
               const active = yearFilter === y;
@@ -176,9 +166,7 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
       {filteredEvents.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center">
           <p className="text-xs font-semibold text-slate-500">
-            {lang === "ja"
-              ? "条件に一致する大型企画が見つかりませんでした。"
-              : "No matching events found."}
+            条件に一致する大型企画が見つかりませんでした。
           </p>
           <button
             type="button"
@@ -188,7 +176,7 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
             }}
             className="mt-3 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700 hover:bg-amber-100"
           >
-            {lang === "ja" ? "条件をリセット" : "Reset filters"}
+            条件をリセット
           </button>
         </div>
       ) : (
@@ -227,17 +215,17 @@ export function EventsPage({ snapshot, lang, onNavigate }: EventsPageProps) {
                 </div>
 
                 <h2 className="mt-3 break-words text-lg font-extrabold text-slate-900 group-hover:text-indigo-700">
-                  {lang === "ja" ? ev.nameJa : ev.nameEn}
+                  {ev.nameJa}
                 </h2>
                 <p className="mt-1.5 break-words text-xs leading-relaxed text-slate-600">
-                  {lang === "ja" ? ev.descriptionJa : ev.descriptionEn}
+                  {ev.descriptionJa}
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-1.5">
                   {participants.slice(0, 8).map((l) => (
                     <LiverAvatar
                       key={l.id}
-                      name={displayName(l, lang)}
+                      name={l.nameJa}
                       avatarUrl={l.avatarUrl}
                       colorHex={l.colorHex}
                       oshiMark={l.oshiMark}

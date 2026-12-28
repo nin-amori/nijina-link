@@ -8,8 +8,6 @@ import type {
   TriageDecision,
 } from "@nijina/schema";
 
-export type Lang = "ja" | "en";
-
 const CLIENT_ID_STORAGE_KEY = "nijina_client_id_v1";
 const CLIENT_ID_PATTERN = /^[a-zA-Z0-9_-]{16,80}$/;
 
@@ -50,10 +48,6 @@ export function getOrCreateClientId(): string {
   }
 
   return generated;
-}
-
-export function displayName(liver: { nameJa: string; nameEn: string }, lang: Lang): string {
-  return lang === "ja" ? liver.nameJa : liver.nameEn;
 }
 
 export async function fetchSnapshot(): Promise<GraphSnapshot> {

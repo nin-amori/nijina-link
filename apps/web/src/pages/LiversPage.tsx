@@ -14,14 +14,12 @@ import type {
   Group,
   LiverStatus,
 } from "@nijina/schema";
-import { displayName, type Lang } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { ShareButtons } from "../components/ShareButtons";
 
 interface LiversPageProps {
   snapshot: GraphSnapshot;
-  lang: Lang;
   oshiIds: string[];
   onToggleOshi: (id: string) => void;
   onNavigate: (path: string) => void;
@@ -35,7 +33,6 @@ const BRANCH_OPTIONS: readonly BranchFilter[] = ["ALL", "JP", "EN", "ex-ID", "ex
 
 export function LiversPage({
   snapshot,
-  lang,
   oshiIds,
   onToggleOshi,
   onNavigate,
@@ -120,13 +117,11 @@ export function LiversPage({
         if (cmp !== 0) return cmp;
       }
 
-      return lang === "ja"
-        ? a.nameJa.localeCompare(b.nameJa, "ja")
-        : a.nameEn.localeCompare(b.nameEn, "en");
+      return a.nameJa.localeCompare(b.nameJa, "ja");
     });
 
     return list;
-  }, [snapshot.livers, nodeMap, query, branchFilter, statusFilter, debutYearFilter, sortBy, lang]);
+  }, [snapshot.livers, nodeMap, query, branchFilter, statusFilter, debutYearFilter, sortBy]);
 
   const hasActiveFilter =
     query.trim().length > 0 ||
@@ -151,29 +146,20 @@ export function LiversPage({
           <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
               <Users className="h-6 w-6 shrink-0 text-indigo-600" />
-              {lang === "ja" ? "ライバー一覧" : "All Livers"}
+              ライバー一覧
             </h1>
             <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-0.5 text-xs font-extrabold text-indigo-700 ring-1 ring-indigo-200">
-              {lang === "ja"
-                ? `${filteredLivers.length} / ${snapshot.livers.length}名`
-                : `${filteredLivers.length} / ${snapshot.livers.length}`}
+              {`${filteredLivers.length} / ${snapshot.livers.length}名`}
             </span>
           </div>
           <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
-            {lang === "ja"
-              ? "収録ライバー（JP・EN・ex-ID・ex-KR・卒業記録）をキーワード・所属・活動状況・デビュー年・つながり数で横断検索できます。"
-              : "Browse and filter recorded livers across JP, EN, ex-ID, ex-KR, and graduated records by keyword, branch, status, debut year, and graph metrics."}
+            収録ライバー（JP・EN・ex-ID・ex-KR・卒業記録）をキーワード・所属・活動状況・デビュー年・つながり数で横断検索できます。
           </p>
         </div>
 
         <ShareButtons
           url="https://nijina.link/livers"
-          text={
-            lang === "ja"
-              ? `にじナ！ライバー一覧（全${snapshot.livers.length}名収録）`
-              : `nijina.link — All Livers Directory (${snapshot.livers.length} livers)`
-          }
-          lang={lang}
+          text={`にじナ！ライバー一覧（全${snapshot.livers.length}名収録）`}
         />
       </header>
 
@@ -187,19 +173,15 @@ export function LiversPage({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                lang === "ja"
-                  ? "名前・英語名・別名・スラッグ・紹介文で検索..."
-                  : "Search by name, alias, slug, or bio..."
-              }
-              aria-label={lang === "ja" ? "ライバーを検索" : "Search livers"}
+              placeholder="名前・英語名・別名・スラッグ・紹介文で検索..."
+              aria-label="ライバーを検索"
               className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
             />
             {query.length > 0 && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                aria-label={lang === "ja" ? "検索をクリア" : "Clear search"}
+                aria-label="検索をクリア"
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-slate-400 transition hover:bg-slate-200 hover:text-slate-700"
               >
                 <X className="h-4 w-4" />
@@ -214,7 +196,7 @@ export function LiversPage({
               className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              {lang === "ja" ? "条件をリセット" : "Reset filters"}
+              条件をリセット
             </button>
           )}
         </div>
@@ -237,7 +219,7 @@ export function LiversPage({
                       : "text-slate-600 hover:bg-white hover:text-slate-900"
                   }`}
                 >
-                  <span>{branch === "ALL" ? (lang === "ja" ? "すべて" : "ALL") : branch}</span>
+                  <span>{branch === "ALL" ? "すべて" : branch}</span>
                   <span
                     className={`text-[10px] ${active ? "text-indigo-100" : "text-slate-400"}`}
                   >
@@ -252,9 +234,9 @@ export function LiversPage({
           <div className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
             {(
               [
-                ["ALL", lang === "ja" ? "全状態" : "All"],
-                ["active", lang === "ja" ? "現役" : "Active"],
-                ["graduated", lang === "ja" ? "卒業" : "Graduated"],
+                ["ALL", "全状態"],
+                ["active", "現役"],
+                ["graduated", "卒業"],
               ] as const
             ).map(([status, label]) => {
               const active = statusFilter === status;
@@ -277,16 +259,16 @@ export function LiversPage({
 
           {/* Debut year select */}
           <label className="flex min-w-0 items-center gap-1.5 text-[11px] font-bold text-slate-600">
-            <span className="shrink-0">{lang === "ja" ? "デビュー年" : "Debut"}</span>
+            <span className="shrink-0">デビュー年</span>
             <select
               value={debutYearFilter}
               onChange={(e) => setDebutYearFilter(e.target.value)}
               className="min-w-0 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100"
             >
-              <option value="ALL">{lang === "ja" ? "すべて" : "ALL"}</option>
+              <option value="ALL">すべて</option>
               {debutYears.map((year) => (
                 <option key={year} value={year}>
-                  {lang === "ja" ? `${year}年` : year}
+                  {`${year}年`}
                 </option>
               ))}
             </select>
@@ -294,16 +276,16 @@ export function LiversPage({
 
           {/* Sort select */}
           <label className="flex min-w-0 items-center gap-1.5 text-[11px] font-bold text-slate-600">
-            <span className="shrink-0">{lang === "ja" ? "並び順" : "Sort"}</span>
+            <span className="shrink-0">並び順</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               className="min-w-0 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100"
             >
-              <option value="degree">{lang === "ja" ? "つながり数順" : "Most Connected"}</option>
-              <option value="collabCount">{lang === "ja" ? "コラボ数順" : "Most Collabs"}</option>
-              <option value="debutDate">{lang === "ja" ? "デビュー日順" : "Debut Date"}</option>
-              <option value="name">{lang === "ja" ? "名前順" : "Name"}</option>
+              <option value="degree">つながり数順</option>
+              <option value="collabCount">コラボ数順</option>
+              <option value="debutDate">デビュー日順</option>
+              <option value="name">名前順</option>
             </select>
           </label>
         </div>
@@ -314,14 +296,10 @@ export function LiversPage({
         <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <Users className="mx-auto h-9 w-9 text-slate-300" />
           <h2 className="mt-3 text-base font-extrabold text-slate-800">
-            {lang === "ja"
-              ? "条件に一致するライバーが見つかりませんでした"
-              : "No livers match your filters"}
+            条件に一致するライバーが見つかりませんでした
           </h2>
           <p className="mt-1 text-xs text-slate-500">
-            {lang === "ja"
-              ? "検索キーワードやフィルタ条件を変更してお試しください。"
-              : "Try adjusting your search query or filter criteria."}
+            検索キーワードやフィルタ条件を変更してお試しください。
           </p>
           {hasActiveFilter && (
             <button
@@ -330,7 +308,7 @@ export function LiversPage({
               className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              {lang === "ja" ? "条件をリセット" : "Reset filters"}
+              条件をリセット
             </button>
           )}
         </section>
@@ -343,8 +321,8 @@ export function LiversPage({
             const firstUnitId = liver.unitIds[0];
             const firstUnit = firstUnitId ? groupMap.get(firstUnitId) : undefined;
             const isOshi = oshiSet.has(liver.id);
-            const primaryName = displayName(liver, lang);
-            const secondaryName = lang === "ja" ? liver.nameEn : liver.nameJa;
+            const primaryName = liver.nameJa;
+            const secondaryName = liver.nameEn;
 
             return (
               <div
@@ -393,12 +371,8 @@ export function LiversPage({
                       }}
                       aria-label={
                         isOshi
-                          ? lang === "ja"
-                            ? `${primaryName}をマイ推しから外す`
-                            : `Remove ${primaryName} from oshi`
-                          : lang === "ja"
-                            ? `${primaryName}をマイ推しに追加`
-                            : `Add ${primaryName} to oshi`
+                          ? `${primaryName}をマイ推しから外す`
+                          : `${primaryName}をマイ推しに追加`
                       }
                       aria-pressed={isOshi}
                       className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
@@ -421,22 +395,16 @@ export function LiversPage({
                           : "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200"
                       }`}
                     >
-                      {liver.status === "graduated"
-                        ? lang === "ja"
-                          ? "卒業"
-                          : "Graduated"
-                        : lang === "ja"
-                          ? "現役"
-                          : "Active"}
+                      {liver.status === "graduated" ? "卒業" : "現役"}
                     </span>
                     {firstUnit && (
                       <span
                         className="inline-flex max-w-full items-center truncate rounded-md px-1.5 py-0.5 text-[10px] font-bold text-white"
                         style={{ backgroundColor: firstUnit.colorHex }}
-                        title={lang === "ja" ? firstUnit.nameJa : firstUnit.nameEn}
+                        title={firstUnit.nameJa}
                       >
                         <span className="truncate">
-                          {lang === "ja" ? firstUnit.nameJa : firstUnit.nameEn}
+                          {firstUnit.nameJa}
                         </span>
                       </span>
                     )}
@@ -445,11 +413,7 @@ export function LiversPage({
                   {/* Debut Date */}
                   <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
                     <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                    <span>
-                      {lang === "ja"
-                        ? `デビュー: ${liver.debutDate}`
-                        : `Debut: ${liver.debutDate}`}
-                    </span>
+                    <span>{`デビュー: ${liver.debutDate}`}</span>
                   </div>
 
                   {/* Graph Counters */}
@@ -457,13 +421,13 @@ export function LiversPage({
                     <div className="rounded-lg bg-slate-50 px-1 py-1.5">
                       <div className="text-xs font-extrabold text-slate-900">{degree}</div>
                       <div className="text-[10px] font-medium text-slate-500">
-                        {lang === "ja" ? "つながり" : "Links"}
+                        つながり
                       </div>
                     </div>
                     <div className="rounded-lg bg-slate-50 px-1 py-1.5">
                       <div className="text-xs font-extrabold text-slate-900">{collabCount}</div>
                       <div className="text-[10px] font-medium text-slate-500">
-                        {lang === "ja" ? "コラボ" : "Collabs"}
+                        コラボ
                       </div>
                     </div>
                   </div>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, Check, Copy, ExternalLink, Heart, Network, Plus, Sparkles } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
-import { navigateToScheduleGame, type Lang } from "../lib/api";
+import { navigateToScheduleGame } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { StreamCard } from "../components/StreamCard";
@@ -13,7 +13,6 @@ import { ShareButtons } from "../components/ShareButtons";
 interface LiverDetailPageProps {
   snapshot: GraphSnapshot;
   slug: string;
-  lang?: Lang;
   oshiIds: string[];
   onToggleOshi: (id: string) => void;
   onNavigate: (path: string) => void;

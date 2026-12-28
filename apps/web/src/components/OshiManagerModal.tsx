@@ -12,7 +12,6 @@ import {
   X,
 } from "lucide-react";
 import type { Liver } from "@nijina/schema";
-import type { Lang } from "../lib/api";
 import { buildOshiShareUrl, exportOshiJson, parseOshiJson } from "../lib/oshi";
 import { LiverAvatar } from "./LiverAvatar";
 import { ShareButtons } from "./ShareButtons";
@@ -25,7 +24,6 @@ interface OshiManagerModalProps {
   oshiIds: string[];
   onUpdateOshiIds: (ids: string[]) => void;
   onNavigate: (path: string) => void;
-  lang?: Lang;
 }
 
 export function OshiManagerModal({

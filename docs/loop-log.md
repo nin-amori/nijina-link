@@ -444,6 +444,17 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新着 D1 配信タイトルの点検）
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health`・孤立ノード（`so-nagi`, `hyona-elatiora`）のデータ拡充検討
 
+### Loop 54（2026-12-28）— 日次自律ループ: 残り一覧・メイン7ページおよび `App.tsx` / `api.ts` の `lang` 整理完了
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,084` 件・公開配信 `3,068` 件 / `8,441` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、本番 `/api/snapshot`（`3,068` 件・`version: v0.1.0-20261228`）・`/feed.xml`（HTTP 200）・`/sitemap.xml`（HTTP 200）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,516 / 3,068` 件（49.4%）を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 12 run（Loop B `52259815282`・Loop C `52226229220` 等）すべて Green。Loop 53 残件の残り 7 ページおよび `App.tsx` / `api.ts` / 全コンポーネントの未使用 `lang`・`displayName` 整理を実施
+- **コード簡素化（`apps/web/src/` 一覧・メイン 7 ページ + `App.tsx` / `api.ts` + 既存 props 整理）**:
+  - `EventsPage.tsx`・`UnitsPage.tsx`・`LiversPage.tsx`・`SchedulePage.tsx`・`GraphPage.tsx`・`HomePage.tsx`・`StatsPage.tsx` の未使用 `lang === "ja"` 三項分岐および `displayName(..., lang)` 呼び出しを日本語表記へ直接一本化
+  - `apps/web/src/App.tsx`（`const lang: Lang = "ja"` と全 `lang={lang}` 受け渡し）、`apps/web/src/lib/api.ts`（未使用の `Lang` 型と `displayName`）、および全コンポーネント（9ファイル）・詳細/法務ページ（7ファイル）の不要な `lang?: Lang` props を撤去し、`apps/web/src/` 内の `lang` / `Lang` / `displayName` 残存 `0` 件を達成
+- **検証**: `apps/web/src/` の `lang`/`Lang`/`displayName` grep `0` 件、`pnpm run typecheck` PASS、`vitest` **7/7 files 87/87 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新着 D1 配信タイトルの点検）
+  - 孤立ノード（`so-nagi`, `hyona-elatiora`）の同期/ユニット・関係性データ拡充検討
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

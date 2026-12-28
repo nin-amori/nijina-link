@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import { Rss } from "lucide-react";
 import type { GraphSnapshot } from "@nijina/schema";
-import type { Lang } from "../lib/api";
 import { BrandIcon } from "./BrandLogo";
 
 interface FooterProps {
   snapshot: GraphSnapshot;
   onNavigate: (path: string) => void;
-  lang?: Lang;
 }
 
 interface LiveTelemetry {

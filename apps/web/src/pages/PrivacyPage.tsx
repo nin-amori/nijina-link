@@ -1,8 +1,6 @@
 import { ArrowLeft, ExternalLink, FileText, ShieldCheck } from "lucide-react";
-import type { Lang } from "../lib/api";
 
 interface PrivacyPageProps {
-  lang?: Lang;
   onNavigate: (path: string) => void;
 }
 

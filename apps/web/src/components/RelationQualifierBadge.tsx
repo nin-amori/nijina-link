@@ -1,11 +1,9 @@
 import { ArrowLeftRight, ArrowRight, ExternalLink, Sparkles } from "lucide-react";
 import type { Liver, RelationQualifier } from "@nijina/schema";
 import { RELATION_QUALIFIER_META, RELATION_SCALE_META } from "@nijina/graph-engine";
-import type { Lang } from "../lib/api";
 
 interface RelationQualifierBadgeProps {
   qualifier: RelationQualifier;
-  lang?: Lang;
   compact?: boolean;
 }
 
@@ -47,7 +45,6 @@ export function RelationQualifierBadge({
 interface RelationQualifierCardProps {
   qualifier: RelationQualifier;
   liverMap: Map<string, Liver>;
-  lang?: Lang;
   onNavigate?: (path: string) => void;
 }
 

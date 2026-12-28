@@ -15,7 +15,6 @@ import type { GraphSnapshot, Liver } from "@nijina/schema";
 import {
   formatDateTimeJst,
   navigateToScheduleGame,
-  type Lang,
 } from "../lib/api";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { BranchBadge } from "../components/BranchBadge";
@@ -25,7 +24,6 @@ import { ShareButtons } from "../components/ShareButtons";
 interface StreamDetailPageProps {
   snapshot: GraphSnapshot;
   streamId: string;
-  lang?: Lang;
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
 }

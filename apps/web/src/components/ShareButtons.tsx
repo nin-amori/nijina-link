@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { Check, Copy, Share2 } from "lucide-react";
-import type { Lang } from "../lib/api";
 
 interface ShareButtonsProps {
   url: string;
   text: string;
-  lang?: Lang;
   compact?: boolean;
 }
 

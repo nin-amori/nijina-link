@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Heart } from "lucide-react";
 import type { GraphSnapshot } from "@nijina/schema";
 import { buildPageSeoMeta } from "@nijina/graph-engine/seo";
-import { fetchSnapshot, type Lang } from "./lib/api";
+import { fetchSnapshot } from "./lib/api";
 import { loadOshiIds, parseOshiIdsFromSearch, saveOshiIds } from "./lib/oshi";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
@@ -52,7 +52,6 @@ export function App() {
   const [snapshot, setSnapshot] = useState<GraphSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [path, setPath] = useState<string>(() => window.location.pathname || "/");
-  const lang: Lang = "ja";
   const [oshiIds, setOshiIds] = useState<string[]>(() => loadOshiIds());
   const [oshiModalOpen, setOshiModalOpen] = useState(false);
   const [sharedOshiIds, setSharedOshiIds] = useState<string[] | null>(null);
@@ -191,7 +190,6 @@ export function App() {
       return (
         <GraphPage
           snapshot={snapshot}
-          lang={lang}
           onNavigate={navigate}
           onOpenSubmit={openSubmit}
         />
@@ -201,14 +199,13 @@ export function App() {
       return (
         <SchedulePage
           snapshot={snapshot}
-          lang={lang}
           oshiIds={oshiIds}
           onNavigate={navigate}
         />
       );
     }
     if (path === "/units") {
-      return <UnitsPage snapshot={snapshot} lang={lang} onNavigate={navigate} />;
+      return <UnitsPage snapshot={snapshot} onNavigate={navigate} />;
     }
     const unitMatch = path.match(/^\/units\/([^/]+)$/);
     if (unitMatch) {
@@ -216,14 +213,13 @@ export function App() {
         <UnitDetailPage
           snapshot={snapshot}
           slug={decodeURIComponent(unitMatch[1])}
-          lang={lang}
           onNavigate={navigate}
           onOpenSubmit={openSubmit}
         />
       );
     }
     if (path === "/events") {
-      return <EventsPage snapshot={snapshot} lang={lang} onNavigate={navigate} />;
+      return <EventsPage snapshot={snapshot} onNavigate={navigate} />;
     }
     const eventMatch = path.match(/^\/events\/([^/]+)$/);
     if (eventMatch) {
@@ -231,7 +227,6 @@ export function App() {
         <EventDetailPage
           snapshot={snapshot}
           slug={decodeURIComponent(eventMatch[1])}
-          lang={lang}
           onNavigate={navigate}
           onOpenSubmit={openSubmit}
         />
@@ -243,26 +238,24 @@ export function App() {
         <StreamDetailPage
           snapshot={snapshot}
           streamId={decodeURIComponent(streamMatch[1])}
-          lang={lang}
           onNavigate={navigate}
           onOpenSubmit={openSubmit}
         />
       );
     }
     if (path === "/stats") {
-      return <StatsPage snapshot={snapshot} lang={lang} onNavigate={navigate} />;
+      return <StatsPage snapshot={snapshot} onNavigate={navigate} />;
     }
     if (path === "/terms") {
-      return <TermsPage lang={lang} onNavigate={navigate} />;
+      return <TermsPage onNavigate={navigate} />;
     }
     if (path === "/privacy") {
-      return <PrivacyPage lang={lang} onNavigate={navigate} />;
+      return <PrivacyPage onNavigate={navigate} />;
     }
     if (path === "/livers") {
       return (
         <LiversPage
           snapshot={snapshot}
-          lang={lang}
           oshiIds={oshiIds}
           onToggleOshi={toggleOshi}
           onNavigate={navigate}
@@ -275,7 +268,6 @@ export function App() {
         <LiverDetailPage
           snapshot={snapshot}
           slug={decodeURIComponent(liverMatch[1])}
-          lang={lang}
           oshiIds={oshiIds}
           onToggleOshi={toggleOshi}
           onNavigate={navigate}
@@ -290,7 +282,6 @@ export function App() {
           snapshot={snapshot}
           slugA={decodeURIComponent(pairMatch[1])}
           slugB={decodeURIComponent(pairMatch[2])}
-          lang={lang}
           onNavigate={navigate}
           onOpenSubmit={openSubmit}
         />
@@ -299,7 +290,6 @@ export function App() {
     return (
       <HomePage
         snapshot={snapshot}
-        lang={lang}
         oshiIds={oshiIds}
         onNavigate={navigate}
         onOpenSubmit={openSubmit}
@@ -312,7 +302,6 @@ export function App() {
       <Header
         currentPath={path}
         onNavigate={navigate}
-        lang={lang}
         oshiCount={oshiIds.length}
         onOpenOshi={() => setOshiModalOpen(true)}
         onOpenSubmit={() => openSubmit()}
@@ -383,7 +372,7 @@ export function App() {
         </Suspense>
       </main>
 
-      <Footer snapshot={snapshot} onNavigate={navigate} lang={lang} />
+      <Footer snapshot={snapshot} onNavigate={navigate} />
 
       {oshiModalOpen && (
         <Suspense fallback={null}>
@@ -394,7 +383,6 @@ export function App() {
             oshiIds={oshiIds}
             onUpdateOshiIds={setAndSaveOshiIds}
             onNavigate={navigate}
-            lang={lang}
           />
         </Suspense>
       )}
@@ -406,7 +394,6 @@ export function App() {
             onClose={() => setSubmitModalOpen(false)}
             livers={snapshot.livers}
             defaultTargetLiverIds={submitTargetIds}
-            lang={lang}
             onNavigate={navigate}
             initialTab={submitInitialTab}
           />

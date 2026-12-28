@@ -19,7 +19,6 @@ import {
   fetchMySubmissions,
   formatDateTimeJst,
   submitKnowledgeTip,
-  type Lang,
   type SubmissionDuplicateResponse,
   type SubmissionHistoryItem,
   type SubmissionResearchStatus,
@@ -31,7 +30,6 @@ interface SubmissionModalProps {
   onClose: () => void;
   livers: Liver[];
   defaultTargetLiverIds?: string[];
-  lang?: Lang;
   onNavigate?: (path: string) => void;
   initialTab?: "submit" | "history";
 }

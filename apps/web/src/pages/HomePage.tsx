@@ -2,7 +2,7 @@ import { ArrowRight, Cake, Compass, Film, Flame, Heart, Network, Radio, Shuffle,
 import type { GraphEdge, GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { useState } from "react";
-import { displayName, navigateToScheduleGame, type Lang } from "../lib/api";
+import { navigateToScheduleGame } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { StreamCard } from "../components/StreamCard";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
@@ -11,7 +11,6 @@ import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
 
 interface HomePageProps {
   snapshot: GraphSnapshot;
-  lang: Lang;
   oshiIds: string[];
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
@@ -68,7 +67,7 @@ function getDaysUntilBirthday(referenceDate: string, birthday: string): number |
   return diffDays;
 }
 
-export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: HomePageProps) {
+export function HomePage({ snapshot, oshiIds, onNavigate, onOpenSubmit }: HomePageProps) {
   const [onlyOshiCircle, setOnlyOshiCircle] = useState(false);
   const liverMap = new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l]));
   const oshiCircle = getOshiCircle(snapshot.edges, oshiIds);
@@ -175,7 +174,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
     .sort(
       (a, b) =>
         a.daysUntil - b.daysUntil ||
-        displayName(a.liver, lang).localeCompare(displayName(b.liver, lang), lang)
+        a.liver.nameJa.localeCompare(b.liver.nameJa, "ja")
     )
     .slice(0, 8);
 
@@ -190,32 +189,17 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
           <div className="min-w-0 space-y-5 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-sky-200 ring-1 ring-white/15">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              {lang === "ja"
-                ? "JP・EN・ex-ID・ex-KR・卒業ライバー横断ナレッジグラフ"
-                : "JP / EN / ex-ID / ex-KR / Graduated Knowledge Graph"}
+              JP・EN・ex-ID・ex-KR・卒業ライバー横断ナレッジグラフ
             </div>
             <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-              {lang === "ja" ? (
-                <>
-                  にじさんじの「今」と
-                  <span className="bg-gradient-to-r from-sky-300 via-pink-300 to-amber-200 bg-clip-text text-transparent">
-                    「つながり」
-                  </span>
-                  を、ひと目で。
-                </>
-              ) : (
-                <>
-                  Explore NIJISANJI&apos;s{" "}
-                  <span className="bg-gradient-to-r from-sky-300 via-pink-300 to-amber-200 bg-clip-text text-transparent">
-                    Now &amp; Links
-                  </span>
-                </>
-              )}
+              にじさんじの「今」と
+              <span className="bg-gradient-to-r from-sky-300 via-pink-300 to-amber-200 bg-clip-text text-transparent">
+                「つながり」
+              </span>
+              を、ひと目で。
             </h1>
             <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-              {lang === "ja"
-                ? "初コラボ誕生・お久しぶり再会・推し圏内スケジュール・A×Bペア年表・最短経路探索を、3つの自律ループと集合知トリアージで育て続ける非公式ファンハブ。"
-                : "Track live schedules, first-time collabs, reunions, pair timelines, and shortest paths across the entire community."}
+              初コラボ誕生・お久しぶり再会・推し圏内スケジュール・A×Bペア年表・最短経路探索を、3つの自律ループと集合知トリアージで育て続ける非公式ファンハブ。
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -224,23 +208,23 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                 className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-slate-900 shadow-sm transition hover:bg-sky-50"
               >
                 <Network className="h-4 w-4 text-indigo-600" />
-                {lang === "ja" ? "関係性グラフを開く" : "Open Graph Explorer"}
+                関係性グラフを開く
               </button>
               <button
                 onClick={() => onNavigate("/pairs/mito-tsukino/luca-kaneshiro")}
                 className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/20"
               >
-                {lang === "ja" ? "六次の隔たりを試す" : "Try Shortest Path"}
+                六次の隔たりを試す
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
               {[
-                { label: lang === "ja" ? "収録ライバー" : "Livers", value: snapshot.stats.totalLivers },
-                { label: lang === "ja" ? "関係性エッジ" : "Edges", value: snapshot.stats.totalEdges },
-                { label: lang === "ja" ? "公開配信" : "Streams", value: snapshot.stats.totalStreams },
-                { label: lang === "ja" ? "卒業記録" : "Graduated", value: snapshot.stats.graduatedLivers },
+                { label: "収録ライバー", value: snapshot.stats.totalLivers },
+                { label: "関係性エッジ", value: snapshot.stats.totalEdges },
+                { label: "公開配信", value: snapshot.stats.totalStreams },
+                { label: "卒業記録", value: snapshot.stats.graduatedLivers },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -261,7 +245,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                 }}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-200 transition hover:text-white hover:underline"
               >
-                {lang === "ja" ? "統計・ランキングを見る →" : "View Stats & Rankings →"}
+                統計・ランキングを見る →
               </a>
             </div>
           </div>
@@ -270,7 +254,6 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             <KnowledgeGraphCanvas
               nodes={snapshot.nodes}
               edges={snapshot.edges}
-              lang={lang}
               darkTheme
               height={320}
               onSelectNode={(node) => {
@@ -281,9 +264,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
               }}
             />
             <p className="mt-2 text-right text-[11px] text-slate-400">
-              {lang === "ja"
-                ? "ノードクリックで詳細、線クリックでペア年表へ移動"
-                : "Click a node for profile or an edge for pair timeline"}
+              ノードクリックで詳細、線クリックでペア年表へ移動
             </p>
           </div>
         </div>
@@ -296,7 +277,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
           <div className="flex items-center gap-2">
             <Radio className="h-5 w-5 text-rose-500" />
             <h2 className="text-xl font-extrabold text-slate-900">
-              {lang === "ja" ? "LIVE・本日の注目スケジュール" : "LIVE & Upcoming Streams"}
+              LIVE・本日の注目スケジュール
             </h2>
           </div>
 
@@ -310,15 +291,13 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
               }`}
             >
               <Heart className={`h-3.5 w-3.5 ${onlyOshiCircle ? "fill-white" : "text-pink-500"}`} />
-              {lang === "ja"
-                ? `マイ推し圏内のみ (${oshiCircle.size}名)`
-                : `Oshi Circle (${oshiCircle.size})`}
+              {`マイ推し圏内のみ (${oshiCircle.size}名)`}
             </button>
             <button
               onClick={() => onNavigate("/schedule")}
               className="text-xs font-bold text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "すべて見る →" : "View all →"}
+              すべて見る →
             </button>
           </div>
         </div>
@@ -329,7 +308,6 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
               key={stream.id}
               stream={stream}
               liverMap={liverMap}
-              lang={lang}
               inOshiCircle={stream.participantIds.some((id) => oshiCircle.has(id))}
               onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
               onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
@@ -340,9 +318,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
         </div>
         {liveAndUpcoming.length === 0 && (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
-            {lang === "ja"
-              ? "現在のマイ推し圏内に該当する予定はありません。ライバー詳細画面からマイ推しを追加できます。"
-              : "No streams match your current oshi circle."}
+            現在のマイ推し圏内に該当する予定はありません。ライバー詳細画面からマイ推しを追加できます。
           </div>
         )}
       </section>
@@ -354,9 +330,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
           <div className="flex min-w-0 items-center gap-2">
             <Cake className="h-5 w-5 shrink-0 text-pink-500" />
             <h2 className="text-xl font-extrabold text-slate-900">
-              {lang === "ja"
-                ? "直近30日の誕生日カレンダー（現役ライバー）"
-                : "Upcoming Birthdays (Next 30 Days)"}
+              直近30日の誕生日カレンダー（現役ライバー）
             </h2>
           </div>
           <button
@@ -364,7 +338,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             onClick={() => onNavigate("/schedule")}
             className="shrink-0 text-xs font-bold text-indigo-600 hover:underline"
           >
-            {lang === "ja" ? "誕生日一覧を見る →" : "All birthdays →"}
+            誕生日一覧を見る →
           </button>
         </div>
 
@@ -384,7 +358,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                   }`}
                 >
                   <LiverAvatar
-                    name={displayName(liver, lang)}
+                    name={liver.nameJa}
                     avatarUrl={liver.avatarUrl}
                     colorHex={liver.colorHex}
                     oshiMark={liver.oshiMark}
@@ -394,7 +368,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex min-w-0 items-center gap-1.5">
                       <span className="truncate text-sm font-extrabold text-slate-900">
-                        {displayName(liver, lang)}
+                        {liver.nameJa}
                       </span>
                       <BranchBadge branch={liver.branch} size="xs" />
                     </div>
@@ -409,13 +383,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                             : "bg-indigo-50 text-indigo-700"
                         }`}
                       >
-                        {isToday
-                          ? lang === "ja"
-                            ? "🎂 今日が誕生日！"
-                            : "🎂 Birthday Today!"
-                          : lang === "ja"
-                            ? `あと ${daysUntil} 日`
-                            : `In ${daysUntil}d`}
+                        {isToday ? "🎂 今日が誕生日！" : `あと ${daysUntil} 日`}
                       </span>
                     </div>
                   </div>
@@ -425,9 +393,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-slate-200 bg-white px-4 py-6 text-center text-xs font-medium text-slate-500">
-            {lang === "ja"
-              ? "直近30日以内に誕生日を迎える現役ライバーの登録はありません。"
-              : "No active livers have birthdays in the next 30 days."}
+            直近30日以内に誕生日を迎える現役ライバーの登録はありません。
           </div>
         )}
       </section>
@@ -439,14 +405,14 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             <div className="flex items-center gap-2">
               <Compass className="h-5 w-5 text-indigo-500" />
               <h2 className="text-xl font-extrabold text-slate-900">
-                {lang === "ja" ? "マイ推しからのおすすめ発見" : "Discover From Your Oshi"}
+                マイ推しからのおすすめ発見
               </h2>
             </div>
             <button
               onClick={() => onNavigate("/graph")}
               className="text-xs font-bold text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "グラフで全体を見る →" : "Explore graph →"}
+              グラフで全体を見る →
             </button>
           </div>
 
@@ -459,7 +425,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-3">
                     <LiverAvatar
-                      name={displayName(liver, lang)}
+                      name={liver.nameJa}
                       avatarUrl={liver.avatarUrl}
                       colorHex={liver.colorHex}
                       oshiMark={liver.oshiMark}
@@ -469,14 +435,12 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <span className="truncate text-sm font-extrabold text-slate-900">
-                          {displayName(liver, lang)}
+                          {liver.nameJa}
                         </span>
                         <BranchBadge branch={liver.branch} size="xs" />
                       </div>
                       <p className="truncate text-[11px] font-medium text-pink-600">
-                        {lang === "ja"
-                          ? `${displayName(viaOshi, lang)} とつながり`
-                          : `Connected via ${displayName(viaOshi, lang)}`}
+                        {`${viaOshi.nameJa} とつながり`}
                       </p>
                     </div>
                   </div>
@@ -484,7 +448,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                   {(edge.qualifiers ?? []).length > 0 && (
                     <div className="flex flex-wrap gap-1">
                       {edge.qualifiers.slice(0, 2).map((q) => (
-                        <RelationQualifierBadge key={q.id} qualifier={q} lang={lang} compact />
+                        <RelationQualifierBadge key={q.id} qualifier={q} compact />
                       ))}
                     </div>
                   )}
@@ -495,13 +459,13 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                     onClick={() => onNavigate(`/livers/${liver.slug}`)}
                     className="flex-1 rounded-lg border border-slate-200 bg-slate-50 py-1.5 text-slate-700 transition hover:bg-slate-100"
                   >
-                    {lang === "ja" ? "プロフィール" : "Profile"}
+                    プロフィール
                   </button>
                   <button
                     onClick={() => onNavigate(`/pairs/${viaOshi.slug}/${liver.slug}`)}
                     className="flex-1 rounded-lg bg-indigo-50 py-1.5 text-indigo-700 transition hover:bg-indigo-100"
                   >
-                    {lang === "ja" ? "ペア年表 →" : "Pair →"}
+                    ペア年表 →
                   </button>
                 </div>
               </div>
@@ -517,14 +481,14 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             <div className="flex items-center gap-2">
               <Film className="h-5 w-5 text-sky-500" />
               <h2 className="text-xl font-extrabold text-slate-900">
-                {lang === "ja" ? "最新の公開配信・動画アーカイブ" : "Latest Public Archives"}
+                最新の公開配信・動画アーカイブ
               </h2>
             </div>
             <button
               onClick={() => onNavigate("/schedule")}
               className="text-xs font-bold text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "スケジュール・一覧へ →" : "View schedule →"}
+              スケジュール・一覧へ →
             </button>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -533,7 +497,6 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                 key={stream.id}
                 stream={stream}
                 liverMap={liverMap}
-                lang={lang}
                 inOshiCircle={stream.participantIds.some((id) => oshiCircle.has(id))}
                 onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
                 onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
@@ -551,7 +514,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
           <div className="flex min-w-0 items-center gap-2">
             <Shuffle className="h-5 w-5 shrink-0 text-indigo-500" />
             <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">
-              {lang === "ja" ? "おまかせ発見＆ゲーム別アーカイブ" : "Serendipity & Game Archives"}
+              おまかせ発見＆ゲーム別アーカイブ
             </h2>
           </div>
           <button
@@ -559,7 +522,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             onClick={() => onNavigate("/schedule")}
             className="shrink-0 text-xs font-bold text-indigo-600 hover:underline"
           >
-            {lang === "ja" ? "アーカイブ検索へ →" : "Search archives →"}
+            アーカイブ検索へ →
           </button>
         </div>
 
@@ -571,7 +534,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             className="inline-flex min-w-0 items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Shuffle className="h-3.5 w-3.5 shrink-0" />
-            <span>{lang === "ja" ? "ランダムにライバーを見る" : "Random Liver"}</span>
+            <span>ランダムにライバーを見る</span>
           </button>
           <button
             type="button"
@@ -580,7 +543,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             className="inline-flex min-w-0 items-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-4 py-2 text-xs font-bold text-pink-700 transition hover:bg-pink-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Shuffle className="h-3.5 w-3.5 shrink-0" />
-            <span>{lang === "ja" ? "ランダムに注目ペアを見る" : "Random Featured Pair"}</span>
+            <span>ランダムに注目ペアを見る</span>
           </button>
           <button
             type="button"
@@ -589,14 +552,14 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
             className="inline-flex min-w-0 items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-bold text-sky-700 transition hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Shuffle className="h-3.5 w-3.5 shrink-0" />
-            <span>{lang === "ja" ? "ランダムにユニットを見る" : "Random Unit"}</span>
+            <span>ランダムにユニットを見る</span>
           </button>
         </div>
 
         {popularGameTags.length > 0 && (
           <div className="flex min-w-0 flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3">
             <span className="mr-0.5 text-[11px] font-bold text-slate-500">
-              {lang === "ja" ? "人気ゲーム:" : "Popular games:"}
+              人気ゲーム:
             </span>
             {popularGameTags.map(([tag, count]) => (
               <button
@@ -618,7 +581,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
         <div className="flex items-center gap-2">
           <Flame className="h-5 w-5 text-amber-500" />
           <h2 className="text-xl font-extrabold text-slate-900">
-            {lang === "ja" ? "関係性インサイト・お知らせ" : "Relationship Insights"}
+            関係性インサイト・お知らせ
           </h2>
         </div>
 
@@ -644,15 +607,15 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                     onClick={() => onNavigate(`/pairs/${ins.liverIds[0]}/${ins.liverIds[1]}`)}
                     className="text-xs font-bold text-indigo-600 hover:underline"
                   >
-                    {lang === "ja" ? "年表を見る →" : "Timeline →"}
+                    年表を見る →
                   </button>
                 )}
               </div>
               <h3 className="mt-2.5 text-base font-extrabold text-slate-900">
-                {lang === "ja" ? ins.titleJa : ins.titleEn}
+                {ins.titleJa}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                {lang === "ja" ? ins.bodyJa : ins.bodyEn}
+                {ins.bodyJa}
               </p>
             </div>
           ))}
@@ -671,10 +634,10 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                 {ins.badge}
               </span>
               <h3 className="mt-2 text-sm font-bold text-slate-900">
-                {lang === "ja" ? ins.titleJa : ins.titleEn}
+                {ins.titleJa}
               </h3>
               <p className="mt-1 text-xs text-slate-600">
-                {lang === "ja" ? ins.bodyJa : ins.bodyEn}
+                {ins.bodyJa}
               </p>
             </div>
           ))}
@@ -685,7 +648,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
       <section className="rounded-3xl border border-slate-200 bg-white p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-extrabold text-slate-900">
-            {lang === "ja" ? "収録ライバー（JP / EN / ex-ID / ex-KR / 卒業アーカイブ）" : "Featured Livers"}
+            収録ライバー（JP / EN / ex-ID / ex-KR / 卒業アーカイブ）
           </h2>
           <div className="flex flex-wrap items-center gap-3">
             <a
@@ -696,13 +659,13 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
               }}
               className="text-xs font-bold text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "全ライバー一覧・詳細フィルタ →" : "All Livers & Filters →"}
+              全ライバー一覧・詳細フィルタ →
             </a>
             <button
               onClick={() => onOpenSubmit()}
               className="text-xs font-bold text-slate-600 hover:text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "＋ 他の関係性・情報を提供する" : "+ Suggest a link"}
+              ＋ 他の関係性・情報を提供する
             </button>
           </div>
         </div>
@@ -714,14 +677,14 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
               className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 py-1 pl-1 pr-3 text-xs font-semibold text-slate-800 transition hover:border-indigo-300 hover:bg-indigo-50"
             >
               <LiverAvatar
-                name={displayName(liver, lang)}
+                name={liver.nameJa}
                 avatarUrl={liver.avatarUrl}
                 colorHex={liver.colorHex}
                 oshiMark={liver.oshiMark}
                 size="sm"
                 graduated={liver.status === "graduated"}
               />
-              <span>{displayName(liver, lang)}</span>
+              <span>{liver.nameJa}</span>
               {liver.branch !== "JP" && <BranchBadge branch={liver.branch} size="xs" />}
               {liver.status === "graduated" && (
                 <span className="rounded bg-slate-200 px-1 text-[9px] font-bold text-slate-600">
