@@ -455,6 +455,18 @@
   - 孤立ノード（`so-nagi`, `hyona-elatiora`）の同期/ユニット・関係性データ拡充検討
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
 
+### Loop 55（2026-12-28）— 日次自律ループ: `inferStreamType` 競馬/記念日誤分類修正＆`inferGameTag` ルール拡充（118 → 138ルール）
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,118` 件・公開配信 `3,089` 件 / `8,443` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、本番 `/api/snapshot`（`3,089` 件・`version: v0.1.0-20261228`）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,521 / 3,089` 件（49.2%）・孤立ノード `2` 件（`so-nagi`, `hyona-elatiora`）を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 15 run すべて Green。一方、本番配信の種別・タグ分析にて、競馬同時視聴（`有馬記念` 5件 ※うち `コラボ` 指定枠含む、`朝日杯FS` 1件）および `記念日`（1件）が `anniversary` / `event` に誤分類され、新着 D1 配信に未タグゲームタイトルが蓄積していることを確認
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `inferStreamType` の `記念` を `(?<!有馬)記念(?!日|館|撮影)`、`杯` を `(?<![一乾っ])(?<!朝日)杯` へ厳密化し、`15万人記念` / `生誕記念` / `にじさんじ麻雀杯` 等を維持したまま `有馬記念`・`記念日`・`朝日杯FS` の誤分類（計 7 件）を解消
+  - `GAME_TAG_RULES` に実測確認済みの **20 ルール**（`LOST JUDGMENT`, `レイトン教授と蒸気の新世界`, `Woodo`, `DinoBones`, `アズールプロミリア`, `NTE` ※大文字完全一致境界, `空の軌跡`, `ドキドキ文芸部`, `風燕伝：Where Winds Meet`, `Fears to Fathom`, `Plants vs. Zombies`, `The Cabin Factory`, `The Classrooms`, `地獄銭湯`, `Jump King`, `Wish Impossible`, `アビスの宝石職人`, `The Midnight Walk`, `Endacopia`, `Stardew Valley`）を追加（118 → **138 ルール**、本番 `3,089` 件照合で `+34` 件の追加タグ付与を確認）
+  - `extractor.test.ts` に新規 20 ルール＋誤検出防止（`enchanter commentary`）＋競馬/記念日回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 88/88 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 孤立ノード（`so-nagi`, `hyona-elatiora`）の同期/ユニット・関係性データ拡充検討（`hyona-elatiora` の YouTube RSS HTTP 200 確認済み）
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新着 D1 配信タイトルの点検）
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

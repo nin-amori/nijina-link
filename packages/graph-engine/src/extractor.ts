@@ -247,8 +247,8 @@ export function inferStreamType(
   ) {
     return "music";
   }
-  if (/誕生日|birthday|周年|anniversary|記念|\b3d\b/i.test(title)) return "anniversary";
-  if (/大会|甲子園|gta|(?<![一乾っ])杯|\bfest(?:ival)?\b|祭り/i.test(title)) return "event";
+  if (/誕生日|birthday|周年|anniversary|(?<!有馬)記念(?!日|館|撮影)|\b3d\b/i.test(title)) return "anniversary";
+  if (/大会|甲子園|gta|(?<![一乾っ])(?<!朝日)杯|\bfest(?:ival)?\b|祭り/i.test(title)) return "event";
   if (participantCount >= 2) return "collab";
   if (
     fallback === "music" ||
@@ -383,6 +383,26 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/たまごっち|tamagotchi/i, "たまごっち"],
   [/armored\s*core|アーマード・?コア/i, "Armored Core"],
   [/leaf\s*it\s*alone/i, "Leaf it Alone"],
+  [/lost\s*judgment|ロストジャッジメント/i, "LOST JUDGMENT"],
+  [/レイトン教授/i, "レイトン教授と蒸気の新世界"],
+  [/\bwoodo\b/i, "Woodo"],
+  [/dinobones/i, "DinoBones"],
+  [/アズールプロミリア|azur\s*promilia/i, "アズールプロミリア"],
+  [/(?<![A-Za-z0-9])NTE(?![A-Za-z0-9])|ネバエバ|neverness\s*to\s*everness/, "NTE"],
+  [/空の軌跡/i, "空の軌跡"],
+  [/ドキドキ文芸部|doki\s*doki\s*literature/i, "ドキドキ文芸部"],
+  [/風燕伝|where\s*winds\s*meet/i, "風燕伝：Where Winds Meet"],
+  [/fears\s*to\s*fathom/i, "Fears to Fathom"],
+  [/plants\s*vs\.?\s*zombies|(?<![A-Za-z0-9])pvz(?![A-Za-z0-9])/i, "Plants vs. Zombies"],
+  [/cabin\s*factory/i, "The Cabin Factory"],
+  [/the\s*classrooms/i, "The Classrooms"],
+  [/地獄銭湯/i, "地獄銭湯"],
+  [/jump\s*king/i, "Jump King"],
+  [/wish\s*impossible/i, "Wish Impossible"],
+  [/アビスの宝石職人/i, "アビスの宝石職人"],
+  [/the\s*midnight\s*walk/i, "The Midnight Walk"],
+  [/endacopia/i, "Endacopia"],
+  [/stardew\s*valley|スタバレ/i, "Stardew Valley"],
 ];
 
 export function inferGameTag(text: string, existing?: string | null): string | undefined {

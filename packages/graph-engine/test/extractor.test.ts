@@ -277,6 +277,31 @@ describe("inferGameTag", () => {
     expect(inferGameTag("【Leaf it Alone】落ち葉拾い")).toBe("Leaf it Alone");
   });
 
+  it("matches Loop 55 expanded game titles and avoids NTE lowercase false positives", () => {
+    expect(inferGameTag("【 LOST JUDGMENT 】完全初見｜＃01")).toBe("LOST JUDGMENT");
+    expect(inferGameTag("【 レイトン教授と蒸気の新世界 】第3章")).toBe("レイトン教授と蒸気の新世界");
+    expect(inferGameTag("【Woodo】Maid Lulls You To Sleep #3")).toBe("Woodo");
+    expect(inferGameTag("【DinoBones: Tidy Up the Museum】")).toBe("DinoBones");
+    expect(inferGameTag("【#アズールプロミリア】初見プレイ")).toBe("アズールプロミリア");
+    expect(inferGameTag("【NTE: Neverness to Everness】ここがヘテロシティか～")).toBe("NTE");
+    expect(inferGameTag("完全初見のNTEを楽しむ #NTEネバエバ")).toBe("NTE");
+    expect(inferGameTag("enchanter commentary")).toBeUndefined();
+    expect(inferGameTag("【空の軌跡 the 1st】#13 完全初見")).toBe("空の軌跡");
+    expect(inferGameTag("恐怖の恋愛ゲーム『ドキドキ文芸部』")).toBe("ドキドキ文芸部");
+    expect(inferGameTag("【 風燕伝：Where Winds Meet 】大型アプデ")).toBe("風燕伝：Where Winds Meet");
+    expect(inferGameTag("【FEARS TO FATHOM | Scratch Creek (Part 1)】")).toBe("Fears to Fathom");
+    expect(inferGameTag("[PvZ] ゲームしながらざつだん")).toBe("Plants vs. Zombies");
+    expect(inferGameTag("【The Cabin Factory】屋敷の幽霊探索")).toBe("The Cabin Factory");
+    expect(inferGameTag("【The Classrooms】おばけ怖すぎる")).toBe("The Classrooms");
+    expect(inferGameTag("【RE: 地獄銭湯】お風呂の時間だ")).toBe("地獄銭湯");
+    expect(inferGameTag("Jump King┊クリスマス＆動画1000本投稿記念")).toBe("Jump King");
+    expect(inferGameTag("【Wish Impossible】クリスマスのゲーム")).toBe("Wish Impossible");
+    expect(inferGameTag("【 アビスの宝石職人 】#02")).toBe("アビスの宝石職人");
+    expect(inferGameTag("【 THE MIDNIGHT WALK #2 】")).toBe("The Midnight Walk");
+    expect(inferGameTag("THE END of ENDACOPIA (part 4)")).toBe("Endacopia");
+    expect(inferGameTag("【 Stardew Valley 】スローライフ")).toBe("Stardew Valley");
+  });
+
   it("matches ポケモン", () => {
     expect(inferGameTag("ポケモンSV 色違い厳選")).toBe("ポケモン");
     expect(inferGameTag("Pokémon Scarlet playthrough")).toBe("ポケモン");
@@ -330,12 +355,16 @@ describe("inferStreamType", () => {
     expect(inferStreamType("【にじ3D】新年雑談", 1)).toBe("anniversary");
     expect(inferStreamType("【ASMR┆3Dio】耳かき癒やし配信", 1)).toBe("live");
     expect(inferStreamType("【ASMR 黒3dio】甘やかし編", 1)).toBe("live");
+    expect(inferStreamType("【競馬同時視聴】2026年 有馬記念", 1)).toBe("live");
+    expect(inferStreamType("【有馬記念】競馬キッズコラボ", 3)).toBe("collab");
+    expect(inferStreamType("俺得記念日を考案する雑談", 1)).toBe("live");
   });
 
-  it("classifies event streams while avoiding drinking-toast false positives", () => {
+  it("classifies event streams while avoiding drinking-toast and horse-race false positives", () => {
     expect(inferStreamType("にじさんじ甲子園 本戦", 2)).toBe("event");
     expect(inferStreamType("カスタム大会", 1)).toBe("event");
     expect(inferStreamType("【#にじさんじ麻雀杯2026】予選", 1)).toBe("event");
+    expect(inferStreamType("【競馬同時視聴】2026年 朝日杯FS", 1)).toBe("live");
     expect(inferStreamType("月見で一杯花見で一杯", 1)).toBe("live");
     expect(inferStreamType("クリスマスの乾杯対決", 1)).toBe("live");
     expect(inferStreamType("一杯飲み終わるまでほろ酔いトーク #いっ杯晩酌", 2)).toBe("collab");
