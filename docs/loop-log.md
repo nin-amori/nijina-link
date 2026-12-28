@@ -492,6 +492,18 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への継続点検
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
 
+### Loop 58（2026-12-28）— 日次自律ループ: 疎結合ノード（`chitose-kudou`, `miyako-seto`）公認歌コラボ・関係性補完
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,151` 件・公開配信 `3,146` 件 / `8,511` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,647 / 3,146` 件・孤立ノード `0` 件を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。一方、全 240 ライバー中で `chitose-kudou`（久遠千歳）が唯一 `degree = 1`（`meiji-warabeda` のみ接続）の疎結合ノードとなっていた
+- **データ・テスト改善（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページおよび oEmbed / チャンネル RSS で実在・公開確認済みの公式コラボ歌動画 5 本（`5DfRzFrmHzQ`「絶望レストラン」月ノ美兎・久遠千歳・雨森小夜・樋口楓、`sMmMbYo8p1s`「ヤンキーボーイ・ヤンキーガール -《楓刀京明千葛》Cover」、`T71vkqZeniU`「ホワイトリリー covered by 雨森小夜 × 久遠千歳」、`yvUvamhYPHw`「ニルギリ / 久遠千歳 Cover」※動画・コーラス: 雨森小夜、`mXWunKlQpP4`「めろチョコ」愛園愛美・瀬戸美夜子）を `data/streams/curated-streams.yaml`（`addedVia: master`, `isMembersOnly: false`）へ追加
+  - `data/relations/qualifiers.yaml` に「雨森久遠（`combo_nickname`）」および上記歌コラボの `sourceUrl` 付き `music_partner` 関係性修飾 9 件（`208 → 217` 件）を追加
+  - `packages/graph-engine/test/graph.test.ts` に `chitose-kudou`（`degree >= 8`）・`miyako-seto`（`degree >= 3`）の連結検証を追加（ローカルビルド: `1,229 → 1,234` 配信 / `8,434 → 8,445` エッジ）
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 90/90 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - その他 `degree = 2` の疎結合ノード（`tsumugu-kataribe`, `shin-yuya`, `song-mia`, `kunai-nakasato`, `victoria-brightshield` 等）の実在コラボ補完検討
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への継続点検
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

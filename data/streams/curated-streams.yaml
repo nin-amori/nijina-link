@@ -53,3 +53,74 @@
   streamType: music
   isMembersOnly: false
   addedVia: master
+- id: cur-5DfRzFrmHzQ
+  youtubeVideoId: 5DfRzFrmHzQ
+  title: 【歌ってみた】絶望レストラン【covered by 月ノ美兎・久遠千歳・雨森小夜・樋口楓】
+  description: 歌唱：月ノ美兎・久遠千歳・雨森小夜・樋口楓（樋口楓チャンネル公開）
+  hostLiverId: kaede-higuchi
+  participantIds:
+    - kaede-higuchi
+    - mito-tsukino
+    - chitose-kudou
+    - sayo-amemori
+  publishedAt: 2019-07-12T10:58:11.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-sMmMbYo8p1s
+  youtubeVideoId: sMmMbYo8p1s
+  title: ヤンキーボーイ・ヤンキーガール -《楓刀京明千葛》Cover
+  description: 歌唱：樋口楓・剣持刀也・轟京子・三枝明那・葛葉・久遠千歳 / 動画：雨森小夜（にじさんじ公式チャンネル公開）
+  hostLiverId: kaede-higuchi
+  participantIds:
+    - kaede-higuchi
+    - kenmochi-toya
+    - kyoko-todoroki
+    - akina-saegusa
+    - chitose-kudou
+    - kuzuha
+  publishedAt: 2019-07-27T10:58:15.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-T71vkqZeniU
+  youtubeVideoId: T71vkqZeniU
+  title: ホワイトリリー covered by 雨森小夜 × 久遠千歳
+  description: 歌唱：久遠千歳・雨森小夜 / 動画：雨森小夜（雨森小夜チャンネル公開）
+  hostLiverId: sayo-amemori
+  participantIds:
+    - sayo-amemori
+    - chitose-kudou
+  publishedAt: 2019-08-30T12:00:10.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-yvUvamhYPHw
+  youtubeVideoId: yvUvamhYPHw
+  title: ニルギリ / 久遠千歳  Cover
+  description: 歌唱：久遠千歳 / 動画・コーラス：雨森小夜 / Special thanks：宇志海いちご（久遠千歳チャンネル公開）
+  hostLiverId: chitose-kudou
+  participantIds:
+    - chitose-kudou
+    - sayo-amemori
+  publishedAt: 2019-08-31T09:00:12.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-mXWunKlQpP4
+  youtubeVideoId: mXWunKlQpP4
+  title: 【 歌ってみた 】めろチョコ / REIRIE Covered by 愛園愛美 / 瀬戸美夜子 【 にじさんじ 】
+  description: 歌唱：愛園愛美・瀬戸美夜子（瀬戸美夜子チャンネル公開）
+  hostLiverId: miyako-seto
+  participantIds:
+    - miyako-seto
+    - manami-aizono
+  publishedAt: 2025-02-14T09:59:06.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master

@@ -2604,3 +2604,122 @@
   sourceUrl: https://www.youtube.com/watch?v=U6eCeAzogso
   autoDerived: false
   addedVia: master
+
+# === Loop 58 curated qualifiers (enriching sparse nodes: chitose-kudou, miyako-seto) ===
+- id: rel-combo-amemorikudou-sayo-chitose
+  fromLiverId: sayo-amemori
+  toLiverId: chitose-kudou
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: 雨森久遠"
+  labelEn: "Combo: Amemori-Kudou"
+  detailJa: 「ホワイトリリー」デュエットカバーや「ニルギリ」コーラス・動画制作などで親しまれる雨森小夜と久遠千歳のコンビ。
+  detailEn: Beloved duo of Sayo Amemori and Chitose Kudou known for their White Lily duet cover and collaborative music videos.
+  sourceUrl: https://www.youtube.com/watch?v=T71vkqZeniU
+  autoDerived: false
+  addedVia: master
+- id: rel-music-whitelily-sayo-chitose
+  fromLiverId: sayo-amemori
+  toLiverId: chitose-kudou
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "歌ってみた: ホワイトリリー"
+  labelEn: "Cover: White Lily"
+  detailJa: 2019年8月公開の「ホワイトリリー」デュエットカバー動画で雨森小夜と久遠千歳が共演。
+  detailEn: Duet cover of White Lily by Sayo Amemori and Chitose Kudou published in August 2019.
+  sourceUrl: https://www.youtube.com/watch?v=T71vkqZeniU
+  autoDerived: false
+  addedVia: master
+- id: rel-music-zetsubou-mito-chitose
+  fromLiverId: mito-tsukino
+  toLiverId: chitose-kudou
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 絶望レストラン"
+  labelEn: "Cover: Zetsubou Restaurant"
+  detailJa: 月ノ美兎・久遠千歳・雨森小夜・樋口楓による「絶望レストラン」歌ってみた動画で共演。
+  detailEn: Sang together in the 4-member Zetsubou Restaurant cover with Sayo Amemori and Kaede Higuchi.
+  sourceUrl: https://www.youtube.com/watch?v=5DfRzFrmHzQ
+  autoDerived: false
+  addedVia: master
+- id: rel-music-zetsubou-kaede-chitose
+  fromLiverId: kaede-higuchi
+  toLiverId: chitose-kudou
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 絶望レストラン"
+  labelEn: "Cover: Zetsubou Restaurant"
+  detailJa: 月ノ美兎・久遠千歳・雨森小夜・樋口楓による「絶望レストラン」および「ヤンキーボーイ・ヤンキーガール」歌ってみた動画で共演。
+  detailEn: Collaborated in the Zetsubou Restaurant and Yankee Boy, Yankee Girl vocal covers.
+  sourceUrl: https://www.youtube.com/watch?v=5DfRzFrmHzQ
+  autoDerived: false
+  addedVia: master
+- id: rel-music-yankee-kenmochi-chitose
+  fromLiverId: kenmochi-toya
+  toLiverId: chitose-kudou
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 楓刀京明千葛"
+  labelEn: "Cover: Kaede/Toya/Kyoko/Akina/Chitose/Kuzuha"
+  detailJa: にじさんじ公式チャンネル公開の6名コラボ歌唱「ヤンキーボーイ・ヤンキーガール -《楓刀京明千葛》Cover」で共演。
+  detailEn: Performed together in the 6-member Yankee Boy, Yankee Girl cover on the official NIJISANJI channel.
+  sourceUrl: https://www.youtube.com/watch?v=sMmMbYo8p1s
+  autoDerived: false
+  addedVia: master
+- id: rel-music-yankee-kyoko-chitose
+  fromLiverId: kyoko-todoroki
+  toLiverId: chitose-kudou
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 楓刀京明千葛"
+  labelEn: "Cover: Kaede/Toya/Kyoko/Akina/Chitose/Kuzuha"
+  detailJa: にじさんじ公式チャンネル公開の6名コラボ歌唱「ヤンキーボーイ・ヤンキーガール -《楓刀京明千葛》Cover」で共演。
+  detailEn: Performed together in the 6-member Yankee Boy, Yankee Girl cover on the official NIJISANJI channel.
+  sourceUrl: https://www.youtube.com/watch?v=sMmMbYo8p1s
+  autoDerived: false
+  addedVia: master
+- id: rel-music-yankee-akina-chitose
+  fromLiverId: akina-saegusa
+  toLiverId: chitose-kudou
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 楓刀京明千葛"
+  labelEn: "Cover: Kaede/Toya/Kyoko/Akina/Chitose/Kuzuha"
+  detailJa: にじさんじ公式チャンネル公開の6名コラボ歌唱「ヤンキーボーイ・ヤンキーガール -《楓刀京明千葛》Cover」で共演。
+  detailEn: Performed together in the 6-member Yankee Boy, Yankee Girl cover on the official NIJISANJI channel.
+  sourceUrl: https://www.youtube.com/watch?v=sMmMbYo8p1s
+  autoDerived: false
+  addedVia: master
+- id: rel-music-yankee-kuzuha-chitose
+  fromLiverId: kuzuha
+  toLiverId: chitose-kudou
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 楓刀京明千葛"
+  labelEn: "Cover: Kaede/Toya/Kyoko/Akina/Chitose/Kuzuha"
+  detailJa: にじさんじ公式チャンネル公開の6名コラボ歌唱「ヤンキーボーイ・ヤンキーガール -《楓刀京明千葛》Cover」で共演。
+  detailEn: Performed together in the 6-member Yankee Boy, Yankee Girl cover on the official NIJISANJI channel.
+  sourceUrl: https://www.youtube.com/watch?v=sMmMbYo8p1s
+  autoDerived: false
+  addedVia: master
+- id: rel-music-merochoco-miyako-manami
+  fromLiverId: miyako-seto
+  toLiverId: manami-aizono
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "歌ってみた: めろチョコ"
+  labelEn: "Cover: Melo Choco"
+  detailJa: 2025年2月公開の「めろチョコ / REIRIE」歌ってみた動画で瀬戸美夜子と愛園愛美がデュエット共演。
+  detailEn: Duet cover of Melo Choco by Miyako Seto and Manami Aizono published in February 2025.
+  sourceUrl: https://www.youtube.com/watch?v=mXWunKlQpP4
+  autoDerived: false
+  addedVia: master

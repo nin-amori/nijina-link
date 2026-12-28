@@ -396,7 +396,11 @@ describe("knowledge graph builder & insights", () => {
 
     const nagiNode = snapshot.nodes.find((n) => n.id === "so-nagi");
     const hyonaNode = snapshot.nodes.find((n) => n.id === "hyona-elatiora");
+    const chitoseNode = snapshot.nodes.find((n) => n.id === "chitose-kudou");
+    const miyakoNode = snapshot.nodes.find((n) => n.id === "miyako-seto");
     expect(nagiNode?.degree).toBeGreaterThanOrEqual(4);
     expect(hyonaNode?.degree).toBeGreaterThanOrEqual(12);
+    expect(chitoseNode?.degree).toBeGreaterThanOrEqual(8);
+    expect(miyakoNode?.degree).toBeGreaterThanOrEqual(3);
   });
 });
