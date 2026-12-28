@@ -113,5 +113,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["belmond-banderas"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-organizer-borrowed-names-nefted-and-generic-ceo",
+    "title": "【#にじ24ラジオ】朝活と社長のおごり雑談",
+    "description": "▼主催の左京▼ @ItsukiSakyo\nEdit / Character Motion：Hibari（NEFTED）様\nリゼ・ヘルエスタ様、加賀美ハヤト様からいただいた電子ピアノを使用させていただいております\n※許可を得たライバーのみお名前をお借りしています。 退社リスト ・静凛 ・ニュイ・ソシエール ・ game→https://store.steampowered.com/",
+    "hostLiverId": "kaisei",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["kaisei"],
+    "expectedExcluded": false
   }
 ]

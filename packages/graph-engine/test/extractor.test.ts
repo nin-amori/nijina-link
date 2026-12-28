@@ -172,6 +172,104 @@ describe("collaborator extraction golden set", () => {
     expect(krisisRealCollab.participantIds.sort()).toEqual(["vezalius-bandage", "yu-q-wilson"]);
   });
 
+  it("guards generic 社長 alias while matching 加賀美社長, and strips relay organizer, borrowed-name, NEFTED staff, and piano gift credits", () => {
+    const genericCeo = extractCollaborators(
+      {
+        title: "【 社長のおごり 】えにからに存在する謎の福利厚生！？ 【 にじさんじ / 水面まどか / 白砂あやね】",
+        description: "",
+        hostLiverId: "madoka-minamo",
+      },
+      dataset.livers
+    );
+    expect(genericCeo.participantIds.sort()).toEqual(["ayane-shirasa", "madoka-minamo"]);
+
+    const kagamiCeo = extractCollaborators(
+      {
+        title: "加賀美社長と🎶変身【星川サラ/にじさんじ】#shorts",
+        description: "",
+        hostLiverId: "sara-hoshikawa",
+      },
+      dataset.livers
+    );
+    expect(kagamiCeo.participantIds.sort()).toEqual(["hayato-kagami", "sara-hoshikawa"]);
+
+    const relayOrganizerSlots = [
+      {
+        title: "【 #にじ24ラジオ 】ののとみかのらじお",
+        description: "リレーだ！主催 @ItsukiSakyo\nのの @TogawaNonoha",
+        hostLiverId: "mikaru-kadou",
+        expected: ["mikaru-kadou", "nonoha-togawa"],
+      },
+      {
+        title: "【#にじ24ラジオ】朝が似合わない漢の朝活ラジオ",
+        description: "▼主催の左京▼ @ItsukiSakyo",
+        hostLiverId: "kaisei",
+        expected: ["kaisei"],
+      },
+      {
+        title: "【#やまなつ晩酌RADIO #にじ24ラジオ】",
+        description: "なんと今回は五木さんの企画にお呼ばれしました！ ありがとうございます！ @ItsukiSakyo\n@YamagamiKaruta",
+        hostLiverId: "natsume-kurusu",
+        expected: ["karuta-yamagami", "natsume-kurusu"],
+      },
+      {
+        title: "✧︎* #にじ24ラジオ ┊美紅のノクターにゃルラジオ",
+        description: "📻にじ24ラジオ主催 🕐 ‪五木左京先輩：@ItsukiSakyo",
+        hostLiverId: "miku-nekoyashiki",
+        expected: ["miku-nekoyashiki"],
+      },
+      {
+        title: "【#ぶるくだラジオ】#にじ24ラジオ",
+        description: "五木左京さん @ItsukiSakyo 主催の『にじさんじ24時間ラジオリレー』にぶるくだも参加 空星きらめ",
+        hostLiverId: "mahiro-yukishiro",
+        expected: ["kirame-sorahoshi", "mahiro-yukishiro"],
+      },
+    ];
+    for (const tc of relayOrganizerSlots) {
+      const res = extractCollaborators(
+        { title: tc.title, description: tc.description, hostLiverId: tc.hostLiverId },
+        dataset.livers
+      );
+      expect(res.participantIds.sort()).toEqual(tc.expected);
+    }
+
+    const borrowedNames = extractCollaborators(
+      {
+        title: "【Lobotomy Corporation】最終回",
+        description:
+          "※許可を得たライバーのみお名前をお借りしています。 退社リスト ・静凛 ・加賀美ハヤト ・五木左京 game→https://store.steampowered.com/",
+        hostLiverId: "mashiro-meme",
+      },
+      dataset.livers
+    );
+    expect(borrowedNames.participantIds).toEqual(["mashiro-meme"]);
+
+    const neftedCredit = extractCollaborators(
+      {
+        title: "【歌ってみた】好きすぎて滅！ / 赤城ウェン、宇佐美リト、星導ショウ、叢雲カゲツ",
+        description: "Edit / Character Motion：Hibari（NEFTED）様\n◆Vocal：赤城ウェン、宇佐美リト、星導ショウ、叢雲カゲツ",
+        hostLiverId: "rito-usami",
+      },
+      dataset.livers
+    );
+    expect(neftedCredit.participantIds.sort()).toEqual([
+      "kagetsu-murakumo",
+      "rito-usami",
+      "sho-hoshirube",
+      "wen-akagi",
+    ]);
+
+    const pianoGift = extractCollaborators(
+      {
+        title: "一 人 合 唱 コ ン ク ー ル ２ ０ ２ ６【周央サンゴ】",
+        description: "リゼ・ヘルエスタ様、加賀美ハヤト様からいただいた電子ピアノを使用させていただいております",
+        hostLiverId: "sango-suo",
+      },
+      dataset.livers
+    );
+    expect(pianoGift.participantIds).toEqual(["sango-suo"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

@@ -613,6 +613,18 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類新着配信の継続点検および疎結合ノード（`tsumugu-kataribe`, `song-mia`）の実在コラボ補完検討
   - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
 
+### Loop 68（2026-12-29）— 日次自律ループ: コラボ抽出の汎用「社長」エイリアス・借用名簿・ラジオ主催・外部スタッフ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,201` 件・公開配信 `3,199` 件 / `8,748` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限混入 `0` 件・ゲームタグ付与 `1,822 / 3,199` 件（`57.0%`）・`degree <= 2` 疎結合ノード `2` 件（`tsumugu-kataribe`, `song-mia`）を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）すべて Green。一方、本番 `3,199` 件のコラボ抽出結果を精査した結果、①汎用名詞 `社長` エイリアスによる「社長のおごり」誤検出、②`Lobotomy Corporation` 最終回の借用職員名簿（`※許可を得たライバーのみお名前をお借りしています`）による 17 名分の誤リンク、③`#にじ24ラジオ` 主催クレジット（`@ItsukiSakyo`）による 5 枠の誤リンク、④外部 MV スタッフ `Hibari（NEFTED）様`、⑤電子ピアノ借用謝辞による誤リンク（計 9 配信・26 リンク）を発見
+- **抽出精度・マスタ改善（`packages/graph-engine/src/extractor.ts`, `data/livers/jp.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `GENERIC_COLLAB_ALIAS_SKIP` に `"社長"` を追加し、`data/livers/jp.yaml` の `hayato-kagami` エイリアスに `"加賀美社長"` を追加（`社長のおごり` を除外しつつ `加賀美社長と...` 3 件を維持）
+  - `stripCollabDescriptionBoilerplate` に借用職員名簿（`※許可を得たライバーのみお名前をお借りしています`〜）、`#にじ24ラジオ` 主催クレジット、`（NEFTED）様` 外部スタッフ表記、電子ピアノ贈呈謝辞の除去ルールを追加
+  - 本番 `3,199` 件に対する実モジュール照合で `9` 配信・`26` 名分の誤検出リンク除去（単独化 `4` 件、真陽性除去 `0` 件）を確認し、ゴールデンセット 1 ケース（計 13 ケース）と単体テスト 1 件（9 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 103/103 PASS**、`pnpm run build` PASS（ローカル `1,245` 配信 / `8,658` エッジ / Worker SSR `1,477.13 kB`・クライアントエントリ `448.54 kB`・gzip `126.44 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等の未コミット変更）の整理・検証・PR 化検討
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類新着配信の継続点検および疎結合ノード（`tsumugu-kataribe`, `song-mia`）の実在コラボ補完検討
+  - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

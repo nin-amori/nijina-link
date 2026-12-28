@@ -115,6 +115,7 @@ const GENERIC_COLLAB_ALIAS_SKIP = new Set([
   "ンゴ",
   "まめねこ",
   "山田",
+  "社長",
   "ver",
   "ex",
   "air",
@@ -164,6 +165,19 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     )
     .replace(
       /「にじさんじ Girls Idol Festival[^」\n]{0,40}」[^\n]{0,120}12月19日\(土\)\s*Iris Stage[\s\S]{0,400}?(?=🌈|:rainbow:|チケット詳細|特設サイト|$)/g,
+      " "
+    )
+    .replace(
+      /※許可を得たライバーのみお名前をお借りしています。?[\s\S]{0,1600}?(?=game→|https?:\/\/store\.steampowered|$)/g,
+      " "
+    )
+    .replace(/(?:リレーだ！\s*|▼\s*)?主催(?:\s*の左京)?[▼：:\s]*@ItsukiSakyo/gi, " ")
+    .replace(/五木さんの企画にお呼ばれしました！[^@\n]{0,40}@ItsukiSakyo/gi, " ")
+    .replace(/にじ24ラジオ主催[^\n@]{0,40}@ItsukiSakyo/gi, " ")
+    .replace(/五木左京さん\s*@ItsukiSakyo\s*主催の『にじさんじ24時間ラジオリレー』/gi, " ")
+    .replace(/[^\s：:／/]{1,24}[（(]NEFTED[）)]様/gi, " ")
+    .replace(
+      /(?:[、,\s]*[^\n、,。！!]{1,20}様){1,5}からいただいた電子ピアノを使用させていただいております/g,
       " "
     );
 }
