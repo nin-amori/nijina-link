@@ -12,6 +12,7 @@ interface StreamCardProps {
   onSelectLiver: (slug: string) => void;
   onSelectPair?: (slugA: string, slugB: string) => void;
   onSelectStream?: (streamId: string) => void;
+  onSelectGameTag?: (tag: string) => void;
 }
 
 const REAL_YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
@@ -24,6 +25,7 @@ export function StreamCard({
   onSelectLiver,
   onSelectPair,
   onSelectStream,
+  onSelectGameTag,
 }: StreamCardProps) {
   const [thumbFailed, setThumbFailed] = useState(false);
   const [playingEmbed, setPlayingEmbed] = useState(false);
@@ -125,11 +127,21 @@ export function StreamCard({
               {formatDateTimeJst(stream.publishedAt)}
             </span>
           )}
-          {stream.gameTag && (
-            <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
-              {stream.gameTag}
-            </span>
-          )}
+          {stream.gameTag &&
+            (onSelectGameTag ? (
+              <button
+                type="button"
+                onClick={() => onSelectGameTag(stream.gameTag!)}
+                title={`「${stream.gameTag}」の配信一覧を見る`}
+                className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 transition hover:bg-indigo-100 hover:text-indigo-900"
+              >
+                {stream.gameTag}
+              </button>
+            ) : (
+              <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
+                {stream.gameTag}
+              </span>
+            ))}
           {stream.addedVia === "community_loop_c" && (
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
               <Sparkles className="h-3 w-3" />

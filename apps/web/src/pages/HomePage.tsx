@@ -2,7 +2,7 @@ import { ArrowRight, Cake, Compass, Film, Flame, Heart, Network, Radio, Shuffle,
 import type { GraphEdge, GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { useState } from "react";
-import { displayName, type Lang } from "../lib/api";
+import { displayName, navigateToScheduleGame, type Lang } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { StreamCard } from "../components/StreamCard";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
@@ -161,12 +161,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
   };
 
   const handleJumpToGame = (tag: string) => {
-    try {
-      sessionStorage.setItem("nijina_schedule_game_preset", tag);
-    } catch {
-      // Ignore storage access errors (e.g. private browsing restrictions)
-    }
-    onNavigate("/schedule");
+    navigateToScheduleGame(tag, onNavigate);
   };
 
   // Active liver birthdays within the next 30 days relative to snapshot.referenceDate
@@ -339,6 +334,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
               onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
               onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
               onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+              onSelectGameTag={handleJumpToGame}
             />
           ))}
         </div>
@@ -542,6 +538,7 @@ export function HomePage({ snapshot, lang, oshiIds, onNavigate, onOpenSubmit }: 
                 onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
                 onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
                 onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                onSelectGameTag={handleJumpToGame}
               />
             ))}
           </div>

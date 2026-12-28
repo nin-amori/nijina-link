@@ -15,6 +15,7 @@ import type { GraphSnapshot, Liver } from "@nijina/schema";
 import {
   displayName,
   formatDateTimeJst,
+  navigateToScheduleGame,
   type Lang,
 } from "../lib/api";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -244,9 +245,14 @@ export function StreamDetailPage({
               {streamTypeLabel[stream.streamType] ?? stream.streamType}
             </span>
             {stream.gameTag && (
-              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+              <button
+                type="button"
+                onClick={() => navigateToScheduleGame(stream.gameTag!, onNavigate)}
+                title={`「${stream.gameTag}」の配信一覧を見る`}
+                className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 transition hover:bg-emerald-100 hover:text-emerald-900"
+              >
                 {stream.gameTag}
-              </span>
+              </button>
             )}
             {stream.addedVia === "community_loop_c" && (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
@@ -425,6 +431,7 @@ export function StreamDetailPage({
                 onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
                 onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
                 onSelectStream={(id) => onNavigate(`/streams/${id}`)}
+                onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}
               />
             ))}
           </div>

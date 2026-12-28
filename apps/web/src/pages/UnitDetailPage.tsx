@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, Calendar, Network, Plus, Sparkles, Users } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
-import { displayName, type Lang } from "../lib/api";
+import { displayName, navigateToScheduleGame, type Lang } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -312,6 +312,7 @@ export function UnitDetailPage({
                 onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
                 onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
                 onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}
               />
             ))}
           </div>

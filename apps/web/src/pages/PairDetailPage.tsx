@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Check, Copy, Network, Plus, Route, Tags, Users } from "lucide-react";
 import type { GraphSnapshot, Liver, RelationScale } from "@nijina/schema";
 import { getPairSummary } from "@nijina/graph-engine";
-import { displayName, formatShortDate, type Lang } from "../lib/api";
+import { displayName, formatShortDate, navigateToScheduleGame, type Lang } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { StreamCard } from "../components/StreamCard";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -341,6 +341,7 @@ export function PairDetailPage({
                 lang={lang}
                 onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
                 onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}
               />
             ))}
           </div>

@@ -214,3 +214,15 @@ export function isCrossBranchStream(stream: Stream, liverMap: Map<string, Liver>
   );
   return branches.size >= 2;
 }
+
+export const SCHEDULE_GAME_PRESET_KEY = "nijina_schedule_game_preset";
+
+/** Navigate to /schedule pre-filtered by a specific game tag via sessionStorage. */
+export function navigateToScheduleGame(tag: string, onNavigate: (path: string) => void): void {
+  try {
+    sessionStorage.setItem(SCHEDULE_GAME_PRESET_KEY, tag);
+  } catch {
+    // Ignore storage access errors (e.g. private browsing restrictions)
+  }
+  onNavigate("/schedule");
+}

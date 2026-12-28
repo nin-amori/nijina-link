@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Calendar, ChevronDown, Heart, Radio, RotateCcw, Search, X } from "lucide-react";
 import type { GraphSnapshot, Liver, StreamType } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
-import { displayName, type Lang } from "../lib/api";
+import { displayName, SCHEDULE_GAME_PRESET_KEY, type Lang } from "../lib/api";
 import { StreamCard } from "../components/StreamCard";
 
 interface SchedulePageProps {
@@ -92,9 +92,9 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
   useEffect(() => {
     let preset: string | null = null;
     try {
-      preset = sessionStorage.getItem("nijina_schedule_game_preset");
+      preset = sessionStorage.getItem(SCHEDULE_GAME_PRESET_KEY);
       if (preset !== null) {
-        sessionStorage.removeItem("nijina_schedule_game_preset");
+        sessionStorage.removeItem(SCHEDULE_GAME_PRESET_KEY);
       }
     } catch {
       return;
@@ -192,6 +192,11 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
     setVisibleArchiveCount(ARCHIVE_PAGE_SIZE);
   };
 
+  const handleSelectCardGameTag = (tag: string) => {
+    handleGameTagChange(gameTag === tag ? "ALL" : tag);
+    document.getElementById("archive-search")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const handleYearChange = (value: string) => {
     setYear(value);
     setVisibleArchiveCount(ARCHIVE_PAGE_SIZE);
@@ -287,6 +292,7 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
                 onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
                 onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
                 onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                onSelectGameTag={handleSelectCardGameTag}
               />
             ))}
           </div>
@@ -333,7 +339,7 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
       </section>
 
       {/* Public Archive Search section */}
-      <section className="space-y-4 rounded-3xl border border-slate-200 bg-white p-4 sm:p-6">
+      <section id="archive-search" className="space-y-4 rounded-3xl border border-slate-200 bg-white p-4 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
@@ -506,6 +512,7 @@ export function SchedulePage({ snapshot, lang, oshiIds, onNavigate }: SchedulePa
                   onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
                   onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
                   onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                  onSelectGameTag={handleSelectCardGameTag}
                 />
               ))}
             </div>

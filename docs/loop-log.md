@@ -387,6 +387,17 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新規 D1 配信タイトルの点検）
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
 
+### Loop 49（2026-12-28）— 日次自律ループ: 配信カード＆配信詳細のゲームタグクリックで `/schedule` ゲーム別アーカイブへ直行
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,045` 件・公開配信 `3,043` 件 / `8,436` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、本番 `/api/snapshot`（`3,043` 件）・`/feed.xml`（HTTP 200）・`/sitemap.xml`（HTTP 200）監査でメン限混入 `0` 件・ゲームタグ付与 `1,352 / 3,043` 件を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions（Loop C `52226229220`・Loop B `52219317009`・Loop A `52177513785` 等）すべて Green。配信カード（`StreamCard.tsx`）および配信詳細ページ（`StreamDetailPage.tsx`）上の `gameTag` バッジが静的 `<span>` でクリック遷移できず、同一ゲームのアーカイブ一覧へ直接ジャンプできなかった
+- **UI 改善（`apps/web/src/lib/api.ts`, `StreamCard.tsx`, `SchedulePage.tsx`, `StreamDetailPage.tsx`, `HomePage.tsx`, `LiverDetailPage.tsx`, `PairDetailPage.tsx`, `UnitDetailPage.tsx`, `EventDetailPage.tsx`）**:
+  - `apps/web/src/lib/api.ts` に共通ヘルパー `SCHEDULE_GAME_PRESET_KEY` と `navigateToScheduleGame` を抽出し、`HomePage` のゲームタグ遷移処理と統合
+  - `StreamCard.tsx`（全 7 ページの 9 箇所）と `StreamDetailPage.tsx` の `gameTag` バッジをボタン化し、他ページからは `/schedule` の該当ゲーム絞り込みへ直行、`/schedule` 上ではその場でフィルタ切替＋`#archive-search` へスムーズスクロールするよう改善
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 85/85 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `435.20 kB`・gzip `124.17 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類頻出タイトル追加（例: `雨のちハレ女`, `MOTHER`, `ツイステッドワンダーランド`, `NowLoadingが終わらない`, `Fields of Mistria`, `Tricky Madness` 等）
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
