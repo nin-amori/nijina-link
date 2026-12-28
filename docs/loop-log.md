@@ -398,6 +398,18 @@
   - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
 
+### Loop 50（2026-12-28）— 日次自律ループ: `inferGameTag` ゲームタグ抽出ルール拡充（91 → 118ルール）＆表記ゆれ補完
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,048` 件・公開配信 `3,045` 件 / `8,436` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、本番 `/api/snapshot`（`3,045` 件）・`/feed.xml`（HTTP 200）・`/sitemap.xml`（HTTP 200）監査でメン限混入 `0` 件を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 5 run（Loop B `52226810284`・Loop C `52226229220` 等）すべて Green。Loop 49 で `gameTag` バッジの `/schedule` 遷移対応が完了した一方、本番配信 `3,045` 件中のゲームタグ付与は `1,353` 件（44.4%）にとどまり、`#DistrictV2`（Project Zomboid）・`雨のちハレ女`・`MOTHER`・`気のせいすぎるRPG`・`絶対遵守`・`Trees Hate You`・`NowLoadingが終わらない`・`ツイステッドワンダーランド`・`Fate/Grand Order`（`FGO`/`페그오`）等の頻出タイトルが未分類だった
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - 既存ルールへ表記ゆれを補完（`雀魂` ← `Mahjong Soul`、`恐応研式 恐怖診断` ← `恐怖診断`、`DayZ` ← `にじONELIFE`、`VALORANT` ← `VALO部門`）
+  - `GAME_TAG_RULES` に **27 ルール**（`雨のちハレ女`, `MOTHER`, `気のせいすぎるRPG`, `絶対遵守`, `Project Zomboid`, `Trees Hate You`, `NowLoadingが終わらない`, `ツイステッドワンダーランド`, `Fate/Grand Order`, `呪ショッピング`, `Trash Day`, `Reshine`, `リズム天国`, `Everything is Crab`, `デジモンアリシオン`, `Fields of Mistria`, `Tricky Madness`, `最後のエレベーター`, `マビノギモバイル`, `Japanese Ramen Simulator`, `リ・ストーリー: 思い出修理屋-ReStory-`, `ウィズジェネレーション`, `KuloNiku: Bowl Up!`, `Super Battle Golf`, `たまごっち`, `Armored Core`, `Leaf it Alone`）を追加（91 → **118 ルール**）
+  - 本番 `3,045` 件に対する照合で `+149` 件の追加タグ付与（`1,353 → 1,502` 件、音楽/記念配信での誤検出 0 件）を確認し、`extractor.test.ts` に 32 アサーション（`Mother's Day`・`マザーボード`・`restore` 誤検出防止含む）を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 86/86 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `435.20 kB`・gzip `124.17 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新規 D1 配信タイトルの点検）
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

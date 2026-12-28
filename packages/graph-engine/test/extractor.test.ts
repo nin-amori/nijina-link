@@ -238,6 +238,45 @@ describe("inferGameTag", () => {
     expect(inferGameTag("【#にじプロセカ部】同時視聴")).toBe("プロジェクトセカイ");
   });
 
+  it("matches Loop 50 expanded game titles, notation variants, and avoids false positives", () => {
+    expect(inferGameTag("【 Mahjong Soul 】 Hana said let's Nihongo")).toBe("雀魂");
+    expect(inferGameTag("【恐怖診断】初見プレイ")).toBe("恐応研式 恐怖診断");
+    expect(inferGameTag("#にじONELIFE 最高の瞬間")).toBe("DayZ");
+    expect(inferGameTag("〖 #にじクアドラ 〗VALO部門 : 本番")).toBe("VALORANT");
+    expect(inferGameTag("『雨のちハレ女』【周央サンゴ /にじさんじ】")).toBe("雨のちハレ女");
+    expect(inferGameTag("【 MOTHER2 ギーグの逆襲 】#12 最終回")).toBe("MOTHER");
+    expect(inferGameTag("【#6】MOTHER3、いろんなところへ")).toBe("MOTHER");
+    expect(inferGameTag("Happy Mother's Day zatsu")).toBeUndefined();
+    expect(inferGameTag("マザーボード交換雑談")).toBeUndefined();
+    expect(inferGameTag("✧︎* 気のせいすぎるＲＰＧ┊気のせい")).toBe("気のせいすぎるRPG");
+    expect(inferGameTag("【 🎮絶対遵守 / No exceptions】")).toBe("絶対遵守");
+    expect(inferGameTag("【#DistrictV2 #12】The final day")).toBe("Project Zomboid");
+    expect(inferGameTag("【Trees Hate You】絶対にキレない女")).toBe("Trees Hate You");
+    expect(inferGameTag("『 NowLoadingが終わらない 』やるやよ")).toBe("NowLoadingが終わらない");
+    expect(inferGameTag("【ツイステッドワンダーランド】初見5章")).toBe("ツイステッドワンダーランド");
+    expect(inferGameTag("【FGO】完全初見のFate/Grand Order！")).toBe("Fate/Grand Order");
+    expect(inferGameTag("【페그오】09. 5특이점 수복")).toBe("Fate/Grand Order");
+    expect(inferGameTag("絶対に買ってはいけません【呪ショッピング】")).toBe("呪ショッピング");
+    expect(inferGameTag("【Trash Day】アライグマちゃりーんでゴミ拾い！")).toBe("Trash Day");
+    expect(inferGameTag("【 Reshine 】夜にゆったり骨董品修復ゲー")).toBe("Reshine");
+    expect(inferGameTag("【RHYTHM HEAVEN GROOVE】")).toBe("リズム天国");
+    expect(inferGameTag("【Everything is Crab】now i am become crab")).toBe("Everything is Crab");
+    expect(inferGameTag("【 デジモンアリシオン 】デジカの世界")).toBe("デジモンアリシオン");
+    expect(inferGameTag("【Fields of Mistria】harvesting pumpkins")).toBe("Fields of Mistria");
+    expect(inferGameTag("【Tricky Madness】Snowboarding")).toBe("Tricky Madness");
+    expect(inferGameTag("【最後のエレベーター】人間だけ乗せろ")).toBe("最後のエレベーター");
+    expect(inferGameTag("【マビノギモバイル】完全初見")).toBe("マビノギモバイル");
+    expect(inferGameTag("【Japanese Ramen Simulator】ラーメン屋、開店")).toBe("Japanese Ramen Simulator");
+    expect(inferGameTag("#03【リ・ストーリー: 思い出修理屋-ReStory-】")).toBe("リ・ストーリー: 思い出修理屋-ReStory-");
+    expect(inferGameTag("Backup restore tutorial")).toBeUndefined();
+    expect(inferGameTag("【 ウィズジェネレーション 】完全初見！")).toBe("ウィズジェネレーション");
+    expect(inferGameTag("CHILL NIGHT SHIFT【KuloNiku: Bowl Up!】")).toBe("KuloNiku: Bowl Up!");
+    expect(inferGameTag("【Super Battle Golf】")).toBe("Super Battle Golf");
+    expect(inferGameTag("#にじさんじ #shorts #たまごっち")).toBe("たまごっち");
+    expect(inferGameTag("【Armored Core VI: Fires of Rubicon】")).toBe("Armored Core");
+    expect(inferGameTag("【Leaf it Alone】落ち葉拾い")).toBe("Leaf it Alone");
+  });
+
   it("matches ポケモン", () => {
     expect(inferGameTag("ポケモンSV 色違い厳選")).toBe("ポケモン");
     expect(inferGameTag("Pokémon Scarlet playthrough")).toBe("ポケモン");
