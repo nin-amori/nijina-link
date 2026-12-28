@@ -195,6 +195,33 @@ describe("inferGameTag", () => {
     expect(inferGameTag("『龍が如く 極』ダイジェスト")).toBe("龍が如く");
   });
 
+  it("matches Loop 45 expanded game titles and Japanese full-name variants", () => {
+    expect(inferGameTag("『 Grand Theft Auto V 』大型挑戦")).toBe("GTA V");
+    expect(inferGameTag("【Grand Theft Auto VI】I loooooooove GTA")).toBe("GTA VI");
+    expect(inferGameTag("【ポケットモンスター リーフグリーン】#7")).toBe("ポケモン");
+    expect(inferGameTag("【マリオカートワールド】野良orラウンジ")).toBe("Mario Kart");
+    expect(inferGameTag("【ストリートファイター6】対戦会")).toBe("Street Fighter 6");
+    expect(inferGameTag("【 #白銀の城 】新作ミステリーアクションRPG")).toBe("白銀の城");
+    expect(inferGameTag("【Silver Palace】It's launch day!")).toBe("白銀の城");
+    expect(inferGameTag("【デュエプレ】7周年！クロニクルパック")).toBe("デュエプレ");
+    expect(inferGameTag("【Valheim】IN THE MOUNTAINS")).toBe("Valheim");
+    expect(inferGameTag("【ドラゴンボールZ カカロット】#11")).toBe("ドラゴンボール");
+    expect(inferGameTag("【デジモンストーリー タイムストレンジャー】＃７")).toBe("デジモンストーリー");
+    expect(inferGameTag("【にじさんじDAYZ:ONE LIFE】生き残りたい")).toBe("DayZ");
+    expect(inferGameTag("【毎日スイカゲーム】30日目")).toBe("スイカゲーム");
+    expect(inferGameTag("【Goose Goose Duck】HBD Lobby!")).toBe("Goose Goose Duck");
+    expect(inferGameTag("【GARTIC PHONE】NIJISANJI EN COLLAB")).toBe("Gartic Phone");
+    expect(inferGameTag("【Lobotomy Corporation】最終回")).toBe("Lobotomy Corporation");
+    expect(inferGameTag("【 Bloodborne 】#17 古都ヤーナム")).toBe("Bloodborne");
+    expect(inferGameTag("【アークナイツ：エンドフィールド】#19")).toBe("アークナイツ：エンドフィールド");
+    expect(inferGameTag("【Seven Nights Ghost 2】ギャル幽霊と同棲")).toBe("Seven Nights Ghost");
+    expect(inferGameTag("SEKIRO: SHADOWS DIE TWICE | 隻狼")).toBe("SEKIRO");
+    expect(inferGameTag("【UNDERTALE】FIRST TIME PLAYING")).toBe("UNDERTALE");
+    expect(inferGameTag("【ウマ娘プリティーダービー】育成")).toBe("ウマ娘");
+    expect(inferGameTag("【トモコレ】みんな友達")).toBe("トモダチコレクション");
+    expect(inferGameTag("【The Elder Scrolls V: Skyrim】#13")).toBe("Skyrim");
+  });
+
   it("matches ポケモン", () => {
     expect(inferGameTag("ポケモンSV 色違い厳選")).toBe("ポケモン");
     expect(inferGameTag("Pokémon Scarlet playthrough")).toBe("ポケモン");

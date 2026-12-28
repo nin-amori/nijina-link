@@ -339,6 +339,18 @@
   - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
   - `apps/web/public/feed.xml` や `/api/health` 等の定期観測に基づく微細な UI/UX 改善
 
+### Loop 45（2026-12-28）— 日次自律ループ: `inferGameTag` 表記ゆれ補完＆頻出タイトル拡充（60 → 79ルール）
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,040` 件・公開配信 `3,039` 件 / `8,433` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 10 run すべて Green。本番 `/api/snapshot`（`3,039` 件）監査でメン限タイトル一致 `0` 件を確認する一方、ゲームタグ付与は `1,161 / 3,039` 件にとどまり、`Grand Theft Auto`（16 件）・`ポケットモンスター`（7 件）・`マリオカート`（6 件）・`ストリートファイター`（4 件）等の表記ゆれや、`白銀の城`（19 件）・`デュエプレ`（11 件）・`Valheim`（9 件）・`ドラゴンボール`（7 件）等の頻出タイトルが未分類だった
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `GAME_TAG_RULES` に既設タグの表記ゆれ補完（`Grand Theft Auto` / `ポケットモンスター` / `マリオカート` / `ストリートファイター`）、`GTA VI` 分離、および頻出ゲーム **18 ルール**（`白銀の城`, `デュエプレ`, `Valheim`, `ドラゴンボール`, `デジモンストーリー`, `DayZ`, `スイカゲーム`, `Goose Goose Duck`, `Gartic Phone`, `Lobotomy Corporation`, `Bloodborne`, `アークナイツ：エンドフィールド`, `Seven Nights Ghost`, `SEKIRO`, `UNDERTALE`, `ウマ娘`, `トモダチコレクション`, `Skyrim`）を追加（`60 → 79` ルール）
+  - 本番スナップショット `3,039` 件に対する事前タイトル照合で `+121` 件の追加タグ付与（`1,161 → 1,282` 件）を確認
+  - `extractor.test.ts` に新規・補完ルール検証テスト（24 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 84/84 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `434.81 kB`・gzip `124.10 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（`Warhammer 40K: Darktide` / `Parking Together!` / `テトリス` 等）
+  - `apps/web/public/feed.xml` や `/api/health` 等の定期観測に基づく微細な UI/UX 改善
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
