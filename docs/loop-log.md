@@ -364,6 +364,18 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（`Warhammer 40K: Darktide` / `Parking Together!` / `テトリス` / `ほの暮しの庭` / `YAPYAP` 等）
   - `apps/web/public/feed.xml` や `/api/health` 等の定期観測に基づく微細な UI/UX 改善
 
+### Loop 47（2026-12-28）— 日次自律ループ: `inferGameTag` ゲームタグ抽出ルール拡充（79 → 91ルール）
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,043` 件・公開配信 `3,040` 件 / `8,433` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。本番 `/api/snapshot`（`3,040` 件）および `/feed.xml`（40件 HTTP 200）・`/sitemap.xml`（11,814 URL HTTP 200）を監査し、メン限タイトル混入 `0` 件を確認する一方、`gameTag` 未分類配信の中に `BOMBANANA!`（10件）・`にじクラ`/`にじ鯖`（9件）・`グランブルーファンタジー`（7件）・`YAPYAP`（6件）・`ほの暮しの庭`（5件）・`夜の植物店`（5件）等の頻出タイトルが未付与のまま残存していた
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - 既存ルールへ `にじ鯖|にじクラ`（`Minecraft`）、カタカナ境界付き `(?<![ァ-ヴー])エペ(?![ァ-ヴー])`（`APEX Legends`）、`マリオパティー`（`マリオパーティ`）を補完
+  - `GAME_TAG_RULES` に **12 ルール**（`BOMBANANA!`, `グランブルーファンタジー`, `YAPYAP`, `ほの暮しの庭`, `夜の植物店`, `深夜焼肉`, `クロノ・トリガー`, `PUBG`, `Warhammer 40K: Darktide`, `Parking Together!`, `テトリス`, `プロジェクトセカイ`）を追加（79 → **91 ルール**）
+  - 本番 `3,040` 件に対する事前照合で `+63` 件の追加タグ付与（`1,287 → 1,350` 件）を確認し、`extractor.test.ts` に新規 12 ルール・補完表記・誤検出防止（`オペラ歌枠`）の 13 アサーションを追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 85/85 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `434.81 kB`・gzip `124.10 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
+  - `StatsPage.tsx` のランキング支部フィルタ（現状 `ALL / JP / EN`）への `ex-ID` / `ex-KR` 追加や UI 微調整
+  - `apps/web/public/feed.xml` や `/api/health` 等の定期観測に基づく未タグゲーム・新規配信の継続点検
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

@@ -220,6 +220,22 @@ describe("inferGameTag", () => {
     expect(inferGameTag("【ウマ娘プリティーダービー】育成")).toBe("ウマ娘");
     expect(inferGameTag("【トモコレ】みんな友達")).toBe("トモダチコレクション");
     expect(inferGameTag("【The Elder Scrolls V: Skyrim】#13")).toBe("Skyrim");
+    expect(inferGameTag("【#にじクラおにごっこ】にじ鯖で鬼ごっこ")).toBe("Minecraft");
+    expect(inferGameTag("←エペを二人でやる")).toBe("APEX Legends");
+    expect(inferGameTag("オペラ歌枠")).toBeUndefined();
+    expect(inferGameTag("【マリオパティージャンボリー】")).toBe("マリオパーティ");
+    expect(inferGameTag("【BOMBANANA!】爆弾解除")).toBe("BOMBANANA!");
+    expect(inferGameTag("【グランブルーファンタジー】グラフェス2026")).toBe("グランブルーファンタジー");
+    expect(inferGameTag("【YAPYAP】Yapping With Friends!")).toBe("YAPYAP");
+    expect(inferGameTag("【ほの暮しの庭】#7")).toBe("ほの暮しの庭");
+    expect(inferGameTag("【The Plant Shop】深夜の植物店")).toBe("夜の植物店");
+    expect(inferGameTag("【Midnight Yakiniku | 深夜焼肉】")).toBe("深夜焼肉");
+    expect(inferGameTag("【CHRONO TRIGGER】spoiler warning")).toBe("クロノ・トリガー");
+    expect(inferGameTag("【PUBG MOBILE】大運動会")).toBe("PUBG");
+    expect(inferGameTag("【WARHAMMER 40K: DARKTIDE】playing with chat")).toBe("Warhammer 40K: Darktide");
+    expect(inferGameTag("【Parking Together!】コラボ")).toBe("Parking Together!");
+    expect(inferGameTag("【short tetris stream】")).toBe("テトリス");
+    expect(inferGameTag("【#にじプロセカ部】同時視聴")).toBe("プロジェクトセカイ");
   });
 
   it("matches ポケモン", () => {

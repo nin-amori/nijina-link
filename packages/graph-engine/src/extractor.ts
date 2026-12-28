@@ -262,8 +262,8 @@ export function inferStreamType(
 }
 
 const GAME_TAG_RULES: Array<[RegExp, string]> = [
-  [/minecraft|マイクラ/i, "Minecraft"],
-  [/apex/i, "APEX Legends"],
+  [/minecraft|マイクラ|にじ鯖|にじクラ/i, "Minecraft"],
+  [/apex|(?<![ァ-ヴー])エペ(?![ァ-ヴー])/i, "APEX Legends"],
   [/valorant|ヴァロ/i, "VALORANT"],
   [/\bgta\s*(?:6|vi)\b|grand\s*theft\s*auto\s*(?:6|vi)\b/i, "GTA VI"],
   [/gta|ストグラ|vcr\s*story|#?vcrstory|grand\s*theft\s*auto/i, "GTA V"],
@@ -294,7 +294,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/ペルソナ|\bpersona\s*[345]/i, "ペルソナ"],
   [/ドラクエ|ドラゴンクエスト|dragon\s*quest|\bdqm\d*\b/i, "ドラゴンクエスト"],
   [/バイオハザード|biohazard|resident\s*evil/i, "バイオハザード"],
-  [/マリオパーティ|マリパ|mario\s*party/i, "マリオパーティ"],
+  [/マリオパーティ|マリオパティー|マリパ|mario\s*party/i, "マリオパーティ"],
   [/tarkov|タルコフ/i, "Escape from Tarkov"],
   [/phasmophobia|ファズモフォビア/i, "Phasmophobia"],
   [/原神|genshin/i, "原神"],
@@ -344,6 +344,18 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/ウマ娘/i, "ウマ娘"],
   [/トモダチコレクション|トモコレ/i, "トモダチコレクション"],
   [/skyrim|スカイリム/i, "Skyrim"],
+  [/bombanana/i, "BOMBANANA!"],
+  [/グランブルーファンタジー|グラブル/i, "グランブルーファンタジー"],
+  [/\byapyap\b/i, "YAPYAP"],
+  [/ほの暮しの庭/i, "ほの暮しの庭"],
+  [/夜の植物店|the\s*plant\s*shop/i, "夜の植物店"],
+  [/深夜焼肉|midnight\s*yakiniku/i, "深夜焼肉"],
+  [/クロノ・?トリガー|chrono\s*trigger/i, "クロノ・トリガー"],
+  [/\bpubg\b|パブジ/i, "PUBG"],
+  [/darktide/i, "Warhammer 40K: Darktide"],
+  [/parking\s*together/i, "Parking Together!"],
+  [/テトリス|\btetris\b|ぷよテト/i, "テトリス"],
+  [/プロセカ|プロジェクトセカイ/i, "プロジェクトセカイ"],
 ];
 
 export function inferGameTag(text: string, existing?: string | null): string | undefined {
