@@ -376,6 +376,17 @@
   - `StatsPage.tsx` のランキング支部フィルタ（現状 `ALL / JP / EN`）への `ex-ID` / `ex-KR` 追加や UI 微調整
   - `apps/web/public/feed.xml` や `/api/health` 等の定期観測に基づく未タグゲーム・新規配信の継続点検
 
+### Loop 48（2026-12-28）— 日次自律ループ: `StatsPage` ランキング支部フィルタへ `ex-ID` / `ex-KR` を追加＆KPI内訳補完
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,043` 件・公開配信 `3,043` 件 / `8,436` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、本番 `/api/snapshot`（`3,043` 件）および `/feed.xml`（HTTP 200）・`/sitemap.xml`（HTTP 200）監査でメン限混入 `0` 件・ゲームタグ付与 `1,352 / 3,043` 件を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 8 run すべて Green。`StatsPage.tsx` の「つながり数ランキング TOP 15」支部フィルタが `ALL / JP / EN` のみで `ex-ID`（13名）・`ex-KR`（14名）を選択できず、KPI「総ライバー数」のサブ表記も `JP / EN` のみの記載となっていた
+- **UI 改善（`apps/web/src/pages/StatsPage.tsx`）**:
+  - `つながり数ランキング TOP 15` の支部フィルタを `ALL / JP / EN / ex-ID / ex-KR` の全5区分へ拡張し、`flex-wrap` 適用でモバイル幅での折り返し・横はみ出しゼロと 0 件時フォールバック文言を追加
+  - `総ライバー数` KPI カードのサブ表記へ `ex-ID` / `ex-KR` の人数（`JP 172 / EN 41 / ID 13 / KR 14`）および `title` 属性を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 85/85 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `434.81 kB`・`StatsPage` チャンク `24.17 kB`・gzip `124.10 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新規 D1 配信タイトルの点検）
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

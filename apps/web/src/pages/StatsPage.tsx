@@ -13,6 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import type {
+  Branch,
   GraphEdge,
   GraphNode,
   GraphSnapshot,
@@ -47,8 +48,11 @@ function rankBadgeClass(rank: number): string {
   return "bg-slate-100 text-slate-600";
 }
 
+const BRANCH_FILTER_OPTIONS = ["ALL", "JP", "EN", "ex-ID", "ex-KR"] as const;
+type StatsBranchFilter = "ALL" | Branch;
+
 export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
-  const [branchFilter, setBranchFilter] = useState<"ALL" | "JP" | "EN">("ALL");
+  const [branchFilter, setBranchFilter] = useState<StatsBranchFilter>("ALL");
   const [pairA, setPairA] = useState<string>(() =>
     snapshot.livers.some((l) => l.id === "mito-tsukino")
       ? "mito-tsukino"
@@ -63,6 +67,8 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
   const {
     liverMap,
     nodeMap,
+    exIdLivers,
+    exKrLivers,
     totalQualifiers,
     topConnected,
     topCollaborators,
@@ -74,6 +80,12 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
   } = useMemo(() => {
     const lMap = new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l]));
     const nMap = new Map<string, GraphNode>(snapshot.nodes.map((n) => [n.id, n]));
+    let exIdCount = 0;
+    let exKrCount = 0;
+    for (const liver of snapshot.livers) {
+      if (liver.branch === "ex-ID") exIdCount += 1;
+      else if (liver.branch === "ex-KR") exKrCount += 1;
+    }
 
     const qualCounts = new Map<RelationQualifierKind, number>();
     for (const kind of ALL_QUALIFIER_KINDS) {
@@ -165,6 +177,8 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
     return {
       liverMap: lMap,
       nodeMap: nMap,
+      exIdLivers: exIdCount,
+      exKrLivers: exKrCount,
       totalQualifiers: qualTotal,
       topConnected: connected,
       topCollaborators: collaborators,
@@ -196,7 +210,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
     {
       label: lang === "ja" ? "総ライバー数" : "Total Livers",
       value: snapshot.stats.totalLivers,
-      sub: `JP ${snapshot.stats.jpLivers} / EN ${snapshot.stats.enLivers}`,
+      sub: `JP ${snapshot.stats.jpLivers} / EN ${snapshot.stats.enLivers} / ID ${exIdLivers} / KR ${exKrLivers}`,
       icon: Users,
       iconClass: "bg-indigo-50 text-indigo-600",
     },
@@ -308,7 +322,7 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
               <div className="mt-2 truncate text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                 {kpi.value}
               </div>
-              <div className="mt-0.5 truncate text-[10px] font-medium text-slate-400">
+              <div className="mt-0.5 truncate text-[10px] font-medium text-slate-400" title={kpi.sub}>
                 {kpi.sub}
               </div>
             </div>
@@ -416,8 +430,8 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
               </p>
             </div>
 
-            <div className="inline-flex shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-bold">
-              {(["ALL", "JP", "EN"] as const).map((b) => (
+            <div className="flex max-w-full flex-wrap rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-bold">
+              {BRANCH_FILTER_OPTIONS.map((b) => (
                 <button
                   key={b}
                   type="button"
@@ -499,6 +513,13 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                 </button>
               );
             })}
+            {filteredTopConnected.length === 0 && (
+              <p className="py-6 text-center text-xs text-slate-500">
+                {lang === "ja"
+                  ? "該当支部のランキングデータがありません。"
+                  : "No ranking data for this branch."}
+              </p>
+            )}
           </div>
         </section>
 
@@ -745,6 +766,13 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                 </div>
               );
             })}
+            {filteredTopConnected.length === 0 && (
+              <p className="py-6 text-center text-xs text-slate-500">
+                {lang === "ja"
+                  ? "該当支部のランキングデータがありません。"
+                  : "No ranking data for this branch."}
+              </p>
+            )}
           </div>
         </section>
 
@@ -814,6 +842,13 @@ export function StatsPage({ snapshot, lang, onNavigate }: StatsPageProps) {
                 </div>
               );
             })}
+            {filteredTopConnected.length === 0 && (
+              <p className="py-6 text-center text-xs text-slate-500">
+                {lang === "ja"
+                  ? "該当支部のランキングデータがありません。"
+                  : "No ranking data for this branch."}
+              </p>
+            )}
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-4 text-[11px]">
