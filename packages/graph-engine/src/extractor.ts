@@ -275,7 +275,7 @@ export function inferStreamType(
   fallback?: string
 ): Stream["streamType"] {
   if (
-    /歌枠|歌ってみた|踊ってみた|歌リレー|歌コラボ|オリジナル曲|オリジナルソング|オリ曲|アカペラ|弾き語り|\boriginal\s+song\b|\bkaraoke\b|(?<![a-z])mv(?![a-z])|\bcover(?:ed|s|song)?\b|\bmusic\b|\bsing(?:ing)?\b/i.test(
+    /歌枠|歌ってみ(?:た|ました)|踊ってみ(?:た|ました)|歌リレー|歌コラボ|オリジナル曲|オリジナルソング|オリ曲|アカペラ|弾き語り|\boriginal\s+song\b|\bkaraoke\b|(?<![a-z])mv(?![a-z])|\bcover(?:ed|s|song)?\b|\bmusic\b|\bsing(?:ing)?\b/i.test(
       title
     )
   ) {
@@ -298,7 +298,7 @@ export function inferStreamType(
 const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/minecraft|マイクラ|マインクラフト|にじ鯖|にじサバ|にじクラ/i, "Minecraft"],
   [/apex|(?<![ァ-ヴー])エペ(?![ァ-ヴー])|peace祭/i, "APEX Legends"],
-  [/valorant|ヴァロ|valo\s*部門/i, "VALORANT"],
+  [/valorant|ヴァロ|valo\s*部門|(?:team\s*(?:lauren|rolen)|麻倉シノ|おーめん).*にじクアドラ|にじクアドラ.*(?:team\s*(?:lauren|rolen)|麻倉シノ|おーめん)/i, "VALORANT"],
   [/\bgta\s*(?:6|vi)\b|grand\s*theft\s*auto\s*(?:6|vi)\b/i, "GTA VI"],
   [/gta|ストグラ|vcr\s*story|#?vcrstory|#?vstcity|grand\s*theft\s*auto/i, "GTA V"],
   [/マリカ|マリオカート|mario\s*kart/i, "Mario Kart"],
@@ -306,10 +306,10 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/雀魂|麻雀|mahjong\s*soul/i, "雀魂"],
   [/パワプロ|栄冠ナイン/i, "パワプロ"],
   [/スプラ|splatoon|イカ祭り|ビックラン|ビッグラン|サーモンラン/i, "Splatoon"],
-  [/ポケモン|ポケットモンスター|pok[eé]mon/i, "ポケモン"],
+  [/ポケモン|ポケットモンスター|pok[eé]mon|ぽこ\s*あ(?:\s*ポケモン)?|ポケチャン/i, "ポケモン"],
   [/\bark\b|にじark/i, "ARK"],
   [/モンハン|モンスターハンター|monster\s*hunter|ワイルズ|mhwilds/i, "Monster Hunter"],
-  [/league of legends|\blol\b/i, "League of Legends"],
+  [/league of legends|\blol\b|しゃるる杯|(?:ヤスオ|botレーン).*にじクアドラ|にじクアドラ.*(?:ヤスオ|botレーン)/i, "League of Legends"],
   [/overwatch|オーバーウォッチ|\bow2\b/i, "Overwatch"],
   [/マスターデュエル|遊戯王|master duel/i, "遊戯王マスターデュエル"],
   [/dead by daylight|\bdbd\b/i, "Dead by Daylight"],
@@ -466,7 +466,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/\bpool\s*loop\b/i, "POOL LOOP"],
   [/double\s*whammy/i, "Double Whammy"],
   [/brick\s*by\s*brick/i, "Brick by Brick"],
-  [/浮気判定シート|これって浮気[？?]?判定シート|is\s*it\s*cheating/i, "浮気判定シート"],
+  [/浮気判定(?:チェック)?シート|これって浮気[？?]?判定シート|is\s*it\s*cheating/i, "浮気判定シート"],
   [/dress\s*maker/i, "Dressmaker"],
   [/\bbig\s*walk\b/i, "Big Walk"],
   [/\bvholume\b/i, "vholume"],
@@ -489,6 +489,41 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/鯖サバイバー/i, "鯖サバイバー"],
   [/ラーメンオーケストラ/i, "ラーメンオーケストラ"],
   [/one\s*piece\s*カードゲーム|ワンピカード/i, "ONE PIECEカードゲーム"],
+  [/【\s*ハイシン\s*】|ハイシン\s*-?haishin-?|ハイシン.*ルームツアー/i, "ハイシン"],
+  [/進撃の巨人|attack\s*on\s*titan/i, "進撃の巨人"],
+  [/mega\s*man|ロックマン/i, "ロックマン"],
+  [/ドンキーコング|donkey\s*kong/i, "ドンキーコング"],
+  [/nintendo\s*switch\s*sports/i, "Nintendo Switch Sports"],
+  [/地獄アパート/i, "地獄アパート"],
+  [/\bratshaker(?:tm)?\b/i, "RATSHAKER"],
+  [/rec:?\s*rewind/i, "REC:REWIND"],
+  [/\b13z\b|十三座戦記/i, "13Z-十三座戦記-"],
+  [/\borbitals\b|オービタルズ/i, "ORBITALS"],
+  [/a\s*place\s*for\s*hue/i, "A Place for Hue"],
+  [/【\s*the\s*library\s*】/i, "The Library"],
+  [/\bthe\s*pale(?:\s*demo)?\b/i, "The Pale"],
+  [/shred\s*a\s*billion/i, "SHRED A BILLION"],
+  [/the\s*dandelion\s*endures/i, "The Dandelion Endures."],
+  [/サンリオ\s*パーティランド|にじパーティランド/i, "サンリオ パーティランド"],
+  [/イナイレ|イナズマイレブン/i, "イナズマイレブン"],
+  [/ファイアーエムブレム|fire\s*emblem|\bfe\s*万紫千紅/i, "ファイアーエムブレム"],
+  [/\b18trip\b|エイトリ/i, "18TRIP"],
+  [/グランツーリスモ\s*7?|gran\s*turismo/i, "グランツーリスモ7"],
+  [/オブラ・?ディン号|obra\s*dinn/i, "オブラ・ディン号の帰還"],
+  [/ネタバレが激しすぎる\s*rpg/i, "ネタバレが激しすぎるRPG"],
+  [/i\s*am\s*your\s*beast/i, "I AM YOUR BEAST"],
+  [/naraka:\s*bladepoint/i, "Naraka: Bladepoint"],
+  [/rwby:\s*grimm\s*eclipse/i, "RWBY: Grimm Eclipse"],
+  [/totally\s*reliable\s*delivery/i, "Totally Reliable Delivery Service"],
+  [/\bsupernormal\b/i, "SUPERNORMAL"],
+  [/\bphotomaly\b/i, "PHOTOMALY"],
+  [/\bgateholt\b/i, "GATEHOLT"],
+  [/find\s*the\s*needle/i, "Find the needle"],
+  [/boo\s*&\s*bones/i, "BOO & BONES"],
+  [/desktop\s*explorer/i, "DESKTOP EXPLORER"],
+  [/地獄怨恨/i, "地獄怨恨"],
+  [/stockroom\s*syndrome/i, "Stockroom Syndrome"],
+  [/village\s*in\s*the\s*shade/i, "VILLAGE IN THE SHADE"],
 ];
 
 export function inferGameTag(text: string, existing?: string | null): string | undefined {

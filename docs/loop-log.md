@@ -541,6 +541,20 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への継続点検（`ポケチャン`・`ぽこ あ ポケモン`・`#にじクアドラ` 内部門別シグナル等）
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health`・疎結合ノード（`tsumugu-kataribe`, `song-mia`）の定期観測
 
+### Loop 62（2026-12-29）— 日次自律ループ: `inferGameTag` 拡充（186 → 221ルール）・`curated` 自動タグ補完・音楽表現改善
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,170` 件・公開配信 `3,188` 件 / `8,721` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,706 / 3,188` 件・`degree <= 2` 疎結合ノード `2` 件（`tsumugu-kataribe`, `song-mia`）を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 10 run すべて Green。一方、`loadMasterDataset` が `curated-streams.yaml` の欠損 `gameTag` を `inferGameTag` で補完しておらず（`Helldivers 2` / `子育てクイズ` 等の取りこぼし）、`#にじクアドラ` 内部門別シグナル（`TEAM LAUREN`/`おーめん` vs `ヤスオ`/`BOTレーン`）・`ぽこあ`/`ポケチャン`・`浮気判定チェックシート`・`踊ってみました`/`歌ってみました`・`RATSHAKER™`（NFKC `TM` 変換）等の未分類/誤分類が残存していた
+- **抽出精度・ローダー改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/src/loader.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `inferStreamType` に `歌ってみ(?:た|ました)|踊ってみ(?:た|ました)` を追加し、`踊ってみました` 投稿を `music` に正しく分類
+  - `inferGameTag` 既設ルールへ `#にじクアドラ` 部門確定シグナル（`VALORANT`: `TEAM LAUREN`/`TEAM ROLEN`/`麻倉シノ`/`おーめん`、`League of Legends`: `ヤスオ`/`BOTレーン`＋`しゃるる杯`）、`ポケモン`（`ぽこあ`/`ポケチャン`）、`浮気判定シート`（`浮気判定チェックシート`）を補完
+  - `GAME_TAG_RULES` に **35 ルール**（`ハイシン`, `進撃の巨人`, `ロックマン`, `ドンキーコング`, `Nintendo Switch Sports`, `地獄アパート`, `RATSHAKER` ※NFKC `TM` 対応, `REC:REWIND`, `13Z-十三座戦記-`, `ORBITALS`, `A Place for Hue`, `The Library`, `The Pale`, `SHRED A BILLION`, `The Dandelion Endures.`, `サンリオ パーティランド`, `イナズマイレブン`, `ファイアーエムブレム`, `18TRIP`, `グランツーリスモ7`, `オブラ・ディン号の帰還`, `ネタバレが激しすぎるRPG`, `I AM YOUR BEAST`, `Naraka: Bladepoint`, `RWBY: Grimm Eclipse`, `Totally Reliable Delivery Service`, `SUPERNORMAL`, `PHOTOMALY`, `GATEHOLT`, `Find the needle`, `BOO & BONES`, `DESKTOP EXPLORER`, `地獄怨恨`, `Stockroom Syndrome`, `VILLAGE IN THE SHADE`）を追加（186 → **221 ルール**）
+  - `packages/graph-engine/src/loader.ts` の `loadMasterDataset` で `gameTag` 未設定レコードへ `inferGameTag(stream.title, stream.gameTag)` を自動補完（明示設定済みタグは維持）
+  - 本番 `3,188` 件照合で `+59` 件の追加タグ付与（`1,706 → 1,765` 件）・`+1` 件の音楽分類修正を確認し、`extractor.test.ts` に新規テスト（47 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 94/94 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等のスタッシュ済み変更）の整理・検証・PR 化検討
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への継続点検（`tsumugu-kataribe` の `jp.yaml` `waveId: harumiyatsumu` 補完含む）
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

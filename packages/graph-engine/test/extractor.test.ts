@@ -394,6 +394,80 @@ describe("inferGameTag", () => {
     expect(inferGameTag("【ONE PIECEカードゲーム】ワンピカードやろうぜ")).toBe("ONE PIECEカードゲーム");
   });
 
+  it("matches Loop 62 expanded game rules, #にじクアドラ division signals, and NFKC ™ handling", () => {
+    expect(inferGameTag("👾ぽこあ～ 【ナリ/にじさんじ】")).toBe("ポケモン");
+    expect(inferGameTag("【ポケチャン】大会前日！緊急チーム顔合わせ")).toBe("ポケモン");
+    expect(
+      inferGameTag("✯┊#にじクアドラ┊大会本番フラッシュ！ - TEAM LAUREN〖 ローレン/麻倉シノコーチ〗")
+    ).toBe("VALORANT");
+    expect(inferGameTag("【 #にじクアドラ】スクリム！おーめんがんばるぞ～！")).toBe("VALORANT");
+    expect(inferGameTag("【#にじクアドラ】TEAM KANAE 本番ヤスオいきます")).toBe("League of Legends");
+    expect(inferGameTag("【#にじクアドラ】TEAM KANAE BOTレーンに大変なことが")).toBe(
+      "League of Legends"
+    );
+    expect(inferGameTag("【しゃるる杯】ドラフト同時視聴")).toBe("League of Legends");
+    expect(inferGameTag("【#にじクアドラ】大会本番！！目の前全集中！！")).toBeUndefined();
+    expect(inferGameTag("浮気判定チェックシートを独自の解釈を交えつつ進める男")).toBe("浮気判定シート");
+    expect(inferGameTag("【 ハイシン 】✨初めてのお部屋紹介✨｜ROOM TOUR...？")).toBe("ハイシン");
+    expect(inferGameTag("ハイシン꒰ა❤︎໒꒱社会人オタクのお部屋紹介🎀はじめてのルームツアー")).toBe(
+      "ハイシン"
+    );
+    expect(inferGameTag("#02【 進撃の巨人3 】ついに始める！")).toBe("進撃の巨人");
+    expect(inferGameTag("【Mega Man 11】Double Gear System")).toBe("ロックマン");
+    expect(inferGameTag("【 スーパードンキーコング2 】蜂さんをわからせるだけ")).toBe("ドンキーコング");
+    expect(inferGameTag("【Nintendo Switch Sports Resort🎾】")).toBe("Nintendo Switch Sports");
+    expect(inferGameTag("【地獄アパート】怨恨の連鎖はここから始まった")).toBe("地獄アパート");
+    expect(inferGameTag("【RATSHAKER™】ネズミを掴んで！振れ！！！")).toBe("RATSHAKER");
+    expect(inferGameTag("【REC:REWIND】逆ループホラーってなんだ…？")).toBe("REC:REWIND");
+    expect(inferGameTag("【13Z-十三座戦記-】俺が13番目の干支ってワケ")).toBe("13Z-十三座戦記-");
+    expect(inferGameTag("ORBITALS ✦ オービタルズ┆penguin and freodore")).toBe("ORBITALS");
+    expect(inferGameTag("【A Place for Hue】メリークリスマス！！")).toBe("A Place for Hue");
+    expect(inferGameTag("【The Library】25^251312000冊の本があります。")).toBe("The Library");
+    expect(inferGameTag("【The Pale Demo】Abandoned Island Lighthouse Horror")).toBe("The Pale");
+    expect(inferGameTag("【SHRED A BILLION】10億ドルをシュレッダーに")).toBe("SHRED A BILLION");
+    expect(inferGameTag("【The Dandelion Endures.】Dandelions Can Parry Too")).toBe(
+      "The Dandelion Endures."
+    );
+    expect(inferGameTag("【#にじパーティランド】サンリオ パーティランド！")).toBe(
+      "サンリオ パーティランド"
+    );
+    expect(inferGameTag("【イナイレクロス】いつでもどこでもイナイレやろうぜ！！")).toBe(
+      "イナズマイレブン"
+    );
+    expect(inferGameTag("【FE 万紫千紅│最終回】夜明けの訪れ")).toBe("ファイアーエムブレム");
+    expect(inferGameTag("【 エイトリ 】ついに！夜班メインストーリー１話から！")).toBe("18TRIP");
+    expect(inferGameTag("【グランツーリスモ7】ニュルを攻めるぜ")).toBe("グランツーリスモ7");
+    expect(inferGameTag("⑧名作オブラ・ディン号の帰還にでびら・でぃんが挑む")).toBe(
+      "オブラ・ディン号の帰還"
+    );
+    expect(inferGameTag("【ネタバレが激しすぎるＲＰＧ―最後の敵の正体は勇者の父―】")).toBe(
+      "ネタバレが激しすぎるRPG"
+    );
+    expect(inferGameTag("【I AM YOUR BEAST】one last job")).toBe("I AM YOUR BEAST");
+    expect(inferGameTag("Finally convinced Bluebell to play | Naraka: Bladepoint")).toBe(
+      "Naraka: Bladepoint"
+    );
+    expect(inferGameTag("【RWBY: Grimm Eclipse】I'M GONNA BE A HUNTRESS !")).toBe(
+      "RWBY: Grimm Eclipse"
+    );
+    expect(inferGameTag("【Totally Reliable Delivery Service】きょうだいと配達")).toBe(
+      "Totally Reliable Delivery Service"
+    );
+    expect(inferGameTag("【 SUPERNORMAL 】 IS THIS GAME REALLY NORMAL???")).toBe("SUPERNORMAL");
+    expect(inferGameTag("【 PHOTOMALY 】 THESE PICTURES SEEM... WRONG....")).toBe("PHOTOMALY");
+    expect(inferGameTag("【GATEHOLT】 🐴")).toBe("GATEHOLT");
+    expect(inferGameTag("〖 Find the needle 〗ついに決着！")).toBe("Find the needle");
+    expect(inferGameTag("【BOO & BONES】お片付けをしたらかわいいおばけを")).toBe("BOO & BONES");
+    expect(inferGameTag("【 DESKTOP EXPLORER 】 HOW SCARY COULD IT BE???")).toBe(
+      "DESKTOP EXPLORER"
+    );
+    expect(inferGameTag("【地獄怨恨】レンコンかと思ったらエンコン…？")).toBe("地獄怨恨");
+    expect(inferGameTag("【Stockroom Syndrome Demo】Furniture Store Horror")).toBe(
+      "Stockroom Syndrome"
+    );
+    expect(inferGameTag("【 VILLAGE IN THE SHADE #6 *SPOILERS* 】")).toBe("VILLAGE IN THE SHADE");
+  });
+
   it("matches ポケモン", () => {
     expect(inferGameTag("ポケモンSV 色違い厳選")).toBe("ポケモン");
     expect(inferGameTag("Pokémon Scarlet playthrough")).toBe("ポケモン");
@@ -431,6 +505,10 @@ describe("inferStreamType", () => {
     expect(inferStreamType("Original Cover MV", 3)).toBe("music");
     expect(inferStreamType("【3DMV】デュエット cover", 2)).toBe("music");
     expect(inferStreamType("【踊ってみた】Snow halation #shorts", 1)).toBe("music");
+    expect(inferStreamType("#人ってただの筒じゃないですか 踊ってみました！#人筒ダンス", 1)).toBe(
+      "music"
+    );
+    expect(inferStreamType("初めての曲を歌ってみました！", 1)).toBe("music");
     expect(inferStreamType("【オリジナル曲】君を笑顔へ", 1)).toBe("music");
     expect(inferStreamType("にじさんじ歌リレー2026", 4)).toBe("music");
     expect(inferStreamType("アカペラで歌ってみた", 1)).toBe("music");

@@ -10,7 +10,7 @@ import {
   type MasterDataset,
   type RelationQualifier,
 } from "@nijina/schema";
-import { isMembersOnlyStream } from "./extractor.js";
+import { inferGameTag, isMembersOnlyStream } from "./extractor.js";
 
 function readYamlArray<T>(filePath: string, parseItem: (raw: unknown) => T): T[] {
   const rawText = readFileSync(filePath, "utf8");
@@ -53,6 +53,10 @@ export function loadMasterDataset(dataDir: string): MasterDataset {
       if (seenVideoIds.has(stream.youtubeVideoId)) return false;
       seenVideoIds.add(stream.youtubeVideoId);
       return true;
+    })
+    .map((stream) => {
+      const gameTag = inferGameTag(stream.title, stream.gameTag);
+      return gameTag && gameTag !== stream.gameTag ? { ...stream, gameTag } : stream;
     });
 
   const relationsDir = join(dataDir, "relations");
