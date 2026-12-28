@@ -2723,3 +2723,252 @@
   sourceUrl: https://www.youtube.com/watch?v=mXWunKlQpP4
   autoDerived: false
   addedVia: master
+
+# === Loop 60 curated qualifiers (enriching sparse degree=2 nodes) ===
+- id: rel-combo-debiroa-debi-roa
+  fromLiverId: debidebi-debiru
+  toLiverId: roa-yuzuki
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: でびロア"
+  labelEn: "Combo: DebiRoa"
+  detailJa: 「ふたりでワンツー！ 1-2-DEVIL」や「子育てクイズ もっとマイエンジェル」など多数のコラボ配信で親しまれるでびでび・でびると夢月ロアの悪魔コンビ。
+  detailEn: Iconic devil duo of Debidebi Debiru and Yuzuki Roa known for numerous collabs such as 1-2-DEVIL and My Angel.
+  sourceUrl: https://www.youtube.com/watch?v=trcaJLPbYdA
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-akuma3-ririmu-roa
+  fromLiverId: ririmu-makaino
+  toLiverId: roa-yuzuki
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "3悪魔コラボ: あくまのなつやすみ"
+  labelEn: "Collab: Akuma no Natsuyasumi"
+  detailJa: 魔界ノりりむ・夢月ロア・でびでび・でびるの3悪魔コラボ配信「あくまのなつやすみ」で共演。
+  detailEn: Collaborated in the 3-devil stream Akuma no Natsuyasumi alongside Debidebi Debiru.
+  sourceUrl: https://www.youtube.com/watch?v=kTC5srJYYsQ
+  autoDerived: false
+  addedVia: master
+- id: rel-music-genkai-jiyu-ver
+  fromLiverId: oh-jiyu
+  toLiverId: ver-vermillion
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 限界バトル"
+  labelEn: "Cover: Genkai Battle"
+  detailJa: 2025年4月公開の「限界バトル」4名コラボ歌唱（オ・ジユ／社築／加賀美ハヤト／Ver Vermillion）で共演。
+  detailEn: Performed together in the 4-member Genkai Battle cover alongside Kizuku Yashiro and Hayato Kagami.
+  sourceUrl: https://www.youtube.com/watch?v=24QNMoISbM8
+  autoDerived: false
+  addedVia: master
+- id: rel-music-genkai-jiyu-yashiro
+  fromLiverId: oh-jiyu
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 限界バトル"
+  labelEn: "Cover: Genkai Battle"
+  detailJa: 2025年4月公開の「限界バトル」4名コラボ歌唱（オ・ジユ／社築／加賀美ハヤト／Ver Vermillion）で共演。
+  detailEn: Performed together in the 4-member Genkai Battle cover alongside Hayato Kagami and Ver Vermillion.
+  sourceUrl: https://www.youtube.com/watch?v=24QNMoISbM8
+  autoDerived: false
+  addedVia: master
+- id: rel-music-genkai-jiyu-kagami
+  fromLiverId: oh-jiyu
+  toLiverId: hayato-kagami
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 限界バトル"
+  labelEn: "Cover: Genkai Battle"
+  detailJa: 2025年4月公開の「限界バトル」4名コラボ歌唱（オ・ジユ／社築／加賀美ハヤト／Ver Vermillion）で共演。
+  detailEn: Performed together in the 4-member Genkai Battle cover alongside Kizuku Yashiro and Ver Vermillion.
+  sourceUrl: https://www.youtube.com/watch?v=24QNMoISbM8
+  autoDerived: false
+  addedVia: master
+- id: rel-music-tenetene-gaon-ray
+  fromLiverId: gaon
+  toLiverId: akira-ray
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "歌ってみた: てねてね"
+  labelEn: "Cover: Tenetene"
+  detailJa: 2025年4月公開の「てねてね」デュエットカバーおよび「88☆彡」4名カバーでガオンと明楽レイが共演。
+  detailEn: Duet cover of Tenetene and 4-member cover of 88☆彡 by Gaon and Akira Ray.
+  sourceUrl: https://www.youtube.com/watch?v=X2UuU_F9VOQ
+  autoDerived: false
+  addedVia: master
+- id: rel-music-88-suha-ray
+  fromLiverId: suha-min
+  toLiverId: akira-ray
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 88☆彡"
+  labelEn: "Cover: 88☆彡"
+  detailJa: 2024年1月公開の「88☆彡」4名カバー（ミン・スゥーハ／ソ・ナギ／ガオン／明楽レイ）で共演。
+  detailEn: Sang together in the 4-member cover of 88☆彡 with So Nagi and Gaon.
+  sourceUrl: https://www.youtube.com/watch?v=iapaRPR4dRs
+  autoDerived: false
+  addedVia: master
+- id: rel-music-88-nagi-ray
+  fromLiverId: so-nagi
+  toLiverId: akira-ray
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 88☆彡"
+  labelEn: "Cover: 88☆彡"
+  detailJa: 2024年1月公開の「88☆彡」4名カバー（ミン・スゥーハ／ソ・ナギ／ガオン／明楽レイ）で共演。
+  detailEn: Sang together in the 4-member cover of 88☆彡 with Suha Min and Gaon.
+  sourceUrl: https://www.youtube.com/watch?v=iapaRPR4dRs
+  autoDerived: false
+  addedVia: master
+- id: rel-illust-looping-nagi-hari
+  fromLiverId: so-nagi
+  toLiverId: ryu-hari
+  directed: true
+  kind: other
+  scale: minor
+  labelJa: "歌ってみたイラスト担当: ループザルーム"
+  labelEn: "Cover Illustration: Looping the Rooms"
+  detailJa: 2026年4月公開のリュ・ハリ「ループザルーム」歌ってみた動画にて、ソ・ナギがイラストを担当。
+  detailEn: So Nagi provided the illustration for Ryu Hari's Looping the Rooms cover video in April 2026.
+  sourceUrl: https://www.youtube.com/watch?v=HZb5Q-9QFdA
+  autoDerived: false
+  addedVia: master
+- id: rel-music-bringiton-seffyna-mia
+  fromLiverId: seffyna
+  toLiverId: song-mia
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 劣等上等 (#미안하다피나야)"
+  labelEn: "Cover: BRING IT ON (#미안하다피나야)"
+  detailJa: 2022年4月公開のデビュー1周年記念カバー「劣等上等」（ソン・ミア／バン・ハダ／セフィナ）で共演。
+  detailEn: Performed together in the 1st-anniversary BRING IT ON cover alongside Ban Hada.
+  sourceUrl: https://www.youtube.com/watch?v=5zDArzL-rMc
+  autoDerived: false
+  addedVia: master
+- id: rel-music-bringiton-hada-mia
+  fromLiverId: ban-hada
+  toLiverId: song-mia
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 劣等上等 (#미안하다피나야)"
+  labelEn: "Cover: BRING IT ON (#미안하다피나야)"
+  detailJa: 2022年4月公開のデビュー1周年記念カバー「劣等上等」（ソン・ミア／バン・ハダ／セフィナ）で共演。
+  detailEn: Performed together in the 1st-anniversary BRING IT ON cover alongside Seffyna.
+  sourceUrl: https://www.youtube.com/watch?v=5zDArzL-rMc
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-helldivers2-ryoma-aia
+  fromLiverId: ryoma-barrenwort
+  toLiverId: aia-amare
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Helldivers 2 コラボ"
+  labelEn: "Helldivers 2 Collab"
+  detailJa: 2024年6月の「Helldivers 2」コラボ配信で涼舞 バレンウォート・アイア アマレ・フィナーナ 竜宮・クロード クローマークが共闘。
+  detailEn: Teamed up in the June 2024 Helldivers 2 collab alongside Finana Ryugu and Claude Clawmark.
+  sourceUrl: https://www.youtube.com/watch?v=9_py8OkjHio
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-helldivers2-ryoma-finana
+  fromLiverId: ryoma-barrenwort
+  toLiverId: finana-ryugu
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Helldivers 2 コラボ"
+  labelEn: "Helldivers 2 Collab"
+  detailJa: 2024年6月の「Helldivers 2」コラボ配信で涼舞 バレンウォート・アイア アマレ・フィナーナ 竜宮・クロード クローマークが共闘。
+  detailEn: Teamed up in the June 2024 Helldivers 2 collab alongside Aia Amare and Claude Clawmark.
+  sourceUrl: https://www.youtube.com/watch?v=9_py8OkjHio
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-helldivers2-ryoma-claude
+  fromLiverId: ryoma-barrenwort
+  toLiverId: claude-clawmark
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Helldivers 2 コラボ"
+  labelEn: "Helldivers 2 Collab"
+  detailJa: 2024年6月の「Helldivers 2」コラボ配信で涼舞 バレンウォート・アイア アマレ・フィナーナ 竜宮・クロード クローマークが共闘。
+  detailEn: Teamed up in the June 2024 Helldivers 2 collab alongside Aia Amare and Finana Ryugu.
+  sourceUrl: https://www.youtube.com/watch?v=9_py8OkjHio
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-jplesson-yuya-nagi
+  fromLiverId: shin-yuya
+  toLiverId: so-nagi
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "日本語勉強コラボ: ナギ先生"
+  labelEn: "Japanese Lesson w/ Nagi-sensei"
+  detailJa: 2020年6月の「日本語上手くなりたい！教えて！ナギ先生！」コラボ配信でシン・ユヤとソ・ナギが共演。
+  detailEn: Collaborated in the June 2020 Japanese study stream hosted by Shin Yuya with So Nagi.
+  sourceUrl: https://www.youtube.com/watch?v=QgRsBciZ4nE
+  autoDerived: false
+  addedVia: master
+- id: rel-music-12days-rosemi-pomu
+  fromLiverId: rosemi-lovelock
+  toLiverId: pomu-rainpuff
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 12 DAYS OF CHRISTMAS"
+  labelEn: "Cover: 12 DAYS OF CHRISTMAS"
+  detailJa: ロゼミ ラブロック主催のNIJISANJI EN総勢27名参加クリスマス合唱カバーで共演。
+  detailEn: Participated in Rosemi Lovelock's 27-member NIJISANJI EN Christmas group cover.
+  sourceUrl: https://www.youtube.com/watch?v=kHCpeT1dUfA
+  autoDerived: false
+  addedVia: master
+- id: rel-music-12days-rosemi-selen
+  fromLiverId: rosemi-lovelock
+  toLiverId: selen-tatsuki
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 12 DAYS OF CHRISTMAS"
+  labelEn: "Cover: 12 DAYS OF CHRISTMAS"
+  detailJa: ロゼミ ラブロック主催のNIJISANJI EN総勢27名参加クリスマス合唱カバーで共演。
+  detailEn: Participated in Rosemi Lovelock's 27-member NIJISANJI EN Christmas group cover.
+  sourceUrl: https://www.youtube.com/watch?v=kHCpeT1dUfA
+  autoDerived: false
+  addedVia: master
+- id: rel-music-12days-rosemi-kunai
+  fromLiverId: rosemi-lovelock
+  toLiverId: kunai-nakasato
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 12 DAYS OF CHRISTMAS"
+  labelEn: "Cover: 12 DAYS OF CHRISTMAS"
+  detailJa: ロゼミ ラブロック主催のNIJISANJI EN総勢27名参加クリスマス合唱カバーで共演。
+  detailEn: Participated in Rosemi Lovelock's 27-member NIJISANJI EN Christmas group cover.
+  sourceUrl: https://www.youtube.com/watch?v=kHCpeT1dUfA
+  autoDerived: false
+  addedVia: master
+- id: rel-music-12days-rosemi-victoria
+  fromLiverId: rosemi-lovelock
+  toLiverId: victoria-brightshield
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 12 DAYS OF CHRISTMAS"
+  labelEn: "Cover: 12 DAYS OF CHRISTMAS"
+  detailJa: ロゼミ ラブロック主催のNIJISANJI EN総勢27名参加クリスマス合唱カバーで共演。
+  detailEn: Participated in Rosemi Lovelock's 27-member NIJISANJI EN Christmas group cover.
+  sourceUrl: https://www.youtube.com/watch?v=kHCpeT1dUfA
+  autoDerived: false
+  addedVia: master

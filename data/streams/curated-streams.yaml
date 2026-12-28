@@ -124,3 +124,179 @@
   streamType: music
   isMembersOnly: false
   addedVia: master
+- id: cur-trcaJLPbYdA
+  youtubeVideoId: trcaJLPbYdA
+  title: ふたりでワンツー！ 1-2-DEVIL【夢月ロア/でびでび・でびる】
+  description: 出演：夢月ロア・でびでび・でびる（でびでび・でびるチャンネル公開）
+  hostLiverId: debidebi-debiru
+  participantIds:
+    - debidebi-debiru
+    - roa-yuzuki
+  publishedAt: 2019-07-12T15:27:53.000Z
+  status: archive
+  streamType: collab
+  isMembersOnly: false
+  addedVia: master
+- id: cur-kTC5srJYYsQ
+  youtubeVideoId: kTC5srJYYsQ
+  title: あくまのなつやすみ【魔界ノりりむ/夢月ロア/でびでび・でびる】
+  description: 出演：魔界ノりりむ・夢月ロア・でびでび・でびる（でびでび・でびるチャンネル公開）
+  hostLiverId: debidebi-debiru
+  participantIds:
+    - debidebi-debiru
+    - roa-yuzuki
+    - ririmu-makaino
+  publishedAt: 2019-08-11T15:33:37.000Z
+  status: archive
+  streamType: collab
+  isMembersOnly: false
+  addedVia: master
+- id: cur-XhqJY6vCIxk
+  youtubeVideoId: XhqJY6vCIxk
+  title: 【子育てクイズ もっとマイエンジェル 】でびロア、はじめての子育て！！【夢月ロア/でびでび・でびる】
+  description: 出演：夢月ロア・でびでび・でびる（夢月ロアチャンネル公開）
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - debidebi-debiru
+  publishedAt: 2020-06-19T15:54:33.000Z
+  status: archive
+  streamType: collab
+  isMembersOnly: false
+  addedVia: master
+- id: cur-24QNMoISbM8
+  youtubeVideoId: 24QNMoISbM8
+  title: 【歌ってみた】限界バトル / オ ジユ, 社築, 加賀美ハヤト, Ver Vermillion【にじさんじ】
+  description: 歌唱：オ・ジユ / Ver Vermillion / 社築 / 加賀美ハヤト（オ・ジユチャンネル公開）
+  hostLiverId: oh-jiyu
+  participantIds:
+    - oh-jiyu
+    - kizuku-yashiro
+    - hayato-kagami
+    - ver-vermillion
+  publishedAt: 2025-04-24T09:00:06.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-X2UuU_F9VOQ
+  youtubeVideoId: X2UuU_F9VOQ
+  title: 【歌ってみた】 てねてね 【にじさんじ / ガオン & 明楽レイ】
+  description: 歌唱：ガオン・明楽レイ（ガオンチャンネル公開）
+  hostLiverId: gaon
+  participantIds:
+    - gaon
+    - akira-ray
+  publishedAt: 2025-04-01T11:30:32.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-iapaRPR4dRs
+  youtubeVideoId: iapaRPR4dRs
+  title: 88☆彡 ｜Suha, Nagi, Gaon, Ray (cover) 【歌ってみた】
+  description: 歌唱：ミン・スゥーハ / ソ・ナギ / ガオン / 明楽レイ（ミン・スゥーハチャンネル公開）
+  hostLiverId: suha-min
+  participantIds:
+    - suha-min
+    - so-nagi
+    - gaon
+    - akira-ray
+  publishedAt: 2024-01-25T11:00:10.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-5zDArzL-rMc
+  youtubeVideoId: 5zDArzL-rMc
+  title: 【歌ってみた】 Giga - '劣等上等'(BRING IT ON) #미안하다피나야 커버 【にじさんじ】
+  description: 歌唱：ソン・ミア / バン・ハダ / セフィナ（セフィナチャンネル公開）
+  hostLiverId: seffyna
+  participantIds:
+    - seffyna
+    - song-mia
+    - ban-hada
+  publishedAt: 2022-04-30T15:30:12.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-9_py8OkjHio
+  youtubeVideoId: 9_py8OkjHio
+  title: 【Helldivers 2】 Collab w/ Aia, Finana, and Claude senpais!! 【NIJISANJI EN | Ryoma Barrenwort】
+  description: "Collaborators: Ryoma Barrenwort, Aia Amare, Finana Ryugu, Claude Clawmark (Ryoma Barrenwort channel)"
+  hostLiverId: ryoma-barrenwort
+  participantIds:
+    - ryoma-barrenwort
+    - aia-amare
+    - finana-ryugu
+    - claude-clawmark
+  publishedAt: 2024-06-07T02:27:34.000Z
+  status: archive
+  streamType: collab
+  isMembersOnly: false
+  addedVia: master
+- id: cur-QgRsBciZ4nE
+  youtubeVideoId: QgRsBciZ4nE
+  title: 【🔴 LIVE 】 日本語上手くなりたい！教えて！ナギ先生！ 【 NIJISANJI KR｜Yuya 】
+  description: 出演：シン・ユヤ / ソ・ナギ（シン・ユヤチャンネル公開）
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - so-nagi
+  publishedAt: 2020-06-21T16:29:59.000Z
+  status: archive
+  streamType: collab
+  isMembersOnly: false
+  addedVia: master
+- id: cur-NB_lCy1usUA
+  youtubeVideoId: NB_lCy1usUA
+  title: 🎃Mrs.Pumpkinの滑稽な夢🎃 NariｘHariｘJiyuｘKiru 一周年Cover
+  description: 歌唱：ヤン・ナリ / オ・ジユ / シン・ギル / リュ・ハリ（ヤン・ナリチャンネル公開・元NIJISANJI KR 4期生1周年記念カバー）
+  hostLiverId: yang-nari
+  participantIds:
+    - yang-nari
+    - oh-jiyu
+    - ryu-hari
+  publishedAt: 2021-10-16T11:30:11.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-kHCpeT1dUfA
+  youtubeVideoId: kHCpeT1dUfA
+  title: 【12 DAYS OF CHRISTMAS】 Cover by NIJISANJI EN🎄
+  description: Hosted/mixed by Rosemi Lovelock with 27 NIJISANJI EN talents including Pomu Rainpuff, Selen Tatsuki, Victoria Brightshield, and Kunai Nakasato.
+  hostLiverId: rosemi-lovelock
+  participantIds:
+    - rosemi-lovelock
+    - elira-pendora
+    - pomu-rainpuff
+    - finana-ryugu
+    - selen-tatsuki
+    - petra-gurin
+    - reimu-endou
+    - millie-parfait
+    - ike-eveland
+    - luca-kaneshiro
+    - vox-akuma
+    - shu-yamino
+    - sonny-brisko
+    - alban-knox
+    - maria-marionette
+    - ren-zotto
+    - aia-amare
+    - kotoka-torahime
+    - doppio-dropscythe
+    - meloco-kyoran
+    - yu-q-wilson
+    - vezalius-bandage
+    - vantacrow-bringer
+    - claude-clawmark
+    - victoria-brightshield
+    - kunai-nakasato
+  publishedAt: 2023-12-24T04:00:08.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master

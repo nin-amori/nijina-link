@@ -517,6 +517,18 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新着 D1 配信タイトルの点検）
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
 
+### Loop 60（2026-12-29）— 日次自律ループ: 疎結合ノード（`degree = 2` ライバー11名）実在コラボ・関係性補完
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,163` 件・公開配信 `3,167` 件 / `8,510` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,655 / 3,167` 件・孤立ノード `0` 件を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions（Loop C `52326967535`・Loop B `52319366604` 等）すべて Green。一方、本番スナップショット上で `degree = 2` の疎結合ノードが `12` 名（`pomu-rainpuff`, `selen-tatsuki`, `ryoma-barrenwort`, `kunai-nakasato`, `victoria-brightshield`, `oh-jiyu`, `ryu-hari`, `akira-ray`, `roa-yuzuki`, `tsumugu-kataribe`, `shin-yuya`, `song-mia`）残存していた
+- **データ・テスト改善（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページで実在・公開（HTTP 200）を実測検証済みのコラボ配信・歌動画 11 本（`trcaJLPbYdA` 1-2-DEVIL / `kTC5srJYYsQ` あくまのなつやすみ / `XhqJY6vCIxk` 子育てクイズ / `24QNMoISbM8` 限界バトル / `X2UuU_F9VOQ` てねてね / `iapaRPR4dRs` 88☆彡 / `5zDArzL-rMc` 劣等上等 / `9_py8OkjHio` Helldivers 2 / `QgRsBciZ4nE` 日本語先生 / `NB_lCy1usUA` Mrs.Pumpkinの滑稽な夢 / `kHCpeT1dUfA` 12 DAYS OF CHRISTMAS Cover ※EN 26名）を `data/streams/curated-streams.yaml`（`addedVia: master`, `isMembersOnly: false`）へ追加
+  - `data/relations/qualifiers.yaml` に「でびロア（`combo_nickname`）」および上記コラボ・`HZb5Q-9QFdA`（ソ・ナギ イラスト担当）の `sourceUrl` 付き関係性修飾 19 件を追加
+  - `packages/graph-engine/test/graph.test.ts` に上記 10 名の最小次数回帰アサーションを追加（ローカルスナップショット: `1,245` 配信 / `8,658` エッジ / メン限 `0` 件）
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 92/92 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `439.31 kB`・gzip `124.99 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類頻出タイトル追加（`進撃の巨人3`, `ピクミン4`, `Sloppy Forgeries`, `No Visitors Allowed`, `Just Weeding`, `vholume` 等）
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+  - ワークスペース上のローカルUI改善（パンくず・ライバーコンボボックス等）の整理・検証
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
