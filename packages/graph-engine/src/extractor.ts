@@ -262,11 +262,11 @@ export function inferStreamType(
 }
 
 const GAME_TAG_RULES: Array<[RegExp, string]> = [
-  [/minecraft|マイクラ|にじ鯖|にじクラ/i, "Minecraft"],
+  [/minecraft|マイクラ|マインクラフト|にじ鯖|にじサバ|にじクラ/i, "Minecraft"],
   [/apex|(?<![ァ-ヴー])エペ(?![ァ-ヴー])/i, "APEX Legends"],
   [/valorant|ヴァロ|valo\s*部門/i, "VALORANT"],
   [/\bgta\s*(?:6|vi)\b|grand\s*theft\s*auto\s*(?:6|vi)\b/i, "GTA VI"],
-  [/gta|ストグラ|vcr\s*story|#?vcrstory|grand\s*theft\s*auto/i, "GTA V"],
+  [/gta|ストグラ|vcr\s*story|#?vcrstory|#?vstcity|grand\s*theft\s*auto/i, "GTA V"],
   [/マリカ|マリオカート|mario\s*kart/i, "Mario Kart"],
   [/スト6|スト６|street\s*fighter|ストリートファイター/i, "Street Fighter 6"],
   [/雀魂|麻雀|mahjong\s*soul/i, "雀魂"],
@@ -274,17 +274,20 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/スプラ|splatoon|イカ祭り/i, "Splatoon"],
   [/ポケモン|ポケットモンスター|pok[eé]mon/i, "ポケモン"],
   [/\bark\b|にじark/i, "ARK"],
-  [/モンハン|monster hunter|ワイルズ|mhwilds/i, "Monster Hunter"],
+  [/モンハン|モンスターハンター|monster\s*hunter|ワイルズ|mhwilds/i, "Monster Hunter"],
   [/league of legends|\blol\b/i, "League of Legends"],
   [/overwatch|オーバーウォッチ|\bow2\b/i, "Overwatch"],
   [/マスターデュエル|遊戯王|master duel/i, "遊戯王マスターデュエル"],
   [/dead by daylight|\bdbd\b/i, "Dead by Daylight"],
-  [/among us|アモアス/i, "Among Us"],
+  [/among\s*us|アモアス/i, "Among Us"],
   [/trpg|クトゥルフ|coc/i, "TRPG"],
   [/elden ring|エルデンリング/i, "Elden Ring"],
   [/スマブラ|smash bros/i, "スマブラ"],
   [/pukey\s*goddess/i, "PUKEY GODDESS SHOT TRICK"],
-  [/ゼルダ|zelda/i, "ゼルダの伝説"],
+  [
+    /ゼルダ|zelda|\btloz\b|ocarina\s+of\s+time|majora's\s+mask|twilight\s+princess|wind\s+waker|breath\s+of\s+the\s+wild|tears\s+of\s+the\s+kingdom/i,
+    "ゼルダの伝説",
+  ],
   [/恐応研式|恐怖診断/i, "恐応研式 恐怖診断"],
   [/potato\s*please/i, "Potato Please"],
   [/\bdeadlock\b|デッドロック/i, "Deadlock"],
@@ -337,7 +340,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/gartic\s*phone/i, "Gartic Phone"],
   [/lobotomy\s*corporation/i, "Lobotomy Corporation"],
   [/bloodborne|ブラッドボーン/i, "Bloodborne"],
-  [/アークナイツ：?エンドフィールド|arknights:\s*endfield/i, "アークナイツ：エンドフィールド"],
+  [/アークナイツ[:：]?エンドフィールド|arknights:\s*endfield/i, "アークナイツ：エンドフィールド"],
   [/seven\s*nights?\s*ghost/i, "Seven Nights Ghost"],
   [/sekiro|隻狼/i, "SEKIRO"],
   [/undertale|アンダーテール/i, "UNDERTALE"],
@@ -403,12 +406,39 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/the\s*midnight\s*walk/i, "The Midnight Walk"],
   [/endacopia/i, "Endacopia"],
   [/stardew\s*valley|スタバレ/i, "Stardew Valley"],
+  [/phantom\s*blade\s*zero/i, "Phantom Blade Zero"],
+  [/めっちゃカメレオン/i, "めっちゃカメレオン"],
+  [/ゴースト\s*トリック|ghost\s*trick/i, "ゴースト トリック"],
+  [/アマガミ/i, "アマガミ"],
+  [/ルーンファクトリー|rune\s*factory/i, "ルーンファクトリー"],
+  [/\baion\s*2\b/i, "AION2"],
+  [/moldwasher/i, "Moldwasher"],
+  [/little\s*goody\s*two\s*shoes/i, "Little Goody Two Shoes"],
+  [/astrophobia/i, "Astrophobia"],
+  [/folded\s*fables/i, "Folded Fables"],
+  [/bills\s*must\s*be\s*paid/i, "BILLS MUST BE PAID"],
+  [/incursion\s*red\s*river/i, "Incursion Red River"],
+  [/\bbackrooms\b/i, "Backrooms"],
+  [/宇宙恐竜-?ゼットン-?に恋して/i, "宇宙恐竜-ゼットン-に恋して"],
+  [/don't\s*drop\s*the\s*cake/i, "Don't Drop The Cake"],
+  [/warhammer\s*survivors/i, "Warhammer Survivors"],
+  [/dice\s*hoarder/i, "Dice Hoarder"],
+  [/strangepool|変なプール/i, "StrangePool"],
+  [/fall\s*guys/i, "Fall Guys"],
+  [/\bplayrooms\b/i, "PLAYROOMS"],
+  [/santa\s*claus\s*in\s*trouble/i, "Santa Claus in Trouble"],
+  [/\bliminoid\b/i, "LIMINOID"],
+  [/\bball\s*picker\b/i, "BALL PICKER"],
+  [/\bpool\s*loop\b/i, "POOL LOOP"],
+  [/double\s*whammy/i, "Double Whammy"],
+  [/brick\s*by\s*brick/i, "Brick by Brick"],
 ];
 
 export function inferGameTag(text: string, existing?: string | null): string | undefined {
   if (existing && existing.trim().length > 0) return existing.trim();
+  const normalizedText = text.normalize("NFKC");
   for (const [re, tag] of GAME_TAG_RULES) {
-    if (re.test(text)) return tag;
+    if (re.test(normalizedText)) return tag;
   }
   return undefined;
 }

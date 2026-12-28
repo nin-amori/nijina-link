@@ -302,6 +302,42 @@ describe("inferGameTag", () => {
     expect(inferGameTag("【 Stardew Valley 】スローライフ")).toBe("Stardew Valley");
   });
 
+  it("matches Loop 57 NFKC normalization, variant fixes, and expanded game rules", () => {
+    expect(inferGameTag("𝔽𝔽𝟙𝟜 | 星芒祭2026 + メリクリ")).toBe("FINAL FANTASY");
+    expect(inferGameTag("【アークナイツ：エンドフィールド】#19")).toBe("アークナイツ：エンドフィールド");
+    expect(inferGameTag("【マインクラフト】にじサバ観光")).toBe("Minecraft");
+    expect(inferGameTag("【AmongUs】久々の宇宙旅行")).toBe("Among Us");
+    expect(inferGameTag("【モンスターハンター ダブルクロス】")).toBe("Monster Hunter");
+    expect(inferGameTag("【#VSTCity】院長日記 DAY5")).toBe("GTA V");
+    expect(inferGameTag("【TLOZ: OCARINA OF TIME ⑼】")).toBe("ゼルダの伝説");
+    expect(inferGameTag("【Phantom Blade Zero】Fifty-nine Days to Live")).toBe("Phantom Blade Zero");
+    expect(inferGameTag("【めっちゃカメレオン】初見プレイ")).toBe("めっちゃカメレオン");
+    expect(inferGameTag("花畑チャイカとゴースト トリック")).toBe("ゴースト トリック");
+    expect(inferGameTag("【アマガミ】最高のクリスマス")).toBe("アマガミ");
+    expect(inferGameTag("【ルーンファクトリー4スペシャル】#02")).toBe("ルーンファクトリー");
+    expect(inferGameTag("【AION2】シーズン2 新ダンジョン")).toBe("AION2");
+    expect(inferGameTag("【Moldwasher】Comfy Moldwashing")).toBe("Moldwasher");
+    expect(inferGameTag("【Little Goody Two Shoes】#6")).toBe("Little Goody Two Shoes");
+    expect(inferGameTag("【Astrophobia】Cosmic Horror")).toBe("Astrophobia");
+    expect(inferGameTag("【Folded Fables】お片付け")).toBe("Folded Fables");
+    expect(inferGameTag("【BILLS MUST BE PAID】Time to Win")).toBe("BILLS MUST BE PAID");
+    expect(inferGameTag("new game | Incursion Red River")).toBe("Incursion Red River");
+    expect(inferGameTag("【VSF BACKROOMS】lets get liminal")).toBe("Backrooms");
+    expect(inferGameTag("【宇宙恐竜-ゼットン-に恋して Winter Episode】")).toBe("宇宙恐竜-ゼットン-に恋して");
+    expect(inferGameTag("【Don't Drop The Cake】")).toBe("Don't Drop The Cake");
+    expect(inferGameTag("【WARHAMMER SURVIVORS】FIRST TIME PLAYING!")).toBe("Warhammer Survivors");
+    expect(inferGameTag("Dice Hoarder│いい音チルゲー")).toBe("Dice Hoarder");
+    expect(inferGameTag("꒰変なプール / StrangePool꒱")).toBe("StrangePool");
+    expect(inferGameTag("【fall guys】1位とったらラーメン")).toBe("Fall Guys");
+    expect(inferGameTag("HORROR BALLS [PLAYROOMS]")).toBe("PLAYROOMS");
+    expect(inferGameTag("【Santa Claus in Trouble】")).toBe("Santa Claus in Trouble");
+    expect(inferGameTag("【LIMINOID】夢のような世界")).toBe("LIMINOID");
+    expect(inferGameTag("【BALL PICKER】球拾い")).toBe("BALL PICKER");
+    expect(inferGameTag("無限ループするプール【 POOL LOOP 】")).toBe("POOL LOOP");
+    expect(inferGameTag("[Double Whammy] ギターショップ")).toBe("Double Whammy");
+    expect(inferGameTag("Brick by Brick│レンガのいい音")).toBe("Brick by Brick");
+  });
+
   it("matches ポケモン", () => {
     expect(inferGameTag("ポケモンSV 色違い厳選")).toBe("ポケモン");
     expect(inferGameTag("Pokémon Scarlet playthrough")).toBe("ポケモン");

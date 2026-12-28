@@ -479,6 +479,19 @@
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
   - 疎結合ノード（`chitose-kudou`, `nara-haramaung` 等の接続数 1〜2 ライバー）の公認ユニット・コラボ履歴の補完検討
 
+### Loop 57（2026-12-28）— 日次自律ループ: `inferGameTag` NFKC 正規化＆新着ゲームルール拡充（138 → 163ルール）
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,141` 件・公開配信 `3,133` 件 / `8,511` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,579 / 3,133` 件・孤立ノード `0` 件を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 10 run すべて Green。一方、装飾 Unicode（`𝔽𝔽𝟙𝟜`）や空白なし表記（`AmongUs`）・日本語フル表記（`マインクラフト`/`にじサバ`/`モンスターハンター`）・GTA スト鯖（`#VSTCity`）・新着タイトル（`Phantom Blade Zero` / `めっちゃカメレオン` / `BALL PICKER` 等）が未分類のまま蓄積していた
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `inferGameTag` へ `text.normalize("NFKC")` を導入し、`𝔽𝔽𝟙𝟜`（→ `FINAL FANTASY`）等の装飾・全角文字を正規化照合するよう改善（NFKC で全角コロン `：` が `:` へ変換される `アークナイツ：エンドフィールド` も `[:：]?` で両対応化）
+  - 既設ルールの表記ゆれ補完（`Minecraft` ← `マインクラフト`/`にじサバ`、`GTA V` ← `#?vstcity`、`Monster Hunter` ← `モンスターハンター`、`Among Us` ← `among\s*us`、`ゼルダの伝説` ← `\btloz\b`/`Ocarina of Time` 等）を実施
+  - `GAME_TAG_RULES` に新着・頻出 **25 ルール**（`Phantom Blade Zero`, `めっちゃカメレオン`, `ゴースト トリック`, `アマガミ`, `ルーンファクトリー`, `AION2`, `Moldwasher`, `Little Goody Two Shoes`, `Astrophobia`, `Folded Fables`, `BILLS MUST BE PAID`, `Incursion Red River`, `Backrooms`, `宇宙恐竜-ゼットン-に恋して`, `Don't Drop The Cake`, `Warhammer Survivors`, `Dice Hoarder`, `StrangePool`, `Fall Guys`, `PLAYROOMS`, `Santa Claus in Trouble`, `LIMINOID`, `BALL PICKER`, `POOL LOOP`, `Double Whammy`, `Brick by Brick`）を追加（138 → **163 ルール**）
+  - 本番 `3,133` 件タイトル照合で `+57` 件の追加タグ付与（`1,579 → 1,636` 件）を確認し、`extractor.test.ts` に NFKC・表記ゆれ・新規ルール検証テスト（33 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 90/90 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 疎結合ノード（`chitose-kudou` 等接続数 1〜2 ライバー）の公認コラボ履歴・ユニット補完検討
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への継続点検
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
