@@ -93,6 +93,39 @@ describe("collaborator extraction golden set", () => {
     expect(peakWithLunlun.participantIds.sort()).toEqual(["lunlun", "rena-yorumi"]);
   });
 
+  it("matches YouTube @handle mentions in FirstLast/LastFirst and suffix forms while guarding emails and absences", () => {
+    const res = extractCollaborators(
+      {
+        title: "【コラボ】w/ @MariaMarionette & @ShuYamino",
+        description:
+          "Guests: @petragurin @MononobeAlice @Kaisei_nijisanji @KokonamiIruka_Y4T4 @YuQ.Wilson / Absent: @UshimiIchigo (今回不参加) / Contact: info@MariaMarionette.example",
+        hostLiverId: "millie-parfait",
+      },
+      dataset.livers
+    );
+    expect(res.excluded).toBe(false);
+    expect(res.participantIds.sort()).toEqual([
+      "alice-mononobe",
+      "iruka-kokonami",
+      "kaisei",
+      "maria-marionette",
+      "millie-parfait",
+      "petra-gurin",
+      "shu-yamino",
+      "yu-q-wilson",
+    ]);
+
+    const emailOnly = extractCollaborators(
+      {
+        title: "【雑談】お問い合わせについて",
+        description: "連絡先: support@MariaMarionette.example / @UshimiIchigo (お休み)",
+        hostLiverId: "millie-parfait",
+      },
+      dataset.livers
+    );
+    expect(emailOnly.participantIds).toEqual(["millie-parfait"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

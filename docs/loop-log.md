@@ -590,6 +590,18 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類新着配信の継続点検および疎結合ノード（`tsumugu-kataribe`, `song-mia`）の実在コラボ補完検討
   - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
 
+### Loop 66（2026-12-29）— 日次自律ループ: YouTube `@handle` メンションからのコラボ抽出対応＆不参加注記ガード
+- **観測**: `/api/health` 正常（`240` ライバー / 公開配信 `3,194` 件・D1配信 `3,195` 件 / `8,721` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,819 / 3,194` 件（`57.0%`）・`degree <= 2` 疎結合ノード `2` 件（`tsumugu-kataribe`, `song-mia`）を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 10 run すべて Green。一方、タイトル・概要欄で `@MariaMarionette`・`@petragurin`・`@MononobeAlice`・`@Kaisei_nijisanji`・`@KokonamiIruka_Y4T4`・`@YuQ.Wilson` 等の YouTube `@handle` 形式で言及された共演者が未抽出（`60` 配信・`179` 名分の共演リンク漏れ、`37` 配信が単独扱い）となっていることを発見
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `buildUniqueCollapsedHandleMap`（`nameEn` の `FirstLast` / 2語 `LastFirst` を記号除去小文字化・5文字以上・全240名中衝突ゼロの一意キーのみ登録）および `extractMentionedHandleLiverIds`（メール誤爆防止境界 `(?<![a-z0-9_])@([a-z0-9_.-]{5,})(?![a-z0-9_])`＋`_(?:nijisanji|2434|y4t4|en|jp|id|kr)$` サフィックス除去）を新設し、`extractCollaborators` で `youtube_handle` 照合を追加
+  - `stripCollabPromoBoilerplate` に `@handle (今回不参加)` / `(お休み)` / `(欠席)` 等の明示的不参加注記を除外するガードを追加
+  - 本番 `3,194` 件の `rss-*` 配信に対する実モジュール照合で `60` 配信・`+179` 名分の共演リンク追加（`removed: 0`、単独→複数人 `37` 件、`live → collab` `24` 件）を確認し、ゴールデンセット 1 ケース（計 11 ケース）と単体テスト 1 件を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 99/99 PASS**、`pnpm run build` PASS（ローカル `1,245` 配信 / `8,658` エッジ / Worker SSR `1,477.13 kB`・クライアントエントリ `448.54 kB`・gzip `126.44 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等の未コミット変更）の整理・検証・PR 化検討
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類新着配信の継続点検および疎結合ノード（`tsumugu-kataribe`, `song-mia`）の実在コラボ補完検討
+  - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

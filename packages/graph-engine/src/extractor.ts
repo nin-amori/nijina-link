@@ -131,11 +131,72 @@ function stripCollabPromoBoilerplate(text: string): string {
   return text
     .replace(/鏡音レン/g, " ")
     .replace(/▼\s*同期のチャンネル(?:\s*@[A-Za-z0-9_.-]+)+/g, " ")
+    .replace(/@[A-Za-z0-9_.-]+\s*[（(][^）)\n]{0,16}(?:不参加|お休み|欠席)[^）)\n]*[）)]/g, " ")
     .replace(/【[^】\n]*オリジナルグッズ販売[^】\n]*】/g, " ")
     .replace(
       /(?:◇おしらせ[①②③]?◇\s*)?[A-Za-z0-9\u3040-\u309F\u30A1-\u30F6\u4E00-\u9FFF・ー]{1,20}\s*[×xX]\s*[A-Za-z0-9\u3040-\u309F\u30A1-\u30F6\u4E00-\u9FFF・ー]{1,20}\s*個人グッズ販売/g,
       " "
     );
+}
+
+const HANDLE_BRANCH_SUFFIX_RE = /_(?:nijisanji|2434|y4t4|en|jp|id|kr)$/i;
+
+function collapseAsciiHandleKey(raw: string): string {
+  return raw.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * Builds an unambiguous lookup from collapsed FirstLast / LastFirst English
+ * names (length >= 5) to liver IDs for YouTube @handle mention matching.
+ */
+function buildUniqueCollapsedHandleMap(livers: Liver[]): Map<string, string> {
+  const counts = new Map<string, number>();
+  const target = new Map<string, string>();
+
+  for (const liver of livers) {
+    const parts = liver.nameEn.trim().split(/\s+/).filter(Boolean);
+    const keys = new Set<string>();
+    const collapsed = collapseAsciiHandleKey(parts.join(""));
+    if (collapsed.length >= 5 && !GENERIC_COLLAB_ALIAS_SKIP.has(collapsed)) {
+      keys.add(collapsed);
+    }
+    if (parts.length === 2) {
+      const reversed = collapseAsciiHandleKey(`${parts[1]}${parts[0]}`);
+      if (reversed.length >= 5 && !GENERIC_COLLAB_ALIAS_SKIP.has(reversed)) {
+        keys.add(reversed);
+      }
+    }
+    for (const key of keys) {
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+      target.set(key, liver.id);
+    }
+  }
+
+  const unique = new Map<string, string>();
+  for (const [key, count] of counts.entries()) {
+    if (count === 1) {
+      const id = target.get(key);
+      if (id) unique.set(key, id);
+    }
+  }
+  return unique;
+}
+
+function extractMentionedHandleLiverIds(
+  text: string,
+  uniqueHandleMap: Map<string, string>
+): Set<string> {
+  const matched = new Set<string>();
+  const re = /(?<![a-z0-9_])@([a-z0-9_.-]{5,})(?![a-z0-9_])/gi;
+  for (const match of text.matchAll(re)) {
+    const rawHandle = match[1];
+    if (!rawHandle) continue;
+    const stripped = rawHandle.replace(HANDLE_BRANCH_SUFFIX_RE, "");
+    const key = collapseAsciiHandleKey(stripped);
+    const liverId = uniqueHandleMap.get(key);
+    if (liverId) matched.add(liverId);
+  }
+  return matched;
 }
 
 function normalize(input: string): string {
@@ -225,6 +286,8 @@ export function extractCollaborators(
   const rawNoUrl = cleanedForCollab.replace(URL_RE, " ").replace(/\s+/g, " ").trim();
   const normalizedNoUrl = rawNoUrl.toLowerCase();
   const ambiguousAliases = buildAmbiguousAliasSet(livers);
+  const uniqueHandleMap = buildUniqueCollapsedHandleMap(livers);
+  const mentionedHandleIds = extractMentionedHandleLiverIds(cleanedForCollab, uniqueHandleMap);
 
   const participants = new Set<string>([stream.hostLiverId]);
   const matchedBy: Record<string, string[]> = {};
@@ -244,6 +307,9 @@ export function extractCollaborators(
       ).test(normalized)
     ) {
       reasons.push("x_handle");
+    }
+    if (mentionedHandleIds.has(liver.id)) {
+      reasons.push("youtube_handle");
     }
 
     const candidates = [liver.nameJa, liver.nameEn, ...liver.aliases];

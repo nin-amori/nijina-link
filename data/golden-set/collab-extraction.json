@@ -88,5 +88,21 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["yusei-kitami"],
     "expectedExcluded": false
+  },
+  {
+    "id": "youtube-handle-first-last-and-non-participant-guard",
+    "title": "【SLAY THE SPIRE 2】CLIMBING THE SPIRE WITH @MariaMarionette",
+    "description": "Team: @petragurin @MononobeAlice @KokonamiIruka_Y4T4 @YuQ.Wilson / @UshimiIchigo (今回不参加)",
+    "hostLiverId": "millie-parfait",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [
+      "millie-parfait",
+      "maria-marionette",
+      "petra-gurin",
+      "alice-mononobe",
+      "iruka-kokonami",
+      "yu-q-wilson"
+    ],
+    "expectedExcluded": false
   }
 ]
