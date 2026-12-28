@@ -174,7 +174,7 @@
   oshiMark: 🥂
   youtubeChannelId: UC6wvdADTJ88OfIbJYIpAaDA
   xHandle: Fuwa_Minato
-  waveId: 夜王国
+  waveId: yoru-okoku
   unitIds:
     - rof-mao
     - meshers
@@ -396,7 +396,9 @@
   oshiMark: 🌺
   youtubeChannelId: UCbLgcjfsUaCUgJh9SVit8kw
   xHandle: Hana_Macchia
-  unitIds: []
+  waveId: 3setbbq
+  unitIds:
+    - 3setbbq
   summaryJa: 元NIJISANJI ID出身。英語・インドネシア語・日本語でJPとENの架け橋になる存在。
   summaryEn: Former ID liver bridging JP, ID, and EN communities with effortless warmth.
   avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_kjeyCmIdOjQtjwdUoqqcfQLWq0_aM1Dc4qyvaiqgBCPg=s176-c-k-c0x00ffffff-no-rj
@@ -461,6 +463,7 @@
   oshiMark: 💧
   youtubeChannelId: UCmZ1Rbthn-6Jm_qOGjYsh5A
   xHandle: honmono_ibrahim
+  waveId: mayfu
   unitIds: []
   summaryJa: 元石油王。大型サーバー企画や大会の常連で、絶妙な距離感とトークで多くの絡みを生む。
   summaryEn: Ex-oil magnate bringing calm wit to major server events and tournaments.
@@ -701,10 +704,11 @@
   oshiMark: 🌶
   youtubeChannelId: UCNW1Ex0r6HsWRD4LCtPwvoQ
   xHandle: 333akina
-  waveId: benizuwaigani
+  waveId: benizuwai
   unitIds:
     - meshers
     - nanajigen-seitokai
+    - rain-drops
   summaryJa: メッシャーズ・紅ズワイガニ。圧倒的な歌唱力と明るいトーク、熱いゲーム配信で幅広いファンに支持。
   summaryEn: Energetic vocalist and entertainer in Meshers known for heartfelt
     music and variety streams.
@@ -1253,6 +1257,7 @@
   oshiMark: 📕
   youtubeChannelId: UCdpUojq0KWZCN9bxXnZwz5w
   xHandle: ars_almal
+  waveId: blues
   unitIds: []
   summaryJa: 駆け出しの魔法使い。マイクラやRPGの長時間配信、そしてエビマルをはじめとする軽快な掛け合いで人気。
   summaryEn: Beloved fledgling mage known for marathon RPG/Minecraft streams and
@@ -1301,6 +1306,7 @@
   waveId: seeds-1st
   unitIds:
     - nanajigen-seitokai
+    - rain-drops
   summaryJa: 元SEEDs1期生。圧倒的な歌唱力と大型音楽・企画プロデュース力で箱全体をつなぐ存在。
   summaryEn: SEEDs 1st-wave vocalist and producer connecting livers through music
     and big events.
@@ -1568,7 +1574,8 @@
   youtubeChannelId: UChUJbHiTVeGrSkTdBzVfNCQ
   xHandle: JoeRikiichi
   waveId: seeds-2nd
-  unitIds: []
+  unitIds:
+    - rain-drops
   summaryJa: 元SEEDs2期生の謎のピエロ。抜群のMC力・ラジオ力と「舞元力一」をはじめとする名企画で愛される。
   summaryEn: Enigmatic SEEDs 2nd-wave clown celebrated for radio hosting and
     Maimoto-Rikiichi.
@@ -1792,6 +1799,7 @@
   oshiMark: 👠⛓
   youtubeChannelId: UCuvk5PilcvDECU7dDZhQiEw
   xHandle: Tomoe_Shirayuki
+  waveId: yoru-okoku
   unitIds:
     - crossick
   summaryJa: Crossick所属の女王様気質ライバー。華やかな低音ボイスとホラー・ASMR・コラボ企画で人気。
@@ -1931,7 +1939,8 @@
   youtubeChannelId: UCYKP16oMX9KKPbrNgo_Kgag
   xHandle: Elu_World
   waveId: jp-1st
-  unitIds: []
+  unitIds:
+    - rain-drops
   summaryJa: にじさんじ1期生の異世界エルフ。明るいトークとゲーム・音楽活動で黎明期から箱を支える先輩。
   summaryEn: 1st wave elf pioneer energizing Nijisanji through games, vocals, and
     warm banter.
@@ -2394,7 +2403,9 @@
   oshiMark: 💗🌕
   youtubeChannelId: UCeGendL8CO5RkffB6IFwHow
   xHandle: Seffyna2434
-  unitIds: []
+  waveId: kr-5th
+  unitIds:
+    - kr-5th
   summaryJa: 元NIJISANJI KR 5期生。流暢な日本語と明るいトークでJP公式企画やラジオでも広く親しまれる。
   summaryEn: Former NIJISANJI KR 5th-wave liver bridging KR and JP fans through
     streams and radio.
@@ -2744,7 +2755,9 @@
   youtubeChannelId: UCijNnZ-6m8g85UGaRAWuw7g
   avatarUrl: https://yt3.googleusercontent.com/KNNmM2Ru0OQ6gxgDMlCuwV23GuxMd3f-artGWl_0FhYV_9p_qtrsHPBt_CSZBNhz3LyqNjRc=s176-c-k-c0x00ffffff-no-rj
   xHandle: NagisaArcinia
-  unitIds: []
+  waveId: 53renade
+  unitIds:
+    - 53renade
   summaryJa: 元NIJISANJI ID 5期生（53Renade）。インドネシア語・英語・日本語を交えた朗らかなゲーム配信が魅力。
   summaryEn: Former NIJISANJI ID 5th-wave (53Renade) member sharing warm
     multilingual variety streams.
@@ -2764,7 +2777,9 @@
   youtubeChannelId: UCMzVa7B8UEdrvUGsPmSgyjA
   avatarUrl: https://yt3.googleusercontent.com/-R4wHYhnP-1VzSLO5IX-gtEtj7yxOicIKnxGHnyv7g5bUmyelPZOJnEplTiPsFQtHdUzHX0MuA=s176-c-k-c0x00ffffff-no-rj
   xHandle: DeremKado
-  unitIds: []
+  waveId: 53renade
+  unitIds:
+    - 53renade
   summaryJa: 元NIJISANJI ID 5期生（53Renade）。流暢な日本語・英語・インドネシア語で国境を越えたコラボを牽引。
   summaryEn: Former NIJISANJI ID 5th-wave (53Renade) bridge active across ID, JP,
     and EN collabs.
@@ -2784,7 +2799,9 @@
   youtubeChannelId: UCyRkQSuhJILuGOuXk10voPg
   avatarUrl: https://yt3.googleusercontent.com/XxlqJBj6PDwaiFPbdfAvNTQJDvy3GKDTrfzzjb8llM7ea3GavfcOJqaF0olg8jwVEAbpfyLV=s176-c-k-c0x00ffffff-no-rj
   xHandle: LaylaAlstro2434
-  unitIds: []
+  waveId: lan-nee3s
+  unitIds:
+    - lan-nee3s
   summaryJa: 元NIJISANJI ID 3期生（LAN_NEE3S）。歴史好きのタイムトラベラーとして落ち着いた多言語配信を行う。
   summaryEn: Former NIJISANJI ID 3rd-wave (LAN_NEE3S) historian loved for calm
     multilingual streams.
@@ -3127,7 +3144,8 @@
   youtubeChannelId: UCryOPk2GZ1meIDt53tL30Tw
   avatarUrl: https://yt3.googleusercontent.com/Yquis7Z1JfRH4wTnl-q-3c-8XJHnthcKzZRswlczZhD0S7pE6rNcAZ6ISiu4_hI-69Kss4cU6t8=s176-c-k-c0x00ffffff-no-rj
   xHandle: darkness_eater
-  unitIds: []
+  unitIds:
+    - rain-drops
   summaryJa: 元SEEDs1期生。ASMR・歌・ゲームなど幅広い配信で長く愛される中二病の男の子ライバー。
   summaryEn: Former SEEDs 1st-wave liver beloved for ASMR, music, and gaming streams.
 - id: shiba-kuroi
@@ -3249,7 +3267,9 @@
   youtubeChannelId: UC8Snw5i4eOJXEQqURAK17hQ
   avatarUrl: https://yt3.googleusercontent.com/0GDSo9Yusk_PabKdGbhQ_qkmsZo4121qbex2mOpBwz9w0nAElJyeCtpMvtkbLLsMefhrvtS5tg=s176-c-k-c0x00ffffff-no-rj
   xHandle: Rai_Galilei
-  unitIds: []
+  waveId: clovermcover
+  unitIds:
+    - clovermcover
   summaryJa: 元NIJISANJI ID 2期生（CloverMcOver）の次空間警察ライバー。英語・インドネシア語で多彩な配信を展開。
   summaryEn: Former NIJISANJI ID 2nd-wave (CloverMcOver) interdimensional police liver.
 - id: taiga-kaminaga
@@ -3809,7 +3829,9 @@
   youtubeChannelId: UCufQu4q65z63IgE4cfKs1BQ
   avatarUrl: https://yt3.googleusercontent.com/ytc/AIdro_lFgDFJR10baYuym3cHoNm_b1e1t2Y02GOuN-rJL4AhDmQ=s176-c-k-c0x00ffffff-no-rj
   xHandle: KataribeTsumugu
-  unitIds: []
+  waveId: harumiyatsumu
+  unitIds:
+    - harumiyatsumu
   summaryJa: 学園の図書室にいる地縛霊ライバー。本や未知の話題への好奇心と軽快な語りが印象的。
   summaryEn: Library ghost liver known for deep curiosity about books and quirky
     storytelling.

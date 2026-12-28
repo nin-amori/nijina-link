@@ -423,4 +423,24 @@ describe("knowledge graph builder & insights", () => {
     expect(kunaiNode?.degree).toBeGreaterThanOrEqual(25);
     expect(victoriaNode?.degree).toBeGreaterThanOrEqual(25);
   });
+
+  it("keeps waveId and official_unit unitIds consistent with group memberships", () => {
+    const liverMap = new Map(dataset.livers.map((l) => [l.id, l]));
+    for (const group of dataset.groups) {
+      for (const memberId of group.memberIds) {
+        const liver = liverMap.get(memberId);
+        expect(liver, `Missing liver ${memberId} for group ${group.id}`).toBeDefined();
+        if (!liver) continue;
+        if (group.kind === "wave") {
+          expect(liver.waveId, `Expected ${liver.id}.waveId === ${group.id}`).toBe(group.id);
+        }
+        if (group.kind === "official_unit") {
+          expect(
+            liver.unitIds,
+            `Expected ${liver.id}.unitIds to include ${group.id}`
+          ).toContain(group.id);
+        }
+      }
+    }
+  });
 });

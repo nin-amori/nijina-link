@@ -555,6 +555,17 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への継続点検（`tsumugu-kataribe` の `jp.yaml` `waveId: harumiyatsumu` 補完含む）
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
 
+### Loop 63（2026-12-29）— 日次自律ループ: `jp.yaml` 所属 `waveId` / `unitIds` 双方向整合性補完＆回帰テスト追加
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,174` 件・公開配信 `3,189` 件 / `8,721` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,766 / 3,189` 件（`55.4%`）・`degree <= 2` 疎結合ノード `2` 件（`tsumugu-kataribe`, `song-mia`）を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。一方、マスタデータの双方向整合性監査にて、`tsumugu-kataribe` の `waveId: harumiyatsumu` / `unitIds` 欠落に加え、`minato-fuwa`（`waveId: 夜王国`）・`akina-saegusa`（`waveId: benizuwaigani`）の ID 不一致、および `ars-almal`・`tomoe-shirayuki`・`ibrahim`・`hana-macchia`・`rai-galilei`・`layla-alstroemeria`・`nagisa-arcinia`・`derem-kado`・`seffyna` の `waveId` / `unitIds` 欠落、`rain-drops` 5 名（`eru`・`masaru-suzuki`・`ryushen`・`rikiichi-joe`・`akina-saegusa`）の `unitIds` 欠落を検出
+- **データ・テスト改善（`data/livers/jp.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - `data/livers/jp.yaml` の `waveId` 欠落・ID 不一致（12 名：`tsumugu-kataribe` → `harumiyatsumu`、`minato-fuwa` → `yoru-okoku`、`akina-saegusa` → `benizuwai` 等）および `unitIds` 欠落（12 名：`rain-drops` 5 名、`harumiyatsumu`、`3setbbq`、`clovermcover`、`lan-nee3s`、`53renade` 2 名、`kr-5th`）を `data/groups/groups.yaml` と双方向一致するよう補完・統一
+  - `packages/graph-engine/test/graph.test.ts` に全 `wave` / `official_unit` 所属ライバーの `waveId`・`unitIds` 双方向整合性を検証する単体回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 95/95 PASS**、`pnpm run build` PASS（ローカル `1,245` 配信 / `8,658` エッジ / Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等のスタッシュ済み変更）の整理・検証・PR 化検討
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信点検（`Umamusume`, `Bloodstained`, `地獄怨根` 表記ゆれ等）
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health`・疎結合ノード（`tsumugu-kataribe`, `song-mia`）の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
