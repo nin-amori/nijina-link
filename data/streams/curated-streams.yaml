@@ -1,0 +1,55 @@
+# Curated public music & cross-branch collaboration videos verified against YouTube
+- id: cur-H4QruBg0cJ0
+  youtubeVideoId: H4QruBg0cJ0
+  title: Snow halation- μ's / cover
+  description: Vocal:@SoNagi @BanHada @EliraPendora @RezaAvanluna @Kanae / μ's「Snow halation」多支部コラボカバー企画（ソ・ナギチャンネル公開）
+  hostLiverId: so-nagi
+  participantIds:
+    - so-nagi
+    - ban-hada
+    - elira-pendora
+    - reza-avanluna
+    - kanae
+  publishedAt: 2022-03-13T11:01:04.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-xQQFWytLz2M
+  youtubeVideoId: xQQFWytLz2M
+  title: Kenshi Yonezu - KICKBACK ft. @HyonaElatiora 【NIJISANJI | Taka Radjiman】
+  description: Vocal:Taka Radjiman, @HyonaElatiora / Instrumental:@RiksaDhirendra / 米津玄師「KICK BACK」デュエットカバー
+  hostLiverId: taka-radjiman
+  participantIds:
+    - taka-radjiman
+    - hyona-elatiora
+    - riksa-dhirendra
+  publishedAt: 2023-05-14T04:00:11.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-giQBn5xVyqE
+  youtubeVideoId: giQBn5xVyqE
+  title: into reality (Japanese Ver.)【NIJISANJI ex-ID】
+  description: NIJISANJI ID 1周年記念楽曲「into reality」日本語歌唱版（#19colorsproject）
+  hostLiverId: zea-cornelia
+  participantIds:
+    - zea-cornelia
+    - hana-macchia
+    - taka-radjiman
+    - amicia-michella
+    - rai-galilei
+    - riksa-dhirendra
+    - layla-alstroemeria
+    - nara-haramaung
+    - etna-crimson
+    - derem-kado
+    - nagisa-arcinia
+    - reza-avanluna
+    - hyona-elatiora
+  publishedAt: 2022-11-25T11:45:10.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master

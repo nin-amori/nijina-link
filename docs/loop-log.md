@@ -467,6 +467,18 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新着 D1 配信タイトルの点検）
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
 
+### Loop 56（2026-12-28）— 日次自律ループ: 孤立ノード解消（`so-nagi`, `hyona-elatiora`）＆全ライバー連結回帰テスト追加
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,129` 件・公開配信 `3,121` 件 / `8,443` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,575 / 3,121` 件を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 10 run すべて Green。一方、全 240 ライバー中で `so-nagi`（`ex-KR`）と `hyona-elatiora`（`ex-ID`）の 2 名がエッジ 0 の孤立ノードとなっており、さらにローカルマスター単独ビルド時は `roa-yuzuki` もユニット・関係性未登録のため孤立していた
+- **データ・テスト改善（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube oEmbed / チャンネル RSS / 動画概要欄で実在・公開確認済みの公式コラボ楽曲 3 本（`H4QruBg0cJ0`「Snow halation- μ's / cover」ソ・ナギ/バン・ハダ/エリーラ・ペンドラ/レザ・アヴァンルナ/叶、`xQQFWytLz2M`「KICKBACK」タカ・ラジマン/ヒョナ・エラティオラ/リクサ・ディレンドラ、`giQBn5xVyqE`「into reality (Japanese Ver.)」NIJISANJI ex-ID 13 名）を `data/streams/curated-streams.yaml`（`addedVia: master`, `isMembersOnly: false`）へ追加
+  - `data/relations/qualifiers.yaml` に上記 3 楽曲の `sourceUrl` 付き関係性修飾 7 件および `roa-yuzuki` ⇄ `himawari-honma`（`combo_nickname`: `ろあひま`）の計 8 件（`200 → 208` 件）を追加
+  - `packages/graph-engine/test/graph.test.ts` に全マスターライバー連結検証（`isolated === []`、`so-nagi` 4 接続以上、`hyona-elatiora` 12 接続以上）を追加し、ローカルスナップショット上で孤立ノード `3 → 0` 件（`1,226 → 1,229` 配信 / `8,365 → 8,434` エッジ）を解消
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 89/89 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新着 D1 配信タイトルの点検）
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+  - 疎結合ノード（`chitose-kudou`, `nara-haramaung` 等の接続数 1〜2 ライバー）の公認ユニット・コラボ履歴の補完検討
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

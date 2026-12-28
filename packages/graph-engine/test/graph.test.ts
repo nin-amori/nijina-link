@@ -389,4 +389,14 @@ describe("knowledge graph builder & insights", () => {
     expect(resolveSnapshotReferenceDate("2026-02-30", now)).toBe("2026-12-28");
     expect(resolveSnapshotReferenceDate("not-a-date", now)).toBe("2026-12-28");
   });
+
+  it("connects all master dataset livers with zero isolated nodes", () => {
+    const isolated = snapshot.nodes.filter((n) => n.degree === 0).map((n) => n.id);
+    expect(isolated).toEqual([]);
+
+    const nagiNode = snapshot.nodes.find((n) => n.id === "so-nagi");
+    const hyonaNode = snapshot.nodes.find((n) => n.id === "hyona-elatiora");
+    expect(nagiNode?.degree).toBeGreaterThanOrEqual(4);
+    expect(hyonaNode?.degree).toBeGreaterThanOrEqual(12);
+  });
 });

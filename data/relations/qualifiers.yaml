@@ -2498,3 +2498,109 @@
   detailEn: Dependable bilingual LazuLight senpai supporting ILUNA's Maria Marionette.
   autoDerived: false
   addedVia: master
+
+# === Loop 56 curated qualifiers (resolving isolated nodes: so-nagi, hyona-elatiora) ===
+- id: rel-music-snowhalation-nagi-hada
+  fromLiverId: so-nagi
+  toLiverId: ban-hada
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "歌ってみた: Snow halation"
+  labelEn: "Cover: Snow halation"
+  detailJa: 2022年3月にソ・ナギのチャンネルで公開された多支部コラボ歌唱企画「Snow halation」を企画・共演。
+  detailEn: Co-organized and sang together in the March 2022 multi-branch Snow halation cover hosted by So Nagi.
+  sourceUrl: https://www.youtube.com/watch?v=H4QruBg0cJ0
+  autoDerived: false
+  addedVia: master
+- id: rel-music-snowhalation-nagi-elira
+  fromLiverId: so-nagi
+  toLiverId: elira-pendora
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: Snow halation"
+  labelEn: "Cover: Snow halation"
+  detailJa: ソ・ナギ／バン・ハダ／エリーラ・ペンドラ／レザ・アヴァンルナ／叶の5名による歌ってみた企画で共演。
+  detailEn: Sang together in the 5-liver Snow halation cover alongside Ban Hada, Reza Avanluna, and Kanae.
+  sourceUrl: https://www.youtube.com/watch?v=H4QruBg0cJ0
+  autoDerived: false
+  addedVia: master
+- id: rel-music-snowhalation-nagi-reza
+  fromLiverId: so-nagi
+  toLiverId: reza-avanluna
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: Snow halation"
+  labelEn: "Cover: Snow halation"
+  detailJa: ソ・ナギ／バン・ハダ／エリーラ・ペンドラ／レザ・アヴァンルナ／叶の5名による歌ってみた企画で共演。
+  detailEn: Sang together in the 5-liver Snow halation cover alongside Ban Hada, Elira Pendora, and Kanae.
+  sourceUrl: https://www.youtube.com/watch?v=H4QruBg0cJ0
+  autoDerived: false
+  addedVia: master
+- id: rel-music-snowhalation-nagi-kanae
+  fromLiverId: so-nagi
+  toLiverId: kanae
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: Snow halation"
+  labelEn: "Cover: Snow halation"
+  detailJa: ソ・ナギ／バン・ハダ／エリーラ・ペンドラ／レザ・アヴァンルナ／叶の5名による歌ってみた企画で共演。
+  detailEn: Sang together in the 5-liver Snow halation cover alongside Ban Hada, Elira Pendora, and Reza Avanluna.
+  sourceUrl: https://www.youtube.com/watch?v=H4QruBg0cJ0
+  autoDerived: false
+  addedVia: master
+- id: rel-music-kickback-taka-hyona
+  fromLiverId: taka-radjiman
+  toLiverId: hyona-elatiora
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "歌ってみた: KICK BACK"
+  labelEn: "Cover: KICK BACK"
+  detailJa: 2023年5月公開の米津玄師「KICK BACK」カバー動画でタカ・ラジマンとヒョナ・エラティオラがデュエット共演。
+  detailEn: Duet cover of Kenshi Yonezu's KICK BACK hosted on Taka Radjiman's channel in May 2023.
+  sourceUrl: https://www.youtube.com/watch?v=xQQFWytLz2M
+  autoDerived: false
+  addedVia: master
+- id: rel-music-intoreality-zea-hyona
+  fromLiverId: zea-cornelia
+  toLiverId: hyona-elatiora
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "合唱企画: into reality (Japanese Ver.)"
+  labelEn: "Chorus: into reality (Japanese Ver.)"
+  detailJa: 元NIJISANJI IDメンバー19名が参加した「into reality (Japanese Ver.)」合唱企画で共演。
+  detailEn: Performed together in the 19-member NIJISANJI ex-ID chorus of into reality (Japanese Ver.).
+  sourceUrl: https://www.youtube.com/watch?v=giQBn5xVyqE
+  autoDerived: false
+  addedVia: master
+- id: rel-music-intoreality-hana-hyona
+  fromLiverId: hana-macchia
+  toLiverId: hyona-elatiora
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "合唱企画: into reality (Japanese Ver.)"
+  labelEn: "Chorus: into reality (Japanese Ver.)"
+  detailJa: 元NIJISANJI IDメンバー19名が参加した「into reality (Japanese Ver.)」合唱企画で共演。
+  detailEn: Performed together in the 19-member NIJISANJI ex-ID chorus of into reality (Japanese Ver.).
+  sourceUrl: https://www.youtube.com/watch?v=giQBn5xVyqE
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-roahima-roa-himawari
+  fromLiverId: roa-yuzuki
+  toLiverId: himawari-honma
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コンビ愛称: ろあひま"
+  labelEn: "Combo: RoaHima"
+  detailJa: 「#ろあひまいくら」などのコラボ配信で親しまれる夢月ロアと本間ひまわりの人気コンビ。
+  detailEn: Popular duo pairing Yuzuki Roa and Himawari Honma, celebrated for Minecraft collabs such as #ろあひまいくら.
+  sourceUrl: https://www.youtube.com/watch?v=U6eCeAzogso
+  autoDerived: false
+  addedVia: master
