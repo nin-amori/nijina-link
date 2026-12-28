@@ -351,6 +351,19 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（`Warhammer 40K: Darktide` / `Parking Together!` / `テトリス` 等）
   - `apps/web/public/feed.xml` や `/api/health` 等の定期観測に基づく微細な UI/UX 改善
 
+### Loop 46（2026-12-28）— 日次自律ループ: `inferStreamType` 分類精度・音楽種別抽出改善＆`auto_sync` 再評価統一
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,040` 件・公開配信 `3,040` 件 / `8,433` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 10 run すべて Green。本番 `/api/snapshot`（`3,040` 件）監査でメン限タイトル一致 `0` 件を確認する一方、`inferStreamType` が部分文字列で誤分類（`ANIMAL CROSSING` の `sing` による `music` 誤分類 2 件、`3Dio` バイノーラルマイク配信の `3d` による `anniversary` 誤分類 6 件、`乾杯`/`一杯` の `杯` による `event` 誤分類 6 件）を起こし、`踊ってみた`/`歌リレー`/`オリジナル曲`/`アカペラ` 等が `music` から漏れていること（137 件）を確認
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`, `scripts/sync-from-d1.ts`, `scripts/sync-youtube-rss.ts`）**:
+  - `inferStreamType` の `music` 判定に `踊ってみた` / `歌リレー` / `歌コラボ` / `オリジナル曲` / `オリジナルソング` / `オリ曲` / `アカペラ` / `original song` を追加し、`mv`（`3DMV` 許容・英単語内除外）・`cover(ed|s|song)`・`music`・`sing(ing)`・`karaoke` へ語境界を適用（`CROSSING` / `discover` 誤検出を解消）
+  - `anniversary` の `3d` を `\b3d\b` へ厳密化して `3Dio` 誤分類を解消し、`event` の `杯` を `(?<![一乾っ])杯`・`fest` を `\bfest(?:ival)?\b` へ厳密化して `乾杯`/`一杯` 誤分類を解消
+  - `sync-from-d1.ts` / `sync-youtube-rss.ts` で `addedVia === "auto_sync"` の既存レコードを読み込む際は stale な `fallback` を渡さず最新ルールで再評価するよう統一
+  - 本番 `3,040` 件に対するドライランで計 `151` 件の分類適正化（`live -> music` 110、`collab -> music` 27、`music -> live` 2、`anniversary -> live` 6、`event -> live` 5、`event -> collab` 1）を確認し、`extractor.test.ts` に回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 85/85 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `434.81 kB`・gzip `124.10 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 日本語固定化後に各ページへ残っている未使用 `lang === "ja"` 分岐の段階的簡素化
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（`Warhammer 40K: Darktide` / `Parking Together!` / `テトリス` / `ほの暮しの庭` / `YAPYAP` 等）
+  - `apps/web/public/feed.xml` や `/api/health` 等の定期観測に基づく微細な UI/UX 改善
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

@@ -254,19 +254,36 @@ describe("inferGameTag", () => {
 });
 
 describe("inferStreamType", () => {
-  it("classifies music streams", () => {
+  it("classifies music streams including dance covers and original songs", () => {
     expect(inferStreamType("深夜の歌枠", 1)).toBe("music");
     expect(inferStreamType("Original Cover MV", 3)).toBe("music");
+    expect(inferStreamType("【3DMV】デュエット cover", 2)).toBe("music");
+    expect(inferStreamType("【踊ってみた】Snow halation #shorts", 1)).toBe("music");
+    expect(inferStreamType("【オリジナル曲】君を笑顔へ", 1)).toBe("music");
+    expect(inferStreamType("にじさんじ歌リレー2026", 4)).toBe("music");
+    expect(inferStreamType("アカペラで歌ってみた", 1)).toBe("music");
   });
 
-  it("classifies anniversary streams", () => {
+  it("avoids music false positives on substrings like CROSSING or discover", () => {
+    expect(inferStreamType("【ANIMAL CROSSING】 who's surprised", 1)).toBe("live");
+    expect(inferStreamType("Let's discover the secret dungeon", 2)).toBe("collab");
+  });
+
+  it("classifies anniversary streams while avoiding 3Dio ASMR mic false positives", () => {
     expect(inferStreamType("誕生日3Dライブ", 4)).toBe("anniversary");
     expect(inferStreamType("5周年 記念配信", 1)).toBe("anniversary");
+    expect(inferStreamType("【にじ3D】新年雑談", 1)).toBe("anniversary");
+    expect(inferStreamType("【ASMR┆3Dio】耳かき癒やし配信", 1)).toBe("live");
+    expect(inferStreamType("【ASMR 黒3dio】甘やかし編", 1)).toBe("live");
   });
 
-  it("classifies event streams", () => {
+  it("classifies event streams while avoiding drinking-toast false positives", () => {
     expect(inferStreamType("にじさんじ甲子園 本戦", 2)).toBe("event");
     expect(inferStreamType("カスタム大会", 1)).toBe("event");
+    expect(inferStreamType("【#にじさんじ麻雀杯2026】予選", 1)).toBe("event");
+    expect(inferStreamType("月見で一杯花見で一杯", 1)).toBe("live");
+    expect(inferStreamType("クリスマスの乾杯対決", 1)).toBe("live");
+    expect(inferStreamType("一杯飲み終わるまでほろ酔いトーク #いっ杯晩酌", 2)).toBe("collab");
   });
 
   it("classifies collab when participantCount >= 2", () => {

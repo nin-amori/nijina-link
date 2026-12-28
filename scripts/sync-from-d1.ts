@@ -92,7 +92,7 @@ async function main() {
             const streamType = inferStreamType(
               parsed.data.title,
               parsed.data.participantIds.length,
-              parsed.data.streamType
+              parsed.data.addedVia === "auto_sync" ? undefined : parsed.data.streamType
             );
             const stream: Stream = {
               ...parsed.data,
@@ -158,7 +158,11 @@ async function main() {
       participantIds: extraction.participantIds,
       publishedAt: publishedIso,
       status,
-      streamType: inferStreamType(cleanTitle, extraction.participantIds.length, row.stream_type),
+      streamType: inferStreamType(
+        cleanTitle,
+        extraction.participantIds.length,
+        addedVia === "auto_sync" ? undefined : row.stream_type
+      ),
       ...(gameTag ? { gameTag } : {}),
       ...(validEventId ? { eventId: validEventId } : {}),
       isMembersOnly: false as const,

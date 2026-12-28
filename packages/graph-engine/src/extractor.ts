@@ -240,9 +240,15 @@ export function inferStreamType(
   participantCount: number,
   fallback?: string
 ): Stream["streamType"] {
-  if (/歌枠|歌ってみた|mv|cover|music|弾き語り|karaoke|sing/i.test(title)) return "music";
-  if (/誕生日|birthday|周年|anniversary|記念|3d/i.test(title)) return "anniversary";
-  if (/大会|甲子園|gta|杯|fest|祭り/i.test(title)) return "event";
+  if (
+    /歌枠|歌ってみた|踊ってみた|歌リレー|歌コラボ|オリジナル曲|オリジナルソング|オリ曲|アカペラ|弾き語り|\boriginal\s+song\b|\bkaraoke\b|(?<![a-z])mv(?![a-z])|\bcover(?:ed|s|song)?\b|\bmusic\b|\bsing(?:ing)?\b/i.test(
+      title
+    )
+  ) {
+    return "music";
+  }
+  if (/誕生日|birthday|周年|anniversary|記念|\b3d\b/i.test(title)) return "anniversary";
+  if (/大会|甲子園|gta|(?<![一乾っ])杯|\bfest(?:ival)?\b|祭り/i.test(title)) return "event";
   if (participantCount >= 2) return "collab";
   if (
     fallback === "music" ||
