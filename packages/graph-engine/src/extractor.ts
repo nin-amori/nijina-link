@@ -139,6 +139,35 @@ function stripCollabPromoBoilerplate(text: string): string {
     );
 }
 
+/**
+ * Strips description-only promo/credit footers (wave-mate link footers,
+ * voice/concert/song announcements, adjacent radio-relay links, thumbnail
+ * creator credits, and festival ticket cast lists) before collaborator matching.
+ */
+function stripCollabDescriptionBoilerplate(description: string): string {
+  return description
+    .replace(/【KRISIS】\s*★\s*[^【\n]{1,180}/gi, " ")
+    .replace(/(?:レヴィ・エリファ(?:\s*\(@[A-Za-z0-9_.-]+\))?)?のオリジナル新曲\s*『[^』\n]{1,80}』が公開/g, " ")
+    .replace(
+      /【ギャングスターボイス】\s*にじさんじギャングスター（[^）\n]{1,100}）によるボイスドラマ/g,
+      " "
+    )
+    .replace(/舞元力一グッズ・ギャングスター\s*ボイスドラマその他グッズ展開中/g, " ")
+    .replace(
+      /▼公演概要\s*タイトル：フレン・E・ルスタリオ\s*1st LIVE[^特\n]{1,220}ゲスト：[^特\n]{1,120}(?=特設サイト|チケット情報)/g,
+      " "
+    )
+    .replace(/(?:前の枠|後の枠|次の枠)\s*(?:→|⇒)[^\n]{1,80}(?:\n\s*https?:\/\/\S+)?/g, " ")
+    .replace(
+      /(?:告知用画像・配信用サムネイル作成|サムネイルイラスト|サムネイラスト|サムネイル|サムネ)[：:]\s*[^\n@]{0,24}@[A-Za-z0-9_.-]+/g,
+      " "
+    )
+    .replace(
+      /「にじさんじ Girls Idol Festival[^」\n]{0,40}」[^\n]{0,120}12月19日\(土\)\s*Iris Stage[\s\S]{0,400}?(?=🌈|:rainbow:|チケット詳細|特設サイト|$)/g,
+      " "
+    );
+}
+
 const HANDLE_BRANCH_SUFFIX_RE = /_(?:nijisanji|2434|y4t4|en|jp|id|kr)$/i;
 
 function collapseAsciiHandleKey(raw: string): string {
@@ -270,8 +299,6 @@ export function extractCollaborators(
   stream: RawStreamMetadata,
   livers: Liver[]
 ): ExtractionResult {
-  const combined = `${stream.title}\n${stream.description}`;
-
   if (isMembersOnlyStream(stream)) {
     return {
       excluded: true,
@@ -281,7 +308,11 @@ export function extractCollaborators(
     };
   }
 
-  const cleanedForCollab = stripCollabPromoBoilerplate(combined);
+  const cleanedTitle = stripCollabPromoBoilerplate(stream.title);
+  const cleanedDescription = stripCollabPromoBoilerplate(
+    stripCollabDescriptionBoilerplate(stream.description)
+  );
+  const cleanedForCollab = `${cleanedTitle}\n${cleanedDescription}`;
   const normalized = normalize(cleanedForCollab);
   const rawNoUrl = cleanedForCollab.replace(URL_RE, " ").replace(/\s+/g, " ").trim();
   const normalizedNoUrl = rawNoUrl.toLowerCase();

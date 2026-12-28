@@ -126,6 +126,52 @@ describe("collaborator extraction golden set", () => {
     expect(emailOnly.participantIds).toEqual(["millie-parfait"]);
   });
 
+  it("ignores description promo footers, voice/concert/song promos, radio relay links, and thumbnail credits", () => {
+    const furenDance = extractCollaborators(
+      {
+        title: "💗デフォ衣装で #やってみナイト 踊ってみた",
+        description:
+          "▼公演概要 タイトル：フレン・E・ルスタリオ 1st LIVE ゲスト：星川サラ(@HoshikawaSara)、イブラヒム(@Ibrahim) 特設サイト：https://www.nijisanji.jp/events/furen_smilE/",
+        hostLiverId: "furen-e-lustario",
+      },
+      dataset.livers
+    );
+    expect(furenDance.participantIds).toEqual(["furen-e-lustario"]);
+
+    const idolCallShort = extractCollaborators(
+      {
+        title: "#にじきみ「超次元エンカウント」コーレス練習！",
+        description:
+          "「にじさんじ Girls Idol Festival 〜虹をつないで〜」 12月19日(土) Iris Stage #石神のぞみ #月ノ美兎 12月20日(日) Prism Stage #リゼ・ヘルエスタ チケット詳細 https://example.com",
+        hostLiverId: "mito-tsukino",
+      },
+      dataset.livers
+    );
+    expect(idolCallShort.participantIds).toEqual(["mito-tsukino"]);
+
+    const rikiichiRadio = extractCollaborators(
+      {
+        title: "【#にじ24ラジオ】ジョー・力一の空昼ブランコ",
+        description:
+          "前の枠→ののとみかのらじお https://www.youtube.com/live/aaa\n後の枠→舞元力一 https://www.youtube.com/live/bbb\n舞元力一グッズ・ギャングスター ボイスドラマその他グッズ展開中",
+        hostLiverId: "rikiichi-joe",
+      },
+      dataset.livers
+    );
+    expect(rikiichiRadio.participantIds).toEqual(["rikiichi-joe"]);
+
+    const krisisRealCollab = extractCollaborators(
+      {
+        title: "【KRISIS】Collab with Vezalius Bandage",
+        description:
+          "【KRISIS】 ★ Vezalius Bandage https://twitter.com/VezaliusBandage",
+        hostLiverId: "yu-q-wilson",
+      },
+      dataset.livers
+    );
+    expect(krisisRealCollab.participantIds.sort()).toEqual(["vezalius-bandage", "yu-q-wilson"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

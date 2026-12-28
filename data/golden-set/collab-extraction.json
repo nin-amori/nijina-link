@@ -104,5 +104,14 @@
       "yu-q-wilson"
     ],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-description-footer-and-credit-boilerplate",
+    "title": "【逆転検事】ソロ実況と告知テスト",
+    "description": "サムネ：ちぐちゃん @NishizonoChigusa / 後の枠→舞元力一 https://www.youtube.com/live/example\n【ギャングスターボイス】 にじさんじギャングスター（ベルモンド・バンデラス、舞元啓介、社築、花畑チャイカ、ジョー・力一）によるボイスドラマ\nレヴィ・エリファのオリジナル新曲 『アジンガマサラfeat.RRR(竜胆尊、鷹宮リオン、ジョー・力一)/3x4xS』が公開されたゾウ\n【KRISIS】 ★ Vezalius Bandage https://twitter.com/VezaliusBandage",
+    "hostLiverId": "belmond-banderas",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["belmond-banderas"],
+    "expectedExcluded": false
   }
 ]

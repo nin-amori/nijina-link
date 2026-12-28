@@ -602,6 +602,17 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類新着配信の継続点検および疎結合ノード（`tsumugu-kataribe`, `song-mia`）の実在コラボ補完検討
   - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
 
+### Loop 67（2026-12-29）— 日次自律ループ: コラボ抽出の概要欄宣伝・クレジット・フッター定型文誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,198` 件・公開配信 `3,195` 件 / `8,776` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限混入 `0` 件・ゲームタグ付与 `1,820 / 3,195` 件（`57.0%`）・`degree <= 2` 疎結合ノード `2` 件（`tsumugu-kataribe`, `song-mia`）を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 10 run すべて Green。一方、本番 `3,195` 件のコラボ抽出結果を監査したところ、概要欄のユニット・ライブ・ボイス・新曲宣伝・ラジオリレー前後枠リンク・サムネイル制作者クレジット・フェス公演ラインナップ（`【KRISIS】 ★ Vezalius Bandage`、`のオリジナル新曲 『アジンガマサラ...』が公開`、`【ギャングスターボイス】 ... ボイスドラマ`、`舞元力一グッズ・ギャングスター ...`、`▼公演概要 ... 1st LIVE ... ゲスト：`、`前の枠/後の枠→...`、`サムネ：...@handle`、`にじさんじ Girls Idol Festival ... Iris Stage`）により `15` 件のソロ／別配信で `42` 名分の誤検出コラボが発生していた
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabDescriptionBoilerplate` を新設し、タイトルには一切触れず `stream.description` のみに上記8種の宣伝・クレジット・リレー案内定型ブロック除去を適用（`【KRISIS】Collab` 等の実タイトルは維持）
+  - 本番 `3,195` 件の `rss-*` 配信に対する実モジュール照合で `15` 配信・`42` 名分の誤検出リンク除去（単独化 `11` 件、真陽性除去 `0` 件）を確認し、ゴールデンセット 1 ケース（計 12 ケース）と単体テスト 1 件（4 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 101/101 PASS**、`pnpm run build` PASS（ローカル `1,245` 配信 / `8,658` エッジ / Worker SSR `1,477.13 kB`・クライアントエントリ `448.54 kB`・gzip `126.44 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等の未コミット変更）の整理・検証・PR 化検討
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類新着配信の継続点検および疎結合ノード（`tsumugu-kataribe`, `song-mia`）の実在コラボ補完検討
+  - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
