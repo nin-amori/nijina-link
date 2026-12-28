@@ -79,5 +79,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["fuyuki-hakase", "eru", "rai-inami"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-character-names-and-promo-boilerplate",
+    "title": "【バイオハザード RE:2】クレア編＆ねむいンゴね",
+    "description": "M1「少女レイ (Cover)」 feat. 鏡音レン / 編集：テンポまる様 / 白雪レイド / まめねこパチスロ部 / 作詞：山田\n▼同期のチャンネル @Kaisei_nijisanji @SakakiNess\n◇おしらせ②◇ 夜見れな×でびでび・でびる 個人グッズ販売",
+    "hostLiverId": "yusei-kitami",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["yusei-kitami"],
+    "expectedExcluded": false
   }
 ]

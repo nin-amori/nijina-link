@@ -504,6 +504,19 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への継続点検
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
 
+### Loop 59（2026-12-28）— 日次自律ループ: コラボ抽出の定型宣伝文・短尺エイリアス誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,159` 件・公開配信 `3,160` 件 / `8,522` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,650 / 3,160` 件・孤立ノード `0` 件を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions（Loop B `5230835...` 等）すべて Green。一方、`rss-streams.yaml`（`1,226` 件）の `extractCollaborators` 抽出理由を精査した結果、概要欄の定型宣伝・リンク欄（`【オ ジユ リュ ハリ オリジナルグッズ販売開始！】`・`▼同期のチャンネル @Kaisei_nijisanji`・`夜見れな×でびでび・でびる 個人グッズ販売`）や一般語・作品内語との衝突（`クレア編`/`クレア視点`・`少女レイ`/`夕霧レイ`・`鏡音レン`・`白雪レイド`・`ねむいンゴね`・`まめねこパチスロ部`・`テンポまる様`・`山田`）による誤検出コラボ `23` 件を発見
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` を新設し、概要欄の同期チャンネル案内・グッズ販売定型文・`鏡音レン` 表記をコラボ判定前に安全除去（単一行概要欄を過剰消費しない長さ制限付き正規表現を採用）
+  - `GENERIC_COLLAB_ALIAS_SKIP` に `レイ`・`ンゴ`・`まめねこ`・`山田` を追加
+  - 3文字以下カタカナの後続境界に `(?!...|編|視点|ルート)`、4文字以下純ひらがなの先行・後続境界にカタカナ文字種（`ALL_JA_CHAR_CLASS`）、2文字漢字に `(?!カタカナ)` 境界、`xHandle` 照合に英数字・`_` 境界を適用
+  - `rss-streams.yaml` 全 `1,226` 件照合で真陽性を 1 件も失わずに誤検出 `23` 件の除去を確認し、ゴールデンセット 1 ケース（計 10 ケース）と単体テスト 1 件（2 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 92/92 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 疎結合ノード（`tsumugu-kataribe`, `roa-yuzuki`, `ryoma-barrenwort`, `shin-yuya`, `song-mia` 等 `degree = 2` ライバー）の実在コラボ補完検討
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新着 D1 配信タイトルの点検）
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

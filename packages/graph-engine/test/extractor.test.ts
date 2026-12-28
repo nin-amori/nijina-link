@@ -69,6 +69,30 @@ describe("collaborator extraction golden set", () => {
     expect(res.participantIds).toEqual(["rai-galilei"]);
   });
 
+  it("excludes promo boilerplate and short-alias false positives while preserving real collabs", () => {
+    const ohJiyuSolo = extractCollaborators(
+      {
+        title: "【#VCRSTORY】＃04 ファームをしよう！【にじさんじ／ジユ】",
+        description:
+          "【オ ジユ リュ ハリ オリジナルグッズ販売開始！】アクキー https://nijisanji.booth.pm/items/9100477",
+        hostLiverId: "oh-jiyu",
+      },
+      dataset.livers
+    );
+    expect(ohJiyuSolo.participantIds).toEqual(["oh-jiyu"]);
+
+    const peakWithLunlun = extractCollaborators(
+      {
+        title: "【PEAK】ちょまと一緒にクリスマスのお星さまを頂上まで届ける！【夜見れな】",
+        description:
+          "ルンルン @Lunlun_nijisanji ◇おしらせ②◇ 夜見れな×でびでび・でびる 個人グッズ販売",
+        hostLiverId: "rena-yorumi",
+      },
+      dataset.livers
+    );
+    expect(peakWithLunlun.participantIds.sort()).toEqual(["lunlun", "rena-yorumi"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

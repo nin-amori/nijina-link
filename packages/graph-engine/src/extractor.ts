@@ -96,8 +96,10 @@ const URL_RE = /https?:\/\/\S+/gi;
 const ASCII_NAME_RE = /^[a-z0-9 ._-]+$/;
 const KATAKANA_ONLY_RE = /^[\u30A0-\u30FFー]+$/;
 const HIRAGANA_PURE_RE = /^[\u3040-\u309F]+$/;
+const KANJI_2_RE = /^[\u4E00-\u9FFF々]{2}$/;
 const KATAKANA_CHAR_CLASS = "[\\u30A0-\\u30FFー]";
-const HIRA_OR_KANJI_CHAR_CLASS = "[\\u3040-\\u309F\\u4E00-\\u9FFF々ー]";
+const KATAKANA_LETTER_CLASS = "[\\u30A1-\\u30F6]";
+const ALL_JA_CHAR_CLASS = "[\\u3040-\\u309F\\u30A1-\\u30F6\\u4E00-\\u9FFF々ー]";
 const JAPANESE_HONORIFICS = "さん|ちゃん|くん|様|先輩|先生|氏";
 
 // Generic nouns or common words that remain searchable as aliases but cause
@@ -109,6 +111,10 @@ const GENERIC_COLLAB_ALIAS_SKIP = new Set([
   "女神",
   "教授",
   "イブ",
+  "レイ",
+  "ンゴ",
+  "まめねこ",
+  "山田",
   "ver",
   "ex",
   "air",
@@ -116,6 +122,21 @@ const GENERIC_COLLAB_ALIAS_SKIP = new Set([
   "petit",
   "pog",
 ]);
+
+/**
+ * Strips recurring non-collaborator promo/credit templates (merch bundles,
+ * wave-mate channel links, Vocaloid credits) before collaborator matching.
+ */
+function stripCollabPromoBoilerplate(text: string): string {
+  return text
+    .replace(/鏡音レン/g, " ")
+    .replace(/▼\s*同期のチャンネル(?:\s*@[A-Za-z0-9_.-]+)+/g, " ")
+    .replace(/【[^】\n]*オリジナルグッズ販売[^】\n]*】/g, " ")
+    .replace(
+      /(?:◇おしらせ[①②③]?◇\s*)?[A-Za-z0-9\u3040-\u309F\u30A1-\u30F6\u4E00-\u9FFF・ー]{1,20}\s*[×xX]\s*[A-Za-z0-9\u3040-\u309F\u30A1-\u30F6\u4E00-\u9FFF・ー]{1,20}\s*個人グッズ販売/g,
+      " "
+    );
+}
 
 function normalize(input: string): string {
   return input.toLowerCase().replace(/\s+/g, " ").trim();
@@ -163,14 +184,21 @@ function matchesCandidateName(
   }
 
   if (KATAKANA_ONLY_RE.test(c) && c.length <= 3) {
-    const re = new RegExp(`(?<!${KATAKANA_CHAR_CLASS})${escapeRegExp(c)}(?!${KATAKANA_CHAR_CLASS})`);
+    const re = new RegExp(
+      `(?<!${KATAKANA_CHAR_CLASS})${escapeRegExp(c)}(?!${KATAKANA_CHAR_CLASS}|編|視点|ルート)`
+    );
     return re.test(normalizedNoUrl);
   }
 
   if (HIRAGANA_PURE_RE.test(c) && c.length <= 4) {
     const re = new RegExp(
-      `(?<!${HIRA_OR_KANJI_CHAR_CLASS})${escapeRegExp(c)}(?:(?!${HIRA_OR_KANJI_CHAR_CLASS})|(?=${JAPANESE_HONORIFICS}))`
+      `(?<!${ALL_JA_CHAR_CLASS})${escapeRegExp(c)}(?:(?!${ALL_JA_CHAR_CLASS})|(?=${JAPANESE_HONORIFICS}))`
     );
+    return re.test(normalizedNoUrl);
+  }
+
+  if (KANJI_2_RE.test(c)) {
+    const re = new RegExp(`${escapeRegExp(c)}(?!${KATAKANA_LETTER_CLASS})`);
     return re.test(normalizedNoUrl);
   }
 
@@ -192,8 +220,9 @@ export function extractCollaborators(
     };
   }
 
-  const normalized = normalize(combined);
-  const rawNoUrl = combined.replace(URL_RE, " ").replace(/\s+/g, " ").trim();
+  const cleanedForCollab = stripCollabPromoBoilerplate(combined);
+  const normalized = normalize(cleanedForCollab);
+  const rawNoUrl = cleanedForCollab.replace(URL_RE, " ").replace(/\s+/g, " ").trim();
   const normalizedNoUrl = rawNoUrl.toLowerCase();
   const ambiguousAliases = buildAmbiguousAliasSet(livers);
 
@@ -205,10 +234,15 @@ export function extractCollaborators(
 
     const reasons: string[] = [];
 
-    if (combined.includes(liver.youtubeChannelId)) {
+    if (cleanedForCollab.includes(liver.youtubeChannelId)) {
       reasons.push("youtube_channel_id");
     }
-    if (liver.xHandle && normalized.includes(`@${liver.xHandle.toLowerCase()}`)) {
+    if (
+      liver.xHandle &&
+      new RegExp(
+        `(?<![a-z0-9_])${escapeRegExp(`@${liver.xHandle.toLowerCase()}`)}(?![a-z0-9_])`
+      ).test(normalized)
+    ) {
       reasons.push("x_handle");
     }
 
