@@ -362,6 +362,38 @@ describe("inferGameTag", () => {
     expect(inferGameTag("Brick by Brick│レンガのいい音")).toBe("Brick by Brick");
   });
 
+  it("matches Loop 61 expanded game rules, tournament/KR variants, and avoids false positives", () => {
+    expect(inferGameTag("【#Peace祭】Peace祭Day2！リング探査隊WIN")).toBe("APEX Legends");
+    expect(inferGameTag("【初ビックラン🐟】初めてのクマサン武器")).toBe("Splatoon");
+    expect(inferGameTag("【고요한 시골 정원 이야기】24. 신기를.. 마지막 신기를 내놔라")).toBe("ほの暮しの庭");
+    expect(inferGameTag("【 これって浮気？判定シート 】浮気撲滅委員会")).toBe("浮気判定シート");
+    expect(inferGameTag("【IS IT CHEATING?】LET'S FIND OUT TOGETHER!")).toBe("浮気判定シート");
+    expect(inferGameTag("【 🎮Dress maker】楽しくてやめられなくなるドレスやさん")).toBe("Dressmaker");
+    expect(inferGameTag("【Big Walk】ふらっふぃい冬休み最終回")).toBe("Big Walk");
+    expect(inferGameTag("[vholume] パルクールゲーム🏃")).toBe("vholume");
+    expect(inferGameTag("【前編】元魔法少女の初見青鬼実況")).toBe("青鬼");
+    expect(inferGameTag("【妹に運転を教える】 免許のなし姐さんです")).toBe("妹に運転を教える");
+    expect(inferGameTag("『TANUKI: Pon’s Summer - タヌキ：ポンの夏』")).toBe("TANUKI: Pon’s Summer");
+    expect(inferGameTag("【ピクミン４ #4】年末の救助活動")).toBe("ピクミン");
+    expect(inferGameTag("[Sloppy Forgeries 名画のつもり！]")).toBe("Sloppy Forgeries");
+    expect(inferGameTag("【No Visitors Allowed】廃病院の廊下の異変")).toBe("No Visitors Allowed");
+    expect(inferGameTag("【Just Weeding】10万本の草むしり⁉")).toBe("Just Weeding");
+    expect(inferGameTag("CODE VEIN II ✦ 100年前の世界に戻って")).toBe("CODE VEIN");
+    expect(inferGameTag("【Roll for Order】整理整頓")).toBe("Roll for Order");
+    expect(inferGameTag("【DEAD LETTER DEPT.】Data Entry Horror")).toBe("DEAD LETTER DEPT.");
+    expect(inferGameTag("【Portal 2】世界を「ポータル」で繋ぐ2人協力パズル")).toBe("Portal");
+    expect(inferGameTag("【PS Portal】PS Portalの魅力を教えてもらいました")).toBeUndefined();
+    expect(inferGameTag("【UNO】time to make people angy")).toBe("UNO");
+    expect(inferGameTag("unofficial fan stream")).toBeUndefined();
+    expect(inferGameTag("【リングフィットアドベンチャー / 切り抜き】")).toBe("リングフィット アドベンチャー");
+    expect(inferGameTag("【Helldivers 2】 Collab w/ senpais!!")).toBe("Helldivers 2");
+    expect(inferGameTag("uhh idk. balls. | Rocket League")).toBe("Rocket League");
+    expect(inferGameTag("【子育てクイズ もっとマイエンジェル 】")).toBe("子育てクイズ もっとマイエンジェル");
+    expect(inferGameTag("鯖サバイバー【一橋綾人/にじさんじ】")).toBe("鯖サバイバー");
+    expect(inferGameTag("ラーメンオーケストラ【一橋綾人/にじさんじ】")).toBe("ラーメンオーケストラ");
+    expect(inferGameTag("【ONE PIECEカードゲーム】ワンピカードやろうぜ")).toBe("ONE PIECEカードゲーム");
+  });
+
   it("matches ポケモン", () => {
     expect(inferGameTag("ポケモンSV 色違い厳選")).toBe("ポケモン");
     expect(inferGameTag("Pokémon Scarlet playthrough")).toBe("ポケモン");

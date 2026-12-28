@@ -529,6 +529,18 @@
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health` 定期観測
   - ワークスペース上のローカルUI改善（パンくず・ライバーコンボボックス等）の整理・検証
 
+### Loop 61（2026-12-29）— 日次自律ループ: `inferGameTag` ゲームタグ抽出ルール拡充（163 → 186ルール）＆大会/多言語表記補完
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,167` 件・公開配信 `3,182` 件 / `8,721` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,657 / 3,182` 件・`degree <= 2` 疎結合ノード `2` 件（`tsumugu-kataribe`, `song-mia`）を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 10 run（Loop B `52330199481`・Loop C `52326967535` 等）すべて Green。なお、`#にじクアドラ` は VALORANT 部門と LoL 部門の双方が混在するため単一タイトル強制を回避し、`#Peace祭`（全件 APEX）・韓国語タイトル `고요한 시골 정원 이야기`（`ほの暮しの庭`）・`ビックラン/サーモンラン`（`Splatoon`）および新着ゲーム群を厳選抽出した
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - 既存ルールへ大会・支部表記ゆれを補完（`APEX Legends` ← `peace祭`、`Splatoon` ← `ビックラン|ビッグラン|サーモンラン`、`ほの暮しの庭` ← `고요한 시골 정원 이야기`）
+  - `GAME_TAG_RULES` に **23 ルール**（`浮気判定シート`, `Dressmaker`, `Big Walk`, `vholume`, `青鬼`, `妹に運転を教える`, `TANUKI: Pon’s Summer`, `ピクミン`, `Sloppy Forgeries`, `No Visitors Allowed`, `Just Weeding`, `CODE VEIN`, `Roll for Order`, `DEAD LETTER DEPT.`, `Portal` ※`PS Portal` 除外ガード付き, `UNO` ※大文字境界付き, `リングフィット アドベンチャー`, `Helldivers 2`, `Rocket League`, `子育てクイズ もっとマイエンジェル`, `鯖サバイバー`, `ラーメンオーケストラ`, `ONE PIECEカードゲーム`）を追加（163 → **186 ルール**）
+  - 本番 `3,182` 件に対する実モジュール照合で `+48` 件の追加タグ付与（`1,657 → 1,705` 件、音楽配信誤検出 `0` 件）を確認し、`extractor.test.ts` に新規 23 ルール・補完表記・誤検出防止（`PS Portal`, `unofficial fan stream`）の 28 アサーションを追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 93/93 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等のスタッシュ済み変更）の整理・検証・PR 化検討
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への継続点検（`ポケチャン`・`ぽこ あ ポケモン`・`#にじクアドラ` 内部門別シグナル等）
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health`・疎結合ノード（`tsumugu-kataribe`, `song-mia`）の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
