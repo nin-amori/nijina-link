@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
-import { displayName, type Lang } from "../lib/api";
+import type { Lang } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
 import { BrandLogo } from "./BrandLogo";
 import { BranchBadge } from "./BranchBadge";
@@ -37,7 +37,6 @@ interface HeaderProps {
 export function Header({
   currentPath,
   onNavigate,
-  lang = "ja",
   oshiCount,
   onOpenOshi,
   onOpenSubmit,
@@ -186,11 +185,11 @@ export function Header({
 
   const quickJumpItems = useMemo(
     () => [
-      { path: "/livers", labelJa: "ライバー一覧", labelEn: "Livers", icon: User },
-      { path: "/stats", labelJa: "統計・ランキング", labelEn: "Stats & Rankings", icon: BarChart3 },
-      { path: "/graph", labelJa: "相関グラフ", labelEn: "Knowledge Graph", icon: Network },
-      { path: "/units", labelJa: "ユニット一覧", labelEn: "Units", icon: Users },
-      { path: "/events", labelJa: "大型企画", labelEn: "Events", icon: Trophy },
+      { path: "/livers", label: "ライバー一覧", icon: User },
+      { path: "/stats", label: "統計・ランキング", icon: BarChart3 },
+      { path: "/graph", label: "相関グラフ", icon: Network },
+      { path: "/units", label: "ユニット一覧", icon: Users },
+      { path: "/events", label: "大型企画", icon: Trophy },
     ],
     []
   );
@@ -252,15 +251,15 @@ export function Header({
   };
 
   const groupKindLabel = (kind: GraphSnapshot["groups"][number]["kind"]) => {
-    if (kind === "wave") return lang === "ja" ? "同期" : "Wave";
-    if (kind === "official_unit") return lang === "ja" ? "公式" : "Official";
-    return lang === "ja" ? "非公式" : "Combo";
+    if (kind === "wave") return "同期";
+    if (kind === "official_unit") return "公式";
+    return "非公式";
   };
 
   const renderQuickJump = () => (
     <div className="py-1">
       <div className="bg-slate-50/80 px-3 py-1 text-[10px] font-bold tracking-wide text-slate-400">
-        {lang === "ja" ? "クイック移動" : "Quick Jump"}
+        クイック移動
       </div>
       {quickJumpItems.map((item, idx) => {
         const Icon = item.icon;
@@ -279,7 +278,7 @@ export function Header({
               <Icon className="h-3.5 w-3.5" />
             </span>
             <span className="min-w-0 truncate font-bold text-slate-900">
-              {lang === "ja" ? item.labelJa : item.labelEn}
+              {item.label}
             </span>
             <span className="ml-auto shrink-0 font-mono text-[10px] text-slate-400">
               {item.path}
@@ -294,7 +293,7 @@ export function Header({
     if (!hasResults) {
       return (
         <div className="px-3 py-2.5 text-xs text-slate-500">
-          {lang === "ja" ? "該当する項目が見つかりません" : "No matching results"}
+          該当する項目が見つかりません
         </div>
       );
     }
@@ -308,7 +307,7 @@ export function Header({
         {liverMatches.length > 0 && (
           <div>
             <div className="bg-slate-50/80 px-3 py-1 text-[10px] font-bold tracking-wide text-slate-400">
-              {lang === "ja" ? "ライバー" : "Livers"}
+              ライバー
             </div>
             {liverMatches.map((liver, idx) => {
               const isActive = safeActiveIndex === idx;
@@ -325,7 +324,7 @@ export function Header({
                   }`}
                 >
                   <LiverAvatar
-                    name={displayName(liver, lang)}
+                    name={liver.nameJa}
                     avatarUrl={liver.avatarUrl}
                     colorHex={liver.colorHex}
                     oshiMark={liver.oshiMark}
@@ -333,11 +332,11 @@ export function Header({
                     graduated={liver.status === "graduated"}
                   />
                   <span className="min-w-0 truncate font-bold text-slate-900">
-                    {displayName(liver, lang)}
+                    {liver.nameJa}
                   </span>
                   {liver.status === "graduated" ? (
                     <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
-                      {lang === "ja" ? "卒業" : "Graduated"}
+                      卒業
                     </span>
                   ) : (
                     <BranchBadge branch={liver.branch} size="xs" className="ml-auto" />
@@ -351,7 +350,7 @@ export function Header({
         {groupMatches.length > 0 && (
           <div>
             <div className="bg-slate-50/80 px-3 py-1 text-[10px] font-bold tracking-wide text-slate-400">
-              {lang === "ja" ? "ユニット・同期" : "Units & Waves"}
+              ユニット・同期
             </div>
             {groupMatches.map((group, idx) => {
               const flatIdx = groupOffset + idx;
@@ -375,7 +374,7 @@ export function Header({
                     <Users className="h-3.5 w-3.5" />
                   </span>
                   <span className="min-w-0 truncate font-bold text-slate-900">
-                    {displayName(group, lang)}
+                    {group.nameJa}
                   </span>
                   <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
                     {groupKindLabel(group.kind)}
@@ -389,7 +388,7 @@ export function Header({
         {eventMatches.length > 0 && (
           <div>
             <div className="bg-slate-50/80 px-3 py-1 text-[10px] font-bold tracking-wide text-slate-400">
-              {lang === "ja" ? "大型企画" : "Events"}
+              大型企画
             </div>
             {eventMatches.map((ev, idx) => {
               const flatIdx = eventOffset + idx;
@@ -413,7 +412,7 @@ export function Header({
                     <Trophy className="h-3.5 w-3.5" />
                   </span>
                   <span className="min-w-0 truncate font-bold text-slate-900">
-                    {displayName(ev, lang)}
+                    {ev.nameJa}
                   </span>
                   <span className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
                     {ev.startDate}
@@ -427,7 +426,7 @@ export function Header({
         {streamMatches.length > 0 && (
           <div>
             <div className="bg-slate-50/80 px-3 py-1 text-[10px] font-bold tracking-wide text-slate-400">
-              {lang === "ja" ? "公開配信・動画" : "Public Streams"}
+              公開配信・動画
             </div>
             {streamMatches.map((stream, idx) => {
               const flatIdx = streamOffset + idx;
@@ -465,11 +464,11 @@ export function Header({
   };
 
   const navItems = [
-    { path: "/", labelJa: "ホーム", labelEn: "Home", icon: Home },
-    { path: "/graph", labelJa: "グラフ", labelEn: "Graph", icon: Network },
-    { path: "/schedule", labelJa: "予定", labelEn: "Schedule", icon: Calendar },
-    { path: "/units", labelJa: "ユニット", labelEn: "Units", icon: Users },
-    { path: "/events", labelJa: "企画", labelEn: "Events", icon: Trophy },
+    { path: "/", label: "ホーム", icon: Home },
+    { path: "/graph", label: "グラフ", icon: Network },
+    { path: "/schedule", label: "予定", icon: Calendar },
+    { path: "/units", label: "ユニット", icon: Users },
+    { path: "/events", label: "企画", icon: Trophy },
   ];
 
   return (
@@ -481,7 +480,7 @@ export function Header({
           className="flex shrink-0 items-center transition hover:opacity-85"
           aria-label="にじナ！ ホーム"
         >
-          <BrandLogo lang={lang} />
+          <BrandLogo />
         </button>
 
         <nav className="hidden shrink-0 items-center gap-1 lg:flex">
@@ -500,7 +499,7 @@ export function Header({
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
-                {lang === "ja" ? item.labelJa : item.labelEn}
+                {item.label}
               </button>
             );
           })}
@@ -520,8 +519,8 @@ export function Header({
                 setOpen(true);
               }}
               onKeyDown={(e) => handleKeyDown(e, false)}
-              placeholder={lang === "ja" ? "検索..." : "Search..."}
-              aria-label={lang === "ja" ? "全体検索" : "Omni search"}
+              placeholder="検索..."
+              aria-label="全体検索"
               className={`w-36 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 text-xs font-medium text-slate-800 outline-none transition focus:w-48 focus:border-indigo-400 focus:bg-white xl:w-44 xl:focus:w-52 ${
                 !query && !open ? "pr-7" : "pr-2.5"
               }`}
@@ -574,11 +573,11 @@ export function Header({
           <button
             type="button"
             onClick={onOpenOshi}
-            aria-label={lang === "ja" ? "マイ推し管理を開く" : "Open Oshi Manager"}
+            aria-label="マイ推し管理を開く"
             className="hidden items-center gap-1 whitespace-nowrap rounded-full border border-pink-200 bg-pink-50 px-2.5 py-1 text-xs font-semibold text-pink-700 transition hover:border-pink-300 hover:bg-pink-100 xl:flex"
           >
             <Heart className="h-3.5 w-3.5 shrink-0 fill-pink-500 text-pink-500" />
-            <span>{lang === "ja" ? `マイ推し ${oshiCount}` : `Oshi ${oshiCount}`}</span>
+            <span>{`マイ推し ${oshiCount}`}</span>
           </button>
 
           {onOpenSubmissionHistory && (
@@ -598,9 +597,7 @@ export function Header({
             className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-indigo-600 to-pink-600 px-2 py-1.5 text-xs font-bold text-white shadow-sm transition hover:opacity-95 sm:px-3 sm:text-sm"
           >
             <Plus className="h-4 w-4 shrink-0" />
-            <span className="hidden sm:inline">
-              {lang === "ja" ? "情報を提供" : "Submit Tip"}
-            </span>
+            <span className="hidden sm:inline">情報を提供</span>
           </button>
         </div>
       </div>
@@ -623,10 +620,8 @@ export function Header({
                 setOpen(true);
               }}
               onKeyDown={(e) => handleKeyDown(e, true)}
-              placeholder={
-                lang === "ja" ? "ライバー・ユニット・企画を検索..." : "Search livers, units, events..."
-              }
-              aria-label={lang === "ja" ? "全体検索" : "Omni search"}
+              placeholder="ライバー・ユニット・企画を検索..."
+              aria-label="全体検索"
               className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-indigo-400 focus:bg-white"
             />
             {open && (
@@ -653,7 +648,7 @@ export function Header({
               }`}
             >
               <Icon className="h-4 w-4" />
-              {lang === "ja" ? item.labelJa : item.labelEn}
+              {item.label}
             </button>
           );
         })}

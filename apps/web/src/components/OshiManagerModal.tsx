@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import type { Liver } from "@nijina/schema";
-import { displayName, type Lang } from "../lib/api";
+import type { Lang } from "../lib/api";
 import { buildOshiShareUrl, exportOshiJson, parseOshiJson } from "../lib/oshi";
 import { LiverAvatar } from "./LiverAvatar";
 import { ShareButtons } from "./ShareButtons";
@@ -25,7 +25,7 @@ interface OshiManagerModalProps {
   oshiIds: string[];
   onUpdateOshiIds: (ids: string[]) => void;
   onNavigate: (path: string) => void;
-  lang: Lang;
+  lang?: Lang;
 }
 
 export function OshiManagerModal({
@@ -35,7 +35,6 @@ export function OshiManagerModal({
   oshiIds,
   onUpdateOshiIds,
   onNavigate,
-  lang,
 }: OshiManagerModalProps) {
   const [query, setQuery] = useState("");
   const [jsonCopied, setJsonCopied] = useState(false);
@@ -82,16 +81,12 @@ export function OshiManagerModal({
   const shareUrl = buildOshiShareUrl(oshiIds);
   const previewNames = registeredLivers
     .slice(0, 3)
-    .map((l) => displayName(l, lang))
+    .map((l) => l.nameJa)
     .join(" / ");
   const shareText =
-    lang === "ja"
-      ? registeredLivers.length > 0
-        ? `にじナ！でマイ推しリスト（${registeredLivers.length}名: ${previewNames}${registeredLivers.length > 3 ? " 他" : ""}）を共有！ #にじナ #にじさんじ`
-        : "にじナ！で推しライバーのつながり・コラボ予定をチェック中！ #にじナ #にじさんじ"
-      : registeredLivers.length > 0
-        ? `Check out my Nijisanji oshi list (${registeredLivers.length}: ${previewNames}${registeredLivers.length > 3 ? ", ..." : ""})! #にじナ #にじさんじ`
-        : "Tracking my favorite Nijisanji livers on nijina.link! #にじナ #にじさんじ";
+    registeredLivers.length > 0
+      ? `にじナ！でマイ推しリスト（${registeredLivers.length}名: ${previewNames}${registeredLivers.length > 3 ? " 他" : ""}）を共有！ #にじナ #にじさんじ`
+      : "にじナ！で推しライバーのつながり・コラボ予定をチェック中！ #にじナ #にじさんじ";
 
   const handleAdd = (id: string) => {
     if (oshiSet.has(id)) return;
@@ -110,16 +105,13 @@ export function OshiManagerModal({
       setJsonCopied(true);
       setFeedback({
         kind: "success",
-        message: lang === "ja" ? "バックアップJSONをコピーしました" : "Copied backup JSON",
+        message: "バックアップJSONをコピーしました",
       });
       window.setTimeout(() => setJsonCopied(false), 2000);
     } catch {
       setFeedback({
         kind: "error",
-        message:
-          lang === "ja"
-            ? "クリップボードへのコピーに失敗しました"
-            : "Failed to copy to clipboard",
+        message: "クリップボードへのコピーに失敗しました",
       });
     }
   };
@@ -129,7 +121,7 @@ export function OshiManagerModal({
     if (!trimmed) {
       setFeedback({
         kind: "error",
-        message: lang === "ja" ? "JSONを貼り付けてください" : "Please paste JSON data",
+        message: "JSONを貼り付けてください",
       });
       return;
     }
@@ -138,10 +130,7 @@ export function OshiManagerModal({
     if (parsed === null) {
       setFeedback({
         kind: "error",
-        message:
-          lang === "ja"
-            ? "JSONの形式が正しくありません（{ \"oshiIds\": [...] } または文字列配列）"
-            : "Invalid JSON format. Expected { \"oshiIds\": [...] } or a string array.",
+        message: 'JSONの形式が正しくありません（{ "oshiIds": [...] } または文字列配列）',
       });
       return;
     }
@@ -149,10 +138,7 @@ export function OshiManagerModal({
     if (parsed.length === 0) {
       setFeedback({
         kind: "error",
-        message:
-          lang === "ja"
-            ? "有効なライバーIDが見つかりませんでした"
-            : "No valid liver IDs found in JSON",
+        message: "有効なライバーIDが見つかりませんでした",
       });
       return;
     }
@@ -163,19 +149,13 @@ export function OshiManagerModal({
       onUpdateOshiIds(merged);
       setFeedback({
         kind: "success",
-        message:
-          lang === "ja"
-            ? `${addedCount}名を今の推しに追加しました（合計${merged.length}名）`
-            : `Merged ${addedCount} new liver(s) (${merged.length} total)`,
+        message: `${addedCount}名を今の推しに追加しました（合計${merged.length}名）`,
       });
     } else {
       onUpdateOshiIds(parsed);
       setFeedback({
         kind: "success",
-        message:
-          lang === "ja"
-            ? `${parsed.length}名で上書き取り込みしました`
-            : `Replaced list with ${parsed.length} liver(s)`,
+        message: `${parsed.length}名で上書き取り込みしました`,
       });
     }
 
@@ -188,7 +168,7 @@ export function OshiManagerModal({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={lang === "ja" ? "マイ推し管理" : "Manage Oshi List"}
+      aria-label="マイ推し管理"
     >
       <div
         className="max-h-[85vh] w-full max-w-lg overflow-x-hidden overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6"
@@ -199,23 +179,17 @@ export function OshiManagerModal({
           <div className="min-w-0">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-pink-50 px-2.5 py-0.5 text-[11px] font-bold text-pink-700">
               <Heart className="h-3.5 w-3.5 fill-pink-500 text-pink-500" />
-              {lang === "ja"
-                ? `マイ推し ${registeredLivers.length}名`
-                : `My Oshi (${registeredLivers.length})`}
+              {`マイ推し ${registeredLivers.length}名`}
             </div>
-            <h2 className="mt-1.5 text-lg font-extrabold text-slate-900">
-              {lang === "ja" ? "マイ推し管理・共有" : "Manage & Share Oshi"}
-            </h2>
+            <h2 className="mt-1.5 text-lg font-extrabold text-slate-900">マイ推し管理・共有</h2>
             <p className="mt-0.5 text-xs text-slate-500">
-              {lang === "ja"
-                ? "登録データはお使いのブラウザに保存されます。URL共有やJSONバックアップで引き継ぎ可能です。"
-                : "Saved locally in your browser. Share via URL or back up as JSON."}
+              登録データはお使いのブラウザに保存されます。URL共有やJSONバックアップで引き継ぎ可能です。
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label={lang === "ja" ? "閉じる" : "Close"}
+            aria-label="閉じる"
             className="shrink-0 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
           >
             <X className="h-5 w-5" />
@@ -224,14 +198,10 @@ export function OshiManagerModal({
 
         {/* Registered Oshi List */}
         <section className="mt-4">
-          <h3 className="text-xs font-bold text-slate-700">
-            {lang === "ja" ? "登録中の推しライバー" : "Registered Oshi"}
-          </h3>
+          <h3 className="text-xs font-bold text-slate-700">登録中の推しライバー</h3>
           {registeredLivers.length === 0 ? (
             <div className="mt-2 rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-5 text-center text-xs text-slate-500">
-              {lang === "ja"
-                ? "まだ登録されていません。下の検索から1クリックで追加できます。"
-                : "No livers added yet. Use the search below to add your favorites."}
+              まだ登録されていません。下の検索から1クリックで追加できます。
             </div>
           ) : (
             <ul className="mt-2 max-h-48 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-200 bg-white">
@@ -249,7 +219,7 @@ export function OshiManagerModal({
                     className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                   >
                     <LiverAvatar
-                      name={displayName(liver, lang)}
+                      name={liver.nameJa}
                       avatarUrl={liver.avatarUrl}
                       colorHex={liver.colorHex}
                       oshiMark={liver.oshiMark}
@@ -257,11 +227,11 @@ export function OshiManagerModal({
                       graduated={liver.status === "graduated"}
                     />
                     <span className="min-w-0 truncate text-sm font-bold text-slate-900">
-                      {displayName(liver, lang)}
+                      {liver.nameJa}
                     </span>
                     {liver.status === "graduated" ? (
                       <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500">
-                        {lang === "ja" ? "卒業" : "Graduated"}
+                        卒業
                       </span>
                     ) : (
                       <BranchBadge branch={liver.branch} size="sm" />
@@ -270,11 +240,7 @@ export function OshiManagerModal({
                   <button
                     type="button"
                     onClick={() => handleRemove(liver.id)}
-                    aria-label={
-                      lang === "ja"
-                        ? `${displayName(liver, lang)}を解除`
-                        : `Remove ${displayName(liver, lang)}`
-                    }
+                    aria-label={`${liver.nameJa}を解除`}
                     className="shrink-0 rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -287,19 +253,15 @@ export function OshiManagerModal({
 
         {/* Quick-Add Search */}
         <section className="mt-5">
-          <h3 className="text-xs font-bold text-slate-700">
-            {lang === "ja" ? "クイック追加" : "Quick Add"}
-          </h3>
+          <h3 className="text-xs font-bold text-slate-700">クイック追加</h3>
           <div className="relative mt-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                lang === "ja" ? "ライバー名・ローマ字で検索..." : "Search liver by name..."
-              }
-              aria-label={lang === "ja" ? "追加するライバーを検索" : "Search livers to add"}
+              placeholder="ライバー名・ローマ字で検索..."
+              aria-label="追加するライバーを検索"
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-pink-400 focus:bg-white"
             />
           </div>
@@ -313,44 +275,40 @@ export function OshiManagerModal({
                   className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200 bg-white py-1 pl-1.5 pr-2.5 text-xs font-bold text-slate-700 transition hover:border-pink-300 hover:bg-pink-50 hover:text-pink-700"
                 >
                   <LiverAvatar
-                    name={displayName(liver, lang)}
+                    name={liver.nameJa}
                     avatarUrl={liver.avatarUrl}
                     colorHex={liver.colorHex}
                     oshiMark={liver.oshiMark}
                     size="sm"
                     graduated={liver.status === "graduated"}
                   />
-                  <span className="truncate">{displayName(liver, lang)}</span>
+                  <span className="truncate">{liver.nameJa}</span>
                   <Plus className="h-3.5 w-3.5 shrink-0 text-pink-500" />
                 </button>
               ))}
             </div>
           ) : (
             <p className="mt-2 text-xs text-slate-500">
-              {lang === "ja"
-                ? "該当する未登録ライバーが見つかりませんでした。"
-                : "No matching unregistered livers found."}
+              該当する未登録ライバーが見つかりませんでした。
             </p>
           )}
         </section>
 
         {/* Share URL & X */}
         <section className="mt-5 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
-          <h3 className="text-xs font-bold text-slate-700">
-            {lang === "ja" ? "共有URLコピー & Xでシェア" : "Share URL & X"}
-          </h3>
+          <h3 className="text-xs font-bold text-slate-700">共有URLコピー & Xでシェア</h3>
           <div className="mt-2 break-all rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-[11px] text-slate-600">
             {shareUrl}
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
-            <ShareButtons url={shareUrl} text={shareText} lang={lang} />
+            <ShareButtons url={shareUrl} text={shareText} />
           </div>
         </section>
 
         {/* JSON Backup / Restore */}
         <section className="mt-4 rounded-xl border border-slate-200 bg-white p-3.5">
           <h3 className="text-xs font-bold text-slate-700">
-            {lang === "ja" ? "バックアップ（JSONコピー / JSON読み込み）" : "Backup (JSON)"}
+            バックアップ（JSONコピー / JSON読み込み）
           </h3>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
             <button
@@ -361,12 +319,12 @@ export function OshiManagerModal({
               {jsonCopied ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-emerald-600" />
-                  {lang === "ja" ? "JSONコピー済み" : "JSON Copied"}
+                  JSONコピー済み
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" />
-                  {lang === "ja" ? "JSONコピー" : "Copy JSON"}
+                  JSONコピー
                 </>
               )}
             </button>
@@ -381,7 +339,7 @@ export function OshiManagerModal({
               className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
             >
               <Upload className="h-3.5 w-3.5" />
-              {lang === "ja" ? "JSON読み込み" : "Import JSON"}
+              JSON読み込み
               {importOpen ? (
                 <ChevronUp className="h-3.5 w-3.5" />
               ) : (
@@ -400,7 +358,7 @@ export function OshiManagerModal({
                   if (feedback) setFeedback(null);
                 }}
                 placeholder={'{\n  "version": 1,\n  "oshiIds": ["kanae", "mito-tsukino"]\n}'}
-                aria-label={lang === "ja" ? "バックアップJSON貼り付け欄" : "Paste backup JSON"}
+                aria-label="バックアップJSON貼り付け欄"
                 className="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 font-mono text-xs text-slate-800 outline-none transition focus:border-indigo-400 focus:bg-white"
               />
               <div className="flex flex-wrap items-center gap-2">
@@ -409,14 +367,14 @@ export function OshiManagerModal({
                   onClick={() => handleImport("merge")}
                   className="rounded-lg border border-pink-300 bg-white px-3 py-1.5 text-xs font-bold text-pink-700 transition hover:bg-pink-50"
                 >
-                  {lang === "ja" ? "今の推しに追加" : "Merge with current"}
+                  今の推しに追加
                 </button>
                 <button
                   type="button"
                   onClick={() => handleImport("replace")}
                   className="rounded-lg bg-pink-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-pink-700"
                 >
-                  {lang === "ja" ? "上書き取り込み" : "Replace current"}
+                  上書き取り込み
                 </button>
               </div>
             </div>

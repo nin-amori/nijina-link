@@ -17,7 +17,7 @@ interface LiveTelemetry {
   submissionsHold: number;
 }
 
-export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
+export function Footer({ snapshot, onNavigate }: FooterProps) {
   const [telemetry, setTelemetry] = useState<LiveTelemetry | null>(null);
   const [triageMode, setTriageMode] = useState<string | null>(null);
 
@@ -94,7 +94,7 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
               }}
               className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "ライバー一覧" : "All Livers"}
+              ライバー一覧
             </a>
             <a
               href="/units"
@@ -104,7 +104,7 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
               }}
               className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "ユニット一覧" : "Units"}
+              ユニット一覧
             </a>
             <a
               href="/events"
@@ -114,7 +114,7 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
               }}
               className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "大型企画" : "Events"}
+              大型企画
             </a>
             <a
               href="/schedule"
@@ -124,7 +124,7 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
               }}
               className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "予定・アーカイブ" : "Schedule"}
+              予定・アーカイブ
             </a>
             <a
               href="/stats"
@@ -134,7 +134,7 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
               }}
               className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "統計・ランキング" : "Stats & Rankings"}
+              統計・ランキング
             </a>
             <a
               href="/terms"
@@ -144,7 +144,7 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
               }}
               className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "利用規約" : "Terms of Service"}
+              利用規約
             </a>
             <a
               href="/privacy"
@@ -154,7 +154,7 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
               }}
               className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "プライバシーポリシー" : "Privacy Policy"}
+              プライバシーポリシー
             </a>
             <a
               href="/feed.xml"
@@ -171,7 +171,7 @@ export function Footer({ snapshot, onNavigate, lang = "ja" }: FooterProps) {
               rel="noopener noreferrer"
               className="font-semibold text-slate-600 transition hover:text-indigo-600 hover:underline"
             >
-              {lang === "ja" ? "運営: Amori (@nin_amori)" : "Operator: Amori (@nin_amori)"}
+              運営: Amori (@nin_amori)
             </a>
           </div>
           <p className="text-[11px] text-slate-400">© 2026 Amori · nijina.link</p>

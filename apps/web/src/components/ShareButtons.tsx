@@ -9,7 +9,7 @@ interface ShareButtonsProps {
   compact?: boolean;
 }
 
-export function ShareButtons({ url, text, lang = "ja", compact = false }: ShareButtonsProps) {
+export function ShareButtons({ url, text, compact = false }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
 
   const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
@@ -36,12 +36,12 @@ export function ShareButtons({ url, text, lang = "ja", compact = false }: ShareB
         {copied ? (
           <>
             <Check className="h-3.5 w-3.5 text-emerald-600" />
-            {lang === "ja" ? "コピー済み" : "Copied"}
+            コピー済み
           </>
         ) : (
           <>
             <Copy className="h-3.5 w-3.5" />
-            {lang === "ja" ? "URLコピー" : "Copy URL"}
+            URLコピー
           </>
         )}
       </button>
@@ -52,7 +52,7 @@ export function ShareButtons({ url, text, lang = "ja", compact = false }: ShareB
         className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-slate-900 font-bold text-white transition hover:bg-slate-700 ${padClass}`}
       >
         <Share2 className="h-3.5 w-3.5" />
-        {lang === "ja" ? "Xでシェア" : "Share on X"}
+        Xでシェア
       </a>
     </div>
   );

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EdgeKind, GraphEdge, GraphNode } from "@nijina/schema";
-import { displayName, type Lang } from "../lib/api";
+import type { Lang } from "../lib/api";
 import {
   BRANCH_BADGE_COLORS,
   NON_JP_BRANCH_ORDER,
@@ -10,7 +10,7 @@ import {
 interface KnowledgeGraphCanvasProps {
   nodes: GraphNode[];
   edges: GraphEdge[];
-  lang: Lang;
+  lang?: Lang;
   selectedNodeId?: string | null;
   selectedEdgeId?: string | null;
   highlightNodeIds?: Set<string>;
@@ -48,7 +48,6 @@ function getPrimaryEdgeColor(edge: GraphEdge): string {
 export function KnowledgeGraphCanvas({
   nodes,
   edges,
-  lang,
   selectedNodeId,
   selectedEdgeId,
   highlightNodeIds,
@@ -442,7 +441,7 @@ export function KnowledgeGraphCanvas({
       const isCritical = isSelected || isHovered || isHighlighted;
       const dimmed = Boolean(activeNodeId) && !neighborIds.has(node.id) && !isHighlighted;
 
-      const label = displayName(node, lang);
+      const label = node.nameJa;
       ctx.font = `${isCritical ? "700" : "600"} 11px "Inter", "Noto Sans JP", sans-serif`;
       const textWidth = ctx.measureText(label).width;
       const lx = sx;
@@ -469,7 +468,7 @@ export function KnowledgeGraphCanvas({
       ctx.fillText(label, lx, ly + 0.5);
     }
     ctx.globalAlpha = 1;
-  }, [nodes, edges, nodeMap, nonEventEdges, eventOnlyEdges, size, zoom, pan, hoveredNodeId, selectedNodeId, selectedEdgeId, highlightNodeIds, lang, darkTheme, avatarVersion]);
+  }, [nodes, edges, nodeMap, nonEventEdges, eventOnlyEdges, size, zoom, pan, hoveredNodeId, selectedNodeId, selectedEdgeId, highlightNodeIds, darkTheme, avatarVersion]);
 
   const hitTestNode = (clientX: number, clientY: number): GraphNode | null => {
     const rect = canvasRef.current?.getBoundingClientRect();
@@ -616,7 +615,7 @@ export function KnowledgeGraphCanvas({
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="h-2.5 w-2.5 rounded-full border border-dashed border-slate-400 bg-slate-500" />
-          {lang === "ja" ? "卒業記録" : "Graduated"}
+          卒業記録
         </span>
         {visibleBranchBadges.map((branch) => (
           <span key={branch} className="inline-flex items-center gap-1">

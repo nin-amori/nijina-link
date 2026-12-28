@@ -31,7 +31,7 @@ interface SubmissionModalProps {
   onClose: () => void;
   livers: Liver[];
   defaultTargetLiverIds?: string[];
-  lang: Lang;
+  lang?: Lang;
   onNavigate?: (path: string) => void;
   initialTab?: "submit" | "history";
 }

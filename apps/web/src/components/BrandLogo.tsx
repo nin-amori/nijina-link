@@ -197,7 +197,6 @@ interface BrandLogoProps {
 
 export function BrandLogo({
   size = "md",
-  lang = "ja",
   showSubtitle = true,
 }: BrandLogoProps) {
   const iconClass = size === "sm" ? "h-7 w-7 shrink-0" : "h-9 w-9 shrink-0 rounded-xl shadow-sm";
@@ -223,7 +222,7 @@ export function BrandLogo({
         </div>
         {showSubtitle && (
           <p className="hidden text-[11px] font-medium text-slate-500 sm:block">
-            nijina.link — {lang === "ja" ? "つながりが見える活動DB" : "Knowledge Graph Hub"}
+            nijina.link — つながりが見える活動DB
           </p>
         )}
       </div>

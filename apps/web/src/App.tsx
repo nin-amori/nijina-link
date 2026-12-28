@@ -329,9 +329,7 @@ export function App() {
             <div className="flex items-center gap-2 font-bold">
               <Heart className="h-4 w-4 shrink-0 fill-pink-500 text-pink-500" />
               <span>
-                {lang === "ja"
-                  ? `共有されたマイ推しリスト（${sharedOshiIds.length}名）を受け取りました`
-                  : `Received a shared oshi list (${sharedOshiIds.length})`}
+                共有されたマイ推しリスト（{sharedOshiIds.length}名）を受け取りました
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -344,7 +342,7 @@ export function App() {
                 }}
                 className="rounded-lg bg-pink-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-pink-700"
               >
-                {lang === "ja" ? "上書き取り込み" : "Replace"}
+                上書き取り込み
               </button>
               <button
                 type="button"
@@ -355,7 +353,7 @@ export function App() {
                 }}
                 className="rounded-lg border border-pink-300 bg-white px-3 py-1.5 text-xs font-bold text-pink-700 transition hover:bg-pink-100"
               >
-                {lang === "ja" ? "今の推しに追加" : "Merge"}
+                今の推しに追加
               </button>
               <button
                 type="button"
@@ -365,7 +363,7 @@ export function App() {
                 }}
                 className="rounded-lg px-2.5 py-1.5 text-xs font-bold text-pink-700 transition hover:bg-pink-100"
               >
-                {lang === "ja" ? "閉じる" : "Dismiss"}
+                閉じる
               </button>
             </div>
           </div>
@@ -376,9 +374,7 @@ export function App() {
             <div className="flex min-h-[40vh] items-center justify-center">
               <div className="text-center">
                 <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
-                <p className="mt-2 text-xs font-bold text-slate-500">
-                  {lang === "ja" ? "読み込み中..." : "Loading..."}
-                </p>
+                <p className="mt-2 text-xs font-bold text-slate-500">読み込み中...</p>
               </div>
             </div>
           }

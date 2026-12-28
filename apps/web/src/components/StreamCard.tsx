@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Clock, ExternalLink, Play, Radio, Sparkles, X } from "lucide-react";
 import type { Liver, Stream } from "@nijina/schema";
-import { displayName, formatDateTimeJst, type Lang } from "../lib/api";
+import { formatDateTimeJst, type Lang } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
 
 interface StreamCardProps {
   stream: Stream;
   liverMap: Map<string, Liver>;
-  lang: Lang;
+  lang?: Lang;
   inOshiCircle?: boolean;
   onSelectLiver: (slug: string) => void;
   onSelectPair?: (slugA: string, slugB: string) => void;
@@ -20,7 +20,6 @@ const REAL_YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 export function StreamCard({
   stream,
   liverMap,
-  lang,
   inOshiCircle,
   onSelectLiver,
   onSelectPair,
@@ -64,7 +63,7 @@ export function StreamCard({
               />
               <button
                 onClick={() => setPlayingEmbed(false)}
-                aria-label={lang === "ja" ? "埋め込み再生を閉じる" : "Close player"}
+                aria-label="埋め込み再生を閉じる"
                 className="absolute right-2 top-2 rounded-full bg-slate-900/80 p-1 text-white hover:bg-slate-900"
               >
                 <X className="h-4 w-4" />
@@ -74,7 +73,7 @@ export function StreamCard({
             <button
               onClick={() => setPlayingEmbed(true)}
               className="group/thumb relative block h-full w-full text-left"
-              title={lang === "ja" ? "YouTube公式埋め込みで再生" : "Play official YouTube embed"}
+              title="YouTube公式埋め込みで再生"
             >
               {thumbnailUrl && !thumbFailed ? (
                 <img
@@ -150,7 +149,7 @@ export function StreamCard({
           )}
           {inOshiCircle && (
             <span className="rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-bold text-pink-700">
-              {lang === "ja" ? "推し圏内" : "Oshi Circle"}
+              推し圏内
             </span>
           )}
         </div>
@@ -180,21 +179,21 @@ export function StreamCard({
               className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white py-0.5 pl-0.5 pr-2 text-[11px] font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
             >
               <LiverAvatar
-                name={displayName(liver, lang)}
+                name={liver.nameJa}
                 avatarUrl={liver.avatarUrl}
                 colorHex={liver.colorHex}
                 oshiMark={liver.oshiMark}
                 size="xs"
                 graduated={liver.status === "graduated"}
               />
-              <span>{displayName(liver, lang)}</span>
+              <span>{liver.nameJa}</span>
             </button>
           ))}
         </div>
 
         <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
           <span className="truncate">
-            {host ? `${lang === "ja" ? "枠主" : "Host"}: ${displayName(host, lang)}` : ""}
+            {host ? `枠主: ${host.nameJa}` : ""}
           </span>
           <div className="flex shrink-0 items-center gap-2">
             {onSelectStream && (
@@ -206,7 +205,7 @@ export function StreamCard({
                 }}
                 className="font-semibold text-slate-700 hover:text-indigo-700 hover:underline"
               >
-                {lang === "ja" ? "詳細" : "Details"}
+                詳細
               </a>
             )}
             {participants.length >= 2 && onSelectPair && (
@@ -214,7 +213,7 @@ export function StreamCard({
                 onClick={() => onSelectPair(participants[0].slug, participants[1].slug)}
                 className="font-semibold text-indigo-600 hover:underline"
               >
-                {lang === "ja" ? "ペア年表 →" : "Pair →"}
+                ペア年表 →
               </button>
             )}
             <a
