@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, Check, Copy, ExternalLink, Heart, Network, Plus, Sparkles } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
-import { displayName, navigateToScheduleGame, type Lang } from "../lib/api";
+import { navigateToScheduleGame, type Lang } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { StreamCard } from "../components/StreamCard";
@@ -13,7 +13,7 @@ import { ShareButtons } from "../components/ShareButtons";
 interface LiverDetailPageProps {
   snapshot: GraphSnapshot;
   slug: string;
-  lang: Lang;
+  lang?: Lang;
   oshiIds: string[];
   onToggleOshi: (id: string) => void;
   onNavigate: (path: string) => void;
@@ -23,7 +23,6 @@ interface LiverDetailPageProps {
 export function LiverDetailPage({
   snapshot,
   slug,
-  lang,
   oshiIds,
   onToggleOshi,
   onNavigate,
@@ -72,36 +71,22 @@ export function LiverDetailPage({
 
   const collabCount = streams.filter((s) => s.participantIds.length >= 2).length;
   const liverUrl = `https://nijina.link/livers/${encodeURIComponent(liver.slug)}`;
-  const liverShareText = `${displayName(liver, "ja")} の活動DB＆関係性グラフ：つながり${relations.length}名・公開配信${streams.length}件 | にじナ！`;
+  const liverShareText = `${liver.nameJa} の活動DB＆関係性グラフ：つながり${relations.length}名・公開配信${streams.length}件 | にじナ！`;
 
   const handleCopySummary = async () => {
-    const unitNames = groups.map((g) => (lang === "ja" ? g.nameJa : g.nameEn));
-    const topConnected = relations.slice(0, 5).map(({ other, edge }) =>
-      lang === "ja"
-        ? `・${displayName(other, "ja")}（コラボ${edge.collabCount}回）`
-        : `- ${displayName(other, "en")} (${edge.collabCount} collabs)`
-    );
-    const summaryText = (
-      lang === "ja"
-        ? [
-            `${displayName(liver, "ja")}（${liver.branch}）| にじナ！関係性サマリー`,
-            `デビュー: ${liver.debutDate}`,
-            ...(unitNames.length > 0 ? [`所属ユニット: ${unitNames.join(" / ")}`] : []),
-            `つながり: ${relations.length}名（公開配信: ${streams.length}件）`,
-            ...(topConnected.length > 0 ? ["よく繋がるライバー Top 5:", ...topConnected] : []),
-            liverUrl,
-            "#にじナ #にじさんじ",
-          ]
-        : [
-            `${displayName(liver, "en")} (${liver.branch}) | nijina.link Relationship Summary`,
-            `Debut: ${liver.debutDate}`,
-            ...(unitNames.length > 0 ? [`Units: ${unitNames.join(" / ")}`] : []),
-            `Connections: ${relations.length} (Streams: ${streams.length})`,
-            ...(topConnected.length > 0 ? ["Top 5 Connected Livers:", ...topConnected] : []),
-            liverUrl,
-            "#にじナ #にじさんじ",
-          ]
-    ).join("\n");
+    const unitNames = groups.map((g) => g.nameJa);
+    const topConnected = relations
+      .slice(0, 5)
+      .map(({ other, edge }) => `・${other.nameJa}（コラボ${edge.collabCount}回）`);
+    const summaryText = [
+      `${liver.nameJa}（${liver.branch}）| にじナ！関係性サマリー`,
+      `デビュー: ${liver.debutDate}`,
+      ...(unitNames.length > 0 ? [`所属ユニット: ${unitNames.join(" / ")}`] : []),
+      `つながり: ${relations.length}名（公開配信: ${streams.length}件）`,
+      ...(topConnected.length > 0 ? ["よく繋がるライバー Top 5:", ...topConnected] : []),
+      liverUrl,
+      "#にじナ #にじさんじ",
+    ].join("\n");
 
     try {
       await navigator.clipboard.writeText(summaryText);
@@ -138,7 +123,7 @@ export function LiverDetailPage({
             className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
           >
             <Network className="h-3.5 w-3.5" />
-            {lang === "ja" ? "相関グラフで開く" : "Open in Graph"}
+            相関グラフで開く
           </button>
           <button
             type="button"
@@ -148,16 +133,16 @@ export function LiverDetailPage({
             {summaryCopied ? (
               <>
                 <Check className="h-3.5 w-3.5 text-emerald-600" />
-                {lang === "ja" ? "コピー済み" : "Copied"}
+                コピー済み
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" />
-                {lang === "ja" ? "関係性サマリーをコピー" : "Copy summary"}
+                関係性サマリーをコピー
               </>
             )}
           </button>
-          <ShareButtons url={liverUrl} text={liverShareText} lang={lang} />
+          <ShareButtons url={liverUrl} text={liverShareText} />
         </div>
       </div>
 
@@ -167,7 +152,7 @@ export function LiverDetailPage({
         <div className="flex flex-col justify-between gap-6 p-6 md:flex-row md:items-center">
           <div className="flex items-start gap-4">
             <LiverAvatar
-              name={displayName(liver, lang)}
+              name={liver.nameJa}
               avatarUrl={liver.avatarUrl}
               colorHex={liver.colorHex}
               oshiMark={liver.oshiMark}
@@ -177,7 +162,7 @@ export function LiverDetailPage({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-2xl font-extrabold text-slate-900">
-                  {displayName(liver, lang)}
+                  {liver.nameJa}
                 </h1>
                 <BranchBadge branch={liver.branch} size="md" />
                 {liver.status === "graduated" && (
@@ -187,7 +172,7 @@ export function LiverDetailPage({
                 )}
               </div>
               <p className="text-xs font-medium text-slate-500">
-                {lang === "ja" ? liver.nameEn : liver.nameJa} · デビュー {liver.debutDate} · 誕生日{" "}
+                {liver.nameEn} · デビュー {liver.debutDate} · 誕生日{" "}
                 {liver.birthday.replace("-", "/")} ·{" "}
                 <a
                   href={`https://www.youtube.com/channel/${liver.youtubeChannelId}`}
@@ -200,7 +185,7 @@ export function LiverDetailPage({
                 </a>
               </p>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700">
-                {lang === "ja" ? liver.summaryJa : liver.summaryEn}
+                {liver.summaryJa}
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {groups.map((g) => (
@@ -210,7 +195,7 @@ export function LiverDetailPage({
                     className="rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white transition hover:opacity-85"
                     style={{ backgroundColor: g.colorHex }}
                   >
-                    {lang === "ja" ? g.nameJa : g.nameEn}
+                    {g.nameJa}
                   </button>
                 ))}
                 {events.map((ev) => (
@@ -219,7 +204,7 @@ export function LiverDetailPage({
                     onClick={() => onNavigate(`/events/${ev.slug}`)}
                     className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 transition hover:bg-amber-100"
                   >
-                    🏆 {lang === "ja" ? ev.nameJa : ev.nameEn}
+                    🏆 {ev.nameJa}
                   </button>
                 ))}
               </div>
@@ -260,7 +245,6 @@ export function LiverDetailPage({
             <KnowledgeGraphCanvas
               nodes={miniNodes}
               edges={miniEdges}
-              lang={lang}
               selectedNodeId={liver.id}
               darkTheme
               height={340}
@@ -303,7 +287,7 @@ export function LiverDetailPage({
                   <div className="flex w-full items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <LiverAvatar
-                        name={displayName(other, lang)}
+                        name={other.nameJa}
                         avatarUrl={other.avatarUrl}
                         colorHex={other.colorHex}
                         oshiMark={other.oshiMark}
@@ -311,7 +295,7 @@ export function LiverDetailPage({
                         graduated={other.status === "graduated"}
                       />
                       <span className="text-sm font-bold text-slate-800">
-                        {displayName(other, lang)}
+                        {other.nameJa}
                       </span>
                     </div>
                     <span className="shrink-0 text-xs font-semibold text-indigo-600">
@@ -321,7 +305,7 @@ export function LiverDetailPage({
                   {(edge.qualifiers ?? []).length > 0 && (
                     <div className="flex flex-wrap gap-1 pl-9">
                       {edge.qualifiers.slice(0, 2).map((q) => (
-                        <RelationQualifierBadge key={q.id} qualifier={q} lang={lang} compact />
+                        <RelationQualifierBadge key={q.id} qualifier={q} compact />
                       ))}
                     </div>
                   )}
@@ -343,7 +327,6 @@ export function LiverDetailPage({
               key={stream.id}
               stream={stream}
               liverMap={liverMap}
-              lang={lang}
               onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
               onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
               onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}

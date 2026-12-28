@@ -2,11 +2,11 @@ import { ArrowLeft, ExternalLink, FileText, ShieldCheck } from "lucide-react";
 import type { Lang } from "../lib/api";
 
 interface PrivacyPageProps {
-  lang: Lang;
+  lang?: Lang;
   onNavigate: (path: string) => void;
 }
 
-export function PrivacyPage({ lang, onNavigate }: PrivacyPageProps) {
+export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -15,14 +15,14 @@ export function PrivacyPage({ lang, onNavigate }: PrivacyPageProps) {
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          {lang === "ja" ? "ホームに戻る" : "Back to Home"}
+          ホームに戻る
         </button>
         <button
           onClick={() => onNavigate("/terms")}
           className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
         >
           <FileText className="h-3.5 w-3.5" />
-          {lang === "ja" ? "利用規約を見る" : "View Terms of Service"}
+          利用規約を見る
         </button>
       </div>
 
@@ -40,21 +40,6 @@ export function PrivacyPage({ lang, onNavigate }: PrivacyPageProps) {
             <p className="text-xs font-medium text-slate-500">
               制定日・最終改定日: 2026年12月27日 ／ 運営者: Amori
             </p>
-            {lang === "en" && (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
-                Note: The authoritative version of this Privacy Policy is written in Japanese.
-                nijina.link is operated by Amori (
-                <a
-                  href="https://x.com/nin_amori"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-bold underline"
-                >
-                  @nin_amori
-                </a>
-                ).
-              </div>
-            )}
           </header>
 
           <section className="space-y-2.5">

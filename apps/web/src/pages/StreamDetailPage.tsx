@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import {
-  displayName,
   formatDateTimeJst,
   navigateToScheduleGame,
   type Lang,
@@ -26,7 +25,7 @@ import { ShareButtons } from "../components/ShareButtons";
 interface StreamDetailPageProps {
   snapshot: GraphSnapshot;
   streamId: string;
-  lang: Lang;
+  lang?: Lang;
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
 }
@@ -36,7 +35,6 @@ const REAL_YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 export function StreamDetailPage({
   snapshot,
   streamId,
-  lang,
   onNavigate,
   onOpenSubmit,
 }: StreamDetailPageProps) {
@@ -51,13 +49,13 @@ export function StreamDetailPage({
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
         <p className="text-sm font-bold text-slate-700">
-          {lang === "ja" ? "配信・動画が見つかりませんでした。" : "Stream not found."}
+          配信・動画が見つかりませんでした。
         </p>
         <button
           onClick={() => onNavigate("/schedule")}
           className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white"
         >
-          {lang === "ja" ? "予定・アーカイブに戻る" : "Back to Schedule"}
+          予定・アーカイブに戻る
         </button>
       </div>
     );
@@ -106,7 +104,7 @@ export function StreamDetailPage({
     .slice(0, 6);
 
   const canonicalUrl = `https://nijina.link/streams/${encodeURIComponent(stream.id)}`;
-  const shareText = `${stream.title}${host ? `（枠主: ${displayName(host, "ja")}）` : ""} | にじナ！`;
+  const shareText = `${stream.title}${host ? `（枠主: ${host.nameJa}）` : ""} | にじナ！`;
 
   const streamTypeLabel: Record<string, string> = {
     live: "通常配信",
@@ -124,11 +122,7 @@ export function StreamDetailPage({
           className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          {host
-            ? `${displayName(host, lang)} のページに戻る`
-            : lang === "ja"
-              ? "予定・アーカイブに戻る"
-              : "Back to Schedule"}
+          {host ? `${host.nameJa} のページに戻る` : "予定・アーカイブに戻る"}
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -157,7 +151,7 @@ export function StreamDetailPage({
             <Network className="h-3.5 w-3.5" />
             相関グラフで開く
           </button>
-          <ShareButtons url={canonicalUrl} text={shareText} lang={lang} />
+          <ShareButtons url={canonicalUrl} text={shareText} />
         </div>
       </div>
 
@@ -176,7 +170,7 @@ export function StreamDetailPage({
             <button
               onClick={() => setPlayingEmbed(true)}
               className="group relative block h-full w-full text-left"
-              title={lang === "ja" ? "YouTube公式埋め込みで再生" : "Play official YouTube embed"}
+              title="YouTube公式埋め込みで再生"
             >
               {!thumbFailed ? (
                 <img
@@ -214,9 +208,7 @@ export function StreamDetailPage({
             >
               <div className="text-5xl">{host?.oshiMark ?? "🎬"}</div>
               <p className="text-xs font-medium text-white/80">
-                {lang === "ja"
-                  ? "この動画は公式埋め込みプレビューに対応していません。"
-                  : "Official embed preview is unavailable for this video."}
+                この動画は公式埋め込みプレビューに対応していません。
               </p>
             </div>
           )}
@@ -272,9 +264,7 @@ export function StreamDetailPage({
             </div>
           ) : (
             <p className="text-xs text-slate-400">
-              {lang === "ja"
-                ? "※この配信・動画の概要文メタデータは現在未登録です。詳細は YouTube 公式ページをご確認ください。"
-                : "No description metadata stored yet. Visit the official YouTube page for details."}
+              ※この配信・動画の概要文メタデータは現在未登録です。詳細は YouTube 公式ページをご確認ください。
             </p>
           )}
 
@@ -293,7 +283,7 @@ export function StreamDetailPage({
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
             >
               <Plus className="h-4 w-4" />
-              {lang === "ja" ? "出演者・企画情報を補足提案" : "Suggest Update"}
+              出演者・企画情報を補足提案
             </button>
             <span className="ml-auto text-[11px] text-slate-400">出典: YouTube</span>
           </div>
@@ -305,9 +295,7 @@ export function StreamDetailPage({
         <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7">
           <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
             <Users className="h-4 w-4 text-indigo-500" />
-            {lang === "ja"
-              ? `出演・関連ライバー（${participants.length}名）`
-              : `Featured Livers (${participants.length})`}
+            {`出演・関連ライバー（${participants.length}名）`}
           </h2>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {participants.map((liver) => (
@@ -317,7 +305,7 @@ export function StreamDetailPage({
                 className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3 text-left transition hover:border-indigo-200 hover:bg-indigo-50"
               >
                 <LiverAvatar
-                  name={displayName(liver, lang)}
+                  name={liver.nameJa}
                   avatarUrl={liver.avatarUrl}
                   colorHex={liver.colorHex}
                   oshiMark={liver.oshiMark}
@@ -327,7 +315,7 @@ export function StreamDetailPage({
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <span className="truncate text-sm font-bold text-slate-900">
-                      {displayName(liver, lang)}
+                      {liver.nameJa}
                     </span>
                     {host?.id === liver.id && (
                       <span className="shrink-0 rounded bg-indigo-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
@@ -360,7 +348,7 @@ export function StreamDetailPage({
                     onClick={() => onNavigate(`/pairs/${a.slug}/${b.slug}`)}
                     className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-indigo-700 transition hover:border-indigo-300 hover:bg-indigo-50"
                   >
-                    {displayName(a, lang)} × {displayName(b, lang)} →
+                    {a.nameJa} × {b.nameJa} →
                   </button>
                 ))}
               </div>
@@ -380,7 +368,7 @@ export function StreamDetailPage({
                 className="w-full rounded-xl border border-amber-200 bg-amber-50 p-3 text-left transition hover:bg-amber-100"
               >
                 <div className="text-sm font-extrabold text-amber-900">
-                  {lang === "ja" ? matchedEvent.nameJa : matchedEvent.nameEn}
+                  {matchedEvent.nameJa}
                 </div>
                 <div className="mt-0.5 text-[11px] text-amber-800">
                   {matchedEvent.startDate}
@@ -404,7 +392,7 @@ export function StreamDetailPage({
                     className="rounded-full px-3 py-1 text-xs font-bold text-white transition hover:opacity-85"
                     style={{ backgroundColor: g.colorHex }}
                   >
-                    {lang === "ja" ? g.nameJa : g.nameEn}
+                    {g.nameJa}
                   </button>
                 ))}
               </div>
@@ -419,7 +407,7 @@ export function StreamDetailPage({
       {relatedStreams.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-lg font-extrabold text-slate-900">
-            {lang === "ja" ? "同じ出演者の関連配信・動画" : "Related Streams"}
+            同じ出演者の関連配信・動画
           </h2>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {relatedStreams.map((rel) => (
@@ -427,7 +415,6 @@ export function StreamDetailPage({
                 key={rel.id}
                 stream={rel}
                 liverMap={liverMap}
-                lang={lang}
                 onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
                 onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
                 onSelectStream={(id) => onNavigate(`/streams/${id}`)}

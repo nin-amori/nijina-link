@@ -2,11 +2,11 @@ import { ArrowLeft, ExternalLink, FileText, ShieldCheck } from "lucide-react";
 import type { Lang } from "../lib/api";
 
 interface TermsPageProps {
-  lang: Lang;
+  lang?: Lang;
   onNavigate: (path: string) => void;
 }
 
-export function TermsPage({ lang, onNavigate }: TermsPageProps) {
+export function TermsPage({ onNavigate }: TermsPageProps) {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -15,14 +15,14 @@ export function TermsPage({ lang, onNavigate }: TermsPageProps) {
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          {lang === "ja" ? "ホームに戻る" : "Back to Home"}
+          ホームに戻る
         </button>
         <button
           onClick={() => onNavigate("/privacy")}
           className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
         >
           <ShieldCheck className="h-3.5 w-3.5" />
-          {lang === "ja" ? "プライバシーポリシーを見る" : "View Privacy Policy"}
+          プライバシーポリシーを見る
         </button>
       </div>
 
@@ -40,21 +40,6 @@ export function TermsPage({ lang, onNavigate }: TermsPageProps) {
             <p className="text-xs font-medium text-slate-500">
               制定日・最終改定日: 2026年12月27日 ／ 運営者: Amori
             </p>
-            {lang === "en" && (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
-                Note: The authoritative version of these Terms of Service is written in Japanese.
-                nijina.link is an unofficial fan site operated by Amori (
-                <a
-                  href="https://x.com/nin_amori"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-bold underline"
-                >
-                  @nin_amori
-                </a>
-                ), unrelated to ANYCOLOR Inc. / NIJISANJI.
-              </div>
-            )}
           </header>
 
           <p className="text-sm leading-relaxed text-slate-700">

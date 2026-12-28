@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, Calendar, Network, Plus, Sparkles, Trophy, Users } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
-import { displayName, navigateToScheduleGame, type Lang } from "../lib/api";
+import { navigateToScheduleGame, type Lang } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -11,7 +11,7 @@ import { ShareButtons } from "../components/ShareButtons";
 interface EventDetailPageProps {
   snapshot: GraphSnapshot;
   slug: string;
-  lang: Lang;
+  lang?: Lang;
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
 }
@@ -19,7 +19,6 @@ interface EventDetailPageProps {
 export function EventDetailPage({
   snapshot,
   slug,
-  lang,
   onNavigate,
   onOpenSubmit,
 }: EventDetailPageProps) {
@@ -30,13 +29,13 @@ export function EventDetailPage({
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
         <p className="text-sm font-bold text-slate-700">
-          {lang === "ja" ? "企画・イベントが見つかりませんでした。" : "Event not found."}
+          企画・イベントが見つかりませんでした。
         </p>
         <button
           onClick={() => onNavigate("/events")}
           className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white"
         >
-          {lang === "ja" ? "企画一覧に戻る" : "Back to Events"}
+          企画一覧に戻る
         </button>
       </div>
     );
@@ -84,7 +83,7 @@ export function EventDetailPage({
           className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          {lang === "ja" ? "企画一覧に戻る" : "Back to Events"}
+          企画一覧に戻る
         </button>
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -93,9 +92,9 @@ export function EventDetailPage({
             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
           >
             <Network className="h-3.5 w-3.5" />
-            {lang === "ja" ? "相関グラフで開く" : "Open in Graph"}
+            相関グラフで開く
           </button>
-          <ShareButtons url={eventUrl} text={eventShareText} lang={lang} />
+          <ShareButtons url={eventUrl} text={eventShareText} />
         </div>
       </div>
 
@@ -119,13 +118,13 @@ export function EventDetailPage({
               </span>
             </div>
             <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              {lang === "ja" ? ev.nameJa : ev.nameEn}
+              {ev.nameJa}
             </h1>
             <p className="text-xs font-medium text-slate-500">
-              {lang === "ja" ? ev.nameEn : ev.nameJa}
+              {ev.nameEn}
             </p>
             <p className="max-w-2xl text-sm leading-relaxed text-slate-700">
-              {lang === "ja" ? ev.descriptionJa : ev.descriptionEn}
+              {ev.descriptionJa}
             </p>
           </div>
 
@@ -134,7 +133,7 @@ export function EventDetailPage({
             className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
           >
             <Plus className="h-4 w-4" />
-            {lang === "ja" ? "この企画の情報を提供" : "Submit Event Tip"}
+            この企画の情報を提供
           </button>
         </div>
       </section>
@@ -161,12 +160,11 @@ export function EventDetailPage({
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
             <h2 className="mb-3 flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
               <Sparkles className="h-4 w-4 text-amber-500" />
-              {lang === "ja" ? "参加者相関グラフ" : "Participant Network"}
+              参加者相関グラフ
             </h2>
             <KnowledgeGraphCanvas
               nodes={subNodes}
               edges={subEdges}
-              lang={lang}
               darkTheme
               height={340}
               onSelectNode={(n) => {
@@ -180,9 +178,7 @@ export function EventDetailPage({
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
             <h2 className="mb-3 flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
               <Users className="h-4 w-4 text-indigo-500" />
-              {lang === "ja"
-                ? `参加ライバー（${participants.length}名）`
-                : `Participants (${participants.length})`}
+              {`参加ライバー（${participants.length}名）`}
             </h2>
             <div className="flex max-h-[340px] flex-wrap gap-2 overflow-y-auto pr-1">
               {participants.map((liver) => (
@@ -192,14 +188,14 @@ export function EventDetailPage({
                   className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1 pl-1.5 pr-3 text-xs font-bold text-slate-800 transition hover:border-amber-300 hover:bg-amber-50"
                 >
                   <LiverAvatar
-                    name={displayName(liver, lang)}
+                    name={liver.nameJa}
                     avatarUrl={liver.avatarUrl}
                     colorHex={liver.colorHex}
                     oshiMark={liver.oshiMark}
                     size="sm"
                     graduated={liver.status === "graduated"}
                   />
-                  <span>{displayName(liver, lang)}</span>
+                  <span>{liver.nameJa}</span>
                   <BranchBadge branch={liver.branch} size="xs" />
                 </button>
               ))}
@@ -212,7 +208,7 @@ export function EventDetailPage({
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-extrabold text-slate-900">
-            {lang === "ja" ? "関連配信アーカイブ" : "Related Streams"}
+            関連配信アーカイブ
           </h2>
           <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 text-xs font-bold">
             <button
@@ -245,7 +241,6 @@ export function EventDetailPage({
                 key={stream.id}
                 stream={stream}
                 liverMap={liverMap}
-                lang={lang}
                 onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
                 onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
                 onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
@@ -255,9 +250,7 @@ export function EventDetailPage({
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">
-            {lang === "ja"
-              ? "関連配信はまだ記録されていません。情報提供フォームから公開アーカイブをお知らせください。"
-              : "No related streams recorded yet."}
+            関連配信はまだ記録されていません。情報提供フォームから公開アーカイブをお知らせください。
           </div>
         )}
       </section>

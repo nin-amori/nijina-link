@@ -433,6 +433,17 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新着 D1 配信タイトルの点検）
   - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health`・孤立ノード（`so-nagi`, `hyona-elatiora`）のデータ拡充検討
 
+### Loop 53（2026-12-28）— 日次自律ループ: 詳細・法務ページ群（7ファイル）の未使用 `lang === "ja"` 分岐簡素化
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,060` 件・公開配信 `3,052` 件 / `8,438` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、本番 `/api/snapshot`（`3,052` 件・`version: v0.1.0-20261228`）・`/feed.xml`（HTTP 200）・`/sitemap.xml`（HTTP 200）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,506 / 3,052` 件（49.3%）を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 5 run（Loop B `522511...`・Loop C `522262...` 等）すべて Green。Loop 52 で `App.tsx` / `components/` を整理した後の残件として、`apps/web/src/pages/`（14 ページ、計 `273` 箇所）に未使用の `lang === "ja"` 分岐が残存していた
+- **コード簡素化（`apps/web/src/pages/` 詳細・法務 7 ファイル）**:
+  - `TermsPage.tsx`・`PrivacyPage.tsx`・`LiverDetailPage.tsx`・`PairDetailPage.tsx`・`UnitDetailPage.tsx`・`EventDetailPage.tsx`・`StreamDetailPage.tsx` に残っていた `lang === "ja"` 三項分岐（60 箇所）・`{lang === "en" && ...}` ブロック・冗長な `displayName(..., lang)` 呼び出しおよび子コンポーネントへの `lang={lang}` 受け渡しを日本語表記へ直接一本化
+  - `App.tsx` および残り一覧・メインページ側との段階移行のため、上記 7 ページの props 型は `lang?: Lang` として後方互換を維持
+- **検証**: 対象 7 ページの `lang ===` / `displayName` 残存 `0` 件、`pnpm run typecheck` PASS、`vitest` **7/7 files 87/87 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `433.94 kB`・gzip `123.80 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `apps/web/src/pages/` 残りの一覧・メイン 7 ページ（`EventsPage`, `GraphPage`, `UnitsPage`, `LiversPage`, `SchedulePage`, `HomePage`, `StatsPage` 計 `213` 箇所）の未使用 `lang === "ja"` 分岐簡素化と `App.tsx` / `api.ts` の `lang`・`displayName` 整理
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類配信への追加ルール検討（新着 D1 配信タイトルの点検）
+  - D1 の Loop C 保留 2 件を含む新規投稿キューの監視および `/api/health`・孤立ノード（`so-nagi`, `hyona-elatiora`）のデータ拡充検討
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

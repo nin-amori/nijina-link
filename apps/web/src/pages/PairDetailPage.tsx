@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Check, Copy, Network, Plus, Route, Tags, Users } from "lucide-react";
 import type { GraphSnapshot, Liver, RelationScale } from "@nijina/schema";
 import { getPairSummary } from "@nijina/graph-engine";
-import { displayName, formatShortDate, navigateToScheduleGame, type Lang } from "../lib/api";
+import { formatShortDate, navigateToScheduleGame, type Lang } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { StreamCard } from "../components/StreamCard";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -13,7 +13,7 @@ interface PairDetailPageProps {
   snapshot: GraphSnapshot;
   slugA: string;
   slugB: string;
-  lang: Lang;
+  lang?: Lang;
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
 }
@@ -22,7 +22,6 @@ export function PairDetailPage({
   snapshot,
   slugA,
   slugB,
-  lang,
   onNavigate,
   onOpenSubmit,
 }: PairDetailPageProps) {
@@ -55,29 +54,18 @@ export function PairDetailPage({
   const pairUrl = `https://nijina.link/pairs/${encodeURIComponent(normA)}/${encodeURIComponent(normB)}`;
   const hopText = shortestPath.length > 0 ? `${shortestPath.length - 1}ホップ` : "未接続";
   const topQualText = qualifiers[0] ? `（${qualifiers[0].labelJa}）` : "";
-  const pairShareText = `${displayName(liverA, "ja")} × ${displayName(liverB, "ja")}${topQualText}：最短${hopText}・コラボ${edge?.collabCount ?? 0}回 | にじナ！`;
+  const pairShareText = `${liverA.nameJa} × ${liverB.nameJa}${topQualText}：最短${hopText}・コラボ${edge?.collabCount ?? 0}回 | にじナ！`;
 
   const handleCopySummary = async () => {
-    const topQualifiers = qualifiers.slice(0, 3).map((q) => (lang === "ja" ? q.labelJa : q.labelEn));
-    const summaryText = (
-      lang === "ja"
-        ? [
-            `${displayName(liverA, "ja")} × ${displayName(liverB, "ja")} | ペア年表サマリー`,
-            `コラボ回数: ${edge?.collabCount ?? 0}回（楽曲 ${edge?.musicCount ?? 0}回）`,
-            `最短経路: ${hopText}`,
-            ...(topQualifiers.length > 0 ? [`主な関係性タグ: ${topQualifiers.join(" / ")}`] : []),
-            pairUrl,
-            "#にじナ #にじさんじ",
-          ]
-        : [
-            `${displayName(liverA, "en")} × ${displayName(liverB, "en")} | Pair Timeline Summary`,
-            `Collabs: ${edge?.collabCount ?? 0} (Music: ${edge?.musicCount ?? 0})`,
-            `Shortest path: ${shortestPath.length > 0 ? `${shortestPath.length - 1} hops` : "Unconnected"}`,
-            ...(topQualifiers.length > 0 ? [`Top qualifiers: ${topQualifiers.join(" / ")}`] : []),
-            pairUrl,
-            "#にじナ #にじさんじ",
-          ]
-    ).join("\n");
+    const topQualifiers = qualifiers.slice(0, 3).map((q) => q.labelJa);
+    const summaryText = [
+      `${liverA.nameJa} × ${liverB.nameJa} | ペア年表サマリー`,
+      `コラボ回数: ${edge?.collabCount ?? 0}回（楽曲 ${edge?.musicCount ?? 0}回）`,
+      `最短経路: ${hopText}`,
+      ...(topQualifiers.length > 0 ? [`主な関係性タグ: ${topQualifiers.join(" / ")}`] : []),
+      pairUrl,
+      "#にじナ #にじさんじ",
+    ].join("\n");
 
     try {
       await navigator.clipboard.writeText(summaryText);
@@ -107,7 +95,7 @@ export function PairDetailPage({
           className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
         >
           <Network className="h-3.5 w-3.5 text-indigo-500" />
-          {lang === "ja" ? "グラフで見る" : "View graph"}
+          グラフで見る
         </button>
         <div className="flex flex-wrap items-center gap-1.5">
           <button
@@ -118,16 +106,16 @@ export function PairDetailPage({
             {summaryCopied ? (
               <>
                 <Check className="h-3.5 w-3.5 text-emerald-600" />
-                {lang === "ja" ? "コピー済み" : "Copied"}
+                コピー済み
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" />
-                {lang === "ja" ? "ペア年表サマリーをコピー" : "Copy summary"}
+                ペア年表サマリーをコピー
               </>
             )}
           </button>
-          <ShareButtons url={pairUrl} text={pairShareText} lang={lang} />
+          <ShareButtons url={pairUrl} text={pairShareText} />
         </div>
       </div>
       {/* Pair Hero */}
@@ -138,7 +126,7 @@ export function PairDetailPage({
             className="flex flex-col items-center gap-2 transition hover:opacity-80"
           >
             <LiverAvatar
-              name={displayName(liverA, lang)}
+              name={liverA.nameJa}
               avatarUrl={liverA.avatarUrl}
               colorHex={liverA.colorHex}
               oshiMark={liverA.oshiMark}
@@ -146,16 +134,16 @@ export function PairDetailPage({
               graduated={liverA.status === "graduated"}
             />
             <span className="text-base font-extrabold text-slate-900">
-              {displayName(liverA, lang)}
+              {liverA.nameJa}
             </span>
             <BranchBadge branch={liverA.branch} size="xs" />
           </button>
 
           <div className="space-y-1.5">
             <h1 className="text-3xl font-black text-indigo-500">
-              <span className="sr-only">{displayName(liverA, lang)} </span>
+              <span className="sr-only">{liverA.nameJa} </span>
               ×
-              <span className="sr-only"> {displayName(liverB, lang)}</span>
+              <span className="sr-only"> {liverB.nameJa}</span>
             </h1>
             <div className="text-xs font-bold text-slate-600">
               {edge ? `コラボ ${edge.collabCount}回 / 楽曲 ${edge.musicCount}回` : "まだ直接コラボなし"}
@@ -172,7 +160,7 @@ export function PairDetailPage({
             className="flex flex-col items-center gap-2 transition hover:opacity-80"
           >
             <LiverAvatar
-              name={displayName(liverB, lang)}
+              name={liverB.nameJa}
               avatarUrl={liverB.avatarUrl}
               colorHex={liverB.colorHex}
               oshiMark={liverB.oshiMark}
@@ -180,7 +168,7 @@ export function PairDetailPage({
               graduated={liverB.status === "graduated"}
             />
             <span className="text-base font-extrabold text-slate-900">
-              {displayName(liverB, lang)}
+              {liverB.nameJa}
             </span>
             <BranchBadge branch={liverB.branch} size="xs" />
           </button>
@@ -194,7 +182,7 @@ export function PairDetailPage({
               className="rounded-full px-3 py-1 text-xs font-bold text-white transition hover:opacity-85"
               style={{ backgroundColor: g.colorHex }}
             >
-              {lang === "ja" ? g.nameJa : g.nameEn}
+              {g.nameJa}
             </button>
           ))}
           {sharedEvents.map((ev) => (
@@ -203,7 +191,7 @@ export function PairDetailPage({
               onClick={() => onNavigate(`/events/${ev.slug}`)}
               className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200 transition hover:bg-amber-100"
             >
-              🏆 {lang === "ja" ? ev.nameJa : ev.nameEn}
+              🏆 {ev.nameJa}
             </button>
           ))}
           <button
@@ -254,7 +242,6 @@ export function PairDetailPage({
                 key={q.id}
                 qualifier={q}
                 liverMap={liverMap}
-                lang={lang}
                 onNavigate={onNavigate}
               />
             ))}
@@ -280,14 +267,14 @@ export function PairDetailPage({
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:border-indigo-300"
               >
                 <LiverAvatar
-                  name={displayName(liver, lang)}
+                  name={liver.nameJa}
                   avatarUrl={liver.avatarUrl}
                   colorHex={liver.colorHex}
                   oshiMark={liver.oshiMark}
                   size="xs"
                   graduated={liver.status === "graduated"}
                 />
-                {displayName(liver, lang)}
+                {liver.nameJa}
               </button>
               {idx < shortestPath.length - 1 && (
                 <ArrowRight className="h-4 w-4 text-slate-400" />
@@ -312,14 +299,14 @@ export function PairDetailPage({
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:border-indigo-300"
               >
                 <LiverAvatar
-                  name={displayName(liver, lang)}
+                  name={liver.nameJa}
                   avatarUrl={liver.avatarUrl}
                   colorHex={liver.colorHex}
                   oshiMark={liver.oshiMark}
                   size="xs"
                   graduated={liver.status === "graduated"}
                 />
-                {displayName(liver, lang)}
+                {liver.nameJa}
               </button>
             ))}
           </div>
@@ -338,7 +325,6 @@ export function PairDetailPage({
                 key={stream.id}
                 stream={stream}
                 liverMap={liverMap}
-                lang={lang}
                 onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
                 onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
                 onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}

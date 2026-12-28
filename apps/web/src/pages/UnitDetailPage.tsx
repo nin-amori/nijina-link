@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, Calendar, Network, Plus, Sparkles, Users } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
-import { displayName, navigateToScheduleGame, type Lang } from "../lib/api";
+import { navigateToScheduleGame, type Lang } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -11,7 +11,7 @@ import { ShareButtons } from "../components/ShareButtons";
 interface UnitDetailPageProps {
   snapshot: GraphSnapshot;
   slug: string;
-  lang: Lang;
+  lang?: Lang;
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
 }
@@ -19,7 +19,6 @@ interface UnitDetailPageProps {
 export function UnitDetailPage({
   snapshot,
   slug,
-  lang,
   onNavigate,
   onOpenSubmit,
 }: UnitDetailPageProps) {
@@ -30,13 +29,13 @@ export function UnitDetailPage({
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
         <p className="text-sm font-bold text-slate-700">
-          {lang === "ja" ? "ユニットが見つかりませんでした。" : "Unit not found."}
+          ユニットが見つかりませんでした。
         </p>
         <button
           onClick={() => onNavigate("/units")}
           className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white"
         >
-          {lang === "ja" ? "ユニット一覧に戻る" : "Back to Units"}
+          ユニット一覧に戻る
         </button>
       </div>
     );
@@ -65,16 +64,10 @@ export function UnitDetailPage({
 
   const kindLabel =
     group.kind === "wave"
-      ? lang === "ja"
-        ? "同期"
-        : "Wave"
+      ? "同期"
       : group.kind === "official_unit"
-        ? lang === "ja"
-          ? "公式ユニット"
-          : "Official Unit"
-        : lang === "ja"
-          ? "コンビ・非公式"
-          : "Combo / Unofficial";
+        ? "公式ユニット"
+        : "コンビ・非公式";
 
   const unitUrl = `https://nijina.link/units/${encodeURIComponent(group.slug)}`;
   const unitShareText = `${group.nameJa}（${members.length}名・ユニット内コラボ${unitCollabStreams.length}件）の関係性グラフ | にじナ！`;
@@ -96,7 +89,7 @@ export function UnitDetailPage({
           className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          {lang === "ja" ? "ユニット一覧に戻る" : "Back to Units"}
+          ユニット一覧に戻る
         </button>
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -105,9 +98,9 @@ export function UnitDetailPage({
             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
           >
             <Network className="h-3.5 w-3.5" />
-            {lang === "ja" ? "相関グラフで開く" : "Open in Graph"}
+            相関グラフで開く
           </button>
-          <ShareButtons url={unitUrl} text={unitShareText} lang={lang} />
+          <ShareButtons url={unitUrl} text={unitShareText} />
         </div>
       </div>
 
@@ -132,13 +125,13 @@ export function UnitDetailPage({
               )}
             </div>
             <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              {lang === "ja" ? group.nameJa : group.nameEn}
+              {group.nameJa}
             </h1>
             <p className="text-xs font-medium text-slate-500">
-              {lang === "ja" ? group.nameEn : group.nameJa}
+              {group.nameEn}
             </p>
             <p className="max-w-2xl text-sm leading-relaxed text-slate-700">
-              {lang === "ja" ? group.descriptionJa : group.descriptionEn}
+              {group.descriptionJa}
             </p>
           </div>
 
@@ -147,7 +140,7 @@ export function UnitDetailPage({
             className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
           >
             <Plus className="h-4 w-4" />
-            {lang === "ja" ? "このユニットの情報を提供" : "Submit Unit Tip"}
+            このユニットの情報を提供
           </button>
         </div>
       </section>
@@ -158,9 +151,7 @@ export function UnitDetailPage({
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
             <h2 className="mb-3 flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
               <Users className="h-4 w-4 text-indigo-500" />
-              {lang === "ja"
-                ? `所属メンバー（${members.length}名）`
-                : `Members (${members.length})`}
+              {`所属メンバー（${members.length}名）`}
             </h2>
             <div className="grid gap-2.5 sm:grid-cols-2">
               {members.map((liver) => (
@@ -170,7 +161,7 @@ export function UnitDetailPage({
                   className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3 text-left transition hover:border-indigo-200 hover:bg-indigo-50"
                 >
                   <LiverAvatar
-                    name={displayName(liver, lang)}
+                    name={liver.nameJa}
                     avatarUrl={liver.avatarUrl}
                     colorHex={liver.colorHex}
                     oshiMark={liver.oshiMark}
@@ -180,7 +171,7 @@ export function UnitDetailPage({
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="truncate text-sm font-bold text-slate-900">
-                        {displayName(liver, lang)}
+                        {liver.nameJa}
                       </span>
                       {liver.status === "graduated" && (
                         <span className="shrink-0 rounded bg-slate-700 px-1.5 py-0.5 text-[9px] font-bold text-white">
@@ -224,12 +215,11 @@ export function UnitDetailPage({
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
             <h2 className="mb-3 flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
               <Sparkles className="h-4 w-4 text-indigo-500" />
-              {lang === "ja" ? "ユニット内相関グラフ" : "Internal Relation Map"}
+              ユニット内相関グラフ
             </h2>
             <KnowledgeGraphCanvas
               nodes={subNodes}
               edges={subEdges}
-              lang={lang}
               darkTheme
               height={280}
               onSelectNode={(n) => {
@@ -241,7 +231,7 @@ export function UnitDetailPage({
           {subEdges.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-4">
               <h3 className="mb-2 text-xs font-extrabold text-slate-800">
-                {lang === "ja" ? "ペア詳細ショートカット" : "Member Pairs"}
+                ペア詳細ショートカット
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {subEdges
@@ -258,7 +248,7 @@ export function UnitDetailPage({
                         onClick={() => onNavigate(`/pairs/${a.slug}/${b.slug}`)}
                         className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50"
                       >
-                        {displayName(a, lang)} × {displayName(b, lang)}
+                        {a.nameJa} × {b.nameJa}
                         {edge.collabCount > 0 && (
                           <span className="ml-1 text-indigo-600">({edge.collabCount})</span>
                         )}
@@ -275,7 +265,7 @@ export function UnitDetailPage({
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-extrabold text-slate-900">
-            {lang === "ja" ? "関連配信アーカイブ" : "Related Streams"}
+            関連配信アーカイブ
           </h2>
           <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 text-xs font-bold">
             <button
@@ -308,7 +298,6 @@ export function UnitDetailPage({
                 key={stream.id}
                 stream={stream}
                 liverMap={liverMap}
-                lang={lang}
                 onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
                 onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
                 onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
@@ -318,9 +307,7 @@ export function UnitDetailPage({
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">
-            {lang === "ja"
-              ? "ユニット内コラボの記録はまだありません。「メンバー全配信」タブに切り替えるか、情報提供フォームからお知らせください。"
-              : "No unit collab streams recorded yet. Switch to all member streams or submit a tip."}
+            ユニット内コラボの記録はまだありません。「メンバー全配信」タブに切り替えるか、情報提供フォームからお知らせください。
           </div>
         )}
       </section>
