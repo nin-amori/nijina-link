@@ -519,6 +519,64 @@ describe("inferGameTag", () => {
     );
   });
 
+  it("matches Loop 65 expanded game rules, notation variants, and avoids false positives", () => {
+    expect(inferGameTag("【 時オカリメイク #最終回 】この美しいハイラルを護るために")).toBe(
+      "ゼルダの伝説"
+    );
+    expect(inferGameTag("花畑チャイカと呪ショピング ブラックフライデー")).toBe("呪ショッピング");
+    expect(inferGameTag("【BALDUR'S GATE 3 (PART VI)】w/ Wilson, Millie & Elira !!")).toBe(
+      "Baldur's Gate 3"
+    );
+    expect(inferGameTag("【 ステップシアター 】 夜見ステップで物語を進めていくよ☆")).toBe(
+      "STEP THEATER"
+    );
+    expect(inferGameTag("【STEP THEATER】 stepping to the rhythm cutiefully!!!!!")).toBe(
+      "STEP THEATER"
+    );
+    expect(inferGameTag("【Capsule Hotel | カプセルホテル】新人夜勤スタッフです")).toBe(
+      "Capsule Hotel"
+    );
+    expect(inferGameTag("[SANDCASTLE] 砂の城を作るゲーム？！")).toBe("SANDCASTLE");
+    expect(inferGameTag("【 AM I NIMA 】 CONVINCE MOM WE'RE REALLY HER DAUGHTER...")).toBe(
+      "Am I Nima"
+    );
+    expect(inferGameTag("【凝視男】深夜バイト、凝視する男から絶対に目を離してはいけない。")).toBe(
+      "凝視男"
+    );
+    expect(inferGameTag("【Rest in Order】やっぱ夜はチルゲーですよね")).toBe("Rest in Order");
+    expect(inferGameTag("【Round and Round Inc.】全人類82億人をドアに通してあげるゲーム")).toBe(
+      "Round and Round Inc."
+    );
+    expect(inferGameTag("【Capcom Fighting Collection】ゆる★セイ")).toBe(
+      "Capcom Fighting Collection"
+    );
+    expect(inferGameTag("【Piece and Quiet】ステンドグラスを磨いて修復")).toBe(
+      "Piece and Quiet"
+    );
+    expect(inferGameTag("【Cursed Companions】ちる☆ぼたの三次会")).toBe("Cursed Companions");
+    expect(inferGameTag("ANAK KECIL DILARANG NIMBRUNG!!!!【Acts of Blood DEMO】")).toBe(
+      "Acts of Blood"
+    );
+    expect(inferGameTag("【That's Not My Neighbor】 That's DEFINITELY NOT MY MILKMAN")).toBe(
+      "That's Not My Neighbor"
+    );
+    expect(inferGameTag("【インボキア-呪いのダイスゲーム- 】")).toBe("インボキア");
+    expect(inferGameTag("【Escape from Playtime】おもちゃになっても生き残れ")).toBe(
+      "Escape from Playtime"
+    );
+    expect(inferGameTag("【 HER TREES : THE PUZZLE HOUSE 】モノクロな世界のチルいパズルゲーム")).toBe(
+      "HER TREES: THE PUZZLE HOUSE"
+    );
+    expect(inferGameTag("うるさい４人の絶対にチルくならない釣りサバイバル【How To Fish】")).toBe(
+      "How To Fish"
+    );
+    expect(inferGameTag("【ピグパーティ】ピグパを征服するのだよ！")).toBe("ピグパーティ");
+    expect(inferGameTag("タイムアタック『文字矯正クイズ』【にじさんじ】")).toBe("文字矯正クイズ");
+    expect(
+      inferGameTag("何回繰り返しても死ぬ配信者を救え【ゆるゆる生配信する推しは100万回死ぬ】")
+    ).toBe("ゆるゆる生配信する推しは100万回死ぬ");
+  });
+
   it("matches ポケモン", () => {
     expect(inferGameTag("ポケモンSV 色違い厳選")).toBe("ポケモン");
     expect(inferGameTag("Pokémon Scarlet playthrough")).toBe("ポケモン");
@@ -563,11 +621,25 @@ describe("inferStreamType", () => {
     expect(inferStreamType("【オリジナル曲】君を笑顔へ", 1)).toBe("music");
     expect(inferStreamType("にじさんじ歌リレー2026", 4)).toBe("music");
     expect(inferStreamType("アカペラで歌ってみた", 1)).toBe("music");
+    expect(
+      inferStreamType("【演奏動画】チェロでクリスマスソングに挑戦！", 1)
+    ).toBe("music");
+    expect(
+      inferStreamType("【ミニライブ】一夜限りのアコースティックバンド演奏", 6)
+    ).toBe("music");
+    expect(inferStreamType("ピアノ初見耳コピ with me #3", 1)).toBe("music");
+    expect(inferStreamType("【#歌みた】ヴァンパイア #shorts", 1)).toBe("music");
+    expect(inferStreamType("「Our Way」 Solo Ver. (Enna Alouette)", 2)).toBe("music");
+    expect(inferStreamType("ROCKSTAR/ロックスター Ado ver. Scarle Yonaguni", 1)).toBe("music");
+    expect(inferStreamType("Our Way!! EN全体曲出たうお！！！", 1)).toBe("music");
   });
 
   it("avoids music false positives on substrings like CROSSING or discover", () => {
     expect(inferStreamType("【ANIMAL CROSSING】 who's surprised", 1)).toBe("live");
     expect(inferStreamType("Let's discover the secret dungeon", 2)).toBe("collab");
+    expect(inferStreamType("【雑談】クリスマスにお正月に歌みたに", 1)).toBe("live");
+    expect(inferStreamType("【Minecraft】Java Steam ver.", 1)).toBe("live");
+    expect(inferStreamType("ホラゲ体験版 Demo Ver. 1.2", 1)).toBe("live");
   });
 
   it("classifies anniversary streams while avoiding 3Dio ASMR mic false positives", () => {

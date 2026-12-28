@@ -578,6 +578,18 @@
   - `packages/graph-engine/src/extractor.ts` の `inferStreamType`（`ミニライブ` / `演奏動画` 等の音楽分類）および `inferGameTag` 未分類新着配信の継続点検
   - D1 の Loop C キューおよび `/api/health`・`/feed.xml`・疎結合ノード（`tsumugu-kataribe`, `song-mia`）の定期観測
 
+### Loop 65（2026-12-29）— 日次自律ループ: `inferStreamType` 音楽分類強化＆`inferGameTag` 拡充（+20ルール）
+- **観測**: `/api/health` 正常（`240` ライバー / 公開配信 `3,193` 件・D1配信 `3,194` 件 / `8,721` エッジ / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限混入 `0` 件・ゲームタグ付与 `1,793 / 3,193` 件（`56.2%`）・`degree <= 2` 疎結合ノード `2` 件（`tsumugu-kataribe`, `song-mia`）を確認。オープン PR `0` 件・未解決 Issue `0` 件・直近 GitHub Actions 10 run すべて Green。一方、本番配信の中に `【演奏動画】`・`【ミニライブ】`・`ピアノ初見耳コピ`・`Solo Ver.`/`Ado ver.`/`EN全体曲` 等の音楽動画が `live`/`collab` 分類となっており、`Baldur's Gate 3`・`STEP THEATER`・`時オカ` 等が未タグ状態だった
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `inferStreamType` の音楽判定に `演奏動画`, `演奏してみた`, `弾いてみた`, `ミニライブ`, `アコースティック(?:バンド)?演奏`, `ピアノ初見耳コピ`, `全体曲`, `(?:#|【\s*)(?:歌みた|踊みた)`, `\bsolo\s*(?:short\s*)?ver(?:sion)?\b`, およびハードウェア/版数除外付き `ver.` ルールを追加（`雑談 ... 歌みたに`・`Steam ver.`・`Demo Ver. 1.2` の誤検出ガード付き）
+  - `GAME_TAG_RULES` の既設ルールへ表記ゆれ補完（`ゼルダの伝説` ← `時のオカリナ|時オカ`、`呪ショッピング` ← `呪ショッ?ピング`）を行い、実測確認済みの **20 ルール**（`Baldur's Gate 3`, `STEP THEATER`, `Capsule Hotel`, `SANDCASTLE`, `Am I Nima`, `凝視男`, `Rest in Order`, `Round and Round Inc.`, `Capcom Fighting Collection`, `Piece and Quiet`, `Cursed Companions`, `Acts of Blood`, `That's Not My Neighbor`, `インボキア`, `Escape from Playtime`, `HER TREES: THE PUZZLE HOUSE`, `How To Fish`, `ピグパーティ`, `文字矯正クイズ`, `ゆるゆる生配信する推しは100万回死ぬ`）を追加
+  - 本番 `3,193` 件に対する実モジュール照合で音楽分類 `+20` 件（誤解除 `0` 件）およびゲームタグ `+26` 件（`1,793 → 1,819` 件）の追加付与を確認し、`extractor.test.ts` に新規テストを追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 97/97 PASS**、`pnpm run build` PASS（ローカル `1,245` 配信 / `8,658` エッジ / Worker SSR `1,477.13 kB`・クライアントエントリ `448.54 kB`・gzip `126.44 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等の未コミット変更）の整理・検証・PR 化検討
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類新着配信の継続点検および疎結合ノード（`tsumugu-kataribe`, `song-mia`）の実在コラボ補完検討
+  - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

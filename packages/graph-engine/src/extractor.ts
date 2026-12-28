@@ -275,7 +275,7 @@ export function inferStreamType(
   fallback?: string
 ): Stream["streamType"] {
   if (
-    /歌枠|歌ってみ(?:た|ました)|踊ってみ(?:た|ました)|歌リレー|歌コラボ|オリジナル曲|オリジナルソング|オリ曲|アカペラ|弾き語り|\boriginal\s+song\b|\bkaraoke\b|(?<![a-z])mv(?![a-z])|\bcover(?:ed|s|song)?\b|\bmusic\b|\bsing(?:ing)?\b/i.test(
+    /歌枠|歌ってみ(?:た|ました)|踊ってみ(?:た|ました)|(?:#|【\s*)(?:歌みた|踊みた)|歌リレー|歌コラボ|オリジナル曲|オリジナルソング|オリ曲|アカペラ|弾き語り|演奏動画|演奏してみた|弾いてみた|ミニライブ|アコースティック(?:バンド)?演奏|ピアノ初見耳コピ|全体曲|\bsolo\s*(?:short\s*)?ver(?:sion)?\b|(?<!\b(?:pc|steam|switch|ps4|ps5|xbox|demo|trial|beta|alpha)\s)\bver\.(?!\s*\d)(?=\s|\)|\]|$)|\boriginal\s+song\b|\bkaraoke\b|(?<![a-z])mv(?![a-z])|\bcover(?:ed|s|song)?\b|\bmusic\b|\bsing(?:ing)?\b/i.test(
       title
     )
   ) {
@@ -320,7 +320,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/スマブラ|smash bros/i, "スマブラ"],
   [/pukey\s*goddess/i, "PUKEY GODDESS SHOT TRICK"],
   [
-    /ゼルダ|zelda|\btloz\b|ocarina\s+of\s+time|majora's\s+mask|twilight\s+princess|wind\s+waker|breath\s+of\s+the\s+wild|tears\s+of\s+the\s+kingdom/i,
+    /ゼルダ|zelda|\btloz\b|時のオカリナ|時オカ|ocarina\s+of\s+time|majora's\s+mask|twilight\s+princess|wind\s+waker|breath\s+of\s+the\s+wild|tears\s+of\s+the\s+kingdom/i,
     "ゼルダの伝説",
   ],
   [/恐応研式|恐怖診断/i, "恐応研式 恐怖診断"],
@@ -403,7 +403,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/now\s*loadingが終わらない/i, "NowLoadingが終わらない"],
   [/ツイステ(?:ッドワンダーランド)?|twisted\s*wonderland/i, "ツイステッドワンダーランド"],
   [/\bfgo\b|fate\/grand\s*order|페그오/i, "Fate/Grand Order"],
-  [/呪ショッピング/i, "呪ショッピング"],
+  [/呪ショッ?ピング/i, "呪ショッピング"],
   [/\btrash\s*day\b/i, "Trash Day"],
   [/\breshine\b/i, "Reshine"],
   [/リズム天国|rhythm\s*heaven/i, "リズム天国"],
@@ -544,6 +544,26 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/妖怪ウォッチ|yo-?kai\s*watch/i, "妖怪ウォッチ"],
   [/\baotenjo\b/i, "Aotenjo"],
   [/ポケコロツイン/i, "ポケコロツイン"],
+  [/baldur'?s\s*gate\s*3|\bbg3\b/i, "Baldur's Gate 3"],
+  [/step\s*theater|ステップシアター/i, "STEP THEATER"],
+  [/capsule\s*hotel|カプセルホテル/i, "Capsule Hotel"],
+  [/\bsandcastle\b/i, "SANDCASTLE"],
+  [/\bam\s+i\s+nima\b/i, "Am I Nima"],
+  [/凝視男/i, "凝視男"],
+  [/\brest\s+in\s+order\b/i, "Rest in Order"],
+  [/round\s*and\s*round\s*inc/i, "Round and Round Inc."],
+  [/capcom\s*fighting\s*collection/i, "Capcom Fighting Collection"],
+  [/piece\s+and\s+quiet/i, "Piece and Quiet"],
+  [/cursed\s*companions/i, "Cursed Companions"],
+  [/acts\s+of\s+blood/i, "Acts of Blood"],
+  [/that'?s\s*not\s*my\s*neighbor/i, "That's Not My Neighbor"],
+  [/インボキア/i, "インボキア"],
+  [/escape\s*from\s*playtime/i, "Escape from Playtime"],
+  [/her\s*trees/i, "HER TREES: THE PUZZLE HOUSE"],
+  [/\bhow\s+to\s+fish\b/i, "How To Fish"],
+  [/ピグパーティ|ピグパ/i, "ピグパーティ"],
+  [/文字矯正クイズ/i, "文字矯正クイズ"],
+  [/ゆるゆる生配信する推しは100万回死ぬ/i, "ゆるゆる生配信する推しは100万回死ぬ"],
 ];
 
 export function inferGameTag(text: string, existing?: string | null): string | undefined {
