@@ -1,6 +1,6 @@
 {
   "version": "v0.1.0-20261230",
-  "generatedAt": "2026-12-29T17:49:40.184Z",
+  "generatedAt": "2026-12-29T18:49:00.166Z",
   "referenceDate": "2026-12-30",
   "stats": {
     "totalLivers": 240,
@@ -40006,6 +40006,7 @@
       "status": "archive",
       "streamType": "event",
       "mediaFormat": "stream",
+      "gameTag": "VALORANT",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -42008,6 +42009,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "short",
+      "gameTag": "League of Legends",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -42235,6 +42237,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "short",
+      "gameTag": "League of Legends",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -43578,6 +43581,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "short",
+      "gameTag": "League of Legends",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -43594,6 +43598,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "short",
+      "gameTag": "League of Legends",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -44450,6 +44455,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "short",
+      "gameTag": "League of Legends",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -46242,6 +46248,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "short",
+      "gameTag": "League of Legends",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },

@@ -228,7 +228,11 @@ async function main() {
             const gameTag = inferGameTag(
               parsed.data.title,
               parsed.data.addedVia === "auto_sync" ? undefined : parsed.data.gameTag,
-              streamType
+              streamType,
+              {
+                publishedAt: parsed.data.publishedAt,
+                hostLiverId: parsed.data.hostLiverId,
+              }
             );
             const mediaFormat = resolveMergedMediaFormat({
               primary: parsed.data.mediaFormat,
@@ -308,7 +312,10 @@ async function main() {
         ? new Date(entry.publishedAt).toISOString()
         : new Date().toISOString();
       const streamType = inferStreamType(entry.title, extraction.participantIds.length);
-      const gameTag = inferGameTag(entry.title, undefined, streamType);
+      const gameTag = inferGameTag(entry.title, undefined, streamType, {
+        publishedAt: publishedIso,
+        hostLiverId: liver.id,
+      });
 
       const candidate = {
         id: `rss-${entry.videoId}`,

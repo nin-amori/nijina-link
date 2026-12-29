@@ -849,6 +849,19 @@
   - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 87（2026-12-30）— 日次自律ループ: `#にじクアドラ` 未タグ枠の部門別ゲームタグ補完（LoL / VALORANT 19件）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,386` 件・公開配信 `6,074` 件 / `9,838` エッジ / 越境 `1,934` / `50` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `2,268 / 6,074` ゲームタグ付与）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）正常・メン限タイトル/フラグ混入 `0` 件・配信 `0` 件ライバー `0` 名・孤立ノード `0` 件（最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。一方、本番 `6,074` 件中に `#にじクアドラ`（にじさんじQUADRA BATTLE）関連の未タグ配信・Shorts が **19 件**（LoL 部門の `小清水透`・`星導ショウ`・`獅子堂あかり`・`天宮こころ` 枠、および VALORANT 部門の `渡会雲雀`・`獅子堂あかり`・`叶`・`葛葉` 枠）残存していた
+- **抽出精度・同期連携改善（`packages/graph-engine/src/extractor.ts`, `scripts/sync-from-d1.ts`, `scripts/sync-youtube-rss.ts`, `apps/web/worker/index.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `inferGameTag` にオプショナル引数 `InferGameTagOptions`（`publishedAt`, `hostLiverId`）と `inferNijiQuadraGameTag` を追加し、`#にじクアドラ` 配信について ① 部門固有キーワード（`セラフィーン`・`男虎`・`ウェイレイ`・`ツルギ` 等）、② 部門専任ホスト（LoL 専任 7 名 / VALORANT 専任 8 名 ※`2026-12-10` 投稿の LoL Short も正確に `League of Legends` 判定）、③ 兼任ライバー向け開催日程ウィンドウ（LoL `2026-12-01`〜`08` / VALORANT `2026-12-09`〜`16`）の順で安全判定するよう実装
+  - `TEAM LAUREN` が LoL・VALORANT 両部門に存在するため `GAME_TAG_RULES` の `team\s*(?:lauren|rolen)` から `lauren` を除外し誤分類を防止
+  - `scripts/sync-from-d1.ts`, `scripts/sync-youtube-rss.ts`, `apps/web/worker/index.ts` の `inferGameTag` 呼び出しへ `{ publishedAt, hostLiverId }` を連携
+  - 本番 `6,074` 件に対する変更後実モジュール照合で未タグ `#にじクアドラ` **全 `19/19` 件の補完（LoL `10` 件 / VALORANT `9` 件、未分類残 `0` 件）** を確認し、`extractor.test.ts` に単体テスト（13 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 135/135 PASS**）、`pnpm run build` PASS（ローカル `4,827` 配信 / `10,229` エッジ / `53` インサイト / `sitemap.xml` `15,397` URL / Worker SSR `1,511.02 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
+  - 新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

@@ -1488,6 +1488,71 @@ describe("inferGameTag", () => {
     expect(inferGameTag("【歌ってみた】...", "Custom Music Tag", "music")).toBe("Custom Music Tag");
   });
 
+  it("classifies Loop 87 #にじクアドラ division streams via participant cues, host, and schedule window", () => {
+    // LoL-only participants & cues (including NFD dakuten and post-Dec-9 LoL Shorts)
+    expect(
+      inferGameTag("ギャルなセラフィーンとイジワルされたいりりむさん #にじクアドラ【小清水 透 / にじさんじ】#shorts")
+    ).toBe("League of Legends");
+    expect(
+      inferGameTag("危険な状態で大声で誤魔化す小清水透 #にじクアドラ【小清水 透 / にじさんじ】#shorts", undefined, "live", {
+        publishedAt: "2026-12-10T11:00:26.000Z",
+        hostLiverId: "toru-koshimizu",
+      })
+    ).toBe("League of Legends");
+    expect(
+      inferGameTag("【#にじクアドラ】TEAM KANAE 今日も練習します【星導ショウ/にじさんじ】")
+    ).toBe("League of Legends");
+    expect(
+      inferGameTag("✯┊#にじクアドラ┊本番当日！ - 🟦TEAM KUZUHA〖 天宮こころ / 男虎/椎名唯華/アルス・アルマル/葛葉/Recapコーチ 〗")
+    ).toBe("League of Legends");
+    expect(
+      inferGameTag("【#にじクアドラ】TEAM LAUREN 練習", undefined, "live", {
+        hostLiverId: "toru-koshimizu",
+        publishedAt: "2026-12-04T10:00:00.000Z",
+      })
+    ).toBe("League of Legends");
+
+    // VALORANT-only participants & cues
+    expect(
+      inferGameTag("【#にじクアドラ】V最ウェイレイの記憶が初期化された葛葉、再びウェイレイで破壊できるか")
+    ).toBe("VALORANT");
+    expect(
+      inferGameTag("【#にじクアドラ】ツルギの時代錯誤の一言で一気に修羅場と化した練習最終日【葛葉/にじさんじ/切り抜き】")
+    ).toBe("VALORANT");
+    expect(
+      inferGameTag("【#にじクアドラ】スクリム vsイブラヒムチーム！強気なのか弱気なのか分からない伊波ライ【にじさんじ/叶/切り抜き】")
+    ).toBe("VALORANT");
+    expect(
+      inferGameTag("【#にじクアドラ】大会本番！！目の前全集中！！【渡会雲雀/にじさんじ】")
+    ).toBe("VALORANT");
+
+    // Dual-division hosts resolved safely via tournament schedule window
+    expect(
+      inferGameTag("【 #にじクアドラ】ついに本番だ～～～～！！【にじさんじ/獅子堂あかり】", undefined, "event", {
+        publishedAt: "2026-12-05T13:15:14.000Z",
+        hostLiverId: "akari-shishido",
+      })
+    ).toBe("League of Legends");
+    expect(
+      inferGameTag("【 #にじクアドラ】顔合わせ！チームいぶらひむ！【にじさんじ/獅子堂あかり】", undefined, "live", {
+        publishedAt: "2026-12-09T18:26:26.000Z",
+        hostLiverId: "akari-shishido",
+      })
+    ).toBe("VALORANT");
+    expect(
+      inferGameTag("【#にじクアドラ】大会本番でハッシュの神ウルト炸裂！？【にじさんじ/叶/切り抜き】", undefined, "live", {
+        publishedAt: "2026-12-13T08:18:15.000Z",
+        hostLiverId: "kanae",
+      })
+    ).toBe("VALORANT");
+    expect(
+      inferGameTag("【 #にじクアドラ】配信テスト", undefined, "live", {
+        publishedAt: "2027-01-15T12:00:00.000Z",
+        hostLiverId: "akari-shishido",
+      })
+    ).toBeUndefined();
+  });
+
   it("returns undefined for unmatched text", () => {
     expect(inferGameTag("雑談しながらお茶を飲む枠")).toBeUndefined();
   });

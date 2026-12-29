@@ -139,7 +139,11 @@ async function main() {
             const gameTag = inferGameTag(
               parsed.data.title,
               parsed.data.addedVia === "auto_sync" ? undefined : parsed.data.gameTag,
-              streamType
+              streamType,
+              {
+                publishedAt: parsed.data.publishedAt,
+                hostLiverId: parsed.data.hostLiverId,
+              }
             );
             const mediaFormat = resolveMergedMediaFormat({
               primary: parsed.data.mediaFormat,
@@ -210,7 +214,11 @@ async function main() {
     const gameTag = inferGameTag(
       cleanTitle,
       addedVia === "auto_sync" ? undefined : row.game_tag,
-      streamType
+      streamType,
+      {
+        publishedAt: publishedIso,
+        hostLiverId: row.host_liver_id,
+      }
     );
 
     const d1Format: MediaFormat | undefined =

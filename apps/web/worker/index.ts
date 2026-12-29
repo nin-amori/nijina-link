@@ -611,7 +611,11 @@ app.get("/api/livers/:slug/media", async (c) => {
         const gameTag = inferGameTag(
           row.title,
           addedVia === "auto_sync" ? undefined : row.game_tag,
-          streamType
+          streamType,
+          {
+            publishedAt: row.published_at,
+            hostLiverId: row.host_liver_id,
+          }
         );
         const mediaFormat = resolveMergedMediaFormat({
           primary: d1Format,

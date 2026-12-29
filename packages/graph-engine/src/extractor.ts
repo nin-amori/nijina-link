@@ -599,7 +599,7 @@ export function inferStreamType(
 const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/minecraft|マイクラ|マインクラフト|にじ鯖|にじサバ|にじクラ/i, "Minecraft"],
   [/apex|(?<![ァ-ヴー])エペ(?![ァ-ヴー])|peace祭/i, "APEX Legends"],
-  [/valorant|ヴァロ|valo\s*部門|(?:team\s*(?:lauren|rolen)|麻倉シノ|おーめん).*にじクアドラ|にじクアドラ.*(?:team\s*(?:lauren|rolen)|麻倉シノ|おーめん)/i, "VALORANT"],
+  [/valorant|ヴァロ|valo\s*部門|(?:team\s*rolen|麻倉シノ|おーめん).*にじクアドラ|にじクアドラ.*(?:team\s*rolen|麻倉シノ|おーめん)/i, "VALORANT"],
   [/\bgta\s*(?:6|vi)\b|grand\s*theft\s*auto\s*(?:6|vi)\b/i, "GTA VI"],
   [
     /(?<![a-z0-9])gta(?:\s*(?:5|v))?(?![a-z0-9])|にじgta|ストグラ|vcr\s*story|#?vcrstory|#?vstcity|grand\s*theft\s*auto/i,
@@ -891,10 +891,68 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/divinity(?::?\s*original\s*sin)|#divinityoriginalsin/i, "Divinity: Original Sin"],
 ];
 
+export interface InferGameTagOptions {
+  publishedAt?: string;
+  hostLiverId?: string;
+}
+
+const NIJI_QUADRA_LOL_ONLY_HOSTS = new Set([
+  "toru-koshimizu",
+  "purin-lala-mode",
+  "sho-hoshirube",
+  "yuhi-riri",
+  "onotora",
+  "yuika-shiina",
+  "ars-almal",
+]);
+
+const NIJI_QUADRA_VALO_ONLY_HOSTS = new Set([
+  "hibari-watarai",
+  "rai-inami",
+  "sophia-valentine",
+  "kanato-fura",
+  "wen-akagi",
+  "tsubasa-hanakago",
+  "daichi-tsukahara",
+  "reina",
+]);
+
+const NIJI_QUADRA_LOL_CUE_RE =
+  /セラフィーン|ヤスオ|botレーン|男虎|椎名唯華|アルス・?アルマル|星導ショウ|夕陽リリ|小清水\s*透|ぷりん|しゃるる|らいじん|\brecap\b|\beugeo\b/i;
+
+const NIJI_QUADRA_VALO_CUE_RE =
+  /ウェイレイ|ツルギ|渡会雲雀|塚原大地|伊波ライ|ソフィア|風楽奏斗|\brei7\b|赤城ウェン|花籠つばさ|clutch_fi|\bpepper\b|麻倉シノ|おーめん|オーメン/i;
+
+function inferNijiQuadraGameTag(
+  normalizedText: string,
+  options?: InferGameTagOptions
+): string | undefined {
+  if (!normalizedText.includes("にじクアドラ")) return undefined;
+  if (NIJI_QUADRA_LOL_CUE_RE.test(normalizedText)) {
+    return "League of Legends";
+  }
+  if (NIJI_QUADRA_VALO_CUE_RE.test(normalizedText)) {
+    return "VALORANT";
+  }
+  const hostId = options?.hostLiverId;
+  if (hostId) {
+    if (NIJI_QUADRA_LOL_ONLY_HOSTS.has(hostId)) return "League of Legends";
+    if (NIJI_QUADRA_VALO_ONLY_HOSTS.has(hostId)) return "VALORANT";
+  }
+  const date = options?.publishedAt?.slice(0, 10);
+  if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    // にじさんじQUADRA BATTLE: LoL部門 (2026-12-05開催) / VALORANT部門 (2026-12-12開催)
+    if (date >= "2026-12-01" && date <= "2026-12-08") return "League of Legends";
+    if (date >= "2026-12-09" && date <= "2026-12-16") return "VALORANT";
+  }
+  return undefined;
+}
+
 export function inferGameTag(
   text: string,
   existing?: string | null,
-  streamType?: Stream["streamType"]
+  streamType?: Stream["streamType"],
+  options?: InferGameTagOptions
 ): string | undefined {
   if (existing && existing.trim().length > 0) return existing.trim();
   if (streamType === "music") return undefined;
@@ -902,7 +960,7 @@ export function inferGameTag(
   for (const [re, tag] of GAME_TAG_RULES) {
     if (re.test(normalizedText)) return tag;
   }
-  return undefined;
+  return inferNijiQuadraGameTag(normalizedText, options);
 }
 
 const SHORT_HINT_RE = /(?:#\s*shorts?\b|#\s*ショート(?![\u30A0-\u30FFー])|\byoutube\s*shorts\b)/i;
