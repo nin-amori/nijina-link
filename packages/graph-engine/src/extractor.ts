@@ -156,6 +156,11 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/Lauren\s*Kaori/gi, " ")
     .replace(/Hana\s+no\s+Uta/gi, " ")
     .replace(/ハルカ\s+Haruka/gi, " ")
+    .replace(/◆\s*原曲\s*[│|｜:]\s*【MV】\s*〜↑↑\s*-KARAAGE-\s*\/\s*赤城ウェン【にじさんじ】/gi, " ")
+    .replace(/〜↑↑\s*-KARAAGE-\s*赤城ウェン(?=\s*ᯓ★|\s*#?踊ってみた)/gi, " ")
+    .replace(/赤城ウェン(?:くん|さん)?の『\s*〜↑↑\s*-KARAAGE-\s*』/gi, " ")
+    .replace(/【\s*Cheeky\s*Wink\s*\/\s*#?星川サラ\s*】/gi, " ")
+    .replace(/Cheeky\s*Wink\s*\/\s*#?星川サラ(?=\s*#?踊ってみた)/gi, " ")
     .replace(
       /▼\s*同期のチャンネル(?:\s*[\u200B-\u200F\u202A-\u202E\u2066-\u2069]*(?:[^\s@：:【\n]{1,20}[：:]\s*[\u200B-\u200F\u202A-\u202E\u2066-\u2069]*)?@[A-Za-z0-9_.-]+)+/g,
       " "
@@ -222,9 +227,21 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     )
     .replace(/(?:↓\s*切り抜き師\s*↓|◆\s*切り抜き師|切り抜き師\s*[：:])[^\n]{0,48}?(?:様|さま)✨?(?=\s|$|https?:\/\/)/g, " ")
     .replace(
-      /(?:告知用画像・配信用サムネイル作成|サムネイルイラスト|サムネイラスト|サムネイル|サムネ)[：:]\s*[^\n@]{0,24}@[A-Za-z0-9_.-]+/g,
+      /(?:告知用画像・配信用サムネイル作成|サムネイルイラスト|サムネイラスト|サムネイル|サムネ)(?:[：:]\s*[^\n@]{0,24}|[^\n@：:の]{1,4}\s*[^\n@]{1,24}様\s*)@[A-Za-z0-9_.-]+/g,
       " "
     )
+    .replace(
+      /ଳ\s*【\s*まどかちゃん\s*\(\s*水面まどか\s*\)\s*のX(?:とYouTube)?\s*】\s*ଳ(?:\s+(?:https?:\/\/\S+|@[A-Za-z0-9_.-]+)){0,4}/gi,
+      " "
+    )
+    .replace(
+      /♡\s*白砂あやね[^\n♡]{0,12}♡\s*X\s*:\s*https?:\/\/\S+(?:\s+YouTube\s*:\s*@[A-Za-z0-9_.-]+)?/gi,
+      " "
+    )
+    .replace(/本家様\s*@AkagiWen(?:\s+https?:\/\/\S+)?/gi, " ")
+    .replace(/@AkagiWen(?=\s*Kの形には自信があります)/gi, " ")
+    .replace(/星川サラ(?:さん|そん)?のオリ曲「Cheeky\s*Wink」/gi, " ")
+    .replace(/原本\s*[：:]\s*葛葉さんのテキトーリョク/gi, " ")
     .replace(/(?<![A-Za-z0-9_])FA[：:]\s*[A-Za-z0-9_.-]+/gi, " ")
     .replace(
       /同期(?:\s+[^\s]{1,20}\s+https?:\/\/www\.youtube\.com(?:\/[^\s]*)?){2,8}/g,
@@ -443,9 +460,15 @@ export function extractCollaborators(
     stripCollabDescriptionBoilerplate(stream.description)
   );
   const cleanedForCollabRaw = `${cleanedTitle}\n${cleanedDescription}`;
-  const cleanedForCollab = /@sudama_chitose\b/i.test(cleanedForCollabRaw)
+  let cleanedForCollab = /@sudama_chitose\b/i.test(cleanedForCollabRaw)
     ? cleanedForCollabRaw.replace(/\bChitose\b/gi, " ")
     : cleanedForCollabRaw;
+  if (
+    /(?:#?Cheeky\s*Wink|#?初恋リプライ)/i.test(cleanedForCollab) &&
+    !/星川\s*(?:先輩|さん|ちゃん)?と踊/i.test(cleanedForCollab)
+  ) {
+    cleanedForCollab = cleanedForCollab.replace(/#星川サラ/g, " ");
+  }
   const normalized = normalize(cleanedForCollab);
   const rawNoUrl = cleanedForCollab
     .replace(URL_RE, " ")

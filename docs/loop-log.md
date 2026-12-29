@@ -824,6 +824,18 @@
   - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `shin-yuya`, `melissa-kinrenka`, `mayuzumi-kai`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 85（2026-12-30）— 日次自律ループ: うみゃみー概要欄リンク・サムネ制作表記・ソロ踊ってみた/歌ってみた原曲参照のコラボ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,374` 件・公開配信 `6,074` 件 / `9,847` エッジ / 越境 `1,934` / `52` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,262` URL）正常・メン限混入 `0` 件（`MEMBERSHIP` 含む公開告知 5 件のみ）・ゲームタグ付与 `2,270 / 6,074` 件・配信 `0` 件ライバー `0` 名・孤立ノード `0` 件（最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（Loop B / Loop C）すべて Green。一方、本番 `6,074` 件のコラボ抽出を監査した結果、① `うみゃみー`（`ayane-shirasa` / `madoka-minamo`）両名の定型概要欄フッター（`ଳ【まどかちゃん(水面まどか)のXとYouTube】ଳ` / `♡白砂あやね🏖️🫶♡ X : ...`）によるソロ動画・歌みた `5` 件の誤検出（`rss-sJSGskX3qDg`, `rss-ue_pRIvql84`, `rss-tEJwI1unC2A`, `rss-YoAPHCZrpI0`, `rss-irMLPVBi5uc`）、② `サムネ🦊西園チグサ様 @NishizonoChigusa` および `素敵なサムネイル制作：西園チグサ様 @NishizonoChigusa` による非コロン区切り/制作表記のサムネ担当誤検出 `3` 件（`rss-BwQ2zsJDyas`, `rss-P5_v6scGLfA`, `rss-dkd_FaXxvxg`）、③ ソロ踊ってみた/歌ってみた Shorts における原曲ライバー参照（`〜↑↑ -KARAAGE-` の `赤城ウェン` 3 件：`rss-1U88mS90DqI`, `rss-ej2Jlkth41g`, `rss-Wl78kRw32BA`、`Cheeky Wink` / `初恋リプライ` の `星川サラ` 5 件：`rss-UCkzli9bazY`, `rss-XP_j3vMvRmc`, `rss-j4ilKIjtTFU`, `rss-_iE8S6NKSww`, `rss-ZmPgUUjCYh8`、`原本 ：葛葉さんのテキトーリョク` 1 件：`rss-YMHCviYBgBM`）による `9` 件の誤検出を発見
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `〜↑↑ -KARAAGE-`（`赤城ウェン` 原曲表記）および `【Cheeky Wink / #星川サラ】` 等の除去を追加し、`extractCollaborators` でタイトル＋概要欄横断の `Cheeky Wink` / `初恋リプライ` 併記時 `#星川サラ` ハッシュタグを安全除去（実コラボ `rss-XczCN3Twr4E`「星川先輩と踊ってみた」や `rss-uRwyMxqJxTo` は維持）
+  - `stripCollabDescriptionBoilerplate` に `うみゃみー` 相方紹介フッター 2 種、絵文字区切り・`サムネイル制作` 対応のサムネクレジット除去、`本家様 @AkagiWen` / `@AkagiWen Kの形には自信があります`、`星川サラそんのオリ曲「Cheeky Wink」`、`原本 ：葛葉さんのテキトーリョク` の安全除去を追加
+  - 本番 `6,074` 件に対する変更後実モジュール照合で **`17` 配信・`17` リンクの誤検出除去（単独化 `11` 件、追加 `0` 件）** を確認し、ゴールデンセット 1 ケース（計 `23` ケース）と単体回帰テスト 1 件（6 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 132/132 PASS**）、`pnpm run build` PASS（ローカル `4,827` 配信 / `10,229` エッジ / `53` インサイト / Worker SSR `1,509.25 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信 `18` 件、LoL: 2026-12-02〜05 / VALORANT: 2026-12-07〜14 の開催日程・チーム別の安全判定）のゲームタグ補完検討
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `shin-yuya`, `melissa-kinrenka`, `mayuzumi-kai`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

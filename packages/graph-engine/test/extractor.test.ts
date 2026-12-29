@@ -780,6 +780,79 @@ describe("collaborator extraction golden set", () => {
     ]);
   });
 
+  it("ignores umyammy genmate footers, emoji thumbnail credits, and dance cover original-artist refs while preserving real dance collabs", () => {
+    const ayaneSolo = extractCollaborators(
+      {
+        title: "【歌ってみた】カルテNo.2222 / きゅるりんってしてみて【白砂あやね / にじさんじ】",
+        description:
+          "ଳ【白砂あやねのX】ଳ https://Twitter.com/shirasa_ayane ଳ【まどかちゃん(水面まどか)のXとYouTube】ଳ https://Twitter.com/Madoka_Minamo https://www.youtube.com/@MinamoMadoka",
+        hostLiverId: "ayane-shirasa",
+      },
+      dataset.livers
+    );
+    expect(ayaneSolo.participantIds).toEqual(["ayane-shirasa"]);
+
+    const madokaSolo = extractCollaborators(
+      {
+        title: "【歌ってみた】私は、わたしの事が好き。【にじさんじ / 水面まどか】",
+        description:
+          "🔗リンクたち🔗 ♡わたしのX♡ X : https://Twitter.com/Madoka_Minamo ♡白砂あやね🏖️🫶♡ X : https://Twitter.com/shirasa_ayane YouTube : @ShirasaAyane",
+        hostLiverId: "madoka-minamo",
+      },
+      dataset.livers
+    );
+    expect(madokaSolo.participantIds).toEqual(["madoka-minamo"]);
+
+    const phonyGroupCover = extractCollaborators(
+      {
+        title: "【歌って踊ってみた】フォニイ【にじさんじ】",
+        description:
+          "サムネ🦊西園チグサ様 @NishizonoChigusa 歌って踊った人🦊 える🦊@Elu 山神カルタ🦊@YamagamiKaruta レイン・パターソン🦊@LainPaterson",
+        hostLiverId: "lain-paterson",
+      },
+      dataset.livers
+    );
+    expect(phonyGroupCover.participantIds.sort()).toEqual([
+      "eru",
+      "karuta-yamagami",
+      "lain-paterson",
+    ]);
+
+    const soloDanceRefs = extractCollaborators(
+      {
+        title: "#CheekyWink 踊らせていただきました！【Cheeky Wink / #星川サラ】",
+        description:
+          "#CheekyWink #星川サラ #加賀美ハヤト ◆ 原曲│【MV】〜↑↑ -KARAAGE- / 赤城ウェン【にじさんじ】 https://www.youtube.com/watch?v=KxiCV_IAkcU\n原本 ：葛葉さんのテキトーリョク",
+        hostLiverId: "hayato-kagami",
+      },
+      dataset.livers
+    );
+    expect(soloDanceRefs.participantIds).toEqual(["hayato-kagami"]);
+
+    const hatsukoiReplySolo = extractCollaborators(
+      {
+        title: "【踊ってみた】初恋リプライ【#shorts ｜レイン・パターソン】",
+        description: "#踊ってみた #にじさんじ #honeyworks #星川サラ #しおあま",
+        hostLiverId: "lain-paterson",
+      },
+      dataset.livers
+    );
+    expect(hatsukoiReplySolo.participantIds).toEqual(["lain-paterson"]);
+
+    const realCheekyWinkCollab = extractCollaborators(
+      {
+        title: "#CheekyWink 星川先輩と踊ってみた【榊ネス】#にじさんじ #踊ってみた #shorts",
+        description: "#CheekyWink #榊ネス",
+        hostLiverId: "nes-sakaki",
+      },
+      dataset.livers
+    );
+    expect(realCheekyWinkCollab.participantIds.sort()).toEqual([
+      "nes-sakaki",
+      "sara-hoshikawa",
+    ]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

@@ -203,5 +203,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["karuta-yamagami"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-umyammy-footers-thumb-emoji-and-dance-original-artists",
+    "title": "✧ 〜↑↑ -KARAAGE- 赤城ウェン ᯓ★ #踊ってみた【Cheeky Wink / #星川サラ】",
+    "description": "◆ 原曲│【MV】〜↑↑ -KARAAGE- / 赤城ウェン【にじさんじ】 https://www.youtube.com/watch?v=KxiCV_IAkcU\n本家様 @AkagiWen https://youtu.be/KxiCV_IAkcU\n#CheekyWink #星川サラ #踊ってみた 初恋リプライ\n星川サラそんのオリ曲「Cheeky Wink」踊らせていただきました♪\n原本 ：葛葉さんのテキトーリョク\nサムネ🦊西園チグサ様 @NishizonoChigusa\nଳ【まどかちゃん(水面まどか)のXとYouTube】ଳ https://Twitter.com/Madoka_Minamo https://www.youtube.com/@MinamoMadoka\n♡白砂あやね🏖️🫶♡ X : https://Twitter.com/shirasa_ayane YouTube : @ShirasaAyane\n出演 @AizonoManami",
+    "hostLiverId": "tomoe-shirayuki",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["tomoe-shirayuki", "manami-aizono"],
+    "expectedExcluded": false
   }
 ]
