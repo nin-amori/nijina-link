@@ -853,6 +853,93 @@ describe("collaborator extraction golden set", () => {
     ]);
   });
 
+  it("ignores Speciale/Ayakaki cover relay promos, lulu. song title, and Nijisanji dance/cover original-artist refs while preserving real collabs", () => {
+    const luluSongSolo = extractCollaborators(
+      {
+        title: "lulu. / Mrs. GREEN APPLE 歌ってみた【渡会雲雀/にじさんじ】",
+        description: "▼Music：Mrs. GREEN APPLE 様 ▼Vocal：渡会雲雀",
+        hostLiverId: "hibari-watarai",
+      },
+      dataset.livers
+    );
+    expect(luluSongSolo.participantIds).toEqual(["hibari-watarai"]);
+
+    const specialeAndAyakakiRelays = extractCollaborators(
+      {
+        title: "【歌ってみた】極楽浄土 【梢桃音/にじさんじ】",
+        description:
+          "🍽️Speciale2周年歌ってみたリレー🍽️\nメルト / 雲母たまこ https://www.youtube.com/watch?v=tVEpgcuwxhI\n【歌ってみた】DISCOTHEQUE covered by 七瀬すず菜 https://www.youtube.com/watch?v=bYL92PcxIBU\n୨୧ 本家様\nꕤ あやかきミュージック・アワー ꕤ\n📒司賀りこ https://youtu.be/gtdY9j6eOQM 🛼珠乃井ナナ https://youtu.be/GRTYdWyuzjM 🪞綺沙良 https://youtu.be/rl0guT7ut_k 🥨🍚ルンルン https://youtu.be/7yTCBnabZug\n･･━━",
+        hostLiverId: "mone-kozue",
+      },
+      dataset.livers
+    );
+    expect(specialeAndAyakakiRelays.participantIds).toEqual(["mone-kozue"]);
+
+    const danceAndCoverOriginalArtistRefs = extractCollaborators(
+      {
+        title: "やってみナイト！/ フレン・E・ルスタリオ＿踊ってみた💃 #shorts 【にじさんじ/東堂コハク】",
+        description:
+          "フレンさんの『 #やってみナイト！ 』 本家様 @FurenELustario https://youtu.be/Di4-a50q3Ro\n" +
+          "アイスブレイクブレイカー / #甲斐田晴 氏 #にじさんじ MV、スゴカッタ。 @KaidaHaru\n" +
+          "#OBF / ジョー・力一 踊ってみた ジョー力一さんの『 OBF 』 本家様 @JoeRikiichi https://youtu.be/SfjSTlEHCSg\n" +
+          "3Dで👿オネンネ・ネンネ / でびでび・でびる #踊ってみた\n" +
+          "加賀美ハヤト (Kagami Hayato nii-sama) – キャリィ (Carrie) https://www.youtube.com/watch?v=fmO68_GVIGA",
+        hostLiverId: "kohaku-todo",
+      },
+      dataset.livers
+    );
+    expect(danceAndCoverOriginalArtistRefs.participantIds).toEqual(["kohaku-todo"]);
+
+    const tekitouryokuDanceKeepsActualDancers = extractCollaborators(
+      {
+        title: "ATELIER FLOSで #テキトーリョク /#葛葉 先輩 踊ってみた 【#あとふろ /#テキトーダンス/緑仙/弦月藤士郎/渚トラウト/にじさんじ】",
+        description: "緑仙先輩 @Ryushen 弦月藤士郎先輩 @GenzukiTojiro @Kuzuha",
+        hostLiverId: "trout-nagisa",
+      },
+      dataset.livers
+    );
+    expect(tekitouryokuDanceKeepsActualDancers.participantIds.sort()).toEqual([
+      "ryushen",
+      "tojiro-genzuki",
+      "trout-nagisa",
+    ]);
+
+    const iceBreakBreakerDescHashtagSolo = extractCollaborators(
+      {
+        title: "#アイスブレイクブレイカー 踊らせていただきました！【アイスブレイクブレイカー / #甲斐田晴】",
+        description: "#アイスブレイクブレイカー #甲斐田晴 #加賀美ハヤト",
+        hostLiverId: "hayato-kagami",
+      },
+      dataset.livers
+    );
+    expect(iceBreakBreakerDescHashtagSolo.participantIds).toEqual(["hayato-kagami"]);
+
+    const obfHashtagSolo = extractCollaborators(
+      {
+        title: "ジョー力一さんの『 OBF 』華麗に踊ってみました🌹✨️ #OBF #ジョー力一 #shorts",
+        description: "#踊ってみた #おけつぶんぶんフェスティバル 本家様 @JoeRikiichi https://youtu.be/SfjSTlEHCSg",
+        hostLiverId: "tomoe-shirayuki",
+      },
+      dataset.livers
+    );
+    expect(obfHashtagSolo.participantIds).toEqual(["tomoe-shirayuki"]);
+
+    const realYatteminiteAndObfAndOnenne = extractCollaborators(
+      {
+        title: "💗イブラヒムとやってみナイト！ #shorts",
+        description: "【 オネンネ・ネンネ 】無理やり一緒にしてみた 【 でびでび・でびる / 夜見れな 】",
+        hostLiverId: "furen-e-lustario",
+      },
+      dataset.livers
+    );
+    expect(realYatteminiteAndObfAndOnenne.participantIds.sort()).toEqual([
+      "debidebi-debiru",
+      "furen-e-lustario",
+      "ibrahim",
+      "rena-yorumi",
+    ]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

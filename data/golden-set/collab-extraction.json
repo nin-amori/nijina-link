@@ -212,5 +212,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["tomoe-shirayuki", "manami-aizono"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-relay-promos-lulu-song-and-original-artist-dance-covers",
+    "title": "lulu. / Mrs. GREEN APPLE / やってみナイト！/ フレン・E・ルスタリオ＿踊ってみた / #OBF / ジョー・力一 / テキトーリョク/葛葉",
+    "description": "🍽️Speciale2周年歌ってみたリレー🍽️\nメルト / 雲母たまこ https://www.youtube.com/watch?v=tVEpgcuwxhI\n【歌ってみた】DISCOTHEQUE covered by 七瀬すず菜 https://www.youtube.com/watch?v=bYL92PcxIBU\n୨୧ 本家様\nꕤ あやかきミュージック・アワー ꕤ\n司賀りこ https://youtu.be/gtdY9j6eOQM 珠乃井ナナ https://youtu.be/GRTYdWyuzjM 綺沙良 https://youtu.be/rl0guT7ut_k ルンルン https://youtu.be/7yTCBnabZug\n･･━━\n本家様 @FurenELustario https://youtu.be/Di4-a50q3Ro\n本家様 @JoeRikiichi https://youtu.be/SfjSTlEHCSg\n@Kuzuha よ～～～ん。\n共演: @YorumiRena",
+    "hostLiverId": "dola",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["dola", "rena-yorumi"],
+    "expectedExcluded": false
   }
 ]

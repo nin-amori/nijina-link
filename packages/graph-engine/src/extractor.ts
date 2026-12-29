@@ -156,6 +156,17 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/Lauren\s*Kaori/gi, " ")
     .replace(/Hana\s+no\s+Uta/gi, " ")
     .replace(/ハルカ\s+Haruka/gi, " ")
+    .replace(/lulu\.\s*\/\s*Mrs\.?\s*GREEN\s*APPLE/gi, " ")
+    .replace(/やってみナイト！?\s*\/\s*フレン・E・ルスタリオ/g, "やってみナイト！ ")
+    .replace(/フレン(?:さん|先輩|ちゃん)?の[『「]\s*#?やってみナイト！?\s*[』」]/g, " ")
+    .replace(/アイスブレイクブレイカー\s*\/\s*#?甲斐田\s*晴(?:\s*氏)?/g, "アイスブレイクブレイカー ")
+    .replace(/#甲斐田\s*晴\s*氏(?=\s*#にじさんじ)/g, " ")
+    .replace(/MV、スゴカッタ。\s*@KaidaHaru/gi, " ")
+    .replace(/[#＃]?OBF\s*\/\s*ジョー・?力一/gi, "OBF ")
+    .replace(/ジョー・?力一(?:さん|先輩)?の[『「\s]*OBF[』」\s]*(?:を)?/gi, " ")
+    .replace(/#?OBF\s+OjisanBunbunFestival\s*【[^】]*ジョー・?力一】/gi, " ")
+    .replace(/オネンネ・ネンネ\s*\/\s*でびでび・でびる(?=\s*#?踊ってみた)/g, "オネンネ・ネンネ ")
+    .replace(/加賀美ハヤト\s*\(Kagami Hayato nii-sama\)\s*[–-]\s*キャリィ\s*\(Carrie\)\s*https?:\/\/\S+/gi, " ")
     .replace(/◆\s*原曲\s*[│|｜:]\s*【MV】\s*〜↑↑\s*-KARAAGE-\s*\/\s*赤城ウェン【にじさんじ】/gi, " ")
     .replace(/〜↑↑\s*-KARAAGE-\s*赤城ウェン(?=\s*ᯓ★|\s*#?踊ってみた)/gi, " ")
     .replace(/赤城ウェン(?:くん|さん)?の『\s*〜↑↑\s*-KARAAGE-\s*』/gi, " ")
@@ -239,6 +250,10 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       " "
     )
     .replace(/本家様\s*@AkagiWen(?:\s+https?:\/\/\S+)?/gi, " ")
+    .replace(/本家様\s*@(?:FurenELustario|JoeRikiichi)(?:\s+https?:\/\/\S+)?/gi, " ")
+    .replace(/OBF[：:]\s*https?:\/\/\S+\s*@JoeRikiichi(?:\s*\/\s*https?:\/\/\S+)?/gi, " ")
+    .replace(/🍽️?\s*Speciale2周年歌ってみたリレー\s*🍽️?[\s\S]{0,700}?(?=୨୧|┈┈┈┈|ෆ\s*ᴏʀɪɢɪɴᴀʟ|$)/g, " ")
+    .replace(/ꕤ\s*あやかきミュージック・アワー\s*ꕤ[\s\S]{0,700}?(?=･･━━|ꕤ\s*お問い合わせ|$)/g, " ")
     .replace(/@AkagiWen(?=\s*Kの形には自信があります)/gi, " ")
     .replace(/星川サラ(?:さん|そん)?のオリ曲「Cheeky\s*Wink」/gi, " ")
     .replace(/原本\s*[：:]\s*葛葉さんのテキトーリョク/gi, " ")
@@ -468,6 +483,33 @@ export function extractCollaborators(
     !/星川\s*(?:先輩|さん|ちゃん)?と踊/i.test(cleanedForCollab)
   ) {
     cleanedForCollab = cleanedForCollab.replace(/#星川サラ/g, " ");
+  }
+  if (
+    /(?:#?テキトーリョク|#?テキトーダンス)/i.test(cleanedForCollab) &&
+    !/(?:葛葉|kuzuha)\s*(?:先輩|さん|くん)?と(?:踊|歌)/i.test(cleanedForCollab)
+  ) {
+    cleanedForCollab = cleanedForCollab.replace(
+      /(?:葛葉(?:さん|ｧさん|先輩)?(?:の)?|\/?\s*#?葛葉(?:\s*先輩)?|@Kuzuha\b)/gi,
+      " "
+    );
+  }
+  if (
+    /#?アイスブレイクブレイカー/i.test(cleanedForCollab) &&
+    !/(?:甲斐田\s*晴|kaida\s*haru)\s*(?:先輩|さん|くん)?と(?:踊|歌)/i.test(cleanedForCollab)
+  ) {
+    cleanedForCollab = cleanedForCollab.replace(
+      /(?:\/?\s*#?甲斐田\s*晴(?:\s*氏)?|@KaidaHaru\b)/gi,
+      " "
+    );
+  }
+  if (
+    /(?:#?OBF\b|おけつぶんぶんフェスティバル)/i.test(cleanedForCollab) &&
+    !/ジョー・?力一\s*(?:先輩|さん|氏)?と(?:踊|歌|弾)/i.test(cleanedForCollab)
+  ) {
+    cleanedForCollab = cleanedForCollab.replace(
+      /(?:\/?\s*#?ジョー・?力一(?:\s*(?:先輩|さん|氏))?|@JoeRikiichi\b)/gi,
+      " "
+    );
   }
   const normalized = normalize(cleanedForCollab);
   const rawNoUrl = cleanedForCollab

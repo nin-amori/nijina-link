@@ -836,6 +836,19 @@
   - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `shin-yuya`, `melissa-kinrenka`, `mayuzumi-kai`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 86（2026-12-30）— 日次自律ループ: 歌リレー宣伝枠・楽曲名 `lulu.`・にじさんじ原曲ダンス/演奏カバー参照のコラボ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,382` 件・公開配信 `6,074` 件 / `9,842` エッジ / 越境 `1,934` / `51` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/feed.xml`（`200`）・`/sitemap.xml`（`200`）正常・メン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `2,270 / 6,074` 件・配信 `0` 件ライバー `0` 名・孤立ノード `0` 件（最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。一方、本番 `6,074` 件の音楽・Shorts コラボ抽出を監査した結果、① `Speciale2周年歌ってみたリレー`（`rss-1O6z-7lm63w`, `rss-bYL92PcxIBU`, `rss-tVEpgcuwxhI` 各4名誤リンク）および `あやかきミュージック・アワー`（`rss-2KVTVG9kysY` 4名誤リンク）のソロ歌みた内リレー/同期宣伝枠、② Mrs. GREEN APPLE 原曲名 `lulu. / Mrs. GREEN APPLE` による `鈴原るる` 誤検出（`rss--C1wNxlJFhA`）、③ にじさんじオリジナル楽曲のソロ/他メンバーによる踊ってみた・歌ってみた・弾いてみたでの原曲アーティスト参照（`テキトーリョク` 葛葉 10 件、`#OBF` ジョー・力一 4 件、`やってみナイト！` フレン・E・ルスタリオ 2 件、`アイスブレイクブレイカー` 甲斐田晴 2 件、`オネンネ・ネンネ` でびでび・でびる 1 件、`キャリィ (Carrie)` 加賀美ハヤト 1 件）による誤検出コラボを特定
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `lulu. / Mrs. GREEN APPLE`、上記オリジナル楽曲（`やってみナイト！` / `アイスブレイクブレイカー` / `OBF` / `オネンネ・ネンネ` / `キャリィ`）の原曲アーティスト表記除外を追加
+  - `stripCollabDescriptionBoilerplate` に `Speciale2周年歌ってみたリレー` ブロック・`あやかきミュージック・アワー` ブロック・`本家様 @FurenELustario` / `@JoeRikiichi` / `OBF：... @JoeRikiichi` の安全除去を追加
+  - `extractCollaborators` に `#テキトーリョク`/`#テキトーダンス`（`葛葉と踊/歌` を除く）・`#アイスブレイクブレイカー`（`甲斐田晴と踊/歌` を除く）・`#OBF`/`おけつぶんぶんフェスティバル`（`ジョー・力一と踊/歌/弾` を除く）のハッシュタグ/原曲者参照ガードを追加（実コラボ `rss-jLe2hSSurrs`・`rss-iPBTHR3jZXc`・`rss-gwZMVmvu-rU` 等の実共演者は維持）
+  - 本番 `6,074` 件に対する変更後実モジュール照合で **`25` 配信・`37` リンクの誤検出除去（単独化 `20` 件、意図しない追加 `0` 件、ゼロ配信ライバー `0` 名）** を確認し、ゴールデンセット 1 ケース（計 `24` ケース）と単体回帰テスト 1 件（7 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 134/134 PASS**）、`pnpm run build` PASS（ローカル `4,827` 配信 / `10,229` エッジ / `53` インサイト / Worker SSR `1,509.25 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信 `18` 件、LoL: 2026-12-02〜05 / VALORANT: 2026-12-07〜14 の開催日程・チーム別の安全判定）のゲームタグ補完検討
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
