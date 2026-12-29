@@ -911,6 +911,19 @@
   - 新着配信・カバー動画に対する `inferGameTag` / コラボ抽出精度の継続点検
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 92（2026-12-30）— 日次自律ループ: 改行含む YouTube RSS 概要欄での定型フッター除去漏れ根本修正＆ユニット歌みた宣伝リンク誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,467` 件・公開配信 `6,078` 件 / `10,089` エッジ / 越境 `1,934` / `53` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `gameTag` 付与 `2,315 / 6,078` 件）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,508` URL）正常・メン限混入 `0` 件・配信 `0` 件ライバー `0` 名（最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green（Loop A `526347...`・Loop C `526331...`・Loop B `526308...` 等）。一方、本番 `6,078` 件のコラボ抽出を監査した結果、Loop A の `scripts/sync-youtube-rss.ts` が `<media:description>` を改行保持（`\n` 未正規化）のまま `extractCollaborators` へ渡していたため、`extractor.ts` の `[^\n]` ベース定型除去ルール（`【ギャングスターボイス】`、`↓切り抜き師↓ ✨ルカさま✨`、フレン `▼公演概要`、`新作歌ってみた` 等）が改行を跨いでマッチせず、**`47` 配信・`100` リンクの誤検出が毎朝の Loop A で再注入されていた** 根本原因を特定。さらに `矢車りね` ソロ雑談・ゲーム配信概要欄の `▼ココロオドル / nobodyknows+ (covered by じつどう)【歌ってみた/矢車りね/黒井しば/ベルモンド・バンデラス/夢追翔】` 宣伝リンク（`4` 件・`12` リンク）が `【歌ってみた】` 完全一致条件のため除去できていない点も発見
+- **抽出精度・同期整合・テスト改善（`packages/graph-engine/src/extractor.ts`, `scripts/sync-youtube-rss.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabDescriptionBoilerplate` 先頭で空白・改行を単一行正規化（`description.replace(/\s+/g, " ").trim()`）し、改行依存の先読み（`LazuLight` フッターの `\s+ft\.`、および `By The Beat` フッターの `\s+(?:ft\.|▽|※|【)`、`前の枠` URL 必須化）を単一行互換へ安全調整
+  - `scripts/sync-youtube-rss.ts` の `parseRssFeed` でも `workers/poller/src/rss.ts`・`scripts/sync-from-d1.ts` と同様に `.replace(/\s+/g, " ").trim().slice(0, 600)` へ統一
+  - `stripCollabDescriptionBoilerplate` の `▼... (covered by ...)【歌ってみた】` 宣伝リンク除去を `【歌ってみた(?:\/[^】\n]{1,80})?】` へ拡張
+  - 本番 `6,078` 件に対する実モジュール照合で **`51` 配信・`112` リンクの誤検出除去（単独化 `39` 件、意図しない追加 `0` 件、ゼロ配信ライバー `0` 名）** を確認し、ゴールデンセット 1 ケース（計 `27` ケース）と単体回帰テスト 1 件（6 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 143/143 PASS**）、`pnpm run build` PASS（ローカル `6,078` 配信 / `9,833` エッジ / `49` インサイト / `sitemap.xml` `16,252` URL / Worker SSR `1,511.85 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6078 -> 6078`）
+- **次回候補**:
+  - `Detroit: Become Human`・`ムーミン谷の夏まつり` 等、新着配信における `inferGameTag` 未分類タイトルの継続拡充
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

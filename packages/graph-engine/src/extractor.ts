@@ -197,11 +197,13 @@ function stripCollabPromoBoilerplate(text: string): string {
  */
 function stripCollabDescriptionBoilerplate(description: string): string {
   return description
+    .replace(/\s+/g, " ")
+    .trim()
     .replace(/✦✧✦\s*【KRISIS】[\s\S]{0,400}?(?=✦✧✦|$)/gi, " ")
     .replace(/【KRISIS】\s*★\s*[^【\n]{1,180}/gi, " ")
     .replace(/【Denauth】\s*✿[\s\S]{0,600}?(?=【|$)/gi, " ")
     .replace(/【TTT】\s*・[\s\S]{0,600}?(?=【|━|$)/gi, " ")
-    .replace(/『LazuLight』\s*Pomu\s+Rainpuff[\s\S]{0,400}?(?=『Official|-:\s*✧\s*:-|\n|$)/gi, " ")
+    .replace(/『LazuLight』\s*Pomu\s+Rainpuff[\s\S]{0,400}?(?=『Official|-:\s*✧\s*:-|\s+ft\.|$)/gi, " ")
     .replace(/Movie\s+獅冬ろう\s*[┆|｜]\s*Rou\s+Shitou(?:\s+https?:\/\/\S+)?/gi, " ")
     .replace(
       /にゃるぱかBGM工房\s+https?:\/\/\S+\s+Reo\s+https?:\/\/www\.youtube\.com\/@ReoMusicCH/gi,
@@ -232,11 +234,11 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       " "
     )
     .replace(/(?:前の枠|後の枠|次の枠|前の配信|後の配信|次の配信)\s*(?:→|⇒|⇨|[:：])[^\n]{1,120}?https?:\/\/\S+/g, " ")
-    .replace(/(?:前の枠|後の枠|次の枠)\s*(?:→|⇒|⇨)[^\n]{1,80}(?:\n\s*https?:\/\/\S+)?/g, " ")
+    .replace(/(?:前の枠|後の枠|次の枠)\s*(?:→|⇒|⇨)[^\n]{1,80}?\s+https?:\/\/\S+/g, " ")
     .replace(/(?:^|\s)[前後次]\s*[（(][^）)\n]{1,80}[）)]\s*(?:→|⇒|⇨|[:：])\s*https?:\/\/\S+/g, " ")
     .replace(/▼?マイクラリレーの次の動画は、[^\n]{1,80}?https?:\/\/\S+/g, " ")
     .replace(/(?:新作(?:歌|踊)ってみた)\s*【[^】\n]{1,50}】[^\n]{1,100}?https?:\/\/\S+/g, " ")
-    .replace(/▼[^\n]{1,80}\(covered\s+by\s+[^\n)]{1,80}\)【歌ってみた】\s*https?:\/\/\S+/gi, " ")
+    .replace(/▼[^\n]{1,80}\(covered\s+by\s+[^\n)]{1,80}\)【歌ってみた(?:\/[^】\n]{1,80})?】\s*https?:\/\/\S+/gi, " ")
     .replace(/[~～]\s*原曲歌唱メンバー\s*[~～][\s\S]{0,200}?(?=[~～▼◆■]|$)/g, " ")
     .replace(
       /にじさんじ所属\s*演奏ユニット\s*「楽団V!VO\(ヴィーヴォ\)」[\s\S]{0,240}?男性陣[：:]\s*(?:@[A-Za-z0-9_.-]+\s*)+/g,
@@ -284,7 +286,7 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     .replace(/📹?\s*製作者様\s*mugi様/gi, " ")
     .replace(/\bSou\s+@niconicoSou/gi, " ")
     .replace(/MORE\s+DOPPIO\s+SONGS[\s\S]{0,600}?(?=━━|☆━|⭒|【|$)/gi, " ")
-    .replace(/👔\s*By\s+The\s+Beat\s*✧[-—\s☾✧]+[\s\S]{0,480}?(?=\n(?:ft\.|▽|※|【)|$)/gi, " ")
+    .replace(/👔\s*By\s+The\s+Beat\s*✧[-—\s☾✧]+[\s\S]{0,480}?(?=\s+(?:ft\.|▽|※|【)|$)/gi, " ")
     .replace(/\boriginal\s+@ZealGinjoka\b/gi, " ")
     .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\s+vs\s*キョウ(?=\s|$|\d)/gi, " ")
     .replace(/MV:\s*Aki(?=\s+https?:\/\/x\.com\/autumnwhitecat)/gi, " ")

@@ -239,5 +239,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["trout-nagisa"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-multiline-rss-boilerplate-and-unit-cover-promo-link",
+    "title": "【STREET FIGHTER 6】朝練とランクマ【ベルモンド・バンデラス/にじさんじ】",
+    "description": "【ギャングスターボイス】\nにじさんじギャングスター（ベルモンド・バンデラス、舞元啓介、社築、\n花畑チャイカ、ジョー・力一）によるボイスドラマ\n↓切り抜き師↓\n✨ルカさま✨\n▼公演概要\nタイトル：フレン・E・ルスタリオ 1st LIVE\nゲスト：星川サラ(@HoshikawaSara)、イブラヒム(@Ibrahim)\n特設サイト：https://www.nijisanji.jp/events/furen_smilE/\nꕥ 新作歌ってみた\n【歌ってみた】天天天国地獄国/cover【東堂コハク/周央サンゴ】\nhttps://youtu.be/WPBCrF9qGt4\n▼ココロオドル / nobodyknows+ (covered by じつどう)【歌ってみた/矢車りね/黒井しば/ベルモンド・バンデラス/夢追翔】\nhttps://youtu.be/8KJwN1vmNEo",
+    "hostLiverId": "belmond-banderas",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["belmond-banderas"],
+    "expectedExcluded": false
   }
 ]

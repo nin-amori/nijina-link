@@ -86,7 +86,7 @@ function parseRssFeed(xml: string, defaultMediaFormat: MediaFormat): RssEntry[] 
     entries.push({
       videoId,
       title: decodeXmlEntities(rawTitle).replace(/\s+/g, " ").trim(),
-      description: decodeXmlEntities(rawDesc).slice(0, 600),
+      description: decodeXmlEntities(rawDesc).replace(/\s+/g, " ").trim().slice(0, 600),
       publishedAt,
       mediaFormat,
     });

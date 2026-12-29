@@ -1091,6 +1091,78 @@ describe("collaborator extraction golden set", () => {
     ]);
   });
 
+  it("normalizes multiline RSS descriptions before stripping boilerplate and ignores unit cover promo links", () => {
+    const multilineVoicePromo = extractCollaborators(
+      {
+        title: "【STREET FIGHTER 6】朝練とランクマ【ベルモンド・バンデラス/にじさんじ】",
+        description:
+          "【ギャングスターボイス】\nにじさんじギャングスター（ベルモンド・バンデラス、舞元啓介、社築、\n花畑チャイカ、ジョー・力一）によるボイスドラマ https://shop.nijisanji.jp/dig-00980.html",
+        hostLiverId: "belmond-banderas",
+      },
+      dataset.livers
+    );
+    expect(multilineVoicePromo.participantIds).toEqual(["belmond-banderas"]);
+
+    const multilineClipperCredit = extractCollaborators(
+      {
+        title: "鬼ころしを飲みながら配信していたら鈴原るる【にじさんじ切り抜き】",
+        description: "✨Special Thanks✨\n↓切り抜き師↓\n✨ルカさま✨\n※ネタバレ注意",
+        hostLiverId: "lulu-suzuhara",
+      },
+      dataset.livers
+    );
+    expect(multilineClipperCredit.participantIds).toEqual(["lulu-suzuhara"]);
+
+    const multilineConcertGuest = extractCollaborators(
+      {
+        title: "💗デフォ衣装で #やってみナイト 踊ってみた",
+        description:
+          "▼公演概要\nタイトル：フレン・E・ルスタリオ 1st LIVE “smilE”\nゲスト：星川サラ(@HoshikawaSara)、イブラヒム(@Ibrahim)\n特設サイト：https://www.nijisanji.jp/events/furen_smilE/",
+        hostLiverId: "furen-e-lustario",
+      },
+      dataset.livers
+    );
+    expect(multilineConcertGuest.participantIds).toEqual(["furen-e-lustario"]);
+
+    const multilineNewCoverPromo = extractCollaborators(
+      {
+        title: "【スプラトゥーン3】このゲーム好きすぎじゃないですかみなさん【にじさんじ/東堂コハク】",
+        description:
+          "ꕥ 新作歌ってみた\n【歌ってみた】天天天国地獄国/cover【東堂コハク/周央サンゴ】\nhttps://youtu.be/WPBCrF9qGt4",
+        hostLiverId: "kohaku-todo",
+      },
+      dataset.livers
+    );
+    expect(multilineNewCoverPromo.participantIds).toEqual(["kohaku-todo"]);
+
+    const unitCoverPromoLink = extractCollaborators(
+      {
+        title: "【雑談】親知らずってやつ抜いてきたけど、なんか質問ある？笑【にじさんじ/矢車りね】",
+        description:
+          "▼ココロオドル / nobodyknows+ (covered by じつどう)【歌ってみた/矢車りね/黒井しば/ベルモンド・バンデラス/夢追翔】\nhttps://youtu.be/8KJwN1vmNEo",
+        hostLiverId: "rine-yaguruma",
+      },
+      dataset.livers
+    );
+    expect(unitCoverPromoLink.participantIds).toEqual(["rine-yaguruma"]);
+
+    const realGroupCoverStream = extractCollaborators(
+      {
+        title: "【歌ってみた】ココロオドル / covered by じつどう【矢車りね/黒井しば/ベルモンド・バンデラス/夢追翔】",
+        description: "Vocal：@YagurumaRine @KuroiShiba @BelmondBanderas @JoeRikiichi",
+        hostLiverId: "rine-yaguruma",
+      },
+      dataset.livers
+    );
+    expect(realGroupCoverStream.participantIds.sort()).toEqual([
+      "belmond-banderas",
+      "kakeru-yumeoi",
+      "rikiichi-joe",
+      "rine-yaguruma",
+      "shiba-kuroi",
+    ]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {
