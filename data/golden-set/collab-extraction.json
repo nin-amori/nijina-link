@@ -194,5 +194,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["doppio-dropscythe", "sonny-brisko"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-nijikimi-stage-diamond-and-original-song-references",
+    "title": "⟡ #にじきみ 「超次元エンカウント」 コーレス練習！💙⟡˖· #shorts #vtuber",
+    "description": "「にじさんじ Girls Idol Festival 〜虹をつないで、未来を見つけて〜」 2026年12月19日、12月20日開催！ 12月19日(土) ⟡ Iris Stage #石神のぞみ ❤️ #ラトナ・プティ 🧡 #立伝都々 💛 #月ノ美兎 💚 #栞葉るり 🩵 #山神カルタ 💙 #倉持めると 💜 #夜見れな 🩷 12月20日(日) ⟡ Prism Stage #早乙女ベリー ❤️ #雲母たまこ 🧡 #司賀りこ 💛 #五十嵐梨花 💚 #リゼ・ヘルエスタ 🩵 #天宮こころ 💙 #七瀬すず菜 💜 #鈴原るる 🩷 🌈チケット詳細 dwango-ticket.jp/project/AiWUI8Ggxg\n本家踊ってみた▼ 【3D】叶と葛葉が #不可Boom 踊ってみた https://youtube.com/shorts/eeyNUo29zLA\n【MV】テキトーリョク/葛葉 https://www.youtube.com/watch?v=2e_RIgqczc8\nネスP ありがとー！ 榊ネス / Sakaki Ness【にじさんじ】 https://www.youtube.com/@SakakiNess とっておきの一撃を！ https://www.youtube.com/watch?v=wQNs1l0U7rI\n同期の素敵なオリジナル曲を歌わせていただきました ルンルンをリスペクトしつつ #ルンルン ✦Original - ルンルン様 @Lunlun_nijisanji https://www.youtube.com/watch?v=sgdPiGIP-II\n🔲レヴィ・エリファ(@Levi_E_2434)のオリジナル新曲 『アジンガマサラfeat.RRR(竜胆尊、鷹宮リオン、ジョー・力一)",
+    "hostLiverId": "karuta-yamagami",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["karuta-yamagami"],
+    "expectedExcluded": false
   }
 ]

@@ -199,7 +199,7 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       /(?:🦇|🎵)?\s*(?:릴레이 공개[^\n]*?)?(?:\s+\d{1,2}:\d{2}(?:\s+[^\s]{1,24}){1,3}\s+https?:\/\/\S+){3,10}/gi,
       " "
     )
-    .replace(/(?:レヴィ・エリファ(?:\s*\(@[A-Za-z0-9_.-]+\))?)?のオリジナル新曲\s*『[^』\n]{1,80}』が公開/g, " ")
+    .replace(/(?:レヴィ・エリファ(?:\s*\(@[A-Za-z0-9_.-]+\))?)?のオリジナル新曲\s*『[^』\n]{1,80}(?:』が公開|$)/g, " ")
     .replace(
       /【ギャングスターボイス】\s*にじさんじギャングスター（[^）\n]{1,100}）によるボイスドラマ/g,
       " "
@@ -254,7 +254,25 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       " "
     )
     .replace(
-      /「?にじさんじ Girls Idol Festival[^」\n]{0,40}」?[\s\S]{0,160}?12月19日\(土\)\s*Iris Stage[\s\S]{0,450}?(?=🌈|:rainbow:|チケット詳細|特設サイト|$)/g,
+      /「?にじさんじ Girls Idol Festival[^」\n]{0,40}」?[\s\S]{0,160}?12月19日\(土\)[\s⟡･・]*Iris Stage[\s\S]{0,600}?(?=🌈|:rainbow:|チケット詳細|特設サイト|$)/g,
+      " "
+    )
+    .replace(
+      /同期の素敵なオリジナル曲を歌わせていただきました\s*ルンルンをリスペクトしつつ[\s\S]{0,140}?#ルンルン\s*✦Original\s*-\s*ルンルン様\s*@Lunlun_nijisanji(?:\s*https?:\/\/\S+)?/g,
+      " "
+    )
+    .replace(/本家踊ってみた\s*(?:▼|👇\uFE0F?)\s*[^\n]{1,100}?https?:\/\/\S+/g, " ")
+    .replace(
+      /本家\s*(?:▼|👇\uFE0F?)\s*(?:新曲\s*#OBF\s*ぶんぶん踊るジョー・力一|【#にぎにじダンス\s*踊ってみた】[^\n]{1,80}?#周央サンゴ)\s*https?:\/\/\S+/g,
+      " "
+    )
+    .replace(/【MV】テキトーリョク\/葛葉\s*https?:\/\/\S+/g, " ")
+    .replace(
+      /ネスP\s*ありがとー！\s*榊ネス\s*\/\s*Sakaki\s*Ness【にじさんじ】\s*https?:\/\/www\.youtube\.com\/@SakakiNess\s*とっておきの一撃を！\s*https?:\/\/\S+/g,
+      " "
+    )
+    .replace(
+      /天宮こころ\s+レイン・パターソン\s+ルイス・キャミー\s+のオリジナルソング！\s*オリジナル楽曲「いただきハート×ルート」/g,
       " "
     )
     .replace(

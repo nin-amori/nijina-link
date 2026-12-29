@@ -716,6 +716,70 @@ describe("collaborator extraction golden set", () => {
     ]);
   });
 
+  it("guards nijikimi diamond-prefixed stage promo, truncated Levi promo, and solo dance/cover original-song references", () => {
+    const nijikimiSoloShort = extractCollaborators(
+      {
+        title: "⟡ #にじきみ 「超次元エンカウント」 コーレス練習！💙⟡˖· #shorts #vtuber",
+        description:
+          "「にじさんじ Girls Idol Festival 〜虹をつないで、未来を見つけて〜」 2026年12月19日、12月20日開催！ 配信視聴チケット好評発売中！✨ 12月19日(土) ⟡ Iris Stage #石神のぞみ ❤️ #ラトナ・プティ 🧡 #立伝都々 💛 #月ノ美兎 💚 #栞葉るり 🩵 #山神カルタ 💙 #倉持めると 💜 #夜見れな 🩷 12月20日(日) ⟡ Prism Stage #早乙女ベリー ❤️ #雲母たまこ 🧡 #司賀りこ 💛 #五十嵐梨花 💚 #リゼ・ヘルエスタ 🩵 #天宮こころ 💙 #七瀬すず菜 💜 #鈴原るる 🩷 🌈チケット詳細 dwango-ticket.jp/project/AiWUI8Ggxg",
+        hostLiverId: "karuta-yamagami",
+      },
+      dataset.livers
+    );
+    expect(nijikimiSoloShort.participantIds).toEqual(["karuta-yamagami"]);
+
+    const truncatedLeviPromo = extractCollaborators(
+      {
+        title: "名前のない怪物【LIVE from #レヴィ3Dライブ_人間燦歌】【にじさんじ/レヴィ・エリファ】",
+        description:
+          "🔲出演ゲストライバー 早瀬走 @HayaseSou 🔲レヴィ・エリファ(@Levi_E_2434)のオリジナル新曲 『アジンガマサラfeat.RRR(竜胆尊、鷹宮リオン、ジョー・力一)",
+        hostLiverId: "levi-elipha",
+      },
+      dataset.livers
+    );
+    expect(truncatedLeviPromo.participantIds.sort()).toEqual([
+      "hayase-sou",
+      "levi-elipha",
+    ]);
+
+    const soloDanceAndCoverRefs = extractCollaborators(
+      {
+        title: "【踊ってみた/練習】いただきハート×ルート/ロリコロール【#shorts ルイス・キャミー】",
+        description:
+          "天宮こころ レイン・パターソン ルイス・キャミー のオリジナルソング！ オリジナル楽曲「いただきハート×ルート」が、 1/20(火)00:00より順次配信開始！\n本家踊ってみた▼ 【3D】叶と葛葉が #不可Boom 踊ってみた https://youtube.com/shorts/eeyNUo29zLA\n本家▼ 新曲 #OBF ぶんぶん踊るジョー・力一 https://youtube.com/shorts/Ew9YWn2Gqo0\n本家👇️ 【#にぎにじダンス 踊ってみた】「にぎにぎにじたうん！」#周央サンゴ https://youtube.com/shorts/Z9Ie3bEpH24\n【MV】テキトーリョク/葛葉 https://www.youtube.com/watch?v=2e_RIgqczc8\nネスP ありがとー！ 榊ネス / Sakaki Ness【にじさんじ】 https://www.youtube.com/@SakakiNess とっておきの一撃を！ https://www.youtube.com/watch?v=wQNs1l0U7rI",
+        hostLiverId: "luis-cammy",
+      },
+      dataset.livers
+    );
+    expect(soloDanceAndCoverRefs.participantIds).toEqual(["luis-cammy"]);
+
+    const soloCoverRespectRef = extractCollaborators(
+      {
+        title: "✦新天体 -Clock mercy ver.- / 綺沙良【歌ってみた】",
+        description:
+          "同期の素敵なオリジナル曲を歌わせていただきました ルンルンをリスペクトしつつ、\"自分だったらこう歌う\"を詰めてました #綺沙良 #歌ってみた #ルンルン ✦Original - ルンルン様 @Lunlun_nijisanji https://www.youtube.com/watch?v=sgdPiGIP-II",
+        hostLiverId: "kisara",
+      },
+      dataset.livers
+    );
+    expect(soloCoverRespectRef.participantIds).toEqual(["kisara"]);
+
+    const realRoricorollMv = extractCollaborators(
+      {
+        title: "✦ 【MV】いただきハート×ルート ┊ロリコロール",
+        description:
+          "天宮こころ、レイン・パターソン、ルイス・キャミーによるユニット「ロリコロール」 初のオリジナル楽曲「いただきハート×ルート」が、 1/20(火)00:00より順次配信開始！",
+        hostLiverId: "kokoro-amamiya",
+      },
+      dataset.livers
+    );
+    expect(realRoricorollMv.participantIds.sort()).toEqual([
+      "kokoro-amamiya",
+      "lain-paterson",
+      "luis-cammy",
+    ]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

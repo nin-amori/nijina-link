@@ -812,6 +812,18 @@
   - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `shin-yuya`, `melissa-kinrenka`, `mayuzumi-kai`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 84（2026-12-30）— 日次自律ループ: `#にじきみ` ステージ宣伝・切り詰め新曲フッター・ソロ踊ってみた/歌ってみた原曲参照のコラボ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,368` 件・公開配信 `6,074` 件 / `9,877` エッジ / 越境 `1,934` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `stream 2,800`・`video 1,553`・`short 1,721` / `52` インサイト）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,292` URL）正常・メン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `2,270 / 6,074` 件・配信 `0` 件ライバー `0` 件（最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（Loop B `52545317231`・Loop C `52541943375`）すべて Green。一方、本番 `6,074` 件のコラボ抽出を監査した結果、① `山神カルタ` ソロコーレス練習 Shorts（`rss-t0JUG3Gw2jM`）概要欄の `12月19日(土) ⟡ Iris Stage ... 12月20日(日) ⟡ Prism Stage ...` 公演ラインナップ宣伝による `15` 名誤検出、② `レヴィ・エリファ` Shorts（`rss-FviUFbPT9m4`）概要欄末尾の 600 文字切り詰めにより `』が公開` を欠いた `のオリジナル新曲 『アジンガマサラfeat.RRR(竜胆尊、鷹宮リオン、ジョー・力一)` による `3` 名誤検出、③ ソロ歌ってみた/踊ってみた Shorts（`rss-37LkuGoGZUM` 綺沙良「新天体」`✦Original - ルンルン様`・`rss-32B_7i6Cyx8` / `rss-2QH4OACTA9Q` `【MV】テキトーリョク/葛葉`・`rss-LlNiV2cCewo` `本家踊ってみた▼ 【3D】叶と葛葉が #不可Boom`・`rss-VeX0OmPoLn0` `本家▼ 新曲 #OBF ... ジョー・力一`・`rss-oast_Et-47A` `本家👇️ ... #周央サンゴ`・`rss-pDmOVqkdv80` `ネスP ありがとー！ ... とっておきの一撃を！`・`rss-QfrXuIWHJLA` `天宮こころ レイン・パターソン ルイス・キャミー のオリジナルソング！`）の原曲・本家・ユニット曲宣伝参照による `9` 名分の誤検出を発見
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabDescriptionBoilerplate` の `#にじきみ` 公演ステージ除去を `[\s⟡･・]*Iris Stage[\s\S]{0,600}?` へ拡張し、`レヴィ・エリファ` 新曲宣伝除去を `(?:』が公開|$)` で末尾切り詰めに対応
+  - ソロ歌ってみた/踊ってみた Shorts の原曲・本家・プロデューサー/ユニット宣伝参照（`✦Original - ルンルン様` リスペクト注記、`本家踊ってみた▼`/`本家▼`/`本家👇️` 参照、`【MV】テキトーリョク/葛葉`、`ネスP ありがとー！`、`天宮こころ レイン・パターソン ルイス・キャミー のオリジナルソング！`）の安全除去を追加（絵文字サロゲート分割を避けるため `(?:▼|👇\uFE0F?)` を使用、実 MV `rss-kz3pp92Ur2E` 等は維持）
+  - 本番 `6,074` 件に対する変更後実モジュール照合で **`10` 配信・`27` リンクの誤検出除去（単独化 `8` 件、追加 `0` 件、ゼロ配信ライバー `0` 名）** を確認し、ゴールデンセット 1 ケース（計 `22` ケース）と単体回帰テスト 1 件（5 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 130/130 PASS**）、`pnpm run build` PASS（ローカル `4,827` 配信 / `10,229` エッジ / `53` インサイト / Worker SSR `1,509.25 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信 `18` 件、LoL: 2026-12-02〜05 / VALORANT: 2026-12-07〜14 の開催日程・チーム別の安全判定）のゲームタグ補完検討
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `shin-yuya`, `melissa-kinrenka`, `mayuzumi-kai`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
