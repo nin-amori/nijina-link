@@ -662,6 +662,60 @@ describe("collaborator extraction golden set", () => {
     expect(rinePromoAndMaikuraNext.participantIds).toEqual(["rine-yaguruma"]);
   });
 
+  it("guards Megurine Luka credits, Shinozaki Ayato, external Sou/mugi/Hajime Taguchi credits, and MORE DOPPIO SONGS promo blocks", () => {
+    const megurineLukaChorus = extractCollaborators(
+      {
+        title: "CR詠ZY(Cover）【立伝都々×北見遊征×珠乃井ナナ×早乙女ベリー×渚トラウト】",
+        description:
+          "ルクミク / ルカミクグミIAリン Ver… https://youtu.be/1 Vivid BAD SQUAD × 巡音ルカ Ver… https://youtu.be/2 【vocal】 立伝都々 @TachitsuteToto 北見遊征 @KitamiYusei 珠乃井ナナ @TamanoiNana 早乙女ベリー @SaotomeBerry 渚トラウト @NagisaTrout",
+        hostLiverId: "toto-tachitsute",
+      },
+      dataset.livers
+    );
+    expect(megurineLukaChorus.participantIds.sort()).toEqual([
+      "berry-saotome",
+      "nana-tamanoi",
+      "toto-tachitsute",
+      "trout-nagisa",
+      "yusei-kitami",
+    ]);
+
+    const megurineLukaSolo = extractCollaborators(
+      {
+        title: "ルカルカ★ナイトフィーバー 踊ってみた！【にじさんじ／空星きらめ】#shorts",
+        description: "原曲：ルカルカ★ナイトフィーバー / 巡音ルカ / 抜錨 / 巡音ルカ",
+        hostLiverId: "kirame-sorahoshi",
+      },
+      dataset.livers
+    );
+    expect(megurineLukaSolo.participantIds).toEqual(["kirame-sorahoshi"]);
+
+    const staffCreditsWithParens = extractCollaborators(
+      {
+        title: "「Our Way」 🌈🕒 Solo Ver. (Petra Gurin) #NIJISANJI_EN",
+        description:
+          "MUSIC & ARRANGEMENT Ayato Shinozaki 篠崎 あやと / MIX Sou @niconicoSou / 編曲：Deu様, Hajime Taguchi様（ @Laffine4 ） / 動画制作：mugi.様（@muqicha） / 📹製作者様 mugi様✨",
+        hostLiverId: "petra-gurin",
+      },
+      dataset.livers
+    );
+    expect(staffCreditsWithParens.participantIds).toEqual(["petra-gurin"]);
+
+    const moreDoppioSongsBlock = extractCollaborators(
+      {
+        title: "とんとんまーえ！- Sonny + Doppio【歌ってみた】",
+        description:
+          "WITH MY FRIEND @SonnyBrisko\nMORE DOPPIO SONGS ・PLAYBACK w/ Ren: https://youtu.be/psp_opqfX9c ・MELTIC HELL w/ Rosemi: https://youtu.be/Dz_v3RjRzHc",
+        hostLiverId: "doppio-dropscythe",
+      },
+      dataset.livers
+    );
+    expect(moreDoppioSongsBlock.participantIds.sort()).toEqual([
+      "doppio-dropscythe",
+      "sonny-brisko",
+    ]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

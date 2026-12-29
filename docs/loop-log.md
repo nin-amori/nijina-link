@@ -800,6 +800,18 @@
   - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `shin-yuya`, `melissa-kinrenka`, `mayuzumi-kai`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 83（2026-12-29）— 日次自律ループ: 巡音ルカ・篠崎あやと・括弧付き外部スタッフ（`Hajime Taguchi様`/`mugi.様`）・`Sou`・`MORE DOPPIO SONGS` のコラボ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,355` 件・公開配信 `6,074` 件 / `9,888` エッジ / 越境 `1,941` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,303` URL）正常・メン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `2,269 / 6,074` 件・配信 `0` 件ライバー `0` 件（最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（Loop C `52541943375`・Loop B `52534613244`）すべて Green。一方、本番 `6,074` 件の音楽・Shorts コラボ抽出を監査した結果、① 原曲・ボカロ表記 `巡音ルカ` / `ルカミクグミIAリン` / `ルカルカ★ナイトフィーバー` による `ルカ・カネシロ` 誤検出（`5` 件: `rss-MyngTzuLljM`, `rss-i5xs8QBVdGo`, `rss-_fOPkSFlINE`, `rss-8xSDxxI3PFs`, `rss-q-yy8a4Q1tE`）、② `Our Way` Petra Solo Ver.（`rss-pH64PBBabwo`）の日本語作詞作曲クレジット `篠崎 あやと` による `一橋綾人` 誤検出、③ 後ろ括弧 `（` 付き外部スタッフ表記 `編曲：Deu様, Hajime Taguchi様（ @Laffine4 ）`（`rss-loN4KYk5dyE` 渋谷ハジメ誤検出）および `動画制作：mugi.様（@muqicha）` / `📹製作者様 mugi様`（`rss-0jV-Qd6JM2E`, `rss-bBI3CYrcMig` 家長むぎ誤検出）、④ 外部ミックス `MIX Sou @niconicoSou` による `早瀬走` 誤検出（`rss-HrWvweZkxNY`）、⑤ `とんとんまーえ！- Sonny + Doppio`（`rss-hh8UPbfbifE`）概要欄の `MORE DOPPIO SONGS` 過去曲紹介欄による `ロゼミ・ラブロック` / `レン ゾット` 誤検出を発見
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `巡音ルカ`（`megurine\s*luka` / `巡音\s*ルカ` / `ルカミクグミIAリン` / `ルカルカ★ナイトフィーバー`）および `篠崎 あやと` の除外を追加
+  - `stripCollabDescriptionBoilerplate` の外部スタッフ敬称 `様` 除去に `動画制作` と後ろ括弧 `（` / `(` 先読みを追加し、`📹製作者様 mugi様`・`Sou @niconicoSou`・`MORE DOPPIO SONGS` 過去曲リストブロックの安全除去を追加
+  - 本番 `6,074` 件に対する変更後実モジュール照合で **`11` 配信・`12` リンクの誤検出除去（単独化 `8` 件、真陽性除去/意図しない追加 `0` 件、ゼロ配信ライバー `0` 名）** を確認し、ゴールデンセット 1 ケース（計 `21` ケース）と単体回帰テスト 1 件（4 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 128/128 PASS**）、`pnpm run build` PASS（ローカル `4,827` 配信 / `10,229` エッジ / `53` インサイト / Worker SSR `1,509.25 kB`・クライアントエントリ `440.87 kB`・gzip `125.72 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信 `18` 件、LoL/VALORANT 開催日程・チーム別の安全判定）のゲームタグ補完検討
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `shin-yuya`, `melissa-kinrenka`, `mayuzumi-kai`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

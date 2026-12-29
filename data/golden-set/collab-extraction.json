@@ -185,5 +185,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["emma-august", "eli-conifer", "toto-tachitsute"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-megurine-luka-staff-paren-sou-shinozaki-and-more-songs",
+    "title": "とんとんまーえ！- Sonny + Doppio / 抜錨 / 巡音ルカ【歌ってみた】",
+    "description": "feat. 巡音ルカ / ルカミクグミIAリン Ver / ルカルカ★ナイトフィーバー / 篠崎 あやと / MIX Sou @niconicoSou / 編曲：Deu様, Hajime Taguchi様（ @Laffine4 ） / 動画制作：mugi.様（@muqicha） / 📹製作者様 mugi様✨\nI'VE ALWAYS WANTED TO SING THIS SONG WITH MY FRIEND @SonnyBrisko\nMORE DOPPIO SONGS ・PLAYBACK w/ Ren: https://youtu.be/psp_opqfX9c ・MELTIC HELL w/ Rosemi: https://youtu.be/Dz_v3RjRzHc",
+    "hostLiverId": "doppio-dropscythe",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["doppio-dropscythe", "sonny-brisko"],
+    "expectedExcluded": false
   }
 ]

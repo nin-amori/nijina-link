@@ -131,6 +131,9 @@ const GENERIC_COLLAB_ALIAS_SKIP = new Set([
 function stripCollabPromoBoilerplate(text: string): string {
   return text
     .replace(/(?:kagamine\s*(?:rin|len)|鏡音\s*(?:リン|レン))/gi, " ")
+    .replace(/(?:megurine\s*luka|巡音\s*ルカ)/gi, " ")
+    .replace(/ルカミクグミIAリン/gi, " ")
+    .replace(/ルカルカ★ナイトフィーバー/g, " ")
     .replace(/(?:hatsune\s*miku|初音\s*ミク)/gi, " ")
     .replace(/椎名\s*(?:林檎|もた)/g, " ")
     .replace(/KANA-BOON/gi, " ")
@@ -149,7 +152,7 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/@ayumuimazu0512/gi, " ")
     .replace(/Toru\s*Hidaka/gi, " ")
     .replace(/有栖\s*永真/g, " ")
-    .replace(/Ayato\s*Shinozaki/gi, " ")
+    .replace(/(?:Ayato\s*Shinozaki|篠崎\s*あやと)/gi, " ")
     .replace(/Lauren\s*Kaori/gi, " ")
     .replace(/Hana\s+no\s+Uta/gi, " ")
     .replace(/ハルカ\s+Haruka/gi, " ")
@@ -233,9 +236,12 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       " "
     )
     .replace(
-      /(?:Movie|MIX|Mix|Mixing|Inst|Illust|Illustration|MV|Mix\s*&\s*Mastering|Mastering|Arrangement|Edit|Tuning|Encode|動画|イラスト|絵|音源|編集|編曲|撮影|ロゴ|デザイン)[,、/\s:：■◼︎◆●・]{0,6}[^\n:：@\/|｜]{1,24}?様(?=\s|$|https?:\/\/)/gi,
+      /(?:Movie|MIX|Mix|Mixing|Inst|Illust|Illustration|MV|Mix\s*&\s*Mastering|Mastering|Arrangement|Edit|Tuning|Encode|動画制作|動画|イラスト|絵|音源|編集|編曲|撮影|ロゴ|デザイン)[,、/\s:：■◼︎◆●・]{0,6}[^\n:：@\/|｜]{1,24}?様(?=\s|$|https?:\/\/|[（(])/gi,
       " "
     )
+    .replace(/📹?\s*製作者様\s*mugi様/gi, " ")
+    .replace(/\bSou\s+@niconicoSou/gi, " ")
+    .replace(/MORE\s+DOPPIO\s+SONGS[\s\S]{0,600}?(?=━━|☆━|⭒|【|$)/gi, " ")
     .replace(/MV:\s*Aki(?=\s+https?:\/\/x\.com\/autumnwhitecat)/gi, " ")
     .replace(/(?:【\s*illustration\s*】|Illust(?:ration)?[：:\s]+)霜月四葉/gi, " ")
     .replace(/「アリア」\s*(?:➝|→)\s*「マリア」です！?/g, " ")
