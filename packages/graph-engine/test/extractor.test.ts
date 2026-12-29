@@ -463,6 +463,55 @@ describe("collaborator extraction golden set", () => {
       dataset.livers
     );
     expect(standaloneShortHandle.participantIds.sort()).toEqual(["dola", "eru", "gaon"]);
+
+    const bandCoverAndCredits = extractCollaborators(
+      {
+        title: "ないものねだり / KANA-BOON【Band Cover by 2時だとか】",
+        description:
+          "▼Music：KANA-BOON 様 https://youtu.be/UgS7vgquBvo ▼2時だとか guitar/chorus:不破湊 guitar:イブラヒム bass:ローレン・イロアス vocal:渡会雲雀",
+        hostLiverId: "hibari-watarai",
+      },
+      dataset.livers
+    );
+    expect(bandCoverAndCredits.participantIds.sort()).toEqual([
+      "hibari-watarai",
+      "ibrahim",
+      "lauren-iroas",
+      "minato-fuwa",
+    ]);
+
+    const arrangerCreditSolo = extractCollaborators(
+      {
+        title: "森の小さなレストラン / 手嶌葵 ver. Uki Violeta【NIJISANJI EN】",
+        description:
+          "『 Original Credits 』 ✧ Vocals by Aoi Teshima ✧ Arranged by Shu Kanematsu ✧ https://www.youtube.com/watch?v=EYGGd2NKwtI",
+        hostLiverId: "uki-violeta",
+      },
+      dataset.livers
+    );
+    expect(arrangerCreditSolo.participantIds).toEqual(["uki-violeta"]);
+
+    const clipperCreditSolo = extractCollaborators(
+      {
+        title: "【深夜ドライブイン】鈴原るる【にじさんじ切り抜き】",
+        description:
+          "▼本配信はこちら https://www.youtube.com/live/RmJFts75PKA ✨Special Thanks✨ ↓切り抜き師↓ ✨ルカさま✨ ※この配信はネタバレを含みます",
+        hostLiverId: "lulu-suzuhara",
+      },
+      dataset.livers
+    );
+    expect(clipperCreditSolo.participantIds).toEqual(["lulu-suzuhara"]);
+
+    const relayColonSolo = extractCollaborators(
+      {
+        title: "【 #にじ24ラジオ ⚡きらかつらじお 】にじさんじ24時間ラジオリレー【にじさんじ | セフィナ】",
+        description:
+          "前の配信 : 魁星「朝が似合わない僕の朝活ラジオ」 https://www.youtube.com/watch?v=Sae-salQVyQ 次の配信 : 狂蘭メロコ, 闇ノシュウ「にじENラジオ」 https://www.youtube.com/live/yyjdiA8rnaY 今回の「#きらかつらじお」は セフィナの個人ラジオ よろしくお願いします！",
+        hostLiverId: "seffyna",
+      },
+      dataset.livers
+    );
+    expect(relayColonSolo.participantIds).toEqual(["seffyna"]);
   });
 
   it("does not exclude public streams with channel membership perk boilerplate", () => {

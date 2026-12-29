@@ -738,6 +738,18 @@
   - 次の疎結合帯（`degree = 5` 帯）ライバーおよび新着未分類動画に対する `inferGameTag` の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 78（2026-12-29）— 日次自律ループ: バンド名・編曲者・切り抜き師クレジット・ラジオリレー前後枠（コロン区切り）のコラボ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `5,680` 件・公開配信 `6,053` 件 / `9,984` エッジ / 越境 `1,985` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `stream 2,711`・`video 1,583`・`short 1,759`）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,378` URL）監査でメン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `2,193 / 6,053` 件・孤立ノード `0` 件を確認（一方、D1 新着増加に伴い `hex-haywire` の過去コラボ `rss-jh37Mc6XOtI` が 6,000 件枠から押し出され `degree = 4` / 配信 0 件へ低下、`#にじクアドラ` 未タグ枠は `12` 件残存）。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）最新 Green。一方、本番 `6,053` 件のコラボ抽出を監査した結果、① 原曲アーティスト `KANA-BOON` による `健屋花那`（`Kana`）誤検出（`rss-BWpjj4fbIGg`, `rss-1SSBqyedZrs`）、② 編曲クレジット `Shu Kanematsu`（兼松衆）による `闇ノシュウ`（`Shu`）誤検出（`rss-RrIuC_fKBAU`）、③ 鈴原るる切り抜き動画 7 本の概要欄 `↓切り抜き師↓ ✨ルカさま✨` による `ルカ・カネシロ` 誤検出、④ `#にじ24ラジオ` セフィナ単枠概要欄のコロン区切り前後枠案内 `前の配信 : 魁星... 次の配信 : 狂蘭メロコ, 闇ノシュウ...` による 3 名誤検出（`rss-Q8ExpJKu7OQ`）を発見
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `KANA-BOON` および `Shu\s+Kanematsu` の除外を追加
+  - `stripCollabDescriptionBoilerplate` にコロン区切り・URL 終端の前後枠案内（`(?:前の枠|後の枠|次の枠|前の配信|後の配信|次の配信)\s*(?:→|⇒|[:：])[^\n]{1,120}?https?:\/\/\S+`）および切り抜き師クレジット（`(?:↓\s*切り抜き師\s*↓|◆\s*切り抜き師|切り抜き師\s*[：:])[^\n]{0,48}?(?:様|さま)✨?(?=\s|$|https?:\/\/)`）の安全除去を追加
+  - 本番 `6,053` 件の `rss-*` 配信に対する実モジュール照合で **`11` 配信・`13` リンクの誤検出除去（単独化 `9` 件、真陽性追加/除去 `0` 件）** を確認し、ゴールデンセット 1 ケース（計 `17` ケース）と単体回帰テスト 4 アサーションを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 120/120 PASS**）、`pnpm run build` PASS（ローカル `4,807` 配信 / `10,217` エッジ / `53` インサイト / Worker SSR `1,509.25 kB`・クライアントエントリ `440.87 kB`・gzip `125.72 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `hex-haywire`（6,000 件枠押し出しにより `degree = 4` / スナップショット 0 件化）および `degree = 6` 卒業アーカイブ勢（`kyo-kaneko`, `meiji-warabeda`, `roa-yuzuki`）の `curated-streams.yaml` 実在コラボ補完検討
+  - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信 12 件）のチーム別ゲームタグ補完検討
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

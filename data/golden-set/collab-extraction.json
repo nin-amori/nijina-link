@@ -149,5 +149,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["aia-amare"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-band-arranger-clipper-and-relay-colon",
+    "title": "ないものねだり / KANA-BOON【Band Cover by 2時だとか】",
+    "description": "Music：KANA-BOON 様 / Arranged by Shu Kanematsu\n前の配信 : 魁星「朝が似合わない僕の朝活ラジオ」 https://www.youtube.com/watch?v=Sae-salQVyQ 次の配信 : 狂蘭メロコ, 闇ノシュウ「にじENラジオ」 https://www.youtube.com/live/yyjdiA8rnaY\n✨Special Thanks✨ ↓切り抜き師↓ ✨ルカさま✨ ※この配信はネタバレを含みます\nvocal:渡会雲雀 guitar:不破湊イブラヒム bass:ローレン・イロアス",
+    "hostLiverId": "hibari-watarai",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["hibari-watarai", "minato-fuwa", "ibrahim", "lauren-iroas"],
+    "expectedExcluded": false
   }
 ]
