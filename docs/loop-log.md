@@ -875,6 +875,18 @@
   - 新着配信・カバー動画に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 89（2026-12-30）— 日次自律ループ: `hana-macchia` 公式チャンネルID・アイコン誤紐付け修正＆D1/RSS実配信同期
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,396` 件・公開配信 `6,078` 件 / `9,833` エッジ / 越境 `1,930` / `49` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `stream 2,817`・`video 1,551`・`short 1,710`）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,252` URL）正常・メン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `2,287 / 6,078` 件・配信 `0` 件ライバー `0` 名を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）すべて Green。一方、全 240 ライバーの YouTube RSS チャンネル監査を実施した結果、`hana-macchia`（現役）が個人チャンネルではなく `NIJISANJI ID Official`（`UCbLgcjfsUaCUgJh9SVit8kw`）および同公式アイコンへ誤紐付けされており、① D1 に `NIJISANJI ID Official` 動画 `40` 件（本番スナップショット `24` 件・`rss-streams.yaml` `27` 件）が本人配信として混入、② `layla-alstroemeria` のソロ配信/Shorts 概要欄の『Official NIJISANJI ID』URL 経由で `3` 件の誤コラボリンク（`rss-yV7UV3X-3kA`, `rss-nfiHmdJqOng`, `rss-XA5ZhDVx9pw`）が発生、③ ハナ・マキア実チャンネル（`UCpJtk0myFr5WnyfsmnInP-w`）の配信が未取得となっていた点を特定
+- **データ・テスト修正（`data/livers/jp.yaml`, `data/streams/rss-streams.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - 公式タレントページ（`nijisanji.jp/talents/l/hana-macchia`）および YouTube `/@HanaMacchia/about` と RSS 実測で検証した個人チャンネル ID `UCpJtk0myFr5WnyfsmnInP-w`（`Hana Macchia Ch.【NIJISANJI・にじさんじ】`）および同チャンネル公式アイコン URL へ `data/livers/jp.yaml` を修正
+  - リモート D1 `streams` から誤混入していた `NIJISANJI ID Official` 由来 `40` 件（`rss-streams.yaml` から `27` 件）を削除し、`UCpJtk0myFr5WnyfsmnInP-w` の 3 フィード（`UULF`/`UUSH`/`UULV`）から非メン限公開配信 `45` 件（`D1`: `8,396 → 8,401` 件）を取得・同期した上で `data:sync-d1` ＆ `data:build` を実行（スナップショット内 `hana-macchia` 主催配信 `17` 件へ刷新・Layla 公式フッター誤リンク解消・`gameTag` `2,287 → 2,303` 件・メン限混入 `0` 件）
+  - `packages/graph-engine/test/graph.test.ts` に `hana-macchia` のチャンネル ID 回帰検証および `UCbLgcjfsUaCUgJh9SVit8kw` フッターからの誤リンク防止テストを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 138/138 PASS**）、`pnpm run build` PASS（Worker SSR `1,511.02 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveStreams: 6078 -> 6078`）
+- **次回候補**:
+  - `inferGameTag` への『じゃんたま』（ひらがな表記、ハナ・マキア `(じゃんたま)` 配信等）追加および新着配信のタグ付け・コラボ抽出精度の継続点検
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

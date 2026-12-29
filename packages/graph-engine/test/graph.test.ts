@@ -522,4 +522,20 @@ describe("knowledge graph builder & insights", () => {
     const roahimaRel = dataset.relations?.find((r) => r.id === "rel-combo-roahima-roa-himawari");
     expect(roahimaRel?.detailEn).toContain("#ろあひまいくら.");
   });
+
+  it("maps hana-macchia to her personal channel rather than NIJISANJI ID Official", () => {
+    const hana = dataset.livers.find((l) => l.id === "hana-macchia");
+    expect(hana?.youtubeChannelId).toBe("UCpJtk0myFr5WnyfsmnInP-w");
+    expect(hana?.youtubeChannelId).not.toBe("UCbLgcjfsUaCUgJh9SVit8kw");
+
+    const laylaOfficialFooterStreams = dataset.streams.filter(
+      (s) =>
+        s.hostLiverId === "layla-alstroemeria" &&
+        s.description?.includes("UCbLgcjfsUaCUgJh9SVit8kw")
+    );
+    expect(laylaOfficialFooterStreams.length).toBeGreaterThan(0);
+    for (const s of laylaOfficialFooterStreams) {
+      expect(s.participantIds).not.toContain("hana-macchia");
+    }
+  });
 });
