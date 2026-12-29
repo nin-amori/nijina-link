@@ -725,6 +725,19 @@
   - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信）のチーム別タグ補完検討
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 77（2026-12-29）— 日次自律ループ: 疎結合ノード 5 名（`mysta-rias`, `mayuzumi-kai`, `axia-krone`, `natsume-kurusu`, `roa-yuzuki`）実在コラボ・イベント・関係性補完
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `4,871` 件・公開配信 `5,929` 件 / `9,729` エッジ / 越境 `1,973` / `47` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `15,999` URL）監査でメン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `2,117 / 5,929` 件・孤立ノード `0` 件を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）最新 Green。一方、本番スナップショット上で `degree <= 4` の疎結合ノードが `5` 名（`mysta-rias`, `mayuzumi-kai`, `natsume-kurusu`, `roa-yuzuki`, `axia-krone` 各 `4`）残存していた
+- **データ・テスト改善（`data/streams/curated-streams.yaml`, `data/events/events.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページおよび oEmbed で実在・公開（HTTP 200・非メン限・チャンネル ID 一致）を検証済みの公式コラボ配信・カバー動画 **17 本**（メッシャーズ `#あさめしゃ` `d-iiIpwmRPA`、黛×加賀美『PowerWash Simulator』`RcB8Ze2cVBU`、ぶるーず初コラボ `5HrS5W7e-sY`、放課後サボタージュ 1限目 `jP09gbIhWjM`、にじさんじクイズ王決定戦副音声 `XJDEQEpPIAk`、エデン組 Among Us `fBzxvP5Q_bE`、スローンズ長時間コラボ `pjanH4PJUwM`、北小路ヒスイ枠スプラ2突発プラべ `2MFDL43w5EM`、Foxy Bakas オフコラボ `USemhy51Svg`、Mysta TGOL2 `gzk9cXVsSRc`、`#MENNADVICE` `6hPliHa64To`、Elira 主催 First Class Trouble `TGDve0-xXj8`、やまなつ『サマーチョコレート』カバー `3_JhwcL0iQw`、女王と会長 We Were Here Too `LPslZiykuQ8`、`#ふるとな3D運動会` `wJHtLk8HY5Q`、ろあるまりん海底神殿 `LcZ9o0pK8lg`、夢見月アソビ大全 `ahRHGTcBuhg`）を `data/streams/curated-streams.yaml`（`addedVia: master`, `isMembersOnly: false`）へ追加
+  - `data/events/events.yaml` の「にじさんじユニット歌謡祭2022（`nju-kayousai-2022`）」へ Day3 オープニング出演確認済みの `natsume-kurusu` を追加
+  - `data/relations/qualifiers.yaml` に上記共演・ユニット・番組に対応する `sourceUrl` 付き関係性修飾 **18 件**（`265 → 283` 件）を追加
+  - `packages/graph-engine/test/graph.test.ts` に上記 5 名の最小次数回帰アサーション（`mysta-rias >= 11`, `mayuzumi-kai >= 7`, `axia-krone >= 10`, `natsume-kurusu >= 20`, `roa-yuzuki >= 6`）を追加（ローカルスナップショット: `4,790 → 4,807` 配信 / `10,117 → 10,217` エッジ、`degree <= 4` ノード `0` 件達成）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 119/119 PASS**）、`pnpm run build` PASS（Worker SSR `1,509.25 kB`・クライアントエントリ `440.87 kB`・gzip `125.72 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信 12 件）のチーム別ゲームタグ補完検討
+  - 次の疎結合帯（`degree = 5` 帯）ライバーおよび新着未分類動画に対する `inferGameTag` の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

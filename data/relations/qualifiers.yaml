@@ -3349,3 +3349,237 @@
   sourceUrl: https://www.youtube.com/shorts/RFFEnn_LVfQ
   autoDerived: false
   addedVia: master
+- id: rel-show-housabo-mayuzumi-ryushen
+  fromLiverId: mayuzumi-kai
+  toLiverId: ryushen
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "トーク番組: 放課後サボタージュ"
+  labelEn: "Show: Houkago Sabotage"
+  detailJa: 緑仙・黛灰・健屋花那による3Dお悩み解決トークバラエティ『放課後サボタージュ』を共同で進行。
+  detailEn: Co-hosted the 3D talk variety series Houkago Sabotage with Ryushen and Kana Sukoya.
+  sourceUrl: https://www.youtube.com/watch?v=jP09gbIhWjM
+  autoDerived: false
+  addedVia: master
+- id: rel-show-housabo-mayuzumi-sukoya
+  fromLiverId: mayuzumi-kai
+  toLiverId: kana-sukoya
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "トーク番組: 放課後サボタージュ"
+  labelEn: "Show: Houkago Sabotage"
+  detailJa: 緑仙・黛灰・健屋花那による3Dお悩み解決トークバラエティ『放課後サボタージュ』で共演。
+  detailEn: Co-hosted the 3D talk variety series Houkago Sabotage with Kana Sukoya and Ryushen.
+  sourceUrl: https://www.youtube.com/watch?v=jP09gbIhWjM
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-misogi-mayuzumi-kagami
+  fromLiverId: mayuzumi-kai
+  toLiverId: hayato-kagami
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "PowerWash Simulator 協力コラボ"
+  labelEn: "PowerWash Simulator Collab"
+  detailJa: 黛灰と加賀美ハヤトが『PowerWash Simulator』配信「禊」でサシコラボ。
+  detailEn: Kai Mayuzumi and Hayato Kagami teamed up for a PowerWash Simulator duo stream.
+  sourceUrl: https://www.youtube.com/watch?v=RcB8Ze2cVBU
+  autoDerived: false
+  addedVia: master
+- id: rel-show-quizking-mayuzumi-ryushen
+  fromLiverId: mayuzumi-kai
+  toLiverId: ryushen
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "企画・副音声: にじさんじクイズ王決定戦"
+  labelEn: "Show Co-Planner: Nijisanji Quiz King"
+  detailJa: QuizKnock協力の大型企画『にじさんじクイズ王決定戦』を黛灰と緑仙が企画・副音声担当。
+  detailEn: Kai Mayuzumi and Ryushen co-planned and hosted the commentary booth for Nijisanji Quiz King.
+  sourceUrl: https://www.youtube.com/watch?v=XJDEQEpPIAk
+  autoDerived: false
+  addedVia: master
+- id: rel-game-splat2-axia-hisui
+  fromLiverId: axia-krone
+  toLiverId: hisui-kitakoji
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "スプラトゥーン2 突発プラべ"
+  labelEn: "Splatoon 2 Private Match"
+  detailJa: 北小路ヒスイ枠のスプラトゥーン2突発プライベートマッチでアクシア・クローネが共演。
+  detailEn: Axia Krone joined Hisui Kitakoji's impromptu Splatoon 2 private lobby collaboration.
+  sourceUrl: https://www.youtube.com/watch?v=2MFDL43w5EM
+  autoDerived: false
+  addedVia: master
+- id: rel-game-splat2-axia-kuzuha
+  fromLiverId: axia-krone
+  toLiverId: kuzuha
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "スプラトゥーン2 突発プラべ"
+  labelEn: "Splatoon 2 Private Match"
+  detailJa: 北小路ヒスイ・葛葉・笹木咲らとのスプラトゥーン2突発プライベートマッチで共演。
+  detailEn: Axia Krone and Kuzuha played together in an impromptu Splatoon 2 private lobby.
+  sourceUrl: https://www.youtube.com/watch?v=2MFDL43w5EM
+  autoDerived: false
+  addedVia: master
+- id: rel-game-splat2-axia-saku
+  fromLiverId: axia-krone
+  toLiverId: saku-sasaki
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "スプラトゥーン2 突発プラべ"
+  labelEn: "Splatoon 2 Private Match"
+  detailJa: 北小路ヒスイ・笹木咲らとのスプラトゥーン2突発プライベートマッチでアクシア・クローネが共演。
+  detailEn: Axia Krone and Saku Sasaki played together in an impromptu Splatoon 2 private lobby.
+  sourceUrl: https://www.youtube.com/watch?v=2MFDL43w5EM
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-foxybakas-mysta-nina
+  fromLiverId: mysta-rias
+  toLiverId: nina-kosaka
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: Foxy Bakas"
+  labelEn: "Combo: Foxy Bakas"
+  detailJa: 狐の狐坂ニナと探偵のミスタ・リアスによる人気コンビ「Foxy Bakas」。オフコラボ等で共演。
+  detailEn: Beloved NIJISANJI EN duo Foxy Bakas pairing Nina Kosaka and Mysta Rias.
+  sourceUrl: https://www.youtube.com/watch?v=USemhy51Svg
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-mennadvice-mysta-enna
+  fromLiverId: mysta-rias
+  toLiverId: enna-alouette
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "企画コラボ: #MENNADVICE"
+  labelEn: "Collab: #MENNADVICE"
+  detailJa: "ミスタ・リアスとエナー・アールウェットによる相談企画『#MENNADVICE』配信で共演。"
+  detailEn: "Mysta Rias and Enna Alouette co-hosted the #MENNADVICE consultation stream."
+  sourceUrl: https://www.youtube.com/watch?v=6hPliHa64To
+  autoDerived: false
+  addedVia: master
+- id: rel-game-tgol2-mysta-millie
+  fromLiverId: mysta-rias
+  toLiverId: millie-parfait
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "The Game of Life 2 コラボ"
+  labelEn: "The Game of Life 2 Collab"
+  detailJa: ミスタ・リアス、ミリー・パフェ、ファルガー・オーヴィド、ヴォックス・アクマの4人でボードゲーム共演。
+  detailEn: Mysta Rias and Millie Parfait played The Game of Life 2 alongside Vox and Fulgur.
+  sourceUrl: https://www.youtube.com/watch?v=gzk9cXVsSRc
+  autoDerived: false
+  addedVia: master
+- id: rel-game-tgol2-mysta-fulgur
+  fromLiverId: mysta-rias
+  toLiverId: fulgur-ovid
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "The Game of Life 2 コラボ"
+  labelEn: "The Game of Life 2 Collab"
+  detailJa: ミスタ・リアスとファルガー・オーヴィドが『The Game of Life 2』コラボ配信で共演。
+  detailEn: Mysta Rias and Fulgur Ovid played The Game of Life 2 together with Millie and Vox.
+  sourceUrl: https://www.youtube.com/watch?v=gzk9cXVsSRc
+  autoDerived: false
+  addedVia: master
+- id: rel-game-fct-mysta-elira
+  fromLiverId: mysta-rias
+  toLiverId: elira-pendora
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "First Class Trouble コラボ"
+  labelEn: "First Class Trouble Collab"
+  detailJa: エリーラ・ペンドラ主催の『First Class Trouble』6人コラボにミスタ・リアスが参加。
+  detailEn: Mysta Rias joined Elira Pendora's six-player First Class Trouble collaboration stream.
+  sourceUrl: https://www.youtube.com/watch?v=TGDve0-xXj8
+  autoDerived: false
+  addedVia: master
+- id: rel-music-summerchoc-natsume-karuta
+  fromLiverId: natsume-kurusu
+  toLiverId: karuta-yamagami
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽・ユニット: やまなつ"
+  labelEn: "Music Duo: Yamanatsu"
+  detailJa: 来栖夏芽と山神カルタのコンビ「やまなつ」で『サマーチョコレート』カバー等を公開。
+  detailEn: Yamanatsu duo of Natsume Kurusu and Karuta Yamagami releasing cover songs such as Summer Chocolate.
+  sourceUrl: https://www.youtube.com/watch?v=3_JhwcL0iQw
+  autoDerived: false
+  addedVia: master
+- id: rel-show-furutona-natsume-fumi
+  fromLiverId: natsume-kurusu
+  toLiverId: fumi
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "ユニットコラボ: ふるとな"
+  labelEn: "Group Collab: Furutona"
+  detailJa: フミ・ルイス・キャミー・来栖夏芽・白雪巴の4人「ふるとな」で3D運動会等を開催。
+  detailEn: Fumi, Luis Cammy, Natsume Kurusu, and Tomoe Shirayuki collaborated as Furutona in the 3D Sports Day.
+  sourceUrl: https://www.youtube.com/watch?v=wJHtLk8HY5Q
+  autoDerived: false
+  addedVia: master
+- id: rel-show-furutona-natsume-luis
+  fromLiverId: natsume-kurusu
+  toLiverId: luis-cammy
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "ユニットコラボ: ふるとな"
+  labelEn: "Group Collab: Furutona"
+  detailJa: フミ・ルイス・キャミー・来栖夏芽・白雪巴の4人「ふるとな」で3D運動会等を開催。
+  detailEn: Fumi, Luis Cammy, Natsume Kurusu, and Tomoe Shirayuki collaborated as Furutona in the 3D Sports Day.
+  sourceUrl: https://www.youtube.com/watch?v=wJHtLk8HY5Q
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-yumemizuki-belmond-roa
+  fromLiverId: belmond-banderas
+  toLiverId: roa-yuzuki
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: 夢見月"
+  labelEn: "Combo: Yumemizuki"
+  detailJa: ベルモンド・バンデラスと夢月ロアのコンビ「夢見月」。アソビ大全やホラーゲーム等で多数共演。
+  detailEn: Popular duo Yumemizuki pairing Belmond Banderas and Roa Yuzuki across board games and horror streams.
+  sourceUrl: https://www.youtube.com/watch?v=ahRHGTcBuhg
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-roalmarin-roa-ars
+  fromLiverId: roa-yuzuki
+  toLiverId: ars-almal
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "トリオ通称: ろあるまりん"
+  labelEn: "Trio: Roalmarin"
+  detailJa: 夢月ロア・アルス・アルマル・葉山舞鈴の3人組「ろあるまりん」でMinecraft海底神殿攻略等で共演。
+  detailEn: Trio Roalmarin uniting Roa Yuzuki, Ars Almal, and Marin Hayama in Minecraft collaborations.
+  sourceUrl: https://www.youtube.com/watch?v=LcZ9o0pK8lg
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-roalmarin-roa-marin
+  fromLiverId: roa-yuzuki
+  toLiverId: marin-hayama
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "トリオ通称: ろあるまりん"
+  labelEn: "Trio: Roalmarin"
+  detailJa: 夢月ロア・アルス・アルマル・葉山舞鈴の3人組「ろあるまりん」でMinecraft海底神殿攻略等で共演。
+  detailEn: Trio Roalmarin uniting Roa Yuzuki, Ars Almal, and Marin Hayama in Minecraft collaborations.
+  sourceUrl: https://www.youtube.com/watch?v=LcZ9o0pK8lg
+  autoDerived: false
+  addedVia: master

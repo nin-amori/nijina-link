@@ -553,3 +553,270 @@
   streamType: event
   isMembersOnly: false
   addedVia: master
+- id: cur-d-iiIpwmRPA
+  youtubeVideoId: d-iiIpwmRPA
+  title: "【#あさめしゃ】不破湊視点【にじさんじ】"
+  description: "メッシャーズ（不破湊 / 黛灰 / 三枝明那）朝コラボ配信（不破湊チャンネル公開）"
+  hostLiverId: minato-fuwa
+  participantIds:
+    - minato-fuwa
+    - mayuzumi-kai
+    - akina-saegusa
+  publishedAt: 2021-07-29T01:32:39.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-RcB8Ze2cVBU
+  youtubeVideoId: RcB8Ze2cVBU
+  title: "【PowerWashSimulator】禊【にじさんじ】"
+  description: "黛灰と加賀美ハヤトによる PowerWash Simulator コラボ配信（黛灰チャンネル公開）"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - hayato-kagami
+  publishedAt: 2022-07-26T08:16:36.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-5HrS5W7e-sY
+  youtubeVideoId: 5HrS5W7e-sY
+  title: "【Minecraftにじ鯖コラボ】ぶるーず初コラボ！にじさんじ鯖でなんかやる【黛 灰 / にじさんじ】"
+  description: "ぶるーず（黛灰 / 相羽ういは / アルス・アルマル）初コラボの Minecraft にじさんじサーバー配信"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - uiha-aiba
+    - ars-almal
+  publishedAt: 2019-08-07T18:22:43.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-jP09gbIhWjM
+  youtubeVideoId: jP09gbIhWjM
+  title: "【ゆるゆるバラエティ】緑仙、黛、健屋の放課後サボタージュ １限目 #放サボ【にじさんじ】"
+  description: "緑仙・黛灰・健屋花那による3Dお悩み解決トークバラエティ『放課後サボタージュ』第1回"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - ryushen
+    - kana-sukoya
+  publishedAt: 2021-02-14T11:00:14.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-XJDEQEpPIAk
+  youtubeVideoId: XJDEQEpPIAk
+  title: "【QuizKnock協力】にじさんじクイズ王決定戦 企画組副音声放送 #にじクイズ王 【黛灰/緑仙/にじさんじ】"
+  description: "にじさんじクイズ王決定戦の企画者・黛灰と緑仙による副音声同時配信"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - ryushen
+  publishedAt: 2020-03-07T11:10:53.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-fBzxvP5Q_bE
+  youtubeVideoId: fBzxvP5Q_bE
+  title: "【AmongUs】#エデン組  狩る側か、狩られる側か。【ローレン・イロアス/にじさんじ】"
+  description: "エデン組（ローレン・イロアス / アクシア・クローネ / レオス・ヴィンセント / オリバー・エバンス / レイン・パターソン）5人での Among Us コラボ"
+  hostLiverId: lauren-iroas
+  participantIds:
+    - lauren-iroas
+    - axia-krone
+    - leos-vincent
+    - oliver-evans
+    - lain-paterson
+  publishedAt: 2021-08-04T15:44:45.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-pjanH4PJUwM
+  youtubeVideoId: pjanH4PJUwM
+  title: "【スローンズ】相棒とit take two→マイクラ→APEXチャンピオン取るまで！【ローレン・イロアス/にじさんじ】"
+  description: "スローンズ（ローレン・イロアス / アクシア・クローネ）による長時間ゲームコラボ配信"
+  hostLiverId: lauren-iroas
+  participantIds:
+    - lauren-iroas
+    - axia-krone
+  publishedAt: 2021-07-27T16:33:43.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: APEX Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-2MFDL43w5EM
+  youtubeVideoId: 2MFDL43w5EM
+  title: "【スプラトゥーン2】突発プラべ【北小路ヒスイ/にじさんじ】"
+  description: "北小路ヒスイ・葛葉・笹木咲・アクシア・クローネ・樋口楓・不破湊・星川サラによるスプラトゥーン2 突発プライベートマッチ"
+  hostLiverId: hisui-kitakoji
+  participantIds:
+    - hisui-kitakoji
+    - kuzuha
+    - saku-sasaki
+    - axia-krone
+    - kaede-higuchi
+    - minato-fuwa
+    - sara-hoshikawa
+  publishedAt: 2021-11-16T14:48:28.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-USemhy51Svg
+  youtubeVideoId: USemhy51Svg
+  title: "【 FOXY BAKAS 】IRL DRINKING COLLAB W/ @MystaRias  【Nina Kosaka | NIJISANJI EN】"
+  description: "Nina Kosaka and Mysta Rias IRL drinking collab joined by Vox Akuma and Ike Eveland (Nina Kosaka channel)"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - mysta-rias
+    - vox-akuma
+    - ike-eveland
+  publishedAt: 2022-03-24T21:34:43.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-gzk9cXVsSRc
+  youtubeVideoId: gzk9cXVsSRc
+  title: "Mysta Plays The Game of Life 2 w/ Vox, Millie, Fulgur |【TGOL2】|【NIJISANJI EN | Mysta Rias】"
+  description: "Mysta Rias plays The Game of Life 2 with Millie Parfait, Fulgur Ovid, and Vox Akuma"
+  hostLiverId: mysta-rias
+  participantIds:
+    - mysta-rias
+    - millie-parfait
+    - fulgur-ovid
+    - vox-akuma
+  publishedAt: 2022-04-27T15:07:52.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-6hPliHa64To
+  youtubeVideoId: 6hPliHa64To
+  title: "MYSTA AND ENNA GIVE ADVICE 💀 #MENNADVICE on twitter"
+  description: "Mysta Rias and Enna Alouette advice collab stream (#MENNADVICE)"
+  hostLiverId: mysta-rias
+  participantIds:
+    - mysta-rias
+    - enna-alouette
+  publishedAt: 2023-08-08T16:30:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-TGDve0-xXj8
+  youtubeVideoId: TGDve0-xXj8
+  title: "【FIRST CLASS TROUBLE】 sussy????? maybe? LOL 【NIJISANJI EN | Elira Pendora】"
+  description: "Elira Pendora First Class Trouble collab with Rosemi Lovelock, Nina Kosaka, Mysta Rias, Fulgur Ovid, and Uki Violeta"
+  hostLiverId: elira-pendora
+  participantIds:
+    - elira-pendora
+    - rosemi-lovelock
+    - nina-kosaka
+    - mysta-rias
+    - fulgur-ovid
+    - uki-violeta
+  publishedAt: 2022-10-21T18:15:57.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3_JhwcL0iQw
+  youtubeVideoId: 3_JhwcL0iQw
+  title: "【すごくかわいい】サマーチョコレート / ≠ME（ノットイコールミー）様（cover） #やまなつ 　【山神カルタ/来栖夏芽/にじさんじ】"
+  description: "歌唱：来栖夏芽 / 山神カルタ（#やまなつ・来栖夏芽チャンネル公開）"
+  hostLiverId: natsume-kurusu
+  participantIds:
+    - natsume-kurusu
+    - karuta-yamagami
+  publishedAt: 2026-08-04T09:00:07.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-LPslZiykuQ8
+  youtubeVideoId: LPslZiykuQ8
+  title: "【WE WERE HERE Too】コミュ力が試される！？謎解き協力アドベンチャーゲーム＃１【来栖夏芽/白雪 巴/にじさんじ】"
+  description: "白雪巴・来栖夏芽（#女王と会長）による We Were Here Too 協力謎解き配信"
+  hostLiverId: tomoe-shirayuki
+  participantIds:
+    - tomoe-shirayuki
+    - natsume-kurusu
+  publishedAt: 2020-10-26T12:55:50.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-wJHtLk8HY5Q
+  youtubeVideoId: wJHtLk8HY5Q
+  title: "【3Dコラボ】#ふるとな3D運動会 スポーツでガチ対決！？敗者は罰ゲーム‥【フミ/ルイス・キャミー/来栖夏芽/白雪巴】"
+  description: "フミ・ルイス・キャミー・来栖夏芽・白雪巴（#ふるとな）による Nintendo Switch Sports 3Dコラボ対決"
+  hostLiverId: tomoe-shirayuki
+  participantIds:
+    - tomoe-shirayuki
+    - fumi
+    - luis-cammy
+    - natsume-kurusu
+  publishedAt: 2023-06-12T11:24:49.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Nintendo Switch Sports
+  isMembersOnly: false
+  addedVia: master
+- id: cur-LcZ9o0pK8lg
+  youtubeVideoId: LcZ9o0pK8lg
+  title: "【マイクラ】マリンちゃんとまんまると新世界の海底神殿攻略するのだ！！【夢月ロア】"
+  description: "夢月ロア・アルス・アルマル・葉山舞鈴（#ろあるまりん）による Minecraft 海底神殿攻略コラボ"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - ars-almal
+    - marin-hayama
+  publishedAt: 2019-12-13T18:05:30.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ahRHGTcBuhg
+  youtubeVideoId: ahRHGTcBuhg
+  title: "【アソビ大全】仲良くアソんでバトれ！【#夢見月/にじさんじ】"
+  description: "ベルモンド・バンデラスと夢月ロア（#夢見月）による世界のアソビ大全51コラボ配信"
+  hostLiverId: belmond-banderas
+  participantIds:
+    - belmond-banderas
+    - roa-yuzuki
+  publishedAt: 2020-07-07T14:30:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 世界のアソビ大全51
+  isMembersOnly: false
+  addedVia: master
