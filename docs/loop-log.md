@@ -780,8 +780,9 @@
   - `stripCollabPromoBoilerplate` の `鏡音レン` を `(?:kagamine\s*(?:rin|len)|鏡音\s*(?:リン|レン))` へ拡張し、楽曲名 `Alice or Guilty` / `Alice in 冷凍庫` / `Baby Sweet Berry Love` / `チューリングラブ feat.Sou` / `#yoasobi #haruka #ハルカ`、およびインドネシア語 `Selamat Hari ...` / `Hari ini|Kartini|...` を除外
   - `stripCollabDescriptionBoilerplate` に `『LazuLight』 Pomu Rainpuff ...` ユニットフッターおよび上記外部クリエイター 4 種の安全除去を追加
   - `extractCollaborators` で外部 VTuber `@sudama_chitose` 併記時の `Chitose` 一致による `chitose-kudou` 誤リンクを抑止
+  - 上記 `rss-SpDXkbT924Q` 誤リンク除去により `momo-azuchi` の D1 同期スナップショット内配信が 0 件化するのを初回 Loop B CI（`52524511599`）が検知したため、YouTube oEmbed / watch ページ（HTTP 200・非メン限・チャンネル一致）検証済みの `momo-azuchi` 公式コラボカバー 3 本（`ekzPftWWOXQ` 愛のシュプリーム！、`PJs21AAWvKA` テレキャスタービーボーイ、`hKZgVphUAWE` いーあるふぁんくらぶ）を `data/streams/curated-streams.yaml` へ追加
   - 本番 `6,000` 件の `auto_sync` 配信に対する実モジュール照合で **`17` 配信・`18` リンクの誤検出除去（単独化 `10` 件、真陽性除去/意図しない追加 `0` 件）** を確認し、ゴールデンセット 1 ケース（計 `19` ケース）と単体回帰テスト 3 アサーションを追加
-- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 124/124 PASS**）、`pnpm run build` PASS（ローカル `4,824` 配信 / `10,228` エッジ / `53` インサイト / Worker SSR `1,509.25 kB`・クライアントエントリ `440.87 kB`・gzip `125.72 kB`・500kB 超警告 0 件）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 124/124 PASS**）、`pnpm run build` PASS（ローカル `4,827` 配信 / `10,229` エッジ / `53` インサイト / Worker SSR `1,509.25 kB`・クライアントエントリ `440.87 kB`・gzip `125.72 kB`・500kB 超警告 0 件）
 - **次回候補**:
   - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信 `18` 件、LoL/VALORANT 開催日程・チーム別の安全判定）のゲームタグ補完検討
   - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検

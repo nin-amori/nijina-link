@@ -1094,3 +1094,48 @@
   gameTag: PICO PARK
   isMembersOnly: false
   addedVia: master
+- id: cur-ekzPftWWOXQ
+  youtubeVideoId: ekzPftWWOXQ
+  title: "【歌ってみた】愛のシュプリーム！【安土桃/社築/にじさんじ】"
+  description: "安土桃＆社築による「愛のシュプリーム！」デュエットカバー（安土桃チャンネル公開）"
+  hostLiverId: momo-azuchi
+  participantIds:
+    - momo-azuchi
+    - kizuku-yashiro
+  publishedAt: 2024-01-31T14:54:02.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-PJs21AAWvKA
+  youtubeVideoId: PJs21AAWvKA
+  title: "【歌ってみた】テレキャスタービーボーイ【安土桃/轟京子/シスタークレア/花畑チャイカ/社築/にじさんじ】"
+  description: "安土桃・轟京子・シスター・クレア・花畑チャイカ・社築による「テレキャスタービーボーイ」コラボカバー（安土桃チャンネル公開）"
+  hostLiverId: momo-azuchi
+  participantIds:
+    - momo-azuchi
+    - kyoko-todoroki
+    - sister-claire
+    - chaika-hanabatake
+    - kizuku-yashiro
+  publishedAt: 2024-01-29T12:00:08.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hKZgVphUAWE
+  youtubeVideoId: hKZgVphUAWE
+  title: "【歌ってみた】いーあるふぁんくらぶ【安土桃/文野環/にじさんじ】"
+  description: "安土桃＆文野環による「いーあるふぁんくらぶ」デュエットカバー（安土桃チャンネル公開）"
+  hostLiverId: momo-azuchi
+  participantIds:
+    - momo-azuchi
+    - tamaki-fumino
+  publishedAt: 2024-01-28T10:00:34.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
