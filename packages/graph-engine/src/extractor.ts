@@ -130,12 +130,20 @@ const GENERIC_COLLAB_ALIAS_SKIP = new Set([
  */
 function stripCollabPromoBoilerplate(text: string): string {
   return text
-    .replace(/鏡音レン/g, " ")
+    .replace(/(?:kagamine\s*(?:rin|len)|鏡音\s*(?:リン|レン))/gi, " ")
     .replace(/(?:hatsune\s*miku|初音\s*ミク)/gi, " ")
     .replace(/椎名\s*(?:林檎|もた)/g, " ")
     .replace(/KANA-BOON/gi, " ")
     .replace(/Shu\s+Kanematsu/gi, " ")
     .replace(/叢雲\s*るい/g, " ")
+    .replace(/Alice\s+(?:or\s+Guilty|in\s+冷凍庫)/gi, " ")
+    .replace(/Baby\s+Sweet\s+Berry\s+Love/gi, " ")
+    .replace(/チューリングラブ\s*feat\.?\s*Sou/gi, " ")
+    .replace(/#yoasobi\s+#haruka\s+#ハルカ/gi, " ")
+    .replace(
+      /Selamat\s+Hari\b|\bHari\s+(?:ini|Kartini|Raya|Ibu|Kemerdekaan|Guru|Pahlawan|Natal|Valentine|Minggu|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu)\b/gi,
+      " "
+    )
     .replace(/Ayumu\s*Imazu/gi, " ")
     .replace(/@ayumuimazu0512/gi, " ")
     .replace(/Toru\s*Hidaka/gi, " ")
@@ -164,6 +172,17 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     .replace(/【KRISIS】\s*★\s*[^【\n]{1,180}/gi, " ")
     .replace(/【Denauth】\s*✿[\s\S]{0,600}?(?=【|$)/gi, " ")
     .replace(/【TTT】\s*・[\s\S]{0,600}?(?=【|━|$)/gi, " ")
+    .replace(/『LazuLight』\s*Pomu\s+Rainpuff[\s\S]{0,400}?(?=『Official|-:\s*✧\s*:-|\n|$)/gi, " ")
+    .replace(/Movie\s+獅冬ろう\s*[┆|｜]\s*Rou\s+Shitou(?:\s+https?:\/\/\S+)?/gi, " ")
+    .replace(
+      /にゃるぱかBGM工房\s+https?:\/\/\S+\s+Reo\s+https?:\/\/www\.youtube\.com\/@ReoMusicCH/gi,
+      " "
+    )
+    .replace(
+      /■\s*illustration\s+G9\s*&\s*Alice[\s\S]{0,200}?https?:\/\/x\.com\/AliceShiroi\s*\(Alice\)/gi,
+      " "
+    )
+    .replace(/■\s*illustration\.\s*Momo\s+twitter\s*\(x\)\.\s*https?:\/\/x\.com\/momojii_e/gi, " ")
     .replace(
       /NOTE:\s*THE OTHER CHARACTER IN THIS VIDEO IS\s*\*{0,2}NOT\*{0,2}\s*VANTACROW[^\n]{0,220}/gi,
       " "
@@ -387,7 +406,10 @@ export function extractCollaborators(
   const cleanedDescription = stripCollabPromoBoilerplate(
     stripCollabDescriptionBoilerplate(stream.description)
   );
-  const cleanedForCollab = `${cleanedTitle}\n${cleanedDescription}`;
+  const cleanedForCollabRaw = `${cleanedTitle}\n${cleanedDescription}`;
+  const cleanedForCollab = /@sudama_chitose\b/i.test(cleanedForCollabRaw)
+    ? cleanedForCollabRaw.replace(/\bChitose\b/gi, " ")
+    : cleanedForCollabRaw;
   const normalized = normalize(cleanedForCollab);
   const rawNoUrl = cleanedForCollab
     .replace(URL_RE, " ")

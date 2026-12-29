@@ -774,6 +774,19 @@
   - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 81（2026-12-29）— 日次自律ループ: 楽曲名・鏡音リン・外部クリエイター/VTuber・LazuLightフッター・`Hari`誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,330` 件・公開配信 `6,071` 件 / `9,939` エッジ / 越境 `1,960` / `52` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,351` URL）正常・メン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `2,260 / 6,071` 件・配信 `0` 件ライバー `0` 件・孤立ノード `0` 件（最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。一方、本番 `6,071` 件のコラボ抽出を監査した結果、① 楽曲名/原曲者（`Alice or Guilty`, `Alice in 冷凍庫`, `Baby Sweet Berry Love`, `チューリングラブ feat.Sou`, `Kagamine Rin`, `#yoasobi #haruka #ハルカ`）による `物述有栖`/`早瀬走`/`早乙女ベリー`/`静凛`/`小野町春香` 誤検出（`6` 件）、② 外部制作者・BGM・外部 VTuber クレジット（`Movie 獅冬ろう┆Rou Shitou`, `Reo @ReoMusicCH` 4件, `Alice @AliceShiroi`, `Momo @momojii_e`, `@sudama_chitose`）による誤検出（`8` 件）、③ `elira-pendora` 単独 Shorts（`rss-iMBUpyQVBYM`）末尾の `『LazuLight』 Pomu Rainpuff ... Finana Ryugu` ユニットフッター誤検出（`2` 名）、④ `layla-alstroemeria` 単独 Shorts（`rss-E00QiOcKyGE`）のインドネシア語 `Selamat Hari Kartini` / `Hari ini` による `リュ・ハリ`（`Hari`）誤検出を発見
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` の `鏡音レン` を `(?:kagamine\s*(?:rin|len)|鏡音\s*(?:リン|レン))` へ拡張し、楽曲名 `Alice or Guilty` / `Alice in 冷凍庫` / `Baby Sweet Berry Love` / `チューリングラブ feat.Sou` / `#yoasobi #haruka #ハルカ`、およびインドネシア語 `Selamat Hari ...` / `Hari ini|Kartini|...` を除外
+  - `stripCollabDescriptionBoilerplate` に `『LazuLight』 Pomu Rainpuff ...` ユニットフッターおよび上記外部クリエイター 4 種の安全除去を追加
+  - `extractCollaborators` で外部 VTuber `@sudama_chitose` 併記時の `Chitose` 一致による `chitose-kudou` 誤リンクを抑止
+  - 本番 `6,000` 件の `auto_sync` 配信に対する実モジュール照合で **`17` 配信・`18` リンクの誤検出除去（単独化 `10` 件、真陽性除去/意図しない追加 `0` 件）** を確認し、ゴールデンセット 1 ケース（計 `19` ケース）と単体回帰テスト 3 アサーションを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 124/124 PASS**）、`pnpm run build` PASS（ローカル `4,824` 配信 / `10,228` エッジ / `53` インサイト / Worker SSR `1,509.25 kB`・クライアントエントリ `440.87 kB`・gzip `125.72 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信 `18` 件、LoL/VALORANT 開催日程・チーム別の安全判定）のゲームタグ補完検討
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

@@ -167,5 +167,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["shu-yamino"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-song-titles-creators-lazulight-and-hari",
+    "title": "【Afterparty】 Alice or Guilty / Kagamine Rin / Baby Sweet Berry Love",
+    "description": "本家様：チューリングラブ feat.Sou / ナナヲアカリ\nMovie 獅冬ろう┆Rou Shitou https://x.com/Aza_x_x\nにゃるぱかBGM工房 https://youtu.be/r7g4NY4kAsw Reo https://www.youtube.com/@ReoMusicCH\n■ illustration G9 & Alice https://x.com/G9_3_ (G9) https://x.com/AliceShiroi (Alice)\n■ illustration. Momo twitter (x). https://x.com/momojii_e\n#yoasobi #haruka #ハルカ / Selamat Hari Kartini / Hari ini\n『LazuLight』 Pomu Rainpuff (ぽむ れいんぱふ) twitter.com/PomuRainpuff https://www.youtube.com/channel/UCP4nMSTdwU1KqYWu3UH5DHQ Finana Ryugu (フィナーナ 竜宮) twitter.com/FinanaRyugu\nft. @Seible_nijisanji",
+    "hostLiverId": "zeal-ginjoka",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["zeal-ginjoka", "seible"],
+    "expectedExcluded": false
   }
 ]

@@ -560,6 +560,40 @@ describe("collaborator extraction golden set", () => {
     expect(parenRelayArrowsSolo.participantIds).toEqual(["shu-yamino"]);
   });
 
+  it("guards song titles, Vocaloid Rin, external creators/VTuber @sudama_chitose, LazuLight footer, and Indonesian Hari", () => {
+    const songAndCreatorCredits = extractCollaborators(
+      {
+        title: "【Afterparty】 Alice or Guilty 【NIJISANJI EN | Zeal Ginjoka】",
+        description:
+          "ft. @Seible_nijisanji / Alice in 冷凍庫 / Baby Sweet Berry Love / Kagamine Rin / チューリングラブ feat.Sou / Movie 獅冬ろう┆Rou Shitou https://x.com/Aza_x_x / にゃるぱかBGM工房 https://youtu.be/r7g4NY4kAsw Reo https://www.youtube.com/@ReoMusicCH / ■ illustration G9 & Alice https://x.com/G9_3_ (G9) https://x.com/AliceShiroi (Alice) / ■ illustration. Momo twitter (x). https://x.com/momojii_e / #yoasobi #haruka #ハルカ",
+        hostLiverId: "zeal-ginjoka",
+      },
+      dataset.livers
+    );
+    expect(songAndCreatorCredits.participantIds.sort()).toEqual(["seible", "zeal-ginjoka"]);
+
+    const externalChitoseCover = extractCollaborators(
+      {
+        title: "【歌ってみた】 恋人たちのハッピーバースデー／LeeRoha × Chitose",
+        description: "Vocal : @LeeRoha × @sudama_chitose",
+        hostLiverId: "lee-roha",
+      },
+      dataset.livers
+    );
+    expect(externalChitoseCover.participantIds).toEqual(["lee-roha"]);
+
+    const indonesianHariAndLazuLightFooter = extractCollaborators(
+      {
+        title: "Selamat Hari Kartini 【Layla Alstroemeria | NIJISANJI ID】#shorts",
+        description:
+          "Hari ini tanggal 21 April! 『LazuLight』 Pomu Rainpuff (ぽむ れいんぱふ) twitter.com/PomuRainpuff https://www.youtube.com/channel/UCP4nMSTdwU1KqYWu3UH5DHQ Finana Ryugu (フィナーナ 竜宮) twitter.com/FinanaRyugu",
+        hostLiverId: "layla-alstroemeria",
+      },
+      dataset.livers
+    );
+    expect(indonesianHariAndLazuLightFooter.participantIds).toEqual(["layla-alstroemeria"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {
