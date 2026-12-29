@@ -750,6 +750,18 @@
   - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信 12 件）のチーム別ゲームタグ補完検討
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 79（2026-12-29）— 日次自律ループ: スナップショット配信0件勢・疎結合卒業ライバー6名の実在コラボ・関係性補完
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `7,109` 件・公開配信 `6,053` 件 / `9,930` エッジ / 越境 `1,996` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/feed.xml`（`200`）・`/sitemap.xml`（`200`）正常・メン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `2,232 / 6,053` 件・孤立ノード `0` 件を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）すべて Green。一方、本番スナップショット上で D1 `6,000` 件上限押し出し等により **配信 0 件化していた 5 名**（`hex-haywire` `degree=4`、`meiji-warabeda` `degree=6`、`kasumi-izumo` `degree=8`、`akane-asahina` `degree=80`、`chihiro-yuki` `degree=81`）および `kyo-kaneko`（`degree=6` / 配信 2 件）を特定
+- **データ・テスト改善（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページ・oEmbed（HTTP 200・非メン限・チャンネル ID 一致）を実測検証済みの公開コラボ配信・カバー動画・アーカイブ **18 本**（`hex-haywire`: `jh37Mc6XOtI`, `y8Et426eQ1g`, `d-0OpFtoS6U`, `Owed2u0k3jI` / `meiji-warabeda`: `URLqCc3kimY`, `_OjXQxuGMK8`, `3mSENugPk2A` / `kasumi-izumo`: `ws7f55ABWjE`, `KerQT-EzA-c` / `akane-asahina`: `fCYL27xT-Jo`, `UW91gzVBGqo`, `1Rn8EDmql3k` / `chihiro-yuki`: `pC4rYlLlcmk`, `_ncfnbeaKG0`, `kI0Cw3roYAM` / `kyo-kaneko`: `_90U3wn9F44`, `v0zVinoEvX8`, `Lb-Y8eU_zIM`）を `data/streams/curated-streams.yaml`（`addedVia: master`, `isMembersOnly: false`）へ追加
+  - `data/relations/qualifiers.yaml` に上記共演・コンビ（「おなえどし」「でろちー」「UnisonChouette」・Stardew Valley・Minecraft・DISCOTHEQUE・DISTANT・Cagayake!GIRLS 等）の `sourceUrl` 付き関係性修飾 **15 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` に `hex-haywire >= 11`, `meiji-warabeda >= 10`, `kasumi-izumo >= 9`, `kyo-kaneko >= 6` および **全 240 ライバーのスナップショット配信 0 件ゼロ（`zeroStreamLivers === []`）** 回帰アサーションを追加（ローカル: `4,807 → 4,824` 配信 / `10,217 → 10,228` エッジ、`hex-haywire` `degree: 4 → 12`, `meiji-warabeda` `6 → 11`, `kasumi-izumo` `8 → 9`, 最小次数 `4 → 6`）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 120/120 PASS**）、`pnpm run build` PASS（Worker SSR `1,509.25 kB`・クライアントエントリ `440.87 kB`・gzip `125.72 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信 12 件）のチーム別ゲームタグ補完検討
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

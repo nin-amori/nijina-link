@@ -419,6 +419,10 @@ describe("knowledge graph builder & insights", () => {
     const mayuzumiNode = snapshot.nodes.find((n) => n.id === "mayuzumi-kai");
     const axiaNode = snapshot.nodes.find((n) => n.id === "axia-krone");
     const natsumeNode = snapshot.nodes.find((n) => n.id === "natsume-kurusu");
+    const hexNode = snapshot.nodes.find((n) => n.id === "hex-haywire");
+    const meijiNode = snapshot.nodes.find((n) => n.id === "meiji-warabeda");
+    const kasumiNode = snapshot.nodes.find((n) => n.id === "kasumi-izumo");
+    const kyoNode = snapshot.nodes.find((n) => n.id === "kyo-kaneko");
     expect(nagiNode?.degree).toBeGreaterThanOrEqual(4);
     expect(hyonaNode?.degree).toBeGreaterThanOrEqual(12);
     expect(chitoseNode?.degree).toBeGreaterThanOrEqual(8);
@@ -442,6 +446,21 @@ describe("knowledge graph builder & insights", () => {
     expect(mayuzumiNode?.degree).toBeGreaterThanOrEqual(7);
     expect(axiaNode?.degree).toBeGreaterThanOrEqual(10);
     expect(natsumeNode?.degree).toBeGreaterThanOrEqual(20);
+    expect(hexNode?.degree).toBeGreaterThanOrEqual(11);
+    expect(meijiNode?.degree).toBeGreaterThanOrEqual(10);
+    expect(kasumiNode?.degree).toBeGreaterThanOrEqual(9);
+    expect(kyoNode?.degree).toBeGreaterThanOrEqual(6);
+
+    // Every liver has at least 1 stream preserved in snapshot
+    const liversWithStreams = new Set<string>();
+    for (const st of snapshot.streams) {
+      liversWithStreams.add(st.hostLiverId);
+      for (const pid of st.participantIds) liversWithStreams.add(pid);
+    }
+    const zeroStreamLivers = snapshot.nodes
+      .filter((n) => !liversWithStreams.has(n.id))
+      .map((n) => n.id);
+    expect(zeroStreamLivers).toEqual([]);
   });
 
   it("keeps waveId and official_unit unitIds consistent with group memberships", () => {

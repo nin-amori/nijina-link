@@ -3583,3 +3583,198 @@
   sourceUrl: https://www.youtube.com/watch?v=LcZ9o0pK8lg
   autoDerived: false
   addedVia: master
+- id: rel-game-stardew-hex-vanta
+  fromLiverId: hex-haywire
+  toLiverId: vantacrow-bringer
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲームコラボ: Stardew Valley"
+  labelEn: "Game Collab: Stardew Valley"
+  detailJa: "ヘックス・ヘイワイヤーとベンタクロウ・ブリンガーの2人でStardew Valley協力プレイ等で多数共演。"
+  detailEn: "Hex Haywire and Vantacrow Bringer co-op Stardew Valley and cross-wave gaming partner."
+  sourceUrl: https://www.youtube.com/watch?v=Owed2u0k3jI
+  autoDerived: false
+  addedVia: master
+- id: rel-show-brocooked-hex-shu
+  fromLiverId: shu-yamino
+  toLiverId: hex-haywire
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "EN大人数コラボ企画"
+  labelEn: "EN Group Collab"
+  detailJa: "闇ノシュウ主催のNIJISANJI EN 10人コラボ動画『bro cooked nothing』で共演。"
+  detailEn: "Collaborated in Shu Yamino's 10-liver NIJISANJI EN group video."
+  sourceUrl: https://www.youtube.com/watch?v=jh37Mc6XOtI
+  autoDerived: false
+  addedVia: master
+- id: rel-game-mc-meiji-kokoro
+  fromLiverId: kokoro-amamiya
+  toLiverId: meiji-warabeda
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Minecraft コラボ"
+  labelEn: "Minecraft Collab"
+  detailJa: "天宮こころと童田明治がMinecraft新規開拓ワールド等で仲良くコラボ配信。"
+  detailEn: "Kokoro Amamiya and Meiji Warabeda explored a fresh Minecraft world together."
+  sourceUrl: https://www.youtube.com/watch?v=_OjXQxuGMK8
+  autoDerived: false
+  addedVia: master
+- id: rel-game-mc-meiji-haru
+  fromLiverId: haru-kaida
+  toLiverId: meiji-warabeda
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Minecraft にじサバ観光"
+  labelEn: "Minecraft Server Tour"
+  detailJa: "甲斐田晴・本間ひまわり・童田明治の3人でMinecraftにじさんじサーバー観光コラボを実施。"
+  detailEn: "Haru Kaida, Himawari Honma, and Meiji Warabeda toured the NIJISANJI Minecraft server."
+  sourceUrl: https://www.youtube.com/watch?v=3mSENugPk2A
+  autoDerived: false
+  addedVia: master
+- id: rel-music-cagayake-meiji-himawari
+  fromLiverId: meiji-warabeda
+  toLiverId: himawari-honma
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽・マイクラ共演"
+  labelEn: "Music & Minecraft Collab"
+  detailJa: "童田明治『Cagayake!GIRLS』カバーでの合いの手参加やMinecraftにじサバ観光で共演。"
+  detailEn: "Himawari Honma joined backing calls in Meiji Warabeda's Cagayake!GIRLS cover and Minecraft tours."
+  sourceUrl: https://www.youtube.com/watch?v=URLqCc3kimY
+  autoDerived: false
+  addedVia: master
+- id: rel-music-cagayake-meiji-kaede
+  fromLiverId: meiji-warabeda
+  toLiverId: kaede-higuchi
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "歌ってみた合いの手共演"
+  labelEn: "Cover Backing Vocals"
+  detailJa: "童田明治の『Cagayake!GIRLS』カバー動画に樋口楓が合いの手として参加。"
+  detailEn: "Kaede Higuchi provided backing calls for Meiji Warabeda's Cagayake!GIRLS cover."
+  sourceUrl: https://www.youtube.com/watch?v=URLqCc3kimY
+  autoDerived: false
+  addedVia: master
+- id: rel-music-cagayake-meiji-claire
+  fromLiverId: meiji-warabeda
+  toLiverId: sister-claire
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "歌ってみた合いの手共演"
+  labelEn: "Cover Backing Vocals"
+  detailJa: "童田明治の『Cagayake!GIRLS』カバー動画にシスター・クレアが合いの手として参加。"
+  detailEn: "Sister Claire provided backing calls for Meiji Warabeda's Cagayake!GIRLS cover."
+  sourceUrl: https://www.youtube.com/watch?v=URLqCc3kimY
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-onaedoshi-kasumi-kou
+  fromLiverId: kasumi-izumo
+  toLiverId: kou-uzuki
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "ユニット愛称: おなえどし"
+  labelEn: "Trio: Onaedoshi"
+  detailJa: "出雲霞・卯月コウ・鈴木勝の3人組「おなえどし（OD組）」として『打上花火』カバー等で共演。"
+  detailEn: "Onaedoshi (OD-gumi) trio of Kasumi Izumo, Kou Uzuki, and Masaru Suzuki."
+  sourceUrl: https://www.youtube.com/watch?v=ws7f55ABWjE
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-onaedoshi-kasumi-masaru
+  fromLiverId: kasumi-izumo
+  toLiverId: masaru-suzuki
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "ユニット愛称: おなえどし"
+  labelEn: "Trio: Onaedoshi"
+  detailJa: "出雲霞・卯月コウ・鈴木勝の3人組「おなえどし（OD組）」として『打上花火』カバー等で共演。"
+  detailEn: "Onaedoshi (OD-gumi) trio of Kasumi Izumo, Kou Uzuki, and Masaru Suzuki."
+  sourceUrl: https://www.youtube.com/watch?v=ws7f55ABWjE
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-derochi-kaede-chihiro
+  fromLiverId: kaede-higuchi
+  toLiverId: chihiro-yuki
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "コンビ愛称: でろちー"
+  labelEn: "Combo: Derochi"
+  detailJa: "1期生同期の樋口楓と勇気ちひろの人気ペア「でろちー」。『絶対敵対メチャキライヤー』等を公開。"
+  detailEn: "1st-wave duo Derochi pairing Kaede Higuchi and Chihiro Yuki."
+  sourceUrl: https://www.youtube.com/watch?v=pC4rYlLlcmk
+  autoDerived: false
+  addedVia: master
+- id: rel-music-onajihanashi-chihiro-petit
+  fromLiverId: chihiro-yuki
+  toLiverId: ratna-petit
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: おなじ話"
+  labelEn: "Cover: Onaji Hanashi"
+  detailJa: "勇気ちひろとラトナ・プティが『おなじ話』のデュエットカバーを公開。"
+  detailEn: "Chihiro Yuki and Ratna Petit released a heartfelt duet cover of Onaji Hanashi."
+  sourceUrl: https://www.youtube.com/watch?v=_ncfnbeaKG0
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-unisonchouette-chihiro-aki
+  fromLiverId: chihiro-yuki
+  toLiverId: aki-suzuya
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "ユニット: UnisonChouette"
+  labelEn: "Unit: UnisonChouette"
+  detailJa: "1期生同期の勇気ちひろと鈴谷アキによる音楽ユニット「UnisonChouette」。"
+  detailEn: "1st-wave vocal unit UnisonChouette uniting Chihiro Yuki and Aki Suzuya."
+  sourceUrl: https://www.youtube.com/watch?v=kI0Cw3roYAM
+  autoDerived: false
+  addedVia: master
+- id: rel-music-discotheque-akane-roha
+  fromLiverId: akane-asahina
+  toLiverId: lee-roha
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽コラボ: にじさんじワールド"
+  labelEn: "Music Collab: NIJISANJI World"
+  detailJa: "朝日南アカネ・イ・ロハ・フミ・ゼア・コルネリアらによる『DISCOTHEQUE』カバーで共演。"
+  detailEn: "Akane Asahina and Lee Roha collaborated on the multi-branch DISCOTHEQUE cover."
+  sourceUrl: https://www.youtube.com/watch?v=1Rn8EDmql3k
+  autoDerived: false
+  addedVia: master
+- id: rel-music-discotheque-akane-fumi
+  fromLiverId: akane-asahina
+  toLiverId: fumi
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽コラボ: にじさんじワールド"
+  labelEn: "Music Collab: NIJISANJI World"
+  detailJa: "朝日南アカネ・フミ・イ・ロハ・ゼア・コルネリアらによる『DISCOTHEQUE』カバーで共演。"
+  detailEn: "Akane Asahina and Fumi collaborated on the multi-branch DISCOTHEQUE cover."
+  sourceUrl: https://www.youtube.com/watch?v=1Rn8EDmql3k
+  autoDerived: false
+  addedVia: master
+- id: rel-music-distant-finana-kyo
+  fromLiverId: finana-ryugu
+  toLiverId: kyo-kaneko
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽コラボ: DISTANT"
+  labelEn: "Music Collab: DISTANT"
+  detailJa: "フィナーナ 竜宮と金子 鏡がオリジナル曲『DISTANT』およびアカペラカバーで共演。"
+  detailEn: "Finana Ryugu and Kyo Kaneko collaborated on DISTANT and its acapella duet cover."
+  sourceUrl: https://www.youtube.com/watch?v=v0zVinoEvX8
+  autoDerived: false
+  addedVia: master
