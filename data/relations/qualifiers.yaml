@@ -3050,3 +3050,302 @@
   sourceUrl: https://www.youtube.com/watch?v=7142ISyZS7s
   autoDerived: false
   addedVia: master
+- id: rel-music-yueni-mashiro-melissa
+  fromLiverId: mashiro-meme
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: 故にユーエンミー / 廃墟の国のアリス"
+  labelEn: "Cover Partners: Yueni You & Me / Alice in Ruins"
+  detailJa: ましろ爻とメリッサ・キンレンカのデュエットカバー『故にユーエンミー』および6名カバー『廃墟の国のアリス』で共演。
+  detailEn: Mashiro Meme and Melissa Kinrenka collaborated on the duet cover "Yueni You & Me" and 6-person cover "Alice in Ruins."
+  sourceUrl: https://www.youtube.com/watch?v=4vmuNoy0pCo
+  autoDerived: false
+  addedVia: master
+- id: rel-music-haikyo-kazaki-melissa
+  fromLiverId: kazaki-morinaka
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "歌ってみた: 廃墟の国のアリス"
+  labelEn: "Cover: Alice in Ruins"
+  detailJa: 森中花咲チャンネル公開の6名コラボカバー『廃墟の国のアリス』で共演。
+  detailEn: Collaborated on the 6-member cover "Alice in Ruins" hosted on Kazaki Morinaka's channel.
+  sourceUrl: https://www.youtube.com/watch?v=Gy716TzCKW4
+  autoDerived: false
+  addedVia: master
+- id: rel-music-haikyo-shellin-melissa
+  fromLiverId: shellin-burgundy
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "歌ってみた: 廃墟の国のアリス"
+  labelEn: "Cover: Alice in Ruins"
+  detailJa: 6名コラボカバー『廃墟の国のアリス』でシェリン・バーガンディとメリッサ・キンレンカが共演。
+  detailEn: Shellin Burgundy and Melissa Kinrenka co-starred in the 6-member cover "Alice in Ruins."
+  sourceUrl: https://www.youtube.com/watch?v=Gy716TzCKW4
+  autoDerived: false
+  addedVia: master
+- id: rel-music-haikyo-ryushen-melissa
+  fromLiverId: ryushen
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "歌ってみた: 廃墟の国のアリス"
+  labelEn: "Cover: Alice in Ruins"
+  detailJa: 6名コラボカバー『廃墟の国のアリス』で緑仙とメリッサ・キンレンカが共演。
+  detailEn: Ryushen and Melissa Kinrenka co-starred in the 6-member cover "Alice in Ruins."
+  sourceUrl: https://www.youtube.com/watch?v=Gy716TzCKW4
+  autoDerived: false
+  addedVia: master
+- id: rel-music-haikyo-rikiichi-melissa
+  fromLiverId: rikiichi-joe
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "歌ってみた: 廃墟の国のアリス"
+  labelEn: "Cover: Alice in Ruins"
+  detailJa: 6名コラボカバー『廃墟の国のアリス』でジョー・力一とメリッサ・キンレンカが共演。
+  detailEn: Joe Rikiichi and Melissa Kinrenka co-starred in the 6-member cover "Alice in Ruins."
+  sourceUrl: https://www.youtube.com/watch?v=Gy716TzCKW4
+  autoDerived: false
+  addedVia: master
+- id: rel-music-godseesall-nina-ike
+  fromLiverId: nina-kosaka
+  toLiverId: ike-eveland
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "GOD SEES ALL (feat. Ike Eveland)"
+  labelEn: "Cover: GOD SEES ALL feat. Ike Eveland"
+  detailJa: 狐坂ニナの『GOD SEES ALL』カバーでアイク・イーヴランドが歌唱・ギター・MIXを担当。
+  detailEn: Ike Eveland joined Nina Kosaka on vocals, guitars, and mixing for her cover of Ethyria's "GOD SEES ALL."
+  sourceUrl: https://www.youtube.com/watch?v=Vp7lRuEZ-k8
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-ufrcf-nina-rosemi
+  fromLiverId: nina-kosaka
+  toLiverId: rosemi-lovelock
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "ultimate fairy rose chicken fox コラボ"
+  labelEn: "Ultimate Fairy Rose Chicken Fox Collab"
+  detailJa: 狐坂ニナ・ロゼミ・ラブロック・ぽむ・れいんぱふ・小鳥遊キアラの合同コラボ配信で共演。
+  detailEn: Nina Kosaka and Rosemi Lovelock teamed up in the cross-agency "Ultimate Fairy Rose Chicken Fox" collab.
+  sourceUrl: https://www.youtube.com/watch?v=s1uD6Cs4Ts0
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-ufrcf-nina-pomu
+  fromLiverId: nina-kosaka
+  toLiverId: pomu-rainpuff
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "ultimate fairy rose chicken fox コラボ"
+  labelEn: "Ultimate Fairy Rose Chicken Fox Collab"
+  detailJa: 狐坂ニナ・ぽむ・れいんぱふ・ロゼミ・ラブロック・小鳥遊キアラの合同コラボ配信で共演。
+  detailEn: Nina Kosaka and Pomu Rainpuff teamed up in the cross-agency "Ultimate Fairy Rose Chicken Fox" collab.
+  sourceUrl: https://www.youtube.com/watch?v=s1uD6Cs4Ts0
+  autoDerived: false
+  addedVia: master
+- id: rel-game-ow2-sonny-nina
+  fromLiverId: sonny-brisko
+  toLiverId: nina-kosaka
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "HOPECON Overwatch 2 コラボ"
+  labelEn: "HOPECON Overwatch 2 Collab"
+  detailJa: サニー・ブリスコーと狐坂ニナの『Overwatch 2』デュオコラボ配信で共演。
+  detailEn: Sonny Brisko and Nina Kosaka teamed up for an Overwatch 2 duo collaboration stream.
+  sourceUrl: https://www.youtube.com/watch?v=IHlfc2-ge68
+  autoDerived: false
+  addedVia: master
+- id: rel-team-ikamatsuri2026-reo-luis
+  fromLiverId: reo-sumeragi
+  toLiverId: luis-cammy
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "にじイカ祭り2026（すめらぎぐんかん）"
+  labelEn: "Nijisanji Squid Festival 2026 (Sumeragi Gunkan)"
+  detailJa: 2026年11月開催「にじイカ祭り2026」にチーム「すめらぎぐんかん」として皇れお・ルイス・キャミーが同チーム出場。
+  detailEn: Reo Sumeragi and Luis Cammy competed together on Team Sumeragi Gunkan in Nijisanji Squid Festival 2026.
+  sourceUrl: https://www.youtube.com/watch?v=dPr9kyhKyA0
+  autoDerived: false
+  addedVia: master
+- id: rel-team-ikamatsuri2026-reo-shikinagi
+  fromLiverId: reo-sumeragi
+  toLiverId: akira-shikinagi
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "にじイカ祭り2026（すめらぎぐんかん）"
+  labelEn: "Nijisanji Squid Festival 2026 (Sumeragi Gunkan)"
+  detailJa: 2026年11月開催「にじイカ祭り2026」にチーム「すめらぎぐんかん」として皇れお・四季凪アキラが同チーム出場。
+  detailEn: Reo Sumeragi and Akira Shikinagi competed together on Team Sumeragi Gunkan in Nijisanji Squid Festival 2026.
+  sourceUrl: https://www.youtube.com/watch?v=dPr9kyhKyA0
+  autoDerived: false
+  addedVia: master
+- id: rel-team-ikamatsuri2026-reo-milan
+  fromLiverId: reo-sumeragi
+  toLiverId: milan-kestrel
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "にじイカ祭り2026（すめらぎぐんかん）"
+  labelEn: "Nijisanji Squid Festival 2026 (Sumeragi Gunkan)"
+  detailJa: 2026年11月開催「にじイカ祭り2026」にチーム「すめらぎぐんかん」として皇れお・ミラン・ケストレルが同チーム出場。
+  detailEn: Reo Sumeragi and Milan Kestrel competed together on Team Sumeragi Gunkan in Nijisanji Squid Festival 2026.
+  sourceUrl: https://www.youtube.com/watch?v=dPr9kyhKyA0
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-apex-hayato-reo
+  fromLiverId: hayato-kagami
+  toLiverId: reo-sumeragi
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "Apex Legends ゴジラコラボ"
+  labelEn: "Apex Legends Godzilla Collab"
+  detailJa: 加賀美ハヤトと皇れおが『Apex Legends』ゴジラコラボPR配信でデュオ共演。
+  detailEn: Hayato Kagami and Reo Sumeragi teamed up for an Apex Legends Godzilla collaboration stream.
+  sourceUrl: https://www.youtube.com/watch?v=fIb9RK4GpvU
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-pratfall-yusei-reo
+  fromLiverId: yusei-kitami
+  toLiverId: reo-sumeragi
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "Pratfall 協力コラボ"
+  labelEn: "Pratfall Co-op Collab"
+  detailJa: 北見遊征と皇れおが『Pratfall』協力プレイ配信で共演。
+  detailEn: Yusei Kitami and Reo Sumeragi co-oped in a Pratfall collaboration stream.
+  sourceUrl: https://www.youtube.com/watch?v=e_jKFQlHmSY
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-outlier-haru-reo
+  fromLiverId: haru-kaida
+  toLiverId: reo-sumeragi
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "VΔLZ × すぷれあ OUTLIER コラボ"
+  labelEn: "VΔLZ x Splare OUTLIER Collab"
+  detailJa: VΔLZとすぷれあの合同『OUTLIER』コラボ配信で甲斐田晴と皇れおが共演。
+  detailEn: Haru Kaida and Reo Sumeragi collaborated in the VΔLZ x Splare OUTLIER stream.
+  sourceUrl: https://www.youtube.com/watch?v=k_KrYizvmoc
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-outlier-kei-reo
+  fromLiverId: kei-nagao
+  toLiverId: reo-sumeragi
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "VΔLZ × すぷれあ OUTLIER コラボ"
+  labelEn: "VΔLZ x Splare OUTLIER Collab"
+  detailJa: VΔLZとすぷれあの合同『OUTLIER』コラボ配信で長尾景と皇れおが共演。
+  detailEn: Kei Nagao and Reo Sumeragi collaborated in the VΔLZ x Splare OUTLIER stream.
+  sourceUrl: https://www.youtube.com/watch?v=k_KrYizvmoc
+  autoDerived: false
+  addedVia: master
+- id: rel-collab-outlier-tojiro-reo
+  fromLiverId: tojiro-genzuki
+  toLiverId: reo-sumeragi
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "VΔLZ × すぷれあ OUTLIER コラボ"
+  labelEn: "VΔLZ x Splare OUTLIER Collab"
+  detailJa: VΔLZとすぷれあの合同『OUTLIER』コラボ配信で弦月藤士郎と皇れおが共演。
+  detailEn: Tojiro Genzuki and Reo Sumeragi collaborated in the VΔLZ x Splare OUTLIER stream.
+  sourceUrl: https://www.youtube.com/watch?v=k_KrYizvmoc
+  autoDerived: false
+  addedVia: master
+- id: rel-game-amongus-yuya-hana
+  fromLiverId: shin-yuya
+  toLiverId: hana-macchia
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Global Among Us 国際コラボ"
+  labelEn: "Global Among Us Collab"
+  detailJa: シン・ユヤ主催の多支部『Among Us』国際コラボでハナ・マキアと共演。
+  detailEn: Shin Yuya and Hana Macchia played together in the cross-branch Global Among Us collaboration.
+  sourceUrl: https://www.youtube.com/watch?v=9rlUWZM7vUs
+  autoDerived: false
+  addedVia: master
+- id: rel-game-amongus-yuya-chigusa
+  fromLiverId: shin-yuya
+  toLiverId: chigusa-nishizono
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Global Among Us 国際コラボ"
+  labelEn: "Global Among Us Collab"
+  detailJa: シン・ユヤ主催の多支部『Among Us』国際コラボで西園チグサと共演。
+  detailEn: Shin Yuya and Chigusa Nishizono played together in the cross-branch Global Among Us collaboration.
+  sourceUrl: https://www.youtube.com/watch?v=9rlUWZM7vUs
+  autoDerived: false
+  addedVia: master
+- id: rel-game-amongus-yuya-akina
+  fromLiverId: shin-yuya
+  toLiverId: akina-saegusa
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Global Among Us 国際コラボ"
+  labelEn: "Global Among Us Collab"
+  detailJa: シン・ユヤ主催の多支部『Among Us』国際コラボで三枝明那と共演。
+  detailEn: Shin Yuya and Akina Saegusa played together in the cross-branch Global Among Us collaboration.
+  sourceUrl: https://www.youtube.com/watch?v=9rlUWZM7vUs
+  autoDerived: false
+  addedVia: master
+- id: rel-game-amongus-yuya-kanae
+  fromLiverId: shin-yuya
+  toLiverId: kanae
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Global Among Us 国際コラボ"
+  labelEn: "Global Among Us Collab"
+  detailJa: シン・ユヤ主催の多支部『Among Us』国際コラボで叶と共演。
+  detailEn: Shin Yuya and Kanae played together in the cross-branch Global Among Us collaboration.
+  sourceUrl: https://www.youtube.com/watch?v=9rlUWZM7vUs
+  autoDerived: false
+  addedVia: master
+- id: rel-show-nijifes2025-miyako-kohaku
+  fromLiverId: miyako-seto
+  toLiverId: kohaku-todo
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "にじフェス2025 公式ショート企画"
+  labelEn: "NIJISANJI Fes 2025 Official Short"
+  detailJa: にじさんじ公式ショート動画「【#にじフェス2025】右左どっち？」で瀬戸美夜子と東堂コハクが共演。
+  detailEn: Miyako Seto and Kohaku Todo appeared together in the official NIJISANJI Fes 2025 short video.
+  sourceUrl: https://www.youtube.com/shorts/RFFEnn_LVfQ
+  autoDerived: false
+  addedVia: master
+- id: rel-show-nijifes2025-miyako-ponto
+  fromLiverId: miyako-seto
+  toLiverId: ponto-nei
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "にじフェス2025 公式ショート企画"
+  labelEn: "NIJISANJI Fes 2025 Official Short"
+  detailJa: にじさんじ公式ショート動画「【#にじフェス2025】右左どっち？」で瀬戸美夜子と先斗寧が共演。
+  detailEn: Miyako Seto and Ponto Nei appeared together in the official NIJISANJI Fes 2025 short video.
+  sourceUrl: https://www.youtube.com/shorts/RFFEnn_LVfQ
+  autoDerived: false
+  addedVia: master

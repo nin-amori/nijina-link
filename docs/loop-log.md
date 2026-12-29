@@ -650,6 +650,19 @@
   - `degree <= 3` ライバー（`melissa-kinrenka`, `nina-kosaka`, `reo-sumeragi`, `shin-yuya`, `miyako-seto`）の実在コラボ・関係性データ拡充および `inferGameTag` 未分類新着配信の継続点検
   - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
 
+### Loop 71（2026-12-29）— 日次自律ループ: 疎結合ノード（`degree <= 3` ライバー5名）実在コラボ・イベント・関係性補完
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,207` 件・公開配信 `3,211` 件 / `8,716` エッジ / `67` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `12,268` URL）監査でメン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `1,830 / 3,211` 件（`57.0%`）・孤立ノード `0` 件を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）すべて Green。一方、本番スナップショット上で `degree <= 3` の疎結合ノードが `5` 名（`melissa-kinrenka` `2`、`nina-kosaka` `3`、`reo-sumeragi` `3`、`shin-yuya` `3`、`miyako-seto` `3`）残存していた
+- **データ・テスト改善（`data/streams/curated-streams.yaml`, `data/events/events.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページおよび oEmbed で実在・公開（HTTP 200・非メン限）を検証済みの公式コラボ配信・カバー動画 12 本（`Gy716TzCKW4` 廃墟の国のアリス / `C2by2G_H29Q` Virtual to LIVE #メイフ / `4vmuNoy0pCo` 故にユーエンミー / `Vp7lRuEZ-k8` GOD SEES ALL feat. Ike Eveland / `s1uD6Cs4Ts0` ultimate fairy rose chicken fox / `IHlfc2-ge68` HOPECON OW2 / `azHm9iSfjV8` ETHYRIA 4EVER / `dPr9kyhKyA0` にじイカ祭り2026 すめらぎぐんかん / `fIb9RK4GpvU` Apex Legends ゴジラコラボ / `e_jKFQlHmSY` Pratfall 協力コラボ / `9rlUWZM7vUs` Global Among Us / `RFFEnn_LVfQ` にじフェス2025 右左どっち？）を `data/streams/curated-streams.yaml`（`24 → 36` 件）へ追加
+  - `data/events/events.yaml` の「にじさんじフェス2025（`nijisanji-fes-2025`）」へ公式企画出演確認済みの `miyako-seto` / `manami-aizono` / `kohaku-todo` / `ponto-nei`（`46 → 50` 名）を追加
+  - `data/relations/qualifiers.yaml` に上記コラボ・カバー・大会チーム・`VΔLZ × すぷれあ`（`k_KrYizvmoc`）の `sourceUrl` 付き関係性修飾 23 件（`242 → 265` 件）を追加
+  - `packages/graph-engine/test/graph.test.ts` に上記 5 名の最小次数回帰アサーション（`melissa-kinrenka >= 7`, `nina-kosaka >= 7`, `reo-sumeragi >= 10`, `shin-yuya >= 7`, `miyako-seto >= 30`）を追加・強化
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 110/110 PASS**、`pnpm run build` PASS（500kB 超クライアントチャンク警告 0 件、ローカル重複 ID `0`・孤立ノード `0`）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等の未コミット変更）の整理・検証・PR 化検討
+  - 最後の `degree = 3` ライバー（`roa-yuzuki`）および `inferGameTag` 未分類新着配信の点検・拡充
+  - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

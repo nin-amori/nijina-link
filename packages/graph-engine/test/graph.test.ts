@@ -410,22 +410,28 @@ describe("knowledge graph builder & insights", () => {
     const victoriaNode = snapshot.nodes.find((n) => n.id === "victoria-brightshield");
     const songMiaNode = snapshot.nodes.find((n) => n.id === "song-mia");
     const tsumuguNode = snapshot.nodes.find((n) => n.id === "tsumugu-kataribe");
+    const melissaNode = snapshot.nodes.find((n) => n.id === "melissa-kinrenka");
+    const ninaNode = snapshot.nodes.find((n) => n.id === "nina-kosaka");
+    const reoNode = snapshot.nodes.find((n) => n.id === "reo-sumeragi");
     expect(nagiNode?.degree).toBeGreaterThanOrEqual(4);
     expect(hyonaNode?.degree).toBeGreaterThanOrEqual(12);
     expect(chitoseNode?.degree).toBeGreaterThanOrEqual(8);
-    expect(miyakoNode?.degree).toBeGreaterThanOrEqual(3);
+    expect(miyakoNode?.degree).toBeGreaterThanOrEqual(30);
     expect(roaNode?.degree).toBeGreaterThanOrEqual(3);
     expect(ohJiyuNode?.degree).toBeGreaterThanOrEqual(5);
     expect(akiraRayNode?.degree).toBeGreaterThanOrEqual(4);
     expect(ryuHariNode?.degree).toBeGreaterThanOrEqual(3);
     expect(ryomaNode?.degree).toBeGreaterThanOrEqual(4);
-    expect(shinYuyaNode?.degree).toBeGreaterThanOrEqual(3);
+    expect(shinYuyaNode?.degree).toBeGreaterThanOrEqual(7);
     expect(pomuNode?.degree).toBeGreaterThanOrEqual(25);
     expect(selenNode?.degree).toBeGreaterThanOrEqual(25);
     expect(kunaiNode?.degree).toBeGreaterThanOrEqual(25);
     expect(victoriaNode?.degree).toBeGreaterThanOrEqual(25);
     expect(songMiaNode?.degree).toBeGreaterThanOrEqual(8);
     expect(tsumuguNode?.degree).toBeGreaterThanOrEqual(30);
+    expect(melissaNode?.degree).toBeGreaterThanOrEqual(7);
+    expect(ninaNode?.degree).toBeGreaterThanOrEqual(7);
+    expect(reoNode?.degree).toBeGreaterThanOrEqual(10);
   });
 
   it("keeps waveId and official_unit unitIds consistent with group memberships", () => {

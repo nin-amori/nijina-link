@@ -376,3 +376,180 @@
   gameTag: League of Legends
   isMembersOnly: false
   addedVia: master
+- id: cur-Gy716TzCKW4
+  youtubeVideoId: Gy716TzCKW4
+  title: 廃墟の国のアリス ／covered by シェリン花咲ましろ緑仙メリッサ力一
+  description: 歌唱：シェリン・バーガンディ / 森中花咲 / メリッサ・キンレンカ / ましろ爻 / 緑仙 / ジョー・力一（森中花咲チャンネル公開）
+  hostLiverId: kazaki-morinaka
+  participantIds:
+    - kazaki-morinaka
+    - shellin-burgundy
+    - melissa-kinrenka
+    - mashiro-meme
+    - ryushen
+    - rikiichi-joe
+  publishedAt: 2022-05-29T11:00:17.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-C2by2G_H29Q
+  youtubeVideoId: C2by2G_H29Q
+  title: Virtual to LIVE / covered by #メイフ【にじさんじ】
+  description: 歌唱：メリッサ・キンレンカ / イブラヒム / フレン・E・ルスタリオ（メイフ同期カバー・フレン・E・ルスタリオチャンネル公開）
+  hostLiverId: furen-e-lustario
+  participantIds:
+    - furen-e-lustario
+    - ibrahim
+    - melissa-kinrenka
+  publishedAt: 2022-05-31T16:10:31.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-4vmuNoy0pCo
+  youtubeVideoId: 4vmuNoy0pCo
+  title: 故にユーエンミ―/ ましろ爻 メリッサ・キンレンカ Cover
+  description: 歌唱：ましろ爻 / メリッサ・キンレンカ（ましろ爻チャンネル公開）
+  hostLiverId: mashiro-meme
+  participantIds:
+    - mashiro-meme
+    - melissa-kinrenka
+  publishedAt: 2022-07-14T10:06:09.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Vp7lRuEZ-k8
+  youtubeVideoId: Vp7lRuEZ-k8
+  title: GOD SEES ALL  ver. Nina Kosaka feat Ike Eveland
+  description: 歌唱：狐坂ニナ / アイク・イーヴランド（狐坂ニナチャンネル公開）
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - ike-eveland
+  publishedAt: 2022-11-27T20:45:08.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-s1uD6Cs4Ts0
+  youtubeVideoId: s1uD6Cs4Ts0
+  title: 【NIJISANJI X HOLOLIVE COLLAB】ultimate fairy rose chicken fox【NIJISANJI EN | NINA KOSAKA】
+  description: 共演：狐坂ニナ / ロゼミ・ラブロック / ぽむ・れいんぱふ / 小鳥遊キアラ（狐坂ニナチャンネル公開）
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - rosemi-lovelock
+    - pomu-rainpuff
+  publishedAt: 2023-06-19T19:25:09.000Z
+  status: archive
+  streamType: collab
+  isMembersOnly: false
+  addedVia: master
+- id: cur-IHlfc2-ge68
+  youtubeVideoId: IHlfc2-ge68
+  title: 【OW2 COLLAB】HOPECON OW2 w/ nina【NIJISANJI EN | Sonny Brisko】
+  description: 共演：サニー・ブリスコー / 狐坂ニナ（Overwatch 2 コラボ配信）
+  hostLiverId: sonny-brisko
+  participantIds:
+    - sonny-brisko
+    - nina-kosaka
+  publishedAt: 2023-03-03T14:56:17.000Z
+  status: archive
+  streamType: collab
+  gameTag: Overwatch
+  isMembersOnly: false
+  addedVia: master
+- id: cur-azHm9iSfjV8
+  youtubeVideoId: azHm9iSfjV8
+  title: ETHYRIA 4EVER ​♥ A very special Mornings w/ Fox Mom - ETHYRIA​ EDITION //
+  description: Ethyria（狐坂ニナ / 遠藤霊夢 / ミリー・パフェ / エナー・アールウェット）コラボ配信
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - reimu-endou
+    - millie-parfait
+    - enna-alouette
+  publishedAt: 2023-07-06T20:08:24.000Z
+  status: archive
+  streamType: collab
+  isMembersOnly: false
+  addedVia: master
+- id: cur-dPr9kyhKyA0
+  youtubeVideoId: dPr9kyhKyA0
+  title: 【 スプラトゥーン3 】大会本番！決勝目指してすめらぎぐんかんWIN！ #にじイカ祭り2026【 皇れお  / にじさんじ 】
+  description: にじイカ祭り2026 チーム「すめらぎぐんかん」（皇れお / ルイス・キャミー / 四季凪アキラ / ミラン・ケストレル）本番視点
+  hostLiverId: reo-sumeragi
+  participantIds:
+    - reo-sumeragi
+    - luis-cammy
+    - akira-shikinagi
+    - milan-kestrel
+  publishedAt: 2026-11-07T12:44:12.000Z
+  status: archive
+  streamType: event
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-fIb9RK4GpvU
+  youtubeVideoId: fIb9RK4GpvU
+  title: 【Apex Legends】エ　ー　ペ　ッ　ク　ス　レ　ジ　ェ　ン　ズ　ゴ　ジ　ラ　コ　ラ　ボ【にじさんじ/加賀美ハヤト視点/皇れお】
+  description: 加賀美ハヤト・皇れおによる Apex Legends ゴジラコラボ配信（加賀美ハヤト視点）
+  hostLiverId: hayato-kagami
+  participantIds:
+    - hayato-kagami
+    - reo-sumeragi
+  publishedAt: 2026-11-20T16:24:13.000Z
+  status: archive
+  streamType: collab
+  gameTag: APEX Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-e_jKFQlHmSY
+  youtubeVideoId: e_jKFQlHmSY
+  title: 【Pratfall】れおの煌めきを頼りに進みます【北見遊征/皇れお/にじさんじ】
+  description: 北見遊征・皇れおによる「Pratfall」協力プレイコラボ配信
+  hostLiverId: yusei-kitami
+  participantIds:
+    - yusei-kitami
+    - reo-sumeragi
+  publishedAt: 2026-04-24T14:47:26.000Z
+  status: archive
+  streamType: collab
+  isMembersOnly: false
+  addedVia: master
+- id: cur-9rlUWZM7vUs
+  youtubeVideoId: 9rlUWZM7vUs
+  title: 【🔴LIVE】 Global Among US! 【라이브】
+  description: シン・ユヤ視点 Global Among Us コラボ（ソ・ナギ / ハナ・マキア / 西園チグサ / ミン・スゥーハ / 三枝明那 / 叶 ほか参加）
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - so-nagi
+    - hana-macchia
+    - chigusa-nishizono
+    - suha-min
+    - akina-saegusa
+    - kanae
+  publishedAt: 2021-01-31T16:14:32.000Z
+  status: archive
+  streamType: collab
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-RFFEnn_LVfQ
+  youtubeVideoId: RFFEnn_LVfQ
+  title: 【 #にじフェス2025 】右左どっち？【瀬戸美夜子/愛園愛美/東堂コハク/先斗寧】
+  description: にじさんじ公式ショート動画（出演：瀬戸美夜子 / 愛園愛美 / 東堂コハク / 先斗寧）
+  hostLiverId: miyako-seto
+  participantIds:
+    - miyako-seto
+    - manami-aizono
+    - kohaku-todo
+    - ponto-nei
+  publishedAt: 2025-02-23T04:45:01.000Z
+  status: archive
+  streamType: event
+  isMembersOnly: false
+  addedVia: master
