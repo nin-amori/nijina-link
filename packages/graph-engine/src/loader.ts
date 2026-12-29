@@ -58,7 +58,11 @@ export function loadMasterDataset(dataDir: string): MasterDataset {
       const gameTag = inferGameTag(
         stream.title,
         stream.addedVia === "auto_sync" ? undefined : stream.gameTag,
-        stream.streamType
+        stream.streamType,
+        {
+          publishedAt: stream.publishedAt,
+          hostLiverId: stream.hostLiverId,
+        }
       );
       const mediaFormat = resolveMergedMediaFormat({
         primary: stream.mediaFormat,

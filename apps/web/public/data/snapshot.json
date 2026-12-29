@@ -1,6 +1,6 @@
 {
   "version": "v0.1.0-20261230",
-  "generatedAt": "2026-12-29T18:49:00.166Z",
+  "generatedAt": "2026-12-29T18:54:05.204Z",
   "referenceDate": "2026-12-30",
   "stats": {
     "totalLivers": 240,
@@ -40089,6 +40089,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "stream",
+      "gameTag": "VALORANT",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
