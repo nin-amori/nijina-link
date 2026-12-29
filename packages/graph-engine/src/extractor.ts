@@ -135,6 +135,7 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/椎名\s*(?:林檎|もた)/g, " ")
     .replace(/KANA-BOON/gi, " ")
     .replace(/Shu\s+Kanematsu/gi, " ")
+    .replace(/叢雲\s*るい/g, " ")
     .replace(/Ayumu\s*Imazu/gi, " ")
     .replace(/@ayumuimazu0512/gi, " ")
     .replace(/Toru\s*Hidaka/gi, " ")
@@ -161,6 +162,12 @@ function stripCollabDescriptionBoilerplate(description: string): string {
   return description
     .replace(/✦✧✦\s*【KRISIS】[\s\S]{0,400}?(?=✦✧✦|$)/gi, " ")
     .replace(/【KRISIS】\s*★\s*[^【\n]{1,180}/gi, " ")
+    .replace(/【Denauth】\s*✿[\s\S]{0,600}?(?=【|$)/gi, " ")
+    .replace(/【TTT】\s*・[\s\S]{0,600}?(?=【|━|$)/gi, " ")
+    .replace(
+      /NOTE:\s*THE OTHER CHARACTER IN THIS VIDEO IS\s*\*{0,2}NOT\*{0,2}\s*VANTACROW[^\n]{0,220}/gi,
+      " "
+    )
     .replace(/■\s*Heroes of the West[^【\n]*【キャスト】[\s\S]{0,200}?(?=[⋄◇■【]|$)/gi, " ")
     .replace(
       /(?:🦇|🎵)?\s*(?:릴레이 공개[^\n]*?)?(?:\s+\d{1,2}:\d{2}(?:\s+[^\s]{1,24}){1,3}\s+https?:\/\/\S+){3,10}/gi,
@@ -176,8 +183,9 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       /▼公演概要\s*タイトル：フレン・E・ルスタリオ\s*1st LIVE[^特\n]{1,220}ゲスト：[^特\n]{1,120}(?=特設サイト|チケット情報)/g,
       " "
     )
-    .replace(/(?:前の枠|後の枠|次の枠|前の配信|後の配信|次の配信)\s*(?:→|⇒|[:：])[^\n]{1,120}?https?:\/\/\S+/g, " ")
-    .replace(/(?:前の枠|後の枠|次の枠)\s*(?:→|⇒)[^\n]{1,80}(?:\n\s*https?:\/\/\S+)?/g, " ")
+    .replace(/(?:前の枠|後の枠|次の枠|前の配信|後の配信|次の配信)\s*(?:→|⇒|⇨|[:：])[^\n]{1,120}?https?:\/\/\S+/g, " ")
+    .replace(/(?:前の枠|後の枠|次の枠)\s*(?:→|⇒|⇨)[^\n]{1,80}(?:\n\s*https?:\/\/\S+)?/g, " ")
+    .replace(/(?:^|\s)[前後次]\s*[（(][^）)\n]{1,80}[）)]\s*(?:→|⇒|⇨|[:：])\s*https?:\/\/\S+/g, " ")
     .replace(/(?:↓\s*切り抜き師\s*↓|◆\s*切り抜き師|切り抜き師\s*[：:])[^\n]{0,48}?(?:様|さま)✨?(?=\s|$|https?:\/\/)/g, " ")
     .replace(
       /(?:告知用画像・配信用サムネイル作成|サムネイルイラスト|サムネイラスト|サムネイル|サムネ)[：:]\s*[^\n@]{0,24}@[A-Za-z0-9_.-]+/g,

@@ -514,6 +514,52 @@ describe("collaborator extraction golden set", () => {
     expect(relayColonSolo.participantIds).toEqual(["seffyna"]);
   });
 
+  it("guards Shizuka Rin RP character Murakumo Rui, Denauth/TTT wave footers, NOT VANTACROW disclaimer, and paren radio relay arrows", () => {
+    const rpMurakumoRui = extractCollaborators(
+      {
+        title: "2026 11 21 21 03 26 🔔",
+        description:
+          "叢雲るい Day107 好きなゲームを好きな時にやる ※基本RPですが、一人のときはスタゲ（観測者、視聴者）といっぱい話します",
+        hostLiverId: "rin-shizuka",
+      },
+      dataset.livers
+    );
+    expect(rpMurakumoRui.participantIds).toEqual(["rin-shizuka"]);
+
+    const denauthFooterSolo = extractCollaborators(
+      {
+        title: "【Night Plane】Air Stewardess Maid!【NIJISANJI EN | Klara Charmwood】",
+        description:
+          "─────────·༻𖥸༺·───────── 【Denauth】 ✿ Twisty Amanozako ✧ トゥイスティー アマノザコ ✿ Twitter: https://twitter.com/TwistyAmanozako Youtube: https://www.youtube.com/@TwistyAmanozako ✿ Ryoma Barrenwort ✧ 凉舞 バレンウォート",
+        hostLiverId: "klara-charmwood",
+      },
+      dataset.livers
+    );
+    expect(denauthFooterSolo.participantIds).toEqual(["klara-charmwood"]);
+
+    const tttFooterAndDisclaimerSolo = extractCollaborators(
+      {
+        title: "【Lore Video】A Cleric's Tale【NIJISANJI EN | Claude Clawmark】",
+        description:
+          "NOTE: THE OTHER CHARACTER IN THIS VIDEO IS **NOT** VANTACROW I am aware there are jokes regarding this.\n━━━━━━━━━━━━━━━ 【TTT】 ・Claude Clawmark https://twitter.com/ClaudeClawmark @ClaudeClawmark ・Kunai Nakasato https://twitter.com/KunaiNakasato @KunaiNakasato ・Victoria Brightshield https://twitter.com/VBrigh",
+        hostLiverId: "claude-clawmark",
+      },
+      dataset.livers
+    );
+    expect(tttFooterAndDisclaimerSolo.participantIds).toEqual(["claude-clawmark"]);
+
+    const parenRelayArrowsSolo = extractCollaborators(
+      {
+        title: "【#にじ24ラジオ 特別編】２０２６締めくくりhEN 🐔【にじENラジオ！ENのここきにならhEN？】",
+        description:
+          "前（セフィナさん！）⇨https://www.youtube.com/watch?v=Q8ExpJKu7OQ 次（十河ののはさん！／蝸堂みかるさん！）⇨https://youtube.com/live/wzKHLUND3pE ラジオ全般タグ： #きにならhEN",
+        hostLiverId: "shu-yamino",
+      },
+      dataset.livers
+    );
+    expect(parenRelayArrowsSolo.participantIds).toEqual(["shu-yamino"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

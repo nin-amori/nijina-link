@@ -762,6 +762,18 @@
   - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 80（2026-12-29）— 日次自律ループ: RP名（`叢雲るい`）・EN期生フッター（`Denauth`/`TTT`）・否定注記・括弧付きラジオリレーのコラボ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,302` 件・公開配信 `6,071` 件 / `9,939` エッジ / 越境 `1,961` / `50` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,351` URL）正常・メン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `2,265 / 6,071` 件・配信 `0` 件ライバー `0` 件・孤立ノード `0` 件（最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）最新 Green。一方、本番 `6,071` 件のコラボ抽出を監査した結果、① 静凛のストグラ RP キャラ名 `叢雲るい` による `叢雲カゲツ` 誤検出（`12` 件: `rss-ToMIxu8SHHI` 等）、② クラーラ・チャームウッドのソロ配信末尾 `【Denauth】 ✿ ... Ryoma Barrenwort` による `凉舞 バレンウォート` 誤検出（`2` 件: `rss-aF-hFvxl92A`, `rss-v0EdQcbOTNk`）、③ クロード・クローマーク単独 Lore 動画（`rss-Fu2rhKTXTD4`）の `NOTE: ... IS **NOT** VANTACROW` 注記及び `【TTT】 ・...` 期生フッターによる `3` 名誤検出、④ `#にじ24ラジオ` 特別編（`rss-yyjdiA8rnaY` 闇ノシュウ）の `前（セフィナさん！）⇨https://... 次（十河ののはさん！／蝸堂みかるさん！）⇨https://...` による `3` 名誤検出を発見
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `叢雲\s*るい` の除外を追加（`叢雲カゲツ` 本人・通常コラボは維持）
+  - `stripCollabDescriptionBoilerplate` に `【Denauth】\s*✿...`・`【TTT】\s*・...` 期生リンクフッター、`NOTE: THE OTHER CHARACTER IN THIS VIDEO IS **NOT** VANTACROW` 注記、および `前（...）⇨https://...` / `次（...）⇨https://...`（`⇨` 矢印対応含む）の安全除去を追加
+  - 本番 `6,071` 件の `rss-*` 配信に対する実モジュール照合で **`16` 配信・`20` リンクの誤検出除去（単独化 `16` 件、真陽性除去/意図しない追加 `0` 件）** を確認し、ゴールデンセット 1 ケース（計 `18` ケース）と単体回帰テスト 4 アサーションを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 122/122 PASS**）、`pnpm run build` PASS（ローカル `4,824` 配信 / `10,228` エッジ / `53` インサイト / Worker SSR `1,509.25 kB`・クライアントエントリ `440.87 kB`・gzip `125.72 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信 `18` 件、LoL/VALORANT 開催日程・チーム別の安全判定）のゲームタグ補完検討
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

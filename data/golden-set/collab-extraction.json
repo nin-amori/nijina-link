@@ -158,5 +158,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["hibari-watarai", "minato-fuwa", "ibrahim", "lauren-iroas"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-rp-name-wave-footers-disclaimer-and-paren-relay",
+    "title": "【#にじ24ラジオ 特別編】２０２６締めくくりhEN",
+    "description": "前（セフィナさん！）⇨https://www.youtube.com/watch?v=Q8ExpJKu7OQ 次（十河ののはさん！／蝸堂みかるさん！）⇨https://youtube.com/live/wzKHLUND3pE\n※基本RPですが、叢雲るい Day107\nNOTE: THE OTHER CHARACTER IN THIS VIDEO IS **NOT** VANTACROW\n【Denauth】 ✿ Twisty Amanozako ✧ トゥイスティー アマノザコ ✿ Ryoma Barrenwort ✧ 凉舞 バレンウォート\n【TTT】 ・Claude Clawmark @ClaudeClawmark ・Kunai Nakasato @KunaiNakasato ・Victoria Brightshield",
+    "hostLiverId": "shu-yamino",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["shu-yamino"],
+    "expectedExcluded": false
   }
 ]
