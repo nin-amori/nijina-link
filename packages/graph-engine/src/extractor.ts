@@ -157,6 +157,11 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/Hana\s+no\s+Uta/gi, " ")
     .replace(/ハルカ\s+Haruka/gi, " ")
     .replace(/lulu\.\s*\/\s*Mrs\.?\s*GREEN\s*APPLE/gi, " ")
+    .replace(/Naraka\s*:?\s*Bladepoint/gi, " ")
+    .replace(/\bNina\s+Bobo\b/gi, " ")
+    .replace(/恋愛フィロソフィア/g, " ")
+    .replace(/ヒスイ(?:へ飛ぶ|地方)/g, " ")
+    .replace(/Molotov\s+Mocktail\s*-\s*Zeal\s*Ginjoka/gi, "Molotov Mocktail ")
     .replace(/やってみナイト！?\s*\/\s*フレン・E・ルスタリオ/g, "やってみナイト！ ")
     .replace(/フレン(?:さん|先輩|ちゃん)?の[『「]\s*#?やってみナイト！?\s*[』」]/g, " ")
     .replace(/アイスブレイクブレイカー\s*\/\s*#?甲斐田\s*晴(?:\s*氏)?/g, "アイスブレイクブレイカー ")
@@ -274,6 +279,9 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     .replace(/📹?\s*製作者様\s*mugi様/gi, " ")
     .replace(/\bSou\s+@niconicoSou/gi, " ")
     .replace(/MORE\s+DOPPIO\s+SONGS[\s\S]{0,600}?(?=━━|☆━|⭒|【|$)/gi, " ")
+    .replace(/👔\s*By\s+The\s+Beat\s*✧[-—\s☾✧]+[\s\S]{0,480}?(?=\n(?:ft\.|▽|※|【)|$)/gi, " ")
+    .replace(/\boriginal\s+@ZealGinjoka\b/gi, " ")
+    .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\s+vs\s*キョウ(?=\s|$|\d)/gi, " ")
     .replace(/MV:\s*Aki(?=\s+https?:\/\/x\.com\/autumnwhitecat)/gi, " ")
     .replace(/(?:【\s*illustration\s*】|Illust(?:ration)?[：:\s]+)霜月四葉/gi, " ")
     .replace(/「アリア」\s*(?:➝|→)\s*「マリア」です！?/g, " ")
@@ -442,6 +450,11 @@ function matchesCandidateName(
     return re.test(normalizedNoUrl);
   }
 
+  if (KATAKANA_ONLY_RE.test(c) && c.length >= 4) {
+    const re = new RegExp(`(?<!${KATAKANA_LETTER_CLASS})${escapeRegExp(c)}`);
+    return re.test(normalizedNoUrl);
+  }
+
   if (HIRAGANA_PURE_RE.test(c) && c.length <= 4) {
     const re = new RegExp(
       `(?<!${ALL_JA_CHAR_CLASS})${escapeRegExp(c)}(?:(?!${ALL_JA_CHAR_CLASS})|(?=${JAPANESE_HONORIFICS}))`
@@ -478,6 +491,19 @@ export function extractCollaborators(
   let cleanedForCollab = /@sudama_chitose\b/i.test(cleanedForCollabRaw)
     ? cleanedForCollabRaw.replace(/\bChitose\b/gi, " ")
     : cleanedForCollabRaw;
+  if (/焔魔\s*るり|enma\s*ruri/i.test(cleanedForCollabRaw) && !/栞葉/.test(cleanedForCollabRaw)) {
+    cleanedForCollab = cleanedForCollab.replace(/(?:\bRuri(?:-?chan)?\b|ルリ(?:ちゃん)?)/gi, " ");
+  }
+  if (
+    /とっておきの一撃を！?/.test(cleanedForCollab) &&
+    stream.hostLiverId !== "nes-sakaki" &&
+    !/榊\s*ネス\s*(?:先輩|せんぱい|さん|くん)?と(?:踊|歌|コラボ)/.test(cleanedForCollab)
+  ) {
+    cleanedForCollab = cleanedForCollab.replace(
+      /(?:榊\s*ネス|ネス)\s*(?:先輩|せんぱい|さん|くん|君|P)?(?:の[!！]*|がボカロPの曲)?|@SakakiNess\b/gi,
+      " "
+    );
+  }
   if (
     /(?:#?Cheeky\s*Wink|#?初恋リプライ)/i.test(cleanedForCollab) &&
     !/星川\s*(?:先輩|さん|ちゃん)?と踊/i.test(cleanedForCollab)

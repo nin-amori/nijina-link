@@ -940,6 +940,86 @@ describe("collaborator extraction golden set", () => {
     ]);
   });
 
+  it("ignores Naraka: Bladepoint, Nina Bobo, Hisui region, vsキョウ, 恋愛フィロソフィア, Enma Ruri, Sakaki Ness song refs, Zeal original, and By The Beat footer", () => {
+    const narakaGame = extractCollaborators(
+      {
+        title: "Finally convinced Bluebell to play (it took $25) | Naraka: Bladepoint",
+        description: "",
+        hostLiverId: "ryoma-barrenwort",
+      },
+      dataset.livers
+    );
+    expect(narakaGame.participantIds).toEqual(["ryoma-barrenwort"]);
+
+    const ninaBoboAndHisui = extractCollaborators(
+      {
+        title: "【 Content 】Nina Bobo di-Inggris-in be like【 NIJISANJI | Derem Kado 】",
+        description: "【＃１】女神、ヒスイへ飛ぶ【Pokémon LEGENDS アルセウス】",
+        hostLiverId: "derem-kado",
+      },
+      dataset.livers
+    );
+    expect(ninaBoboAndHisui.participantIds).toEqual(["derem-kado"]);
+
+    const vsKogaAndPhilosophia = extractCollaborators(
+      {
+        title: "恋愛フィロソフィア / 黒うさP (coverd by 家長むぎ)",
+        description: "52:35 vsキョウ 54:23 vsカツラ",
+        hostLiverId: "mugi-ienaga",
+      },
+      dataset.livers
+    );
+    expect(vsKogaAndPhilosophia.participantIds).toEqual(["mugi-ienaga"]);
+
+    const enmaRuriCollab = extractCollaborators(
+      {
+        title: "「ころしちゃった !!」 #焔魔るり#EnnaAlouette #踊ってみた",
+        description: "ルリちゃんと初めて踊りました！！ I danced with Ruri-chan !!",
+        hostLiverId: "enna-alouette",
+      },
+      dataset.livers
+    );
+    expect(enmaRuriCollab.participantIds).toEqual(["enna-alouette"]);
+
+    const totteokiSoloDances = extractCollaborators(
+      {
+        title: "くらえ！榊ネスPの『とっておきの一撃を！』踊ってみた🎮⚡️💖 #shorts",
+        description: "ネスせんぱいの！とっておきの一撃を！ 本家様 @SakakiNess https://youtu.be/wQNs1l0U7rI",
+        hostLiverId: "tomoe-shirayuki",
+      },
+      dataset.livers
+    );
+    expect(totteokiSoloDances.participantIds).toEqual(["tomoe-shirayuki"]);
+
+    const byTheBeatSoloCoverAndZealOriginal = extractCollaborators(
+      {
+        title: "Loveit? – bizxZERA / Seible (Cover) / Molotov Mocktail - Zeal Ginjoka",
+        description:
+          "original @ZealGinjoka\n" +
+          "👔 By The Beat ✧---- ☾----✧\n" +
+          "🍸 Zeal Ginjoka (ジール・ギンジョウカ) https://youtube.com/@ZealGinjoka\n" +
+          "💿 Freodore (フリオドール) https://youtube.com/@Freodore_nijisanji\n" +
+          "🎫 Kaelix Debonair (ケイリクス・デボネア) https://youtube.com/@KaelixDebonair",
+        hostLiverId: "seible",
+      },
+      dataset.livers
+    );
+    expect(byTheBeatSoloCoverAndZealOriginal.participantIds).toEqual(["seible"]);
+
+    const sophiaRealCollabPreserved = extractCollaborators(
+      {
+        title: "【#推し色QTTA】推し色食べよ？【獅子堂あかり＆ソフィア・ヴァレンタイン/にじさんじ】",
+        description: "",
+        hostLiverId: "akari-shishido",
+      },
+      dataset.livers
+    );
+    expect(sophiaRealCollabPreserved.participantIds.sort()).toEqual([
+      "akari-shishido",
+      "sophia-valentine",
+    ]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

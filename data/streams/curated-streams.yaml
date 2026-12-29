@@ -1139,3 +1139,59 @@
   mediaFormat: video
   isMembersOnly: false
   addedVia: master
+- id: cur-Ev2a3nuUlIY
+  youtubeVideoId: Ev2a3nuUlIY
+  title: "【卒業配信】今日で卒業します！みんなありがとう！！"
+  description: "奈羅花の卒業配信アーカイブ（奈羅花チャンネル公開）"
+  hostLiverId: naraka
+  participantIds:
+    - naraka
+  publishedAt: 2025-11-06T14:58:20.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-rgzaLCCKZOo
+  youtubeVideoId: rgzaLCCKZOo
+  title: "【 #すこにゃらましゅまろ雑談 】可愛いすこやと一緒にマシュマロを読みます！"
+  description: "奈羅花＆健屋花那のマシュマロ雑談コラボ（奈羅花チャンネル公開）"
+  hostLiverId: naraka
+  participantIds:
+    - naraka
+    - kana-sukoya
+  publishedAt: 2025-11-05T09:53:28.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-u8XdtQ5nYxc
+  youtubeVideoId: u8XdtQ5nYxc
+  title: "【 ストリートファイター6 】伊波と50先するわよ！"
+  description: "奈羅花＆伊波ライのストリートファイター6・50先コラボ（奈羅花チャンネル公開）"
+  hostLiverId: naraka
+  participantIds:
+    - naraka
+    - rai-inami
+  publishedAt: 2025-11-01T14:13:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Street Fighter 6
+  isMembersOnly: false
+  addedVia: master
+- id: cur-fNZeXUPX1f8
+  youtubeVideoId: fNZeXUPX1f8
+  title: "Taking Random Quizzes w/ Enna 【NIJISANJI EN | Kyo Kaneko】"
+  description: "Kyo Kaneko and Enna Alouette quiz collab (Kyo Kaneko channel)"
+  hostLiverId: kyo-kaneko
+  participantIds:
+    - kyo-kaneko
+    - enna-alouette
+  publishedAt: 2024-02-09T04:36:12.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master

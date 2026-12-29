@@ -862,6 +862,19 @@
   - 新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 88（2026-12-30）— 日次自律ループ: ゲーム名・ポケモン地名/ジム戦・4文字カタカナ曲名・外部VTuber・『とっておきの一撃を！』・By The Beat フッターの誤検出ガード強化＆奈羅花/金子鏡キュレーション補完
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,389` 件・公開配信 `6,074` 件 / `9,838` エッジ / 越境 `1,934` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `2,287 / 6,074` ゲームタグ付与）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）正常・メン限タイトル/フラグ混入 `0` 件・配信 `0` 件ライバー `0` 名（最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green。一方、本番 `6,074` 件のコラボ抽出を監査した結果、① ゲーム名・楽曲名・地名（`Naraka: Bladepoint` による `奈羅花`、`Nina Bobo` による `狐坂ニナ`、ポケモンアルセウス `ヒスイへ飛ぶ` による `北小路ヒスイ`、ポケモンFR `52:35 vsキョウ` による `金子鏡`）、② 4文字カタカナ名 `ソフィア` の語中部分一致（`恋愛フィロソフィア` による `ソフィア・ヴァレンタイン`）、③ 外部 VTuber `#焔魔るり`（`ルリちゃん`/`Ruri-chan`）による `栞葉るり` 誤検出（`rss-J12JIhwWuTU`）、④ 榊ネス原曲『とっておきの一撃を！』ソロ踊ってみた Shorts `7` 件（`雲母たまこ`・`星川サラ`・`東堂コハク`・`白雪巴`・`山神カルタ`・`天宮こころ`・`倉持めると`）による `榊ネス` 誤検出、⑤ Freodore ソロラップアレンジ（`Molotov Mocktail - Zeal Ginjoka` / `original @ZealGinjoka`）および Seible ソロ歌ってみた（`rss-Lf8oVq82WiE`）末尾の `By The Beat` 同期リンクフッターによる `3` 名誤検出（計 `15` 配信・`17` リンク）を発見。また、`Naraka: Bladepoint` 除去に伴い卒業ライバー `naraka` が 6,000 件枠外で本番スナップショット 0 配信化する点を事前検知
+- **抽出精度・データ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/streams/curated-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `Naraka: Bladepoint`、`Nina Bobo`、`恋愛フィロソフィア`、`ヒスイへ飛ぶ`/`ヒスイ地方`、`Molotov Mocktail - Zeal Ginjoka` を追加し、`stripCollabDescriptionBoilerplate` に `By The Beat` 同期フッター、`original @ZealGinjoka`、タイムスタンプ `vsキョウ` を追加
+  - `matchesCandidateName` で 4 文字以上の純カタカナ名に対し先頭カタカナ文字境界 `(?<![\u30A1-\u30F6])` を適用し（`ソフィア・ヴァレンタイン` 等の `・` 区切りは維持）、`extractCollaborators` に `焔魔るり` 併記時 `Ruri`/`ルリ` ガードおよび『とっておきの一撃を！』ソロ踊ってみた時の `榊ネス` ガードを追加
+  - YouTube 公式 RSS / oEmbed（HTTP 200・非メン限・チャンネル一致）検証済みの卒業ライバー公開配信 `cur-Ev2a3nuUlIY`（卒業配信）・`cur-rgzaLCCKZOo`（すこにゃら雑談）・`cur-u8XdtQ5nYxc`（スト6 伊波50先）を `naraka` 向けに、`cur-fNZeXUPX1f8`（`Taking Random Quizzes w/ Enna`）を `kyo-kaneko` 向けに `data/streams/curated-streams.yaml` へ追加（`vsキョウ` 誤リンク除去後も `kyo-kaneko` 実次数 `6` 維持・ゼロ配信ライバー `0` 名）
+  - 本番 `6,074` 件に対する変更後実モジュール照合で **`15` 配信・`17` リンクの誤検出除去（単独化 `15` 件、追加 `0` 件、ゼロ配信ライバー `0` 名）** を確認し、ゴールデンセット 1 ケース（計 `25` ケース）と単体回帰テスト 1 件（7 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 137/137 PASS**）、`pnpm run build` PASS（ローカル `4,831` 配信 / `10,231` エッジ / `53` インサイト / `sitemap.xml` `15,403` URL / Worker SSR `1,511.02 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
+  - 新着配信・カバー動画に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

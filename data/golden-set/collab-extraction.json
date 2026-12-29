@@ -221,5 +221,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["dola", "rena-yorumi"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-games-pokemon-lullaby-katakana-and-by-the-beat-footer",
+    "title": "Naraka: Bladepoint / Nina Bobo / 恋愛フィロソフィア / Molotov Mocktail - Zeal Ginjoka",
+    "description": "52:35 vsキョウ 54:23 vsカツラ\n【＃１】女神、ヒスイへ飛ぶ【Pokémon LEGENDS アルセウス】\n「ころしちゃった !!」 #焔魔るり#EnnaAlouette #踊ってみた ルリちゃんと初めて踊りました！！\n🐣 ネスせんぱいの！とっておきの一撃を！ #踊ってみた 本家様 @SakakiNess\noriginal @ZealGinjoka\n👔 By The Beat ✧---- ☾----✧\n🍸 Zeal Ginjoka (ジール・ギンジョウカ) https://youtube.com/@ZealGinjoka\n💿 Freodore (フリオドール) https://youtube.com/@Freodore_nijisanji\n🎫 Kaelix Debonair (ケイリクス・デボネア) https://youtube.com/@KaelixDebonair\nft. @EnnaAlouette",
+    "hostLiverId": "seible",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["seible", "enna-alouette"],
+    "expectedExcluded": false
   }
 ]
