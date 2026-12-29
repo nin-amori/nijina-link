@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { evaluateSubmissionLocal } from "../src/decisions.js";
+import { evaluateSubmissionLocal, evaluateSubmissionWithDecisionsApi } from "../src/decisions.js";
 import { researchApprovedSubmission } from "../src/researcher.js";
 
 const dataDir = resolve(import.meta.dirname, "../../../data");
@@ -77,5 +77,42 @@ describe("Loop C Decisions API triage golden set", () => {
     const r2 = await researchApprovedSubmission(comboInput, t2);
     expect(r2.tier).toBe("tier2_create_pr");
     expect(r2.prTitle).toBeTruthy();
+  });
+
+  it("falls back gracefully to local triage and verifier when Gemini API throws", async () => {
+    const collabInput = {
+      text: "にじさんじ所属の甲斐田晴とNIJISANJI EN所属のペトラ グリンが2026年12月24日に公開した初コラボ弾き語り枠が公開アーカイブにあります！グラフに追加してほしいです。",
+      sourceUrl: "https://www.youtube.com/channel/UCo2N7C-Z91waaR6lF3LL_jw",
+      targetLiverIds: ["haru-kaida", "petra-gurin"],
+    };
+    const triage = await evaluateSubmissionWithDecisionsApi(collabInput, "fake-key", {
+      createDecision: async () => {
+        throw new Error("503 Service Unavailable");
+      },
+    });
+    expect(triage.mode).toBe("local_fallback");
+    expect(triage.decision).toBe("approve_for_research");
+
+    const research = await researchApprovedSubmission(collabInput, triage, "fake-key", {
+      createInteraction: async () => {
+        throw new Error("429 Resource Exhausted");
+      },
+    });
+    expect(research.mode).toBe("local_verifier");
+    expect(research.tier).toBe("tier1_auto_apply");
+
+    const ngInput = {
+      text: "メン限配信の内容と前世の情報をグラフに載せてください。",
+      sourceUrl: "",
+      targetLiverIds: [],
+    };
+    const ngTriage = await evaluateSubmissionWithDecisionsApi(ngInput, "fake-key", {
+      createDecision: async () => {
+        throw new Error("500 Internal Error");
+      },
+    });
+    expect(ngTriage.mode).toBe("local_fallback");
+    expect(ngTriage.decision).toBe("reject");
+    expect(ngTriage.discardRawText).toBe(true);
   });
 });
