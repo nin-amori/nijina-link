@@ -674,6 +674,18 @@
   - `degree = 4` 帯ライバー（`roa-yuzuki`, `zeal-ginjoka`, `kaelix-debonair`, `axia-krone` 等）の実在コラボ拡充および `inferGameTag` 未分類新着配信の点検
   - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
 
+### Loop 73（2026-12-29）— 日次自律ループ: 3フィード取り込み後のコラボ誤検出ガード強化＆既存 `auto_sync` 再抽出統合
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,212` 件・公開配信 `4,790` 件 / `10,117` エッジ / `53` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `stream 1,753`・`video 1,516`・`short 1,485`・`master 36`）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `15,248` URL）・`/api/livers/kanae/media`（`200`）・`smoke:ui`（**22/22 PASS**）を確認。メン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `1,564 / 4,790` 件・孤立ノード `0` 件（`degree <= 4`: `roa-yuzuki` 3, `mysta-rias`/`mayuzumi-kai`/`axia-krone` 4）。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 10 run（`fbc10bd` の UI/IA 刷新＆3フィード YouTube 取り込み含む）すべて Green。一方、3フィード拡充後の `rss-streams.yaml`（`4,754` 件）および `extractor.ts` を監査した結果、① `sync-from-d1.ts` / `sync-youtube-rss.ts` が既存 `auto_sync` レコード読み込み時に `extractCollaborators` を再評価しておらず `94` 件・`379` 名分の過去誤検出リンク（`#にじきみ` ソロ Shorts `16` 人誤リンクや北小路ヒスイ `同期` 欄等）が残存していた点、② 新規動画・Shorts の概要欄において `Toru Hidaka`（`小清水透` 誤検出）、敬称なし `有栖 永真`（`物述有栖` 誤検出）、`編集：mugi.様`（`家長むぎ` 誤検出）、600文字切り詰めで末尾 `/` を欠く `同期` URL 欄（`周央サンゴ` 誤検出）、`✦✧✦ 【KRISIS】` ユニット紹介フッター、`■Heroes of the West ... 【キャスト】` グッズ宣伝、`릴레이 공개` カバーリレー予定表、および `#にじきみ 振り返り雑談` の公式案内キャスト欄による誤検出が発生していた点を特定
+- **抽出精度・同期パイプライン改善（`packages/graph-engine/src/extractor.ts`, `scripts/sync-from-d1.ts`, `scripts/sync-youtube-rss.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `Toru\s*Hidaka`・`有栖\s*永真` を追加し、`stripCollabDescriptionBoilerplate` に `編集` 等スタッフ `様` 拡張・末尾 `/` なし `同期` URL 許容・`✦✧✦ 【KRISIS】` フッター・`■Heroes of the West ... 【キャスト】`・`릴레이 공개` カバーリレー表・`#にじきみ 振り返り雑談` 及び公式同時視聴告知欄のガードを追加（実コラボ `rss-56iCdHFc4gc` の `8/8` 維持を確認）
+  - `sync-from-d1.ts` と `sync-youtube-rss.ts` の既存 `rss-streams.yaml` 読み込みループで `addedVia === "auto_sync"` に対し `extractCollaborators` を再評価し、`streamType` も最新参加者数で再算出するよう統一
+  - ローカル全 `4,754` 件の `auto_sync` 配信照合で `119` 配信・`420` 名分の誤検出リンク除去（単独化 `92` 件）を確認し、ゴールデンセット 1 ケース（計 `15` ケース）と単体テスト（`extractor.test.ts` 8 ケース）を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 113/113 PASS**、`pnpm run build` PASS（Worker SSR `1,505.43 kB`・クライアントエントリ `440.39 kB`・gzip `125.56 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 3フィード拡充後の新着未分類動画・Shorts タイトルに対する `inferGameTag` / `inferStreamType` 点検（現在 `1,564 / 4,790` 件付与）
+  - 疎結合ノード（`roa-yuzuki` `degree = 3`, `mysta-rias`/`mayuzumi-kai`/`axia-krone` `degree = 4`）の実在コラボ補完検討
+  - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

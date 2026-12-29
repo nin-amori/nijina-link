@@ -131,5 +131,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["sister-claire", "chima-machita"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-video-credits-unit-footer-and-relay-schedule",
+    "title": "HIT IN THE USA covered by 加賀美ハヤト ＆ 雨森小夜",
+    "description": "Lyrics : Toru Hidaka\nmovie :有栖 永真 https://twitter.com/alice_eishin\n編集：mugi.様\n✦✧✦ 【KRISIS】 ✦ Vezalius Bandage @VezaliusBandage ✧ VantacrowBringer @VantacrowBringer ✦ Yu Q. Wilson @YuQ.Wilson ✦✧✦\n■Heroes of the West -First meeting- 【キャスト】 ・小柳ロウ ・星導ショウ ・叢雲カゲツ ・伊波ライ\n🦇릴레이 공개🩹 20:00 Seffyna https://youtu.be/1 21:00 So Nagi https://youtu.be/2 21:15 Min Suha https://youtu.be/3",
+    "hostLiverId": "sayo-amemori",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["sayo-amemori", "hayato-kagami"],
+    "expectedExcluded": false
   }
 ]

@@ -211,13 +211,27 @@ async function main() {
             !existingNonRssVideoIds.has(parsed.data.youtubeVideoId) &&
             !isMembersOnlyStream(parsed.data)
           ) {
+            let participantIds = parsed.data.participantIds;
+            if (parsed.data.addedVia === "auto_sync") {
+              const reExtracted = extractCollaborators(
+                {
+                  title: parsed.data.title,
+                  description: parsed.data.description,
+                  hostLiverId: parsed.data.hostLiverId,
+                  isMembersOnly: parsed.data.isMembersOnly,
+                },
+                dataset.livers
+              );
+              if (reExtracted.excluded) continue;
+              participantIds = reExtracted.participantIds;
+            }
             const gameTag = inferGameTag(
               `${parsed.data.title} ${parsed.data.description}`,
               parsed.data.gameTag
             );
             const streamType = inferStreamType(
               parsed.data.title,
-              parsed.data.participantIds.length,
+              participantIds.length,
               parsed.data.addedVia === "auto_sync" ? undefined : parsed.data.streamType
             );
             const mediaFormat = inferMediaFormat({
@@ -227,6 +241,7 @@ async function main() {
             });
             const stream: Stream = {
               ...parsed.data,
+              participantIds,
               streamType,
               mediaFormat,
               ...(gameTag ? { gameTag } : {}),

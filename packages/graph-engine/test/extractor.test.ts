@@ -341,6 +341,80 @@ describe("collaborator extraction golden set", () => {
     ]);
   });
 
+  it("guards Toru Hidaka, un-honorific Arisu Eishin, editor credits, truncated sync footers, unit footers, voice casts, relay schedules, and Nijikimi promo blocks", () => {
+    const coverCredits = extractCollaborators(
+      {
+        title: "HIT IN THE USA covered by 加賀美ハヤト ＆ 雨森小夜",
+        description:
+          "Lyrics : Toru Hidaka / Vocal : 加賀美ハヤト / Vocal & Movie : 雨森小夜 / movie :有栖 永真 https://twitter.com/alice_eishin / 編集：mugi.様",
+        hostLiverId: "sayo-amemori",
+      },
+      dataset.livers
+    );
+    expect(coverCredits.participantIds.sort()).toEqual(["hayato-kagami", "sayo-amemori"]);
+
+    const truncatedSyncFooter = extractCollaborators(
+      {
+        title: "領 域 展 開【北小路ヒスイ/にじさんじ】",
+        description:
+          "同期 東堂コハク https://www.youtube.com/channel/UCebT4Aq-3XWb5je1S1FvR_A 西園チグサ https://www.youtube.com/channel/UCkngxfPbmGyGl_RIq4FA3MQ 朝日南アカネ https://www.youtube.com/channel/UCe_p3YEuYJb8Np0Ip9dk-FQ 北小路ヒスイ https://www.youtube.com/channel/UCRqBKoKuX30ruKAq05pCeRQ 周央サンゴ https://www.youtube.com",
+        hostLiverId: "hisui-kitakoji",
+      },
+      dataset.livers
+    );
+    expect(truncatedSyncFooter.participantIds).toEqual(["hisui-kitakoji"]);
+
+    const krisisFooterAndCast = extractCollaborators(
+      {
+        title: "GOOD BYE / covered by 小柳ロウ【歌ってみた/にじさんじ】",
+        description:
+          "■Heroes of the West -First meeting- 【キャスト】 ・小柳ロウ ・星導ショウ ・叢雲カゲツ ・伊波ライ ✦✧✦ 【KRISIS】 ✦ Vezalius Bandage @VezaliusBandage ✧ VantacrowBringer @VantacrowBringer ✦ Yu Q. Wilson @YuQ.Wilson ✦✧✦",
+        hostLiverId: "rou-koyanagi",
+      },
+      dataset.livers
+    );
+    expect(krisisFooterAndCast.participantIds).toEqual(["rou-koyanagi"]);
+
+    const relaySchedule = extractCollaborators(
+      {
+        title: "🧛ヴァンパイア(Vampire)｜Suha (cover) 【歌ってみた】",
+        description:
+          "🦇릴레이 공개🩹 20:00 Seffyna 💗🌕 https://youtu.be/aMl1YqVEFwM 20:30 Yang Nari 📌 https://youtu.be/YdcUVp3R7Xs 20:45 Gaon 👔 https://youtu.be/R3l34mHWmas 21:00 So Nagi 🌧️ https://youtu.be/CCPlV0x4liw 21:15 Min Suha 🌊 https://t.co/Ak8OiQx17z",
+        hostLiverId: "suha-min",
+      },
+      dataset.livers
+    );
+    expect(relaySchedule.participantIds).toEqual(["suha-min"]);
+
+    const nijikimiReflection = extractCollaborators(
+      {
+        title: "⋆˳˙୨୧ #にじきみ ୨୧˙˳⋆ 振り返り雑談♡",
+        description:
+          "#にじきみ 振り返り雑談 ✧˙⁎⋆┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ にじさんじ Girls Idol Festival 〜虹をつないで、未来を見つけて〜 ‧₊˚ Iris Stage ˚₊‎ 石神のぞみ @IshigamiNozomi ラトナ・プティ @RatnaPetit 立伝都々 @TachitsuteToto 月ノ美兎 @TsukinoMito ▼アイドルフェス イベント詳細\n▼にじさんじ公式YouTubeチャンネルでの同時視聴配信が決定！ 🌈日時12月27日(日) 21:00〜 【出演者】 早乙女ベリー (@Saotomeberry) 雲母たまこ(@KiraraTamako) 司賀りこ(@ShigaRiko)",
+        hostLiverId: "rena-yorumi",
+      },
+      dataset.livers
+    );
+    expect(nijikimiReflection.participantIds).toEqual(["rena-yorumi"]);
+
+    const nijikimiRealCollab = extractCollaborators(
+      {
+        title: "⋆˳˙୨୧ #にじきみ ୨୧˙˳⋆ Day1 Irisメンバーで「みんなでティア表! 」",
+        description:
+          "🎮 みんなでティア表! === ✧˙⁎⋆ にじさんじ Girls Idol Festival ‧₊˚ Iris Stage ˚₊‎ 石神のぞみ @IshigamiNozomi ラトナ・プティ @RatnaPetit 立伝都々 @TachitsuteToto 月ノ美兎 @TsukinoMito ▼アイドルフェス イベント詳細",
+        hostLiverId: "rena-yorumi",
+      },
+      dataset.livers
+    );
+    expect(nijikimiRealCollab.participantIds.sort()).toEqual([
+      "mito-tsukino",
+      "nozomi-ishigami",
+      "ratna-petit",
+      "rena-yorumi",
+      "toto-tachitsute",
+    ]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

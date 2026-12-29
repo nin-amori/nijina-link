@@ -133,6 +133,8 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/鏡音レン/g, " ")
     .replace(/Ayumu\s*Imazu/gi, " ")
     .replace(/@ayumuimazu0512/gi, " ")
+    .replace(/Toru\s*Hidaka/gi, " ")
+    .replace(/有栖\s*永真/g, " ")
     .replace(/▼\s*同期のチャンネル(?:\s*@[A-Za-z0-9_.-]+)+/g, " ")
     .replace(/@[A-Za-z0-9_.-]+\s*[（(][^）)\n]{0,16}(?:不参加|お休み|欠席)[^）)\n]*[）)]/g, " ")
     .replace(/【[^】\n]*オリジナルグッズ販売[^】\n]*】/g, " ")
@@ -149,7 +151,13 @@ function stripCollabPromoBoilerplate(text: string): string {
  */
 function stripCollabDescriptionBoilerplate(description: string): string {
   return description
+    .replace(/✦✧✦\s*【KRISIS】[\s\S]{0,400}?(?=✦✧✦|$)/gi, " ")
     .replace(/【KRISIS】\s*★\s*[^【\n]{1,180}/gi, " ")
+    .replace(/■\s*Heroes of the West[^【\n]*【キャスト】[\s\S]{0,200}?(?=[⋄◇■【]|$)/gi, " ")
+    .replace(
+      /(?:🦇|🎵)?\s*(?:릴레이 공개[^\n]*?)?(?:\s+\d{1,2}:\d{2}(?:\s+[^\s]{1,24}){1,3}\s+https?:\/\/\S+){3,10}/gi,
+      " "
+    )
     .replace(/(?:レヴィ・エリファ(?:\s*\(@[A-Za-z0-9_.-]+\))?)?のオリジナル新曲\s*『[^』\n]{1,80}』が公開/g, " ")
     .replace(
       /【ギャングスターボイス】\s*にじさんじギャングスター（[^）\n]{1,100}）によるボイスドラマ/g,
@@ -167,7 +175,7 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     )
     .replace(/(?<![A-Za-z0-9_])FA[：:]\s*[A-Za-z0-9_.-]+/gi, " ")
     .replace(
-      /同期(?:\s+[^\s]{1,20}\s+https?:\/\/www\.youtube\.com\/(?:channel\/)?[^\s]*){2,8}/g,
+      /同期(?:\s+[^\s]{1,20}\s+https?:\/\/www\.youtube\.com(?:\/[^\s]*)?){2,8}/g,
       " "
     )
     .replace(
@@ -175,11 +183,19 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       " "
     )
     .replace(
-      /(?:Movie|MIX|Inst|Illust|Illustration|MV|Mix\s*&\s*Mastering|Mastering|Arrangement|動画|イラスト|絵|音源)[,、/\s:：■◼︎◆●・]{0,6}[^\n:：@\/|｜]{1,24}?様(?=\s|$|https?:\/\/)/gi,
+      /(?:Movie|MIX|Mix|Inst|Illust|Illustration|MV|Mix\s*&\s*Mastering|Mastering|Arrangement|Edit|Tuning|Encode|動画|イラスト|絵|音源|編集|編曲|撮影|ロゴ|デザイン)[,、/\s:：■◼︎◆●・]{0,6}[^\n:：@\/|｜]{1,24}?様(?=\s|$|https?:\/\/)/gi,
       " "
     )
     .replace(
-      /「にじさんじ Girls Idol Festival[^」\n]{0,40}」[^\n]{0,120}12月19日\(土\)\s*Iris Stage[\s\S]{0,400}?(?=🌈|:rainbow:|チケット詳細|特設サイト|$)/g,
+      /「?にじさんじ Girls Idol Festival[^」\n]{0,40}」?[\s\S]{0,160}?12月19日\(土\)\s*Iris Stage[\s\S]{0,450}?(?=🌈|:rainbow:|チケット詳細|特設サイト|$)/g,
+      " "
+    )
+    .replace(
+      /#にじきみ\s*振り返り雑談[\s\S]{0,180}?‧₊˚\s*Iris Stage\s*˚₊[\s\S]{0,450}?(?=▼アイドルフェス|特設サイト|$)/g,
+      " "
+    )
+    .replace(
+      /▼にじさんじ公式YouTubeチャンネルでの同時視聴配信が決定！\s*(?:🌈\s*)?日時[^\n]*?【出演者】[\s\S]{0,360}?(?=🌈|▼|$)/g,
       " "
     )
     .replace(
