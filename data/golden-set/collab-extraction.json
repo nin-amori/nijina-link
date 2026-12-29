@@ -176,5 +176,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["zeal-ginjoka", "seible"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-taro-hakase-promo-footers-genmate-bidi-and-relay-next",
+    "title": "【3Dで演奏してみた】情熱大陸 / 葉加瀬太郎【楽団V!VO/にじさんじ】",
+    "description": "music : Taro Hakase\n▼同期のチャンネル 魁星：\u202a@Kaisei_nijisanji 榊ネス：\u202a@SakakiNess\nꕥ 新作歌ってみた 【歌ってみた】天天天国地獄国/cover【東堂コハク/周央サンゴ】 https://youtu.be/WPBCrF9qGt4 ꕤ新作踊ってみた 【#Twilime】ヴィラン 歌って踊ってみた 【にじさんじ/山神カルタ/東堂コハク】 https://youtu.be/RSi_n0osm58\n▼ファタール / GEMN (covered by 矢車りね × 町田ちま)【歌ってみた】 https://youtu.be/FOzJPNGg1qo\n▼マイクラリレーの次の動画は、七瀬 すず菜 / Nanase Suzuna【にじさんじ】さん https://www.youtube.com/watch?v=0n82TWeqaU4\n~原曲歌唱メンバー~ 夜見れな@YorumiRena 天宮 こころ@AmamiyaKokoro 魔使マオ@MatsukaiMao\n~cover歌唱メンバー~ エリー・コニファー@EliConifer 立伝都々@TachitsuteToto",
+    "hostLiverId": "emma-august",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["emma-august", "eli-conifer", "toto-tachitsute"],
+    "expectedExcluded": false
   }
 ]

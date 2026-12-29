@@ -594,6 +594,74 @@ describe("collaborator extraction golden set", () => {
     expect(indonesianHariAndLazuLightFooter.participantIds).toEqual(["layla-alstroemeria"]);
   });
 
+  it("guards Taro Hakase credits, bidi genmate channel footers, recent cover promo footers, original-singer blocks, and Minecraft relay next-video links", () => {
+    const taroHakaseAndVivo = extractCollaborators(
+      {
+        title: "【3Dで演奏してみた】情熱大陸 / 葉加瀬太郎【楽団V!VO/にじさんじ】",
+        description:
+          "music : Taro Hakase / 楽団V!VOメンバー Piano：@SuzukiMasaru Flute：@EliConifer Cello：@EmmaAugust Trombone：@TachitsuteToto Violin：@SeraphDazzlegarden",
+        hostLiverId: "emma-august",
+      },
+      dataset.livers
+    );
+    expect(taroHakaseAndVivo.participantIds.sort()).toEqual([
+      "eli-conifer",
+      "emma-august",
+      "masaru-suzuki",
+      "seraph-dazzlegarden",
+      "toto-tachitsute",
+    ]);
+
+    const vivoFemaleCoverWithOriginalSingers = extractCollaborators(
+      {
+        title:
+          "【「ゲームる？ゲームる！」EDテーマ】女子会えぶりでいっ！(cover)／えま★おうがすと・エリー・コニファー・立伝都々【にじさんじ】",
+        description:
+          "~cover歌唱メンバー~ エリー・コニファー@EliConifer 立伝都々@TachitsuteToto えま★おうがすと@EmmaAugust にじさんじ所属 演奏ユニット 「楽団V!VO(ヴィーヴォ)」 https://x.com/ViVO_info 男性陣：@SuzukiMasaru @SeraphDazzlegarden ~原曲歌唱メンバー~ 夜見れな@YorumiRena 天宮 こころ@AmamiyaKokoro 魔使マオ@MatsukaiMao ~力になって下さったクリエイターの皆さん~",
+        hostLiverId: "emma-august",
+      },
+      dataset.livers
+    );
+    expect(vivoFemaleCoverWithOriginalSingers.participantIds.sort()).toEqual([
+      "eli-conifer",
+      "emma-august",
+      "toto-tachitsute",
+    ]);
+
+    const bidiGenmateFooter = extractCollaborators(
+      {
+        title: "【告知あり】クリスマスイブなのをいいことに豪遊するぜぇ？【北見遊征/にじさんじ】",
+        description:
+          "▼3SKM_Youtube @3SKM_nijisanji ▼同期のチャンネル 魁星：\u202a@Kaisei_nijisanji 榊ネス：\u202a@SakakiNess 【タグ】 #配信来た民",
+        hostLiverId: "yusei-kitami",
+      },
+      dataset.livers
+    );
+    expect(bidiGenmateFooter.participantIds).toEqual(["yusei-kitami"]);
+
+    const recentCoverPromoFooter = extractCollaborators(
+      {
+        title: "【スプラトゥーン3】いつ遊んでも楽しいこのゲーム【にじさんじ/東堂コハク】",
+        description:
+          "ꕥ 新作歌ってみた 【歌ってみた】天天天国地獄国/cover【東堂コハク/周央サンゴ】 https://youtu.be/WPBCrF9qGt4?si=1 ꕤ新作踊ってみた 【#Twilime】ヴィラン 歌って踊ってみた 【にじさんじ/山神カルタ/東堂コハク】 https://youtu.be/RSi_n0osm58?si=2",
+        hostLiverId: "kohaku-todo",
+      },
+      dataset.livers
+    );
+    expect(recentCoverPromoFooter.participantIds).toEqual(["kohaku-todo"]);
+
+    const rinePromoAndMaikuraNext = extractCollaborators(
+      {
+        title: "【マインスイーパー】現実逃避マインスイーパーな【にじさんじ/矢車りね】",
+        description:
+          "▼ファタール / GEMN (covered by 矢車りね × 町田ちま)【歌ってみた】 https://youtu.be/FOzJPNGg1qo\n▼マイクラリレーの次の動画は、七瀬 すず菜 / Nanase Suzuna【にじさんじ】さん https://www.youtube.com/watch?v=0n82TWeqaU4",
+        hostLiverId: "rine-yaguruma",
+      },
+      dataset.livers
+    );
+    expect(rinePromoAndMaikuraNext.participantIds).toEqual(["rine-yaguruma"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

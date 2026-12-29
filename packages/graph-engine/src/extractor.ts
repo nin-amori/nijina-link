@@ -135,6 +135,7 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/椎名\s*(?:林檎|もた)/g, " ")
     .replace(/KANA-BOON/gi, " ")
     .replace(/Shu\s+Kanematsu/gi, " ")
+    .replace(/(?:Taro\s+Hakase|葉加瀬\s*太郎)/gi, " ")
     .replace(/叢雲\s*るい/g, " ")
     .replace(/Alice\s+(?:or\s+Guilty|in\s+冷凍庫)/gi, " ")
     .replace(/Baby\s+Sweet\s+Berry\s+Love/gi, " ")
@@ -152,7 +153,10 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/Lauren\s*Kaori/gi, " ")
     .replace(/Hana\s+no\s+Uta/gi, " ")
     .replace(/ハルカ\s+Haruka/gi, " ")
-    .replace(/▼\s*同期のチャンネル(?:\s*@[A-Za-z0-9_.-]+)+/g, " ")
+    .replace(
+      /▼\s*同期のチャンネル(?:\s*[\u200B-\u200F\u202A-\u202E\u2066-\u2069]*(?:[^\s@：:【\n]{1,20}[：:]\s*[\u200B-\u200F\u202A-\u202E\u2066-\u2069]*)?@[A-Za-z0-9_.-]+)+/g,
+      " "
+    )
     .replace(/@[A-Za-z0-9_.-]+\s*[（(][^）)\n]{0,16}(?:不参加|お休み|欠席)[^）)\n]*[）)]/g, " ")
     .replace(/【[^】\n]*オリジナルグッズ販売[^】\n]*】/g, " ")
     .replace(
@@ -205,6 +209,14 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     .replace(/(?:前の枠|後の枠|次の枠|前の配信|後の配信|次の配信)\s*(?:→|⇒|⇨|[:：])[^\n]{1,120}?https?:\/\/\S+/g, " ")
     .replace(/(?:前の枠|後の枠|次の枠)\s*(?:→|⇒|⇨)[^\n]{1,80}(?:\n\s*https?:\/\/\S+)?/g, " ")
     .replace(/(?:^|\s)[前後次]\s*[（(][^）)\n]{1,80}[）)]\s*(?:→|⇒|⇨|[:：])\s*https?:\/\/\S+/g, " ")
+    .replace(/▼?マイクラリレーの次の動画は、[^\n]{1,80}?https?:\/\/\S+/g, " ")
+    .replace(/(?:新作(?:歌|踊)ってみた)\s*【[^】\n]{1,50}】[^\n]{1,100}?https?:\/\/\S+/g, " ")
+    .replace(/▼[^\n]{1,80}\(covered\s+by\s+[^\n)]{1,80}\)【歌ってみた】\s*https?:\/\/\S+/gi, " ")
+    .replace(/[~～]\s*原曲歌唱メンバー\s*[~～][\s\S]{0,200}?(?=[~～▼◆■]|$)/g, " ")
+    .replace(
+      /にじさんじ所属\s*演奏ユニット\s*「楽団V!VO\(ヴィーヴォ\)」[\s\S]{0,240}?男性陣[：:]\s*(?:@[A-Za-z0-9_.-]+\s*)+/g,
+      " "
+    )
     .replace(/(?:↓\s*切り抜き師\s*↓|◆\s*切り抜き師|切り抜き師\s*[：:])[^\n]{0,48}?(?:様|さま)✨?(?=\s|$|https?:\/\/)/g, " ")
     .replace(
       /(?:告知用画像・配信用サムネイル作成|サムネイルイラスト|サムネイラスト|サムネイル|サムネ)[：:]\s*[^\n@]{0,24}@[A-Za-z0-9_.-]+/g,
