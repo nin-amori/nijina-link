@@ -633,14 +633,14 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   ],
   [/マリカ|マリオカート|mario\s*kart/i, "Mario Kart"],
   [/スト6|スト６|street\s*fighter|ストリートファイター/i, "Street Fighter 6"],
-  [/雀魂|麻雀|mahjong\s*soul/i, "雀魂"],
+  [/雀魂|麻雀|じゃんたま|ジャンタマ|mahjong\s*soul/i, "雀魂"],
   [/パワプロ|栄冠ナイン/i, "パワプロ"],
   [/スプラ|splatoon|イカ祭り|ビックラン|ビッグラン|サーモンラン/i, "Splatoon"],
   [/ポケモン|ポケットモンスター|pok[eé]mon|ぽこ\s*あ(?:\s*ポケモン)?|ポケチャン/i, "ポケモン"],
   [/\bark\b|にじark/i, "ARK"],
   [/モンハン|モンスターハンター|monster\s*hunter|ワイルズ|mhwilds/i, "Monster Hunter"],
   [
-    /league\s+of\s+legends|しゃるる杯|(?:#|【\s*|［\s*)ltk\d*\b|\bltk\s+season\b|(?:#|【\s*|［\s*)lol\b|(?<=[\u3040-\u30FF\u4E00-\u9FFF])lol(?![a-z0-9])|(?<![a-z0-9])lol\s*(?:カスタム|ランク|配信|練習|本番|大会|スクリム|ソロ|デュオ|フルパ|部門|コラボ|初心者)|(?:ヤスオ|botレーン).*にじクアドラ|にじクアドラ.*(?:ヤスオ|botレーン)/i,
+    /league\s+of\s+legends|しゃるる杯|(?:#|【\s*|［\s*)ltk\d*\b|\bltk\s+season\b|(?:#|【\s*|［\s*)lol\b|にじ3D\s*lol\b|(?<=[\u3040-\u30FF\u4E00-\u9FFF])lol(?![a-z0-9])|(?<![a-z0-9])lol\s*(?:カスタム|ランク|配信|練習|本番|大会|スクリム|ソロ|デュオ|フルパ|部門|コラボ|初心者)|(?:ヤスオ|botレーン).*にじクアドラ|にじクアドラ.*(?:ヤスオ|botレーン)/i,
     "League of Legends",
   ],
   [/(?<![A-Za-z0-9])LoL(?![A-Za-z0-9])/, "League of Legends"],
@@ -660,7 +660,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/恐応研式|恐怖診断/i, "恐応研式 恐怖診断"],
   [/potato\s*please/i, "Potato Please"],
   [/\bdeadlock\b|デッドロック/i, "Deadlock"],
-  [/R\.E\.P\.O\.?|(?<![A-Za-z0-9])REPO(?![A-Za-z0-9])/, "R.E.P.O."],
+  [/R\.E\.P\.O\.?|(?<![A-Za-z0-9])REPO(?![A-Za-z0-9])|#[Rr][Ee][Pp][Oo]\b/, "R.E.P.O."],
   [/魔法少女ノ魔女裁判|まのさば/i, "魔法少女ノ魔女裁判"],
   [/あつまれ\s*どうぶつの森|あつ森|animal\s*crossing/i, "あつまれ どうぶつの森"],
   [/ペルソナ|\bpersona\s*[345]/i, "ペルソナ"],
@@ -915,6 +915,22 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/don'?t\s*scream/i, "DON'T SCREAM"],
   [/キャサリン・?フルボディ/i, "キャサリン・フルボディ"],
   [/divinity(?::?\s*original\s*sin)|#divinityoriginalsin/i, "Divinity: Original Sin"],
+  [/buckshot\s*roulette|バックショットルーレット/i, "Buckshot Roulette"],
+  [/power\s*wash\s*(?:simulator)?|パワーウォッシュ/i, "PowerWash Simulator"],
+  [/first\s*class\s*trouble/i, "First Class Trouble"],
+  [/\bpragmata\b|プラグマタ/i, "PRAGMATA"],
+  [
+    /\btouhou\b|東方(?:紅魔郷|妖々夢|永夜抄|風神録|地霊殿|星蓮船|紺珠伝|project)/i,
+    "東方Project",
+  ],
+  [
+    /(?:【|\[|\()\s*we\s*were\s*here(?:\s*(?:too|together|forever))?\s*(?:】|\]|\))|\bwe\s*were\s*here\s+(?:too|together|forever)\b/i,
+    "We Were Here",
+  ],
+  [/デス桃太郎/i, "デス桃太郎"],
+  [/ignited\s*entry/i, "IGNITED ENTRY"],
+  [/is\s*this\s*seat\s*taken/i, "Is This Seat Taken?"],
+  [/スクジサマ/i, "スクジサマ"],
 ];
 
 export interface InferGameTagOptions {

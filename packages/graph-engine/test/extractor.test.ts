@@ -1633,6 +1633,48 @@ describe("inferGameTag", () => {
     ).toBeUndefined();
   });
 
+  it("classifies hiragana Mahjong Soul (じゃんたま), lowercase #repo, 3D LoL, PowerWash, Buckshot Roulette, PRAGMATA, Touhou, and new titles safely", () => {
+    expect(inferGameTag("(じゃんたま) みんな日本語練習したいらしい【にじさんじ・ハナ マキア】")).toBe(
+      "雀魂"
+    );
+    expect(inferGameTag("アンジュに声をかけても聞いてもらえてないベルモンド #shorts #repo")).toBe(
+      "R.E.P.O."
+    );
+    expect(inferGameTag("github repository check")).toBeUndefined();
+    expect(inferGameTag("⧛ にじ3D LOL ⧚ アイアン1なのです。〖 にじさんじ / イロハ 〗")).toBe(
+      "League of Legends"
+    );
+    expect(inferGameTag("【Buckshot Roulette】いざ尋常に勝負しようじゃん")).toBe(
+      "Buckshot Roulette"
+    );
+    expect(inferGameTag("【PowerWashSimulator】禊【にじさんじ】")).toBe("PowerWash Simulator");
+    expect(inferGameTag("【FIRST CLASS TROUBLE】 sussy????? maybe? LOL")).toBe(
+      "First Class Trouble"
+    );
+    expect(inferGameTag("#1【PRAGMATA】ロボ好きが、プラグマタ 冬休みイッキプレイ！")).toBe(
+      "PRAGMATA"
+    );
+    expect(inferGameTag("(Touhou 6: EOSD New Classic) i probably won't even make it to sakuya")).toBe(
+      "東方Project"
+    );
+    expect(inferGameTag("【WE WERE HERE Too】謎解き協力アドベンチャーゲーム")).toBe(
+      "We Were Here"
+    );
+    expect(inferGameTag("We were here yesterday talking about snacks")).toBeUndefined();
+    expect(inferGameTag("【デス桃太郎】何かがおかしい桃太郎が切り開くホラゲー")).toBe(
+      "デス桃太郎"
+    );
+    expect(inferGameTag("【IGNITED ENTRY】Fiery Horror To Start The Year With..")).toBe(
+      "IGNITED ENTRY"
+    );
+    expect(inferGameTag("【Is This Seat Taken?】Maid Tries To Make Logical Decisions!")).toBe(
+      "Is This Seat Taken?"
+    );
+    expect(inferGameTag("【『スクジサマ』を巡る考察】とあるライターの遺作を追う")).toBe(
+      "スクジサマ"
+    );
+  });
+
   it("returns undefined for unmatched text", () => {
     expect(inferGameTag("雑談しながらお茶を飲む枠")).toBeUndefined();
   });

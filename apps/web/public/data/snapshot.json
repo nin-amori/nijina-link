@@ -1,6 +1,6 @@
 {
   "version": "v0.1.0-20261230",
-  "generatedAt": "2026-12-29T20:49:16.348Z",
+  "generatedAt": "2026-12-29T21:48:03.112Z",
   "referenceDate": "2026-12-30",
   "stats": {
     "totalLivers": 240,
@@ -9038,6 +9038,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "stream",
+      "gameTag": "PowerWash Simulator",
       "isMembersOnly": false,
       "addedVia": "master"
     },
@@ -9230,6 +9231,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "stream",
+      "gameTag": "First Class Trouble",
       "isMembersOnly": false,
       "addedVia": "master"
     },
@@ -9264,6 +9266,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "stream",
+      "gameTag": "We Were Here",
       "isMembersOnly": false,
       "addedVia": "master"
     },
@@ -9787,6 +9790,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "PRAGMATA",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -10213,6 +10217,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "デス桃太郎",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -10279,6 +10284,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "スクジサマ",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -10934,6 +10940,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "IGNITED ENTRY",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -11093,6 +11100,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "Is This Seat Taken?",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -20598,6 +20606,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "stream",
+      "gameTag": "雀魂",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -43797,6 +43806,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "Buckshot Roulette",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -54675,6 +54685,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "東方Project",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -61971,6 +61982,7 @@
       "status": "archive",
       "streamType": "anniversary",
       "mediaFormat": "stream",
+      "gameTag": "League of Legends",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -63818,6 +63830,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "short",
+      "gameTag": "R.E.P.O.",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -64170,6 +64183,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "デス桃太郎",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },

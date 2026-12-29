@@ -887,6 +887,18 @@
   - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 90（2026-12-30）— 日次自律ループ: `inferGameTag` ゲームタグ拡充（じゃんたま・`#repo`・にじ3D LOL・PowerWash 等 14 件補完）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,460` 件・公開配信 `6,078` 件 / `9,833` エッジ / 越境 `1,930` / `49` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `gameTag` 付与 `2,303 / 6,078` 件）・`/feed.xml`（`200`, `application/atom+xml`）・`/sitemap.xml`（`200`, `16,252` URL）正常・メン限混入 `0` 件・配信 `0` 件ライバー `0` 名（最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green（最新 Loop B `52611019736`）。一方、新着及び既存公開配信の中で `(じゃんたま)`、`#repo`、`⧛ にじ3D LOL ⧚`、`【PowerWashSimulator】`、`【Buckshot Roulette】`、`【FIRST CLASS TROUBLE】`、`【PRAGMATA】`、`Touhou 6`、`【WE WERE HERE Too】` 等 `14` 件が未分類のまま残存していた
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `GAME_TAG_RULES` の `雀魂` ルールへ `じゃんたま|ジャンタマ` を、`R.E.P.O.` ルールへ `#[Rr][Ee][Pp][Oo]\b` を、`League of Legends` ルールへ `にじ3D\s*lol\b` を追加（`repo` / 英語スラング `LOL` の誤爆抑止は維持）
+  - 実在配信確認済みの `Buckshot Roulette`・`PowerWash Simulator`・`First Class Trouble`・`PRAGMATA`・`東方Project`・`We Were Here`（括弧/副題限定）・`デス桃太郎`・`IGNITED ENTRY`・`Is This Seat Taken?`・`スクジサマ` の 10 ルールを追加
+  - 本番 `6,078` 件全件に対する照合で **新規 `14` 件のゲームタグ補完（`2,303 → 2,317` 件、誤検出 `0` 件、メン限混入 `0` 件）** を確認し、`extractor.test.ts` に単体回帰テスト 15 アサーション（陽性 13 件・偽陽性抑止 2 件）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 139/139 PASS**）、`pnpm run build` PASS（ローカル `6,078` 配信 / `9,833` エッジ / `49` インサイト / `sitemap.xml` `16,252` URL / Worker SSR `1,511.85 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6078 -> 6078`）
+- **次回候補**:
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
+  - 新着配信・カバー動画に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
