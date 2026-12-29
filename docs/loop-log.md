@@ -625,6 +625,19 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類新着配信の継続点検および疎結合ノード（`tsumugu-kataribe`, `song-mia`）の実在コラボ補完検討
   - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
 
+### Loop 69（2026-12-29）— 日次自律ループ: 疎結合ノード（`song-mia`, `tsumugu-kataribe`）実在コラボ・大会・関係性補完
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,202` 件・公開配信 `3,201` 件 / `8,672` エッジ / `71` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `12,214` URL）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,823 / 3,201` 件（`57.0%`）・孤立ノード `0` 件を確認。オープン PR `0` 件（Loop C 自動 PR 0 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）すべて Green。一方、全 240 ライバー中で `degree <= 2` の疎結合ノードが `song-mia`（`2`）と `tsumugu-kataribe`（`2`）の 2 名のみ残存していた
+- **データ・テスト改善（`data/streams/curated-streams.yaml`, `data/events/events.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページおよび公式チャンネルで実在・公開（HTTP 200）を検証済みの `song-mia` 共演動画 5 本（`YfUEUdXYgqU`「Diamond City Lights (KR ver.)」バン・ハダ／セフィナ／ソン・ミア、`_zGaLubJhwE`「5초 안에 대답해!」ガオン／オ・ジユ／ソン・ミア、`wiJGzalyq3c`「[The Forest] 숲 생존기 w/ Mia」、`8N0-wL3WCLU`「[A Way Out] part 2... #ハリミア」リュ・ハリ／ソン・ミア、`ePT1ABZnSb0`「NIJISANJI KR カスタム内戦」8 名）を `data/streams/curated-streams.yaml`（`addedVia: master`, `isMembersOnly: false`）へ追加
+  - `data/events/events.yaml` の「にじさんじ甲子園2026（`nijisanji-koshien-2026`）」へ星川サラ監督「流星ミルキーウェイ学園」ドラフト指名の `tsumugu-kataribe`（語部紡）を追加
+  - `data/relations/qualifiers.yaml` に `sourceUrl` 付きの「ハリミア (HariMia)（`combo_nickname`）」「Diamond City Lights (KR ver.)（`music_partner` ×2）」「NIJISANJI KR 公式企画（`same_show` ×2）」「にじさんじ甲子園2026・流星ミルキーウェイ学園（`tournament_team`）」計 6 件（`236 → 242` 件）を追加
+  - `packages/graph-engine/test/graph.test.ts` に `song-mia`（`degree >= 8`）と `tsumugu-kataribe`（`degree >= 30`）の最小次数回帰アサーションを追加（ローカルスナップショット: `1,245 → 1,250` 配信 / `8,658 → 8,713` エッジ、`song-mia` `degree: 2 → 8`、`tsumugu-kataribe` `degree: 2 → 37`）
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 103/103 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等の未コミット変更）の整理・検証・PR 化検討
+  - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類新着配信の継続点検および `degree = 3` ライバー（`nina-kosaka`, `reo-sumeragi`, `melissa-kinrenka` 等）のデータ拡充検討
+  - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

@@ -2972,3 +2972,81 @@
   sourceUrl: https://www.youtube.com/watch?v=kHCpeT1dUfA
   autoDerived: false
   addedVia: master
+- id: rel-combo-harimia
+  fromLiverId: ryu-hari
+  toLiverId: song-mia
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "ハリミア (HariMia)"
+  labelEn: "HariMia"
+  detailJa: リュ・ハリとソン・ミアのコラボペア愛称「ハリミア」。「The Forest」「A Way Out」等で共演。
+  detailEn: Popular NIJISANJI KR collab duo of Ryu Hari and Song Mia, teaming up in The Forest and A Way Out.
+  sourceUrl: https://www.youtube.com/watch?v=8N0-wL3WCLU
+  autoDerived: false
+  addedVia: master
+- id: rel-music-dcl-kr-hada-mia
+  fromLiverId: ban-hada
+  toLiverId: song-mia
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: Diamond City Lights (KR ver.)"
+  labelEn: "Cover: Diamond City Lights (KR ver.)"
+  detailJa: 2021年10月公開の#미안하다피나야（ソン・ミア／バン・ハダ／セフィナ）による韓国語版カバーで共演。
+  detailEn: Performed together in the October 2021 Korean cover of Diamond City Lights alongside Seffyna.
+  sourceUrl: https://www.youtube.com/watch?v=YfUEUdXYgqU
+  autoDerived: false
+  addedVia: master
+- id: rel-music-dcl-kr-seffyna-mia
+  fromLiverId: seffyna
+  toLiverId: song-mia
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: Diamond City Lights (KR ver.)"
+  labelEn: "Cover: Diamond City Lights (KR ver.)"
+  detailJa: 2021年10月公開の#미안하다피나야（ソン・ミア／バン・ハダ／セフィナ）による韓国語版カバーで共演。
+  detailEn: Performed together in the October 2021 Korean cover of Diamond City Lights alongside Ban Hada.
+  sourceUrl: https://www.youtube.com/watch?v=YfUEUdXYgqU
+  autoDerived: false
+  addedVia: master
+- id: rel-show-tmi-gaon-mia
+  fromLiverId: gaon
+  toLiverId: song-mia
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "NIJISANJI KR公式企画: 5秒で答えて (TMI 23)"
+  labelEn: "NIJISANJI KR Official: Answer in 5 Seconds"
+  detailJa: NIJISANJI KR公式動画「5초 안에 대답해! (23가지 TMI 대공개!)」でガオン・オ・ジユ・ソン・ミアが共演。
+  detailEn: Appeared together in the NIJISANJI KR official 5-second Q&A variety video alongside Oh Jiyu.
+  sourceUrl: https://www.youtube.com/watch?v=_zGaLubJhwE
+  autoDerived: false
+  addedVia: master
+- id: rel-show-tmi-jiyu-mia
+  fromLiverId: oh-jiyu
+  toLiverId: song-mia
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "NIJISANJI KR公式企画: 5秒で答えて (TMI 23)"
+  labelEn: "NIJISANJI KR Official: Answer in 5 Seconds"
+  detailJa: NIJISANJI KR公式動画「5초 안에 대답해! (23가지 TMI 대공개!)」でガオン・オ・ジユ・ソン・ミアが共演。
+  detailEn: Appeared together in the NIJISANJI KR official 5-second Q&A variety video alongside Gaon.
+  sourceUrl: https://www.youtube.com/watch?v=_zGaLubJhwE
+  autoDerived: false
+  addedVia: master
+- id: rel-team-koshien2026-hoshikawa-tsumugu
+  fromLiverId: sara-hoshikawa
+  toLiverId: tsumugu-kataribe
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "にじさんじ甲子園2026（流星ミルキーウェイ学園）"
+  labelEn: "Nijisanji Koshien 2026 (Ryusei Milky Way High)"
+  detailJa: 「にじさんじ甲子園2026」で星川サラ監督が率いる流星ミルキーウェイ学園に語部紡がドラフト指名・選手参加。
+  detailEn: Kataribe Tsumugu joined Sara Hoshikawa's Ryusei Milky Way High roster via the Nijisanji Koshien 2026 draft.
+  sourceUrl: https://www.youtube.com/watch?v=7142ISyZS7s
+  autoDerived: false
+  addedVia: master

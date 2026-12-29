@@ -408,6 +408,8 @@ describe("knowledge graph builder & insights", () => {
     const selenNode = snapshot.nodes.find((n) => n.id === "selen-tatsuki");
     const kunaiNode = snapshot.nodes.find((n) => n.id === "kunai-nakasato");
     const victoriaNode = snapshot.nodes.find((n) => n.id === "victoria-brightshield");
+    const songMiaNode = snapshot.nodes.find((n) => n.id === "song-mia");
+    const tsumuguNode = snapshot.nodes.find((n) => n.id === "tsumugu-kataribe");
     expect(nagiNode?.degree).toBeGreaterThanOrEqual(4);
     expect(hyonaNode?.degree).toBeGreaterThanOrEqual(12);
     expect(chitoseNode?.degree).toBeGreaterThanOrEqual(8);
@@ -422,6 +424,8 @@ describe("knowledge graph builder & insights", () => {
     expect(selenNode?.degree).toBeGreaterThanOrEqual(25);
     expect(kunaiNode?.degree).toBeGreaterThanOrEqual(25);
     expect(victoriaNode?.degree).toBeGreaterThanOrEqual(25);
+    expect(songMiaNode?.degree).toBeGreaterThanOrEqual(8);
+    expect(tsumuguNode?.degree).toBeGreaterThanOrEqual(30);
   });
 
   it("keeps waveId and official_unit unitIds consistent with group memberships", () => {

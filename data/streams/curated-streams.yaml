@@ -300,3 +300,79 @@
   streamType: music
   isMembersOnly: false
   addedVia: master
+- id: cur-YfUEUdXYgqU
+  youtubeVideoId: YfUEUdXYgqU
+  title: Diamond City Lights (KR ver.) 💎 | #미안하다피나야 커버
+  description: 歌唱：ソン・ミア / バン・ハダ / セフィナ（バン・ハダチャンネル公開・NIJISANJI KR 5期生コラボカバー）
+  hostLiverId: ban-hada
+  participantIds:
+    - ban-hada
+    - seffyna
+    - song-mia
+  publishedAt: 2021-10-31T13:30:13.000Z
+  status: archive
+  streamType: music
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_zGaLubJhwE
+  youtubeVideoId: _zGaLubJhwE
+  title: 5초 안에 대답해! (23가지 TMI 대공개!) 가온, 채아라, 오지유, 송미아
+  description: NIJISANJI KR公式チャンネル企画「5초 안에 대답해!」。ガオン、オ・ジユ、ソン・ミア、チェ・アラが出演。
+  hostLiverId: gaon
+  participantIds:
+    - gaon
+    - oh-jiyu
+    - song-mia
+  publishedAt: 2021-07-05T10:00:19.000Z
+  status: archive
+  streamType: collab
+  isMembersOnly: false
+  addedVia: master
+- id: cur-wiJGzalyq3c
+  youtubeVideoId: wiJGzalyq3c
+  title: "[The Forest] 숲 생존기 w/ Mia"
+  description: リュ・ハリ＆ソン・ミア（#ハリミア / HariMia）のThe Forestサバイバル協力コラボ配信。
+  hostLiverId: ryu-hari
+  participantIds:
+    - ryu-hari
+    - song-mia
+  publishedAt: 2021-06-20T16:20:26.000Z
+  status: archive
+  streamType: collab
+  gameTag: The Forest
+  isMembersOnly: false
+  addedVia: master
+- id: cur-8N0-wL3WCLU
+  youtubeVideoId: 8N0-wL3WCLU
+  title: "[A Way Out] part 2. 빨리 탈출해버리자 #ハリミア"
+  description: リュ・ハリ＆ソン・ミア（#ハリミア / HariMia）による協力脱獄ゲーム「A Way Out」コラボ配信。
+  hostLiverId: ryu-hari
+  participantIds:
+    - ryu-hari
+    - song-mia
+  publishedAt: 2021-08-24T13:03:11.000Z
+  status: archive
+  streamType: collab
+  gameTag: A Way Out
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ePT1ABZnSb0
+  youtubeVideoId: ePT1ABZnSb0
+  title: "【League of Legends】 니지산지KR 내전 세피나 시점"
+  description: NIJISANJI KRカスタム内戦。イ・ロハ、ヤン・ナリ、バン・ハダ、セフィナ、リュ・ハリ、ミン・スゥーハ、オ・ジユ、ソン・ミアらが参加。
+  hostLiverId: seffyna
+  participantIds:
+    - seffyna
+    - lee-roha
+    - yang-nari
+    - ban-hada
+    - ryu-hari
+    - suha-min
+    - oh-jiyu
+    - song-mia
+  publishedAt: 2021-06-30T14:41:31.000Z
+  status: archive
+  streamType: collab
+  gameTag: League of Legends
+  isMembersOnly: false
+  addedVia: master
