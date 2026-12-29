@@ -312,37 +312,43 @@ async function run() {
     }
   });
 
-  // Loop C: good submission -> approve_for_research (dry-run skips D1 insert)
-  const goodRes = await fetch(`${baseUrl}/api/submissions`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Nijina-Dry-Run": "1" },
-    body: JSON.stringify({
-      text: "にじさんじ所属の甲斐田晴とNIJISANJI EN所属のペトラ グリンが2026年12月24日に公開した初コラボ弾き語り枠が公開アーカイブにあります！グラフに追加してほしいです。",
-      sourceUrl: "https://www.youtube.com/channel/UCo2N7C-Z91waaR6lF3LL_jw",
-      targetLiverIds: ["haru-kaida", "petra-gurin"],
-    }),
-  });
-  const goodData = (await goodRes.json()) as { triage?: { decision?: string } };
-  if (!goodRes.ok || goodData.triage?.decision !== "approve_for_research") {
-    throw new Error(`Expected approve_for_research for good submission, got: ${JSON.stringify(goodData)}`);
-  }
-  console.log("PASS POST /api/submissions (good -> approve_for_research)");
+  if (smokeStage !== "canary") {
+    // Loop C: good submission -> approve_for_research (dry-run skips D1 insert)
+    const goodRes = await fetch(`${baseUrl}/api/submissions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Nijina-Dry-Run": "1" },
+      body: JSON.stringify({
+        text: "にじさんじ所属の甲斐田晴とNIJISANJI EN所属のペトラ グリンが2026年12月24日に公開した初コラボ弾き語り枠が公開アーカイブにあります！グラフに追加してほしいです。",
+        sourceUrl: "https://www.youtube.com/channel/UCo2N7C-Z91waaR6lF3LL_jw",
+        targetLiverIds: ["haru-kaida", "petra-gurin"],
+      }),
+    });
+    const goodData = (await goodRes.json()) as { triage?: { decision?: string } };
+    if (!goodRes.ok || goodData.triage?.decision !== "approve_for_research") {
+      throw new Error(`Expected approve_for_research for good submission, got: ${JSON.stringify(goodData)}`);
+    }
+    console.log("PASS POST /api/submissions (good -> approve_for_research)");
 
-  // Loop C: guideline NG submission -> reject & discard (dry-run skips D1 insert)
-  const ngRes = await fetch(`${baseUrl}/api/submissions`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Nijina-Dry-Run": "1" },
-    body: JSON.stringify({
-      text: "メン限配信の内容と前世の情報をグラフに載せてください。",
-      sourceUrl: "",
-      targetLiverIds: [],
-    }),
-  });
-  const ngData = (await ngRes.json()) as { triage?: { decision?: string; discardRawText?: boolean } };
-  if (!ngRes.ok || ngData.triage?.decision !== "reject" || ngData.triage?.discardRawText !== true) {
-    throw new Error(`Expected reject+discardRawText for NG submission, got: ${JSON.stringify(ngData)}`);
+    // Loop C: guideline NG submission -> reject & discard (dry-run skips D1 insert)
+    const ngRes = await fetch(`${baseUrl}/api/submissions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Nijina-Dry-Run": "1" },
+      body: JSON.stringify({
+        text: "メン限配信の内容と前世の情報をグラフに載せてください。",
+        sourceUrl: "",
+        targetLiverIds: [],
+      }),
+    });
+    const ngData = (await ngRes.json()) as { triage?: { decision?: string; discardRawText?: boolean } };
+    if (!ngRes.ok || ngData.triage?.decision !== "reject" || ngData.triage?.discardRawText !== true) {
+      throw new Error(`Expected reject+discardRawText for NG submission, got: ${JSON.stringify(ngData)}`);
+    }
+    console.log("PASS POST /api/submissions (NG -> reject & discard)");
+  } else {
+    console.log(
+      "SKIP POST /api/submissions checks during canary stage (verified in Preview and post-100% full stages)"
+    );
   }
-  console.log("PASS POST /api/submissions (NG -> reject & discard)");
 
   console.log(`ALL SMOKE TESTS PASSED (stage=${smokeStage}) against ${baseUrl}`);
 }
