@@ -712,6 +712,19 @@
   - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信）のチーム別タグ補完検討
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 76（2026-12-29）— 日次自律ループ: 音楽/カバークレジット・複合 `@handle`・MECHATU-A 宣伝・短縮 `同期` フッターのコラボ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `3,704` 件・公開配信 `5,911` 件 / `9,811` エッジ / `47` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `stream 2,658`・`video 1,621`・`short 1,632`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）監査でメン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `2,115 / 5,911` 件（`35.8%`）・孤立ノード `0` 件（`degree <= 4`: `mysta-rias`, `mayuzumi-kai`, `roa-yuzuki`, `axia-krone` の `4` 件）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）最新 Green（Loop 74 中の 2 run は既修正済み）。一方、本番 `5,911` 件の音楽・Shorts コラボ抽出を監査した結果、① `Our Way` Solo Ver. 15 件の制作者 `Ayato Shinozaki` / `Lauren Kaori` 及び `Aia Amare Solo Ver.` の参加ライバー別絵師一覧（`18` 名誤検出）、② `MECHATU-A` ミニアルバム「On-Deck!」宣伝枠（6 件で最大 6 名の非参加者誤リンク）、③ 原曲・ボカロクレジット `椎名林檎` / `椎名もた`（`yuika-shiina` 5 件）と `初音ミク` / `Hatsune Miku`（`miku-nekoyashiki` 3 件）、④ 外部スタッフ表記（`Mixing：RION 様`、`MV: Aki`、`【illustration】霜月四葉`）および複合 `@handle` 部分一致（`@shino_bu15`、`@alice_eishin`、`@mizuki_nana`、`@Haruka-Ryo`）、⑤ 曲名・歌詞誤字（`Hana no Uta`、`ハルカ Haruka`、`「アリア」➝「マリア」です！`）及び 600 文字切り詰め末尾の単発 `同期 東堂コハク https://...` フッター（3 件）による誤検出コラボを特定
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `椎名林檎` / `椎名もた`・`Hatsune Miku` / `初音ミク`・`Ayato Shinozaki`・`Lauren Kaori`・`Hana no Uta`・`ハルカ Haruka` の除外を追加
+  - `stripCollabDescriptionBoilerplate` に `Mixing` スタッフ敬称、`MV: Aki`（外部 X URL 付）・`霜月四葉`・`「アリア」➝「マリア」です！`・`Our Way` Solo Ver. 絵師一覧ブロック・`MECHATU-A`「On-Deck!」宣伝ブロック・末尾切り詰め単発 `同期 ... https://...` フッターの安全除去を追加
+  - `extractCollaborators` の `rawNoUrl` 生成時に、事前 `xHandle` / `extractMentionedHandleLiverIds` 照合後のテキストから `_`・`-`・数字を含む複合 `@handle` のみを除去するよう改善（`@Dola` / `@Elu` / `@Gaon` 等の単独ハンドル一致は維持しつつ `@shino_bu15` / `@alice_eishin` / `@mizuki_nana` / `@Haruka-Ryo` 等の誤爆を防止）
+  - 本番 `5,911` 件に対する実モジュール検証で **`43` 配信・`101` リンクの誤検出除去（単独化 `27` 件、真陽性除去 `0` 件）** を確認し、ゴールデンセット 1 ケース（計 `16` ケース）と回帰単体テスト 1 件（4 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 119/119 PASS**）、`pnpm run build` PASS（ローカル `4,790` 配信 / `10,117` エッジ / `53` インサイト / Worker SSR `1,509.25 kB`・クライアントエントリ `440.87 kB`・gzip `125.72 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 疎結合ノード（`mysta-rias`, `mayuzumi-kai`, `roa-yuzuki`, `axia-krone` `degree = 4`）の実在コラボ・イベント補完検討
+  - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信）のチーム別タグ補完検討
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

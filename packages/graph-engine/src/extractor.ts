@@ -131,10 +131,16 @@ const GENERIC_COLLAB_ALIAS_SKIP = new Set([
 function stripCollabPromoBoilerplate(text: string): string {
   return text
     .replace(/鏡音レン/g, " ")
+    .replace(/(?:hatsune\s*miku|初音\s*ミク)/gi, " ")
+    .replace(/椎名\s*(?:林檎|もた)/g, " ")
     .replace(/Ayumu\s*Imazu/gi, " ")
     .replace(/@ayumuimazu0512/gi, " ")
     .replace(/Toru\s*Hidaka/gi, " ")
     .replace(/有栖\s*永真/g, " ")
+    .replace(/Ayato\s*Shinozaki/gi, " ")
+    .replace(/Lauren\s*Kaori/gi, " ")
+    .replace(/Hana\s+no\s+Uta/gi, " ")
+    .replace(/ハルカ\s+Haruka/gi, " ")
     .replace(/▼\s*同期のチャンネル(?:\s*@[A-Za-z0-9_.-]+)+/g, " ")
     .replace(/@[A-Za-z0-9_.-]+\s*[（(][^）)\n]{0,16}(?:不参加|お休み|欠席)[^）)\n]*[）)]/g, " ")
     .replace(/【[^】\n]*オリジナルグッズ販売[^】\n]*】/g, " ")
@@ -178,12 +184,24 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       /同期(?:\s+[^\s]{1,20}\s+https?:\/\/www\.youtube\.com(?:\/[^\s]*)?){2,8}/g,
       " "
     )
+    .replace(/同期(?:\s+[^\s]{1,20}\s+https?:\/\/(?:www\.youtube\.com\S*)?){1,8}$/g, " ")
     .replace(
       /お借りした音源[／/]セットリスト[\s\S]{0,800}?(?=【X|https?:\/\/(?:twitter|x)\.com\/|$)/g,
       " "
     )
     .replace(
-      /(?:Movie|MIX|Mix|Inst|Illust|Illustration|MV|Mix\s*&\s*Mastering|Mastering|Arrangement|Edit|Tuning|Encode|動画|イラスト|絵|音源|編集|編曲|撮影|ロゴ|デザイン)[,、/\s:：■◼︎◆●・]{0,6}[^\n:：@\/|｜]{1,24}?様(?=\s|$|https?:\/\/)/gi,
+      /(?:Movie|MIX|Mix|Mixing|Inst|Illust|Illustration|MV|Mix\s*&\s*Mastering|Mastering|Arrangement|Edit|Tuning|Encode|動画|イラスト|絵|音源|編集|編曲|撮影|ロゴ|デザイン)[,、/\s:：■◼︎◆●・]{0,6}[^\n:：@\/|｜]{1,24}?様(?=\s|$|https?:\/\/)/gi,
+      " "
+    )
+    .replace(/MV:\s*Aki(?=\s+https?:\/\/x\.com\/autumnwhitecat)/gi, " ")
+    .replace(/(?:【\s*illustration\s*】|Illust(?:ration)?[：:\s]+)霜月四葉/gi, " ")
+    .replace(/「アリア」\s*(?:➝|→)\s*「マリア」です！?/g, " ")
+    .replace(
+      /Song:\s*Our Way\s+Music\s*&\s*Arrangement:\s*Ayato Shinozaki[\s\S]{0,600}?syunka\s*\([^\n)]+\)\s*Aia/gi,
+      " "
+    )
+    .replace(
+      /MECHATU-A（[^）\n]{10,160}）初のミニアルバム「On-Deck!」[\s\S]{0,200}?(?:#MECHATUA_1stミニアルバム|$)/g,
       " "
     )
     .replace(
@@ -359,7 +377,13 @@ export function extractCollaborators(
   );
   const cleanedForCollab = `${cleanedTitle}\n${cleanedDescription}`;
   const normalized = normalize(cleanedForCollab);
-  const rawNoUrl = cleanedForCollab.replace(URL_RE, " ").replace(/\s+/g, " ").trim();
+  const rawNoUrl = cleanedForCollab
+    .replace(URL_RE, " ")
+    // Strip compound @handles (containing _, -, or digits) for plain-name matching;
+    // exact xHandle and full FirstLast/LastFirst @handle mentions already ran above.
+    .replace(/@\s*[a-z0-9_.-]*[_0-9-][a-z0-9_.-]*/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   const normalizedNoUrl = rawNoUrl.toLowerCase();
   const ambiguousAliases = buildAmbiguousAliasSet(livers);
   const uniqueHandleMap = buildUniqueCollapsedHandleMap(livers);

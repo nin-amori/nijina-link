@@ -140,5 +140,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["sayo-amemori", "hayato-kagami"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-music-credits-compound-handles-and-mechatua-promo",
+    "title": "Our Way | Aia Amare Solo Ver. 【NIJISANJI EN Original】",
+    "description": "Original: 椎名林檎 & 初音ミク\nSong: Our Way Music & Arrangement: Ayato Shinozaki Lyrics: Lauren Kaori Artist: Yuko Ikemoto (https://x.com/yuko666_666) Enna, Kaelix, Millie, Petra, Ryoma, Vox Nai2 (https://x.com/p9_nai) Claude, Ren, Shu, Uki, Ver, Vezalius Hanaarare (https://x.com/mg_rui1777) Doppio, Freodore, Sonny, Vantacrow, Zeal syunka (https://x.com/syunka_tunakan) Aia\nMixing：RION 様\nMV: Aki https://x.com/autumnwhitecat\nmovie たんしお様 (@ shino_bu15)様 @alice_eishin @mizuki_nana @Haruka-Ryo\nMECHATU-A（佐伯イッテツ、赤城ウェン、宇佐美リト、緋八マナ、星導ショウ、叢雲カゲツ、小柳ロウ、伊波ライ）初のミニアルバム「On-Deck!」好評発売中 #MECHATUA_1stミニアルバム",
+    "hostLiverId": "aia-amare",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["aia-amare"],
+    "expectedExcluded": false
   }
 ]

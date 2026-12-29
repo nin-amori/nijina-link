@@ -416,6 +416,55 @@ describe("collaborator extraction golden set", () => {
     ]);
   });
 
+  it("guards songwriters, Vocaloid/Sheena credits, compound @handles, MECHATU-A promo, and truncated genmate footers while keeping standalone @handles", () => {
+    const ourWaySolo = extractCollaborators(
+      {
+        title: "Our Way | Aia Amare Solo Ver. 【NIJISANJI EN Original】",
+        description:
+          "Song: Our Way Music & Arrangement: Ayato Shinozaki Lyrics: Lauren Kaori Artist: Yuko Ikemoto (https://x.com/yuko666_666) Enna, Kaelix, Millie, Petra, Ryoma, Vox Nai2 (https://x.com/p9_nai) Claude, Ren, Shu, Uki, Ver, Vezalius Hanaarare (https://x.com/mg_rui1777) Doppio, Freodore, Sonny, Vantacrow, Zeal syunka (https://x.com/syunka_tunakan) Aia",
+        hostLiverId: "aia-amare",
+      },
+      dataset.livers
+    );
+    expect(ourWaySolo.participantIds).toEqual(["aia-amare"]);
+
+    const mechatuaTrioWithAlbumPromo = extractCollaborators(
+      {
+        title: "『捌 -HACHI-』#小柳ロウ #にじさんじ #vtuber #shorts",
+        description:
+          "「捌 -HACHI-」 歌唱：#緋八マナ #星導ショウ #小柳ロウ ------ MECHATU-A（佐伯イッテツ、赤城ウェン、宇佐美リト、緋八マナ、星導ショウ、叢雲カゲツ、小柳ロウ、伊波ライ）初のミニアルバム「On-Deck!」好評発売中 #MECHATUA_1stミニアルバム",
+        hostLiverId: "rou-koyanagi",
+      },
+      dataset.livers
+    );
+    expect(mechatuaTrioWithAlbumPromo.participantIds.sort()).toEqual([
+      "mana-hibachi",
+      "rou-koyanagi",
+      "sho-hoshirube",
+    ]);
+
+    const coverFalsePositives = extractCollaborators(
+      {
+        title: "【歌ってみた】人生は夢だらけ / 椎名林檎 feat. 初音ミク (cover)",
+        description:
+          "Words and Music 遼遼 様 @Haruka-Ryo / Mixing：RION 様 / MV: Aki https://x.com/autumnwhitecat / 【illustration】霜月四葉 / movie たんしお様 (@ shino_bu15)様 / @alice_eishin / @mizuki_nana / Hana no Uta / ハルカ Haruka / 「アリア」➝「マリア」です！ / 同期 東堂コハク https://www.youtube.com/channel/UCebT4Aq-3",
+        hostLiverId: "hisui-kitakoji",
+      },
+      dataset.livers
+    );
+    expect(coverFalsePositives.participantIds).toEqual(["hisui-kitakoji"]);
+
+    const standaloneShortHandle = extractCollaborators(
+      {
+        title: "【Splatoon3】あーそーぼーう！【にじさんじ | ガオン】",
+        description: "今日は @Dola と @Elu と遊びます！",
+        hostLiverId: "gaon",
+      },
+      dataset.livers
+    );
+    expect(standaloneShortHandle.participantIds.sort()).toEqual(["dola", "eru", "gaon"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {
