@@ -1,6 +1,8 @@
-import { resolve } from "node:path";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import type { MasterDataset } from "@nijina/schema";
 import { describe, expect, it } from "vitest";
+import { isMap, isPair, isScalar, isSeq, parseDocument } from "yaml";
 import {
   buildGraphSnapshot,
   findShortestPath,
@@ -452,5 +454,45 @@ describe("knowledge graph builder & insights", () => {
         }
       }
     }
+  });
+
+  it("has no unintended inline YAML comments truncating master dataset scalar fields", () => {
+    const yamlFiles: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const fullPath = join(dir, entry.name);
+        if (entry.isDirectory()) walk(fullPath);
+        else if (entry.name.endsWith(".yaml") || entry.name.endsWith(".yml")) {
+          yamlFiles.push(fullPath);
+        }
+      }
+    };
+    walk(dataDir);
+
+    const inlineComments: string[] = [];
+    for (const filePath of yamlFiles) {
+      const doc = parseDocument(readFileSync(filePath, "utf8"));
+      expect(doc.errors, `YAML parse errors in ${filePath}`).toEqual([]);
+      const visit = (node: unknown) => {
+        if (!node || typeof node !== "object") return;
+        if (isScalar(node) && node.comment) {
+          inlineComments.push(`${filePath}: ${String(node.value)} #${node.comment}`);
+        } else if (isPair(node)) {
+          visit(node.key);
+          visit(node.value);
+        } else if (isSeq(node) || isMap(node)) {
+          for (const item of node.items) visit(item);
+        }
+      };
+      visit(doc.contents);
+    }
+    expect(inlineComments).toEqual([]);
+
+    const fesShort = dataset.streams.find((s) => s.id === "cur-RFFEnn_LVfQ");
+    expect(fesShort?.title).toBe(
+      "【 #にじフェス2025 】右左どっち？【瀬戸美夜子/愛園愛美/東堂コハク/先斗寧】"
+    );
+    const roahimaRel = dataset.relations?.find((r) => r.id === "rel-combo-roahima-roa-himawari");
+    expect(roahimaRel?.detailEn).toContain("#ろあひまいくら.");
   });
 });

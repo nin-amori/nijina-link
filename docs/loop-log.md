@@ -663,6 +663,17 @@
   - 最後の `degree = 3` ライバー（`roa-yuzuki`）および `inferGameTag` 未分類新着配信の点検・拡充
   - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
 
+### Loop 72（2026-12-29）— 日次自律ループ: マスタ YAML の非クォート `#` タイトル切断障害修正＆AST回帰テスト追加
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,209` 件・公開配信 `3,224` 件 / `8,848` エッジ / `67` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `12,413` URL）監査でメン限タイトル/フラグ混入 `0` 件・ゲームタグ付与 `1,834 / 3,224` 件（`56.9%`）・孤立ノード `0` 件を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）すべて Green。一方、本番 `/api/snapshot` 上で `cur-RFFEnn_LVfQ` の `title` が `"【"` へ切断されている障害を発見し、`data/` 全 YAML の `parseDocument` AST 監査で非クォート文字列内の ` #` が YAML コメントとして切り捨てられている 6 箇所を特定
+- **障害修正・テスト追加（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - `data/streams/curated-streams.yaml` の 5 件（`cur-RFFEnn_LVfQ`、`cur-dPr9kyhKyA0`、`cur-C2by2G_H29Q`、`cur-YfUEUdXYgqU`、`cur-5zDArzL-rMc`）の `title`、および `data/relations/qualifiers.yaml` の 1 件（`rel-combo-roahima-roa-himawari` の `detailEn`）をダブルクォートで囲み、ハッシュタグ以降が欠落しないよう修正
+  - `packages/graph-engine/test/graph.test.ts` に全 `data/**/*.yaml` を `parseDocument` で走査し YAML パースエラーおよびスカラー値への意図しないインラインコメント混入（`isScalar(node) && node.comment`）が 0 件であることを検証する回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 106/106 PASS**、`pnpm run build` PASS（Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等の未コミット変更）の整理・検証・PR 化検討
+  - `degree = 4` 帯ライバー（`roa-yuzuki`, `zeal-ginjoka`, `kaelix-debonair`, `axia-krone` 等）の実在コラボ拡充および `inferGameTag` 未分類新着配信の点検
+  - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
