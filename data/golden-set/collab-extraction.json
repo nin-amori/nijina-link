@@ -230,5 +230,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["seible", "enna-alouette"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-speciale-jp-relay-bluray-info-mastering-inst-and-merch-sticker",
+    "title": "【LIVE】歌ってみた / #にじ遊戯王祭2026",
+    "description": "すぺしゃーれ二周年記念 歌ってみたリレー 七瀬すず菜 https://www.youtube.com/watch?v=bYL92PcxIBU 早乙女ベリー https://www.youtube.com/watch?v=1O6z-7lm63w 雲母たまこ https://www.youtube.com/watch?v=tVEpgcuwxhI 酒寄颯馬 https://www.youtube.com/watch?v=J4dwNXUFOeQ Speciale https://www.youtube.com/watch?v=W5_WSpmcba8 各種クレジット\n●Mastering Engineer 山崎 翼 / Tsubasa Yamazaki\n◎inst : しの https://x.com/shino8820\nフミ・鈴木勝 オリジナルステッカー▼ https://booth.pm/ja/items/2889055\n【Blu-ray情報】 出演者：壱百満天原サロメ / 石神のぞみ ゲスト：葛葉、エクス・アルビオ",
+    "hostLiverId": "trout-nagisa",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["trout-nagisa"],
+    "expectedExcluded": false
   }
 ]

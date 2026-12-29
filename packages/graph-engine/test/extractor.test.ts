@@ -1020,6 +1020,77 @@ describe("collaborator extraction golden set", () => {
     ]);
   });
 
+  it("ignores Japanese Speciale cover relay promos, Blu-ray guest/cast info, mastering engineer Tsubasa Yamazaki, external inst creator しの, and Fumi/Masaru sticker promos", () => {
+    const specialeJpRelaySpace = extractCollaborators(
+      {
+        title: "拝啓、いつかの君へ/感覚ピエロ Covered by 渚トラウト",
+        description:
+          "すぺしゃーれ二周年記念 歌ってみたリレー 七瀬すず菜 https://www.youtube.com/watch?v=bYL92PcxIBU 早乙女ベリー https://www.youtube.com/watch?v=1O6z-7lm63w 雲母たまこ https://www.youtube.com/watch?v=tVEpgcuwxhI 酒寄颯馬 https://www.youtube.com/watch?v=J4dwNXUFOeQ Speciale https://www.youtube.com/watch?v=W5_WSpmcba8 各種クレジット Vo:渚トラウト",
+        hostLiverId: "trout-nagisa",
+      },
+      dataset.livers
+    );
+    expect(specialeJpRelaySpace.participantIds).toEqual(["trout-nagisa"]);
+
+    const specialeJpRelayCompact = extractCollaborators(
+      {
+        title: "メランコリーキッチン - Covered by 酒寄颯馬",
+        description:
+          "すぺしゃーれ2周年記念歌ってみたリレー 七瀬すず菜 https://www.youtube.com/watch?v=bYL92PcxIBU 早乙女ベリー https://www.youtube.com/watch?v=1O6z-7lm63w 雲母たまこ https://www.youtube.com/watch?v=tVEpgcuwxhI 渚トラウト https://www.youtube.com/watch?v=TDNICA47KY8 Speciale https://www.youtube.com/watch?v=W5_WSpmcba8 X : https://twitter.com/sakayori_soma",
+        hostLiverId: "soma-sakayori",
+      },
+      dataset.livers
+    );
+    expect(specialeJpRelayCompact.participantIds).toEqual(["soma-sakayori"]);
+
+    const blurayCastAndGuest = extractCollaborators(
+      {
+        title: "【渡会雲雀】裸の勇者 / Vaundy 【NIJISANJI COUNTDOWN LIVE “CROSSING TONES”】",
+        description:
+          "▼にじストアでのご購入はこちら https://shop.nijisanji.jp/ACN-30031.html 【Blu-ray情報】 出演者：壱百満天原サロメ / 渡会雲雀 / 石神のぞみ / 赤城ウェン / 小柳ロウ",
+        hostLiverId: "hibari-watarai",
+      },
+      dataset.livers
+    );
+    expect(blurayCastAndGuest.participantIds).toEqual(["hibari-watarai"]);
+
+    const blurayBonusGuest = extractCollaborators(
+      {
+        title: "【LIVE】愛して愛して愛して / 不破湊 Cover",
+        description:
+          "【Blu-ray情報】 ■豪華版 商品概要 ・不破湊 1st LIVE ②撮り下ろし映像「Club Personaへようこそ」 ゲスト：葛葉、エクス・アルビオ ・特製収納ボックス",
+        hostLiverId: "minato-fuwa",
+      },
+      dataset.livers
+    );
+    expect(blurayBonusGuest.participantIds).toEqual(["minato-fuwa"]);
+
+    const externalStaffAndMerch = extractCollaborators(
+      {
+        title: "夢追翔 MV「鈍色に拍動めく」",
+        description:
+          "●Mastering Engineer 山崎 翼 / Tsubasa Yamazaki\n◎inst : しの https://x.com/shino8820\nフミ・鈴木勝 オリジナルステッカー▼ https://booth.pm/ja/items/2889055",
+        hostLiverId: "kakeru-yumeoi",
+      },
+      dataset.livers
+    );
+    expect(externalStaffAndMerch.participantIds).toEqual(["kakeru-yumeoi"]);
+
+    const realTsubasaAndShinoCollab = extractCollaborators(
+      {
+        title: "【 ゆのっち寿司 】",
+        description: "【今回のターゲット】 @YagyuShino @HanakagoTsubasa 出演：花籠つばさ、夜牛詩乃",
+        hostLiverId: "yuno-shinomiya",
+      },
+      dataset.livers
+    );
+    expect(realTsubasaAndShinoCollab.participantIds.sort()).toEqual([
+      "shino-yagyu",
+      "tsubasa-hanakago",
+      "yuno-shinomiya",
+    ]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

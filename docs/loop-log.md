@@ -899,6 +899,18 @@
   - 新着配信・カバー動画に対する `inferGameTag` / コラボ抽出精度の継続点検
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 91（2026-12-30）— 日次自律ループ: 日本語表記すぺしゃーれ歌リレー・Blu-ray情報・外部スタッフ/グッズのコラボ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,461` 件・公開配信 `6,078` 件 / `9,833` エッジ / 越境 `1,930` / `49` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `gameTag` 付与 `2,316 / 6,078` 件）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,252` URL）正常・メン限タイトル/フラグ混入 `0` 件・配信 `0` 件ライバー `0` 名（最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green（最新 Loop B `52621034932`）。一方、本番 `6,078` 件のコラボ抽出を監査した結果、① 日本語表記 `すぺしゃーれ二周年記念 歌ってみたリレー` / `すぺしゃーれ2周年記念歌ってみたリレー`（`rss-TDNICA47KY8`, `rss-J4dwNXUFOeQ` 各4名誤リンク）、② 単独ライブ映像クリップ末尾の `【Blu-ray情報】` 出演者・特典ゲスト欄（`rss-Ax1aEWHesVk` 4名誤リンク、`rss-Bbc670Y_z7o` 2名誤リンク）、③ 外部マスタリングエンジニア `山崎 翼 / Tsubasa Yamazaki`（`rss-eOQpqmra3fI`, `rss--e8Bj9l-G3w` による `花籠つばさ` 誤検出）、④ 外部 Inst 制作者 `◎inst : しの`（`rss-xXgrF82G40M` による `夜牛詩乃` 誤検出）、⑤ グッズ宣伝 `フミ・鈴木勝 オリジナルステッカー`（`rss-TxNZ49Yv6n4` による `鈴木勝` 誤検出）の計 `8` 配信・`18` リンクの誤検出を特定
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `山崎 翼 / Tsubasa Yamazaki` 除外を追加
+  - `stripCollabDescriptionBoilerplate` に `すぺしゃーれ(?:二|2)周年記念\s*歌ってみたリレー` ブロック、`【Blu-ray情報】` ブロック、`◎inst : しの` 外部クレジット、`フミ・鈴木勝 オリジナルステッカー` 宣伝文の安全除去を追加
+  - 本番 `6,078` 件に対する実モジュール照合で **`8` 配信・`18` リンクの誤検出除去（単独化 `8` 件、真陽性除去/意図しない追加 `0` 件、ゼロ配信ライバー `0` 名）** を確認し、ゴールデンセット 1 ケース（計 `26` ケース）と単体回帰テスト 1 件（6 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 141/141 PASS**）、`pnpm run build` PASS（ローカル `6,078` 配信 / `9,833` エッジ / `49` インサイト / `sitemap.xml` `16,252` URL / Worker SSR `1,511.85 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6078 -> 6078`）
+- **次回候補**:
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
+  - 新着配信・カバー動画に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
