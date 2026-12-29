@@ -293,6 +293,18 @@ async function run() {
     }
   });
 
+  await assertOk("/api/livers/kanae/media", (body) => {
+    const data = JSON.parse(body);
+    if (
+      data.liverId !== "kanae" ||
+      !data.counts ||
+      typeof data.counts.all !== "number" ||
+      !Array.isArray(data.items)
+    ) {
+      throw new Error("Unexpected /api/livers/kanae/media payload");
+    }
+  });
+
   await assertOk("/api/pairs/mito-tsukino/kenmochi-toya", (body) => {
     const data = JSON.parse(body);
     if (!data.shortestPath || data.shortestPath.length < 2) {

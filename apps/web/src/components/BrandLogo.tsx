@@ -195,7 +195,7 @@ interface BrandLogoProps {
 
 export function BrandLogo({
   size = "md",
-  showSubtitle = true,
+  showSubtitle = false,
 }: BrandLogoProps) {
   const iconClass = size === "sm" ? "h-7 w-7 shrink-0" : "h-9 w-9 shrink-0 rounded-xl shadow-sm";
   const wordmarkClass =

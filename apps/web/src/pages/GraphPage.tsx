@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
+  BarChart3,
   Check,
   Copy,
   ExternalLink,
-  Filter,
   Focus,
   Globe2,
+  Network,
   Plus,
   RotateCcw,
+  SlidersHorizontal,
   X,
 } from "lucide-react";
 import type {
@@ -26,7 +28,9 @@ import {
 import { BranchBadge } from "../components/BranchBadge";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
+import { LiverCombobox } from "../components/LiverCombobox";
 import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
+import { SectionSubNav } from "../components/SectionSubNav";
 import { ShareButtons } from "../components/ShareButtons";
 
 interface GraphPageProps {
@@ -55,6 +59,15 @@ const ALLOWED_QUALIFIERS = [
 ] as const satisfies readonly RelationQualifierKind[];
 const ALLOWED_QUALIFIER_SET = new Set<string>(ALLOWED_QUALIFIERS);
 
+const EDGE_KIND_LABELS: Record<EdgeKind, string> = {
+  collab: "コラボ配信",
+  music: "歌・音楽",
+  unit: "ユニット",
+  wave: "同期",
+  event: "大型企画",
+  relation: "関係性修飾",
+};
+
 export function GraphPage({ snapshot, onNavigate, onOpenSubmit }: GraphPageProps) {
   const [branch, setBranch] = useState<BranchFilter>("ALL");
   const [edgeKind, setEdgeKind] = useState<"ALL" | EdgeKind>("ALL");
@@ -64,7 +77,7 @@ export function GraphPage({ snapshot, onNavigate, onOpenSubmit }: GraphPageProps
   const [hideEventOnlyEdges, setHideEventOnlyEdges] = useState(true);
   const [focusId, setFocusId] = useState<string>("");
   const [groupOrEventFocus, setGroupOrEventFocus] = useState<string>("");
-  const [darkTheme, setDarkTheme] = useState(true);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null);
   const [selectedEdge, setSelectedEdge] = useState<GraphEdge | null>(null);
 
@@ -121,6 +134,7 @@ export function GraphPage({ snapshot, onNavigate, onOpenSubmit }: GraphPageProps
     }
     if (rawQualifier && ALLOWED_QUALIFIER_SET.has(rawQualifier)) {
       setQualifierKind(rawQualifier as RelationQualifierKind);
+      setAdvancedOpen(true);
     }
 
     if (rawFocus && validLiverIds.has(rawFocus)) {
@@ -129,9 +143,11 @@ export function GraphPage({ snapshot, onNavigate, onOpenSubmit }: GraphPageProps
     } else if (rawGroup && validGroupIds.has(rawGroup)) {
       setGroupOrEventFocus(`group:${rawGroup}`);
       setFocusId("");
+      setAdvancedOpen(true);
     } else if (rawEvent && validEventIds.has(rawEvent)) {
       setGroupOrEventFocus(`event:${rawEvent}`);
       setFocusId("");
+      setAdvancedOpen(true);
     }
 
     if (rawFrom && rawTo && validLiverIds.has(rawFrom) && validLiverIds.has(rawTo)) {
@@ -375,17 +391,26 @@ export function GraphPage({ snapshot, onNavigate, onOpenSubmit }: GraphPageProps
     return { hopCount, url, text };
   }, [shortestPathIds, liverMap, pathFrom, pathTo]);
 
+  const activeAdvancedCount =
+    (edgeKind !== "ALL" ? 1 : 0) +
+    (qualifierKind !== "ALL" ? 1 : 0) +
+    (period !== "ALL" ? 1 : 0) +
+    (groupOrEventFocus ? 1 : 0) +
+    (!includeGraduated ? 1 : 0) +
+    (!hideEventOnlyEdges ? 1 : 0);
+
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">
-            ナレッジグラフ・エクスプローラー
-          </h1>
-          <p className="mt-1 text-xs text-slate-600">
-            {`表示中: ${filtered.nodes.length} ライバー / ${filtered.edges.length} つながり（ドラッグで移動・ホイールで拡大縮小）`}
-          </p>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <SectionSubNav
+          currentPath="/graph"
+          onNavigate={onNavigate}
+          ariaLabel="グラフ・統計の切替"
+          items={[
+            { label: "相関グラフ", path: "/graph", icon: Network },
+            { label: "統計・ランキング", path: "/stats", icon: BarChart3 },
+          ]}
+        />
 
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -405,160 +430,186 @@ export function GraphPage({ snapshot, onNavigate, onOpenSubmit }: GraphPageProps
               </>
             )}
           </button>
-          <button
-            onClick={() => setDarkTheme((d) => !d)}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            {darkTheme ? "☀ ライト背景" : "🌙 ダーク背景"}
-          </button>
         </div>
       </div>
 
-      {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-        <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
-          <Filter className="h-3.5 w-3.5" />
-          フィルタ
-        </div>
+      <div className="flex flex-wrap items-baseline gap-2.5">
+        <h1 className="text-2xl font-bold tracking-[-0.02em] text-zinc-950">
+          相関グラフ
+        </h1>
+        <span className="tabular-nums text-xs font-medium text-zinc-500">
+          {`${filtered.nodes.length}名 · ${filtered.edges.length.toLocaleString()}つながり`}
+        </span>
+      </div>
 
-        <div className="flex flex-wrap gap-0.5 rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
-          {ALLOWED_BRANCHES.map((b) => (
-            <button
-              key={b}
-              onClick={() => setBranch(b)}
-              className={`rounded-md px-2.5 py-1 transition ${
-                branch === b ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600"
-              }`}
-            >
-              {b}
-            </button>
-          ))}
-        </div>
-
-        <select
-          value={edgeKind}
-          onChange={(e) => setEdgeKind(e.target.value as "ALL" | EdgeKind)}
-          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
-        >
-          <option value="ALL">すべての関係性</option>
-          <option value="collab">コラボ配信</option>
-          <option value="music">楽曲・歌コラボ</option>
-          <option value="unit">ユニット</option>
-          <option value="wave">同期</option>
-          <option value="event">大型企画</option>
-          <option value="relation">関係性修飾</option>
-        </select>
-
-        <select
-          value={qualifierKind}
-          onChange={(e) => setQualifierKind(e.target.value as "ALL" | RelationQualifierKind)}
-          className="rounded-lg border border-rose-200 bg-rose-50/40 px-2.5 py-1.5 text-xs font-semibold text-slate-700"
-          aria-label="関係性修飾タグフィルタ"
-        >
-          <option value="ALL">すべての修飾タグ</option>
-          {ALLOWED_QUALIFIERS.map((k) => (
-            <option key={k} value={k}>
-              {RELATION_QUALIFIER_META[k].labelJa}
-            </option>
-          ))}
-        </select>
-
-        <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold" role="group" aria-label="Period filter">
-          {(
-            [
-              { id: "ALL", label: "全期間" },
-              { id: "1Y", label: "直近1年" },
-              { id: "30D", label: "直近30日" },
-            ] as const
-          ).map((p) => (
-            <button
-              key={p.id}
-              onClick={() => setPeriod(p.id)}
-              className={`rounded-md px-2.5 py-1 transition ${
-                period === p.id ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600"
-              }`}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-
-        <select
-          value={focusId}
-          onChange={(e) => handleFocusChange(e.target.value)}
-          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
-        >
-          <option value="">ユニバース（全体表示）</option>
-          {snapshot.livers.map((l) => (
-            <option key={l.id} value={l.id}>
-              フォーカス: {l.nameJa}
-            </option>
-          ))}
-        </select>
-
-        <select
-          value={groupOrEventFocus}
-          onChange={(e) => handleGroupOrEventChange(e.target.value)}
-          className="rounded-lg border border-indigo-200 bg-indigo-50/40 px-2.5 py-1.5 text-xs font-semibold text-slate-700"
-          aria-label="ユニット・企画フォーカス"
-        >
-          <option value="">ユニット・企画指定なし</option>
-          <optgroup label="ユニット・同期">
-            {snapshot.groups.map((g) => (
-              <option key={g.id} value={`group:${g.id}`}>
-                {g.nameJa}
-              </option>
+      {/* 2-Tier Filter Bar */}
+      <div className="editorial-card space-y-3 rounded-3xl p-3.5 sm:p-4">
+        {/* Primary row */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap gap-0.5 rounded-full bg-zinc-900/[0.05] p-1 text-xs font-semibold">
+            {ALLOWED_BRANCHES.map((b) => (
+              <button
+                key={b}
+                type="button"
+                onClick={() => setBranch(b)}
+                className={`rounded-full px-3 py-1 transition ${
+                  branch === b ? "bg-zinc-950 text-white shadow-sm" : "text-zinc-600 hover:text-zinc-950"
+                }`}
+              >
+                {b === "ALL" ? "すべて" : b}
+              </button>
             ))}
-          </optgroup>
-          <optgroup label="大型企画">
-            {snapshot.events.map((ev) => (
-              <option key={ev.id} value={`event:${ev.id}`}>
-                {ev.nameJa}
-              </option>
-            ))}
-          </optgroup>
-        </select>
+          </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-slate-700">
-          <input
-            type="checkbox"
-            checked={includeGraduated}
-            onChange={(e) => setIncludeGraduated(e.target.checked)}
-            className="rounded border-slate-300 text-indigo-600"
-          />
-          卒業ライバーを含む
-        </label>
+          <div className="min-w-0 flex-1 basis-56 sm:max-w-xs">
+            <LiverCombobox
+              livers={snapshot.livers}
+              value={focusId}
+              onChange={handleFocusChange}
+              allowEmpty
+              emptyLabel="ユニバース（全体表示）"
+              ariaLabel="ライバーフォーカス"
+            />
+          </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-slate-700">
-          <input
-            type="checkbox"
-            checked={hideEventOnlyEdges}
-            onChange={(e) => setHideEventOnlyEdges(e.target.checked)}
-            className="rounded border-slate-300 text-indigo-600"
-          />
-          <span>
-            大型企画のみの線を省略
-            {filtered.omittedEventOnlyCount > 0 && (
-              <span className="ml-1 text-[11px] font-normal text-slate-500">
-                {`（${filtered.omittedEventOnlyCount}件省略中）`}
-              </span>
-            )}
-          </span>
-        </label>
-
-        {hasActiveFilter && (
           <button
             type="button"
-            onClick={handleResetFilters}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+            onClick={() => setAdvancedOpen((v) => !v)}
+            aria-expanded={advancedOpen}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+              advancedOpen || activeAdvancedCount > 0
+                ? "border-indigo-200 bg-indigo-50 text-indigo-700"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
           >
-            <RotateCcw className="h-3.5 w-3.5" />
-            リセット
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span>詳細フィルタ</span>
+            {activeAdvancedCount > 0 && (
+              <span className="rounded-full bg-indigo-600 px-1.5 py-0.5 text-[10px] font-extrabold leading-none text-white">
+                {activeAdvancedCount}
+              </span>
+            )}
           </button>
+
+          {hasActiveFilter && (
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              リセット
+            </button>
+          )}
+        </div>
+
+        {/* Collapsible Advanced Panel */}
+        {advancedOpen && (
+          <div className="flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-3">
+            <select
+              value={edgeKind}
+              onChange={(e) => setEdgeKind(e.target.value as "ALL" | EdgeKind)}
+              aria-label="関係性の種別"
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+            >
+              <option value="ALL">すべての関係性</option>
+              <option value="collab">コラボ配信</option>
+              <option value="music">歌・音楽</option>
+              <option value="unit">ユニット</option>
+              <option value="wave">同期</option>
+              <option value="event">大型企画</option>
+              <option value="relation">関係性修飾</option>
+            </select>
+
+            <select
+              value={qualifierKind}
+              onChange={(e) => setQualifierKind(e.target.value as "ALL" | RelationQualifierKind)}
+              className="rounded-lg border border-rose-200 bg-rose-50/40 px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+              aria-label="関係性修飾タグフィルタ"
+            >
+              <option value="ALL">すべての修飾タグ</option>
+              {ALLOWED_QUALIFIERS.map((k) => (
+                <option key={k} value={k}>
+                  {RELATION_QUALIFIER_META[k].labelJa}
+                </option>
+              ))}
+            </select>
+
+            <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold" role="group" aria-label="Period filter">
+              {(
+                [
+                  { id: "ALL", label: "全期間" },
+                  { id: "1Y", label: "直近1年" },
+                  { id: "30D", label: "直近30日" },
+                ] as const
+              ).map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setPeriod(p.id)}
+                  className={`rounded-md px-2.5 py-1 transition ${
+                    period === p.id ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+
+            <select
+              value={groupOrEventFocus}
+              onChange={(e) => handleGroupOrEventChange(e.target.value)}
+              className="max-w-full rounded-lg border border-indigo-200 bg-indigo-50/40 px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+              aria-label="ユニット・企画フォーカス"
+            >
+              <option value="">ユニット・企画指定なし</option>
+              <optgroup label="ユニット・同期">
+                {snapshot.groups.map((g) => (
+                  <option key={g.id} value={`group:${g.id}`}>
+                    {g.nameJa}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="大型企画">
+                {snapshot.events.map((ev) => (
+                  <option key={ev.id} value={`event:${ev.id}`}>
+                    {ev.nameJa}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-slate-700">
+              <input
+                type="checkbox"
+                checked={includeGraduated}
+                onChange={(e) => setIncludeGraduated(e.target.checked)}
+                className="rounded border-slate-300 text-indigo-600"
+              />
+              卒業ライバーを含む
+            </label>
+
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-slate-700">
+              <input
+                type="checkbox"
+                checked={hideEventOnlyEdges}
+                onChange={(e) => setHideEventOnlyEdges(e.target.checked)}
+                className="rounded border-slate-300 text-indigo-600"
+              />
+              <span>
+                大型企画のみの線を省略
+                {filtered.omittedEventOnlyCount > 0 && (
+                  <span className="ml-1 text-[11px] font-normal text-slate-500">
+                    {`（${filtered.omittedEventOnlyCount}件省略中）`}
+                  </span>
+                )}
+              </span>
+            </label>
+          </div>
         )}
 
         {activeGroupOrEvent && (
-          <div className="flex basis-full flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5">
+          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-800">
               <span
                 className="h-2 w-2 rounded-full"
@@ -589,14 +640,14 @@ export function GraphPage({ snapshot, onNavigate, onOpenSubmit }: GraphPageProps
 
       {/* Main Graph + Inspector */}
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-8">
+        <div className="space-y-3 lg:col-span-8">
           <KnowledgeGraphCanvas
             nodes={filtered.nodes}
             edges={filtered.edges}
             selectedNodeId={activeSelectedNode?.id}
             selectedEdgeId={activeSelectedEdge?.id}
             highlightNodeIds={highlightNodeIds}
-            darkTheme={darkTheme}
+            darkTheme
             height={560}
             onSelectNode={(n) => {
               setSelectedNode(n);
@@ -607,6 +658,79 @@ export function GraphPage({ snapshot, onNavigate, onOpenSubmit }: GraphPageProps
               if (e) setSelectedNode(null);
             }}
           />
+
+          {/* Mobile Quick Selection Bar (below canvas, visible < lg) */}
+          {(activeSelectedNode || activeSelectedEdge) && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-indigo-200 bg-indigo-50/80 p-3 lg:hidden">
+              {activeSelectedNode && (
+                <>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <LiverAvatar
+                      name={activeSelectedNode.nameJa}
+                      avatarUrl={activeSelectedNode.avatarUrl}
+                      colorHex={activeSelectedNode.colorHex}
+                      oshiMark={activeSelectedNode.oshiMark}
+                      size="sm"
+                      graduated={activeSelectedNode.status === "graduated"}
+                    />
+                    <span className="truncate text-sm font-extrabold text-slate-900">
+                      {activeSelectedNode.nameJa}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleFocusChange(activeSelectedNode.id)}
+                      className="rounded-lg border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-indigo-700"
+                    >
+                      フォーカス
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(`/livers/${activeSelectedNode.slug}`)}
+                      className="rounded-lg bg-indigo-600 px-2.5 py-1.5 text-[11px] font-bold text-white"
+                    >
+                      詳細へ
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedNode(null)}
+                      aria-label="選択を解除"
+                      className="rounded-lg p-1 text-slate-500 hover:bg-white"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                </>
+              )}
+              {activeSelectedEdge && (
+                <>
+                  <span className="min-w-0 truncate text-xs font-extrabold text-slate-900">
+                    {`${liverMap.get(activeSelectedEdge.source)?.nameJa ?? ""} × ${liverMap.get(activeSelectedEdge.target)?.nameJa ?? ""}`}
+                  </span>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onNavigate(`/pairs/${activeSelectedEdge.source}/${activeSelectedEdge.target}`)
+                      }
+                      className="rounded-lg bg-indigo-600 px-2.5 py-1.5 text-[11px] font-bold text-white"
+                    >
+                      年表を見る
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedEdge(null)}
+                      aria-label="選択を解除"
+                      className="rounded-lg p-1 text-slate-500 hover:bg-white"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
         </div>
 
         <aside className="space-y-4 lg:col-span-4">
@@ -687,7 +811,7 @@ export function GraphPage({ snapshot, onNavigate, onOpenSubmit }: GraphPageProps
                       key={k}
                       className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700"
                     >
-                      {k}
+                      {EDGE_KIND_LABELS[k] ?? k}
                     </span>
                   ))}
                 </div>
@@ -739,28 +863,18 @@ export function GraphPage({ snapshot, onNavigate, onOpenSubmit }: GraphPageProps
               最短経路ファインダー（六次の隔たり）
             </div>
             <div className="mt-3 space-y-2">
-              <select
+              <LiverCombobox
+                livers={snapshot.livers}
                 value={pathFrom}
-                onChange={(e) => setPathFrom(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold"
-              >
-                {snapshot.livers.map((l) => (
-                  <option key={l.id} value={l.id}>
-                    {l.nameJa}
-                  </option>
-                ))}
-              </select>
-              <select
+                onChange={setPathFrom}
+                ariaLabel="出発ライバー"
+              />
+              <LiverCombobox
+                livers={snapshot.livers}
                 value={pathTo}
-                onChange={(e) => setPathTo(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold"
-              >
-                {snapshot.livers.map((l) => (
-                  <option key={l.id} value={l.id}>
-                    {l.nameJa}
-                  </option>
-                ))}
-              </select>
+                onChange={setPathTo}
+                ariaLabel="到着ライバー"
+              />
               <div className="flex gap-2">
                 <button
                   onClick={() => setShowPath(true)}

@@ -1,4 +1,4 @@
-import type { Liver, Stream } from "@nijina/schema";
+import type { Liver, MediaFormat, Stream } from "@nijina/schema";
 
 const MEMBERS_ONLY_PATTERNS = [
   /メン限/,
@@ -699,4 +699,77 @@ export function inferGameTag(text: string, existing?: string | null): string | u
     if (re.test(normalizedText)) return tag;
   }
   return undefined;
+}
+
+const SHORT_HINT_RE = /(?:#\s*shorts?\b|#\s*ショート(?![\u30A0-\u30FFー])|\byoutube\s*shorts\b)/i;
+const LIVE_FRAME_HINT_RE = /歌枠|雑談枠|朝活|同時視聴|待機所|生放送|生配信|\bkaraoke\b|\blive\s*stream\b|\bstreaming\b/i;
+const VIDEO_UPLOAD_HINT_RE =
+  /歌ってみ(?:た|ました)|踊ってみ(?:た|ました)|(?:#|【\s*)(?:歌みた|踊みた)|オリジナル曲|オリジナルソング|オリ曲|演奏動画|演奏してみた|弾いてみた|切り抜き動画|official\s*(?:music\s*)?video|\boriginal\s+song\b|(?<![a-z])mv(?![a-z])|\bcover\b|\bmusic\s*video\b/i;
+
+export function inferMediaFormat(input: {
+  mediaFormat?: MediaFormat | null;
+  url?: string | null;
+  title?: string;
+  streamType?: string;
+}): MediaFormat {
+  if (
+    input.mediaFormat === "video" ||
+    input.mediaFormat === "short" ||
+    input.mediaFormat === "stream"
+  ) {
+    return input.mediaFormat;
+  }
+  if (input.url && /\/shorts\//i.test(input.url)) {
+    return "short";
+  }
+  const title = input.title ?? "";
+  if (SHORT_HINT_RE.test(title)) {
+    return "short";
+  }
+  if (!LIVE_FRAME_HINT_RE.test(title) && VIDEO_UPLOAD_HINT_RE.test(title)) {
+    return "video";
+  }
+  return "stream";
+}
+
+/**
+ * Keeps up to `minPerLiverPerFormat` newest items per (hostLiverId, mediaFormat)
+ * so high-frequency live streamers cannot crowd out videos and Shorts when
+ * trimming to `maxTotal`.
+ */
+export function mergeStreamsBalanced(
+  streams: Stream[],
+  maxTotal = 6000,
+  minPerLiverPerFormat = 8
+): Stream[] {
+  const sorted = [...streams].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  if (sorted.length <= maxTotal) return sorted;
+
+  const bucketCounts = new Map<string, number>();
+  const reserved: Stream[] = [];
+  const overflow: Stream[] = [];
+
+  for (const stream of sorted) {
+    const format = inferMediaFormat({
+      mediaFormat: stream.mediaFormat,
+      title: stream.title,
+      streamType: stream.streamType,
+    });
+    const key = `${stream.hostLiverId}::${format}`;
+    const count = bucketCounts.get(key) ?? 0;
+    if (count < minPerLiverPerFormat) {
+      bucketCounts.set(key, count + 1);
+      reserved.push(stream);
+    } else {
+      overflow.push(stream);
+    }
+  }
+
+  if (reserved.length >= maxTotal) {
+    return reserved.slice(0, maxTotal);
+  }
+  const remaining = maxTotal - reserved.length;
+  return [...reserved, ...overflow.slice(0, remaining)].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt)
+  );
 }

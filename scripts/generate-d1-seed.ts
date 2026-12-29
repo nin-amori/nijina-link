@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { loadMasterDataset } from "@nijina/graph-engine/loader";
+import { inferMediaFormat } from "@nijina/graph-engine";
 
 function sqlStr(value: string | undefined | null): string {
   if (value === undefined || value === null) return "NULL";
@@ -63,8 +64,13 @@ for (const g of dataset.groups) {
 }
 
 for (const s of dataset.streams) {
+  const mediaFormat = inferMediaFormat({
+    mediaFormat: s.mediaFormat,
+    title: s.title,
+    streamType: s.streamType,
+  });
   lines.push(
-    `INSERT OR REPLACE INTO streams (id, youtube_video_id, title, description, host_liver_id, participant_ids_json, published_at, scheduled_at, status, stream_type, game_tag, event_id, is_members_only, added_via, updated_at) VALUES (${[
+    `INSERT OR REPLACE INTO streams (id, youtube_video_id, title, description, host_liver_id, participant_ids_json, published_at, scheduled_at, status, stream_type, media_format, game_tag, event_id, is_members_only, added_via, updated_at) VALUES (${[
       sqlStr(s.id),
       sqlStr(s.youtubeVideoId),
       sqlStr(s.title),
@@ -75,6 +81,7 @@ for (const s of dataset.streams) {
       sqlStr(s.scheduledAt ?? null),
       sqlStr(s.status),
       sqlStr(s.streamType),
+      sqlStr(mediaFormat),
       sqlStr(s.gameTag ?? null),
       sqlStr(s.eventId ?? null),
       "0",

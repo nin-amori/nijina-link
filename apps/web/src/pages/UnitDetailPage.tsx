@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { ArrowLeft, Calendar, Network, Plus, Sparkles, Users } from "lucide-react";
+import { Calendar, Network, Plus, Sparkles, Users } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { navigateToScheduleGame } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
+import { Breadcrumb } from "../components/Breadcrumb";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { StreamCard } from "../components/StreamCard";
@@ -83,13 +84,14 @@ export function UnitDetailPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          onClick={() => onNavigate("/units")}
-          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          ユニット一覧に戻る
-        </button>
+        <Breadcrumb
+          onNavigate={onNavigate}
+          items={[
+            { label: "ホーム", path: "/" },
+            { label: "ユニット・企画", path: "/units" },
+            { label: group.nameJa },
+          ]}
+        />
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -103,9 +105,14 @@ export function UnitDetailPage({
         </div>
       </div>
 
-      {/* Header Card */}
-      <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-        <div className="h-3 w-full" style={{ backgroundColor: group.colorHex }} />
+      {/* Header Card with ambient theme color glow */}
+      <section
+        className="editorial-card overflow-hidden rounded-3xl"
+        style={{
+          backgroundImage: `radial-gradient(640px circle at 0% 0%, ${group.colorHex}20, transparent 58%)`,
+        }}
+      >
+        <div className="h-1 w-full" style={{ backgroundColor: group.colorHex }} />
         <div className="flex flex-col justify-between gap-6 p-6 md:flex-row md:items-center">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">

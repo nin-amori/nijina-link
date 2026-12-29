@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildYouTubePlaylistFeeds,
   computeDiffEntries,
   decodeXmlEntities,
   parseYouTubeRssXml,
@@ -7,7 +8,33 @@ import {
 } from "../../../workers/poller/src/rss";
 
 describe("poller RSS parsing and diff-only D1 writes", () => {
-  it("decodes XML entities, normalizes whitespace, and flags members-only titles", () => {
+  it("builds UULF (video), UUSH (short), and UULV (stream) playlist feeds for UC channels", () => {
+    const feeds = buildYouTubePlaylistFeeds("UCIeSUTOTkF9Hs7q3SGcO-Ow");
+    expect(feeds).toEqual([
+      {
+        mediaFormat: "video",
+        url: "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFIeSUTOTkF9Hs7q3SGcO-Ow",
+      },
+      {
+        mediaFormat: "short",
+        url: "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHIeSUTOTkF9Hs7q3SGcO-Ow",
+      },
+      {
+        mediaFormat: "stream",
+        url: "https://www.youtube.com/feeds/videos.xml?playlist_id=UULVIeSUTOTkF9Hs7q3SGcO-Ow",
+      },
+    ]);
+
+    const fallback = buildYouTubePlaylistFeeds("custom-handle");
+    expect(fallback).toEqual([
+      {
+        mediaFormat: "stream",
+        url: "https://www.youtube.com/feeds/videos.xml?channel_id=custom-handle",
+      },
+    ]);
+  });
+
+  it("decodes XML entities, detects /shorts/ links, respects defaultMediaFormat, and flags members-only", () => {
     expect(decodeXmlEntities("A &amp; B &lt;C&gt; &quot;D&quot; &#39;E&#39;")).toBe(
       `A & B <C> "D" 'E'`
     );
@@ -17,7 +44,15 @@ describe("poller RSS parsing and diff-only D1 writes", () => {
         <entry>
           <yt:videoId>vid00000001</yt:videoId>
           <title>  APEX &amp;   雑談 &quot;夜枠&quot; &#39;テスト&#39;  </title>
+          <link rel="alternate" href="https://www.youtube.com/watch?v=vid00000001"/>
+          <media:description>通常配信の概要欄です</media:description>
           <published>2026-12-27T10:00:00+00:00</published>
+        </entry>
+        <entry>
+          <yt:videoId>sh000000001</yt:videoId>
+          <title>歌ってみたショート</title>
+          <link rel="alternate" href="https://www.youtube.com/shorts/sh000000001"/>
+          <published>2026-12-27T09:30:00+00:00</published>
         </entry>
         <entry>
           <yt:videoId>vid00000002</yt:videoId>
@@ -27,27 +62,40 @@ describe("poller RSS parsing and diff-only D1 writes", () => {
       </feed>
     `;
 
-    const parsed = parseYouTubeRssXml(xml);
+    const parsed = parseYouTubeRssXml(xml, "video");
     expect(parsed).toEqual([
       {
         videoId: "vid00000001",
         title: `APEX & 雑談 "夜枠" 'テスト'`,
+        description: "通常配信の概要欄です",
         publishedAt: "2026-12-27T10:00:00+00:00",
+        mediaFormat: "video",
+        excluded: false,
+      },
+      {
+        videoId: "sh000000001",
+        title: "歌ってみたショート",
+        description: "",
+        publishedAt: "2026-12-27T09:30:00+00:00",
+        mediaFormat: "short",
         excluded: false,
       },
       {
         videoId: "vid00000002",
         title: "【メン限】まったり雑談",
+        description: "",
         publishedAt: "2026-12-27T09:00:00+00:00",
+        mediaFormat: "video",
         excluded: true,
       },
     ]);
   });
 
-  it("skips unchanged entries, writes only inserts and title updates, and deduplicates video IDs", () => {
-    const existing = new Map<string, string>([
-      ["unchanged01", "同じタイトル"],
-      ["updated0001", "旧タイトル"],
+  it("skips unchanged entries, updates changed title or mediaFormat, and deduplicates by priority short > video > stream", () => {
+    const existing = new Map([
+      ["unchanged01", { title: "同じタイトル", mediaFormat: "stream" as const }],
+      ["updated0001", { title: "旧タイトル", mediaFormat: "stream" as const }],
+      ["reclass0001", { title: "歌ってみた", mediaFormat: "stream" as const }],
     ]);
 
     const diff = computeDiffEntries(
@@ -57,24 +105,35 @@ describe("poller RSS parsing and diff-only D1 writes", () => {
           title: "同じタイトル",
           liverId: "kanae",
           publishedAt: "2026-12-27T08:00:00Z",
+          mediaFormat: "stream",
         },
         {
           videoId: "updated0001",
           title: "新タイトル（更新済み）",
           liverId: "kuzuha",
           publishedAt: "2026-12-27T09:00:00Z",
+          mediaFormat: "stream",
+        },
+        {
+          videoId: "reclass0001",
+          title: "歌ってみた",
+          liverId: "mito-tsukino",
+          publishedAt: "2026-12-27T09:30:00Z",
+          mediaFormat: "video",
         },
         {
           videoId: "newvideo001",
-          title: "新規配信",
+          title: "新規アイテム",
           liverId: "mito-tsukino",
           publishedAt: "2026-12-27T10:00:00Z",
+          mediaFormat: "stream",
         },
         {
           videoId: "newvideo001",
-          title: "重複候補",
+          title: "新規アイテム",
           liverId: "mito-tsukino",
           publishedAt: "2026-12-27T10:00:00Z",
+          mediaFormat: "short",
         },
       ],
       existing
@@ -82,20 +141,30 @@ describe("poller RSS parsing and diff-only D1 writes", () => {
 
     expect(diff.unchangedSkipped).toBe(1);
     expect(diff.insertedNew).toBe(1);
-    expect(diff.updatedTitle).toBe(1);
+    expect(diff.updatedTitle).toBe(2);
     expect(diff.toWrite).toEqual([
       {
         videoId: "updated0001",
         title: "新タイトル（更新済み）",
         liverId: "kuzuha",
         publishedAt: "2026-12-27T09:00:00Z",
+        mediaFormat: "stream",
+        changeKind: "update",
+      },
+      {
+        videoId: "reclass0001",
+        title: "歌ってみた",
+        liverId: "mito-tsukino",
+        publishedAt: "2026-12-27T09:30:00Z",
+        mediaFormat: "video",
         changeKind: "update",
       },
       {
         videoId: "newvideo001",
-        title: "新規配信",
+        title: "新規アイテム",
         liverId: "mito-tsukino",
         publishedAt: "2026-12-27T10:00:00Z",
+        mediaFormat: "short",
         changeKind: "insert",
       },
     ]);

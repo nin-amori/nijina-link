@@ -226,13 +226,13 @@ export function SubmissionModal({
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
               <Sparkles className="h-3.5 w-3.5" />
-              Loop C · Gemini Decisions API
+              コミュニティ情報提供
             </div>
             <h2 className="mt-1.5 text-lg font-extrabold text-slate-900">
               ナレッジグラフに情報を提供
             </h2>
             <p className="mt-1 text-xs text-slate-500">
-              投稿内容はそのまま公開されず、Decisions APIで多軸審査 → 一次ソース裏取り調査を通過したもののみ反映されます。
+              投稿内容はそのまま公開されず、AIによる自動審査と公式ソースの裏取り確認を通過したもののみ反映されます。
             </p>
           </div>
           <button
@@ -399,7 +399,7 @@ export function SubmissionModal({
                 disabled={submitting}
                 className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-pink-600 py-2.5 text-sm font-bold text-white shadow-sm transition hover:opacity-95 disabled:opacity-60"
               >
-                {submitting ? "Decisions API で審査中..." : "送信して自動審査する"}
+                {submitting ? "自動審査中..." : "送信して自動審査する"}
               </button>
             </form>
 

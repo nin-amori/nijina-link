@@ -210,10 +210,51 @@ export function isCrossBranchStream(stream: Stream, liverMap: Map<string, Liver>
 }
 
 export const SCHEDULE_GAME_PRESET_KEY = "nijina_schedule_game_preset";
+export const SCHEDULE_TAB_PRESET_KEY = "nijina_schedule_tab_preset";
+
+export type ScheduleTab = "archives" | "live" | "birthdays";
+
+export interface LiverMediaResponse {
+  liverId: string;
+  slug: string;
+  source: "d1+snapshot" | "snapshot";
+  counts: {
+    all: number;
+    stream: number;
+    video: number;
+    short: number;
+    host: number;
+    guest: number;
+    collab: number;
+  };
+  total: number;
+  items: Stream[];
+}
+
+export async function fetchLiverMedia(slug: string): Promise<LiverMediaResponse | null> {
+  try {
+    const res = await fetch(`/api/livers/${encodeURIComponent(slug)}/media?limit=300`);
+    if (!res.ok) return null;
+    return (await res.json()) as LiverMediaResponse;
+  } catch {
+    return null;
+  }
+}
+
+/** Navigate to /schedule pre-selected to a specific tab via sessionStorage. */
+export function navigateToScheduleTab(tab: ScheduleTab, onNavigate: (path: string) => void): void {
+  try {
+    sessionStorage.setItem(SCHEDULE_TAB_PRESET_KEY, tab);
+  } catch {
+    // Ignore storage access errors (e.g. private browsing restrictions)
+  }
+  onNavigate("/schedule");
+}
 
 /** Navigate to /schedule pre-filtered by a specific game tag via sessionStorage. */
 export function navigateToScheduleGame(tag: string, onNavigate: (path: string) => void): void {
   try {
+    sessionStorage.setItem(SCHEDULE_TAB_PRESET_KEY, "archives");
     sessionStorage.setItem(SCHEDULE_GAME_PRESET_KEY, tag);
   } catch {
     // Ignore storage access errors (e.g. private browsing restrictions)

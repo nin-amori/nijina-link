@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS streams (
   scheduled_at TEXT,
   status TEXT NOT NULL CHECK (status IN ('live', 'upcoming', 'archive', 'unavailable')),
   stream_type TEXT NOT NULL CHECK (stream_type IN ('live', 'collab', 'music', 'event', 'anniversary')),
+  media_format TEXT NOT NULL DEFAULT 'stream' CHECK (media_format IN ('video', 'short', 'stream')),
   game_tag TEXT,
   event_id TEXT,
   is_members_only INTEGER NOT NULL DEFAULT 0 CHECK (is_members_only = 0),
@@ -57,6 +58,7 @@ CREATE TABLE IF NOT EXISTS streams (
 
 CREATE INDEX IF NOT EXISTS idx_streams_status ON streams(status, scheduled_at);
 CREATE INDEX IF NOT EXISTS idx_streams_host ON streams(host_liver_id, published_at);
+CREATE INDEX IF NOT EXISTS idx_streams_host_format ON streams(host_liver_id, media_format, published_at DESC);
 
 CREATE TABLE IF NOT EXISTS graph_edges (
   id TEXT PRIMARY KEY,

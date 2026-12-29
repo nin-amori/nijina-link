@@ -4,7 +4,6 @@ import {
   Calendar,
   Film,
   Heart,
-  History,
   Home,
   Network,
   Plus,
@@ -25,7 +24,6 @@ interface HeaderProps {
   oshiCount: number;
   onOpenOshi?: () => void;
   onOpenSubmit: () => void;
-  onOpenSubmissionHistory?: () => void;
   livers: Liver[];
   groups?: GraphSnapshot["groups"];
   events?: GraphSnapshot["events"];
@@ -38,7 +36,6 @@ export function Header({
   oshiCount,
   onOpenOshi,
   onOpenSubmit,
-  onOpenSubmissionHistory,
   livers,
   groups = [],
   events = [],
@@ -184,9 +181,10 @@ export function Header({
   const quickJumpItems = useMemo(
     () => [
       { path: "/livers", label: "ライバー一覧", icon: User },
-      { path: "/stats", label: "統計・ランキング", icon: BarChart3 },
       { path: "/graph", label: "相関グラフ", icon: Network },
-      { path: "/units", label: "ユニット一覧", icon: Users },
+      { path: "/stats", label: "統計・ランキング", icon: BarChart3 },
+      { path: "/schedule", label: "配信アーカイブ", icon: Calendar },
+      { path: "/units", label: "ユニット・同期", icon: Users },
       { path: "/events", label: "大型企画", icon: Trophy },
     ],
     []
@@ -462,195 +460,222 @@ export function Header({
   };
 
   const navItems = [
-    { path: "/", label: "ホーム", icon: Home },
-    { path: "/graph", label: "グラフ", icon: Network },
-    { path: "/schedule", label: "予定", icon: Calendar },
-    { path: "/units", label: "ユニット", icon: Users },
-    { path: "/events", label: "企画", icon: Trophy },
+    {
+      path: "/",
+      label: "ホーム",
+      icon: Home,
+      isActive: (p: string) => p === "/",
+    },
+    {
+      path: "/graph",
+      label: "グラフ・統計",
+      icon: Network,
+      isActive: (p: string) => p === "/graph" || p === "/stats",
+    },
+    {
+      path: "/livers",
+      label: "ライバー",
+      icon: User,
+      isActive: (p: string) =>
+        p === "/livers" || p.startsWith("/livers/") || p.startsWith("/pairs/"),
+    },
+    {
+      path: "/schedule",
+      label: "配信・予定",
+      icon: Calendar,
+      isActive: (p: string) => p === "/schedule" || p.startsWith("/streams/"),
+    },
+    {
+      path: "/units",
+      label: "ユニット・企画",
+      icon: Users,
+      isActive: (p: string) =>
+        p === "/units" ||
+        p.startsWith("/units/") ||
+        p === "/events" ||
+        p.startsWith("/events/"),
+    },
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-      <div className="rainbow-border h-1 w-full" />
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 px-3 py-3 sm:gap-3 sm:px-6">
-        <button
-          onClick={() => onNavigate("/")}
-          className="flex shrink-0 items-center transition hover:opacity-85"
-          aria-label="にじナ！ ホーム"
-        >
-          <BrandLogo />
-        </button>
+    <>
+      <header className="sticky top-0 z-40 border-b border-zinc-900/[0.06] bg-[#F7F7F5]/85 backdrop-blur-xl">
+        <div className="rainbow-border h-[2px] w-full" />
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6">
+          <button
+            onClick={() => onNavigate("/")}
+            className="flex shrink-0 items-center transition hover:opacity-80"
+            aria-label="にじナ！ ホーム"
+          >
+            <BrandLogo />
+          </button>
 
-        <nav className="hidden shrink-0 items-center gap-1 lg:flex">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active =
-              item.path === "/" ? currentPath === "/" : currentPath.startsWith(item.path);
-            return (
-              <button
-                key={item.path}
-                onClick={() => onNavigate(item.path)}
-                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold transition ${
-                  active
-                    ? "bg-indigo-50 text-indigo-700"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+          <nav aria-label="メインナビゲーション" className="hidden shrink-0 items-center gap-0.5 rounded-full border border-zinc-900/[0.06] bg-white/75 p-1 shadow-[0_1px_2px_rgba(24,24,27,0.03)] lg:flex">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = item.isActive(currentPath);
+              return (
+                <button
+                  key={item.path}
+                  onClick={() => onNavigate(item.path)}
+                  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition ${
+                    active
+                      ? "bg-zinc-950 text-white shadow-sm"
+                      : "text-zinc-600 hover:bg-zinc-900/[0.05] hover:text-zinc-950"
+                  }`}
+                >
+                  <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? "text-white" : "text-zinc-400"}`} />
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {/* Desktop / Tablet Omni-Search */}
+            <div ref={searchRef} className="relative hidden sm:block">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
+              <input
+                ref={desktopInputRef}
+                type="search"
+                value={query}
+                onFocus={() => setOpen(true)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setOpen(true);
+                }}
+                onKeyDown={(e) => handleKeyDown(e, false)}
+                placeholder="検索..."
+                aria-label="全体検索"
+                className={`w-36 rounded-full border border-zinc-900/10 bg-white/90 py-1.5 pl-8 text-xs font-medium text-zinc-900 outline-none transition focus:w-48 focus:border-zinc-900/30 focus:bg-white focus:ring-2 focus:ring-zinc-900/5 xl:w-40 xl:focus:w-48 ${
+                  !query && !open ? "pr-7" : "pr-3"
                 }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                {item.label}
-              </button>
-            );
-          })}
-        </nav>
+              />
+              {!query && !open && (
+                <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-sans text-[10px] font-semibold leading-none text-zinc-400">
+                  /
+                </kbd>
+              )}
+              {open && (
+                <div className="absolute right-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-zinc-900/10 bg-white shadow-[0_16px_40px_-16px_rgba(24,24,27,0.22)]">
+                  {isQueryEmpty ? renderQuickJump() : renderResults()}
+                </div>
+              )}
+            </div>
 
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-          {/* Desktop / Tablet Omni-Search */}
-          <div ref={searchRef} className="relative hidden sm:block">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-            <input
-              ref={desktopInputRef}
-              type="search"
-              value={query}
-              onFocus={() => setOpen(true)}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setOpen(true);
+            {/* Mobile Search Toggle */}
+            <button
+              ref={mobileToggleRef}
+              type="button"
+              onClick={() => {
+                setMobileSearchOpen((prev) => {
+                  const next = !prev;
+                  if (next) setOpen(true);
+                  return next;
+                });
               }}
-              onKeyDown={(e) => handleKeyDown(e, false)}
-              placeholder="検索..."
-              aria-label="全体検索"
-              className={`w-36 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 text-xs font-medium text-slate-800 outline-none transition focus:w-48 focus:border-indigo-400 focus:bg-white xl:w-44 xl:focus:w-52 ${
-                !query && !open ? "pr-7" : "pr-2.5"
-              }`}
-            />
-            {!query && !open && (
-              <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 py-0.5 font-sans text-[10px] font-semibold leading-none text-slate-400">
-                /
-              </kbd>
-            )}
-            {open && (
-              <div className="absolute right-0 top-full z-50 mt-1.5 w-72 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
-                {isQueryEmpty ? renderQuickJump() : renderResults()}
-              </div>
-            )}
-          </div>
+              aria-label="検索を開く"
+              aria-expanded={mobileSearchOpen}
+              className="flex shrink-0 items-center justify-center rounded-full border border-zinc-900/10 bg-white p-1.5 text-zinc-700 transition hover:bg-zinc-50 sm:hidden"
+            >
+              {mobileSearchOpen ? (
+                <X className="h-4 w-4 shrink-0" />
+              ) : (
+                <Search className="h-4 w-4 shrink-0" />
+              )}
+            </button>
 
-          {/* Mobile Search Toggle */}
-          <button
-            ref={mobileToggleRef}
-            type="button"
-            onClick={() => {
-              setMobileSearchOpen((prev) => {
-                const next = !prev;
-                if (next) setOpen(true);
-                return next;
-              });
-            }}
-            aria-label="検索を開く"
-            aria-expanded={mobileSearchOpen}
-            className="flex shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-1.5 text-slate-700 transition hover:bg-slate-50 sm:hidden"
-          >
-            {mobileSearchOpen ? (
-              <X className="h-4 w-4 shrink-0" />
-            ) : (
-              <Search className="h-4 w-4 shrink-0" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenOshi}
-            aria-label="マイ推し管理"
-            className="flex shrink-0 items-center justify-center rounded-lg border border-pink-200 bg-pink-50 p-1.5 text-pink-600 transition hover:bg-pink-100 xl:hidden"
-          >
-            <Heart
-              className={`h-4 w-4 shrink-0 ${oshiCount > 0 ? "fill-pink-500 text-pink-500" : ""}`}
-            />
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenOshi}
-            aria-label="マイ推し管理を開く"
-            className="hidden items-center gap-1 whitespace-nowrap rounded-full border border-pink-200 bg-pink-50 px-2.5 py-1 text-xs font-semibold text-pink-700 transition hover:border-pink-300 hover:bg-pink-100 xl:flex"
-          >
-            <Heart className="h-3.5 w-3.5 shrink-0 fill-pink-500 text-pink-500" />
-            <span>{`マイ推し ${oshiCount}`}</span>
-          </button>
-
-          {onOpenSubmissionHistory && (
             <button
               type="button"
-              onClick={onOpenSubmissionHistory}
-              aria-label="自分の投稿履歴"
-              title="自分の投稿履歴"
-              className="flex shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-1.5 text-slate-700 transition hover:bg-slate-50"
+              onClick={onOpenOshi}
+              aria-label={`マイ推し管理（${oshiCount}名）`}
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-rose-200/80 bg-white px-2 py-1 text-xs font-semibold text-rose-700 shadow-[0_1px_2px_rgba(24,24,27,0.03)] transition hover:border-rose-300 hover:bg-rose-50 sm:px-2.5"
             >
-              <History className="h-4 w-4 shrink-0" />
+              <Heart
+                className={`h-3.5 w-3.5 shrink-0 ${oshiCount > 0 ? "fill-rose-500 text-rose-500" : "text-rose-500"}`}
+              />
+              <span className="hidden xl:inline">マイ推し</span>
+              <span
+                className={`tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
+                  oshiCount > 0 ? "bg-rose-500 text-white" : "bg-rose-50 text-rose-700"
+                }`}
+              >
+                {oshiCount}
+              </span>
             </button>
-          )}
 
-          <button
-            onClick={onOpenSubmit}
-            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-indigo-600 to-pink-600 px-2 py-1.5 text-xs font-bold text-white shadow-sm transition hover:opacity-95 sm:px-3 sm:text-sm"
-          >
-            <Plus className="h-4 w-4 shrink-0" />
-            <span className="hidden sm:inline">情報を提供</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Omni-Search Drawer */}
-      {mobileSearchOpen && (
-        <div
-          ref={mobileSearchRef}
-          className="border-t border-slate-100 bg-white px-4 py-2 sm:hidden"
-        >
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              ref={mobileInputRef}
-              type="search"
-              value={query}
-              onFocus={() => setOpen(true)}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setOpen(true);
-              }}
-              onKeyDown={(e) => handleKeyDown(e, true)}
-              placeholder="ライバー・ユニット・企画を検索..."
-              aria-label="全体検索"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-indigo-400 focus:bg-white"
-            />
-            {open && (
-              <div className="absolute left-0 right-0 top-full z-50 mt-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
-                {isQueryEmpty ? renderQuickJump() : renderResults()}
-              </div>
-            )}
+            <button
+              onClick={onOpenSubmit}
+              className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-zinc-950 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-zinc-800 sm:px-3.5"
+            >
+              <Plus className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">情報提供</span>
+            </button>
           </div>
         </div>
-      )}
 
-      {/* Mobile / Tablet Nav */}
-      <nav className="flex items-center justify-around border-t border-slate-100 px-2 py-1.5 lg:hidden">
+        {/* Mobile Omni-Search Drawer */}
+        {mobileSearchOpen && (
+          <div
+            ref={mobileSearchRef}
+            className="border-t border-zinc-900/[0.06] bg-white/95 px-4 py-2.5 sm:hidden"
+          >
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+              <input
+                ref={mobileInputRef}
+                type="search"
+                value={query}
+                onFocus={() => setOpen(true)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setOpen(true);
+                }}
+                onKeyDown={(e) => handleKeyDown(e, true)}
+                placeholder="ライバー・ユニット・企画を検索..."
+                aria-label="全体検索"
+                className="w-full rounded-full border border-zinc-900/10 bg-zinc-50 py-2 pl-10 pr-4 text-sm font-medium text-zinc-900 outline-none transition focus:border-zinc-900/30 focus:bg-white"
+              />
+              {open && (
+                <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-zinc-900/10 bg-white shadow-xl">
+                  {isQueryEmpty ? renderQuickJump() : renderResults()}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Mobile / Tablet Fixed Bottom Navigation */}
+      <nav
+        aria-label="モバイルナビゲーション"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-zinc-900/[0.08] bg-white/92 px-1 pb-[max(env(safe-area-inset-bottom),0.35rem)] pt-1.5 backdrop-blur-xl lg:hidden"
+      >
         {navItems.map((item) => {
           const Icon = item.icon;
-          const active =
-            item.path === "/" ? currentPath === "/" : currentPath.startsWith(item.path);
+          const active = item.isActive(currentPath);
           return (
             <button
               key={item.path}
+              type="button"
               onClick={() => onNavigate(item.path)}
-              className={`flex flex-col items-center gap-0.5 rounded-lg px-2.5 py-1 text-[10px] font-semibold ${
-                active ? "text-indigo-700" : "text-slate-500"
+              className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 transition ${
+                active
+                  ? "text-zinc-950"
+                  : "text-zinc-400 hover:text-zinc-800"
               }`}
             >
-              <Icon className="h-4 w-4" />
-              {item.label}
+              {active && (
+                <span className="absolute -top-1.5 h-[2px] w-6 rounded-full bg-zinc-950" />
+              )}
+              <Icon className="h-[18px] w-[18px] shrink-0" />
+              <span className={`max-w-full truncate text-[10px] tracking-tight ${active ? "font-bold" : "font-medium"}`}>
+                {item.label}
+              </span>
             </button>
           );
         })}
       </nav>
-    </header>
+    </>
   );
 }

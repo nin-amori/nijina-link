@@ -29,7 +29,7 @@ export function ShareButtons({ url, text, compact = false }: ShareButtonsProps) 
       <button
         type="button"
         onClick={handleCopy}
-        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white font-bold text-slate-700 transition hover:bg-slate-50 ${padClass}`}
+        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-zinc-900/10 bg-white font-semibold text-zinc-700 transition hover:border-zinc-900/25 hover:bg-zinc-50 ${padClass}`}
       >
         {copied ? (
           <>
@@ -47,7 +47,7 @@ export function ShareButtons({ url, text, compact = false }: ShareButtonsProps) 
         href={shareUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-slate-900 font-bold text-white transition hover:bg-slate-700 ${padClass}`}
+        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-zinc-950 font-semibold text-white transition hover:bg-zinc-800 ${padClass}`}
       >
         <Share2 className="h-3.5 w-3.5" />
         Xでシェア

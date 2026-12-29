@@ -42,6 +42,7 @@ export function LiversPage({
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
   const [debutYearFilter, setDebutYearFilter] = useState<string>("ALL");
   const [sortBy, setSortBy] = useState<SortKey>("degree");
+  const [onlyOshi, setOnlyOshi] = useState(false);
 
   const oshiSet = useMemo(() => new Set(oshiIds), [oshiIds]);
 
@@ -77,6 +78,7 @@ export function LiversPage({
     const normalizedQuery = query.trim().toLowerCase();
 
     const list = snapshot.livers.filter((liver) => {
+      if (onlyOshi && !oshiSet.has(liver.id)) return false;
       if (branchFilter !== "ALL" && liver.branch !== branchFilter) return false;
       if (statusFilter !== "ALL" && liver.status !== statusFilter) return false;
       if (debutYearFilter !== "ALL" && !liver.debutDate.startsWith(debutYearFilter)) {
@@ -121,14 +123,15 @@ export function LiversPage({
     });
 
     return list;
-  }, [snapshot.livers, nodeMap, query, branchFilter, statusFilter, debutYearFilter, sortBy]);
+  }, [snapshot.livers, nodeMap, query, branchFilter, statusFilter, debutYearFilter, sortBy, onlyOshi, oshiSet]);
 
   const hasActiveFilter =
     query.trim().length > 0 ||
     branchFilter !== "ALL" ||
     statusFilter !== "ALL" ||
     debutYearFilter !== "ALL" ||
-    sortBy !== "degree";
+    sortBy !== "degree" ||
+    onlyOshi;
 
   const resetFilters = () => {
     setQuery("");
@@ -136,25 +139,21 @@ export function LiversPage({
     setStatusFilter("ALL");
     setDebutYearFilter("ALL");
     setSortBy("degree");
+    setOnlyOshi(false);
   };
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              <Users className="h-6 w-6 shrink-0 text-indigo-600" />
-              ライバー一覧
-            </h1>
-            <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-0.5 text-xs font-extrabold text-indigo-700 ring-1 ring-indigo-200">
-              {`${filteredLivers.length} / ${snapshot.livers.length}名`}
-            </span>
-          </div>
-          <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
-            収録ライバー（JP・EN・ex-ID・ex-KR・卒業記録）をキーワード・所属・活動状況・デビュー年・つながり数で横断検索できます。
-          </p>
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-[-0.02em] text-zinc-950 sm:text-3xl">
+            <Users className="h-6 w-6 shrink-0 text-zinc-700" />
+            ライバー一覧
+          </h1>
+          <span className="tabular-nums inline-flex items-center rounded-full bg-zinc-100 px-3 py-0.5 text-xs font-semibold text-zinc-700">
+            {`${filteredLivers.length} / ${snapshot.livers.length}名`}
+          </span>
         </div>
 
         <ShareButtons
@@ -164,7 +163,7 @@ export function LiversPage({
       </header>
 
       {/* Search & Filter Panel */}
-      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <section className="editorial-card space-y-4 rounded-3xl p-4 sm:p-5">
         {/* Search Input & Reset */}
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-0 flex-1 basis-60">
@@ -213,10 +212,10 @@ export function LiversPage({
                   key={branch}
                   type="button"
                   onClick={() => setBranchFilter(branch)}
-                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
                     active
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "text-slate-600 hover:bg-white hover:text-slate-900"
+                      ? "bg-zinc-950 text-white shadow-sm"
+                      : "text-zinc-600 hover:bg-white hover:text-zinc-950"
                   }`}
                 >
                   <span>{branch === "ALL" ? "すべて" : branch}</span>
@@ -288,6 +287,22 @@ export function LiversPage({
               <option value="name">名前順</option>
             </select>
           </label>
+
+          {oshiIds.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setOnlyOshi((v) => !v)}
+              aria-pressed={onlyOshi}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
+                onlyOshi
+                  ? "bg-pink-600 text-white shadow-sm"
+                  : "border border-pink-200 bg-pink-50 text-pink-700 hover:bg-pink-100"
+              }`}
+            >
+              <Heart className={`h-3.5 w-3.5 ${onlyOshi ? "fill-white" : "fill-pink-500 text-pink-500"}`} />
+              {`マイ推しのみ (${oshiIds.length})`}
+            </button>
+          )}
         </div>
       </section>
 
@@ -336,10 +351,10 @@ export function LiversPage({
                     onNavigate(`/livers/${liver.slug}`);
                   }
                 }}
-                className="group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                className="editorial-card editorial-card-hover group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl focus:outline-none focus:ring-2 focus:ring-zinc-900/20"
               >
-                {/* Color Accent Bar */}
-                <div className="h-1.5 w-full shrink-0" style={{ backgroundColor: liver.colorHex }} />
+                {/* Delicate Theme Color Accent Line */}
+                <div className="h-1 w-full shrink-0" style={{ backgroundColor: liver.colorHex }} />
 
                 <div className="flex flex-1 flex-col gap-3 p-4">
                   {/* Identity + Oshi Toggle */}

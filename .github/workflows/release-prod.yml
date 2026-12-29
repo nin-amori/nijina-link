@@ -48,6 +48,36 @@ jobs:
           PRODUCTION_URL: ${{ vars.PRODUCTION_URL || 'https://nijina.link' }}
         run: pnpm run data:shrink-guard
 
+      - name: Apply D1 migration 0003 (media_format) if missing
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CI: "true"
+          WRANGLER_HIDE_BANNER: "true"
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -n "${SKIP_D1_MIGRATIONS:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "Skipping D1 migration 0003 check."
+            exit 0
+          fi
+          cd apps/web
+          HAS_COL=$(npx wrangler d1 execute nijina-db --remote --command "PRAGMA table_info(streams);" --json 2>/dev/null | node -e '
+            let s = "";
+            process.stdin.on("data", (d) => (s += d)).on("end", () => {
+              try {
+                const parsed = JSON.parse(s);
+                const cols = parsed?.[0]?.results ?? [];
+                process.stdout.write(cols.some((c) => c.name === "media_format") ? "1" : "0");
+              } catch {
+                process.stdout.write("unknown");
+              }
+            });
+          ' || echo "unknown")
+          echo "D1 streams.media_format present: $HAS_COL"
+          if [ "$HAS_COL" = "0" ]; then
+            echo "Applying 0003_stream_media_format.sql..."
+            npx wrangler d1 execute nijina-db --remote --file ../../packages/schema/src/d1/migrations/0003_stream_media_format.sql
+          fi
+
       - name: Sync master roster to remote D1 (when data/livers, data/groups changed or D1 drifted)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

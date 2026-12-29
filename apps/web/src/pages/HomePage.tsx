@@ -1,8 +1,22 @@
-import { ArrowRight, Cake, Compass, Film, Flame, Heart, Network, Radio, Shuffle, Sparkles } from "lucide-react";
-import type { GraphEdge, GraphSnapshot, Liver } from "@nijina/schema";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import {
+  Cake,
+  Compass,
+  Film,
+  Flame,
+  Heart,
+  Network,
+  Plus,
+  Radio,
+  Search,
+  Shuffle,
+  Trophy,
+  Users,
+  X,
+} from "lucide-react";
+import type { GraphEdge, GraphNode, GraphSnapshot, Liver } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
-import { useState } from "react";
-import { navigateToScheduleGame } from "../lib/api";
+import { navigateToScheduleGame, navigateToScheduleTab } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { StreamCard } from "../components/StreamCard";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
@@ -14,10 +28,14 @@ interface HomePageProps {
   oshiIds: string[];
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
+  onOpenOshi: () => void;
+  onToggleOshi: (id: string) => void;
 }
 
 const MS_PER_DAY = 86_400_000;
 const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
+
+type PulseTab = "collab" | "topic";
 
 function isLeapYear(year: number): boolean {
   return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
@@ -67,432 +85,600 @@ function getDaysUntilBirthday(referenceDate: string, birthday: string): number |
   return diffDays;
 }
 
-export function HomePage({ snapshot, oshiIds, onNavigate, onOpenSubmit }: HomePageProps) {
+function isNonEventOnlyEdge(edge: GraphEdge): boolean {
+  return !(edge.kinds.length === 1 && edge.kinds[0] === "event");
+}
+
+function extractTopicGame(titleJa: string): string {
+  return titleJa.replace(/^話題のハブ[：:]\s*/, "").trim();
+}
+
+export function HomePage({
+  snapshot,
+  oshiIds,
+  onNavigate,
+  onOpenOshi,
+  onToggleOshi,
+}: HomePageProps) {
   const [onlyOshiCircle, setOnlyOshiCircle] = useState(false);
-  const liverMap = new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l]));
-  const oshiCircle = getOshiCircle(snapshot.edges, oshiIds);
+  const [onlyOshiArchives, setOnlyOshiArchives] = useState(false);
+  const [pulseTab, setPulseTab] = useState<PulseTab>("collab");
+  const [collabExpanded, setCollabExpanded] = useState(false);
+  const [anchorIndex, setAnchorIndex] = useState(0);
 
-  const allLiveAndUpcoming = snapshot.streams
-    .filter((s) => s.status === "live" || s.status === "upcoming")
-    .sort((a, b) => {
-      if (a.status !== b.status) return a.status === "live" ? -1 : 1;
-      return (a.scheduledAt ?? a.publishedAt).localeCompare(b.scheduledAt ?? b.publishedAt);
-    });
-  const liveAndUpcoming = allLiveAndUpcoming.filter(
-    (s) => !onlyOshiCircle || s.participantIds.some((id) => oshiCircle.has(id))
+  const [heroQuery, setHeroQuery] = useState("");
+  const [heroSearchOpen, setHeroSearchOpen] = useState(false);
+  const heroSearchRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDocMouseDown = (e: MouseEvent) => {
+      if (!heroSearchRef.current?.contains(e.target as Node)) {
+        setHeroSearchOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocMouseDown);
+    return () => document.removeEventListener("mousedown", onDocMouseDown);
+  }, []);
+
+  const liverMap = useMemo(
+    () => new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l])),
+    [snapshot.livers]
+  );
+  const nodeMap = useMemo(
+    () => new Map<string, GraphNode>(snapshot.nodes.map((n) => [n.id, n])),
+    [snapshot.nodes]
+  );
+  const oshiCircle = useMemo(
+    () => getOshiCircle(snapshot.edges, oshiIds),
+    [snapshot.edges, oshiIds]
+  );
+  const oshiSet = useMemo(() => new Set(oshiIds), [oshiIds]);
+
+  const topConnectedNodes = useMemo(
+    () =>
+      [...snapshot.nodes].sort(
+        (a, b) => b.degree - a.degree || b.collabCount - a.collabCount
+      ),
+    [snapshot.nodes]
   );
 
-  const firstAndReunion = snapshot.insights.filter(
-    (i) => i.kind === "first_collab" || i.kind === "long_time_reunion"
-  );
-  const otherInsights = snapshot.insights.filter(
-    (i) => i.kind !== "first_collab" && i.kind !== "long_time_reunion"
-  );
+  // Hero direct search results
+  const heroSearchResults = useMemo(() => {
+    const q = heroQuery.trim().toLowerCase();
+    if (!q) return { livers: [], groups: [], events: [] };
 
-  // Oshi Discovery: non-oshi livers most strongly connected to user's oshiIds
-  const oshiSet = new Set(oshiIds);
-  const recMap = new Map<
-    string,
-    { liver: Liver; viaOshi: Liver; edge: GraphEdge; score: number }
-  >();
-  for (const edge of snapshot.edges) {
-    const srcOshi = oshiSet.has(edge.source);
-    const tgtOshi = oshiSet.has(edge.target);
-    if (srcOshi === tgtOshi) continue;
-    const oshiId = srcOshi ? edge.source : edge.target;
-    const recId = srcOshi ? edge.target : edge.source;
-    const recLiver = liverMap.get(recId);
-    const viaOshi = liverMap.get(oshiId);
-    if (!recLiver || !viaOshi) continue;
-    const curatedBonus = (edge.qualifiers ?? []).filter((q) => !q.autoDerived).length * 2.5;
-    const score = edge.weight + curatedBonus;
-    const prev = recMap.get(recId);
-    if (!prev || score > prev.score) {
-      recMap.set(recId, { liver: recLiver, viaOshi, edge, score });
+    const livers = snapshot.livers
+      .filter(
+        (l) =>
+          l.nameJa.toLowerCase().includes(q) ||
+          l.nameEn.toLowerCase().includes(q) ||
+          l.slug.toLowerCase().includes(q) ||
+          l.aliases.some((a) => a.toLowerCase().includes(q))
+      )
+      .slice(0, 5);
+
+    const groups = snapshot.groups
+      .filter(
+        (g) =>
+          g.nameJa.toLowerCase().includes(q) ||
+          g.nameEn.toLowerCase().includes(q) ||
+          g.slug.toLowerCase().includes(q)
+      )
+      .slice(0, 3);
+
+    const events = snapshot.events
+      .filter(
+        (ev) =>
+          ev.nameJa.toLowerCase().includes(q) ||
+          ev.nameEn.toLowerCase().includes(q) ||
+          ev.slug.toLowerCase().includes(q)
+      )
+      .slice(0, 2);
+
+    return { livers, groups, events };
+  }, [heroQuery, snapshot.livers, snapshot.groups, snapshot.events]);
+
+  const hasHeroResults =
+    heroSearchResults.livers.length > 0 ||
+    heroSearchResults.groups.length > 0 ||
+    heroSearchResults.events.length > 0;
+
+  const firstHeroResultPath =
+    heroSearchResults.livers.length > 0
+      ? `/livers/${heroSearchResults.livers[0].slug}`
+      : heroSearchResults.groups.length > 0
+        ? `/units/${heroSearchResults.groups[0].slug}`
+        : heroSearchResults.events.length > 0
+          ? `/events/${heroSearchResults.events[0].slug}`
+          : null;
+
+  const handleHeroKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Escape") {
+      setHeroSearchOpen(false);
+      e.currentTarget.blur();
+    } else if (e.key === "Enter" && firstHeroResultPath) {
+      e.preventDefault();
+      setHeroSearchOpen(false);
+      setHeroQuery("");
+      onNavigate(firstHeroResultPath);
     }
-  }
-  const oshiRecommendations = Array.from(recMap.values())
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 6);
+  };
 
-  // Latest real YouTube public archive streams
-  const latestArchives = snapshot.streams
-    .filter((s) => s.status === "archive" && /^[A-Za-z0-9_-]{11}$/.test(s.youtubeVideoId))
-    .slice()
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 6);
+  // Dedicated radial constellation (1 anchor + 8 strongest neighbors)
+  const anchorCandidates = useMemo(() => {
+    if (oshiIds.length > 0) {
+      const oshiNodes = oshiIds
+        .map((id) => nodeMap.get(id))
+        .filter((n): n is GraphNode => Boolean(n));
+      if (oshiNodes.length > 0) return oshiNodes;
+    }
+    return topConnectedNodes.slice(0, 12);
+  }, [oshiIds, nodeMap, topConnectedNodes]);
 
-  // Popular game tags sorted by frequency descending (top 6)
-  const gameTagCounts = new Map<string, number>();
-  for (const stream of snapshot.streams) {
-    const tag = stream.gameTag?.trim();
-    if (!tag) continue;
-    gameTagCounts.set(tag, (gameTagCounts.get(tag) ?? 0) + 1);
-  }
-  const popularGameTags = [...gameTagCounts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, 6);
+  const safeAnchorIdx =
+    anchorCandidates.length > 0 ? anchorIndex % anchorCandidates.length : 0;
+  const activeAnchor = anchorCandidates[safeAnchorIdx] ?? null;
 
-  const featuredEdges = snapshot.edges.filter(
-    (edge) => edge.collabCount >= 1 || (edge.qualifiers && edge.qualifiers.length > 0)
+  const constellation = useMemo(() => {
+    if (!activeAnchor) return { nodes: [] as GraphNode[], edges: [] as GraphEdge[] };
+
+    const neighborScores: Array<{ id: string; weight: number }> = [];
+    for (const edge of snapshot.edges) {
+      if (!isNonEventOnlyEdge(edge)) continue;
+      if (edge.source === activeAnchor.id) {
+        neighborScores.push({ id: edge.target, weight: edge.weight });
+      } else if (edge.target === activeAnchor.id) {
+        neighborScores.push({ id: edge.source, weight: edge.weight });
+      }
+    }
+    neighborScores.sort((a, b) => b.weight - a.weight);
+
+    if (neighborScores.length < 4) {
+      const seen = new Set(neighborScores.map((n) => n.id));
+      for (const edge of snapshot.edges) {
+        const otherId =
+          edge.source === activeAnchor.id
+            ? edge.target
+            : edge.target === activeAnchor.id
+              ? edge.source
+              : null;
+        if (!otherId || seen.has(otherId)) continue;
+        seen.add(otherId);
+        neighborScores.push({ id: otherId, weight: edge.weight });
+      }
+    }
+
+    const neighborNodes = neighborScores
+      .slice(0, 8)
+      .map((entry) => nodeMap.get(entry.id))
+      .filter((n): n is GraphNode => Boolean(n));
+
+    const rx = 188;
+    const ry = 112;
+    const positionedNodes: GraphNode[] = [
+      { ...activeAnchor, x: 0, y: 0 },
+      ...neighborNodes.map((n, i) => {
+        const angle = -Math.PI / 2 + (i * Math.PI * 2) / neighborNodes.length;
+        const jitter = i % 2 === 0 ? 6 : -6;
+        return {
+          ...n,
+          x: Math.cos(angle) * (rx + jitter),
+          y: Math.sin(angle) * (ry + jitter * 0.5),
+        };
+      }),
+    ];
+
+    const idSet = new Set(positionedNodes.map((n) => n.id));
+    const anchorEdges: GraphEdge[] = [];
+    const ringEdges: GraphEdge[] = [];
+    for (const edge of snapshot.edges) {
+      if (!idSet.has(edge.source) || !idSet.has(edge.target)) continue;
+      if (edge.source === activeAnchor.id || edge.target === activeAnchor.id) {
+        anchorEdges.push(edge);
+      } else if (isNonEventOnlyEdge(edge)) {
+        ringEdges.push(edge);
+      }
+    }
+    ringEdges.sort((a, b) => b.weight - a.weight);
+
+    return {
+      nodes: positionedNodes,
+      edges: [...anchorEdges, ...ringEdges.slice(0, 6)],
+    };
+  }, [activeAnchor, snapshot.edges, nodeMap]);
+
+  const handleCycleAnchor = () => {
+    if (anchorCandidates.length <= 1) return;
+    setAnchorIndex((prev) => (prev + 1) % anchorCandidates.length);
+  };
+
+  // LIVE & Upcoming
+  const allLiveAndUpcoming = useMemo(
+    () =>
+      snapshot.streams
+        .filter((s) => s.status === "live" || s.status === "upcoming")
+        .sort((a, b) => {
+          if (a.status !== b.status) return a.status === "live" ? -1 : 1;
+          return (a.scheduledAt ?? a.publishedAt).localeCompare(b.scheduledAt ?? b.publishedAt);
+        }),
+    [snapshot.streams]
   );
-  const candidateEdges = featuredEdges.length > 0 ? featuredEdges : snapshot.edges;
 
-  const handleRandomLiver = () => {
-    if (snapshot.livers.length === 0) return;
-    const picked = snapshot.livers[Math.floor(Math.random() * snapshot.livers.length)];
-    onNavigate(`/livers/${picked.slug}`);
-  };
+  const liveAndUpcoming = useMemo(
+    () =>
+      allLiveAndUpcoming.filter(
+        (s) => !onlyOshiCircle || s.participantIds.some((id) => oshiCircle.has(id))
+      ),
+    [allLiveAndUpcoming, onlyOshiCircle, oshiCircle]
+  );
 
-  const handleRandomPair = () => {
-    if (candidateEdges.length === 0) return;
-    const picked = candidateEdges[Math.floor(Math.random() * candidateEdges.length)];
-    const liverA = liverMap.get(picked.source);
-    const liverB = liverMap.get(picked.target);
-    if (!liverA || !liverB) return;
-    onNavigate(`/pairs/${liverA.slug}/${liverB.slug}`);
-  };
+  // Latest real YouTube public items (streams / videos / shorts)
+  const latestArchives = useMemo(() => {
+    const base = snapshot.streams
+      .filter((s) => s.status === "archive" && /^[A-Za-z0-9_-]{11}$/.test(s.youtubeVideoId))
+      .filter((s) => !onlyOshiArchives || s.participantIds.some((id) => oshiCircle.has(id)));
+    return base
+      .slice()
+      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+      .slice(0, 6);
+  }, [snapshot.streams, onlyOshiArchives, oshiCircle]);
 
-  const handleRandomUnit = () => {
-    if (snapshot.groups.length === 0) return;
-    const picked = snapshot.groups[Math.floor(Math.random() * snapshot.groups.length)];
-    onNavigate(`/units/${picked.slug}`);
-  };
+  // Popular game tags (top 8)
+  const popularGameTags = useMemo(() => {
+    const gameTagCounts = new Map<string, number>();
+    for (const stream of snapshot.streams) {
+      const tag = stream.gameTag?.trim();
+      if (!tag) continue;
+      gameTagCounts.set(tag, (gameTagCounts.get(tag) ?? 0) + 1);
+    }
+    return [...gameTagCounts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 8);
+  }, [snapshot.streams]);
+
+  // Pulse Grid insights
+  const collabInsights = useMemo(
+    () =>
+      snapshot.insights.filter(
+        (i) => i.kind === "first_collab" || i.kind === "long_time_reunion"
+      ),
+    [snapshot.insights]
+  );
+
+  const topicInsights = useMemo(
+    () => snapshot.insights.filter((i) => i.kind === "trending_topic"),
+    [snapshot.insights]
+  );
+
+  const INITIAL_COLLAB_COUNT = 4;
+  const displayedCollabs = collabExpanded
+    ? collabInsights
+    : collabInsights.slice(0, INITIAL_COLLAB_COUNT);
+  const remainingCollabs = Math.max(0, collabInsights.length - displayedCollabs.length);
+
+  // Upcoming birthdays (top 5)
+  const upcomingBirthdays = useMemo(
+    () =>
+      snapshot.livers
+        .filter((liver) => liver.status === "active")
+        .map((liver) => ({
+          liver,
+          daysUntil: getDaysUntilBirthday(snapshot.referenceDate, liver.birthday),
+        }))
+        .filter((entry): entry is { liver: Liver; daysUntil: number } => entry.daysUntil !== null)
+        .sort(
+          (a, b) =>
+            a.daysUntil - b.daysUntil ||
+            a.liver.nameJa.localeCompare(b.liver.nameJa, "ja")
+        )
+        .slice(0, 5),
+    [snapshot.livers, snapshot.referenceDate]
+  );
+
+  // Oshi quick-pick chips for onboarding
+  const onboardingLivers = useMemo(
+    () =>
+      topConnectedNodes
+        .filter((n) => n.status === "active")
+        .slice(0, 6)
+        .map((n) => liverMap.get(n.id))
+        .filter((l): l is Liver => Boolean(l)),
+    [topConnectedNodes, liverMap]
+  );
+
+  const registeredOshiLivers = useMemo(
+    () => oshiIds.map((id) => liverMap.get(id)).filter((l): l is Liver => Boolean(l)),
+    [oshiIds, liverMap]
+  );
+
+  // Oshi recommendations
+  const oshiRecommendations = useMemo(() => {
+    if (oshiIds.length === 0) return [];
+    const recMap = new Map<
+      string,
+      { liver: Liver; viaOshi: Liver; edge: GraphEdge; score: number }
+    >();
+    for (const edge of snapshot.edges) {
+      const srcOshi = oshiSet.has(edge.source);
+      const tgtOshi = oshiSet.has(edge.target);
+      if (srcOshi === tgtOshi) continue;
+      const oshiId = srcOshi ? edge.source : edge.target;
+      const recId = srcOshi ? edge.target : edge.source;
+      const recLiver = liverMap.get(recId);
+      const viaOshi = liverMap.get(oshiId);
+      if (!recLiver || !viaOshi) continue;
+      const curatedBonus = (edge.qualifiers ?? []).filter((q) => !q.autoDerived).length * 2.5;
+      const score = edge.weight + curatedBonus;
+      const prev = recMap.get(recId);
+      if (!prev || score > prev.score) {
+        recMap.set(recId, { liver: recLiver, viaOshi, edge, score });
+      }
+    }
+    return Array.from(recMap.values())
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6);
+  }, [snapshot.edges, oshiIds.length, oshiSet, liverMap]);
 
   const handleJumpToGame = (tag: string) => {
     navigateToScheduleGame(tag, onNavigate);
   };
 
-  // Active liver birthdays within the next 30 days relative to snapshot.referenceDate
-  const upcomingBirthdays = snapshot.livers
-    .filter((liver) => liver.status === "active")
-    .map((liver) => ({
-      liver,
-      daysUntil: getDaysUntilBirthday(snapshot.referenceDate, liver.birthday),
-    }))
-    .filter((entry): entry is { liver: Liver; daysUntil: number } => entry.daysUntil !== null)
-    .sort(
-      (a, b) =>
-        a.daysUntil - b.daysUntil ||
-        a.liver.nameJa.localeCompare(b.liver.nameJa, "ja")
-    )
-    .slice(0, 8);
-
   return (
-    <div className="space-y-10">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 text-white shadow-xl sm:p-10">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-pink-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-10 h-72 w-72 rounded-full bg-sky-500/20 blur-3xl" />
-
-        <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="min-w-0 space-y-5 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-sky-200 ring-1 ring-white/15">
-              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              JP・EN・ex-ID・ex-KR・卒業ライバー横断ナレッジグラフ
-            </div>
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-              にじさんじの「今」と
-              <span className="bg-gradient-to-r from-sky-300 via-pink-300 to-amber-200 bg-clip-text text-transparent">
-                「つながり」
-              </span>
-              を、ひと目で。
+    <div className="space-y-8 sm:space-y-10">
+      {/* 1. Search + Personal Connection Map */}
+      <section className="hero-prism-surface relative rounded-3xl border border-zinc-900/[0.08] p-4 shadow-[0_1px_2px_rgba(24,24,27,0.03),0_12px_32px_-20px_rgba(24,24,27,0.16)] sm:p-6 lg:p-8">
+        <div className="grid gap-5 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <div className="min-w-0 space-y-4 lg:col-span-6">
+            <h1 className="text-xl font-bold tracking-[-0.03em] text-zinc-950 sm:text-2xl lg:text-[2rem]">
+              にじさんじ関係性・活動DB
             </h1>
-            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-              初コラボ誕生・お久しぶり再会・推し圏内スケジュール・A×Bペア年表・最短経路探索を、3つの自律ループと集合知トリアージで育て続ける非公式ファンハブ。
-            </p>
 
-            <div className="flex flex-wrap gap-3">
-              <button
-                onClick={() => onNavigate("/graph")}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-slate-900 shadow-sm transition hover:bg-sky-50"
-              >
-                <Network className="h-4 w-4 text-indigo-600" />
-                関係性グラフを開く
-              </button>
-              <button
-                onClick={() => onNavigate("/pairs/mito-tsukino/luca-kaneshiro")}
-                className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/20"
-              >
-                六次の隔たりを試す
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
-              {[
-                { label: "収録ライバー", value: snapshot.stats.totalLivers },
-                { label: "関係性エッジ", value: snapshot.stats.totalEdges },
-                { label: "公開配信", value: snapshot.stats.totalStreams },
-                { label: "卒業記録", value: snapshot.stats.graduatedLivers },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10"
-                >
-                  <div className="text-xl font-extrabold text-white">{stat.value}</div>
-                  <div className="text-[11px] font-medium text-slate-300">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <a
-                href="/stats"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate("/stats");
+            {/* Direct Search */}
+            <div ref={heroSearchRef} className="relative max-w-xl">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+              <input
+                type="search"
+                value={heroQuery}
+                onFocus={() => setHeroSearchOpen(true)}
+                onChange={(e) => {
+                  setHeroQuery(e.target.value);
+                  setHeroSearchOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-200 transition hover:text-white hover:underline"
-              >
-                統計・ランキングを見る →
-              </a>
-            </div>
-          </div>
-
-          <div className="min-w-0 lg:col-span-6">
-            <KnowledgeGraphCanvas
-              nodes={snapshot.nodes}
-              edges={snapshot.edges}
-              darkTheme
-              height={320}
-              onSelectNode={(node) => {
-                if (node) onNavigate(`/livers/${node.slug}`);
-              }}
-              onSelectEdge={(edge) => {
-                if (edge) onNavigate(`/pairs/${edge.source}/${edge.target}`);
-              }}
-            />
-            <p className="mt-2 text-right text-[11px] text-slate-400">
-              ノードクリックで詳細、線クリックでペア年表へ移動
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* LIVE & Upcoming Schedule with Oshi Circle Filter */}
-      {allLiveAndUpcoming.length > 0 && (
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <Radio className="h-5 w-5 text-rose-500" />
-            <h2 className="text-xl font-extrabold text-slate-900">
-              LIVE・本日の注目スケジュール
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setOnlyOshiCircle((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                onlyOshiCircle
-                  ? "bg-pink-600 text-white shadow-sm"
-                  : "border border-slate-200 bg-white text-slate-700 hover:border-pink-300 hover:text-pink-700"
-              }`}
-            >
-              <Heart className={`h-3.5 w-3.5 ${onlyOshiCircle ? "fill-white" : "text-pink-500"}`} />
-              {`マイ推し圏内のみ (${oshiCircle.size}名)`}
-            </button>
-            <button
-              onClick={() => onNavigate("/schedule")}
-              className="text-xs font-bold text-indigo-600 hover:underline"
-            >
-              すべて見る →
-            </button>
-          </div>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {liveAndUpcoming.map((stream) => (
-            <StreamCard
-              key={stream.id}
-              stream={stream}
-              liverMap={liverMap}
-              inOshiCircle={stream.participantIds.some((id) => oshiCircle.has(id))}
-              onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
-              onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
-              onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
-              onSelectGameTag={handleJumpToGame}
-            />
-          ))}
-        </div>
-        {liveAndUpcoming.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
-            現在のマイ推し圏内に該当する予定はありません。ライバー詳細画面からマイ推しを追加できます。
-          </div>
-        )}
-      </section>
-      )}
-
-      {/* Upcoming Birthdays (Next 30 Days, Active Livers) */}
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2">
-            <Cake className="h-5 w-5 shrink-0 text-pink-500" />
-            <h2 className="text-xl font-extrabold text-slate-900">
-              直近30日の誕生日カレンダー（現役ライバー）
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate("/schedule")}
-            className="shrink-0 text-xs font-bold text-indigo-600 hover:underline"
-          >
-            誕生日一覧を見る →
-          </button>
-        </div>
-
-        {upcomingBirthdays.length > 0 ? (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {upcomingBirthdays.map(({ liver, daysUntil }) => {
-              const isToday = daysUntil === 0;
-              return (
+                onKeyDown={handleHeroKeyDown}
+                placeholder="ライバー・ユニット・企画を検索"
+                aria-label="トップページ検索"
+                className="w-full rounded-full border border-zinc-900/10 bg-white py-2.5 pl-10 pr-10 text-sm font-medium text-zinc-900 shadow-[0_2px_8px_-4px_rgba(24,24,27,0.08)] outline-none transition placeholder:text-zinc-400 focus:border-zinc-900/35 focus:ring-4 focus:ring-zinc-900/5"
+              />
+              {heroQuery && (
                 <button
-                  key={liver.id}
                   type="button"
-                  onClick={() => onNavigate(`/livers/${liver.slug}`)}
-                  className={`flex min-w-0 items-center gap-3 rounded-2xl border p-3 text-left shadow-sm transition hover:shadow-md ${
-                    isToday
-                      ? "border-pink-300 bg-gradient-to-br from-pink-50 via-white to-amber-50 hover:border-pink-400"
-                      : "border-slate-200 bg-white hover:border-indigo-200"
-                  }`}
+                  onClick={() => setHeroQuery("")}
+                  aria-label="検索をクリア"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
                 >
-                  <LiverAvatar
-                    name={liver.nameJa}
-                    avatarUrl={liver.avatarUrl}
-                    colorHex={liver.colorHex}
-                    oshiMark={liver.oshiMark}
-                    size="md"
-                    graduated={false}
-                  />
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex min-w-0 items-center gap-1.5">
-                      <span className="truncate text-sm font-extrabold text-slate-900">
-                        {liver.nameJa}
-                      </span>
-                      <BranchBadge branch={liver.branch} size="xs" />
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="shrink-0 text-[11px] font-bold text-slate-500">
-                        {liver.birthday.replace("-", "/")}
-                      </span>
-                      <span
-                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
-                          isToday
-                            ? "bg-pink-600 text-white"
-                            : "bg-indigo-50 text-indigo-700"
-                        }`}
-                      >
-                        {isToday ? "🎂 今日が誕生日！" : `あと ${daysUntil} 日`}
-                      </span>
-                    </div>
-                  </div>
+                  <X className="h-4 w-4" />
                 </button>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-white px-4 py-6 text-center text-xs font-medium text-slate-500">
-            直近30日以内に誕生日を迎える現役ライバーの登録はありません。
-          </div>
-        )}
-      </section>
+              )}
 
-      {/* Oshi Discovery Recommendations */}
-      {oshiRecommendations.length > 0 && (
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Compass className="h-5 w-5 text-indigo-500" />
-              <h2 className="text-xl font-extrabold text-slate-900">
-                マイ推しからのおすすめ発見
-              </h2>
-            </div>
-            <button
-              onClick={() => onNavigate("/graph")}
-              className="text-xs font-bold text-indigo-600 hover:underline"
-            >
-              グラフで全体を見る →
-            </button>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {oshiRecommendations.map(({ liver, viaOshi, edge }) => (
-              <div
-                key={liver.id}
-                className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-200 hover:shadow-md"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center gap-3">
-                    <LiverAvatar
-                      name={liver.nameJa}
-                      avatarUrl={liver.avatarUrl}
-                      colorHex={liver.colorHex}
-                      oshiMark={liver.oshiMark}
-                      size="md"
-                      graduated={liver.status === "graduated"}
-                    />
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="truncate text-sm font-extrabold text-slate-900">
-                          {liver.nameJa}
-                        </span>
-                        <BranchBadge branch={liver.branch} size="xs" />
-                      </div>
-                      <p className="truncate text-[11px] font-medium text-pink-600">
-                        {`${viaOshi.nameJa} とつながり`}
-                      </p>
+              {heroSearchOpen && heroQuery.trim().length > 0 && (
+                <div className="absolute left-0 right-0 top-full z-30 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-zinc-900/10 bg-white shadow-[0_16px_40px_-16px_rgba(24,24,27,0.22)]">
+                  {hasHeroResults ? (
+                    <div className="divide-y divide-zinc-100">
+                      {heroSearchResults.livers.length > 0 && (
+                        <div>
+                          <div className="bg-zinc-50 px-3 py-1.5 text-[10px] font-bold text-zinc-400">
+                            ライバー
+                          </div>
+                          {heroSearchResults.livers.map((l) => (
+                            <button
+                              key={l.id}
+                              type="button"
+                              onClick={() => {
+                                setHeroSearchOpen(false);
+                                setHeroQuery("");
+                                onNavigate(`/livers/${l.slug}`);
+                              }}
+                              className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs transition hover:bg-zinc-50"
+                            >
+                              <LiverAvatar
+                                name={l.nameJa}
+                                avatarUrl={l.avatarUrl}
+                                colorHex={l.colorHex}
+                                oshiMark={l.oshiMark}
+                                size="sm"
+                                graduated={l.status === "graduated"}
+                              />
+                              <span className="min-w-0 truncate font-bold text-zinc-900">
+                                {l.nameJa}
+                              </span>
+                              <BranchBadge branch={l.branch} size="xs" className="ml-auto" />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                      {heroSearchResults.groups.length > 0 && (
+                        <div>
+                          <div className="bg-zinc-50 px-3 py-1.5 text-[10px] font-bold text-zinc-400">
+                            ユニット・同期
+                          </div>
+                          {heroSearchResults.groups.map((g) => (
+                            <button
+                              key={g.id}
+                              type="button"
+                              onClick={() => {
+                                setHeroSearchOpen(false);
+                                setHeroQuery("");
+                                onNavigate(`/units/${g.slug}`);
+                              }}
+                              className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs transition hover:bg-zinc-50"
+                            >
+                              <span
+                                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white"
+                                style={{ backgroundColor: g.colorHex }}
+                              >
+                                <Users className="h-3.5 w-3.5" />
+                              </span>
+                              <span className="min-w-0 truncate font-bold text-zinc-900">
+                                {g.nameJa}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                      {heroSearchResults.events.length > 0 && (
+                        <div>
+                          <div className="bg-zinc-50 px-3 py-1.5 text-[10px] font-bold text-zinc-400">
+                            大型企画
+                          </div>
+                          {heroSearchResults.events.map((ev) => (
+                            <button
+                              key={ev.id}
+                              type="button"
+                              onClick={() => {
+                                setHeroSearchOpen(false);
+                                setHeroQuery("");
+                                onNavigate(`/events/${ev.slug}`);
+                              }}
+                              className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs transition hover:bg-zinc-50"
+                            >
+                              <span
+                                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white"
+                                style={{ backgroundColor: ev.colorHex }}
+                              >
+                                <Trophy className="h-3.5 w-3.5" />
+                              </span>
+                              <span className="min-w-0 truncate font-bold text-zinc-900">
+                                {ev.nameJa}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                  </div>
-
-                  {(edge.qualifiers ?? []).length > 0 && (
-                    <div className="flex flex-wrap gap-1">
-                      {edge.qualifiers.slice(0, 2).map((q) => (
-                        <RelationQualifierBadge key={q.id} qualifier={q} compact />
-                      ))}
+                  ) : (
+                    <div className="px-4 py-3 text-xs text-zinc-500">
+                      該当する項目が見つかりませんでした
                     </div>
                   )}
                 </div>
+              )}
+            </div>
 
-                <div className="flex items-center gap-2 border-t border-slate-100 pt-2.5 text-[11px] font-bold">
+            {/* Primary Actions */}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onNavigate("/graph")}
+                className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-800"
+              >
+                <Network className="h-4 w-4 text-zinc-300" />
+                相関グラフ
+              </button>
+              <button
+                type="button"
+                onClick={onOpenOshi}
+                className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-700 shadow-[0_1px_2px_rgba(24,24,27,0.03)] transition hover:border-rose-300 hover:bg-rose-50"
+              >
+                <Heart
+                  className={`h-4 w-4 ${oshiIds.length > 0 ? "fill-rose-500 text-rose-500" : "text-rose-500"}`}
+                />
+                {oshiIds.length > 0
+                  ? `マイ推し (${oshiIds.length})`
+                  : "マイ推し登録"}
+              </button>
+            </div>
+          </div>
+
+          {/* Right constellation */}
+          <div className="min-w-0 lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl bg-[#0C0C0E] p-2.5 shadow-[0_16px_38px_-18px_rgba(9,9,11,0.55)] ring-1 ring-white/[0.08]">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1.5 pb-2 pt-0.5">
+                <div className="flex min-w-0 items-center gap-2">
+                  {oshiIds.length > 0 && (
+                    <Heart className="h-3.5 w-3.5 shrink-0 fill-rose-400 text-rose-400" />
+                  )}
+                  <span className="truncate text-xs font-bold text-white">
+                    {activeAnchor ? `${activeAnchor.nameJa} のつながり` : "つながりマップ"}
+                  </span>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-2">
+                  {anchorCandidates.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={handleCycleAnchor}
+                      className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-zinc-200 transition hover:bg-white/20"
+                    >
+                      <Shuffle className="h-3 w-3" />
+                      切替
+                    </button>
+                  )}
                   <button
-                    onClick={() => onNavigate(`/livers/${liver.slug}`)}
-                    className="flex-1 rounded-lg border border-slate-200 bg-slate-50 py-1.5 text-slate-700 transition hover:bg-slate-100"
+                    type="button"
+                    onClick={() => onNavigate("/graph")}
+                    className="text-[11px] font-semibold text-sky-300 transition hover:text-white hover:underline"
                   >
-                    プロフィール
-                  </button>
-                  <button
-                    onClick={() => onNavigate(`/pairs/${viaOshi.slug}/${liver.slug}`)}
-                    className="flex-1 rounded-lg bg-indigo-50 py-1.5 text-indigo-700 transition hover:bg-indigo-100"
-                  >
-                    ペア年表 →
+                    全体 →
                   </button>
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
-      )}
 
-      {/* Latest Public Video Archives */}
-      {latestArchives.length > 0 && (
-        <section className="space-y-4">
+              <KnowledgeGraphCanvas
+                nodes={constellation.nodes}
+                edges={constellation.edges}
+                selectedNodeId={activeAnchor?.id}
+                darkTheme
+                height={300}
+                hideLegend
+                hideZoomControls
+                onSelectNode={(node) => {
+                  if (node) onNavigate(`/livers/${node.slug}`);
+                }}
+                onSelectEdge={(edge) => {
+                  if (edge) onNavigate(`/pairs/${edge.source}/${edge.target}`);
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. LIVE & Upcoming (shown only when active) */}
+      {allLiveAndUpcoming.length > 0 && (
+        <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Film className="h-5 w-5 text-sky-500" />
-              <h2 className="text-xl font-extrabold text-slate-900">
-                最新の公開配信・動画アーカイブ
+              <Radio className="h-5 w-5 text-rose-500" />
+              <h2 className="text-lg font-bold tracking-[-0.02em] text-zinc-950">
+                LIVE・本日の配信予定
               </h2>
             </div>
-            <button
-              onClick={() => onNavigate("/schedule")}
-              className="text-xs font-bold text-indigo-600 hover:underline"
-            >
-              スケジュール・一覧へ →
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setOnlyOshiCircle((v) => !v)}
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition ${
+                  onlyOshiCircle
+                    ? "bg-rose-600 text-white shadow-sm"
+                    : "border border-zinc-900/10 bg-white text-zinc-700 hover:border-rose-300 hover:text-rose-700"
+                }`}
+              >
+                <Heart
+                  className={`h-3 w-3 ${onlyOshiCircle ? "fill-white" : "text-rose-500"}`}
+                />
+                推し圏内のみ
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateToScheduleTab("live", onNavigate)}
+                className="text-xs font-semibold text-zinc-600 hover:text-zinc-950 hover:underline"
+              >
+                すべて見る →
+              </button>
+            </div>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {latestArchives.map((stream) => (
+            {liveAndUpcoming.map((stream) => (
               <StreamCard
                 key={stream.id}
                 stream={stream}
@@ -508,193 +694,474 @@ export function HomePage({ snapshot, oshiIds, onNavigate, onOpenSubmit }: HomePa
         </section>
       )}
 
-      {/* Serendipity & Game Tag Archives */}
-      <section className="min-w-0 space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2">
-            <Shuffle className="h-5 w-5 shrink-0 text-indigo-500" />
-            <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">
-              おまかせ発見＆ゲーム別アーカイブ
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate("/schedule")}
-            className="shrink-0 text-xs font-bold text-indigo-600 hover:underline"
-          >
-            アーカイブ検索へ →
-          </button>
-        </div>
-
-        <div className="flex min-w-0 flex-wrap gap-2.5">
-          <button
-            type="button"
-            onClick={handleRandomLiver}
-            disabled={snapshot.livers.length === 0}
-            className="inline-flex min-w-0 items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Shuffle className="h-3.5 w-3.5 shrink-0" />
-            <span>ランダムにライバーを見る</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleRandomPair}
-            disabled={candidateEdges.length === 0}
-            className="inline-flex min-w-0 items-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-4 py-2 text-xs font-bold text-pink-700 transition hover:bg-pink-100 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Shuffle className="h-3.5 w-3.5 shrink-0" />
-            <span>ランダムに注目ペアを見る</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleRandomUnit}
-            disabled={snapshot.groups.length === 0}
-            className="inline-flex min-w-0 items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-bold text-sky-700 transition hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Shuffle className="h-3.5 w-3.5 shrink-0" />
-            <span>ランダムにユニットを見る</span>
-          </button>
-        </div>
-
-        {popularGameTags.length > 0 && (
-          <div className="flex min-w-0 flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3">
-            <span className="mr-0.5 text-[11px] font-bold text-slate-500">
-              人気ゲーム:
-            </span>
-            {popularGameTags.map(([tag, count]) => (
+      {/* 3. Latest Streams / Videos / Shorts (highest priority for fans) */}
+      {latestArchives.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Film className="h-4.5 w-4.5 text-zinc-500" />
+              <h2 className="text-lg font-bold tracking-[-0.02em] text-zinc-950 sm:text-xl">
+                最新の配信・動画・ショート
+              </h2>
+            </div>
+            <div className="flex items-center gap-2.5">
+              {oshiIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setOnlyOshiArchives((v) => !v)}
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                    onlyOshiArchives
+                      ? "bg-rose-600 text-white shadow-sm"
+                      : "border border-zinc-900/10 bg-white text-zinc-700 hover:border-rose-300 hover:text-rose-700"
+                  }`}
+                >
+                  <Heart
+                    className={`h-3 w-3 ${onlyOshiArchives ? "fill-white" : "text-rose-500"}`}
+                  />
+                  推し圏内のみ
+                </button>
+              )}
               <button
-                key={tag}
                 type="button"
-                onClick={() => handleJumpToGame(tag)}
-                className="inline-flex max-w-full items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-bold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                onClick={() => navigateToScheduleTab("archives", onNavigate)}
+                className="text-xs font-semibold text-zinc-600 hover:text-zinc-950 hover:underline"
               >
-                <span className="truncate">{tag}</span>
-                <span className="shrink-0 text-slate-400">({count})</span>
+                もっと見る →
               </button>
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {latestArchives.map((stream) => (
+              <StreamCard
+                key={stream.id}
+                stream={stream}
+                liverMap={liverMap}
+                inOshiCircle={stream.participantIds.some((id) => oshiCircle.has(id))}
+                onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
+                onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
+                onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                onSelectGameTag={handleJumpToGame}
+              />
             ))}
           </div>
-        )}
-      </section>
 
-      {/* Relationship Insights */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Flame className="h-5 w-5 text-amber-500" />
-          <h2 className="text-xl font-extrabold text-slate-900">
-            関係性インサイト・お知らせ
-          </h2>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {firstAndReunion.map((ins) => (
-            <div
-              key={ins.id}
-              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
-            >
-              <div
-                className="absolute inset-y-0 left-0 w-1.5"
-                style={{ backgroundColor: ins.accentHex }}
-              />
-              <div className="flex items-start justify-between gap-3">
-                <span
-                  className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white"
-                  style={{ backgroundColor: ins.accentHex }}
-                >
-                  {ins.badge}
-                </span>
-                {ins.liverIds.length >= 2 && (
-                  <button
-                    onClick={() => onNavigate(`/pairs/${ins.liverIds[0]}/${ins.liverIds[1]}`)}
-                    className="text-xs font-bold text-indigo-600 hover:underline"
-                  >
-                    年表を見る →
-                  </button>
-                )}
-              </div>
-              <h3 className="mt-2.5 text-base font-extrabold text-slate-900">
-                {ins.titleJa}
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                {ins.bodyJa}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {otherInsights.slice(0, 6).map((ins) => (
-            <div
-              key={ins.id}
-              className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-indigo-200"
-            >
-              <span
-                className="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold"
-                style={{ backgroundColor: `${ins.accentHex}1f`, color: ins.accentHex }}
-              >
-                {ins.badge}
+          {popularGameTags.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <span className="mr-1 text-[11px] font-semibold text-zinc-400">
+                人気ゲーム:
               </span>
-              <h3 className="mt-2 text-sm font-bold text-slate-900">
-                {ins.titleJa}
-              </h3>
-              <p className="mt-1 text-xs text-slate-600">
-                {ins.bodyJa}
-              </p>
+              {popularGameTags.map(([tag, count]) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => handleJumpToGame(tag)}
+                  className="inline-flex max-w-full items-center gap-1 rounded-full border border-zinc-900/10 bg-white px-3 py-1 text-[11px] font-semibold text-zinc-700 transition hover:border-zinc-900/25 hover:bg-zinc-950 hover:text-white"
+                >
+                  <span className="truncate">{tag}</span>
+                  <span className="tabular-nums shrink-0 opacity-60">{count}</span>
+                </button>
+              ))}
             </div>
-          ))}
+          )}
+        </section>
+      )}
+
+      {/* 4. Bento Pulse Grid: Notable Connections + Birthdays */}
+      <section className="grid gap-5 lg:grid-cols-12">
+        <div className="editorial-card min-w-0 space-y-4 rounded-3xl p-5 lg:col-span-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <Flame className="h-4.5 w-4.5 shrink-0 text-amber-500" />
+              <h2 className="text-lg font-bold tracking-[-0.02em] text-zinc-950">
+                注目のつながり・話題
+              </h2>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="注目トピック種別"
+              className="flex flex-wrap gap-1 rounded-full bg-zinc-900/[0.05] p-1 text-[11px] font-semibold"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={pulseTab === "collab"}
+                onClick={() => setPulseTab("collab")}
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition ${
+                  pulseTab === "collab"
+                    ? "bg-zinc-950 text-white shadow-sm"
+                    : "text-zinc-600 hover:text-zinc-950"
+                }`}
+              >
+                <span>初コラボ・再会</span>
+                <span className={`tabular-nums text-[10px] ${pulseTab === "collab" ? "text-zinc-300" : "text-zinc-400"}`}>
+                  {collabInsights.length}
+                </span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={pulseTab === "topic"}
+                onClick={() => setPulseTab("topic")}
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition ${
+                  pulseTab === "topic"
+                    ? "bg-zinc-950 text-white shadow-sm"
+                    : "text-zinc-600 hover:text-zinc-950"
+                }`}
+              >
+                <span>話題のゲームハブ</span>
+                <span className={`tabular-nums text-[10px] ${pulseTab === "topic" ? "text-zinc-300" : "text-zinc-400"}`}>
+                  {topicInsights.length}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {pulseTab === "collab" ? (
+            <>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {displayedCollabs.map((ins) => {
+                  const pairLivers = ins.liverIds
+                    .slice(0, 2)
+                    .map((id) => liverMap.get(id))
+                    .filter((l): l is Liver => Boolean(l));
+                  const isClickablePair = pairLivers.length >= 2;
+                  return (
+                    <button
+                      key={ins.id}
+                      type="button"
+                      onClick={() => {
+                        if (isClickablePair) {
+                          onNavigate(`/pairs/${pairLivers[0].slug}/${pairLivers[1].slug}`);
+                        }
+                      }}
+                      className="group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-zinc-900/[0.08] bg-zinc-50/40 p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-zinc-900/20 hover:bg-white hover:shadow-[0_12px_28px_-16px_rgba(24,24,27,0.18)]"
+                    >
+                      <div
+                        className="absolute inset-y-3 left-0 w-[3px] rounded-r-full"
+                        style={{ backgroundColor: ins.accentHex }}
+                      />
+                      <div className="space-y-2.5 pl-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center -space-x-2">
+                            {pairLivers.map((liver) => (
+                              <LiverAvatar
+                                key={liver.id}
+                                name={liver.nameJa}
+                                avatarUrl={liver.avatarUrl}
+                                colorHex={liver.colorHex}
+                                oshiMark={liver.oshiMark}
+                                size="sm"
+                                graduated={liver.status === "graduated"}
+                              />
+                            ))}
+                          </div>
+                          <span
+                            className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
+                            style={{ backgroundColor: ins.accentHex }}
+                          >
+                            {ins.badge}
+                          </span>
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-bold leading-snug text-zinc-900">
+                            {ins.titleJa}
+                          </h3>
+                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">
+                            {ins.bodyJa}
+                          </p>
+                        </div>
+                      </div>
+                      {isClickablePair && (
+                        <div className="mt-3 flex items-center justify-end pl-1 text-[11px] font-semibold text-zinc-900 group-hover:underline">
+                          <span>ペア年表 →</span>
+                        </div>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {collabInsights.length > INITIAL_COLLAB_COUNT && (
+                <div className="flex justify-center pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setCollabExpanded((v) => !v)}
+                    className="rounded-full border border-zinc-900/10 bg-white px-4 py-1.5 text-xs font-semibold text-zinc-700 transition hover:border-zinc-900/25 hover:bg-zinc-50"
+                  >
+                    {collabExpanded
+                      ? "折りたたむ"
+                      : `さらに表示（残り ${remainingCollabs} 件）`}
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {topicInsights.map((ins) => {
+                const gameName = extractTopicGame(ins.titleJa);
+                const avatars = ins.liverIds
+                  .slice(0, 6)
+                  .map((id) => liverMap.get(id))
+                  .filter((l): l is Liver => Boolean(l));
+                const extraCount = Math.max(0, ins.liverIds.length - avatars.length);
+                return (
+                  <button
+                    key={ins.id}
+                    type="button"
+                    onClick={() => handleJumpToGame(gameName)}
+                    className="group flex flex-col justify-between gap-3 rounded-2xl border border-zinc-900/[0.08] bg-zinc-50/40 p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-zinc-900/20 hover:bg-white hover:shadow-[0_12px_28px_-16px_rgba(24,24,27,0.18)]"
+                  >
+                    <div className="space-y-2">
+                      <span
+                        className="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white"
+                        style={{ backgroundColor: ins.accentHex }}
+                      >
+                        {ins.badge}
+                      </span>
+                      <h3 className="text-base font-bold text-zinc-900">
+                        {gameName}
+                      </h3>
+                      <p className="text-xs leading-relaxed text-zinc-500">{ins.bodyJa}</p>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 pt-1">
+                      <div className="flex items-center -space-x-2">
+                        {avatars.map((liver) => (
+                          <LiverAvatar
+                            key={liver.id}
+                            name={liver.nameJa}
+                            avatarUrl={liver.avatarUrl}
+                            colorHex={liver.colorHex}
+                            oshiMark={liver.oshiMark}
+                            size="sm"
+                            graduated={liver.status === "graduated"}
+                          />
+                        ))}
+                        {extraCount > 0 && (
+                          <span className="tabular-nums inline-flex h-6 items-center justify-center rounded-full bg-zinc-200 px-1.5 text-[10px] font-bold text-zinc-700 ring-2 ring-white">
+                            +{extraCount}
+                          </span>
+                        )}
+                      </div>
+                      <span className="shrink-0 text-[11px] font-semibold text-zinc-900 group-hover:underline">
+                        配信一覧 →
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+              {topicInsights.length === 0 && (
+                <p className="col-span-full py-6 text-center text-xs text-zinc-500">
+                  現在表示できるゲームハブはありません。
+                </p>
+              )}
+            </div>
+          )}
         </div>
+
+        {/* Right 4 cols: Upcoming birthdays */}
+        <aside className="flex min-w-0 flex-col justify-between gap-4 rounded-3xl border border-rose-200/60 bg-gradient-to-b from-rose-50/50 via-white to-white p-5 shadow-[0_1px_2px_rgba(24,24,27,0.03),0_10px_24px_-18px_rgba(244,63,94,0.16)] lg:col-span-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 text-lg font-bold tracking-[-0.02em] text-zinc-950">
+                <Cake className="h-4.5 w-4.5 shrink-0 text-rose-500" />
+                <span>誕生日</span>
+              </h2>
+              <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-rose-600 ring-1 ring-rose-200">
+                30日以内
+              </span>
+            </div>
+
+            {upcomingBirthdays.length > 0 ? (
+              <div className="space-y-2">
+                {upcomingBirthdays.map(({ liver, daysUntil }) => {
+                  const isToday = daysUntil === 0;
+                  return (
+                    <button
+                      key={liver.id}
+                      type="button"
+                      onClick={() => onNavigate(`/livers/${liver.slug}`)}
+                      className={`flex w-full min-w-0 items-center gap-2.5 rounded-2xl border p-2.5 text-left transition hover:shadow-sm ${
+                        isToday
+                          ? "border-rose-300 bg-rose-50/80 hover:border-rose-400"
+                          : "border-zinc-900/[0.06] bg-white hover:border-rose-200"
+                      }`}
+                    >
+                      <LiverAvatar
+                        name={liver.nameJa}
+                        avatarUrl={liver.avatarUrl}
+                        colorHex={liver.colorHex}
+                        oshiMark={liver.oshiMark}
+                        size="sm"
+                        graduated={false}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="truncate text-xs font-bold text-zinc-900">
+                            {liver.nameJa}
+                          </span>
+                          <BranchBadge branch={liver.branch} size="xs" />
+                        </div>
+                        <div className="tabular-nums text-[10px] font-medium text-zinc-400">
+                          {liver.birthday.replace("-", "/")}
+                        </div>
+                      </div>
+                      <span
+                        className={`tabular-nums shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                          isToday
+                            ? "bg-rose-600 text-white"
+                            : "bg-rose-50 text-rose-700 ring-1 ring-rose-200/70"
+                        }`}
+                      >
+                        {isToday ? "今日！" : `あと${daysUntil}日`}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-rose-200 bg-white/80 p-6 text-center text-xs text-zinc-500">
+                直近30日以内の誕生日はありません。
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => navigateToScheduleTab("birthdays", onNavigate)}
+            className="w-full rounded-full border border-rose-200 bg-white py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-50"
+          >
+            カレンダーを見る →
+          </button>
+        </aside>
       </section>
 
-      {/* Featured Livers Quick Picker */}
-      <section className="rounded-3xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-extrabold text-slate-900">
-            収録ライバー（JP / EN / ex-ID / ex-KR / 卒業アーカイブ）
-          </h2>
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="/livers"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("/livers");
-              }}
-              className="text-xs font-bold text-indigo-600 hover:underline"
-            >
-              全ライバー一覧・詳細フィルタ →
-            </a>
-            <button
-              onClick={() => onOpenSubmit()}
-              className="text-xs font-bold text-slate-600 hover:text-indigo-600 hover:underline"
-            >
-              ＋ 他の関係性・情報を提供する
-            </button>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {snapshot.livers.map((liver) => (
+      {/* 5. Oshi Recommendations OR compact 1-row quick pick */}
+      {oshiIds.length === 0 ? (
+        <section className="flex flex-wrap items-center gap-2 rounded-2xl border border-rose-200/60 bg-gradient-to-r from-rose-50/60 via-white to-white px-4 py-3">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700">
+            <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
+            マイ推しを登録:
+          </span>
+          {onboardingLivers.map((liver) => (
             <button
               key={liver.id}
-              onClick={() => onNavigate(`/livers/${liver.slug}`)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 py-1 pl-1 pr-3 text-xs font-semibold text-slate-800 transition hover:border-indigo-300 hover:bg-indigo-50"
+              type="button"
+              onClick={() => onToggleOshi(liver.id)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-900/10 bg-white py-1 pl-1 pr-2.5 text-xs font-semibold text-zinc-800 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
             >
               <LiverAvatar
                 name={liver.nameJa}
                 avatarUrl={liver.avatarUrl}
                 colorHex={liver.colorHex}
                 oshiMark={liver.oshiMark}
-                size="sm"
-                graduated={liver.status === "graduated"}
+                size="xs"
+                graduated={false}
               />
               <span>{liver.nameJa}</span>
-              {liver.branch !== "JP" && <BranchBadge branch={liver.branch} size="xs" />}
-              {liver.status === "graduated" && (
-                <span className="rounded bg-slate-200 px-1 text-[9px] font-bold text-slate-600">
-                  卒業
-                </span>
-              )}
+              <Plus className="h-3 w-3 text-rose-500" />
             </button>
           ))}
-        </div>
-      </section>
+        </section>
+      ) : (
+        oshiRecommendations.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Compass className="h-4.5 w-4.5 text-zinc-500" />
+                <h2 className="text-lg font-bold tracking-[-0.02em] text-zinc-950 sm:text-xl">
+                  マイ推しからのおすすめ
+                </h2>
+                <div className="flex items-center -space-x-1.5">
+                  {registeredOshiLivers.slice(0, 5).map((l) => (
+                    <LiverAvatar
+                      key={l.id}
+                      name={l.nameJa}
+                      avatarUrl={l.avatarUrl}
+                      colorHex={l.colorHex}
+                      oshiMark={l.oshiMark}
+                      size="xs"
+                      graduated={l.status === "graduated"}
+                    />
+                  ))}
+                  {registeredOshiLivers.length > 5 && (
+                    <span className="tabular-nums inline-flex h-4 items-center rounded-full bg-rose-100 px-1 text-[9px] font-bold text-rose-700">
+                      +{registeredOshiLivers.length - 5}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenOshi}
+                className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-white px-3 py-1 text-[11px] font-semibold text-rose-700 transition hover:bg-rose-50"
+              >
+                <Heart className="h-3 w-3 fill-rose-500 text-rose-500" />
+                {`編集 (${oshiIds.length})`}
+              </button>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {oshiRecommendations.map(({ liver, viaOshi, edge }) => (
+                <div
+                  key={liver.id}
+                  className="editorial-card editorial-card-hover flex flex-col justify-between gap-3 rounded-2xl p-4"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-3">
+                      <LiverAvatar
+                        name={liver.nameJa}
+                        avatarUrl={liver.avatarUrl}
+                        colorHex={liver.colorHex}
+                        oshiMark={liver.oshiMark}
+                        size="md"
+                        graduated={liver.status === "graduated"}
+                      />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="truncate text-sm font-bold text-zinc-900">
+                            {liver.nameJa}
+                          </span>
+                          <BranchBadge branch={liver.branch} size="xs" />
+                        </div>
+                        <p className="truncate text-[11px] font-medium text-rose-600">
+                          {`${viaOshi.nameJa} とつながり`}
+                        </p>
+                      </div>
+                    </div>
+
+                    {(edge.qualifiers ?? []).length > 0 && (
+                      <div className="flex flex-wrap gap-1">
+                        {edge.qualifiers.slice(0, 2).map((q) => (
+                          <RelationQualifierBadge key={q.id} qualifier={q} compact />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2 border-t border-zinc-900/[0.06] pt-2.5 text-[11px] font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(`/livers/${liver.slug}`)}
+                      className="flex-1 rounded-full border border-zinc-900/10 bg-zinc-50 py-1.5 text-zinc-700 transition hover:bg-zinc-100"
+                    >
+                      詳細
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(`/pairs/${viaOshi.slug}/${liver.slug}`)}
+                      className="flex-1 rounded-full bg-zinc-950 py-1.5 text-white transition hover:bg-zinc-800"
+                    >
+                      ペア年表 →
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      )}
     </div>
   );
 }

@@ -71,6 +71,9 @@ export type StreamStatus = z.infer<typeof StreamStatusSchema>;
 export const StreamTypeSchema = z.enum(["live", "collab", "music", "event", "anniversary"]);
 export type StreamType = z.infer<typeof StreamTypeSchema>;
 
+export const MediaFormatSchema = z.enum(["video", "short", "stream"]);
+export type MediaFormat = z.infer<typeof MediaFormatSchema>;
+
 export const StreamSchema = z.object({
   id: z.string().min(1),
   youtubeVideoId: z.string().min(1),
@@ -82,6 +85,7 @@ export const StreamSchema = z.object({
   scheduledAt: IsoDateTimeSchema.optional(),
   status: StreamStatusSchema,
   streamType: StreamTypeSchema,
+  mediaFormat: MediaFormatSchema.optional(),
   gameTag: z.string().optional(),
   eventId: z.string().optional(),
   isMembersOnly: z.literal(false),

@@ -8,7 +8,6 @@ import {
   Network,
   Radio,
   Search,
-  Tags,
   Trophy,
   Users,
 } from "lucide-react";
@@ -18,26 +17,22 @@ import type {
   GraphNode,
   GraphSnapshot,
   Liver,
-  RelationQualifierKind,
 } from "@nijina/schema";
 import {
-  RELATION_QUALIFIER_META,
   normalizePairSlugs,
   sortQualifiers,
 } from "@nijina/graph-engine";
 import { BranchBadge } from "../components/BranchBadge";
 import { LiverAvatar } from "../components/LiverAvatar";
+import { LiverCombobox } from "../components/LiverCombobox";
 import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
+import { SectionSubNav } from "../components/SectionSubNav";
 import { ShareButtons } from "../components/ShareButtons";
 
 interface StatsPageProps {
   snapshot: GraphSnapshot;
   onNavigate: (path: string) => void;
 }
-
-const ALL_QUALIFIER_KINDS = Object.keys(
-  RELATION_QUALIFIER_META
-) as RelationQualifierKind[];
 
 function rankBadgeClass(rank: number): string {
   if (rank === 1) return "bg-amber-400 text-amber-950";
@@ -67,12 +62,9 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
     nodeMap,
     exIdLivers,
     exKrLivers,
-    totalQualifiers,
     topConnected,
     topCollaborators,
     topPairs,
-    qualifierDistribution,
-    maxQualifierCount,
     debutYearStats,
     maxDebutYearCount,
   } = useMemo(() => {
@@ -83,19 +75,6 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
     for (const liver of snapshot.livers) {
       if (liver.branch === "ex-ID") exIdCount += 1;
       else if (liver.branch === "ex-KR") exKrCount += 1;
-    }
-
-    const qualCounts = new Map<RelationQualifierKind, number>();
-    for (const kind of ALL_QUALIFIER_KINDS) {
-      qualCounts.set(kind, 0);
-    }
-
-    let qualTotal = 0;
-    for (const edge of snapshot.edges) {
-      for (const q of edge.qualifiers ?? []) {
-        qualTotal += 1;
-        qualCounts.set(q.kind, (qualCounts.get(q.kind) ?? 0) + 1);
-      }
     }
 
     const connected = [...snapshot.nodes]
@@ -141,17 +120,6 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
         } => Boolean(item.src && item.tgt)
       );
 
-    const qDist = ALL_QUALIFIER_KINDS.map((kind) => ({
-      kind,
-      meta: RELATION_QUALIFIER_META[kind],
-      count: qualCounts.get(kind) ?? 0,
-    })).sort((a, b) => {
-      if (b.count !== a.count) return b.count - a.count;
-      return a.kind.localeCompare(b.kind);
-    });
-
-    const maxQ = Math.max(1, ...qDist.map((item) => item.count));
-
     const yearMap = new Map<string, { active: number; graduated: number; total: number }>();
     for (const liver of snapshot.livers) {
       const year = liver.debutDate.slice(0, 4);
@@ -177,12 +145,9 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
       nodeMap: nMap,
       exIdLivers: exIdCount,
       exKrLivers: exKrCount,
-      totalQualifiers: qualTotal,
       topConnected: connected,
       topCollaborators: collaborators,
       topPairs: pairs,
-      qualifierDistribution: qDist,
-      maxQualifierCount: maxQ,
       debutYearStats: years,
       maxDebutYearCount: maxYear,
     };
@@ -199,15 +164,15 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
   const maxDegreeInView = Math.max(1, ...filteredTopConnected.map((n) => n.degree));
   const maxCollabInView = Math.max(1, ...topCollaborators.map((n) => n.collabCount));
 
-  const shareText = `にじナ！統計・ランキング：ライバー${snapshot.stats.totalLivers}名・関係性${snapshot.stats.totalEdges}本・修飾タグ${totalQualifiers}件 #にじナ #nijina`;
+  const shareText = `にじナ！統計・ランキング：ライバー${snapshot.stats.totalLivers}名・ユニット${snapshot.groups.length}組 #にじナ #nijina`;
 
   const kpis = [
     {
-      label: "総ライバー数",
+      label: "収録ライバー",
       value: snapshot.stats.totalLivers,
       sub: `JP ${snapshot.stats.jpLivers} / EN ${snapshot.stats.enLivers} / ID ${exIdLivers} / KR ${exKrLivers}`,
       icon: Users,
-      iconClass: "bg-indigo-50 text-indigo-600",
+      iconClass: "bg-zinc-100 text-zinc-700",
     },
     {
       label: "現役 / 卒業",
@@ -217,32 +182,18 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
       iconClass: "bg-emerald-50 text-emerald-600",
     },
     {
-      label: "関係性エッジ",
-      value: snapshot.stats.totalEdges,
-      sub: "コラボ・同期・企画",
-      icon: Network,
-      iconClass: "bg-sky-50 text-sky-600",
-    },
-    {
-      label: "ユニット・企画数",
+      label: "ユニット・企画",
       value: `${snapshot.groups.length} / ${snapshot.events.length}`,
       sub: "ユニット / 大型企画",
       icon: Trophy,
-      iconClass: "bg-cyan-50 text-cyan-600",
-    },
-    {
-      label: "関係性修飾タグ総数",
-      value: totalQualifiers,
-      sub: "全13カテゴリ",
-      icon: Tags,
-      iconClass: "bg-pink-50 text-pink-600",
-    },
-    {
-      label: "公開配信数",
-      value: snapshot.stats.totalStreams,
-      sub: "メンバー限定除外",
-      icon: Radio,
       iconClass: "bg-amber-50 text-amber-600",
+    },
+    {
+      label: "公開配信・動画",
+      value: snapshot.stats.totalStreams,
+      sub: "配信・動画・ショート",
+      icon: Radio,
+      iconClass: "bg-sky-50 text-sky-600",
     },
   ];
 
@@ -273,20 +224,21 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
 
   return (
     <div className="min-w-0 space-y-8 overflow-x-hidden">
+      <SectionSubNav
+        currentPath="/stats"
+        onNavigate={onNavigate}
+        ariaLabel="グラフ・統計の切替"
+        items={[
+          { label: "相関グラフ", path: "/graph", icon: Network },
+          { label: "統計・ランキング", path: "/stats", icon: BarChart3 },
+        ]}
+      />
+
       {/* Header */}
-      <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0 space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-bold text-indigo-700">
-            <BarChart3 className="h-3.5 w-3.5" />
-            リアルタイム集計スナップショット
-          </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            統計・ランキング
-          </h1>
-          <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
-            {`にじナ！収録データ（${snapshot.referenceDate}時点・${snapshot.version}）から算出したライバーつながり・コラボ回数・関係性ペア・修飾タグの集計ダッシュボードです。`}
-          </p>
-        </div>
+      <section className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-2xl font-bold tracking-[-0.02em] text-zinc-950 sm:text-3xl">
+          統計・ランキング
+        </h1>
 
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           <ShareButtons url="https://nijina.link/stats" text={shareText} />
@@ -294,13 +246,13 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
       </section>
 
       {/* Top KPI Summary Grid */}
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
           return (
             <div
               key={kpi.label}
-              className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4"
+              className="editorial-card min-w-0 rounded-2xl p-3.5 sm:p-4"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="truncate text-[11px] font-bold text-slate-500">
@@ -324,7 +276,7 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
       </section>
 
       {/* 2人の関係性クイック比較（ペア検索） */}
-      <section className="min-w-0 rounded-3xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/70 via-white to-amber-50/50 p-4 shadow-sm sm:p-6">
+      <section className="hero-prism-surface min-w-0 rounded-3xl border border-zinc-900/[0.08] p-4 shadow-[0_1px_2px_rgba(24,24,27,0.03),0_10px_24px_-18px_rgba(24,24,27,0.16)] sm:p-6">
         <div className="min-w-0 space-y-1">
           <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-900 sm:text-lg">
             <Search className="h-5 w-5 shrink-0 text-indigo-600" />
@@ -338,45 +290,33 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
         </div>
 
         <div className="mt-4 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center">
-          <label className="min-w-0 space-y-1">
+          <div className="min-w-0 space-y-1">
             <span className="block text-[10px] font-bold text-slate-500">
               ライバー A
             </span>
-            <select
+            <LiverCombobox
+              livers={snapshot.livers}
               value={pairA}
-              onChange={(e) => setPairA(e.target.value)}
-              aria-label="比較するライバーA"
-              className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 shadow-sm focus:border-indigo-400 focus:outline-none sm:text-sm"
-            >
-              {snapshot.livers.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {l.nameJa} ({l.branch})
-                </option>
-              ))}
-            </select>
-          </label>
+              onChange={setPairA}
+              ariaLabel="比較するライバーA"
+            />
+          </div>
 
           <div className="hidden pt-4 text-center text-lg font-black text-indigo-500 sm:block">
             ×
           </div>
 
-          <label className="min-w-0 space-y-1">
+          <div className="min-w-0 space-y-1">
             <span className="block text-[10px] font-bold text-slate-500">
               ライバー B
             </span>
-            <select
+            <LiverCombobox
+              livers={snapshot.livers}
               value={pairB}
-              onChange={(e) => setPairB(e.target.value)}
-              aria-label="比較するライバーB"
-              className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 shadow-sm focus:border-indigo-400 focus:outline-none sm:text-sm"
-            >
-              {snapshot.livers.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {l.nameJa} ({l.branch})
-                </option>
-              ))}
-            </select>
-          </label>
+              onChange={setPairB}
+              ariaLabel="比較するライバーB"
+            />
+          </div>
         </div>
 
         <div className="mt-4 flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
@@ -384,7 +324,7 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
             type="button"
             onClick={handleOpenPairTimeline}
             disabled={!selectedPairLiverA || !selectedPairLiverB}
-            className="inline-flex w-full min-w-0 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            className="inline-flex w-full min-w-0 items-center justify-center gap-1.5 rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
             ペア年表を見る →
           </button>
@@ -656,10 +596,8 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
                     <div className="truncate text-xs font-extrabold text-slate-900 group-hover:text-indigo-700 sm:text-sm">
                       {src.nameJa} × {tgt.nameJa}
                     </div>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] font-semibold text-slate-500">
-                      <span>{`コラボ ${edge.collabCount}件`}</span>
-                      <span>·</span>
-                      <span>weight {edge.weight.toFixed(1)}</span>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] font-semibold text-zinc-500">
+                      <span className="tabular-nums">{`コラボ ${edge.collabCount}件`}</span>
                     </div>
                   </div>
                 </div>
@@ -677,97 +615,24 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
         </div>
       </section>
 
-      {/* Distributions Row: Qualifiers & Debut Year */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* 関係性修飾カテゴリ分布 */}
-        <section className="min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-7">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="min-w-0">
-              <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-                <Tags className="h-5 w-5 shrink-0 text-indigo-500" />
-                <span className="truncate">
-                  関係性修飾カテゴリ分布
-                </span>
-              </h2>
-              <p className="mt-0.5 text-[11px] text-slate-500">
-                {`全13カテゴリ・計 ${totalQualifiers} 件の関係性修飾タグ`}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate("/graph")}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-bold text-indigo-700 transition hover:bg-indigo-100"
-            >
-              グラフで見る
-              <ArrowRight className="h-3 w-3" />
-            </button>
-          </div>
-
-          <div className="mt-5 space-y-2.5">
-            {qualifierDistribution.map(({ kind, meta, count }) => {
-              const pct = count > 0 ? Math.max(2, Math.round((count / maxQualifierCount) * 100)) : 0;
-              const sharePct =
-                totalQualifiers > 0 ? ((count / totalQualifiers) * 100).toFixed(1) : "0.0";
-              return (
-                <div key={kind} className="min-w-0 space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span
-                      className={`inline-flex min-w-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-bold ${meta.badgeClass}`}
-                    >
-                      <span
-                        className="h-2 w-2 shrink-0 rounded-full"
-                        style={{ backgroundColor: meta.accentHex }}
-                      />
-                      <span className="truncate">
-                        {meta.labelJa}
-                      </span>
-                    </span>
-                    <span className="shrink-0 text-[11px] font-bold text-slate-700">
-                      {count}
-                      <span className="ml-1 font-medium text-slate-400">({sharePct}%)</span>
-                    </span>
-                  </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                    <div
-                      className="h-full rounded-full transition-all"
-                      style={{
-                        width: `${pct}%`,
-                        backgroundColor: meta.accentHex,
-                      }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-            {filteredTopConnected.length === 0 && (
-              <p className="py-6 text-center text-xs text-slate-500">
-                該当支部のランキングデータがありません。
-              </p>
-            )}
-          </div>
-        </section>
-
-        {/* デビュー年別ライバー分布 */}
-        <section className="flex min-w-0 flex-col rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-5">
+      {/* デビュー年別ライバー分布 */}
+      <section className="editorial-card flex min-w-0 flex-col rounded-3xl p-4 sm:p-6">
           <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+            <h2 className="flex items-center gap-2 text-lg font-bold tracking-[-0.02em] text-zinc-950">
               <Calendar className="h-5 w-5 shrink-0 text-emerald-600" />
               <span className="truncate">
                 デビュー年別ライバー分布
               </span>
             </h2>
-            <p className="mt-0.5 text-[11px] text-slate-500">
-              デビュー年（debutDate）別の収録人数
-            </p>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] font-semibold text-zinc-600">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-indigo-500" />
+              <span className="h-2.5 w-2.5 rounded-sm bg-zinc-900" />
               現役
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-slate-400" />
+              <span className="h-2.5 w-2.5 rounded-sm bg-zinc-400" />
               卒業
             </span>
           </div>
@@ -783,56 +648,50 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
                   className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
                   title={`${entry.year}: ${entry.total}名 (現役 ${entry.active} / 卒業 ${entry.graduated})`}
                 >
-                  <span className="text-[10px] font-extrabold text-slate-700 sm:text-xs">
+                  <span className="tabular-nums text-[10px] font-bold text-zinc-700 sm:text-xs">
                     {entry.total}
                   </span>
-                  <div className="flex h-44 w-full max-w-[36px] items-end overflow-hidden rounded-t-lg bg-slate-100">
+                  <div className="flex h-44 w-full max-w-[44px] items-end overflow-hidden rounded-t-lg bg-zinc-100">
                     <div
                       className="flex w-full flex-col justify-end overflow-hidden rounded-t-lg transition-all"
                       style={{ height: `${totalPct}%` }}
                     >
                       {entry.graduated > 0 && (
                         <div
-                          className="w-full bg-slate-400"
+                          className="w-full bg-zinc-400"
                           style={{ height: `${gradRatio}%` }}
                         />
                       )}
                       {entry.active > 0 && (
                         <div
-                          className="w-full bg-indigo-500"
+                          className="w-full bg-zinc-900"
                           style={{ height: `${activeRatio}%` }}
                         />
                       )}
                     </div>
                   </div>
-                  <span className="text-[9px] font-bold text-slate-500 sm:text-[11px]">
+                  <span className="tabular-nums text-[9px] font-semibold text-zinc-500 sm:text-[11px]">
                     {entry.year}
                   </span>
                 </div>
               );
             })}
-            {filteredTopConnected.length === 0 && (
-              <p className="py-6 text-center text-xs text-slate-500">
-                該当支部のランキングデータがありません。
-              </p>
-            )}
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-4 text-[11px]">
+          <div className="mt-5 grid grid-cols-2 gap-2 border-t border-zinc-100 pt-4 text-[11px] sm:grid-cols-3 lg:grid-cols-5">
             {debutYearStats.map((entry) => (
               <div
                 key={entry.year}
-                className="flex min-w-0 items-center justify-between gap-1 rounded-lg bg-slate-50 px-2.5 py-1.5"
+                className="flex min-w-0 items-center justify-between gap-1 rounded-lg bg-zinc-50 px-2.5 py-1.5"
               >
-                <span className="font-bold text-slate-700">{entry.year}</span>
-                <span className="truncate font-semibold text-slate-500">
+                <span className="tabular-nums font-bold text-zinc-700">{entry.year}</span>
+                <span className="tabular-nums truncate font-semibold text-zinc-500">
                   {entry.total}名{entry.graduated > 0 ? ` (卒${entry.graduated})` : ""}
                 </span>
               </div>
             ))}
           </div>
-        </section>
-      </div>
+      </section>
     </div>
   );
 }

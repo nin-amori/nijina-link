@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, BarChart3, Calendar, Network, Search, Trophy, Users, X } from "lucide-react";
+import { ArrowRight, Calendar, Search, Trophy, Users, X } from "lucide-react";
 import type { GraphSnapshot, Liver } from "@nijina/schema";
 import { LiverAvatar } from "../components/LiverAvatar";
+import { SectionSubNav } from "../components/SectionSubNav";
 
 interface EventsPageProps {
   snapshot: GraphSnapshot;
@@ -54,59 +55,27 @@ export function EventsPage({ snapshot, onNavigate }: EventsPageProps) {
 
   return (
     <div className="min-w-0 space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 flex-1 basis-64">
-          <h1 className="flex flex-wrap items-center gap-2 text-2xl font-extrabold text-slate-900">
-            <Trophy className="h-6 w-6 shrink-0 text-amber-500" />
-            <span>大型箱企画・イベント一覧</span>
-            <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-extrabold text-amber-700 ring-1 ring-amber-200">
-              {`${filteredEvents.length} / ${sortedEvents.length}件`}
-            </span>
-          </h1>
-          <p className="mt-1 text-xs leading-relaxed text-slate-600">
-            {`にじさんじの世代・支部を越えて交流が生まれる大型企画（${sortedEvents.length}件）の一覧です。`}
-          </p>
-        </div>
+      <SectionSubNav
+        currentPath="/events"
+        onNavigate={onNavigate}
+        ariaLabel="ユニット・企画の切替"
+        items={[
+          { label: "ユニット・同期", path: "/units", icon: Users, count: snapshot.groups.length },
+          { label: "大型企画", path: "/events", icon: Trophy, count: snapshot.events.length },
+        ]}
+      />
 
-        <nav
-          aria-label="関連ページ"
-          className="flex min-w-0 flex-wrap items-center gap-1.5"
-        >
-          <button
-            type="button"
-            onClick={() => onNavigate("/livers")}
-            className="inline-flex min-w-0 items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
-          >
-            <Users className="h-3.5 w-3.5 shrink-0 text-indigo-500" />
-            <span className="truncate">ライバー一覧</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate("/stats")}
-            className="inline-flex min-w-0 items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
-          >
-            <BarChart3 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
-            <span className="truncate">統計・ランキング</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate("/graph")}
-            className="inline-flex min-w-0 items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
-          >
-            <Network className="h-3.5 w-3.5 shrink-0 text-sky-500" />
-            <span className="truncate">相関グラフ</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate("/units")}
-            className="inline-flex min-w-0 items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-sm transition hover:bg-slate-100"
-          >
-            <span className="truncate">ユニット一覧</span>
-          </button>
-        </nav>
+      <header>
+        <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold tracking-[-0.02em] text-zinc-950">
+          <Trophy className="h-6 w-6 shrink-0 text-amber-500" />
+          <span>大型企画</span>
+          <span className="tabular-nums inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 ring-1 ring-amber-200">
+            {`${filteredEvents.length} / ${sortedEvents.length}件`}
+          </span>
+        </h1>
       </header>
 
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+      <div className="editorial-card flex flex-wrap items-center gap-2 rounded-3xl p-3">
         <div className="relative min-w-0 flex-1 basis-56">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -242,8 +211,8 @@ export function EventsPage({ snapshot, onNavigate }: EventsPageProps) {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[11px]">
-                <span className="font-semibold text-slate-500">
-                  公式企画枠 {taggedCount} / 参加者コラボ {collabCount}
+                <span className="tabular-nums font-semibold text-zinc-500">
+                  {`関連配信 ${taggedCount + collabCount}件`}
                 </span>
                 <span className="inline-flex items-center gap-1 font-bold text-indigo-600 transition group-hover:translate-x-0.5">
                   詳細

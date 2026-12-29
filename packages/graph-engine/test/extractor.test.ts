@@ -4,8 +4,10 @@ import { describe, expect, it } from "vitest";
 import {
   extractCollaborators,
   inferGameTag,
+  inferMediaFormat,
   inferStreamType,
   isMembersOnlyStream,
+  mergeStreamsBalanced,
 } from "../src/extractor.js";
 import { loadMasterDataset } from "../src/loader.js";
 
@@ -924,5 +926,79 @@ describe("inferStreamType", () => {
     expect(inferStreamType("ただの雑談", 1)).toBe("live");
     expect(inferStreamType("ただの雑談", 1, "live")).toBe("live");
     expect(inferStreamType("ただの雑談", 1, "unknown")).toBe("live");
+  });
+});
+
+describe("inferMediaFormat", () => {
+  it("respects explicit mediaFormat first", () => {
+    expect(inferMediaFormat({ mediaFormat: "video", title: "#shorts" })).toBe("video");
+    expect(inferMediaFormat({ mediaFormat: "short", title: "雑談枠" })).toBe("short");
+    expect(inferMediaFormat({ mediaFormat: "stream", url: "https://www.youtube.com/shorts/abc" })).toBe("stream");
+  });
+
+  it("detects shorts from url or title tags", () => {
+    expect(inferMediaFormat({ url: "https://www.youtube.com/shorts/xyz123" })).toBe("short");
+    expect(inferMediaFormat({ title: "踊ってみた #shorts" })).toBe("short");
+    expect(inferMediaFormat({ title: "自己紹介 #ショート" })).toBe("short");
+    expect(inferMediaFormat({ title: "Clip from YouTube Shorts" })).toBe("short");
+  });
+
+  it("detects regular video uploads while keeping live frames as stream", () => {
+    expect(inferMediaFormat({ title: "【歌ってみた】群青 / Cover" })).toBe("video");
+    expect(inferMediaFormat({ title: "【オリジナル曲】夜明け MV" })).toBe("video");
+    expect(inferMediaFormat({ title: "【演奏してみた】ピアノアレンジ" })).toBe("video");
+    expect(inferMediaFormat({ title: "【歌枠】深夜の弾き語り live" })).toBe("stream");
+    expect(inferMediaFormat({ title: "【雑談枠】告知あり" })).toBe("stream");
+    expect(inferMediaFormat({ title: "APEX ランクマ配信" })).toBe("stream");
+  });
+});
+
+describe("mergeStreamsBalanced", () => {
+  it("preserves videos and shorts for livers even when streams outnumber maxTotal", () => {
+    const base = {
+      description: "",
+      participantIds: ["kanae"],
+      status: "archive" as const,
+      streamType: "live" as const,
+      isMembersOnly: false as const,
+      addedVia: "auto_sync" as const,
+    };
+
+    const manyStreams = Array.from({ length: 12 }, (_, i) => ({
+      ...base,
+      id: `s-${i}`,
+      youtubeVideoId: `streamid0${String(i).padStart(2, "0")}`,
+      title: `Stream ${i}`,
+      hostLiverId: "kanae",
+      mediaFormat: "stream" as const,
+      publishedAt: new Date(Date.UTC(2026, 11, 20 - i)).toISOString(),
+    }));
+
+    const olderVideo = {
+      ...base,
+      id: "v-old",
+      youtubeVideoId: "videoid0001",
+      title: "Cover MV",
+      hostLiverId: "kuzuha",
+      mediaFormat: "video" as const,
+      publishedAt: "2026-01-01T00:00:00.000Z",
+    };
+
+    const olderShort = {
+      ...base,
+      id: "sh-old",
+      youtubeVideoId: "shortid0001",
+      title: "Dance #shorts",
+      hostLiverId: "kuzuha",
+      mediaFormat: "short" as const,
+      publishedAt: "2025-12-01T00:00:00.000Z",
+    };
+
+    const merged = mergeStreamsBalanced([...manyStreams, olderVideo, olderShort], 6, 2);
+    expect(merged).toHaveLength(6);
+    expect(merged.some((s) => s.youtubeVideoId === "videoid0001")).toBe(true);
+    expect(merged.some((s) => s.youtubeVideoId === "shortid0001")).toBe(true);
+    // Sorted newest first
+    expect(merged[0].publishedAt >= merged[merged.length - 1].publishedAt).toBe(true);
   });
 });

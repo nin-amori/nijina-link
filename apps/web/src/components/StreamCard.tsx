@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Clock, ExternalLink, Play, Radio, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Clock, Play, Radio, X } from "lucide-react";
 import type { Liver, Stream } from "@nijina/schema";
+import { inferMediaFormat } from "@nijina/graph-engine";
 import { formatDateTimeJst } from "../lib/api";
 import { LiverAvatar } from "./LiverAvatar";
 
@@ -33,24 +34,34 @@ export function StreamCard({
     .filter((l): l is Liver => Boolean(l));
   const host = liverMap.get(stream.hostLiverId);
   const isRealYt = REAL_YOUTUBE_ID_RE.test(stream.youtubeVideoId);
+  const mediaFormat = inferMediaFormat({
+    mediaFormat: stream.mediaFormat,
+    title: stream.title,
+    streamType: stream.streamType,
+  });
   const videoUrl = isRealYt
-    ? `https://www.youtube.com/watch?v=${stream.youtubeVideoId}`
+    ? mediaFormat === "short"
+      ? `https://www.youtube.com/shorts/${stream.youtubeVideoId}`
+      : `https://www.youtube.com/watch?v=${stream.youtubeVideoId}`
     : `https://www.youtube.com/results?search_query=${encodeURIComponent(stream.title)}`;
   const thumbnailUrl = isRealYt
     ? `https://i.ytimg.com/vi/${stream.youtubeVideoId}/mqdefault.jpg`
     : null;
 
+  const formatLabel =
+    mediaFormat === "short" ? "ショート" : mediaFormat === "video" ? "動画" : "配信";
+
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl border transition hover:-translate-y-0.5 hover:shadow-md ${
+      className={`group flex flex-col overflow-hidden rounded-2xl bg-white transition duration-200 hover:-translate-y-0.5 ${
         inOshiCircle
-          ? "border-pink-200 bg-gradient-to-br from-white to-pink-50/50"
-          : "border-slate-200 bg-white"
+          ? "border border-rose-200/80 shadow-[0_1px_2px_rgba(24,24,27,0.03),0_10px_24px_-16px_rgba(244,63,94,0.18)] ring-1 ring-rose-100 hover:border-rose-300"
+          : "editorial-card editorial-card-hover"
       }`}
     >
-      {/* Official YouTube Thumbnail / Inline Official Embed Player */}
+      {/* Clean artwork-first YouTube thumbnail / Inline Official Embed Player */}
       {isRealYt && (
-        <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
+        <div className="relative aspect-video w-full overflow-hidden bg-zinc-900">
           {playingEmbed ? (
             <>
               <iframe
@@ -63,9 +74,9 @@ export function StreamCard({
               <button
                 onClick={() => setPlayingEmbed(false)}
                 aria-label="埋め込み再生を閉じる"
-                className="absolute right-2 top-2 rounded-full bg-slate-900/80 p-1 text-white hover:bg-slate-900"
+                className="absolute right-2 top-2 rounded-full bg-zinc-950/80 p-1.5 text-white backdrop-blur-md hover:bg-zinc-950"
               >
-                <X className="h-4 w-4" />
+                <X className="h-3.5 w-3.5" />
               </button>
             </>
           ) : (
@@ -80,49 +91,84 @@ export function StreamCard({
                   alt={stream.title}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition duration-300 group-hover/thumb:scale-105"
+                  className="h-full w-full object-cover transition duration-500 ease-out group-hover/thumb:scale-[1.03]"
                   onError={() => setThumbFailed(true)}
                 />
               ) : (
                 <div
                   className="flex h-full w-full items-center justify-center text-4xl"
                   style={{
-                    background: `linear-gradient(135deg, ${host?.colorHex ?? "#6366f1"}, #0f172a)`,
+                    background: `linear-gradient(135deg, ${host?.colorHex ?? "#27272a"}, #09090b)`,
                   }}
                 >
                   {host?.oshiMark ?? "🎬"}
                 </div>
               )}
-              <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-90 transition group-hover/thumb:bg-black/35">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-rose-600/95 text-white shadow-lg transition group-hover/thumb:scale-110">
+
+              {/* Subtle gradient scrim only for legibility of corner chips */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
+
+              {/* Top-left format / LIVE badge */}
+              <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5">
+                {stream.status === "live" ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-600/95 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm backdrop-blur-md">
+                    <Radio className="h-2.5 w-2.5 animate-pulse" />
+                    LIVE
+                  </span>
+                ) : (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-md ${
+                      mediaFormat === "short"
+                        ? "bg-rose-600/85"
+                        : mediaFormat === "video"
+                          ? "bg-zinc-950/80"
+                          : "bg-zinc-900/75"
+                    }`}
+                  >
+                    {formatLabel}
+                  </span>
+                )}
+                {inOshiCircle && (
+                  <span className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-rose-600 shadow-sm backdrop-blur-md">
+                    推し圏内
+                  </span>
+                )}
+              </div>
+
+              {/* Hover-revealed frosted glass play button (does not block thumbnail art at rest) */}
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition duration-200 group-hover/thumb:opacity-100">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-zinc-950/75 text-white ring-1 ring-white/30 backdrop-blur-md transition duration-200 group-hover/thumb:scale-105">
                   <Play className="ml-0.5 h-5 w-5 fill-white" />
                 </span>
               </div>
-              <span className="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-semibold text-white">
-                出典: YouTube
-              </span>
+
+              {/* Bottom corner play hint (mobile only) */}
+              <div className="absolute bottom-2 left-2.5 flex items-center sm:hidden">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-zinc-950/70 text-white ring-1 ring-white/20 backdrop-blur-md">
+                  <Play className="ml-0.5 h-3 w-3 fill-white" />
+                </span>
+              </div>
             </button>
           )}
         </div>
       )}
 
       <div className="flex flex-1 flex-col p-4">
-        <div className="mb-2 flex flex-wrap items-center gap-1.5">
-          {stream.status === "live" && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white">
-              <Radio className="h-3 w-3 animate-pulse" />
-              LIVE
-            </span>
-          )}
+        <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
           {stream.status === "upcoming" && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-800">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold tabular-nums text-sky-700">
               <Clock className="h-3 w-3" />
               {formatDateTimeJst(stream.scheduledAt ?? stream.publishedAt)}
             </span>
           )}
           {stream.status === "archive" && (
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+            <span className="text-[11px] font-medium tabular-nums text-zinc-400">
               {formatDateTimeJst(stream.publishedAt)}
+            </span>
+          )}
+          {!isRealYt && (
+            <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-600">
+              {formatLabel}
             </span>
           )}
           {stream.gameTag &&
@@ -131,29 +177,18 @@ export function StreamCard({
                 type="button"
                 onClick={() => onSelectGameTag(stream.gameTag!)}
                 title={`「${stream.gameTag}」の配信一覧を見る`}
-                className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 transition hover:bg-indigo-100 hover:text-indigo-900"
+                className="rounded-full border border-zinc-900/10 bg-zinc-50 px-2 py-0.5 text-[10px] font-semibold text-zinc-600 transition hover:border-zinc-900/25 hover:bg-zinc-900 hover:text-white"
               >
                 {stream.gameTag}
               </button>
             ) : (
-              <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
+              <span className="rounded-full border border-zinc-900/10 bg-zinc-50 px-2 py-0.5 text-[10px] font-semibold text-zinc-600">
                 {stream.gameTag}
               </span>
             ))}
-          {stream.addedVia === "community_loop_c" && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-              <Sparkles className="h-3 w-3" />
-              Loop C
-            </span>
-          )}
-          {inOshiCircle && (
-            <span className="rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-bold text-pink-700">
-              推し圏内
-            </span>
-          )}
         </div>
 
-        <h3 className="line-clamp-2 text-sm font-bold leading-snug text-slate-900">
+        <h3 className="line-clamp-2 text-[14px] font-bold leading-snug tracking-[-0.01em] text-zinc-900">
           {onSelectStream ? (
             <a
               href={`/streams/${encodeURIComponent(stream.id)}`}
@@ -161,7 +196,7 @@ export function StreamCard({
                 e.preventDefault();
                 onSelectStream(stream.id);
               }}
-              className="transition hover:text-indigo-700 hover:underline"
+              className="transition hover:text-zinc-600"
             >
               {stream.title}
             </a>
@@ -171,11 +206,11 @@ export function StreamCard({
         </h3>
 
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {participants.map((liver) => (
+          {participants.slice(0, 4).map((liver) => (
             <button
               key={liver.id}
               onClick={() => onSelectLiver(liver.slug)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white py-0.5 pl-0.5 pr-2 text-[11px] font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
+              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-900/[0.08] bg-zinc-50/70 py-0.5 pl-0.5 pr-2 text-[11px] font-semibold text-zinc-700 transition hover:border-zinc-900/25 hover:bg-white hover:text-zinc-950"
             >
               <LiverAvatar
                 name={liver.nameJa}
@@ -188,43 +223,32 @@ export function StreamCard({
               <span>{liver.nameJa}</span>
             </button>
           ))}
+          {participants.length > 4 && (
+            <span className="tabular-nums rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-500">
+              {`+${participants.length - 4}`}
+            </span>
+          )}
         </div>
 
-        <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
-          <span className="truncate">
-            {host ? `枠主: ${host.nameJa}` : ""}
-          </span>
-          <div className="flex shrink-0 items-center gap-2">
-            {onSelectStream && (
-              <a
-                href={`/streams/${encodeURIComponent(stream.id)}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onSelectStream(stream.id);
-                }}
-                className="font-semibold text-slate-700 hover:text-indigo-700 hover:underline"
-              >
-                詳細
-              </a>
-            )}
-            {participants.length >= 2 && onSelectPair && (
-              <button
-                onClick={() => onSelectPair(participants[0].slug, participants[1].slug)}
-                className="font-semibold text-indigo-600 hover:underline"
-              >
-                ペア年表 →
-              </button>
-            )}
-            <a
-              href={videoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-0.5 font-medium text-slate-500 hover:text-slate-800"
+        <div className="mt-auto flex items-center justify-end gap-3 border-t border-zinc-900/[0.06] pt-2.5 text-[11px] text-zinc-400">
+          {participants.length >= 2 && onSelectPair && (
+            <button
+              onClick={() => onSelectPair(participants[0].slug, participants[1].slug)}
+              className="font-semibold text-zinc-900 transition hover:underline"
             >
-              YouTube
-              <ExternalLink className="h-3 w-3" />
-            </a>
-          </div>
+              ペア年表 →
+            </button>
+          )}
+          <a
+            href={videoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-0.5 font-medium text-zinc-400 transition hover:text-zinc-900"
+            title="YouTubeで開く"
+          >
+            YT
+            <ArrowUpRight className="h-3 w-3" />
+          </a>
         </div>
       </div>
     </article>

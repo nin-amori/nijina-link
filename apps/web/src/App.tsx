@@ -176,10 +176,10 @@ export function App() {
 
   if (!snapshot) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div className="flex min-h-screen items-center justify-center bg-[#F7F7F5]">
         <div className="text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
-          <p className="mt-3 text-sm font-bold text-slate-600">にじナ！を読み込み中...</p>
+          <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-zinc-200 border-t-zinc-900" />
+          <p className="mt-3 text-xs font-semibold tracking-wide text-zinc-500">にじナ！を読み込み中...</p>
         </div>
       </div>
     );
@@ -293,19 +293,20 @@ export function App() {
         oshiIds={oshiIds}
         onNavigate={navigate}
         onOpenSubmit={openSubmit}
+        onOpenOshi={() => setOshiModalOpen(true)}
+        onToggleOshi={toggleOshi}
       />
     );
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#F7F7F5] pb-20 text-zinc-900 lg:pb-0">
       <Header
         currentPath={path}
         onNavigate={navigate}
         oshiCount={oshiIds.length}
         onOpenOshi={() => setOshiModalOpen(true)}
         onOpenSubmit={() => openSubmit()}
-        onOpenSubmissionHistory={() => openSubmit([], "history")}
         livers={snapshot.livers}
         groups={snapshot.groups}
         events={snapshot.events}
@@ -362,8 +363,8 @@ export function App() {
           fallback={
             <div className="flex min-h-[40vh] items-center justify-center">
               <div className="text-center">
-                <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
-                <p className="mt-2 text-xs font-bold text-slate-500">読み込み中...</p>
+                <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-zinc-200 border-t-zinc-900" />
+                <p className="mt-2 text-xs font-medium text-zinc-500">読み込み中...</p>
               </div>
             </div>
           }

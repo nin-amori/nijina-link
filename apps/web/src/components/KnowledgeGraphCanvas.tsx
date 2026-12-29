@@ -14,6 +14,8 @@ interface KnowledgeGraphCanvasProps {
   highlightNodeIds?: Set<string>;
   darkTheme?: boolean;
   height?: number;
+  hideLegend?: boolean;
+  hideZoomControls?: boolean;
   onSelectNode?: (node: GraphNode | null) => void;
   onSelectEdge?: (edge: GraphEdge | null) => void;
 }
@@ -51,6 +53,8 @@ export function KnowledgeGraphCanvas({
   highlightNodeIds,
   darkTheme = true,
   height = 540,
+  hideLegend = false,
+  hideZoomControls = false,
   onSelectNode,
   onSelectEdge,
 }: KnowledgeGraphCanvasProps) {
@@ -592,6 +596,7 @@ export function KnowledgeGraphCanvas({
       />
 
       {/* Legend */}
+      {!hideLegend && (
       <div
         className={`pointer-events-none absolute bottom-3 left-3 flex max-w-[calc(100%-5.5rem)] flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl px-3 py-1.5 text-[10px] font-semibold ${
           darkTheme
@@ -601,15 +606,15 @@ export function KnowledgeGraphCanvas({
       >
         <span className="inline-flex items-center gap-1">
           <span className="h-2 w-4 rounded bg-sky-400" />
-          Collab
+          コラボ
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="h-2 w-4 rounded bg-pink-500" />
-          Music
+          音楽
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="h-2 w-4 rounded bg-purple-500" />
-          Unit
+          ユニット
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="h-2.5 w-2.5 rounded-full border border-dashed border-slate-400 bg-slate-500" />
@@ -627,8 +632,10 @@ export function KnowledgeGraphCanvas({
           </span>
         ))}
       </div>
+      )}
 
       {/* Zoom Controls */}
+      {!hideZoomControls && (
       <div className="absolute bottom-3 right-3 flex items-center gap-1">
         <button
           onClick={() => setZoom((z) => Math.max(0.4, z * 0.85))}
@@ -645,6 +652,7 @@ export function KnowledgeGraphCanvas({
           ＋
         </button>
       </div>
+      )}
     </div>
   );
 }

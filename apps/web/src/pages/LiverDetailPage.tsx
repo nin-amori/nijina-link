@@ -1,14 +1,19 @@
-import { useState } from "react";
-import { ArrowLeft, Check, Copy, ExternalLink, Heart, Network, Plus, Sparkles } from "lucide-react";
-import type { GraphSnapshot, Liver } from "@nijina/schema";
-import { getOshiCircle } from "@nijina/graph-engine";
-import { navigateToScheduleGame } from "../lib/api";
+import { useEffect, useMemo, useState } from "react";
+import { ChevronDown, ExternalLink, Heart, Network, Sparkles } from "lucide-react";
+import type { GraphSnapshot, Liver, MediaFormat, Stream } from "@nijina/schema";
+import { getOshiCircle, inferMediaFormat } from "@nijina/graph-engine";
+import { fetchLiverMedia, navigateToScheduleGame } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
+import { Breadcrumb } from "../components/Breadcrumb";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { StreamCard } from "../components/StreamCard";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
 import { ShareButtons } from "../components/ShareButtons";
+
+type MediaFormatTab = "ALL" | MediaFormat;
+type LiverStreamSubFilter = "ALL" | "host" | "guest" | "collab" | "music";
+const STREAM_PAGE_SIZE = 12;
 
 interface LiverDetailPageProps {
   snapshot: GraphSnapshot;
@@ -25,10 +30,102 @@ export function LiverDetailPage({
   oshiIds,
   onToggleOshi,
   onNavigate,
-  onOpenSubmit,
 }: LiverDetailPageProps) {
-  const [summaryCopied, setSummaryCopied] = useState(false);
+  const [formatTab, setFormatTab] = useState<MediaFormatTab>("ALL");
+  const [subFilter, setSubFilter] = useState<LiverStreamSubFilter>("ALL");
+  const [visibleStreamCount, setVisibleStreamCount] = useState(STREAM_PAGE_SIZE);
+  const [liveMedia, setLiveMedia] = useState<{ slug: string; items: Stream[]; source: string } | null>(null);
   const liver = snapshot.livers.find((l) => l.slug === slug || l.id === slug);
+
+  useEffect(() => {
+    if (!liver) return;
+    let active = true;
+    fetchLiverMedia(liver.slug).then((data) => {
+      if (active && data && Array.isArray(data.items)) {
+        setLiveMedia({ slug: liver.slug, items: data.items, source: data.source });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [liver?.slug]);
+
+  const liverStreams = useMemo(() => {
+    if (!liver) return [];
+    const byVideoId = new Map<string, Stream>();
+    for (const s of snapshot.streams) {
+      if (!s.participantIds.includes(liver.id) && s.hostLiverId !== liver.id) continue;
+      byVideoId.set(s.youtubeVideoId, {
+        ...s,
+        mediaFormat: inferMediaFormat({
+          mediaFormat: s.mediaFormat,
+          title: s.title,
+          streamType: s.streamType,
+        }),
+      });
+    }
+    if (liveMedia && liveMedia.slug === liver.slug) {
+      for (const s of liveMedia.items) {
+        const prev = byVideoId.get(s.youtubeVideoId);
+        const fmt = inferMediaFormat({
+          mediaFormat: s.mediaFormat ?? prev?.mediaFormat,
+          title: s.title,
+          streamType: s.streamType,
+        });
+        byVideoId.set(s.youtubeVideoId, prev ? { ...prev, mediaFormat: fmt } : { ...s, mediaFormat: fmt });
+      }
+    }
+    return Array.from(byVideoId.values()).sort((a, b) =>
+      b.publishedAt.localeCompare(a.publishedAt)
+    );
+  }, [snapshot.streams, liver, liveMedia]);
+
+  const formatCounts = useMemo(() => {
+    const counts: Record<MediaFormatTab, number> = {
+      ALL: liverStreams.length,
+      stream: 0,
+      video: 0,
+      short: 0,
+    };
+    for (const s of liverStreams) {
+      const fmt = s.mediaFormat ?? "stream";
+      counts[fmt] += 1;
+    }
+    return counts;
+  }, [liverStreams]);
+
+  const subFilterCounts = useMemo(() => {
+    const scoped =
+      formatTab === "ALL"
+        ? liverStreams
+        : liverStreams.filter((s) => (s.mediaFormat ?? "stream") === formatTab);
+    const counts: Record<LiverStreamSubFilter, number> = {
+      ALL: scoped.length,
+      host: 0,
+      guest: 0,
+      collab: 0,
+      music: 0,
+    };
+    for (const s of scoped) {
+      if (liver && s.hostLiverId === liver.id) counts.host += 1;
+      else counts.guest += 1;
+      if (s.participantIds.length >= 2) counts.collab += 1;
+      if (s.streamType === "music") counts.music += 1;
+    }
+    return counts;
+  }, [liverStreams, formatTab, liver]);
+
+  const filteredLiverStreams = useMemo(() => {
+    return liverStreams.filter((s) => {
+      if (formatTab !== "ALL" && (s.mediaFormat ?? "stream") !== formatTab) return false;
+      if (subFilter === "host") return Boolean(liver && s.hostLiverId === liver.id);
+      if (subFilter === "guest") return Boolean(liver && s.hostLiverId !== liver.id);
+      if (subFilter === "collab") return s.participantIds.length >= 2;
+      if (subFilter === "music") return s.streamType === "music";
+      return true;
+    });
+  }, [liverStreams, formatTab, subFilter, liver]);
+
   if (!liver) {
     return (
       <div className="rounded-2xl bg-white p-10 text-center">
@@ -61,40 +158,15 @@ export function LiverDetailPage({
     }))
     .filter((r) => Boolean(r.other));
 
-  const streams = snapshot.streams
-    .filter((s) => s.participantIds.includes(liver.id))
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const streams = liverStreams;
+  const displayedStreams = filteredLiverStreams.slice(0, visibleStreamCount);
+  const remainingStreams = Math.max(0, filteredLiverStreams.length - displayedStreams.length);
 
   const groups = snapshot.groups.filter((g) => g.memberIds.includes(liver.id));
   const events = snapshot.events.filter((ev) => ev.participantIds.includes(liver.id));
 
-  const collabCount = streams.filter((s) => s.participantIds.length >= 2).length;
   const liverUrl = `https://nijina.link/livers/${encodeURIComponent(liver.slug)}`;
   const liverShareText = `${liver.nameJa} の活動DB＆関係性グラフ：つながり${relations.length}名・公開配信${streams.length}件 | にじナ！`;
-
-  const handleCopySummary = async () => {
-    const unitNames = groups.map((g) => g.nameJa);
-    const topConnected = relations
-      .slice(0, 5)
-      .map(({ other, edge }) => `・${other.nameJa}（コラボ${edge.collabCount}回）`);
-    const summaryText = [
-      `${liver.nameJa}（${liver.branch}）| にじナ！関係性サマリー`,
-      `デビュー: ${liver.debutDate}`,
-      ...(unitNames.length > 0 ? [`所属ユニット: ${unitNames.join(" / ")}`] : []),
-      `つながり: ${relations.length}名（公開配信: ${streams.length}件）`,
-      ...(topConnected.length > 0 ? ["よく繋がるライバー Top 5:", ...topConnected] : []),
-      liverUrl,
-      "#にじナ #にじさんじ",
-    ].join("\n");
-
-    try {
-      await navigator.clipboard.writeText(summaryText);
-      setSummaryCopied(true);
-      window.setTimeout(() => setSummaryCopied(false), 2000);
-    } catch {
-      // ignore clipboard failures in restricted contexts
-    }
-  };
 
   const handleOpenInGraph = () => {
     try {
@@ -108,46 +180,27 @@ export function LiverDetailPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          onClick={() => onNavigate("/graph")}
-          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          グラフに戻る
-        </button>
+        <Breadcrumb
+          onNavigate={onNavigate}
+          items={[
+            { label: "ホーム", path: "/" },
+            { label: "ライバー", path: "/livers" },
+            { label: liver.nameJa },
+          ]}
+        />
         <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={handleOpenInGraph}
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
-          >
-            <Network className="h-3.5 w-3.5" />
-            相関グラフで開く
-          </button>
-          <button
-            type="button"
-            onClick={handleCopySummary}
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
-          >
-            {summaryCopied ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-emerald-600" />
-                コピー済み
-              </>
-            ) : (
-              <>
-                <Copy className="h-3.5 w-3.5" />
-                関係性サマリーをコピー
-              </>
-            )}
-          </button>
           <ShareButtons url={liverUrl} text={liverShareText} />
         </div>
       </div>
 
-      {/* Profile Header */}
-      <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-        <div className="h-3 w-full" style={{ backgroundColor: liver.colorHex }} />
+      {/* Profile Header with ambient theme color glow */}
+      <section
+        className="editorial-card overflow-hidden rounded-3xl"
+        style={{
+          backgroundImage: `radial-gradient(640px circle at 0% 0%, ${liver.colorHex}22, transparent 58%)`,
+        }}
+      >
+        <div className="h-1 w-full" style={{ backgroundColor: liver.colorHex }} />
         <div className="flex flex-col justify-between gap-6 p-6 md:flex-row md:items-center">
           <div className="flex items-start gap-4">
             <LiverAvatar
@@ -213,21 +266,22 @@ export function LiverDetailPage({
           <div className="flex flex-col gap-2 sm:flex-row md:flex-col">
             <button
               onClick={() => onToggleOshi(liver.id)}
-              className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition ${
+              className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
                 isOshi
-                  ? "bg-pink-600 text-white shadow-sm"
-                  : "border border-pink-200 bg-pink-50 text-pink-700 hover:bg-pink-100"
+                  ? "bg-rose-600 text-white shadow-sm"
+                  : "border border-rose-200 bg-white text-rose-700 hover:bg-rose-50"
               }`}
             >
               <Heart className={`h-4 w-4 ${isOshi ? "fill-white" : ""}`} />
               {isOshi ? "マイ推し登録済み" : "マイ推しに登録"}
             </button>
             <button
-              onClick={() => onOpenSubmit([liver.id])}
-              className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+              type="button"
+              onClick={handleOpenInGraph}
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800"
             >
-              <Plus className="h-4 w-4" />
-              この人の情報を提供
+              <Network className="h-3.5 w-3.5" />
+              相関グラフで開く
             </button>
           </div>
         </div>
@@ -246,7 +300,7 @@ export function LiverDetailPage({
               edges={miniEdges}
               selectedNodeId={liver.id}
               darkTheme
-              height={340}
+              height={280}
               onSelectNode={(n) => {
                 if (n && n.id !== liver.id) onNavigate(`/pairs/${liver.slug}/${n.slug}`);
               }}
@@ -255,29 +309,31 @@ export function LiverDetailPage({
         </div>
 
         <div className="space-y-4 lg:col-span-5">
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-4 gap-2">
             <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
-              <div className="text-2xl font-extrabold text-slate-900">{relations.length}</div>
-              <div className="text-[11px] text-slate-500">つながり</div>
+              <div className="text-xl font-extrabold text-slate-900">{relations.length}</div>
+              <div className="text-[10px] text-slate-500">つながり</div>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
-              <div className="text-2xl font-extrabold text-indigo-600">
-                {streams.length > 0 ? Math.round((collabCount / streams.length) * 100) : 0}%
-              </div>
-              <div className="text-[11px] text-slate-500">コラボ率</div>
+              <div className="text-xl font-extrabold text-sky-600">{formatCounts.stream}</div>
+              <div className="text-[10px] text-slate-500">配信</div>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
-              <div className="text-2xl font-extrabold text-amber-600">{streams.length}</div>
-              <div className="text-[11px] text-slate-500">公開配信</div>
+              <div className="text-xl font-extrabold text-violet-600">{formatCounts.video}</div>
+              <div className="text-[10px] text-slate-500">動画</div>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
+              <div className="text-xl font-extrabold text-rose-600">{formatCounts.short}</div>
+              <div className="text-[10px] text-slate-500">ショート</div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <h2 className="mb-3 text-sm font-extrabold text-slate-900">
-              よく繋がっているライバー Top 8
+          <div className="rounded-2xl border border-zinc-900/[0.08] bg-white p-4">
+            <h2 className="mb-3 text-sm font-bold text-zinc-900">
+              よく繋がっているライバー
             </h2>
             <div className="space-y-2">
-              {relations.slice(0, 8).map(({ other, edge }) => (
+              {relations.slice(0, 6).map(({ other, edge }) => (
                 <button
                   key={edge.id}
                   onClick={() => onNavigate(`/pairs/${liver.slug}/${other.slug}`)}
@@ -315,24 +371,119 @@ export function LiverDetailPage({
         </div>
       </div>
 
-      {/* Streams */}
-      <section className="space-y-3">
-        <h2 className="text-lg font-extrabold text-slate-900">
-          出演・ゲスト配信アーカイブ ({streams.length})
-        </h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {streams.map((stream) => (
-            <StreamCard
-              key={stream.id}
-              stream={stream}
-              liverMap={liverMap}
-              onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
-              onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
-              onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
-              onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}
-            />
+      {/* Media: Streams / Videos / Shorts */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-bold tracking-[-0.02em] text-zinc-950">
+            配信・動画・ショート一覧 ({filteredLiverStreams.length})
+          </h2>
+
+          <div
+            role="tablist"
+            aria-label="メディア形式"
+            className="flex flex-wrap gap-1 rounded-full border border-zinc-900/[0.06] bg-zinc-900/[0.05] p-1 text-xs font-semibold"
+          >
+            {(
+              [
+                ["ALL", "すべて"],
+                ["stream", "配信"],
+                ["video", "動画"],
+                ["short", "ショート"],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={formatTab === key}
+                onClick={() => {
+                  setFormatTab(key);
+                  setVisibleStreamCount(STREAM_PAGE_SIZE);
+                }}
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 transition ${
+                  formatTab === key
+                    ? "bg-zinc-950 text-white shadow-sm"
+                    : "text-zinc-600 hover:text-zinc-950"
+                }`}
+              >
+                <span>{label}</span>
+                <span className={`tabular-nums text-[10px] ${formatTab === key ? "text-zinc-300" : "text-zinc-400"}`}>
+                  {formatCounts[key]}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Sub-filter chips */}
+        <div className="flex flex-wrap gap-1.5">
+          {(
+            [
+              ["ALL", "すべて"],
+              ["host", "本人枠"],
+              ["guest", "ゲスト出演"],
+              ["collab", "コラボ"],
+              ["music", "歌・音楽"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => {
+                setSubFilter(key);
+                setVisibleStreamCount(STREAM_PAGE_SIZE);
+              }}
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                subFilter === key
+                  ? "bg-slate-900 text-white"
+                  : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-700"
+              }`}
+            >
+              <span>{label}</span>
+              <span className={`text-[10px] ${subFilter === key ? "text-slate-300" : "text-slate-400"}`}>
+                {subFilterCounts[key]}
+              </span>
+            </button>
           ))}
         </div>
+
+        {displayedStreams.length > 0 ? (
+          <>
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {displayedStreams.map((stream) => (
+                <StreamCard
+                  key={stream.id}
+                  stream={stream}
+                  liverMap={liverMap}
+                  onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
+                  onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
+                  onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                  onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}
+                />
+              ))}
+            </div>
+
+            {remainingStreams > 0 && (
+              <div className="flex flex-col items-center gap-1.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setVisibleStreamCount((c) => c + STREAM_PAGE_SIZE)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-5 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
+                >
+                  <ChevronDown className="h-4 w-4" />
+                  {`さらに${Math.min(STREAM_PAGE_SIZE, remainingStreams)}件表示`}
+                </button>
+                <p className="text-[11px] text-slate-500">
+                  {`${displayedStreams.length} / ${filteredLiverStreams.length} 件を表示中`}
+                </p>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">
+            この条件に該当する配信・動画・ショートはまだ登録されていません。
+          </div>
+        )}
       </section>
     </div>
   );

@@ -2,12 +2,14 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
-import { StreamSchema, type Stream } from "@nijina/schema";
+import { StreamSchema, type MediaFormat, type Stream } from "@nijina/schema";
 import {
   extractCollaborators,
   inferGameTag,
+  inferMediaFormat,
   inferStreamType,
   isMembersOnlyStream,
+  mergeStreamsBalanced,
 } from "@nijina/graph-engine";
 import { loadMasterDataset } from "@nijina/graph-engine/loader";
 
@@ -20,12 +22,14 @@ interface D1StreamRow {
   published_at: string;
   status: string;
   stream_type: string;
+  media_format?: string | null;
   game_tag: string | null;
   event_id: string | null;
   added_via: string | null;
 }
 
-const MAX_RSS_STREAMS = 4500;
+const MAX_RSS_STREAMS = 6000;
+const MIN_PER_LIVER_PER_FORMAT = 8;
 const D1_PAGE_SIZE = 1500;
 
 async function main() {
@@ -44,21 +48,46 @@ async function main() {
   );
 
   let rows: D1StreamRow[] = [];
+  let hasMediaFormatColumn = true;
   try {
     for (let offset = 0; offset < MAX_RSS_STREAMS; offset += D1_PAGE_SIZE) {
       const limit = Math.min(D1_PAGE_SIZE, MAX_RSS_STREAMS - offset);
-      const sql = `SELECT id, youtube_video_id, title, description, host_liver_id, published_at, status, stream_type, game_tag, event_id, added_via FROM streams WHERE is_members_only = 0 ORDER BY published_at DESC, id ASC LIMIT ${limit} OFFSET ${offset}`;
-      const stdout = execFileSync(
-        "npx",
-        ["wrangler", "d1", "execute", "nijina-db", "--remote", "--command", sql, "--json"],
-        {
-          cwd: webDir,
-          encoding: "utf8",
-          maxBuffer: 20 * 1024 * 1024,
-          env: { ...process.env, CI: "true", WRANGLER_HIDE_BANNER: "true" },
-          stdio: ["ignore", "pipe", "pipe"],
+      const selectCols = hasMediaFormatColumn
+        ? "id, youtube_video_id, title, description, host_liver_id, published_at, status, stream_type, media_format, game_tag, event_id, added_via"
+        : "id, youtube_video_id, title, description, host_liver_id, published_at, status, stream_type, game_tag, event_id, added_via";
+      const sql = `SELECT ${selectCols} FROM streams WHERE is_members_only = 0 ORDER BY published_at DESC, id ASC LIMIT ${limit} OFFSET ${offset}`;
+      let stdout: string;
+      try {
+        stdout = execFileSync(
+          "npx",
+          ["wrangler", "d1", "execute", "nijina-db", "--remote", "--command", sql, "--json"],
+          {
+            cwd: webDir,
+            encoding: "utf8",
+            maxBuffer: 20 * 1024 * 1024,
+            env: { ...process.env, CI: "true", WRANGLER_HIDE_BANNER: "true" },
+            stdio: ["ignore", "pipe", "pipe"],
+          }
+        );
+      } catch (colErr) {
+        if (hasMediaFormatColumn && /no such column:\s*media_format/i.test(String(colErr))) {
+          hasMediaFormatColumn = false;
+          const fallbackSql = `SELECT id, youtube_video_id, title, description, host_liver_id, published_at, status, stream_type, game_tag, event_id, added_via FROM streams WHERE is_members_only = 0 ORDER BY published_at DESC, id ASC LIMIT ${limit} OFFSET ${offset}`;
+          stdout = execFileSync(
+            "npx",
+            ["wrangler", "d1", "execute", "nijina-db", "--remote", "--command", fallbackSql, "--json"],
+            {
+              cwd: webDir,
+              encoding: "utf8",
+              maxBuffer: 20 * 1024 * 1024,
+              env: { ...process.env, CI: "true", WRANGLER_HIDE_BANNER: "true" },
+              stdio: ["ignore", "pipe", "pipe"],
+            }
+          );
+        } else {
+          throw colErr;
         }
-      );
+      }
       const parsed = JSON.parse(stdout) as Array<{ results?: D1StreamRow[] }>;
       const pageRows = parsed?.[0]?.results ?? [];
       rows.push(...pageRows);
@@ -94,9 +123,15 @@ async function main() {
               parsed.data.participantIds.length,
               parsed.data.addedVia === "auto_sync" ? undefined : parsed.data.streamType
             );
+            const mediaFormat = inferMediaFormat({
+              mediaFormat: parsed.data.mediaFormat,
+              title: parsed.data.title,
+              streamType,
+            });
             const stream: Stream = {
               ...parsed.data,
               streamType,
+              mediaFormat,
               ...(gameTag ? { gameTag } : {}),
             };
             mergedMap.set(stream.youtubeVideoId, stream);
@@ -149,6 +184,19 @@ async function main() {
         ? row.added_via
         : "auto_sync";
 
+    const d1Format: MediaFormat | undefined =
+      row.media_format === "video" ||
+      row.media_format === "short" ||
+      row.media_format === "stream"
+        ? row.media_format
+        : undefined;
+    const prevEntry = mergedMap.get(row.youtube_video_id);
+    const resolvedFormat = inferMediaFormat({
+      mediaFormat: d1Format ?? prevEntry?.mediaFormat,
+      title: cleanTitle,
+      streamType: row.stream_type,
+    });
+
     const candidate = {
       id: `rss-${row.youtube_video_id}`,
       youtubeVideoId: row.youtube_video_id,
@@ -163,6 +211,7 @@ async function main() {
         extraction.participantIds.length,
         addedVia === "auto_sync" ? undefined : row.stream_type
       ),
+      mediaFormat: resolvedFormat,
       ...(gameTag ? { gameTag } : {}),
       ...(validEventId ? { eventId: validEventId } : {}),
       isMembersOnly: false as const,
@@ -176,9 +225,11 @@ async function main() {
     }
   }
 
-  const collected = Array.from(mergedMap.values())
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, MAX_RSS_STREAMS);
+  const collected = mergeStreamsBalanced(
+    Array.from(mergedMap.values()),
+    MAX_RSS_STREAMS,
+    MIN_PER_LIVER_PER_FORMAT
+  );
 
   mkdirSync(dirname(outPath), { recursive: true });
   if (collected.length > 0) {

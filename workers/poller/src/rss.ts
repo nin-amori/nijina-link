@@ -1,25 +1,51 @@
-import { isMembersOnlyText } from "@nijina/graph-engine";
+import type { MediaFormat } from "@nijina/schema";
+import { inferMediaFormat, isMembersOnlyStream } from "@nijina/graph-engine";
 
 export interface ParsedRssEntry {
   videoId: string;
   title: string;
+  description: string;
   publishedAt: string;
+  mediaFormat: MediaFormat;
   excluded: boolean;
 }
 
 export interface PollerCandidateStream {
   videoId: string;
   title: string;
+  description?: string;
   liverId: string;
   publishedAt: string;
+  mediaFormat?: MediaFormat;
+}
+
+export interface PollerExistingEntry {
+  title: string;
+  mediaFormat?: MediaFormat;
 }
 
 export interface PollerDiffResult {
-  toWrite: Array<PollerCandidateStream & { changeKind: "insert" | "update" }>;
+  toWrite: Array<
+    PollerCandidateStream & {
+      mediaFormat: MediaFormat;
+      changeKind: "insert" | "update";
+    }
+  >;
   insertedNew: number;
   updatedTitle: number;
   unchangedSkipped: number;
 }
+
+export interface FeedSpec {
+  mediaFormat: MediaFormat;
+  url: string;
+}
+
+const FORMAT_PRIORITY: Record<MediaFormat, number> = {
+  short: 3,
+  video: 2,
+  stream: 1,
+};
 
 export function decodeXmlEntities(input: string): string {
   return input
@@ -30,7 +56,26 @@ export function decodeXmlEntities(input: string): string {
     .replace(/&#39;/g, "'");
 }
 
-export function parseYouTubeRssXml(xml: string): ParsedRssEntry[] {
+export function buildYouTubePlaylistFeeds(
+  channelId: string,
+  playlistBaseUrl = "https://www.youtube.com/feeds/videos.xml?playlist_id=",
+  channelBaseUrl = "https://www.youtube.com/feeds/videos.xml?channel_id="
+): FeedSpec[] {
+  if (channelId.startsWith("UC") && channelId.length > 2) {
+    const rest = channelId.slice(2);
+    return [
+      { mediaFormat: "video", url: `${playlistBaseUrl}${encodeURIComponent(`UULF${rest}`)}` },
+      { mediaFormat: "short", url: `${playlistBaseUrl}${encodeURIComponent(`UUSH${rest}`)}` },
+      { mediaFormat: "stream", url: `${playlistBaseUrl}${encodeURIComponent(`UULV${rest}`)}` },
+    ];
+  }
+  return [{ mediaFormat: "stream", url: `${channelBaseUrl}${encodeURIComponent(channelId)}` }];
+}
+
+export function parseYouTubeRssXml(
+  xml: string,
+  defaultMediaFormat: MediaFormat = "stream"
+): ParsedRssEntry[] {
   const entries: ParsedRssEntry[] = [];
   const entryMatches = xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g);
   for (const match of entryMatches) {
@@ -38,13 +83,27 @@ export function parseYouTubeRssXml(xml: string): ParsedRssEntry[] {
     const videoId = block.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim();
     const rawTitle = block.match(/<title>([\s\S]*?)<\/title>/)?.[1]?.trim() ?? "";
     const title = decodeXmlEntities(rawTitle).replace(/\s+/g, " ").trim();
+    const rawDesc =
+      block.match(/<media:description>([\s\S]*?)<\/media:description>/)?.[1]?.trim() ?? "";
+    const description = decodeXmlEntities(rawDesc).replace(/\s+/g, " ").trim().slice(0, 600);
     const publishedAt = block.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() ?? "";
+    const linkHref =
+      block.match(/<link[^>]*rel="alternate"[^>]*href="([^"]+)"/)?.[1]?.trim() ??
+      block.match(/<link[^>]*href="([^"]+)"/)?.[1]?.trim() ??
+      "";
     if (!videoId || !title) continue;
+
+    const mediaFormat: MediaFormat = /\/shorts\//i.test(linkHref)
+      ? "short"
+      : defaultMediaFormat;
+
     entries.push({
       videoId,
       title,
+      description,
       publishedAt,
-      excluded: isMembersOnlyText(title),
+      mediaFormat,
+      excluded: isMembersOnlyStream({ title, description }),
     });
   }
   return entries;
@@ -66,22 +125,47 @@ export function selectBatchSlot<T>(
 
 export function computeDiffEntries(
   candidates: PollerCandidateStream[],
-  existingTitles: Map<string, string>
+  existingMap: Map<string, string | PollerExistingEntry>
 ): PollerDiffResult {
-  const seen = new Set<string>();
-  const toWrite: Array<PollerCandidateStream & { changeKind: "insert" | "update" }> = [];
+  // Deduplicate by videoId preferring short > video > stream
+  const deduped = new Map<string, PollerCandidateStream & { mediaFormat: MediaFormat }>();
+  for (const candidate of candidates) {
+    const resolvedFormat = inferMediaFormat({
+      mediaFormat: candidate.mediaFormat,
+      title: candidate.title,
+    });
+    const prev = deduped.get(candidate.videoId);
+    if (!prev || FORMAT_PRIORITY[resolvedFormat] > FORMAT_PRIORITY[prev.mediaFormat]) {
+      deduped.set(candidate.videoId, { ...candidate, mediaFormat: resolvedFormat });
+    }
+  }
+
+  const toWrite: Array<
+    PollerCandidateStream & { mediaFormat: MediaFormat; changeKind: "insert" | "update" }
+  > = [];
   let insertedNew = 0;
   let updatedTitle = 0;
   let unchangedSkipped = 0;
 
-  for (const candidate of candidates) {
-    if (seen.has(candidate.videoId)) continue;
-    seen.add(candidate.videoId);
-
-    if (!existingTitles.has(candidate.videoId)) {
+  for (const candidate of deduped.values()) {
+    if (!existingMap.has(candidate.videoId)) {
       toWrite.push({ ...candidate, changeKind: "insert" });
       insertedNew += 1;
-    } else if (existingTitles.get(candidate.videoId) !== candidate.title) {
+      continue;
+    }
+
+    const rawExisting = existingMap.get(candidate.videoId)!;
+    const existingTitle = typeof rawExisting === "string" ? rawExisting : rawExisting.title;
+    const existingFormat =
+      typeof rawExisting === "string" ? undefined : rawExisting.mediaFormat;
+
+    const titleChanged = existingTitle !== candidate.title;
+    const formatChanged =
+      existingFormat !== undefined && existingFormat !== candidate.mediaFormat;
+    const formatBackfillNeeded =
+      typeof rawExisting !== "string" && existingFormat === undefined;
+
+    if (titleChanged || formatChanged || formatBackfillNeeded) {
       toWrite.push({ ...candidate, changeKind: "update" });
       updatedTitle += 1;
     } else {

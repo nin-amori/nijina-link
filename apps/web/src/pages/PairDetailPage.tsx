@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { ArrowRight, Check, Copy, Network, Plus, Route, Tags, Users } from "lucide-react";
+import { ArrowRight, Network, Plus, Route, Tags, Users } from "lucide-react";
 import type { GraphSnapshot, Liver, RelationScale } from "@nijina/schema";
 import { getPairSummary } from "@nijina/graph-engine";
 import { formatShortDate, navigateToScheduleGame } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
+import { Breadcrumb } from "../components/Breadcrumb";
 import { StreamCard } from "../components/StreamCard";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { RelationQualifierCard } from "../components/RelationQualifierBadge";
@@ -25,7 +26,6 @@ export function PairDetailPage({
   onOpenSubmit,
 }: PairDetailPageProps) {
   const [scaleFilter, setScaleFilter] = useState<"ALL" | RelationScale>("ALL");
-  const [summaryCopied, setSummaryCopied] = useState(false);
   const summary = getPairSummary(snapshot, slugA, slugB);
   if (!summary) {
     return (
@@ -55,70 +55,53 @@ export function PairDetailPage({
   const topQualText = qualifiers[0] ? `（${qualifiers[0].labelJa}）` : "";
   const pairShareText = `${liverA.nameJa} × ${liverB.nameJa}${topQualText}：最短${hopText}・コラボ${edge?.collabCount ?? 0}回 | にじナ！`;
 
-  const handleCopySummary = async () => {
-    const topQualifiers = qualifiers.slice(0, 3).map((q) => q.labelJa);
-    const summaryText = [
-      `${liverA.nameJa} × ${liverB.nameJa} | ペア年表サマリー`,
-      `コラボ回数: ${edge?.collabCount ?? 0}回（楽曲 ${edge?.musicCount ?? 0}回）`,
-      `最短経路: ${hopText}`,
-      ...(topQualifiers.length > 0 ? [`主な関係性タグ: ${topQualifiers.join(" / ")}`] : []),
-      pairUrl,
-      "#にじナ #にじさんじ",
-    ].join("\n");
-
-    try {
-      await navigator.clipboard.writeText(summaryText);
-      setSummaryCopied(true);
-      window.setTimeout(() => setSummaryCopied(false), 2000);
-    } catch {
-      // ignore clipboard failures in restricted contexts
-    }
-  };
-
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={() => {
-            try {
-              sessionStorage.setItem(
-                "nijina_graph_preset",
-                JSON.stringify({ from: liverA.id, to: liverB.id })
-              );
-            } catch {
-              // ignore storage errors in restricted contexts
-            }
-            onNavigate("/graph");
-          }}
-          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
-        >
-          <Network className="h-3.5 w-3.5 text-indigo-500" />
-          グラフで見る
-        </button>
+        <Breadcrumb
+          onNavigate={onNavigate}
+          items={[
+            { label: "ホーム", path: "/" },
+            { label: "ライバー", path: "/livers" },
+            { label: `${liverA.nameJa} × ${liverB.nameJa}` },
+          ]}
+        />
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
-            onClick={handleCopySummary}
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
+            onClick={() => {
+              try {
+                sessionStorage.setItem(
+                  "nijina_graph_preset",
+                  JSON.stringify({ from: liverA.id, to: liverB.id })
+                );
+              } catch {
+                // ignore storage errors in restricted contexts
+              }
+              onNavigate("/graph");
+            }}
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
           >
-            {summaryCopied ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-emerald-600" />
-                コピー済み
-              </>
-            ) : (
-              <>
-                <Copy className="h-3.5 w-3.5" />
-                ペア年表サマリーをコピー
-              </>
-            )}
+            <Network className="h-3.5 w-3.5 text-indigo-500" />
+            グラフで見る
           </button>
           <ShareButtons url={pairUrl} text={pairShareText} />
         </div>
       </div>
-      {/* Pair Hero */}
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      {/* Pair Hero with dual ambient color glow */}
+      <section
+        className="editorial-card overflow-hidden rounded-3xl"
+        style={{
+          backgroundImage: `radial-gradient(480px circle at 10% 10%, ${liverA.colorHex}20, transparent 60%), radial-gradient(480px circle at 90% 10%, ${liverB.colorHex}20, transparent 60%)`,
+        }}
+      >
+        <div
+          className="h-1 w-full"
+          style={{
+            background: `linear-gradient(90deg, ${liverA.colorHex}, ${liverB.colorHex})`,
+          }}
+        />
+        <div className="p-6 sm:p-8">
         <div className="flex flex-col items-center justify-center gap-4 text-center sm:flex-row sm:gap-8">
           <button
             onClick={() => onNavigate(`/livers/${liverA.slug}`)}
@@ -195,11 +178,12 @@ export function PairDetailPage({
           ))}
           <button
             onClick={() => onOpenSubmit([liverA.id, liverB.id])}
-            className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 hover:bg-indigo-100"
+            className="inline-flex items-center gap-1 rounded-full border border-zinc-900/10 bg-white px-3 py-1 text-xs font-semibold text-zinc-700 hover:border-zinc-900/25 hover:bg-zinc-50"
           >
             <Plus className="h-3.5 w-3.5" />
             関係性タグ・コラボを提供
           </button>
+        </div>
         </div>
       </section>
 
@@ -252,36 +236,38 @@ export function PairDetailPage({
         )}
       </section>
 
-      {/* Shortest Path (Six Degrees) */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
-          <Route className="h-4 w-4 text-amber-500" />
-          最短経路（{shortestPath.length > 0 ? `${shortestPath.length - 1} ホップ` : "未接続"}）
-        </h2>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          {shortestPath.map((liver, idx) => (
-            <div key={liver.id} className="flex items-center gap-2">
-              <button
-                onClick={() => onNavigate(`/livers/${liver.slug}`)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:border-indigo-300"
-              >
-                <LiverAvatar
-                  name={liver.nameJa}
-                  avatarUrl={liver.avatarUrl}
-                  colorHex={liver.colorHex}
-                  oshiMark={liver.oshiMark}
-                  size="xs"
-                  graduated={liver.status === "graduated"}
-                />
-                {liver.nameJa}
-              </button>
-              {idx < shortestPath.length - 1 && (
-                <ArrowRight className="h-4 w-4 text-slate-400" />
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Shortest Path (Six Degrees) — shown only when indirect (2+ hops) or disconnected */}
+      {shortestPath.length !== 2 && (
+        <section className="rounded-2xl border border-zinc-900/[0.08] bg-white p-5">
+          <h2 className="flex items-center gap-1.5 text-sm font-bold text-zinc-900">
+            <Route className="h-4 w-4 text-amber-500" />
+            最短経路（{shortestPath.length > 0 ? `${shortestPath.length - 1} ホップ` : "未接続"}）
+          </h2>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {shortestPath.map((liver, idx) => (
+              <div key={liver.id} className="flex items-center gap-2">
+                <button
+                  onClick={() => onNavigate(`/livers/${liver.slug}`)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-900/10 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:border-zinc-900/25"
+                >
+                  <LiverAvatar
+                    name={liver.nameJa}
+                    avatarUrl={liver.avatarUrl}
+                    colorHex={liver.colorHex}
+                    oshiMark={liver.oshiMark}
+                    size="xs"
+                    graduated={liver.status === "graduated"}
+                  />
+                  {liver.nameJa}
+                </button>
+                {idx < shortestPath.length - 1 && (
+                  <ArrowRight className="h-4 w-4 text-zinc-400" />
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Mutual Livers */}
       {mutualLivers.length > 0 && (

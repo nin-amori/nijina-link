@@ -3,6 +3,8 @@ import {
   SubmissionInputSchema,
   type EdgeKind,
   type GraphSnapshot,
+  type MediaFormat,
+  type Stream,
   type SubmissionCategory,
   type SubmissionHistoryItem,
   type SubmissionResearchStatus,
@@ -18,7 +20,11 @@ import {
   getOshiCircle,
   getPairSummary,
   hashClientId,
+  inferGameTag,
+  inferMediaFormat,
+  inferStreamType,
   injectSeoIntoHtml,
+  isMembersOnlyStream,
   isValidClientId,
   researchApprovedSubmission,
 } from "@nijina/graph-engine";
@@ -458,6 +464,209 @@ app.get("/api/livers/:slug", async (c) => {
       topGames,
     },
   });
+});
+
+app.get("/api/livers/:slug/media", async (c) => {
+  const snapshot = await loadSnapshot(c.env, c.req.url);
+  const slug = c.req.param("slug");
+  const liver = snapshot.livers.find((l) => l.slug === slug || l.id === slug);
+  if (!liver) {
+    return c.json({ error: "Liver not found" }, 404);
+  }
+
+  const formatParam = c.req.query("format") ?? "all";
+  const formatFilter: "all" | MediaFormat =
+    formatParam === "video" || formatParam === "short" || formatParam === "stream"
+      ? formatParam
+      : "all";
+  const limitRaw = Number(c.req.query("limit") ?? "120");
+  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(1, Math.floor(limitRaw)), 300) : 120;
+  const offsetRaw = Number(c.req.query("offset") ?? "0");
+  const offset = Number.isFinite(offsetRaw) ? Math.max(0, Math.floor(offsetRaw)) : 0;
+
+  const byVideoId = new Map<string, Stream>();
+  for (const s of snapshot.streams) {
+    if (!s.participantIds.includes(liver.id) && s.hostLiverId !== liver.id) continue;
+    const mediaFormat = inferMediaFormat({
+      mediaFormat: s.mediaFormat,
+      title: s.title,
+      streamType: s.streamType,
+    });
+    byVideoId.set(s.youtubeVideoId, { ...s, mediaFormat });
+  }
+
+  let source: "d1+snapshot" | "snapshot" = "snapshot";
+  if (c.env.DB) {
+    interface D1MediaRow {
+      id: string;
+      youtube_video_id: string;
+      title: string;
+      description: string | null;
+      host_liver_id: string;
+      participant_ids_json: string | null;
+      published_at: string;
+      scheduled_at: string | null;
+      status: string;
+      stream_type: string;
+      media_format?: string | null;
+      game_tag: string | null;
+      event_id: string | null;
+      added_via: string | null;
+    }
+
+    try {
+      let rows: D1MediaRow[] = [];
+      try {
+        const res = await c.env.DB.prepare(
+          `SELECT id, youtube_video_id, title, description, host_liver_id, participant_ids_json,
+                  published_at, scheduled_at, status, stream_type, media_format, game_tag, event_id, added_via
+           FROM streams
+           WHERE host_liver_id = ? AND is_members_only = 0
+           ORDER BY published_at DESC
+           LIMIT 300`
+        )
+          .bind(liver.id)
+          .all<D1MediaRow>();
+        rows = res.results ?? [];
+      } catch (colErr) {
+        if (/no such column:\s*media_format/i.test(String(colErr))) {
+          const fallback = await c.env.DB.prepare(
+            `SELECT id, youtube_video_id, title, description, host_liver_id, participant_ids_json,
+                    published_at, scheduled_at, status, stream_type, game_tag, event_id, added_via
+             FROM streams
+             WHERE host_liver_id = ? AND is_members_only = 0
+             ORDER BY published_at DESC
+             LIMIT 300`
+          )
+            .bind(liver.id)
+            .all<D1MediaRow>();
+          rows = fallback.results ?? [];
+        } else {
+          throw colErr;
+        }
+      }
+
+      source = "d1+snapshot";
+      for (const row of rows) {
+        if (!row.youtube_video_id || !row.title) continue;
+        const cleanDesc = (row.description ?? "").slice(0, 600);
+        if (isMembersOnlyStream({ title: row.title, description: cleanDesc })) continue;
+
+        let participantIds: string[] = [row.host_liver_id];
+        if (row.participant_ids_json) {
+          try {
+            const parsed = JSON.parse(row.participant_ids_json);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              participantIds = parsed.filter((x): x is string => typeof x === "string");
+            }
+          } catch {
+            // keep host-only fallback
+          }
+        }
+        if (!participantIds.includes(row.host_liver_id)) {
+          participantIds = [row.host_liver_id, ...participantIds];
+        }
+
+        const existing = byVideoId.get(row.youtube_video_id);
+        if (existing) {
+          // Prefer snapshot's richer participant/game metadata, fill mediaFormat from D1 when explicit
+          const d1Format: MediaFormat | undefined =
+            row.media_format === "video" ||
+            row.media_format === "short" ||
+            row.media_format === "stream"
+              ? row.media_format
+              : undefined;
+          const mergedFormat = d1Format ?? existing.mediaFormat;
+          byVideoId.set(row.youtube_video_id, {
+            ...existing,
+            mediaFormat: mergedFormat,
+          });
+          continue;
+        }
+
+        const d1Format: MediaFormat | undefined =
+          row.media_format === "video" ||
+          row.media_format === "short" ||
+          row.media_format === "stream"
+            ? row.media_format
+            : undefined;
+        const status: Stream["status"] =
+          row.status === "live" || row.status === "upcoming" || row.status === "unavailable"
+            ? row.status
+            : "archive";
+        const addedVia: Stream["addedVia"] =
+          row.added_via === "community_loop_c" || row.added_via === "master"
+            ? row.added_via
+            : "auto_sync";
+        const gameTag = inferGameTag(`${row.title} ${cleanDesc}`, row.game_tag);
+        const streamType = inferStreamType(row.title, participantIds.length, row.stream_type);
+        const mediaFormat = inferMediaFormat({
+          mediaFormat: d1Format,
+          title: row.title,
+          streamType,
+        });
+
+        byVideoId.set(row.youtube_video_id, {
+          id: row.id || `yt-${row.youtube_video_id}`,
+          youtubeVideoId: row.youtube_video_id,
+          title: row.title,
+          description: cleanDesc,
+          hostLiverId: row.host_liver_id,
+          participantIds,
+          publishedAt: row.published_at,
+          ...(row.scheduled_at ? { scheduledAt: row.scheduled_at } : {}),
+          status,
+          streamType,
+          mediaFormat,
+          ...(gameTag ? { gameTag } : {}),
+          ...(row.event_id ? { eventId: row.event_id } : {}),
+          isMembersOnly: false,
+          addedVia,
+        });
+      }
+    } catch (err) {
+      console.warn(JSON.stringify({ event: "liver_media_d1_fallback", liverId: liver.id, error: String(err) }));
+    }
+  }
+
+  const allItems = Array.from(byVideoId.values()).sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt)
+  );
+
+  const counts = {
+    all: allItems.length,
+    stream: 0,
+    video: 0,
+    short: 0,
+    host: 0,
+    guest: 0,
+    collab: 0,
+  };
+  for (const item of allItems) {
+    const fmt = item.mediaFormat ?? "stream";
+    counts[fmt] += 1;
+    if (item.hostLiverId === liver.id) counts.host += 1;
+    else counts.guest += 1;
+    if (item.participantIds.length >= 2) counts.collab += 1;
+  }
+
+  const filtered =
+    formatFilter === "all"
+      ? allItems
+      : allItems.filter((item) => (item.mediaFormat ?? "stream") === formatFilter);
+
+  return c.json(
+    {
+      liverId: liver.id,
+      slug: liver.slug,
+      source,
+      counts,
+      total: filtered.length,
+      items: filtered.slice(offset, offset + limit),
+    },
+    200,
+    { "Cache-Control": "public, max-age=60, stale-while-revalidate=180" }
+  );
 });
 
 app.get("/api/units", async (c) => {

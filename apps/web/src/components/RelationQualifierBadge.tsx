@@ -1,4 +1,4 @@
-import { ArrowLeftRight, ArrowRight, ExternalLink, Sparkles } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, ExternalLink } from "lucide-react";
 import type { Liver, RelationQualifier } from "@nijina/schema";
 import { RELATION_QUALIFIER_META, RELATION_SCALE_META } from "@nijina/graph-engine";
 
@@ -73,16 +73,6 @@ export function RelationQualifierCard({
             className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${kindMeta.badgeClass}`}
           >
             {kindMeta.labelJa}
-          </span>
-          <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400">
-            {qualifier.autoDerived ? (
-              "自動抽出"
-            ) : (
-              <>
-                <Sparkles className="h-3 w-3 text-indigo-400" />
-                {qualifier.addedVia === "community_loop_c" ? "Loop C" : "キュレーション"}
-              </>
-            )}
           </span>
         </div>
 
