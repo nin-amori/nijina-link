@@ -538,6 +538,10 @@ describe("inferGameTag", () => {
     expect(inferGameTag("【逆転検事】 #12 第5話")).toBe("逆転検事");
     expect(inferGameTag("【Silent Hill f】Pt.4")).toBe("SILENT HILL");
     expect(inferGameTag("【PEAK】山頂登りきるまで")).toBe("PEAK");
+    expect(inferGameTag("Throwing BANANAS at 3 PEOPLE #shorts #peak")).toBe("PEAK");
+    expect(inferGameTag("DARKTIDE'S SKITARII ARE PEAK SILLY #warhammer40k #darktide")).toBe(
+      "Warhammer 40K: Darktide"
+    );
     expect(inferGameTag("peak performance chat")).toBeUndefined();
     expect(inferGameTag("『龍が如く 極』ダイジェスト")).toBe("龍が如く");
   });
@@ -908,7 +912,7 @@ describe("inferGameTag", () => {
   it("matches ARK", () => {
     expect(inferGameTag("にじARK 拠点作り")).toBe("ARK");
     expect(inferGameTag("ARK Survival Ascended")).toBe("ARK");
-    expect(inferGameTag("dark souls stream")).toBeUndefined();
+    expect(inferGameTag("dark forest stream")).toBeUndefined();
   });
 
   it("matches Monster Hunter", () => {
@@ -921,9 +925,43 @@ describe("inferGameTag", () => {
     expect(inferGameTag("遊戯王 Master Duel")).toBe("遊戯王マスターデュエル");
   });
 
-  it("matches TRPG", () => {
+  it("matches TRPG without substring false positives", () => {
     expect(inferGameTag("クトゥルフ神話TRPG セッション")).toBe("TRPG");
     expect(inferGameTag("CoC scenario")).toBe("TRPG");
+    expect(inferGameTag("vlog 鎌倉プチここん巡り")).toBeUndefined();
+    expect(inferGameTag("chocolate making stream")).toBeUndefined();
+  });
+
+  it("guards GTA V and League of Legends boundaries and adds Loop 75 game rules", () => {
+    expect(inferGameTag("にじGTA 振り返り")).toBe("GTA V");
+    expect(inferGameTag("youtube.com/watch?v=abcgta123")).toBeUndefined();
+    expect(inferGameTag("【LTK】同期に気合を入れてもらった酒寄颯馬")).toBe("League of Legends");
+    expect(inferGameTag("LTK Season: Spirit Blossom Beyond")).toBe("League of Legends");
+    expect(inferGameTag("【 LOL 】ソロQ！")).toBe("League of Legends");
+    expect(inferGameTag("クリスマスLOL 配信")).toBe("League of Legends");
+    expect(inferGameTag("CLOCKING ANOTHER SHIFT THIS CHRISTMAS LOL")).toBeUndefined();
+    expect(inferGameTag("Editor: me lol. Playing with friends")).toBeUndefined();
+    expect(inferGameTag("#6【 MiSide：ミサイド 】 ネタバレ注意")).toBe("MiSide：ミサイド");
+    expect(inferGameTag("【ダクソ3】IQ500万垓の人のダクソ")).toBe("DARK SOULS");
+    expect(inferGameTag("dark souls stream")).toBe("DARK SOULS");
+    expect(inferGameTag("【The SIMS4】人生何度でもやり直せる")).toBe("The Sims 4");
+    expect(inferGameTag("【世界のアソビ大全51】バチバチ対決")).toBe("世界のアソビ大全51");
+    expect(inferGameTag("【Lethal Company】働きます会社のために")).toBe("Lethal Company");
+    expect(inferGameTag("【poppy playtime2】おもちゃ工場")).toBe("Poppy Playtime");
+    expect(inferGameTag("友情崩壊する可能性のあるovercooked2")).toBe("Overcooked");
+    expect(inferGameTag("【Chained Together】初コラボまとめ")).toBe("Chained Together");
+    expect(inferGameTag("【Party Animals】本気の決闘")).toBe("Party Animals");
+    expect(inferGameTag("【 Fallout4 】初プレイ")).toBe("Fallout");
+    expect(inferGameTag("【Outlast Trials】チュートリアル")).toBe("Outlast");
+    expect(inferGameTag("【Assetto Corsa】360°VR配信")).toBe("Assetto Corsa");
+    expect(inferGameTag("【マインスイーパー】現実逃避")).toBe("マインスイーパー");
+    expect(inferGameTag("【Parasocial | パラソーシャル】ホラゲー")).toBe("Parasocial | パラソーシャル");
+    expect(inferGameTag("【DON'T SCREAM】絶叫縛りホラーゲーム")).toBe("DON'T SCREAM");
+    expect(inferGameTag("#2 キャサリン・フルボディ ¦ 現実と悪夢")).toBe("キャサリン・フルボディ");
+    expect(inferGameTag("A CHILD #divinityoriginalsin")).toBe("Divinity: Original Sin");
+    expect(inferGameTag("【MV】DEADLOCK / 四季凪アキラ", undefined, "music")).toBeUndefined();
+    expect(inferGameTag("テトリス / 柊マグネタイト #踊ってみた", undefined, "music")).toBeUndefined();
+    expect(inferGameTag("【歌ってみた】...", "Custom Music Tag", "music")).toBe("Custom Music Tag");
   });
 
   it("returns undefined for unmatched text", () => {

@@ -55,18 +55,20 @@ export function loadMasterDataset(dataDir: string): MasterDataset {
       return true;
     })
     .map((stream) => {
-      const gameTag = inferGameTag(stream.title, stream.gameTag);
+      const gameTag = inferGameTag(
+        stream.title,
+        stream.addedVia === "auto_sync" ? undefined : stream.gameTag,
+        stream.streamType
+      );
       const mediaFormat = resolveMergedMediaFormat({
         primary: stream.mediaFormat,
         title: stream.title,
         streamType: stream.streamType,
       });
-      if (
-        (gameTag && gameTag !== stream.gameTag) ||
-        mediaFormat !== stream.mediaFormat
-      ) {
+      if (gameTag !== stream.gameTag || mediaFormat !== stream.mediaFormat) {
+        const { gameTag: _prevGameTag, ...rest } = stream;
         return {
-          ...stream,
+          ...rest,
           ...(gameTag ? { gameTag } : {}),
           mediaFormat,
         };

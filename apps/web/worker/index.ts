@@ -603,8 +603,16 @@ app.get("/api/livers/:slug/media", async (c) => {
           row.added_via === "community_loop_c" || row.added_via === "master"
             ? row.added_via
             : "auto_sync";
-        const gameTag = inferGameTag(`${row.title} ${cleanDesc}`, row.game_tag);
-        const streamType = inferStreamType(row.title, participantIds.length, row.stream_type);
+        const streamType = inferStreamType(
+          row.title,
+          participantIds.length,
+          addedVia === "auto_sync" ? undefined : row.stream_type
+        );
+        const gameTag = inferGameTag(
+          row.title,
+          addedVia === "auto_sync" ? undefined : row.game_tag,
+          streamType
+        );
         const mediaFormat = resolveMergedMediaFormat({
           primary: d1Format,
           title: row.title,

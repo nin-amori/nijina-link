@@ -442,7 +442,10 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/apex|(?<![ァ-ヴー])エペ(?![ァ-ヴー])|peace祭/i, "APEX Legends"],
   [/valorant|ヴァロ|valo\s*部門|(?:team\s*(?:lauren|rolen)|麻倉シノ|おーめん).*にじクアドラ|にじクアドラ.*(?:team\s*(?:lauren|rolen)|麻倉シノ|おーめん)/i, "VALORANT"],
   [/\bgta\s*(?:6|vi)\b|grand\s*theft\s*auto\s*(?:6|vi)\b/i, "GTA VI"],
-  [/gta|ストグラ|vcr\s*story|#?vcrstory|#?vstcity|grand\s*theft\s*auto/i, "GTA V"],
+  [
+    /(?<![a-z0-9])gta(?:\s*(?:5|v))?(?![a-z0-9])|にじgta|ストグラ|vcr\s*story|#?vcrstory|#?vstcity|grand\s*theft\s*auto/i,
+    "GTA V",
+  ],
   [/マリカ|マリオカート|mario\s*kart/i, "Mario Kart"],
   [/スト6|スト６|street\s*fighter|ストリートファイター/i, "Street Fighter 6"],
   [/雀魂|麻雀|mahjong\s*soul/i, "雀魂"],
@@ -451,13 +454,17 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/ポケモン|ポケットモンスター|pok[eé]mon|ぽこ\s*あ(?:\s*ポケモン)?|ポケチャン/i, "ポケモン"],
   [/\bark\b|にじark/i, "ARK"],
   [/モンハン|モンスターハンター|monster\s*hunter|ワイルズ|mhwilds/i, "Monster Hunter"],
-  [/league of legends|\blol\b|しゃるる杯|(?:ヤスオ|botレーン).*にじクアドラ|にじクアドラ.*(?:ヤスオ|botレーン)/i, "League of Legends"],
+  [
+    /league\s+of\s+legends|しゃるる杯|(?:#|【\s*|［\s*)ltk\d*\b|\bltk\s+season\b|(?:#|【\s*|［\s*)lol\b|(?<=[\u3040-\u30FF\u4E00-\u9FFF])lol(?![a-z0-9])|(?<![a-z0-9])lol\s*(?:カスタム|ランク|配信|練習|本番|大会|スクリム|ソロ|デュオ|フルパ|部門|コラボ|初心者)|(?:ヤスオ|botレーン).*にじクアドラ|にじクアドラ.*(?:ヤスオ|botレーン)/i,
+    "League of Legends",
+  ],
+  [/(?<![A-Za-z0-9])LoL(?![A-Za-z0-9])/, "League of Legends"],
   [/overwatch|オーバーウォッチ|\bow2\b/i, "Overwatch"],
   [/(?<![A-Za-z0-9])OW(?![A-Za-z0-9])/, "Overwatch"],
   [/マスターデュエル|遊戯王|master duel/i, "遊戯王マスターデュエル"],
   [/dead by daylight|\bdbd\b/i, "Dead by Daylight"],
   [/among\s*us|アモアス/i, "Among Us"],
-  [/trpg|クトゥルフ|coc/i, "TRPG"],
+  [/trpg|クトゥルフ|\bcoc\b/i, "TRPG"],
   [/elden ring|エルデンリング/i, "Elden Ring"],
   [/スマブラ|smash bros/i, "スマブラ"],
   [/pukey\s*goddess/i, "PUKEY GODDESS SHOT TRICK"],
@@ -504,7 +511,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/slay\s*the\s*spire/i, "Slay the Spire"],
   [/逆転検事|ace\s*attorney\s*investigations/i, "逆転検事"],
   [/silent\s*hill|サイレントヒル/i, "SILENT HILL"],
-  [/(?<![A-Za-z0-9])PEAK(?![A-Za-z0-9])/, "PEAK"],
+  [/(?:【|［|\[)\s*#?\s*PEAK\s*(?:】|］|\])|#[Pp][Ee][Aa][Kk]\b/, "PEAK"],
   [/龍が如く|\byakuza\b/i, "龍が如く"],
   [/白銀の城|silver\s*palace/i, "白銀の城"],
   [/デュエプレ|デュエル・?マスターズ/i, "デュエプレ"],
@@ -706,10 +713,32 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/ピグパーティ|ピグパ/i, "ピグパーティ"],
   [/文字矯正クイズ/i, "文字矯正クイズ"],
   [/ゆるゆる生配信する推しは100万回死ぬ/i, "ゆるゆる生配信する推しは100万回死ぬ"],
+  [/miside|ミサイド/i, "MiSide：ミサイド"],
+  [/ダクソ\d*|dark\s*souls/i, "DARK SOULS"],
+  [/\b(?:the\s*)?sims\s*4\b|シムズ\s*4/i, "The Sims 4"],
+  [/世界のアソビ大全(?:\s*51)?|アソビ大全/i, "世界のアソビ大全51"],
+  [/lethal\s*company|リーサルカンパニー/i, "Lethal Company"],
+  [/poppy\s*playtime|ポピープレイタイム/i, "Poppy Playtime"],
+  [/overcooked|オーバークック/i, "Overcooked"],
+  [/chained\s*together/i, "Chained Together"],
+  [/party\s*animals|パーティーアニマルズ/i, "Party Animals"],
+  [/\bfallout\s*(?:3|4|76|new\s*vegas)\b|【\s*fallout\s*】|フォールアウト/i, "Fallout"],
+  [/outlast(?:\s*trials)?|アウトラスト/i, "Outlast"],
+  [/assetto\s*corsa|アセットコルサ/i, "Assetto Corsa"],
+  [/マインスイーパー|minesweeper/i, "マインスイーパー"],
+  [/パラソーシャル|\bparasocial\b/i, "Parasocial | パラソーシャル"],
+  [/don'?t\s*scream/i, "DON'T SCREAM"],
+  [/キャサリン・?フルボディ/i, "キャサリン・フルボディ"],
+  [/divinity(?::?\s*original\s*sin)|#divinityoriginalsin/i, "Divinity: Original Sin"],
 ];
 
-export function inferGameTag(text: string, existing?: string | null): string | undefined {
+export function inferGameTag(
+  text: string,
+  existing?: string | null,
+  streamType?: Stream["streamType"]
+): string | undefined {
   if (existing && existing.trim().length > 0) return existing.trim();
+  if (streamType === "music") return undefined;
   const normalizedText = text.normalize("NFKC");
   for (const [re, tag] of GAME_TAG_RULES) {
     if (re.test(normalizedText)) return tag;

@@ -699,6 +699,19 @@
   - 疎結合ノード（`roa-yuzuki`, `mysta-rias`, `mayuzumi-kai`, `axia-krone` `degree = 4`）の実在コラボ補完検討
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
 
+### Loop 75（2026-12-29）— 日次自律ループ: `inferGameTag` タイトル優先・音楽抑止・境界厳密化＆新着ゲームタグ拡充
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,672` 件・公開配信 `5,806` 件 / `9,793` エッジ / `49` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `stream 2,637`・`video 1,579`・`short 1,590`）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `15,940` URL）監査でメン限タイトル/フラグ混入 `0` 件・孤立ノード `0` 件（`degree <= 4`: `mysta-rias`, `mayuzumi-kai`, `roa-yuzuki`, `axia-krone` の `4` 件）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）すべて Green。一方、本番 `5,806` 件の `gameTag` 監査で、① `sync-youtube-rss.ts` / `worker/index.ts` が `${title} ${description}` を結合して `inferGameTag` へ渡していたため概要欄テンプレート・過去配信リンク・URL がタイトル明記ゲームを上書き／雑談へ誤付与（例: `葉加瀬冬雪` の `遊戯王マスターデュエル`/`Slay the Spire` が `ポケモン` 化、`【WARHAMMER SURVIVORS】` が `Path of Exile 2` 化、`【Grand Theft Auto VI】` が `GTA V` 化、`@megaman_recruit` が `ロックマン` 化）、② `coc`（`TRPG`）・`gta`（`GTA V`）・`\blol\b`（`League of Legends`）・`PEAK` の境界不足による誤検出（`vlog`/`歌ってみた`/`CHRISTMAS LOL`/`Editor: me lol.`/`DARKTIDE'S SKITARII ARE PEAK SILLY` 等）、③ `auto_sync` 既存レコードの再評価時 `existing` 優先による誤タグ残留、④ `【MV】DEADLOCK` や `テトリス / 柊マグネタイト` 等の音楽動画への誤タグ、⑤ `LTK`（LoL）・`MiSide：ミサイド`・`ダクソ`・`The Sims 4` 等の未分類を特定
+- **抽出精度・一貫性改善（`packages/graph-engine/src/extractor.ts`, `loader.ts`, `scripts/sync-from-d1.ts`, `scripts/sync-youtube-rss.ts`, `apps/web/worker/index.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `inferGameTag` に第3引数 `streamType` を追加して `streamType === "music"` 時の自動推測を抑止（明示的 `existing` は維持）し、全4呼び出し元（`loader.ts`, `sync-from-d1.ts`, `sync-youtube-rss.ts`, `worker/index.ts`）をタイトルのみ参照かつ `addedVia === "auto_sync"` 時は最新ルールで再評価（誤タグ解除時は `gameTag` 削除）するよう統一
+  - `TRPG`（`\bcoc\b`）・`GTA V`（`(?<![a-z0-9])gta(?:\s*(?:5|v))?(?![a-z0-9])|にじgta`）・`League of Legends`（英文 `lol` / `CHRISTMAS LOL` 誤爆防止＋`LTK` / `【 LOL 】` / `クリスマスLOL` / `LoL` 対応）・`PEAK`（`【PEAK】`/`#peak` 限定で英文形容詞 `PEAK SILLY` 誤爆防止）の境界を厳密化
+  - 実測確認済みの **17 ルール**（`MiSide：ミサイド`, `DARK SOULS`, `The Sims 4`, `世界のアソビ大全51`, `Lethal Company`, `Poppy Playtime`, `Overcooked`, `Chained Together`, `Party Animals`, `Fallout`, `Outlast`, `Assetto Corsa`, `マインスイーパー`, `Parasocial | パラソーシャル`, `DON'T SCREAM`, `キャサリン・フルボディ`, `Divinity: Original Sin`）を追加
+  - 本番 `/api/snapshot` 全 `5,806` 件に対する実モジュール検証で `88` 件の誤検出除去・`14` 件の誤上書き訂正・`41` 件の新規付与（`2,149 → 2,102` 件）を確認し、`extractor.test.ts` に回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 117/117 PASS**、`pnpm run build` PASS（ローカル `4,790` 配信 / `10,117` エッジ / `53` インサイト / Worker SSR `1,509.25 kB`・クライアントエントリ `440.87 kB`・gzip `125.72 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - 疎結合ノード（`roa-yuzuki`, `mysta-rias`, `mayuzumi-kai`, `axia-krone` `degree = 4`）の実在コラボ・イベント補完検討
+  - `#にじクアドラ` 未タグ枠（タイトルに部門名を含まない配信）のチーム別タグ補完検討
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

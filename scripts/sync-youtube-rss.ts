@@ -220,22 +220,24 @@ async function main() {
               if (reExtracted.excluded) continue;
               participantIds = reExtracted.participantIds;
             }
-            const gameTag = inferGameTag(
-              `${parsed.data.title} ${parsed.data.description}`,
-              parsed.data.gameTag
-            );
             const streamType = inferStreamType(
               parsed.data.title,
               participantIds.length,
               parsed.data.addedVia === "auto_sync" ? undefined : parsed.data.streamType
+            );
+            const gameTag = inferGameTag(
+              parsed.data.title,
+              parsed.data.addedVia === "auto_sync" ? undefined : parsed.data.gameTag,
+              streamType
             );
             const mediaFormat = resolveMergedMediaFormat({
               primary: parsed.data.mediaFormat,
               title: parsed.data.title,
               streamType,
             });
+            const { gameTag: _prevGameTag, ...restParsed } = parsed.data;
             const stream: Stream = {
-              ...parsed.data,
+              ...restParsed,
               participantIds,
               streamType,
               mediaFormat,
@@ -305,7 +307,8 @@ async function main() {
       const publishedIso = entry.publishedAt
         ? new Date(entry.publishedAt).toISOString()
         : new Date().toISOString();
-      const gameTag = inferGameTag(`${entry.title} ${entry.description}`);
+      const streamType = inferStreamType(entry.title, extraction.participantIds.length);
+      const gameTag = inferGameTag(entry.title, undefined, streamType);
 
       const candidate = {
         id: `rss-${entry.videoId}`,
@@ -316,7 +319,7 @@ async function main() {
         participantIds: extraction.participantIds,
         publishedAt: publishedIso,
         status: "archive" as const,
-        streamType: inferStreamType(entry.title, extraction.participantIds.length),
+        streamType,
         mediaFormat: resolveMergedMediaFormat({
           primary: entry.mediaFormat,
           secondary: mergedMap.get(entry.videoId)?.mediaFormat,

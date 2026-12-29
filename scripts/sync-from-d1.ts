@@ -131,19 +131,24 @@ async function main() {
               if (reExtracted.excluded) continue;
               participantIds = reExtracted.participantIds;
             }
-            const gameTag = inferGameTag(parsed.data.title, parsed.data.gameTag);
             const streamType = inferStreamType(
               parsed.data.title,
               participantIds.length,
               parsed.data.addedVia === "auto_sync" ? undefined : parsed.data.streamType
+            );
+            const gameTag = inferGameTag(
+              parsed.data.title,
+              parsed.data.addedVia === "auto_sync" ? undefined : parsed.data.gameTag,
+              streamType
             );
             const mediaFormat = resolveMergedMediaFormat({
               primary: parsed.data.mediaFormat,
               title: parsed.data.title,
               streamType,
             });
+            const { gameTag: _prevGameTag, ...restParsed } = parsed.data;
             const stream: Stream = {
-              ...parsed.data,
+              ...restParsed,
               participantIds,
               streamType,
               mediaFormat,
@@ -188,7 +193,6 @@ async function main() {
     const publishedIso = row.published_at
       ? new Date(row.published_at).toISOString()
       : new Date().toISOString();
-    const gameTag = inferGameTag(cleanTitle, row.game_tag);
     const validEventId = row.event_id && eventIds.has(row.event_id) ? row.event_id : undefined;
     const status: Stream["status"] =
       row.status === "live" || row.status === "upcoming" || row.status === "unavailable"
@@ -198,6 +202,16 @@ async function main() {
       row.added_via === "community_loop_c" || row.added_via === "master"
         ? row.added_via
         : "auto_sync";
+    const streamType = inferStreamType(
+      cleanTitle,
+      extraction.participantIds.length,
+      addedVia === "auto_sync" ? undefined : row.stream_type
+    );
+    const gameTag = inferGameTag(
+      cleanTitle,
+      addedVia === "auto_sync" ? undefined : row.game_tag,
+      streamType
+    );
 
     const d1Format: MediaFormat | undefined =
       row.media_format === "video" ||
@@ -222,11 +236,7 @@ async function main() {
       participantIds: extraction.participantIds,
       publishedAt: publishedIso,
       status,
-      streamType: inferStreamType(
-        cleanTitle,
-        extraction.participantIds.length,
-        addedVia === "auto_sync" ? undefined : row.stream_type
-      ),
+      streamType,
       mediaFormat: resolvedFormat,
       ...(gameTag ? { gameTag } : {}),
       ...(validEventId ? { eventId: validEventId } : {}),
