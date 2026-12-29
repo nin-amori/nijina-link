@@ -131,6 +131,8 @@ const GENERIC_COLLAB_ALIAS_SKIP = new Set([
 function stripCollabPromoBoilerplate(text: string): string {
   return text
     .replace(/鏡音レン/g, " ")
+    .replace(/Ayumu\s*Imazu/gi, " ")
+    .replace(/@ayumuimazu0512/gi, " ")
     .replace(/▼\s*同期のチャンネル(?:\s*@[A-Za-z0-9_.-]+)+/g, " ")
     .replace(/@[A-Za-z0-9_.-]+\s*[（(][^）)\n]{0,16}(?:不参加|お休み|欠席)[^）)\n]*[）)]/g, " ")
     .replace(/【[^】\n]*オリジナルグッズ販売[^】\n]*】/g, " ")
@@ -161,6 +163,19 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     .replace(/(?:前の枠|後の枠|次の枠)\s*(?:→|⇒)[^\n]{1,80}(?:\n\s*https?:\/\/\S+)?/g, " ")
     .replace(
       /(?:告知用画像・配信用サムネイル作成|サムネイルイラスト|サムネイラスト|サムネイル|サムネ)[：:]\s*[^\n@]{0,24}@[A-Za-z0-9_.-]+/g,
+      " "
+    )
+    .replace(/(?<![A-Za-z0-9_])FA[：:]\s*[A-Za-z0-9_.-]+/gi, " ")
+    .replace(
+      /同期(?:\s+[^\s]{1,20}\s+https?:\/\/www\.youtube\.com\/(?:channel\/)?[^\s]*){2,8}/g,
+      " "
+    )
+    .replace(
+      /お借りした音源[／/]セットリスト[\s\S]{0,800}?(?=【X|https?:\/\/(?:twitter|x)\.com\/|$)/g,
+      " "
+    )
+    .replace(
+      /(?:Movie|MIX|Inst|Illust|Illustration|MV|Mix\s*&\s*Mastering|Mastering|Arrangement|動画|イラスト|絵|音源)[,、/\s:：■◼︎◆●・]{0,6}[^\n:：@\/|｜]{1,24}?様(?=\s|$|https?:\/\/)/gi,
       " "
     )
     .replace(

@@ -638,6 +638,18 @@
   - `packages/graph-engine/src/extractor.ts` の `inferGameTag` 未分類新着配信の継続点検および `degree = 3` ライバー（`nina-kosaka`, `reo-sumeragi`, `melissa-kinrenka` 等）のデータ拡充検討
   - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
 
+### Loop 70（2026-12-29）— 日次自律ループ: コラボ抽出の楽曲アーティスト・制作クレジット・FA・歌枠セトリ・同期欄誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー / D1配信 `3,206` 件・公開配信 `3,211` 件 / `8,793` エッジ / `72` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `12,345` URL）監査でメン限タイトル混入 `0` 件・ゲームタグ付与 `1,844 / 3,211` 件（`57.4%`）・孤立ノード `0` 件・`degree <= 3` ライバー `5` 名（`nina-kosaka`, `reo-sumeragi`, `shin-yuya`, `miyako-seto`, `melissa-kinrenka`）を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A/B/C）すべて Green。一方、本番 `3,211` 件のコラボ抽出監査にて、①楽曲名/原曲者 `Ayumu Imazu` による `千凛あゆむ` 誤検出（6 件）、②制作スタッフ表記 `Movie : 有栖 永真 様` / `MIX RION様` による `物述有栖` / `鷹宮リオン` 誤検出（2 件）、③ファンアート表記 `FA：uren_mito` による `月ノ美兎` 誤検出（1 件）、④歌枠セトリ `お借りした音源／セットリスト ・メリッサ` による `メリッサ・キンレンカ` 誤検出（1 件）、⑤北小路ヒスイ単独配信の概要欄末尾 `同期 東堂コハク ...` チャンネルリンク欄による同期 4 名誤検出（5 件・計 18 リンク）を発見
+- **抽出精度改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に原曲アーティスト表記 `Ayumu\s*Imazu`・`@ayumuimazu0512` の除外を追加（`千凛あゆむ` 誤検出を防止しつつ実際の共演者抽出を維持）
+  - `stripCollabDescriptionBoilerplate` に `FA[：:]\s*[A-Za-z0-9_.-]+`、2 件以上の `同期 <名前> https://www.youtube.com/...` フッター、歌枠 `お借りした音源[／/]セットリスト` ブロック、および外部スタッフ敬称クレジット（`Movie` / `MIX` / `Illust` / `MV` 等 `... 様`）の安全除去を追加
+  - 変更前 `HEAD` 比較で本番 `rss-*` 配信の `15` 件・`28` リンクの誤検出を真陽性除去 `0` 件で除去（本番スナップショット全体比較では `22` 件・`60` リンク除去、`16` 件単独化）を確認し、ゴールデンセット 1 ケース（計 `14` ケース）と単体テスト 1 件（6 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`vitest` **7/7 files 105/105 PASS**、`pnpm run build` PASS（ローカル `1,250` 配信 / `8,713` エッジ / Worker SSR `1,477.13 kB`・クライアントエントリ `432.08 kB`・gzip `123.19 kB`・500kB 超警告 0 件）
+- **次回候補**:
+  - ワークスペース上のローカルUI改善（`Breadcrumb`, `LiverCombobox`, `SectionSubNav` 等の未コミット変更）の整理・検証・PR 化検討
+  - `degree <= 3` ライバー（`melissa-kinrenka`, `nina-kosaka`, `reo-sumeragi`, `shin-yuya`, `miyako-seto`）の実在コラボ・関係性データ拡充および `inferGameTag` 未分類新着配信の継続点検
+  - D1 の Loop C キューおよび `/api/health`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

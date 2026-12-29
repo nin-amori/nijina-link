@@ -270,6 +270,75 @@ describe("collaborator extraction golden set", () => {
     expect(pianoGift.participantIds).toEqual(["sango-suo"]);
   });
 
+  it("guards Ayumu Imazu song credits, external Movie/MIX staff credits, FA credits, karaoke setlists, and genmate channel footers", () => {
+    const danceCoverWithGuest = extractCollaborators(
+      {
+        title: "✧ 結び/Ayumu Imazu ちまちゃんと踊ってみたよリボン #結び #AyumuImazu",
+        description: "Ayumu Imazu - 結び [Music Video] https://youtu.be/example @ayumuimazu0512",
+        hostLiverId: "sister-claire",
+      },
+      dataset.livers
+    );
+    expect(danceCoverWithGuest.participantIds.sort()).toEqual(["chima-machita", "sister-claire"]);
+
+    const mvStaffCredits = extractCollaborators(
+      {
+        title: "【 歌ってみた 】JANE DOE / 伊波ライ × 珠乃井ナナ",
+        description:
+          "Movie : 有栖 永真 様 https://x.com/alice_eishin Vocal : 伊波ライ @InamiRai Vocal : 珠乃井ナナ @TamanoiNana",
+        hostLiverId: "rai-inami",
+      },
+      dataset.livers
+    );
+    expect(mvStaffCredits.participantIds.sort()).toEqual(["nana-tamanoi", "rai-inami"]);
+
+    const mixStaffCredit = extractCollaborators(
+      {
+        title: "打上花火 / covered by 男虎＆小々波いるか【にじさんじ / Y4T4】",
+        description:
+          "◼︎MIX RION様 https://x.com/rion_on_on ◼︎Vocal 男虎 小々波いるか",
+        hostLiverId: "onotora",
+      },
+      dataset.livers
+    );
+    expect(mixStaffCredit.participantIds.sort()).toEqual(["iruka-kokonami", "onotora"]);
+
+    const faAndSetlist = extractCollaborators(
+      {
+        title: "【歌枠】クリスマス & 今年最後の歌枠",
+        description:
+          "FA：uren_mito ありがとうございます！ お借りした音源／セットリスト ・嘘 https://www.youtube.com/watch?v=1 ・メリッサ https://youtu.be/2 【X：旧Twitter】空星きらめ",
+        hostLiverId: "kirame-sorahoshi",
+      },
+      dataset.livers
+    );
+    expect(faAndSetlist.participantIds).toEqual(["kirame-sorahoshi"]);
+
+    const genmateFooter = extractCollaborators(
+      {
+        title: "【アコギ歌枠】クリスマスパーティ【北小路ヒスイ/にじさんじ】",
+        description:
+          "同期 東堂コハク https://www.youtube.com/channel/UCebT4Aq-3XWb5je1S1FvR_A 西園チグサ https://www.youtube.com/channel/UCkngxfPbmGyGl_RIq4FA3MQ 朝日南アカネ https://www.youtube.com/channel/UCe_p3YEuYJb8Np0Ip9dk-FQ 北小路ヒスイ https://www.youtube.com/channel/UCRqBKoKuX30ruKAq05pCeRQ 周央サンゴ https://www.youtube.com/cha",
+        hostLiverId: "hisui-kitakoji",
+      },
+      dataset.livers
+    );
+    expect(genmateFooter.participantIds).toEqual(["hisui-kitakoji"]);
+
+    const realGenmateCollabProse = extractCollaborators(
+      {
+        title: "【コラボ】同期の東堂コハクと雑談！",
+        description: "今日は同期の東堂コハクちゃんと遊びます！",
+        hostLiverId: "hisui-kitakoji",
+      },
+      dataset.livers
+    );
+    expect(realGenmateCollabProse.participantIds.sort()).toEqual([
+      "hisui-kitakoji",
+      "kohaku-todo",
+    ]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

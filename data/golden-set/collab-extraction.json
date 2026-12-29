@@ -122,5 +122,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["kaisei"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-ayumu-imazu-and-credits-setlist-sync-footer",
+    "title": "✧ 結び/Ayumu Imazu ちまちゃんと踊ってみたよ #AyumuImazu",
+    "description": "FA：uren_mito ありがとうございます！\nMovie : 有栖 永真 様 https://x.com/alice_eishin\n◼︎MIX RION様 https://x.com/rion_on_on\nお借りした音源／セットリスト ・メリッサ https://youtu.be/CGGf2fTo43Q\n【X：旧Twitter】シスター・クレア\n同期 東堂コハク https://www.youtube.com/channel/UCebT4Aq-3XWb5je1S1FvR_A 西園チグサ https://www.youtube.com/channel/UCkngxfPbmGyGl_RIq4FA3MQ",
+    "hostLiverId": "sister-claire",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["sister-claire", "chima-machita"],
+    "expectedExcluded": false
   }
 ]
