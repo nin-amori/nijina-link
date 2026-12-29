@@ -722,6 +722,12 @@ const LIVE_FRAME_HINT_RE = /歌枠|雑談枠|朝活|同時視聴|待機所|生�
 const VIDEO_UPLOAD_HINT_RE =
   /歌ってみ(?:た|ました)|踊ってみ(?:た|ました)|(?:#|【\s*)(?:歌みた|踊みた)|オリジナル曲|オリジナルソング|オリ曲|演奏動画|演奏してみた|弾いてみた|切り抜き動画|official\s*(?:music\s*)?video|\boriginal\s+song\b|(?<![a-z])mv(?![a-z])|\bcover\b|\bmusic\s*video\b/i;
 
+export const MEDIA_FORMAT_PRIORITY: Record<MediaFormat, number> = {
+  short: 3,
+  video: 2,
+  stream: 1,
+};
+
 export function inferMediaFormat(input: {
   mediaFormat?: MediaFormat | null;
   url?: string | null;
@@ -749,6 +755,54 @@ export function inferMediaFormat(input: {
 }
 
 /**
+ * Resolves a stream's mediaFormat when merging sources (such as D1's migration
+ * default 'stream' with richer UULF/UUSH snapshot classifications), preserving
+ * short > video > stream specificity and rescuing unambiguous #shorts titles.
+ */
+export function resolveMergedMediaFormat(input: {
+  primary?: MediaFormat | null;
+  secondary?: MediaFormat | null;
+  url?: string | null;
+  title?: string;
+  streamType?: string;
+}): MediaFormat {
+  const candidates: MediaFormat[] = [];
+  if (
+    input.primary === "short" ||
+    input.primary === "video" ||
+    input.primary === "stream"
+  ) {
+    candidates.push(input.primary);
+  }
+  if (
+    input.secondary === "short" ||
+    input.secondary === "video" ||
+    input.secondary === "stream"
+  ) {
+    candidates.push(input.secondary);
+  }
+  const title = input.title ?? "";
+  if ((input.url && /\/shorts\//i.test(input.url)) || SHORT_HINT_RE.test(title)) {
+    candidates.push("short");
+  }
+  if (candidates.length === 0) {
+    return inferMediaFormat({
+      url: input.url,
+      title: input.title,
+      streamType: input.streamType,
+    });
+  }
+  let best = candidates[0]!;
+  for (let i = 1; i < candidates.length; i++) {
+    const next = candidates[i]!;
+    if (MEDIA_FORMAT_PRIORITY[next] > MEDIA_FORMAT_PRIORITY[best]) {
+      best = next;
+    }
+  }
+  return best;
+}
+
+/**
  * Keeps up to `minPerLiverPerFormat` newest items per (hostLiverId, mediaFormat)
  * so high-frequency live streamers cannot crowd out videos and Shorts when
  * trimming to `maxTotal`.
@@ -766,8 +820,8 @@ export function mergeStreamsBalanced(
   const overflow: Stream[] = [];
 
   for (const stream of sorted) {
-    const format = inferMediaFormat({
-      mediaFormat: stream.mediaFormat,
+    const format = resolveMergedMediaFormat({
+      primary: stream.mediaFormat,
       title: stream.title,
       streamType: stream.streamType,
     });

@@ -21,12 +21,12 @@ import {
   getPairSummary,
   hashClientId,
   inferGameTag,
-  inferMediaFormat,
   inferStreamType,
   injectSeoIntoHtml,
   isMembersOnlyStream,
   isValidClientId,
   researchApprovedSubmission,
+  resolveMergedMediaFormat,
 } from "@nijina/graph-engine";
 import { generateAtomFeedXml } from "@nijina/graph-engine/seo";
 
@@ -487,8 +487,8 @@ app.get("/api/livers/:slug/media", async (c) => {
   const byVideoId = new Map<string, Stream>();
   for (const s of snapshot.streams) {
     if (!s.participantIds.includes(liver.id) && s.hostLiverId !== liver.id) continue;
-    const mediaFormat = inferMediaFormat({
-      mediaFormat: s.mediaFormat,
+    const mediaFormat = resolveMergedMediaFormat({
+      primary: s.mediaFormat,
       title: s.title,
       streamType: s.streamType,
     });
@@ -576,7 +576,12 @@ app.get("/api/livers/:slug/media", async (c) => {
             row.media_format === "stream"
               ? row.media_format
               : undefined;
-          const mergedFormat = d1Format ?? existing.mediaFormat;
+          const mergedFormat = resolveMergedMediaFormat({
+            primary: d1Format,
+            secondary: existing.mediaFormat,
+            title: existing.title,
+            streamType: existing.streamType,
+          });
           byVideoId.set(row.youtube_video_id, {
             ...existing,
             mediaFormat: mergedFormat,
@@ -600,8 +605,8 @@ app.get("/api/livers/:slug/media", async (c) => {
             : "auto_sync";
         const gameTag = inferGameTag(`${row.title} ${cleanDesc}`, row.game_tag);
         const streamType = inferStreamType(row.title, participantIds.length, row.stream_type);
-        const mediaFormat = inferMediaFormat({
-          mediaFormat: d1Format,
+        const mediaFormat = resolveMergedMediaFormat({
+          primary: d1Format,
           title: row.title,
           streamType,
         });

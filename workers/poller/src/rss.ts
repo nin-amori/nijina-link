@@ -1,5 +1,9 @@
 import type { MediaFormat } from "@nijina/schema";
-import { inferMediaFormat, isMembersOnlyStream } from "@nijina/graph-engine";
+import {
+  isMembersOnlyStream,
+  MEDIA_FORMAT_PRIORITY,
+  resolveMergedMediaFormat,
+} from "@nijina/graph-engine";
 
 export interface ParsedRssEntry {
   videoId: string;
@@ -40,12 +44,6 @@ export interface FeedSpec {
   mediaFormat: MediaFormat;
   url: string;
 }
-
-const FORMAT_PRIORITY: Record<MediaFormat, number> = {
-  short: 3,
-  video: 2,
-  stream: 1,
-};
 
 export function decodeXmlEntities(input: string): string {
   return input
@@ -130,12 +128,12 @@ export function computeDiffEntries(
   // Deduplicate by videoId preferring short > video > stream
   const deduped = new Map<string, PollerCandidateStream & { mediaFormat: MediaFormat }>();
   for (const candidate of candidates) {
-    const resolvedFormat = inferMediaFormat({
-      mediaFormat: candidate.mediaFormat,
+    const resolvedFormat = resolveMergedMediaFormat({
+      primary: candidate.mediaFormat,
       title: candidate.title,
     });
     const prev = deduped.get(candidate.videoId);
-    if (!prev || FORMAT_PRIORITY[resolvedFormat] > FORMAT_PRIORITY[prev.mediaFormat]) {
+    if (!prev || MEDIA_FORMAT_PRIORITY[resolvedFormat] > MEDIA_FORMAT_PRIORITY[prev.mediaFormat]) {
       deduped.set(candidate.videoId, { ...candidate, mediaFormat: resolvedFormat });
     }
   }

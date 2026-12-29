@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ExternalLink, Heart, Network, Sparkles } from "lucide-react";
 import type { GraphSnapshot, Liver, MediaFormat, Stream } from "@nijina/schema";
-import { getOshiCircle, inferMediaFormat } from "@nijina/graph-engine";
+import { getOshiCircle, resolveMergedMediaFormat } from "@nijina/graph-engine";
 import { fetchLiverMedia, navigateToScheduleGame } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { Breadcrumb } from "../components/Breadcrumb";
@@ -57,8 +57,8 @@ export function LiverDetailPage({
       if (!s.participantIds.includes(liver.id) && s.hostLiverId !== liver.id) continue;
       byVideoId.set(s.youtubeVideoId, {
         ...s,
-        mediaFormat: inferMediaFormat({
-          mediaFormat: s.mediaFormat,
+        mediaFormat: resolveMergedMediaFormat({
+          primary: s.mediaFormat,
           title: s.title,
           streamType: s.streamType,
         }),
@@ -67,8 +67,9 @@ export function LiverDetailPage({
     if (liveMedia && liveMedia.slug === liver.slug) {
       for (const s of liveMedia.items) {
         const prev = byVideoId.get(s.youtubeVideoId);
-        const fmt = inferMediaFormat({
-          mediaFormat: s.mediaFormat ?? prev?.mediaFormat,
+        const fmt = resolveMergedMediaFormat({
+          primary: s.mediaFormat,
+          secondary: prev?.mediaFormat,
           title: s.title,
           streamType: s.streamType,
         });

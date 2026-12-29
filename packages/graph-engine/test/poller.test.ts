@@ -170,6 +170,40 @@ describe("poller RSS parsing and diff-only D1 writes", () => {
     ]);
   });
 
+  it("rescues #shorts titles ingested with default stream format and schedules D1 update", () => {
+    const existing = new Map([
+      [
+        "shLegacy001",
+        { title: "【#VCRSTORY】切り抜き #shorts", mediaFormat: "stream" as const },
+      ],
+    ]);
+
+    const diff = computeDiffEntries(
+      [
+        {
+          videoId: "shLegacy001",
+          title: "【#VCRSTORY】切り抜き #shorts",
+          liverId: "kanae",
+          publishedAt: "2026-12-29T03:21:40Z",
+          mediaFormat: "stream",
+        },
+      ],
+      existing
+    );
+
+    expect(diff.updatedTitle).toBe(1);
+    expect(diff.toWrite).toEqual([
+      {
+        videoId: "shLegacy001",
+        title: "【#VCRSTORY】切り抜き #shorts",
+        liverId: "kanae",
+        publishedAt: "2026-12-29T03:21:40Z",
+        mediaFormat: "short",
+        changeKind: "update",
+      },
+    ]);
+  });
+
   it("produces zero writes when all fetched streams are unchanged", () => {
     const existing = new Map<string, string>([["vid00000001", "Existing Title"]]);
     const diff = computeDiffEntries(

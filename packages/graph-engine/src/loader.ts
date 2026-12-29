@@ -10,7 +10,7 @@ import {
   type MasterDataset,
   type RelationQualifier,
 } from "@nijina/schema";
-import { inferGameTag, isMembersOnlyStream } from "./extractor.js";
+import { inferGameTag, isMembersOnlyStream, resolveMergedMediaFormat } from "./extractor.js";
 
 function readYamlArray<T>(filePath: string, parseItem: (raw: unknown) => T): T[] {
   const rawText = readFileSync(filePath, "utf8");
@@ -56,7 +56,22 @@ export function loadMasterDataset(dataDir: string): MasterDataset {
     })
     .map((stream) => {
       const gameTag = inferGameTag(stream.title, stream.gameTag);
-      return gameTag && gameTag !== stream.gameTag ? { ...stream, gameTag } : stream;
+      const mediaFormat = resolveMergedMediaFormat({
+        primary: stream.mediaFormat,
+        title: stream.title,
+        streamType: stream.streamType,
+      });
+      if (
+        (gameTag && gameTag !== stream.gameTag) ||
+        mediaFormat !== stream.mediaFormat
+      ) {
+        return {
+          ...stream,
+          ...(gameTag ? { gameTag } : {}),
+          mediaFormat,
+        };
+      }
+      return stream;
     });
 
   const relationsDir = join(dataDir, "relations");

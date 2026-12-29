@@ -8,6 +8,7 @@ import {
   inferStreamType,
   isMembersOnlyStream,
   mergeStreamsBalanced,
+  resolveMergedMediaFormat,
 } from "../src/extractor.js";
 import { loadMasterDataset } from "../src/loader.js";
 
@@ -1024,6 +1025,47 @@ describe("inferMediaFormat", () => {
     expect(inferMediaFormat({ title: "【歌枠】深夜の弾き語り live" })).toBe("stream");
     expect(inferMediaFormat({ title: "【雑談枠】告知あり" })).toBe("stream");
     expect(inferMediaFormat({ title: "APEX ランクマ配信" })).toBe("stream");
+  });
+
+  it("preserves short > video > stream priority and rescues #shorts when merging formats", () => {
+    expect(
+      resolveMergedMediaFormat({
+        primary: "stream",
+        secondary: "video",
+        title: "【歌ってみた】群青 / Cover",
+      })
+    ).toBe("video");
+    expect(
+      resolveMergedMediaFormat({
+        primary: "stream",
+        secondary: "short",
+        title: "切り抜きクリップ",
+      })
+    ).toBe("short");
+    expect(
+      resolveMergedMediaFormat({
+        primary: "stream",
+        title: "【#VCRSTORY】危険な状態の叢雲カゲツ #にじさんじ #叶 #shorts",
+      })
+    ).toBe("short");
+    expect(
+      resolveMergedMediaFormat({
+        primary: "video",
+        secondary: "stream",
+        title: "Original Song MV",
+      })
+    ).toBe("video");
+    expect(
+      resolveMergedMediaFormat({
+        primary: "stream",
+        title: "【雑談】今夜の振り返り",
+      })
+    ).toBe("stream");
+    expect(
+      resolveMergedMediaFormat({
+        title: "【歌ってみた】カバー動画",
+      })
+    ).toBe("video");
   });
 });
 

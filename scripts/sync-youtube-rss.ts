@@ -5,10 +5,11 @@ import { StreamSchema, type Liver, type MediaFormat, type Stream } from "@nijina
 import {
   extractCollaborators,
   inferGameTag,
-  inferMediaFormat,
   inferStreamType,
   isMembersOnlyStream,
+  MEDIA_FORMAT_PRIORITY,
   mergeStreamsBalanced,
+  resolveMergedMediaFormat,
 } from "@nijina/graph-engine";
 import { loadMasterDataset } from "@nijina/graph-engine/loader";
 
@@ -28,12 +29,6 @@ interface FeedSpec {
 const MAX_RSS_STREAMS = 6000;
 const MIN_PER_LIVER_PER_FORMAT = 8;
 const MAX_ENTRIES_PER_FEED = 8;
-
-const FORMAT_PRIORITY: Record<MediaFormat, number> = {
-  short: 3,
-  video: 2,
-  stream: 1,
-};
 
 function decodeXmlEntities(input: string): string {
   return input
@@ -234,8 +229,8 @@ async function main() {
               participantIds.length,
               parsed.data.addedVia === "auto_sync" ? undefined : parsed.data.streamType
             );
-            const mediaFormat = inferMediaFormat({
-              mediaFormat: parsed.data.mediaFormat,
+            const mediaFormat = resolveMergedMediaFormat({
+              primary: parsed.data.mediaFormat,
               title: parsed.data.title,
               streamType,
             });
@@ -285,7 +280,7 @@ async function main() {
     const bestByVideoId = new Map<string, RssEntry>();
     for (const entry of result.entries) {
       const prev = bestByVideoId.get(entry.videoId);
-      if (!prev || FORMAT_PRIORITY[entry.mediaFormat] > FORMAT_PRIORITY[prev.mediaFormat]) {
+      if (!prev || MEDIA_FORMAT_PRIORITY[entry.mediaFormat] > MEDIA_FORMAT_PRIORITY[prev.mediaFormat]) {
         bestByVideoId.set(entry.videoId, entry);
       }
     }
@@ -322,7 +317,11 @@ async function main() {
         publishedAt: publishedIso,
         status: "archive" as const,
         streamType: inferStreamType(entry.title, extraction.participantIds.length),
-        mediaFormat: entry.mediaFormat,
+        mediaFormat: resolveMergedMediaFormat({
+          primary: entry.mediaFormat,
+          secondary: mergedMap.get(entry.videoId)?.mediaFormat,
+          title: entry.title,
+        }),
         ...(gameTag ? { gameTag } : {}),
         isMembersOnly: false as const,
         addedVia: "auto_sync" as const,
@@ -354,8 +353,8 @@ async function main() {
   const liversWithShorts = new Set<string>();
   const liversWithStreams = new Set<string>();
   for (const s of collected) {
-    const fmt = inferMediaFormat({
-      mediaFormat: s.mediaFormat,
+    const fmt = resolveMergedMediaFormat({
+      primary: s.mediaFormat,
       title: s.title,
       streamType: s.streamType,
     });

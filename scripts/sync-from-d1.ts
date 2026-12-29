@@ -6,10 +6,10 @@ import { StreamSchema, type MediaFormat, type Stream } from "@nijina/schema";
 import {
   extractCollaborators,
   inferGameTag,
-  inferMediaFormat,
   inferStreamType,
   isMembersOnlyStream,
   mergeStreamsBalanced,
+  resolveMergedMediaFormat,
 } from "@nijina/graph-engine";
 import { loadMasterDataset } from "@nijina/graph-engine/loader";
 
@@ -137,8 +137,8 @@ async function main() {
               participantIds.length,
               parsed.data.addedVia === "auto_sync" ? undefined : parsed.data.streamType
             );
-            const mediaFormat = inferMediaFormat({
-              mediaFormat: parsed.data.mediaFormat,
+            const mediaFormat = resolveMergedMediaFormat({
+              primary: parsed.data.mediaFormat,
               title: parsed.data.title,
               streamType,
             });
@@ -206,8 +206,9 @@ async function main() {
         ? row.media_format
         : undefined;
     const prevEntry = mergedMap.get(row.youtube_video_id);
-    const resolvedFormat = inferMediaFormat({
-      mediaFormat: d1Format ?? prevEntry?.mediaFormat,
+    const resolvedFormat = resolveMergedMediaFormat({
+      primary: d1Format,
+      secondary: prevEntry?.mediaFormat,
       title: cleanTitle,
       streamType: row.stream_type,
     });
