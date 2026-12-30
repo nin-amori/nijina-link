@@ -973,6 +973,18 @@
   - 新着配信・歌枠/Shorts に対する `inferGameTag` / コラボ抽出精度の継続点検
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 97（2026-12-30）— 日次自律ループ: 疎結合帯（`degree = 6〜7`）5名の実在コラボ・関係性修飾補完（最小次数 `6 → 8`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,474` 件・公開配信 `6,078` 件 / `9,813` エッジ / 越境 `1,927` / `50` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`, `gameTag` `2,380 / 6,078` 件）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,232` URL）正常・メン限混入 `0` 件・配信 `0` 件ライバー `0` 名を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green（最新 Loop B `52674033346`）。一方、グラフ全体の最小次数 `6〜7` の疎結合帯（`kyo-kaneko` `6`、`roa-yuzuki` `6`、`mayuzumi-kai` `7`、`melissa-kinrenka` `7`、`shin-yuya` `7`）に公式チャンネル公開済みの実在コラボ・音楽カバーが未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページ（HTTP 200・非メン限）および oEmbed（HTTP 200・公式ライバーチャンネル一致）を実測検証した公開コラボ配信・歌ってみたカバー **17 本** を `data/streams/curated-streams.yaml` へ追加（`kyo-kaneko`: `VnuCn9obB9w`, `3rKM9ubo93M`, `UbcSu7pT-oo` / `roa-yuzuki`: `dAiYuOBmtRY`, `7guWYOt61_M`, `nItvmnY7YGA`, `lXoJFfHIq2Q` / `mayuzumi-kai`: `utXWdobfbwQ`, `fOi-IVo8sfQ`, `IGQTh9U6xv4`, `oDpow7Cb7HY` / `melissa-kinrenka`: `mveAxJ2DloM`, `BZv18yiPaNA`, `jU2SkMLSFeM` / `shin-yuya`: `-rgWDmKCegY`, `33z3zFqoX3M`, `D7WHo5QGQig`）
+  - `data/relations/qualifiers.yaml` に上記実共演・ユニット・ゲームコラボ・大会チームの `sourceUrl` 付き関係性修飾 **10 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`kyo-kaneko: 6→9`, `roa-yuzuki: 6→11`, `mayuzumi-kai: 7→16`, `melissa-kinrenka: 7→15`, `shin-yuya: 7→8`、グラフ全体最小次数 **`6 → 8`**）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 149/149 PASS**）、`pnpm run build` PASS（`6,078 → 6,095` 配信 / `9,813 → 9,862` エッジ / 越境 `1,927 → 1,930` / `sitemap.xml` `16,298` URL / メン限混入 `0` 件 / Worker SSR `1,514.81 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6078 -> 6095`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 8` 帯: `zeal-ginjoka`, `kaelix-debonair`, `mone-kozue`, `chitose-kudou`, `song-mia`, `shin-yuya`）の実在コラボ拡充
+  - 新着配信・歌枠/Shorts に対する `inferGameTag` / コラボ抽出精度の継続点検（例: `Drawing ... from memory` 等ソロShortsの誤リンク抑止検討）
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

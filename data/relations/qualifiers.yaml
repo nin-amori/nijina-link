@@ -3778,3 +3778,133 @@
   sourceUrl: https://www.youtube.com/watch?v=v0zVinoEvX8
   autoDerived: false
   addedVia: master
+- id: rel-game-valorant-kyo-shu
+  fromLiverId: kyo-kaneko
+  toLiverId: shu-yamino
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: VALORANT"
+  labelEn: "Game Collab: VALORANT"
+  detailJa: "金子 鏡と闇ノシュウらがVALORANTマルチプレイコラボで共演。"
+  detailEn: "Kyo Kaneko and Shu Yamino teamed up in a NIJISANJI EN VALORANT collab."
+  sourceUrl: https://www.youtube.com/watch?v=VnuCn9obB9w
+  autoDerived: false
+  addedVia: master
+- id: rel-game-valorant-kyo-petra
+  fromLiverId: kyo-kaneko
+  toLiverId: petra-gurin
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: VALORANT"
+  labelEn: "Game Collab: VALORANT"
+  detailJa: "金子 鏡とペトラ グリンらがVALORANTマルチプレイコラボで共演。"
+  detailEn: "Kyo Kaneko and Petra Gurin teamed up in a NIJISANJI EN VALORANT collab."
+  sourceUrl: https://www.youtube.com/watch?v=VnuCn9obB9w
+  autoDerived: false
+  addedVia: master
+- id: rel-game-movingout2-kyo-doppio
+  fromLiverId: kyo-kaneko
+  toLiverId: doppio-dropscythe
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Moving Out 2 (First Years)"
+  labelEn: "Game Collab: Moving Out 2 (First Years)"
+  detailJa: "ILUNA入学年の先輩後輩にあたる金子 鏡・ドッピオ ドロップサイト・マリア マリオネットのFirst Years組で『Moving Out 2』をプレイ。"
+  detailEn: "Kyo Kaneko, Doppio Dropscythe, and Maria Marionette teamed up as First Years in Moving Out 2."
+  sourceUrl: https://www.youtube.com/watch?v=3rKM9ubo93M
+  autoDerived: false
+  addedVia: master
+- id: rel-game-minecraft-roa-uiha
+  fromLiverId: roa-yuzuki
+  toLiverId: uiha-aiba
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Minecraft建築コラボ"
+  labelEn: "Game Collab: Minecraft Build"
+  detailJa: "夢月ロアと相羽ういはがにじさんじサーバーでピンクハウス建造コラボを実施。"
+  detailEn: "Roa Yuzuki and Uiha Aiba collaborated on building a pink house in Minecraft."
+  sourceUrl: https://www.youtube.com/watch?v=dAiYuOBmtRY
+  autoDerived: false
+  addedVia: master
+- id: rel-game-asobi-roa-yumeoi
+  fromLiverId: roa-yuzuki
+  toLiverId: kakeru-yumeoi
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "サシコラボ: 世界のアソビ大全51"
+  labelEn: "Duo Collab: Clubhouse Games"
+  detailJa: "夢月ロアと夢追翔が『世界のアソビ大全51』サシコラボや企画コラボで共演。"
+  detailEn: "Roa Yuzuki and Kakeru Yumeoi collaborated in Clubhouse Games and group variety streams."
+  sourceUrl: https://www.youtube.com/watch?v=7guWYOt61_M
+  autoDerived: false
+  addedVia: master
+- id: rel-game-minecraft-fuyuki-roa
+  fromLiverId: fuyuki-hakase
+  toLiverId: roa-yuzuki
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Minecraft"
+  labelEn: "Game Collab: Minecraft"
+  detailJa: "葉加瀬冬雪・夢月ロア・三枝明那・アルス・アルマルの4名でMinecraftの紅白饅頭建築コラボを実施。"
+  detailEn: "Fuyuki Hakase, Roa Yuzuki, Akina Saegusa, and Ars Almal built together in Minecraft."
+  sourceUrl: https://www.youtube.com/watch?v=nItvmnY7YGA
+  autoDerived: false
+  addedVia: master
+- id: rel-music-anoden-petit-mayuzumi
+  fromLiverId: ratna-petit
+  toLiverId: mayuzumi-kai
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: V最協S3『あの伝説』"
+  labelEn: "Tournament Team: VSaikyou S3 (Ano Densetsu)"
+  detailJa: "V最協決定戦Season3でチーム『あの伝説』を組み、後に『シル・ヴ・プレジデント』カバー企画でも共演。"
+  detailEn: "Ratna Petit and Kai Mayuzumi teamed up for VSaikyou S3 and reunited on a group cover project."
+  sourceUrl: https://www.youtube.com/watch?v=fOi-IVo8sfQ
+  autoDerived: false
+  addedVia: master
+- id: rel-show-sashinomi-hayase-melissa
+  fromLiverId: hayase-sou
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "企画出演: 早瀬走のサシ飲み13"
+  labelEn: "Show Guest: Hayase Sou Sashinomi #13"
+  detailJa: "早瀬走のオンラインサシ飲み企画第13弾にメリッサ・キンレンカがゲスト出演し、合唱コラボでも共演。"
+  detailEn: "Melissa Kinrenka appeared as a guest on Hayase Sou's Sashinomi #13 and collaborated on a choir cover."
+  sourceUrl: https://www.youtube.com/watch?v=mveAxJ2DloM
+  autoDerived: false
+  addedVia: master
+- id: rel-music-hailholyqueen-levi-melissa
+  fromLiverId: levi-elipha
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽コラボ: Hail Holy Queen合唱"
+  labelEn: "Music Collab: Hail Holy Queen Choir"
+  detailJa: "レヴィ・エリファ主催の『Hail Holy Queen』合唱コラボにメリッサ・キンレンカが聖歌隊メンバーとして参加。"
+  detailEn: "Melissa Kinrenka joined Levi Elipha's multi-liver choir cover of Hail Holy Queen."
+  sourceUrl: https://www.youtube.com/watch?v=BZv18yiPaNA
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-yuyair-yuya-akira
+  fromLiverId: shin-yuya
+  toLiverId: akira-ray
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コラボタグ: #yuyair"
+  labelEn: "Collab Tag: #yuyair"
+  detailJa: "元NIJISANJI KRのシン・ユヤと明楽レイによる飲酒オフラインコラボで共演。"
+  detailEn: "Yuya Shin and Ray Akira collaborated on an offline drinking stream under the tag #yuyair."
+  sourceUrl: https://www.youtube.com/watch?v=-rgWDmKCegY
+  autoDerived: false
+  addedVia: master

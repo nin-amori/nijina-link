@@ -1195,3 +1195,271 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-VnuCn9obB9w
+  youtubeVideoId: VnuCn9obB9w
+  title: "【VALORANT】 i woke up at 7am for this 【NIJISANJI EN | Kyo Kaneko】"
+  description: "Kyo Kaneko plays VALORANT with Shu Yamino, Petra Gurin, Ren Zotto, and Maria Marionette (Kyo Kaneko channel)"
+  hostLiverId: kyo-kaneko
+  participantIds:
+    - kyo-kaneko
+    - shu-yamino
+    - petra-gurin
+    - ren-zotto
+    - maria-marionette
+  publishedAt: 2024-02-15T18:26:51.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: VALORANT
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3rKM9ubo93M
+  youtubeVideoId: 3rKM9ubo93M
+  title: "【Moving Out 2】 LAST FIRST YEARS COLLAB!! 【NIJISANJI EN | Kyo Kaneko】"
+  description: "Kyo Kaneko plays Moving Out 2 with Maria Marionette and Doppio Dropscythe (Kyo Kaneko channel)"
+  hostLiverId: kyo-kaneko
+  participantIds:
+    - kyo-kaneko
+    - maria-marionette
+    - doppio-dropscythe
+  publishedAt: 2024-02-05T01:40:40.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-UbcSu7pT-oo
+  youtubeVideoId: UbcSu7pT-oo
+  title: "CHIBI HANGOUT w/ Enna & Scarle!! 【NIJISANJI EN | Kyo Kaneko】"
+  description: "Kyo Kaneko chibi hangout with Enna Alouette and Scarle Yonaguni (Kyo Kaneko channel)"
+  hostLiverId: kyo-kaneko
+  participantIds:
+    - kyo-kaneko
+    - enna-alouette
+    - scarle-yonaguni
+  publishedAt: 2024-02-07T20:03:48.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-dAiYuOBmtRY
+  youtubeVideoId: dAiYuOBmtRY
+  title: "【マイクラ】ピンクハウス建造!!【夢月ロア/相羽ういは】"
+  description: "夢月ロアと相羽ういはによるMinecraftコラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - uiha-aiba
+  publishedAt: 2020-09-18T11:00:34.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-7guWYOt61_M
+  youtubeVideoId: 7guWYOt61_M
+  title: "【世界のアソビ大全51】ポッコポコにしてやるのだ！！【夢月ロア/夢追翔】"
+  description: "夢月ロアと夢追翔による世界のアソビ大全51コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - kakeru-yumeoi
+  publishedAt: 2020-06-23T15:40:04.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 世界のアソビ大全51
+  isMembersOnly: false
+  addedVia: master
+- id: cur-nItvmnY7YGA
+  youtubeVideoId: nItvmnY7YGA
+  title: "【Minecraft】紅白饅頭を作る【にじさんじ/夢月ロア/三枝明那/アルス・アルマル/葉加瀬冬雪】"
+  description: "葉加瀬冬雪・夢月ロア・三枝明那・アルス・アルマルによるMinecraftコラボ配信（葉加瀬冬雪チャンネル公開）"
+  hostLiverId: fuyuki-hakase
+  participantIds:
+    - fuyuki-hakase
+    - roa-yuzuki
+    - akina-saegusa
+    - ars-almal
+  publishedAt: 2020-01-07T21:22:38.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-lXoJFfHIq2Q
+  youtubeVideoId: lXoJFfHIq2Q
+  title: "嘘つきは誰なのだ！？リアクション王決定戦！！【夢月ロア/アルス・アルマル/葉山舞鈴/にじさんじ】"
+  description: "夢月ロア・アルス・アルマル・三枝明那・ニュイ・ソシエール・葉山舞鈴・夢追翔によるコラボ企画配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - ars-almal
+    - akina-saegusa
+    - nui-sociere
+    - marin-hayama
+    - kakeru-yumeoi
+  publishedAt: 2020-03-14T11:18:59.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-utXWdobfbwQ
+  youtubeVideoId: utXWdobfbwQ
+  title: "【歌ってみた】チューリングラブ / ナナヲアカリ【黛灰/相羽ういは/にじさんじ】"
+  description: "相羽ういはと黛灰による『チューリングラブ』デュエットカバー（相羽ういはチャンネル公開）"
+  hostLiverId: uiha-aiba
+  participantIds:
+    - uiha-aiba
+    - mayuzumi-kai
+  publishedAt: 2021-08-22T11:00:10.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-fOi-IVo8sfQ
+  youtubeVideoId: fOi-IVo8sfQ
+  title: "【あの伝説で】シル・ヴ・プレジデント【歌ってみた】"
+  description: "ラトナ・プティと黛灰（合いの手）らがV最協S3チーム『あの伝説』として参加したカバー動画（ラトナ・プティチャンネル公開）"
+  hostLiverId: ratna-petit
+  participantIds:
+    - ratna-petit
+    - mayuzumi-kai
+  publishedAt: 2022-11-06T11:00:09.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-IGQTh9U6xv4
+  youtubeVideoId: IGQTh9U6xv4
+  title: "【ProjectWinterコラボ】この中に二人、裏切り者がおる。お前やろ！【黛 灰 / にじさんじ】"
+  description: "黛灰・本間ひまわり・葛葉・叶・勇気ちひろ・夕陽リリ・神田笑一・エクス・アルビオによるProject Winterコラボ（黛灰チャンネル公開）"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - himawari-honma
+    - kuzuha
+    - kanae
+    - chihiro-yuki
+    - yuhi-riri
+    - shoichi-kanda
+    - ex-albio
+  publishedAt: 2019-08-11T14:50:31.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-oDpow7Cb7HY
+  youtubeVideoId: oDpow7Cb7HY
+  title: "【Trineコラボ】SF組でもファンタジーしたい【黛 灰 / にじさんじ】"
+  description: "黛灰・夕陽リリ・出雲霞によるTrineコラボ配信（黛灰チャンネル公開）"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - yuhi-riri
+    - kasumi-izumo
+  publishedAt: 2020-01-11T13:57:11.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-mveAxJ2DloM
+  youtubeVideoId: mveAxJ2DloM
+  title: "【オンライン飲み会】サシ飲み13　早瀬走×メリッサ・キンレンカ【にじさんじ】"
+  description: "早瀬走とメリッサ・キンレンカによるサシ飲みコラボ配信（早瀬走チャンネル公開）"
+  hostLiverId: hayase-sou
+  participantIds:
+    - hayase-sou
+    - melissa-kinrenka
+  publishedAt: 2021-08-02T15:26:40.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-BZv18yiPaNA
+  youtubeVideoId: BZv18yiPaNA
+  title: "【合唱コラボ】Hail Holy Queen(Covered by Levi Elipha)【にじさんじ】"
+  description: "レヴィ・エリファ主催の『Hail Holy Queen』合唱コラボ。聖歌隊にメリッサ・キンレンカ・長尾景・でびでび・でびる・弦月藤士郎・轟京子・シスター・クレア・健屋花那・早瀬走が参加"
+  hostLiverId: levi-elipha
+  participantIds:
+    - levi-elipha
+    - melissa-kinrenka
+    - kei-nagao
+    - debidebi-debiru
+    - tojiro-genzuki
+    - kyoko-todoroki
+    - sister-claire
+    - kana-sukoya
+    - hayase-sou
+  publishedAt: 2020-05-15T10:00:12.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-jU2SkMLSFeM
+  youtubeVideoId: jU2SkMLSFeM
+  title: "【3D LIVE】メイフで『気分上々↑↑』歌ってみた【#NJU歌謡祭2021】"
+  description: "フレン・E・ルスタリオ・イブラヒム・メリッサ・キンレンカによる#NJU歌謡祭2021『気分上々↑↑』3D歌唱（フレン・E・ルスタリオチャンネル公開）"
+  hostLiverId: furen-e-lustario
+  participantIds:
+    - furen-e-lustario
+    - ibrahim
+    - melissa-kinrenka
+  publishedAt: 2022-01-21T14:09:32.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur--rgWDmKCegY
+  youtubeVideoId: -rgWDmKCegY
+  title: "【🔴 LIVE 】 ユヤxレイ- 飲酒 オフ·コラボ! 【라이브】"
+  description: "シン・ユヤと明楽レイによる飲酒オフラインコラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - akira-ray
+  publishedAt: 2020-08-19T17:27:44.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-33z3zFqoX3M
+  youtubeVideoId: 33z3zFqoX3M
+  title: "【Yuya】 인스턴트 헤븐 (나나오 아카리 Original) 불러보았다. with Suha"
+  description: "シン・ユヤとミン・スゥーハによる『インスタントヘヴン』デュエットカバー（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - suha-min
+  publishedAt: 2020-06-01T19:24:22.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-D7WHo5QGQig
+  youtubeVideoId: D7WHo5QGQig
+  title: "【🔴 LIVE 】 ユヤｖｓナギ ｜『ニャン』以外は言わない vs 驚かない 【그림자복도/라이브】"
+  description: "シン・ユヤとソ・ナギによる影廊コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - so-nagi
+  publishedAt: 2020-09-07T16:26:35.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
