@@ -1156,6 +1156,18 @@
   - 新着配信・非公式切り抜き・アーカイブ集計に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 112（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 23〜24`）全4名の実在コラボ・TRPG・国際企画・関係性修飾拡充（最小次数 `23 → 25`）＆ Issue #14 クローズ整理
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,731` 件・D1切り抜き `529` 件・公開配信 `6,266` 件 / `11,216` エッジ / 越境 `2,681` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/clips`（`200`: `48` 件・メン限混入 `0` 件）、`/api/metrics`（`200`）・`/changelog`・`/stats`・`/livers`・`/feed.xml`・`/sitemap.xml`（すべて `200`）・メン限配信混入 `0` 件・ゼロ配信ライバー `0` 名を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）。未解決 Issue `1` 件（`#14`: `e5311a1` の自動ロールバック起票分 — 直後の `89a0198` / Loop B `52820068582` で復旧済みのため、履歴確認の上クローズ整理）、直近 Loop A / Loop C すべて Green。一方、グラフ全体の最小次数 `23〜24` 帯の疎結合ノード全 `4` 名（`hyona-elatiora` `23`, `hex-haywire` `24`, `reo-sumeragi` `24`, `shin-yuya` `24`）に、YouTube 公式チャンネルおよび共演者チャンネル公開済みの実在コラボ配信・企画が未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（HTTP 200）および `watch` ページ（`playabilityStatus: OK`・非メン限・公式チャンネル一致）を実測検証した公開コラボ配信・TRPG・国際企画 **9 本** を `data/streams/curated-streams.yaml` へ追加（`hyona-elatiora`: `2YzTzdoKBwA`, `vv4w5fpDMaM` / `hex-haywire`: `SY7hYXpNV6I`, `Xhd-Uybv1t4` / `reo-sumeragi`: `3W78iQsI_OA`, `PGTqsmueHdk`, `ubwcGOV7Fo0` / `shin-yuya`: `pBfBGPjKxCg`, `I_OEczvi0XQ`）
+  - `data/relations/qualifiers.yaml` に上記実共演（NIJI&D M.I.A. TRPG・`#WeAreNIJISANJI` 自己紹介リレー・PANICORE 5人コラボ・生川家コラボ最終回・Apex Legends トリオコラボ 3本・ID×KR Left 4 Dead 2・国際 Among Us）の `sourceUrl` 付き関係性修飾 **11 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`hyona-elatiora: 23→25`, `hex-haywire: 22→27`〔実値 `28`〕, `reo-sumeragi: 24→26`〔実値 `27`〕, `shin-yuya: 24→25`〔実値 `26`〕、全 240 ライバー最小次数 **`23 → 25`**）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 178/178 PASS**）、`pnpm run build` PASS（ローカル `6,266 → 6,275` 配信 / エッジ `11,262` / 越境 `2,696` / `45` インサイト / `sitemap.xml` `17,879` URL / Worker SSR `1,548.90 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6266 -> 6275`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 25` 帯: `mysta-rias`, `kyo-kaneko`, `kunai-nakasato`, `victoria-brightshield`, `mone-kozue`, `roa-yuzuki`, `naru-naruse`, `hyona-elatiora`）の実在コラボ補完検討
+  - 新着配信・非公式切り抜き・アーカイブ集計に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

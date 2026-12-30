@@ -6750,3 +6750,157 @@
   sourceUrl: https://www.youtube.com/watch?v=nvc9kRcZCGs
   autoDerived: false
   addedVia: master
+
+- id: rel-collab-nijid-hyona-aia
+  fromLiverId: hyona-elatiora
+  toLiverId: aia-amare
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "NIJI&D TRPGコラボ"
+  labelEn: "NIJI&D TRPG Session"
+  detailJa: "レザ・アファンルナ主催のTRPG企画「NIJI&D M.I.A.」でヒョナ・エラティオラとアイア・アマレが同卓セッションで共演。"
+  detailEn: "Hyona Elatiora and Aia Amare played together in Reza Avanluna's NIJI&D M.I.A. TRPG session."
+  sourceUrl: https://www.youtube.com/watch?v=2YzTzdoKBwA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-wearenijisanji-hyona-hari
+  fromLiverId: hyona-elatiora
+  toLiverId: ryu-hari
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "にじさんじ自己紹介リレー"
+  labelEn: "WeAreNIJISANJI Intro Relay"
+  detailJa: "旧ID・KR合同の「#WeAreNIJISANJI」自己紹介リレー企画にヒョナ・エラティオラとリュ・ハリが参加。"
+  detailEn: "Hyona Elatiora and Ryu Hari participated in the #WeAreNIJISANJI introduction relay."
+  sourceUrl: https://www.youtube.com/watch?v=vv4w5fpDMaM
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-panicore-hex-aia
+  fromLiverId: hex-haywire
+  toLiverId: aia-amare
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "PANICORE 5人コラボ"
+  labelEn: "PANICORE 5-Player Collab"
+  detailJa: "フィナーナ・竜宮、遠藤霊夢、浮奇・ヴィオレタらと共にPANICORE協力ホラー配信でヘックス・ヘイワイヤーとアイア・アマレが共演。"
+  detailEn: "Hex Haywire and Aia Amare teamed up in a 5-player PANICORE horror collab with Finana, Reimu, and Uki."
+  sourceUrl: https://www.youtube.com/watch?v=SY7hYXpNV6I
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-panicore-hex-reimu
+  fromLiverId: hex-haywire
+  toLiverId: reimu-endou
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "PANICORE 5人コラボ"
+  labelEn: "PANICORE 5-Player Collab"
+  detailJa: "PANICORE 5人コラボ配信でヘックス・ヘイワイヤーと遠藤霊夢が共演。"
+  detailEn: "Hex Haywire and Reimu Endou played together in the 5-player PANICORE collab."
+  sourceUrl: https://www.youtube.com/watch?v=SY7hYXpNV6I
+  autoDerived: false
+  addedVia: master
+
+- id: rel-family-namakawa-hex-tomoe
+  fromLiverId: hex-haywire
+  toLiverId: tomoe-shirayuki
+  directed: false
+  kind: other
+  scale: major
+  labelJa: "生川家コラボ（姉弟）"
+  labelEn: "Namakawa Siblings Collab"
+  detailJa: "同イラストレーター（生川）担当の姉弟・兄妹として「生川家コラボ最終回」でヘックス・ヘイワイヤーと白雪巴が共演。"
+  detailEn: "Hex Haywire and Tomoe Shirayuki collaborated as Namakawa-mama siblings in the final Namakawa family stream."
+  sourceUrl: https://www.youtube.com/watch?v=Xhd-Uybv1t4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-family-namakawa-hex-oliver
+  fromLiverId: hex-haywire
+  toLiverId: oliver-evans
+  directed: false
+  kind: other
+  scale: major
+  labelJa: "生川家コラボ（兄弟）"
+  labelEn: "Namakawa Siblings Collab"
+  detailJa: "生川ママ担当の兄弟として「生川家コラボ最終回」でヘックス・ヘイワイヤーとオリバー・エバンスが共演。"
+  detailEn: "Hex Haywire and Oliver Evans collaborated as Namakawa-mama brothers in the final Namakawa family stream."
+  sourceUrl: https://www.youtube.com/watch?v=Xhd-Uybv1t4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-apex-reo-soma
+  fromLiverId: reo-sumeragi
+  toLiverId: soma-sakayori
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Apexフルパコラボ"
+  labelEn: "Apex Legends Trio Collab"
+  detailJa: "皇れお・酒寄颯馬・渚トラウトの3人でApex Legendsフルパコラボ配信を実施。"
+  detailEn: "Reo Sumeragi, Soma Sakayori, and Trout Nagisa teamed up for an Apex Legends trio stream."
+  sourceUrl: https://www.youtube.com/watch?v=3W78iQsI_OA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-apex-reo-mana
+  fromLiverId: reo-sumeragi
+  toLiverId: mana-hibachi
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Apex熱血フルパコラボ"
+  labelEn: "Apex Legends Trio Collab"
+  detailJa: "伊波ライ・緋八マナ・皇れおの3人でApex Legendsコラボ配信を実施。"
+  detailEn: "Reo Sumeragi teamed up with Rai Inami and Mana Hibachi in Apex Legends."
+  sourceUrl: https://www.youtube.com/watch?v=PGTqsmueHdk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-apex-reo-kagetsu
+  fromLiverId: reo-sumeragi
+  toLiverId: kagetsu-murakumo
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Apexランクコラボ"
+  labelEn: "Apex Ranked Trio Collab"
+  detailJa: "叢雲カゲツ・伊波ライ・皇れおの3人でApex Legendsランクコラボ配信を実施。"
+  detailEn: "Reo Sumeragi played ranked Apex Legends with Kagetsu Murakumo and Rai Inami."
+  sourceUrl: https://www.youtube.com/watch?v=ubwcGOV7Fo0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-l4d2-yuya-riksa
+  fromLiverId: shin-yuya
+  toLiverId: riksa-dhirendra
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ID×KR Left 4 Dead 2コラボ"
+  labelEn: "ID x KR Left 4 Dead 2 Collab"
+  detailJa: "NIJISANJI ID・KR合同のLeft 4 Dead 2コラボ配信でシン・ユヤとリクサ・ディレンドラが共演。"
+  detailEn: "Shin Yuya and Riksa Dhirendra teamed up in a cross-branch Left 4 Dead 2 collab."
+  sourceUrl: https://www.youtube.com/watch?v=pBfBGPjKxCg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-yuya-nara
+  fromLiverId: shin-yuya
+  toLiverId: nara-haramaung
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "国際Among Usコラボ"
+  labelEn: "International Among Us Collab"
+  detailJa: "NIJISANJI ID・KR・IN合同の国際Among Usコラボでシン・ユヤとナラ・ハラマウンが共演。"
+  detailEn: "Shin Yuya and Nara Haramaung played together in an international NIJISANJI ID/KR/IN Among Us lobby."
+  sourceUrl: https://www.youtube.com/watch?v=I_OEczvi0XQ
+  autoDerived: false
+  addedVia: master

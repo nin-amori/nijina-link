@@ -4513,3 +4513,149 @@
   gameTag: Apex Legends
   isMembersOnly: false
   addedVia: master
+- id: cur-2YzTzdoKBwA
+  youtubeVideoId: 2YzTzdoKBwA
+  title: "【NIJI&D】 M.I.A. #1d2a2e - Departure Before Dawn 【NIJISANJI / にじさんじ】"
+  description: "レザ・アファンルナ主催TRPG企画「NIJI&D M.I.A.」セッション配信（ヒョナ・エラティオラ、アイア・アマレ、アミシア・ミシェラ、デレム・カド出演）"
+  hostLiverId: reza-avanluna
+  participantIds:
+    - reza-avanluna
+    - hyona-elatiora
+    - aia-amare
+    - amicia-michella
+    - derem-kado
+  publishedAt: 2022-10-30T05:48:00.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-vv4w5fpDMaM
+  youtubeVideoId: vv4w5fpDMaM
+  title: "【#WeAreNIJISANJI】NIJISANJI Introduction Relay / にじさんじ自己紹介リレー"
+  description: "旧NIJISANJI ID・KRメンバーによる「#WeAreNIJISANJI」自己紹介リレーのハナ・マキア配信（リュ・ハリ、ヒョナ・エラティオラらがリレー参加）"
+  hostLiverId: hana-macchia
+  participantIds:
+    - hana-macchia
+    - hyona-elatiora
+    - ryu-hari
+  publishedAt: 2022-04-24T13:04:35.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-SY7hYXpNV6I
+  youtubeVideoId: SY7hYXpNV6I
+  title: "【PANICORE】TASUKETEEEEEEEEEE [Collab] ft. Aia, Hex, Reimu & Uki"
+  description: "フィナーナ・竜宮視点のPANICORE 5人コラボ配信（アイア・アマレ、ヘックス・ヘイワイヤー、遠藤霊夢、浮奇・ヴィオレタ出演）"
+  hostLiverId: finana-ryugu
+  participantIds:
+    - finana-ryugu
+    - hex-haywire
+    - aia-amare
+    - reimu-endou
+    - uki-violeta
+  publishedAt: 2024-06-20T01:00:26.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Xhd-Uybv1t4
+  youtubeVideoId: Xhd-Uybv1t4
+  title: "【JP×EN コラボ配信】最強の方々のおかげで叶った生川家コラボ最終回【Hex Haywire/Kotoka Torahime/オリバー・エバンス/白雪 巴/にじさんじ】"
+  description: "生川ママ担当の白雪巴・オリバー・エバンス・虎姫コトカ・ヘックス・ヘイワイヤーによる生川家最終回コラボ配信（白雪巴チャンネル公開）"
+  hostLiverId: tomoe-shirayuki
+  participantIds:
+    - tomoe-shirayuki
+    - oliver-evans
+    - kotoka-torahime
+    - hex-haywire
+  publishedAt: 2024-08-20T14:51:09.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3W78iQsI_OA
+  youtubeVideoId: 3W78iQsI_OA
+  title: "【 APEX 】先輩たちと敵を料理しに行く【酒寄颯馬 / 渚トラウト / 皇れお / にじさんじ】"
+  description: "皇れお・酒寄颯馬・渚トラウトによるApex Legendsフルパコラボ配信（皇れおチャンネル公開）"
+  hostLiverId: reo-sumeragi
+  participantIds:
+    - reo-sumeragi
+    - soma-sakayori
+    - trout-nagisa
+  publishedAt: 2026-04-12T15:57:57.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-PGTqsmueHdk
+  youtubeVideoId: PGTqsmueHdk
+  title: "【 Apex Legends 】熱血フルパ界隈 w / マナ, れお【 伊波ライ / にじさんじ 】"
+  description: "伊波ライ・緋八マナ・皇れおによるApex Legendsフルパコラボ配信（伊波ライチャンネル公開）"
+  hostLiverId: rai-inami
+  participantIds:
+    - rai-inami
+    - mana-hibachi
+    - reo-sumeragi
+  publishedAt: 2026-06-23T16:44:45.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ubwcGOV7Fo0
+  youtubeVideoId: ubwcGOV7Fo0
+  title: "【APEX】伝説のランク w/皇れお 伊波ライ【叢雲カゲツ/にじさんじ】"
+  description: "叢雲カゲツ・伊波ライ・皇れおによるApex Legendsランクコラボ配信（叢雲カゲツチャンネル公開）"
+  hostLiverId: kagetsu-murakumo
+  participantIds:
+    - kagetsu-murakumo
+    - rai-inami
+    - reo-sumeragi
+  publishedAt: 2026-04-23T18:51:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-pBfBGPjKxCg
+  youtubeVideoId: pBfBGPjKxCg
+  title: "【🔴 LIVE 】 Yuya x Chiho x Riksa x Rai 【NIJISANJI KR】【Left 4 Dead 2】"
+  description: "シン・ユヤ（NIJISANJI KR）とリクサ・ディレンドラ、ライ・ガリレイ（NIJISANJI ID）らによるLeft 4 Dead 2コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - riksa-dhirendra
+    - rai-galilei
+  publishedAt: 2020-03-18T15:37:28.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-I_OEczvi0XQ
+  youtubeVideoId: I_OEczvi0XQ
+  title: "【Among us】 International Imposter 【NIJISANJI KR｜Suha】"
+  description: "ミン・スゥーハ視点のNIJISANJI ID×KR×IN国際Among Usコラボ（シン・ユヤ、イ・ロハ、ナラ・ハラマウン、ライ・ガリレイら参加）"
+  hostLiverId: suha-min
+  participantIds:
+    - suha-min
+    - shin-yuya
+    - lee-roha
+    - nara-haramaung
+    - rai-galilei
+  publishedAt: 2020-11-08T16:02:29.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
