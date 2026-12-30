@@ -429,8 +429,9 @@ describe("knowledge graph builder & insights", () => {
     const momoNode = snapshot.nodes.find((n) => n.id === "momo-azuchi");
     const ayaneNode = snapshot.nodes.find((n) => n.id === "ayane-shirasa");
     const takaNode = snapshot.nodes.find((n) => n.id === "taka-radjiman");
+    const raiNode = snapshot.nodes.find((n) => n.id === "rai-galilei");
     expect(nagiNode?.degree).toBeGreaterThanOrEqual(4);
-    expect(hyonaNode?.degree).toBeGreaterThanOrEqual(14);
+    expect(hyonaNode?.degree).toBeGreaterThanOrEqual(16);
     expect(chitoseNode?.degree).toBeGreaterThanOrEqual(16);
     expect(miyakoNode?.degree).toBeGreaterThanOrEqual(30);
     expect(roaNode?.degree).toBeGreaterThanOrEqual(20);
@@ -450,11 +451,11 @@ describe("knowledge graph builder & insights", () => {
     expect(reoNode?.degree).toBeGreaterThanOrEqual(10);
     expect(mystaNode?.degree).toBeGreaterThanOrEqual(14);
     expect(mayuzumiNode?.degree).toBeGreaterThanOrEqual(14);
-    expect(axiaNode?.degree).toBeGreaterThanOrEqual(14);
+    expect(axiaNode?.degree).toBeGreaterThanOrEqual(20);
     expect(natsumeNode?.degree).toBeGreaterThanOrEqual(20);
     expect(hexNode?.degree).toBeGreaterThanOrEqual(14);
     expect(meijiNode?.degree).toBeGreaterThanOrEqual(14);
-    expect(kasumiNode?.degree).toBeGreaterThanOrEqual(13);
+    expect(kasumiNode?.degree).toBeGreaterThanOrEqual(20);
     expect(kyoNode?.degree).toBeGreaterThanOrEqual(25);
     expect(zealNode?.degree).toBeGreaterThanOrEqual(14);
     expect(kaelixNode?.degree).toBeGreaterThanOrEqual(15);
@@ -462,8 +463,9 @@ describe("knowledge graph builder & insights", () => {
     expect(momoNode?.degree).toBeGreaterThanOrEqual(14);
     expect(ayaneNode?.degree).toBeGreaterThanOrEqual(14);
     expect(takaNode?.degree).toBeGreaterThanOrEqual(17);
+    expect(raiNode?.degree).toBeGreaterThanOrEqual(18);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
-    expect(minDegree).toBeGreaterThanOrEqual(13);
+    expect(minDegree).toBeGreaterThanOrEqual(15);
 
     // Every liver has at least 1 stream preserved in snapshot
     const liversWithStreams = new Set<string>();

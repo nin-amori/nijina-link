@@ -4740,3 +4740,289 @@
   sourceUrl: https://www.youtube.com/watch?v=sOjK0sZ1GkA
   autoDerived: false
   addedVia: master
+- id: rel-game-picopark-hyona-pomu
+  fromLiverId: hyona-elatiora
+  toLiverId: pomu-rainpuff
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 国際 PICO PARK コラボ"
+  labelEn: "Game Collab: International PICO PARK"
+  detailJa: "ヒョナ・エラティオラ、ぽむ れいんぱふ、セレン 龍月らが参加した国際PICO PARKコラボで共演。"
+  detailEn: "Hyona Elatiora, Pomu Rainpuff, and Selen Tatsuki teamed up in an international PICO PARK collab."
+  sourceUrl: https://www.youtube.com/watch?v=sOjK0sZ1GkA
+  autoDerived: false
+  addedVia: master
+- id: rel-game-picopark-hyona-selen
+  fromLiverId: hyona-elatiora
+  toLiverId: selen-tatsuki
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 国際 PICO PARK コラボ"
+  labelEn: "Game Collab: International PICO PARK"
+  detailJa: "ヒョナ・エラティオラ、ぽむ れいんぱふ、セレン 龍月らが参加した国際PICO PARKコラボで共演。"
+  detailEn: "Hyona Elatiora, Pomu Rainpuff, and Selen Tatsuki teamed up in an international PICO PARK collab."
+  sourceUrl: https://www.youtube.com/watch?v=sOjK0sZ1GkA
+  autoDerived: false
+  addedVia: master
+- id: rel-game-jinro-kasumi-kanae
+  fromLiverId: kasumi-izumo
+  toLiverId: kanae
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: にじワイテ人狼RPG"
+  labelEn: "Game Collab: NijiWT Werewolf RPG"
+  detailJa: "叶・伏見ガク・出雲霞・葛葉・加賀美ハヤトらが参加したマイクラ人狼RPGコラボ第三夜で共演。"
+  detailEn: "Kasumi Izumo and Kanae joined the Minecraft Werewolf RPG collab with White Tails."
+  sourceUrl: https://www.youtube.com/watch?v=CTdOOwb-nvw
+  autoDerived: false
+  addedVia: master
+- id: rel-game-jinro-kasumi-gaku
+  fromLiverId: kasumi-izumo
+  toLiverId: gaku-fushimi
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: にじワイテ人狼RPG"
+  labelEn: "Game Collab: NijiWT Werewolf RPG"
+  detailJa: "叶・伏見ガク・出雲霞・葛葉・加賀美ハヤトらが参加したマイクラ人狼RPGコラボ第三夜で共演。"
+  detailEn: "Kasumi Izumo and Gaku Fushimi joined the Minecraft Werewolf RPG collab with White Tails."
+  sourceUrl: https://www.youtube.com/watch?v=CTdOOwb-nvw
+  autoDerived: false
+  addedVia: master
+- id: rel-game-jinro-kasumi-kuzuha
+  fromLiverId: kasumi-izumo
+  toLiverId: kuzuha
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: にじワイテ人狼RPG"
+  labelEn: "Game Collab: NijiWT Werewolf RPG"
+  detailJa: "叶・伏見ガク・出雲霞・葛葉・加賀美ハヤトらが参加したマイクラ人狼RPGコラボ第三夜で共演。"
+  detailEn: "Kasumi Izumo and Kuzuha joined the Minecraft Werewolf RPG collab with White Tails."
+  sourceUrl: https://www.youtube.com/watch?v=CTdOOwb-nvw
+  autoDerived: false
+  addedVia: master
+- id: rel-game-jinro-kasumi-hayato
+  fromLiverId: kasumi-izumo
+  toLiverId: hayato-kagami
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: にじワイテ人狼RPG"
+  labelEn: "Game Collab: NijiWT Werewolf RPG"
+  detailJa: "叶・伏見ガク・出雲霞・葛葉・加賀美ハヤトらが参加したマイクラ人狼RPGコラボ第三夜で共演。"
+  detailEn: "Kasumi Izumo and Hayato Kagami joined the Minecraft Werewolf RPG collab with White Tails."
+  sourceUrl: https://www.youtube.com/watch?v=CTdOOwb-nvw
+  autoDerived: false
+  addedVia: master
+- id: rel-tournament-mahjong-kasumi-kenmochi
+  fromLiverId: kasumi-izumo
+  toLiverId: kenmochi-toya
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会同卓: にじさんじ最強雀士決定戦 Eリーグ"
+  labelEn: "Tournament Table: Mahjong Cup Group E"
+  detailJa: "2020年4月開催の『にじさんじ最強雀士決定戦』Eリーグで剣持刀也・イブラヒム・文野環・出雲霞が同卓対局。"
+  detailEn: "Kasumi Izumo and Toya Kenmochi faced off at the same Group E table in the 2020 Mahjong tournament."
+  sourceUrl: https://www.youtube.com/watch?v=ubAC1Cjs1lk
+  autoDerived: false
+  addedVia: master
+- id: rel-tournament-mahjong-kasumi-ibrahim
+  fromLiverId: kasumi-izumo
+  toLiverId: ibrahim
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会同卓: にじさんじ最強雀士決定戦 Eリーグ"
+  labelEn: "Tournament Table: Mahjong Cup Group E"
+  detailJa: "2020年4月開催の『にじさんじ最強雀士決定戦』Eリーグで剣持刀也・イブラヒム・文野環・出雲霞が同卓対局。"
+  detailEn: "Kasumi Izumo and Ibrahim faced off at the same Group E table in the 2020 Mahjong tournament."
+  sourceUrl: https://www.youtube.com/watch?v=ubAC1Cjs1lk
+  autoDerived: false
+  addedVia: master
+- id: rel-tournament-mahjong-kasumi-tamaki
+  fromLiverId: kasumi-izumo
+  toLiverId: tamaki-fumino
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会同卓: にじさんじ最強雀士決定戦 Eリーグ"
+  labelEn: "Tournament Table: Mahjong Cup Group E"
+  detailJa: "2020年4月開催の『にじさんじ最強雀士決定戦』Eリーグで剣持刀也・イブラヒム・文野環・出雲霞が同卓対局。"
+  detailEn: "Kasumi Izumo and Tamaki Fumino faced off at the same Group E table in the 2020 Mahjong tournament."
+  sourceUrl: https://www.youtube.com/watch?v=ubAC1Cjs1lk
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-mogumogumi-kasumi-masaru
+  fromLiverId: kasumi-izumo
+  toLiverId: masaru-suzuki
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コンビ愛称: もぐも組"
+  labelEn: "Duo Nickname: Mogumogumi"
+  detailJa: "出雲霞と鈴木勝の同期コンビ『もぐも組』として『アイスリープウェル』歌ってみたカバーなどを公開。"
+  detailEn: "Kasumi Izumo and Masaru Suzuki teamed up as Mogumogumi for their Ice Sleep Well cover."
+  sourceUrl: https://www.youtube.com/watch?v=zmdHlr3Z9cY
+  autoDerived: false
+  addedVia: master
+- id: rel-game-devour-rai-suha
+  fromLiverId: rai-galilei
+  toLiverId: suha-min
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Devour ホラーコラボ"
+  labelEn: "Game Collab: Devour Horror Stream"
+  detailJa: "ミン・スゥーハ、バン・ハダ、ライ・ガリレイらが参加した『Devour』コラボ配信で共演。"
+  detailEn: "Min Suha, Ban Hada, and Rai Galilei teamed up in a Devour horror collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=kBAniVBD9-U
+  autoDerived: false
+  addedVia: master
+- id: rel-game-devour-rai-hada
+  fromLiverId: rai-galilei
+  toLiverId: ban-hada
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Devour ホラーコラボ"
+  labelEn: "Game Collab: Devour Horror Stream"
+  detailJa: "ミン・スゥーハ、バン・ハダ、ライ・ガリレイらが参加した『Devour』コラボ配信で共演。"
+  detailEn: "Min Suha, Ban Hada, and Rai Galilei teamed up in a Devour horror collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=kBAniVBD9-U
+  autoDerived: false
+  addedVia: master
+- id: rel-game-lol-rai-seffyna
+  fromLiverId: rai-galilei
+  toLiverId: seffyna
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: League of Legends カスタム"
+  labelEn: "Game Collab: League of Legends Custom"
+  detailJa: "セフィナ、ミン・スゥーハ、イ・ロハ、ライ・ガリレイ、ナ セラの5名によるLoLカスタムコラボで共演。"
+  detailEn: "Seffyna, Min Suha, Lee Roha, Rai Galilei, and Na Sera played a League of Legends custom collab together."
+  sourceUrl: https://www.youtube.com/watch?v=h5E7kUZk9QQ
+  autoDerived: false
+  addedVia: master
+- id: rel-game-lol-rai-roha
+  fromLiverId: rai-galilei
+  toLiverId: lee-roha
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: League of Legends カスタム"
+  labelEn: "Game Collab: League of Legends Custom"
+  detailJa: "セフィナ、ミン・スゥーハ、イ・ロハ、ライ・ガリレイ、ナ セラの5名によるLoLカスタムコラボで共演。"
+  detailEn: "Seffyna, Min Suha, Lee Roha, Rai Galilei, and Na Sera played a League of Legends custom collab together."
+  sourceUrl: https://www.youtube.com/watch?v=h5E7kUZk9QQ
+  autoDerived: false
+  addedVia: master
+- id: rel-game-lol-rai-nasera
+  fromLiverId: rai-galilei
+  toLiverId: na-sera
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: League of Legends カスタム"
+  labelEn: "Game Collab: League of Legends Custom"
+  detailJa: "セフィナ、ミン・スゥーハ、イ・ロハ、ライ・ガリレイ、ナ セラの5名によるLoLカスタムコラボで共演。"
+  detailEn: "Seffyna, Min Suha, Lee Roha, Rai Galilei, and Na Sera played a League of Legends custom collab together."
+  sourceUrl: https://www.youtube.com/watch?v=h5E7kUZk9QQ
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-kansyoku-axia-haru
+  fromLiverId: axia-krone
+  toLiverId: haru-kaida
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コラボ愛称: 寒色組"
+  labelEn: "Unit Nickname: Kansyokugumi"
+  detailJa: "甲斐田晴・黛灰・アクシア・クローネの『寒色組』でApex Legendsコラボ配信を実施。"
+  detailEn: "Axia Krone, Haru Kaida, and Kai Mayuzumi teamed up as Kansyokugumi for an Apex Legends collab."
+  sourceUrl: https://www.youtube.com/watch?v=ou9R8ahZ3kY
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-kansyoku-axia-mayuzumi
+  fromLiverId: axia-krone
+  toLiverId: mayuzumi-kai
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コラボ愛称: 寒色組"
+  labelEn: "Unit Nickname: Kansyokugumi"
+  detailJa: "甲斐田晴・黛灰・アクシア・クローネの『寒色組』でApex Legendsコラボ配信を実施。"
+  detailEn: "Axia Krone, Haru Kaida, and Kai Mayuzumi teamed up as Kansyokugumi for an Apex Legends collab."
+  sourceUrl: https://www.youtube.com/watch?v=ou9R8ahZ3kY
+  autoDerived: false
+  addedVia: master
+- id: rel-show-nijinoon-axia-lize
+  fromLiverId: axia-krone
+  toLiverId: lize-helesta
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: にじヌ→ン"
+  labelEn: "Show Co-star: Nijinoon"
+  detailJa: "にじさんじ公式昼番組『にじヌ→ン』8/16(月)号でMCのリゼ・ヘルエスタと月曜レギュラーのアクシア・クローネが共演。"
+  detailEn: "Axia Krone co-starred with Monday host Lize Helesta on NIJISANJI official daytime show Nijinoon."
+  sourceUrl: https://www.youtube.com/watch?v=hTq9dLvMorw
+  autoDerived: false
+  addedVia: master
+- id: rel-show-nijinoon-axia-kenmochi
+  fromLiverId: axia-krone
+  toLiverId: kenmochi-toya
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: にじヌ→ン"
+  labelEn: "Show Co-star: Nijinoon"
+  detailJa: "にじさんじ公式昼番組『にじヌ→ン』8/16(月)号で月曜レギュラーの剣持刀也とアクシア・クローネが共演。"
+  detailEn: "Axia Krone and Toya Kenmochi co-starred as Monday regulars on NIJISANJI official show Nijinoon."
+  sourceUrl: https://www.youtube.com/watch?v=hTq9dLvMorw
+  autoDerived: false
+  addedVia: master
+- id: rel-show-nijinoon-axia-amamiya
+  fromLiverId: axia-krone
+  toLiverId: kokoro-amamiya
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: にじヌ→ン"
+  labelEn: "Show Co-star: Nijinoon"
+  detailJa: "にじさんじ公式昼番組『にじヌ→ン』8/16(月)号で月曜レギュラーの天宮こころとアクシア・クローネが共演。"
+  detailEn: "Axia Krone and Kokoro Amamiya co-starred as Monday regulars on NIJISANJI official show Nijinoon."
+  sourceUrl: https://www.youtube.com/watch?v=hTq9dLvMorw
+  autoDerived: false
+  addedVia: master
+- id: rel-show-nijiqui-axia-rikiichi
+  fromLiverId: axia-krone
+  toLiverId: rikiichi-joe
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: にじクイ 8月号"
+  labelEn: "Show Co-star: NijiQuiz Aug"
+  detailJa: "にじさんじ公式クイズ番組『にじクイ』8月号（#10）にアクシア・クローネがゲスト参戦しジョー・力一らと対決。"
+  detailEn: "Axia Krone guested on NIJISANJI official quiz show NijiQuiz alongside Joe Rikiichi."
+  sourceUrl: https://www.youtube.com/watch?v=Am3FrTdDsGA
+  autoDerived: false
+  addedVia: master
+- id: rel-show-nijiqui-axia-sukoya
+  fromLiverId: axia-krone
+  toLiverId: kana-sukoya
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: にじクイ 8月号"
+  labelEn: "Show Co-star: NijiQuiz Aug"
+  detailJa: "にじさんじ公式クイズ番組『にじクイ』8月号（#10）にアクシア・クローネがゲスト参戦し健屋花那らと対決。"
+  detailEn: "Axia Krone guested on NIJISANJI official quiz show NijiQuiz alongside Kana Sukoya."
+  sourceUrl: https://www.youtube.com/watch?v=Am3FrTdDsGA
+  autoDerived: false
+  addedVia: master

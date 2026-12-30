@@ -1046,6 +1046,18 @@
   - 新着配信・歌枠/Shorts に対する `inferGameTag` / コラボ抽出精度の継続点検
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 103（2026-12-30）— 日次自律ループ: 疎結合帯（`degree = 13〜14`）4名の実在コラボ・公式アーカイブ・関係性修飾拡充（最小次数 `13 → 15`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,511` 件・公開配信 `6,162` 件 / `10,100` エッジ / 越境 `2,042` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `gameTag` `2,430 / 6,162` 件・`50` インサイト・メン限混入 `0` 件）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,603` URL）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（Loop B `52724970091`・`52715502862`・`52707068646`・`52698602427`）Green（`52698302644` 失敗は直後の `ce1965a` で修正済み）。一方、グラフ全体の最小次数 `13〜14` 帯の疎結合ノード `4` 名（`kasumi-izumo` `13`, `rai-galilei` `14`, `axia-krone` `14`, `hyona-elatiora` `14`）に、YouTube 公式チャンネルおよび共演者チャンネルに公開されている実在コラボ配信・公式番組・歌ってみたカバーが未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページ（HTTP 200・`playabilityStatus: OK`・非メン限）および oEmbed（HTTP 200・公式チャンネル一致）を実測検証した公開コラボ配信・公式番組・音楽カバー **11 本** を `data/streams/curated-streams.yaml` へ追加し、既存 `cur-sOjK0sZ1GkA`（国際 PICO PARK コラボ）の概要欄記載メンバー `pomu-rainpuff`・`selen-tatsuki` を補完（`kasumi-izumo`: `CTdOOwb-nvw`, `ubAC1Cjs1lk`, `zmdHlr3Z9cY` / `rai-galilei`: `kBAniVBD9-U`, `h5E7kUZk9QQ`, `gXFB2f5kjN4`, `YXnwD5YY4yg` / `axia-krone`: `ou9R8ahZ3kY`, `hTq9dLvMorw`, `Am3FrTdDsGA` / `hyona-elatiora`: `vb2VDgl-k9E` ＆ `cur-sOjK0sZ1GkA` 補完）
+  - `data/relations/qualifiers.yaml` に上記実共演（にじワイテ人狼RPG・にじさんじ最強雀士決定戦 Eリーグ・もぐも組・Devour・LoL カスタム・寒色組・にじヌ→ン・にじクイ 8月号・国際 PICO PARK）の `sourceUrl` 付き関係性修飾 **22 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`hyona-elatiora: 14→16`, `axia-krone: 14→20`〔実値 `22`〕, `kasumi-izumo: 13→20`〔実値 `23`〕, `rai-galilei: >=18`〔実値 `19`〕、グラフ全体最小次数 **`13 → 15`**）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 151/151 PASS**）、`pnpm run build` PASS（ローカル `6,162 → 6,173` 配信 / `10,124 → 10,161` エッジ / 越境 `2,045 → 2,059` / `49` インサイト / `sitemap.xml` `16,675` URL / メン限混入 `0` 件 / Worker SSR `1,514.81 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6162 -> 6173`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 15` 帯: `mysta-rias`, `hex-haywire`, `lulu-suzuhara`, `ayane-shirasa`, `utako-suzuka`, `momo-azuchi`, `shin-yuya`, `meiji-warabeda`, `melissa-kinrenka`, `zea-cornelia`）の実在コラボ・公式アーカイブ拡充
+  - 新着配信（`rss-kbX1j7yWIqY`「ソフィろこ」等）に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

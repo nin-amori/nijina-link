@@ -2508,13 +2508,15 @@
 - id: cur-sOjK0sZ1GkA
   youtubeVideoId: sOjK0sZ1GkA
   title: "【PICO PARK】NIJISANJI International PICO PARK Collab!!【NIJISANJI ID | Hyona Elatiora】"
-  description: "ヒョナ・エラティオラ、タカ・ラジマン、オリバー・エバンス、オ・ジユらが参加したにじさんじ国際PICO PARKコラボ配信（ヒョナ・エラティオラチャンネル公開）"
+  description: "ヒョナ・エラティオラ、タカ・ラジマン、オリバー・エバンス、オ・ジユ、ぽむ れいんぱふ、セレン 龍月らが参加したにじさんじ国際PICO PARKコラボ配信（ヒョナ・エラティオラチャンネル公開）"
   hostLiverId: hyona-elatiora
   participantIds:
     - hyona-elatiora
     - taka-radjiman
     - oliver-evans
     - oh-jiyu
+    - pomu-rainpuff
+    - selen-tatsuki
   publishedAt: 2021-08-27T15:48:22.000Z
   status: archive
   streamType: collab
@@ -2563,5 +2565,190 @@
   streamType: collab
   mediaFormat: stream
   gameTag: We Were Here
+  isMembersOnly: false
+  addedVia: master
+- id: cur-vb2VDgl-k9E
+  youtubeVideoId: vb2VDgl-k9E
+  title: "【COVER】11 Januari - Gigi【Hyona Elatiora | NIJISANJI ID】"
+  description: "ヒョナ・エラティオラによる『11 Januari』公式カバー動画（ヒョナ・エラティオラチャンネル公開）"
+  hostLiverId: hyona-elatiora
+  participantIds:
+    - hyona-elatiora
+  publishedAt: 2022-01-11T08:00:14.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-CTdOOwb-nvw
+  youtubeVideoId: CTdOOwb-nvw
+  title: "人狼RPG×マイクラ | にじさんじのみんなとWhite Tails【ワイテルズ】のみなさんと！【にじさんじ/叶】"
+  description: "叶・伏見ガク・出雲霞・葛葉・雪城眞尋・夜見れな・加賀美ハヤト・神田笑一が参加したにじワイテ人狼RPGコラボ配信（叶チャンネル公開）"
+  hostLiverId: kanae
+  participantIds:
+    - kanae
+    - gaku-fushimi
+    - kasumi-izumo
+    - kuzuha
+    - mahiro-yukishiro
+    - rena-yorumi
+    - hayato-kagami
+    - shoichi-kanda
+  publishedAt: 2020-04-09T15:56:07.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ubAC1Cjs1lk
+  youtubeVideoId: ubAC1Cjs1lk
+  title: "【＃にじさんじ最強雀士決定戦】麻雀大会Eリーグ【ロンはロリコンの略】"
+  description: "にじさんじ最強雀士決定戦Eリーグ（剣持刀也・出雲霞・イブラヒム・文野環）本戦配信（剣持刀也チャンネル公開）"
+  hostLiverId: kenmochi-toya
+  participantIds:
+    - kenmochi-toya
+    - kasumi-izumo
+    - ibrahim
+    - tamaki-fumino
+  publishedAt: 2020-04-12T09:18:02.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-zmdHlr3Z9cY
+  youtubeVideoId: zmdHlr3Z9cY
+  title: "『アイスリープウェル』歌ってみた【もぐも組】"
+  description: "もぐも組（出雲霞・鈴木勝）による『アイスリープウェル』コラボ歌ってみた動画（出雲霞チャンネル公開）"
+  hostLiverId: kasumi-izumo
+  participantIds:
+    - kasumi-izumo
+    - masaru-suzuki
+  publishedAt: 2019-08-31T15:30:09.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-kBAniVBD9-U
+  youtubeVideoId: kBAniVBD9-U
+  title: "👻【Devour】 Scream Party with Hada Miyu Rai 【Horror Game】"
+  description: "ミン・スゥーハ、バン・ハダ、ライ・ガリレイらが参加した『Devour』コラボ配信（ミン・スゥーハチャンネル公開）"
+  hostLiverId: suha-min
+  participantIds:
+    - suha-min
+    - ban-hada
+    - rai-galilei
+  publishedAt: 2021-10-09T15:13:12.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-h5E7kUZk9QQ
+  youtubeVideoId: h5E7kUZk9QQ
+  title: "【League of Legends】 やっぱ枠立てたろるゲリラ【にじさんじ | セフィナ】"
+  description: "セフィナ、ミン・スゥーハ、イ・ロハ、ライ・ガリレイ、ナ セラによるLeague of Legendsカスタムコラボ配信（セフィナチャンネル公開）"
+  hostLiverId: seffyna
+  participantIds:
+    - seffyna
+    - suha-min
+    - lee-roha
+    - rai-galilei
+    - na-sera
+  publishedAt: 2024-01-19T16:52:12.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: League of Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-gXFB2f5kjN4
+  youtubeVideoId: gXFB2f5kjN4
+  title: "【 League of Legends 】Collaboration stream: LEAGUE TOGETHER WOHOOOO【NIJISANJI】"
+  description: "ライ・ガリレイ、セフィナ、ミン・スゥーハ、イ・ロハ、ナ セラによるLeague of Legendsカスタムコラボ配信（ライ・ガリレイチャンネル公開）"
+  hostLiverId: rai-galilei
+  participantIds:
+    - rai-galilei
+    - seffyna
+    - suha-min
+    - lee-roha
+    - na-sera
+  publishedAt: 2024-01-19T17:31:32.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: League of Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-YXnwD5YY4yg
+  youtubeVideoId: YXnwD5YY4yg
+  title: "【Propnight】 Being hunted by these people 【NIJISANJI ID】"
+  description: "レザ・アヴァンルナ、アミシア・ミシェラ、ナ セラ、ライ・ガリレイ、セフィナによる『Propnight』コラボ配信（レザ・アヴァンルナチャンネル公開）"
+  hostLiverId: reza-avanluna
+  participantIds:
+    - reza-avanluna
+    - amicia-michella
+    - na-sera
+    - rai-galilei
+    - seffyna
+  publishedAt: 2022-03-26T14:55:17.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ou9R8ahZ3kY
+  youtubeVideoId: ou9R8ahZ3kY
+  title: "【 APEX 】寒色組、あつめてみました【黛灰/アクシア・クローネ/甲斐田晴/にじさんじ】"
+  description: "寒色組（甲斐田晴・黛灰・アクシア・クローネ）によるApex Legendsコラボ配信（甲斐田晴チャンネル公開）"
+  hostLiverId: haru-kaida
+  participantIds:
+    - haru-kaida
+    - mayuzumi-kai
+    - axia-krone
+  publishedAt: 2022-03-15T16:05:00.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hTq9dLvMorw
+  youtubeVideoId: hTq9dLvMorw
+  title: "【8/16(月)号】夏休み特別企画『にじヌ→ン』【＃にじヌーン】"
+  description: "にじさんじ公式昼番組『にじヌ→ン』8/16(月)号（リゼ・ヘルエスタ、剣持刀也、天宮こころ、アクシア・クローネ、笹木咲、椎名唯華出演）"
+  hostLiverId: lize-helesta
+  participantIds:
+    - lize-helesta
+    - kenmochi-toya
+    - kokoro-amamiya
+    - axia-krone
+    - saku-sasaki
+    - yuika-shiina
+  publishedAt: 2021-08-16T04:08:17.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Am3FrTdDsGA
+  youtubeVideoId: Am3FrTdDsGA
+  title: "【#にじクイ 8月号】新人参戦！ゲームに関するクイズで勝負！【#10】"
+  description: "にじさんじ公式クイズ番組『にじクイ』8月号（ジョー・力一、黛灰、健屋花那、不破湊、アクシア・クローネ、レイン・パターソン出演）"
+  hostLiverId: rikiichi-joe
+  participantIds:
+    - rikiichi-joe
+    - mayuzumi-kai
+    - kana-sukoya
+    - minato-fuwa
+    - axia-krone
+    - lain-paterson
+  publishedAt: 2021-08-07T11:27:11.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
   isMembersOnly: false
   addedVia: master
