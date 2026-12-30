@@ -5026,3 +5026,341 @@
   sourceUrl: https://www.youtube.com/watch?v=Am3FrTdDsGA
   autoDerived: false
   addedVia: master
+- id: rel-show-totsu-utako-tomoe
+  fromLiverId: utako-suzuka
+  toLiverId: tomoe-shirayuki
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "記念凸待ち共演: 鈴鹿詩子20万人"
+  labelEn: "Call-in Guest: Utako 200k"
+  detailJa: "鈴鹿詩子20万人記念の初凸待ち配信に白雪巴が出演。"
+  detailEn: "Tomoe Shirayuki called into Utako Suzuka's 200k celebration stream."
+  sourceUrl: https://www.youtube.com/watch?v=8AgA5ypfPPU
+  autoDerived: false
+  addedVia: master
+- id: rel-show-totsu-utako-rena
+  fromLiverId: utako-suzuka
+  toLiverId: rena-yorumi
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "記念凸待ち共演: 鈴鹿詩子20万人"
+  labelEn: "Call-in Guest: Utako 200k"
+  detailJa: "鈴鹿詩子20万人記念の初凸待ち配信に夜見れなが出演。"
+  detailEn: "Rena Yorumi called into Utako Suzuka's 200k celebration stream."
+  sourceUrl: https://www.youtube.com/watch?v=8AgA5ypfPPU
+  autoDerived: false
+  addedVia: master
+- id: rel-show-totsu-utako-mito
+  fromLiverId: utako-suzuka
+  toLiverId: mito-tsukino
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "記念凸待ち共演: 鈴鹿詩子20万人"
+  labelEn: "Call-in Guest: Utako 200k"
+  detailJa: "鈴鹿詩子20万人記念の初凸待ち配信に月ノ美兎が出演。"
+  detailEn: "Mito Tsukino called into Utako Suzuka's 200k celebration stream."
+  sourceUrl: https://www.youtube.com/watch?v=8AgA5ypfPPU
+  autoDerived: false
+  addedVia: master
+- id: rel-game-mahjong-melissa-riri
+  fromLiverId: melissa-kinrenka
+  toLiverId: yuhi-riri
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 雀魂コラボ"
+  labelEn: "Game Collab: Mahjong Soul"
+  detailJa: "夕陽リリ、メリッサ・キンレンカ、山神カルタ、雪城眞尋の4名で雀魂コラボ配信を実施。"
+  detailEn: "Melissa Kinrenka played a Mahjong Soul collab with Riri Yuhi, Karuta Yamagami, and Mahiro Yukishiro."
+  sourceUrl: https://www.youtube.com/watch?v=QECw31cPjX8
+  autoDerived: false
+  addedVia: master
+- id: rel-game-mahjong-melissa-karuta
+  fromLiverId: melissa-kinrenka
+  toLiverId: karuta-yamagami
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 雀魂コラボ"
+  labelEn: "Game Collab: Mahjong Soul"
+  detailJa: "夕陽リリ、メリッサ・キンレンカ、山神カルタ、雪城眞尋の4名で雀魂コラボ配信を実施。"
+  detailEn: "Melissa Kinrenka played a Mahjong Soul collab with Karuta Yamagami, Riri Yuhi, and Mahiro Yukishiro."
+  sourceUrl: https://www.youtube.com/watch?v=QECw31cPjX8
+  autoDerived: false
+  addedVia: master
+- id: rel-game-mahjong-melissa-mahiro
+  fromLiverId: melissa-kinrenka
+  toLiverId: mahiro-yukishiro
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 雀魂コラボ"
+  labelEn: "Game Collab: Mahjong Soul"
+  detailJa: "夕陽リリ、メリッサ・キンレンカ、山神カルタ、雪城眞尋の4名で雀魂コラボ配信を実施。"
+  detailEn: "Melissa Kinrenka played a Mahjong Soul collab with Mahiro Yukishiro, Riri Yuhi, and Karuta Yamagami."
+  sourceUrl: https://www.youtube.com/watch?v=QECw31cPjX8
+  autoDerived: false
+  addedVia: master
+- id: rel-music-kaminomanimani-meiji-saku
+  fromLiverId: meiji-warabeda
+  toLiverId: saku-sasaki
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "3Dライブ歌唱: 神のまにまに"
+  labelEn: "3D Live Cover: Kami no Manimani"
+  detailJa: "NJU歌謡祭2021で本間ひまわり、童田明治、笹木咲、アルス・アルマルらが『神のまにまに』を披露。"
+  detailEn: "Meiji Warabeda and Saku Sasaki performed Kami no Manimani together at NJU Kayousai 2021."
+  sourceUrl: https://www.youtube.com/watch?v=IIhsHNQ0qQc
+  autoDerived: false
+  addedVia: master
+- id: rel-music-kaminomanimani-meiji-ars
+  fromLiverId: meiji-warabeda
+  toLiverId: ars-almal
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "3Dライブ歌唱: 神のまにまに"
+  labelEn: "3D Live Cover: Kami no Manimani"
+  detailJa: "NJU歌謡祭2021で本間ひまわり、童田明治、笹木咲、アルス・アルマルらが『神のまにまに』を披露。"
+  detailEn: "Meiji Warabeda and Ars Almal performed Kami no Manimani together at NJU Kayousai 2021."
+  sourceUrl: https://www.youtube.com/watch?v=IIhsHNQ0qQc
+  autoDerived: false
+  addedVia: master
+- id: rel-music-krcmf-yuya-jiyu
+  fromLiverId: shin-yuya
+  toLiverId: oh-jiyu
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽会共演: NIJISANJI KR クリスマス音楽会"
+  labelEn: "Concert Co-star: NIJISANJI KR Christmas"
+  detailJa: "イ・ロハ主催のNIJISANJI KRクリスマス音楽会でシン・ユヤとオ・ジユが共演。"
+  detailEn: "Shin Yuya and Oh Jiyu performed together in the NIJISANJI KR Christmas Concert."
+  sourceUrl: https://www.youtube.com/watch?v=GvQvxC19j4s
+  autoDerived: false
+  addedVia: master
+- id: rel-music-krcmf-yuya-nari
+  fromLiverId: shin-yuya
+  toLiverId: yang-nari
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽会共演: NIJISANJI KR クリスマス音楽会"
+  labelEn: "Concert Co-star: NIJISANJI KR Christmas"
+  detailJa: "イ・ロハ主催のNIJISANJI KRクリスマス音楽会でシン・ユヤとヤン・ナリが共演。"
+  detailEn: "Shin Yuya and Yang Nari performed together in the NIJISANJI KR Christmas Concert."
+  sourceUrl: https://www.youtube.com/watch?v=GvQvxC19j4s
+  autoDerived: false
+  addedVia: master
+- id: rel-music-krcmf-yuya-hari
+  fromLiverId: shin-yuya
+  toLiverId: ryu-hari
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽会共演: NIJISANJI KR クリスマス音楽会"
+  labelEn: "Concert Co-star: NIJISANJI KR Christmas"
+  detailJa: "イ・ロハ主催のNIJISANJI KRクリスマス音楽会でシン・ユヤとリュ・ハリが共演。"
+  detailEn: "Shin Yuya and Ryu Hari performed together in the NIJISANJI KR Christmas Concert."
+  sourceUrl: https://www.youtube.com/watch?v=GvQvxC19j4s
+  autoDerived: false
+  addedVia: master
+- id: rel-game-gtav-mysta-alban
+  fromLiverId: mysta-rias
+  toLiverId: alban-knox
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: GTA Online / SPY PARTY"
+  labelEn: "Game Collab: GTA Online & SPY PARTY"
+  detailJa: "ミスタ・リアスとアルバーン・ノックスがGTA OnlineやSPY PARTYコラボで共演。"
+  detailEn: "Mysta Rias and Alban Knox teamed up for GTA Online and SPY PARTY collabs."
+  sourceUrl: https://www.youtube.com/watch?v=p4MkZV2lhIM
+  autoDerived: false
+  addedVia: master
+- id: rel-game-gtav-mysta-sonny
+  fromLiverId: mysta-rias
+  toLiverId: sonny-brisko
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: GTA Online コラボ"
+  labelEn: "Game Collab: GTA Online"
+  detailJa: "ミスタ・リアス、ルカ・カネシロ、アルバーン・ノックス、サニー・ブリスコーの4名でGTA Onlineコラボを実施。"
+  detailEn: "Mysta Rias played GTA Online with Sonny Brisko, Luca Kaneshiro, and Alban Knox."
+  sourceUrl: https://www.youtube.com/watch?v=p4MkZV2lhIM
+  autoDerived: false
+  addedVia: master
+- id: rel-game-spyparty-hex-alban
+  fromLiverId: hex-haywire
+  toLiverId: alban-knox
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: SPY PARTY"
+  labelEn: "Game Collab: SPY PARTY"
+  detailJa: "ヘックス ヘイワイヤーとアルバーン・ノックスによるSPY PARTYタイマンコラボ。"
+  detailEn: "Hex Haywire and Alban Knox played SPY PARTY together."
+  sourceUrl: https://www.youtube.com/watch?v=B58lm6bFAqk
+  autoDerived: false
+  addedVia: master
+- id: rel-game-plateup-hex-millie
+  fromLiverId: hex-haywire
+  toLiverId: millie-parfait
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: PlateUp! コラボ"
+  labelEn: "Game Collab: PlateUp!"
+  detailJa: "ミリー・パフェ、マリア マリオネット、ヘックス ヘイワイヤーの3名でPlateUp!コラボ配信を実施。"
+  detailEn: "Hex Haywire played PlateUp! with Millie Parfait and Maria Marionette."
+  sourceUrl: https://www.youtube.com/watch?v=6b1RooNqonw
+  autoDerived: false
+  addedVia: master
+- id: rel-game-plateup-hex-maria
+  fromLiverId: hex-haywire
+  toLiverId: maria-marionette
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: PlateUp! コラボ"
+  labelEn: "Game Collab: PlateUp!"
+  detailJa: "ミリー・パフェ、マリア マリオネット、ヘックス ヘイワイヤーの3名でPlateUp!コラボ配信を実施。"
+  detailEn: "Hex Haywire played PlateUp! with Maria Marionette and Millie Parfait."
+  sourceUrl: https://www.youtube.com/watch?v=6b1RooNqonw
+  autoDerived: false
+  addedVia: master
+- id: rel-show-lockonfleek-lulu-sophia
+  fromLiverId: lulu-suzuhara
+  toLiverId: sophia-valentine
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: LOCK ON FLEEK"
+  labelEn: "Show Co-star: LOCK ON FLEEK"
+  detailJa: "にじさんじ公式番組『LOCK ON FLEEK』のにじさんじクイズ回で鈴原るるとソフィア・ヴァレンタインが共演。"
+  detailEn: "Lulu Suzuhara and Sophia Valentine co-starred on NIJISANJI official show LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=Ud2-UZYj6eU
+  autoDerived: false
+  addedVia: master
+- id: rel-show-lockonfleek-lulu-lain
+  fromLiverId: lulu-suzuhara
+  toLiverId: lain-paterson
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: LOCK ON FLEEK"
+  labelEn: "Show Co-star: LOCK ON FLEEK"
+  detailJa: "にじさんじ公式番組『LOCK ON FLEEK』でMCのレイン・パターソンとゲストの鈴原るるが共演。"
+  detailEn: "Lulu Suzuhara guested alongside host Lain Paterson on LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=Ud2-UZYj6eU
+  autoDerived: false
+  addedVia: master
+- id: rel-show-lockonfleek-lulu-ars
+  fromLiverId: lulu-suzuhara
+  toLiverId: ars-almal
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: LOCK ON FLEEK"
+  labelEn: "Show Co-star: LOCK ON FLEEK"
+  detailJa: "にじさんじ公式番組『LOCK ON FLEEK』で代打MCのアルス・アルマルとゲストの鈴原るるが共演。"
+  detailEn: "Lulu Suzuhara co-starred with guest MC Ars Almal on LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=Ud2-UZYj6eU
+  autoDerived: false
+  addedVia: master
+- id: rel-tournament-marika-ayane-akina
+  fromLiverId: ayane-shirasa
+  toLiverId: akina-saegusa
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: マリカにじさんじ杯 勝利のギャルピース"
+  labelEn: "Tournament Team: Mario Kart Team 11"
+  detailJa: "マリカにじさんじ杯団体戦 Team11『勝利のギャルピース』で白砂あやねと三枝明那が同チームで出場。"
+  detailEn: "Ayane Shirasa and Akina Saegusa raced together on Team 11 in the Mario Kart NIJISANJI Cup."
+  sourceUrl: https://www.youtube.com/watch?v=kAybcUotQUA
+  autoDerived: false
+  addedVia: master
+- id: rel-tournament-marika-ayane-lain
+  fromLiverId: ayane-shirasa
+  toLiverId: lain-paterson
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: マリカにじさんじ杯 勝利のギャルピース"
+  labelEn: "Tournament Team: Mario Kart Team 11"
+  detailJa: "マリカにじさんじ杯団体戦 Team11『勝利のギャルピース』で白砂あやねとレイン・パターソンが同チームで出場。"
+  detailEn: "Ayane Shirasa and Lain Paterson raced together on Team 11 in the Mario Kart NIJISANJI Cup."
+  sourceUrl: https://www.youtube.com/watch?v=kAybcUotQUA
+  autoDerived: false
+  addedVia: master
+- id: rel-tournament-marika-ayane-berry
+  fromLiverId: ayane-shirasa
+  toLiverId: berry-saotome
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: マリカにじさんじ杯 勝利のギャルピース"
+  labelEn: "Tournament Team: Mario Kart Team 11"
+  detailJa: "マリカにじさんじ杯団体戦 Team11『勝利のギャルピース』で白砂あやねと早乙女ベリーが同チームで出場。"
+  detailEn: "Ayane Shirasa and Berry Saotome raced together on Team 11 in the Mario Kart NIJISANJI Cup."
+  sourceUrl: https://www.youtube.com/watch?v=kAybcUotQUA
+  autoDerived: false
+  addedVia: master
+- id: rel-tournament-marika-ayane-trout
+  fromLiverId: ayane-shirasa
+  toLiverId: trout-nagisa
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: マリカにじさんじ杯 勝利のギャルピース"
+  labelEn: "Tournament Team: Mario Kart Team 11"
+  detailJa: "マリカにじさんじ杯団体戦 Team11『勝利のギャルピース』で白砂あやねと渚トラウトが同チームで出場。"
+  detailEn: "Ayane Shirasa and Trout Nagisa raced together on Team 11 in the Mario Kart NIJISANJI Cup."
+  sourceUrl: https://www.youtube.com/watch?v=kAybcUotQUA
+  autoDerived: false
+  addedVia: master
+- id: rel-game-apex-momo-kuzuha
+  fromLiverId: momo-azuchi
+  toLiverId: kuzuha
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Apex Legends カスタム"
+  labelEn: "Game Collab: Apex Legends Custom"
+  detailJa: "葛葉、安土桃、海妹四葉の3名でApex Legendsカスタムコラボ配信を実施。"
+  detailEn: "Momo Azuchi teamed up with Kuzuha and Yotsuha Umise for an Apex Legends custom collab."
+  sourceUrl: https://www.youtube.com/watch?v=_kqB5jH4H1o
+  autoDerived: false
+  addedVia: master
+- id: rel-game-apex-momo-yotsuha
+  fromLiverId: momo-azuchi
+  toLiverId: yotsuha-umise
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Apex Legends カスタム"
+  labelEn: "Game Collab: Apex Legends Custom"
+  detailJa: "葛葉、安土桃、海妹四葉の3名でApex Legendsカスタムコラボ配信を実施。"
+  detailEn: "Momo Azuchi teamed up with Yotsuha Umise and Kuzuha for an Apex Legends custom collab."
+  sourceUrl: https://www.youtube.com/watch?v=_kqB5jH4H1o
+  autoDerived: false
+  addedVia: master
+- id: rel-music-wonderneverland-zea-ryushen
+  fromLiverId: zea-cornelia
+  toLiverId: ryushen
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽企画: にじさんじ国際歌リレー Wonder NeverLand"
+  labelEn: "Music Relay: NIJISANJI Wonder NeverLand"
+  detailJa: "緑仙・セフィナ主催の48名参加『Wonder NeverLand』にじさんじ国際歌リレー企画にゼア・コルネリアが参加。"
+  detailEn: "ZEA Cornelia participated in Ryushen and Seffyna's 48-member international Wonder NeverLand cover relay."
+  sourceUrl: https://www.youtube.com/watch?v=2MwF6ou6TT8
+  autoDerived: false
+  addedVia: master

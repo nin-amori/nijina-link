@@ -1058,6 +1058,18 @@
   - 新着配信（`rss-kbX1j7yWIqY`「ソフィろこ」等）に対する `inferGameTag` / コラボ抽出精度の継続点検
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 104（2026-12-30）— 日次自律ループ: 疎結合帯（`degree = 15`）全10名の実在コラボ・公式アーカイブ・関係性修飾拡充（最小次数 `15 → 16`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,537` 件・公開配信 `6,173` 件 / `10,136` エッジ / 越境 `2,056` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `gameTag` `2,443 / 6,173` 件・`50` インサイト・メン限混入 `0` 件）・`/feed.xml`（`200`, `40` エントリ）・`/sitemap.xml`（`200`, `16,650` URL）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新5 run（Loop B `5273533...` 含む）すべて Green。一方、グラフ全体の最小次数 `15` 帯の疎結合ノード `10` 名（`mysta-rias`, `hex-haywire`, `lulu-suzuhara`, `ayane-shirasa`, `utako-suzuka`, `momo-azuchi`, `shin-yuya`, `meiji-warabeda`, `melissa-kinrenka`, `zea-cornelia`）に、YouTube 公式チャンネル公開済みの実在コラボ・記念凸待ち・公式番組・国際歌リレーが未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページ（HTTP 200・`playabilityStatus: OK`・非メン限）および oEmbed（HTTP 200・公式チャンネル一致）を実測検証した公開コラボ配信・記念凸待ち・3Dライブ・国際歌リレー **18 本** を `data/streams/curated-streams.yaml` へ追加（`utako-suzuka`: `8AgA5ypfPPU`, `GEwveUXzwsk` / `melissa-kinrenka`: `QECw31cPjX8` / `zea-cornelia`: `AMGEfoFiA9Q`, `GBRMkB2dLkU`, `2MwF6ou6TT8` / `meiji-warabeda`: `IIhsHNQ0qQc`, `dIEF9CtpATI` / `shin-yuya`: `GvQvxC19j4s`, `FQ2eP87QlVc` / `mysta-rias`: `p4MkZV2lhIM`, `czZf5B2lNCo` / `hex-haywire`: `B58lm6bFAqk`, `6b1RooNqonw` / `lulu-suzuhara`: `Ud2-UZYj6eU` / `ayane-shirasa`: `kAybcUotQUA` / `momo-azuchi`: `_kqB5jH4H1o`, `b8EVONZ_Qkc`）
+  - `data/relations/qualifiers.yaml` に上記実共演・雀魂コラボ・3Dライブ・NIJISANJI KRクリスマス音楽会・LOCK ON FLEEK・マリカにじさんじ杯 Team11・Wonder NeverLand 等の `sourceUrl` 付き関係性修飾 **26 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`mysta-rias: 14→17`, `hex-haywire: 14→18`, `lulu-suzuhara: >=18`, `ayane-shirasa: 14→19`, `utako-suzuka: >=28`〔実値 `30`, `ownStreams: 0→2`〕, `momo-azuchi: 14→17`, `shin-yuya: 15→18`, `meiji-warabeda: 14→17`, `melissa-kinrenka: 14→18`, `zea-cornelia: >=45`〔実値 `51`〕、グラフ全体最小次数 **`15 → 16`**）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 151/151 PASS**）、`pnpm run build` PASS（ローカル `6,173 → 6,191` 配信 / `10,136 → 10,709` エッジ / 越境 `2,056 → 2,523` / `48` インサイト / `sitemap.xml` `17,241` URL / メン限混入 `0` 件 / Worker SSR `1,514.81 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6173 -> 6191`）
+- **次回候補**:
+  - 新着配信（`rss-kbX1j7yWIqY`「ろってぃと / ソフィろこ」等）に対する `roco-kaburaki` エイリアス（`ろってぃ`）および `inferGameTag` / コラボ抽出精度の継続点検
+  - 次期疎結合帯（`degree = 16〜17` 帯: `mone-kozue`, `hyona-elatiora`, `kaelix-debonair`, `hina-asuka`, `mysta-rias`, `momo-azuchi`, `meiji-warabeda`）の実在コラボ補完検討
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

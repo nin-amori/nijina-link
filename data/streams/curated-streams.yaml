@@ -2752,3 +2752,348 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-8AgA5ypfPPU
+  youtubeVideoId: 8AgA5ypfPPU
+  title: "【20万人ありがとう！】記念企画・初めての凸待ち配信【鈴鹿詩子/にじさんじ】"
+  description: "鈴鹿詩子20万人記念の初凸待ち配信（白雪巴、桜凛月、夜見れな、ドーラ、三枝明那、でびでび・でびる、アンジュ・カトリーナ、月ノ美兎、モイラ、えま★おうがすと、黒井しば、本間ひまわり、レヴィ・エリファ、緑仙、星川サラ、鈴木勝、勇気ちひろ、森中花咲、竜胆尊ほか出演／鈴鹿詩子チャンネル公開）"
+  hostLiverId: utako-suzuka
+  participantIds:
+    - utako-suzuka
+    - tomoe-shirayuki
+    - ritsuki-sakura
+    - rena-yorumi
+    - dola
+    - akina-saegusa
+    - debidebi-debiru
+    - ange-katrina
+    - mito-tsukino
+    - moira
+    - emma-august
+    - shiba-kuroi
+    - himawari-honma
+    - levi-elipha
+    - ryushen
+    - sara-hoshikawa
+    - masaru-suzuki
+    - chihiro-yuki
+    - kazaki-morinaka
+    - mikoto-rindo
+  publishedAt: 2019-12-26T14:49:00.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-GEwveUXzwsk
+  youtubeVideoId: GEwveUXzwsk
+  title: "【#新しい詩子】３Dモデルブラッシュアップお披露目配信！【鈴鹿詩子/にじさんじ】"
+  description: "鈴鹿詩子の3Dモデルブラッシュアップお披露目配信（スペシャルゲスト：竜胆尊／鈴鹿詩子チャンネル公開）"
+  hostLiverId: utako-suzuka
+  participantIds:
+    - utako-suzuka
+    - mikoto-rindo
+  publishedAt: 2021-05-06T13:32:35.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-QECw31cPjX8
+  youtubeVideoId: QECw31cPjX8
+  title: "【雀魂コラボ】ポン！カン！チー！国士無双！国士無双！【メリッサ・キンレンカ／山神カルタ／雪城眞尋／夕陽リリ/にじさんじ】"
+  description: "夕陽リリ、メリッサ・キンレンカ、山神カルタ、雪城眞尋の4名による雀魂コラボ配信（夕陽リリチャンネル公開）"
+  hostLiverId: yuhi-riri
+  participantIds:
+    - yuhi-riri
+    - melissa-kinrenka
+    - karuta-yamagami
+    - mahiro-yukishiro
+  publishedAt: 2021-08-17T17:23:37.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-AMGEfoFiA9Q
+  youtubeVideoId: AMGEfoFiA9Q
+  title: "【3SetBBQ】 劣等上等 / Rettou Joutou (Cover)"
+  description: "3SetBBQ（歌唱：タカ・ラジマン＆ゼア・コルネリア、イラスト：ハナ・マキア）による『劣等上等』カバー動画（タカ・ラジマンチャンネル公開）"
+  hostLiverId: taka-radjiman
+  participantIds:
+    - taka-radjiman
+    - zea-cornelia
+    - hana-macchia
+  publishedAt: 2019-11-25T12:30:13.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-GBRMkB2dLkU
+  youtubeVideoId: GBRMkB2dLkU
+  title: "〖Cover〗0verf1ow - FUZI x Neru【ZEA Cornelia & Rai Galilei / NIJISANJI ID】"
+  description: "ゼア・コルネリア＆ライ・ガリレイ（#PopCop）による『0verf1ow』デュエットカバー動画（ゼア・コルネリアチャンネル公開）"
+  hostLiverId: zea-cornelia
+  participantIds:
+    - zea-cornelia
+    - rai-galilei
+  publishedAt: 2021-02-14T12:30:17.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-2MwF6ou6TT8
+  youtubeVideoId: 2MwF6ou6TT8
+  title: "Wonder NeverLand / にじさんじ国際歌リレー企画 Cover"
+  description: "緑仙・セフィナ主催の『Wonder NeverLand』にじさんじ国際歌リレー企画カバー（JP/EN/ID/KR計48名参加、ゼア・コルネリア含む／緑仙チャンネル公開）"
+  hostLiverId: ryushen
+  participantIds:
+    - ryushen
+    - seffyna
+    - petra-gurin
+    - nara-haramaung
+    - marin-hayama
+    - mikoto-rindo
+    - salome-hyakumantenbara
+    - shoichi-kanda
+    - levi-elipha
+    - hayase-sou
+    - yotsuha-umise
+    - aki-suzuya
+    - kazaki-morinaka
+    - sister-claire
+    - lain-paterson
+    - furen-e-lustario
+    - rion-takamiya
+    - fuyuki-hakase
+    - sango-suo
+    - akane-asahina
+    - toko-inui
+    - chima-machita
+    - kei-nagao
+    - tojiro-genzuki
+    - akina-saegusa
+    - sara-hoshikawa
+    - ange-katrina
+    - yang-nari
+    - na-sera
+    - suha-min
+    - gaon
+    - taka-radjiman
+    - zea-cornelia
+    - amicia-michella
+    - derem-kado
+    - hana-macchia
+    - layla-alstroemeria
+    - reza-avanluna
+    - pomu-rainpuff
+    - elira-pendora
+    - millie-parfait
+    - enna-alouette
+    - reimu-endou
+    - shu-yamino
+    - uki-violeta
+  publishedAt: 2022-08-28T11:00:13.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-IIhsHNQ0qQc
+  youtubeVideoId: IIhsHNQ0qQc
+  title: "（3DLIVE）神のまにまに covered by ひめさま/本間ひまわり/笹木咲/童田明治/アルス・アルマル（ #NJU歌謡祭2021 ）"
+  description: "NJU歌謡祭2021公式切り抜き・本間ひまわり、童田明治、笹木咲、アルス・アルマル共演の『神のまにまに』3DLIVEパフォーマンス（本間ひまわりチャンネル公開）"
+  hostLiverId: himawari-honma
+  participantIds:
+    - himawari-honma
+    - meiji-warabeda
+    - saku-sasaki
+    - ars-almal
+  publishedAt: 2022-01-18T09:00:07.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-dIEF9CtpATI
+  youtubeVideoId: dIEF9CtpATI
+  title: "おれたち最強みらくる★すむーじー！！！！【本間ひまわり/叶/童田明治/三枝/にじさんじ】"
+  description: "本間ひまわり、叶、童田明治、三枝明那のみらくる★すむーじーによる虹海賊王決定戦チーム配信（本間ひまわりチャンネル公開）"
+  hostLiverId: himawari-honma
+  participantIds:
+    - himawari-honma
+    - kanae
+    - akina-saegusa
+    - meiji-warabeda
+  publishedAt: 2021-10-13T18:07:45.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-GvQvxC19j4s
+  youtubeVideoId: GvQvxC19j4s
+  title: "🎹[半3D Piano] NIJISANJI KR クリスマス 音楽会🎄 / 크리스마스 단체 음악회 [にじさんじKR/イロハ]"
+  description: "イ・ロハ主催のNIJISANJI KRクリスマス団体音楽会（ガオン、シン・ユヤ、ミン・スゥーハ、ソ・ナギ、アキラ・レイ、オ・ジユ、ヤン・ナリ、リュ・ハリほか参加／イ・ロハチャンネル公開）"
+  hostLiverId: lee-roha
+  participantIds:
+    - lee-roha
+    - gaon
+    - shin-yuya
+    - suha-min
+    - so-nagi
+    - akira-ray
+    - oh-jiyu
+    - yang-nari
+    - ryu-hari
+  publishedAt: 2020-12-22T15:43:59.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-FQ2eP87QlVc
+  youtubeVideoId: FQ2eP87QlVc
+  title: "【🔴 LIVE 】王子様、いや,私の妖精様と一緒に APEXします🎀💙 【APEX/라이브】"
+  description: "シン・ユヤ、勇気ちひろ、西園チグサによるApex Legendsコラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - chihiro-yuki
+    - chigusa-nishizono
+  publishedAt: 2020-10-23T16:58:22.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-p4MkZV2lhIM
+  youtubeVideoId: p4MkZV2lhIM
+  title: "WE GOT HACKED ON GTA V ONLINE w/ Luca, Alban, Sonny"
+  description: "ミスタ・リアス、ルカ・カネシロ、アルバーン・ノックス、サニー・ブリスコーによるGTA Onlineコラボ配信（ミスタ・リアスチャンネル公開）"
+  hostLiverId: mysta-rias
+  participantIds:
+    - mysta-rias
+    - luca-kaneshiro
+    - alban-knox
+    - sonny-brisko
+  publishedAt: 2022-09-23T15:14:24.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: GTA V
+  isMembersOnly: false
+  addedVia: master
+- id: cur-czZf5B2lNCo
+  youtubeVideoId: czZf5B2lNCo
+  title: "Mysta x Alban 👀 |【SPY PARTY】|【NIJISANJI EN | Mysta Rias】"
+  description: "ミスタ・リアスとアルバーン・ノックスによるSPY PARTYコラボ配信（ミスタ・リアスチャンネル公開）"
+  hostLiverId: mysta-rias
+  participantIds:
+    - mysta-rias
+    - alban-knox
+  publishedAt: 2022-04-21T14:20:53.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-B58lm6bFAqk
+  youtubeVideoId: B58lm6bFAqk
+  title: "two seiso pure boys play a small fun game【SPY PARTY】【NIJISANJI EN | Alban Knox】"
+  description: "アルバーン・ノックスとヘックス ヘイワイヤーによるSPY PARTYコラボ配信（アルバーン・ノックスチャンネル公開）"
+  hostLiverId: alban-knox
+  participantIds:
+    - alban-knox
+    - hex-haywire
+  publishedAt: 2022-12-29T04:52:41.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-6b1RooNqonw
+  youtubeVideoId: 6b1RooNqonw
+  title: "【PLATE UP - TAG】the beauty and da be(a)st ✨ ☆⭒NIJISANJI EN ✧ Millie Parfait ☆⭒"
+  description: "ミリー・パフェ、マリア マリオネット、ヘックス ヘイワイヤーによるPlateUp!コラボ配信（ミリー・パフェチャンネル公開）"
+  hostLiverId: millie-parfait
+  participantIds:
+    - millie-parfait
+    - maria-marionette
+    - hex-haywire
+  publishedAt: 2023-10-01T19:39:43.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Ud2-UZYj6eU
+  youtubeVideoId: Ud2-UZYj6eU
+  title: "鈴原るる＆ソフィアと振り返る！にじさんじクイズ（出題範囲：2022年〜） #ロクフリにじさんじ"
+  description: "にじさんじ公式番組『LOCK ON FLEEK』にじさんじクイズ回（MC: レイン・パターソン、代打MC: アルス・アルマル、ゲスト: 鈴原るる・ソフィア・ヴァレンタイン／にじさんじ公式チャンネル公開）"
+  hostLiverId: lain-paterson
+  participantIds:
+    - lain-paterson
+    - ars-almal
+    - lulu-suzuhara
+    - sophia-valentine
+  publishedAt: 2026-02-27T10:00:06.000Z
+  status: archive
+  streamType: event
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-kAybcUotQUA
+  youtubeVideoId: kAybcUotQUA
+  title: "【 #マリカにじさんじ杯 】団体敗者復活戦！❤️‍🔥 #ギャルピWIN 【白砂あやね / にじさんじ】"
+  description: "マリカにじさんじ杯団体戦 Team11『勝利のギャルピース』（白砂あやね、三枝明那、レイン・パターソン、早乙女ベリー、渚トラウト）の敗者復活戦視点配信（白砂あやねチャンネル公開）"
+  hostLiverId: ayane-shirasa
+  participantIds:
+    - ayane-shirasa
+    - akina-saegusa
+    - lain-paterson
+    - berry-saotome
+    - trout-nagisa
+  publishedAt: 2026-04-04T17:32:20.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Mario Kart
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_kqB5jH4H1o
+  youtubeVideoId: _kqB5jH4H1o
+  title: "【 APEX 】葛葉と申しますよろしくお願いします【 安土桃3 海妹四葉3 】"
+  description: "葛葉、安土桃、海妹四葉の3名によるApex Legendsカスタムコラボ配信（葛葉チャンネル公開）"
+  hostLiverId: kuzuha
+  participantIds:
+    - kuzuha
+    - momo-azuchi
+    - yotsuha-umise
+  publishedAt: 2022-06-01T17:34:26.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-b8EVONZ_Qkc
+  youtubeVideoId: b8EVONZ_Qkc
+  title: "🔴桃鉄、再び。【にじさんじ/コラボ】"
+  description: "安土桃、花畑チャイカ、社築、緑仙のSEEDs1期生同期4名による桃太郎電鉄コラボ配信（安土桃チャンネル公開）"
+  hostLiverId: momo-azuchi
+  participantIds:
+    - momo-azuchi
+    - chaika-hanabatake
+    - kizuku-yashiro
+    - ryushen
+  publishedAt: 2020-12-18T13:02:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 桃太郎電鉄
+  isMembersOnly: false
+  addedVia: master
