@@ -3097,3 +3097,282 @@
   gameTag: 桃太郎電鉄
   isMembersOnly: false
   addedVia: master
+- id: cur-_XSy8tpUxJY
+  youtubeVideoId: _XSy8tpUxJY
+  title: "【PICO PARK 2】協力？対立？ライバー8名でステージ攻略！#ロクフリにじさんじ"
+  description: "にじさんじ公式番組『LOCK ON FLEEK』PICO PARK 2回（レイン・パターソン、ローレン・イロアス、アルス・アルマル、葉山舞鈴、ミン スゥーハ、佐伯イッテツ、梢桃音、早乙女ベリー／にじさんじ公式チャンネル公開）"
+  hostLiverId: lain-paterson
+  participantIds:
+    - lain-paterson
+    - lauren-iroas
+    - ars-almal
+    - marin-hayama
+    - suha-min
+    - ittetsu-saiki
+    - mone-kozue
+    - berry-saotome
+  publishedAt: 2024-11-20T11:09:07.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: PICO PARK
+  isMembersOnly: false
+  addedVia: master
+- id: cur-rqBpiMnEpj0
+  youtubeVideoId: rqBpiMnEpj0
+  title: "【#にじさんじ麻雀杯2025】予選V卓 梢桃音視点🪷緊張して手元がくるくるだけど頑張るよ🀄【にじさんじ/梢桃音】"
+  description: "新春！にじさんじ麻雀杯2025 予選V卓（梢桃音、シスター・クレア、グウェル・オス・ガール、獅子堂あかり／梢桃音チャンネル公開）"
+  hostLiverId: mone-kozue
+  participantIds:
+    - mone-kozue
+    - sister-claire
+    - gwelu-os-gar
+    - akari-shishido
+  publishedAt: 2025-01-12T10:48:27.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-MXWKQDzb0IY
+  youtubeVideoId: MXWKQDzb0IY
+  title: "【#にじさんじ麻雀杯2026】予選K卓🀄チートイで勝つ！！！🔥😀【にじさんじ/梢桃音視点】"
+  description: "新春！にじさんじ麻雀杯2026 予選K卓（梢桃音、えま★おうがすと、ローレン・イロアス、栞葉るり／梢桃音チャンネル公開）"
+  hostLiverId: mone-kozue
+  participantIds:
+    - mone-kozue
+    - emma-august
+    - lauren-iroas
+    - ruri-shioriha
+  publishedAt: 2026-01-10T11:01:02.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-4CD11HAsCAc
+  youtubeVideoId: 4CD11HAsCAc
+  title: "【PEAK】 いきています 🗻 【NIJISANJI EN | Kaelix Debonair】"
+  description: "ケイリクス・デボネア、浮奇・ヴィオレタ、ベンタクロウ ブリンガー、ジール・ギンジョウカによる日本語縛りPEAKコラボ配信（ケイリクス・デボネアチャンネル公開）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - uki-violeta
+    - vantacrow-bringer
+    - zeal-ginjoka
+  publishedAt: 2026-04-12T04:29:45.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: PEAK
+  isMembersOnly: false
+  addedVia: master
+- id: cur-jB5QxSi1RNQ
+  youtubeVideoId: jB5QxSi1RNQ
+  title: "【R.E.P.O.】 repo gaming forever!! 【NIJISANJI EN | Kaelix Debonair】"
+  description: "ケイリクス・デボネア、アルバーン・ノックス、ドッピオ ドロップサイト、エナー・アールウェット、クララ チャームウッド、ジール・ギンジョウカの6名によるR.E.P.O.コラボ配信（ケイリクス・デボネアチャンネル公開）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - alban-knox
+    - doppio-dropscythe
+    - enna-alouette
+    - klara-charmwood
+    - zeal-ginjoka
+  publishedAt: 2025-07-24T15:11:26.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: R.E.P.O.
+  isMembersOnly: false
+  addedVia: master
+- id: cur-lvVSZhfOd3I
+  youtubeVideoId: lvVSZhfOd3I
+  title: "【Sonic Pico Park】 BY THE BEAT & Krisisis 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "ジール・ギンジョウカ、ユウ Q ウィルソン、ベンタクロウ ブリンガー、ヴェザリウス バンデージ、クロード クローマーク、セイブル、ケイリクス・デボネア、フリオドールの8名によるSonic PICO PARKコラボ配信（ジール・ギンジョウカチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - yu-q-wilson
+    - vantacrow-bringer
+    - vezalius-bandage
+    - claude-clawmark
+    - seible
+    - kaelix-debonair
+    - freodore
+  publishedAt: 2026-11-27T11:40:50.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: PICO PARK
+  isMembersOnly: false
+  addedVia: master
+- id: cur-lRiK_6tTZ48
+  youtubeVideoId: lRiK_6tTZ48
+  title: "【GOOSE GOOSE DUCK】アヒル across the world【NIJISANJI | Hyona Elatiora】"
+  description: "ヒョナ・エラティオラ、ナラ・ハラマウン、アミシア・ミシェラ、レザ・アファンルナ、ゼア・コルネリア、ライ・ガリレイ、デレム・カド、空星きらめ、レイン・パターソン、桜凛月、レヴィ・エリファ、ぽむ れいんぱふ、ファルガー・オーヴィド、セフィナ、ナ・セラ、オ・ジユの16名による多地域Goose Goose Duckコラボ配信（ヒョナ・エラティオラチャンネル公開）"
+  hostLiverId: hyona-elatiora
+  participantIds:
+    - hyona-elatiora
+    - nara-haramaung
+    - amicia-michella
+    - reza-avanluna
+    - zea-cornelia
+    - rai-galilei
+    - derem-kado
+    - kirame-sorahoshi
+    - lain-paterson
+    - ritsuki-sakura
+    - levi-elipha
+    - pomu-rainpuff
+    - fulgur-ovid
+    - seffyna
+    - na-sera
+    - oh-jiyu
+  publishedAt: 2022-07-24T15:22:35.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Goose Goose Duck
+  isMembersOnly: false
+  addedVia: master
+- id: cur-VDhUmCHKxvI
+  youtubeVideoId: VDhUmCHKxvI
+  title: "【AMONG US | NIJISANJI EN】Who shall I k i l l first?【 Reimu Endou 】"
+  description: "遠藤霊夢、エリーラ ペンドラ、ぽむ れいんぱふ、フィナーナ 竜宮、セレン 龍月、ペトラ グリン、ロゼミ ラブロック、エナー・アールウェット、ミリー・パフェ、狐坂ニナ、アイク・イーヴランド、ヴォックス・アクマ、闇ノシュウ、ルカ・カネシロ、ミスタ・リアスによるNIJISANJI EN大人数Among Usコラボ配信（遠藤霊夢チャンネル公開）"
+  hostLiverId: reimu-endou
+  participantIds:
+    - reimu-endou
+    - elira-pendora
+    - pomu-rainpuff
+    - finana-ryugu
+    - selen-tatsuki
+    - petra-gurin
+    - rosemi-lovelock
+    - enna-alouette
+    - millie-parfait
+    - nina-kosaka
+    - ike-eveland
+    - vox-akuma
+    - shu-yamino
+    - luca-kaneshiro
+    - mysta-rias
+  publishedAt: 2022-01-30T23:43:47.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-5GTsKkjBXLI
+  youtubeVideoId: 5GTsKkjBXLI
+  title: "RIAS HUNTS DOWN HIS PREY W/ OLIVER, MIKA, NINA, SELEN【Propnight】【NIJISANJI EN | Mysta Rias】"
+  description: "ミスタ・リアス、オリバー・エバンス、狐坂ニナ、セレン 龍月らが参加した多支部Propnightコラボ配信（ミスタ・リアスチャンネル公開）"
+  hostLiverId: mysta-rias
+  participantIds:
+    - mysta-rias
+    - oliver-evans
+    - nina-kosaka
+    - selen-tatsuki
+  publishedAt: 2022-03-19T14:10:49.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-cbKsliTYv0M
+  youtubeVideoId: cbKsliTYv0M
+  title: "【雀魂】#にじさんじ麻雀杯 2022！役満狙うぞ～！H卓【にじさんじ/飛鳥ひな】"
+  description: "新春！にじさんじ麻雀杯2022 グループH（飛鳥ひな、エクス・アルビオ、甲斐田晴、不破湊／飛鳥ひなチャンネル公開）"
+  hostLiverId: hina-asuka
+  participantIds:
+    - hina-asuka
+    - ex-albio
+    - haru-kaida
+    - minato-fuwa
+  publishedAt: 2022-01-08T08:08:14.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-DOFQAs2K1pI
+  youtubeVideoId: DOFQAs2K1pI
+  title: "【雀魂】雀魂×咲コラボガチャを最強のギャンブラー見守りのもと神引きする【にじさんじ/飛鳥ひな/伏見ガク】"
+  description: "飛鳥ひなが伏見ガクの見守りのもと雀魂×咲コラボガチャを引くコラボ配信（飛鳥ひなチャンネル公開）"
+  hostLiverId: hina-asuka
+  participantIds:
+    - hina-asuka
+    - gaku-fushimi
+  publishedAt: 2021-01-18T13:16:28.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-LmNYET1g54A
+  youtubeVideoId: LmNYET1g54A
+  title: "【#にじさんじ麻雀杯2024】予選U卓新年初ポン！【安土桃】"
+  description: "新春！にじさんじ麻雀杯2024 予選U卓（安土桃、白雪巴、緋八マナ、山神カルタ／安土桃チャンネル公開）"
+  hostLiverId: momo-azuchi
+  participantIds:
+    - momo-azuchi
+    - tomoe-shirayuki
+    - mana-hibachi
+    - karuta-yamagami
+  publishedAt: 2024-01-06T13:49:16.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-yxHCMsF1RUo
+  youtubeVideoId: yxHCMsF1RUo
+  title: "【The Escapists 2】脱獄せよ！にじさんじ刑務所！！【アンジュ・カトリーナ視点/童田明治】"
+  description: "アンジュ・カトリーナと童田明治による『The Escapists 2』初コラボ脱獄配信（アンジュ・カトリーナチャンネル公開）"
+  hostLiverId: ange-katrina
+  participantIds:
+    - ange-katrina
+    - meiji-warabeda
+  publishedAt: 2019-08-15T14:59:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-1Gq2OjXzUpk
+  youtubeVideoId: 1Gq2OjXzUpk
+  title: "【10万人記念】にじさんじお祝い凸募集中【にじさんじ/リゼ・ヘルエスタ】"
+  description: "リゼ・ヘルエスタ10万人記念凸待ち配信（アンジュ・カトリーナ、戌亥とこ、花畑チャイカ、桜凛月、本間ひまわり、鷹宮リオン、叶、葛葉、雪城眞尋、葉加瀬冬雪、笹木咲、夜見れな、竜胆尊、童田明治、月ノ美兎、モイラ、鈴鹿詩子、森中花咲が参加／リゼ・ヘルエスタチャンネル公開）"
+  hostLiverId: lize-helesta
+  participantIds:
+    - lize-helesta
+    - ange-katrina
+    - toko-inui
+    - chaika-hanabatake
+    - ritsuki-sakura
+    - himawari-honma
+    - rion-takamiya
+    - kanae
+    - kuzuha
+    - mahiro-yukishiro
+    - fuyuki-hakase
+    - saku-sasaki
+    - rena-yorumi
+    - mikoto-rindo
+    - meiji-warabeda
+    - mito-tsukino
+    - moira
+    - utako-suzuka
+    - kazaki-morinaka
+  publishedAt: 2019-08-27T12:40:13.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master

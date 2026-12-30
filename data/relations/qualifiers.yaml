@@ -5364,3 +5364,311 @@
   sourceUrl: https://www.youtube.com/watch?v=2MwF6ou6TT8
   autoDerived: false
   addedVia: master
+
+- id: rel-show-lokufuri-mone-ittetsu
+  fromLiverId: mone-kozue
+  toLiverId: ittetsu-saiki
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: LOCK ON FLEEK PICO PARK 2"
+  labelEn: "Show Co-star: LOCK ON FLEEK PICO PARK 2"
+  detailJa: "にじさんじ公式番組『LOCK ON FLEEK』の8名PICO PARK 2回で梢桃音と佐伯イッテツが共演。"
+  detailEn: "Mone Kozue and Ittetsu Saiki co-starred on the 8-liver PICO PARK 2 episode of LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=_XSy8tpUxJY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lokufuri-mone-ars
+  fromLiverId: mone-kozue
+  toLiverId: ars-almal
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: LOCK ON FLEEK PICO PARK 2"
+  labelEn: "Show Co-star: LOCK ON FLEEK PICO PARK 2"
+  detailJa: "にじさんじ公式番組『LOCK ON FLEEK』の8名PICO PARK 2回で梢桃音とアルス・アルマルが共演。"
+  detailEn: "Mone Kozue and Ars Almal co-starred on the 8-liver PICO PARK 2 episode of LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=_XSy8tpUxJY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lokufuri-mone-marin
+  fromLiverId: mone-kozue
+  toLiverId: marin-hayama
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: LOCK ON FLEEK PICO PARK 2"
+  labelEn: "Show Co-star: LOCK ON FLEEK PICO PARK 2"
+  detailJa: "にじさんじ公式番組『LOCK ON FLEEK』の8名PICO PARK 2回で梢桃音と葉山舞鈴が共演。"
+  detailEn: "Mone Kozue and Marin Hayama co-starred on the 8-liver PICO PARK 2 episode of LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=_XSy8tpUxJY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lokufuri-mone-suha
+  fromLiverId: mone-kozue
+  toLiverId: suha-min
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: LOCK ON FLEEK PICO PARK 2"
+  labelEn: "Show Co-star: LOCK ON FLEEK PICO PARK 2"
+  detailJa: "にじさんじ公式番組『LOCK ON FLEEK』の8名PICO PARK 2回で梢桃音とミン スゥーハが共演。"
+  detailEn: "Mone Kozue and Suha Min co-starred on the 8-liver PICO PARK 2 episode of LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=_XSy8tpUxJY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-mahjong2025-mone-claire
+  fromLiverId: mone-kozue
+  toLiverId: sister-claire
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2025 予選V卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2025"
+  detailJa: "新春！にじさんじ麻雀杯2025 予選V卓で梢桃音とシスター・クレアが同卓対戦。"
+  detailEn: "Mone Kozue and Sister Claire played at the same preliminary table in NIJISANJI Mahjong Cup 2025."
+  sourceUrl: https://www.youtube.com/watch?v=rqBpiMnEpj0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-mahjong2026-mone-emma
+  fromLiverId: mone-kozue
+  toLiverId: emma-august
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2026 予選K卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2026"
+  detailJa: "新春！にじさんじ麻雀杯2026 予選K卓で梢桃音とえま★おうがすとが同卓対戦。"
+  detailEn: "Mone Kozue and Emma August played at the same preliminary table in NIJISANJI Mahjong Cup 2026."
+  sourceUrl: https://www.youtube.com/watch?v=MXWKQDzb0IY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-peak-kaelix-uki
+  fromLiverId: kaelix-debonair
+  toLiverId: uki-violeta
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 日本語縛り PEAK コラボ"
+  labelEn: "Game Collab: Japanese-Only PEAK"
+  detailJa: "ケイリクス・デボネア、浮奇・ヴィオレタ、ベンタクロウ、ジールによる日本語縛りPEAKコラボで共演。"
+  detailEn: "Kaelix Debonair and Uki Violeta teamed up for a Japanese-only PEAK challenge stream."
+  sourceUrl: https://www.youtube.com/watch?v=4CD11HAsCAc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-repo-kaelix-doppio
+  fromLiverId: kaelix-debonair
+  toLiverId: doppio-dropscythe
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: R.E.P.O. 6人コラボ"
+  labelEn: "Game Collab: R.E.P.O. 6-Player Squad"
+  detailJa: "ケイリクス・デボネアとドッピオ ドロップサイトらが6人でR.E.P.O.コラボ配信を実施。"
+  detailEn: "Kaelix Debonair and Doppio Dropscythe joined a 6-liver R.E.P.O. collab session."
+  sourceUrl: https://www.youtube.com/watch?v=jB5QxSi1RNQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-repo-kaelix-enna
+  fromLiverId: kaelix-debonair
+  toLiverId: enna-alouette
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: R.E.P.O. 6人コラボ"
+  labelEn: "Game Collab: R.E.P.O. 6-Player Squad"
+  detailJa: "ケイリクス・デボネアとエナー・アールウェットらが6人でR.E.P.O.コラボ配信を実施。"
+  detailEn: "Kaelix Debonair and Enna Alouette joined a 6-liver R.E.P.O. collab session."
+  sourceUrl: https://www.youtube.com/watch?v=jB5QxSi1RNQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-repo-kaelix-klara
+  fromLiverId: kaelix-debonair
+  toLiverId: klara-charmwood
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: R.E.P.O. 6人コラボ"
+  labelEn: "Game Collab: R.E.P.O. 6-Player Squad"
+  detailJa: "ケイリクス・デボネアとクララ チャームウッドらが6人でR.E.P.O.コラボ配信を実施。"
+  detailEn: "Kaelix Debonair and Klara Charmwood joined a 6-liver R.E.P.O. collab session."
+  sourceUrl: https://www.youtube.com/watch?v=jB5QxSi1RNQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-picopark-zeal-vezalius
+  fromLiverId: zeal-ginjoka
+  toLiverId: vezalius-bandage
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: BY THE BEAT & Krisis Sonic PICO PARK"
+  labelEn: "Game Collab: BY THE BEAT & Krisis Sonic PICO PARK"
+  detailJa: "BY THE BEATとKrisis（およびクロード）の合同Sonic PICO PARKコラボでジール・ギンジョウカとヴェザリウス バンデージが共演。"
+  detailEn: "Zeal Ginjoka and Vezalius Bandage played together in the BY THE BEAT & Krisis Sonic PICO PARK collab."
+  sourceUrl: https://www.youtube.com/watch?v=lvVSZhfOd3I
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-picopark-kaelix-wilson
+  fromLiverId: kaelix-debonair
+  toLiverId: yu-q-wilson
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: BY THE BEAT & Krisis Sonic PICO PARK"
+  labelEn: "Game Collab: BY THE BEAT & Krisis Sonic PICO PARK"
+  detailJa: "BY THE BEATとKrisis合同のSonic PICO PARKコラボでケイリクス・デボネアとユウ Q ウィルソンが共演。"
+  detailEn: "Kaelix Debonair and Yu Q. Wilson played together in the BY THE BEAT & Krisis Sonic PICO PARK collab."
+  sourceUrl: https://www.youtube.com/watch?v=lvVSZhfOd3I
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-ggd-hyona-fulgur
+  fromLiverId: hyona-elatiora
+  toLiverId: fulgur-ovid
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 国際 Goose Goose Duck コラボ"
+  labelEn: "Game Collab: International Goose Goose Duck"
+  detailJa: "16名参加の多地域Goose Goose Duckコラボでヒョナ・エラティオラとファルガー・オーヴィドが共演。"
+  detailEn: "Hyona Elatiora and Fulgur Ovid joined the 16-liver cross-branch Goose Goose Duck collab."
+  sourceUrl: https://www.youtube.com/watch?v=lRiK_6tTZ48
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-ggd-hyona-lain
+  fromLiverId: hyona-elatiora
+  toLiverId: lain-paterson
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 国際 Goose Goose Duck コラボ"
+  labelEn: "Game Collab: International Goose Goose Duck"
+  detailJa: "16名参加の多地域Goose Goose Duckコラボでヒョナ・エラティオラとレイン・パターソンが共演。"
+  detailEn: "Hyona Elatiora and Lain Paterson joined the 16-liver cross-branch Goose Goose Duck collab."
+  sourceUrl: https://www.youtube.com/watch?v=lRiK_6tTZ48
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-ggd-hyona-seffyna
+  fromLiverId: hyona-elatiora
+  toLiverId: seffyna
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 国際 Goose Goose Duck コラボ"
+  labelEn: "Game Collab: International Goose Goose Duck"
+  detailJa: "16名参加の多地域Goose Goose Duckコラボでヒョナ・エラティオラとセフィナが共演。"
+  detailEn: "Hyona Elatiora and Seffyna joined the 16-liver cross-branch Goose Goose Duck collab."
+  sourceUrl: https://www.youtube.com/watch?v=lRiK_6tTZ48
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-mysta-selen
+  fromLiverId: mysta-rias
+  toLiverId: selen-tatsuki
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: NIJISANJI EN Among Us & Propnight"
+  labelEn: "Game Collab: NIJISANJI EN Among Us & Propnight"
+  detailJa: "NIJISANJI EN大型Among Usコラボおよび多支部Propnightコラボでミスタ・リアスとセレン 龍月が共演。"
+  detailEn: "Mysta Rias and Selen Tatsuki teamed up in NIJISANJI EN Among Us and Propnight collabs."
+  sourceUrl: https://www.youtube.com/watch?v=VDhUmCHKxvI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-mysta-finana
+  fromLiverId: mysta-rias
+  toLiverId: finana-ryugu
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: NIJISANJI EN 大型 Among Us"
+  labelEn: "Game Collab: NIJISANJI EN Among Us"
+  detailJa: "NIJISANJI EN 15名参加の大型Among Usコラボでミスタ・リアスとフィナーナ 竜宮が共演。"
+  detailEn: "Mysta Rias and Finana Ryugu played together in the 15-liver NIJISANJI EN Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=VDhUmCHKxvI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-mahjong2022-hina-fuwa
+  fromLiverId: hina-asuka
+  toLiverId: minato-fuwa
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2022 グループH"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2022"
+  detailJa: "新春！にじさんじ麻雀杯2022 グループHで飛鳥ひな、不破湊、エクス・アルビオ、甲斐田晴が同卓対戦。"
+  detailEn: "Hina Asuka and Minato Fuwa played in Group H of the NIJISANJI Mahjong Cup 2022."
+  sourceUrl: https://www.youtube.com/watch?v=cbKsliTYv0M
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-mahjongsoul-hina-gaku
+  fromLiverId: hina-asuka
+  toLiverId: gaku-fushimi
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "配信共演: 雀魂ガチャ見守りコラボ"
+  labelEn: "Stream Collab: Mahjong Soul Gacha Stream"
+  detailJa: "飛鳥ひなの雀魂×咲コラボガチャ配信で伏見ガクが見守り役として共演。"
+  detailEn: "Gaku Fushimi joined Hina Asuka's Mahjong Soul gacha collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=DOFQAs2K1pI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-mahjong2024-momo-tomoe
+  fromLiverId: momo-azuchi
+  toLiverId: tomoe-shirayuki
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2024 予選U卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2024"
+  detailJa: "新春！にじさんじ麻雀杯2024 予選U卓で安土桃、白雪巴、緋八マナ、山神カルタが同卓対戦。"
+  detailEn: "Momo Azuchi and Tomoe Shirayuki played in Preliminary Table U of the NIJISANJI Mahjong Cup 2024."
+  sourceUrl: https://www.youtube.com/watch?v=LmNYET1g54A
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-escapists-ange-meiji
+  fromLiverId: ange-katrina
+  toLiverId: meiji-warabeda
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: The Escapists 2 脱獄コラボ"
+  labelEn: "Game Collab: The Escapists 2"
+  detailJa: "アンジュ・カトリーナと童田明治による初コラボ『The Escapists 2』にじさんじ刑務所脱獄配信で共演。"
+  detailEn: "Ange Katrina and Meiji Warabeda teamed up for a The Escapists 2 prison break collab."
+  sourceUrl: https://www.youtube.com/watch?v=yxHCMsF1RUo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-anniversary-lize100k-lize-meiji
+  fromLiverId: lize-helesta
+  toLiverId: meiji-warabeda
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "記念配信共演: リゼ・ヘルエスタ10万人記念凸待ち"
+  labelEn: "Anniversary Collab: Lize Helesta 100k Totsumachi"
+  detailJa: "リゼ・ヘルエスタ10万人記念お祝い凸待ち配信に童田明治が参加。"
+  detailEn: "Meiji Warabeda joined Lize Helesta's 100k subscriber celebration call-in stream."
+  sourceUrl: https://www.youtube.com/watch?v=1Gq2OjXzUpk
+  autoDerived: false
+  addedVia: master
