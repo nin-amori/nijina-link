@@ -2263,3 +2263,305 @@
   gameTag: Mario Kart
   isMembersOnly: false
   addedVia: master
+- id: cur-NWDsRu186Co
+  youtubeVideoId: NWDsRu186Co
+  title: "teaching my alien friend how to catch ghosts 😈🖤 w/@RenZotto"
+  description: "ヘックス ヘイワイヤーとレン ゾットによるPhasmophobiaコラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - ren-zotto
+  publishedAt: 2024-08-05T15:47:43.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Phasmophobia
+  isMembersOnly: false
+  addedVia: master
+- id: cur-FpTlliLe3HE
+  youtubeVideoId: FpTlliLe3HE
+  title: "【✨🎤 RAP BATTLE w/ HEX HAYWIRE 🎤✨】 Our Final Showdown 【NIJISANJI EN | Enna Alouette】"
+  description: "エナー・アールウェットとヘックス ヘイワイヤーによるラップバトル卒業前コラボ配信（エナー・アールウェットチャンネル公開）"
+  hostLiverId: enna-alouette
+  participantIds:
+    - enna-alouette
+    - hex-haywire
+  publishedAt: 2024-08-21T16:48:24.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Tildm3yPjoQ
+  youtubeVideoId: Tildm3yPjoQ
+  title: "【MINECRAFT】🖤 minecraft date with hexy 🖤【NIJISANJI EN | Uki Violeta】"
+  description: "浮奇・ヴィオレタとヘックス ヘイワイヤーによるMinecraftサシコラボ配信（浮奇・ヴィオレタチャンネル公開）"
+  hostLiverId: uki-violeta
+  participantIds:
+    - uki-violeta
+    - hex-haywire
+  publishedAt: 2023-01-06T04:46:22.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-AVkuhPlcNnY
+  youtubeVideoId: AVkuhPlcNnY
+  title: "【1周年記念 】シネマ - 歌ってみた 虎姫コトカ×ヴェール ヴァーミリオン×狂蘭メロコ×ヘックス へイワイヤー×ドッピオ ドロップサイト【にじさんじEN】"
+  description: "XSOLEIL 1周年記念『シネマ』カバー動画（虎姫コトカチャンネル公開）"
+  hostLiverId: kotoka-torahime
+  participantIds:
+    - kotoka-torahime
+    - ver-vermillion
+    - meloco-kyoran
+    - hex-haywire
+    - doppio-dropscythe
+  publishedAt: 2023-12-10T02:00:07.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-52FchvSwVjY
+  youtubeVideoId: 52FchvSwVjY
+  title: "【お絵描き雑談しらさくが】オフコラボです、ご飯かマグマを描きます！【 白砂あやね / 倉持めると先輩 /にじさんじ 】"
+  description: "白砂あやねと倉持めるとによるお絵描き雑談オフコラボ配信（白砂あやねチャンネル公開）"
+  hostLiverId: ayane-shirasa
+  participantIds:
+    - ayane-shirasa
+    - meruto-kuramochi
+  publishedAt: 2026-06-17T12:18:38.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-E2DKmRYksMs
+  youtubeVideoId: E2DKmRYksMs
+  title: "【お絵描き雑談しらさくが】オフコラボ！周央サンゴ先輩とおしゃべり💞🦩【 白砂あやね / 周央サンゴ先輩 /にじさんじ 】"
+  description: "白砂あやねと周央サンゴによるお絵描き雑談オフコラボ配信（白砂あやねチャンネル公開）"
+  hostLiverId: ayane-shirasa
+  participantIds:
+    - ayane-shirasa
+    - sango-suo
+  publishedAt: 2026-06-29T14:11:03.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hD4cppmTgRE
+  youtubeVideoId: hD4cppmTgRE
+  title: "【初オフコラボ】ねい先輩と辛いもの食べる🤍【 先斗寧先輩 / 白砂あやね / にじさんじ 】"
+  description: "白砂あやねと先斗寧による初オフコラボ激辛食事配信（白砂あやねチャンネル公開）"
+  hostLiverId: ayane-shirasa
+  participantIds:
+    - ayane-shirasa
+    - ponto-nei
+  publishedAt: 2026-11-19T12:15:25.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-V7OCDAhpjmg
+  youtubeVideoId: V7OCDAhpjmg
+  title: "【 R.E.P.O. 】うみゃみーとれぽをしよう！【 石神のぞみ・白砂あやね・水面まどか／にじさんじ所属 】"
+  description: "石神のぞみと『うみゃみー』（白砂あやね・水面まどか）によるR.E.P.O.コラボ配信（石神のぞみチャンネル公開）"
+  hostLiverId: nozomi-ishigami
+  participantIds:
+    - nozomi-ishigami
+    - ayane-shirasa
+    - madoka-minamo
+  publishedAt: 2026-06-13T14:37:39.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: R.E.P.O.
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Sy6fqbmrL9A
+  youtubeVideoId: Sy6fqbmrL9A
+  title: "【同時視聴】サイコゴアマン【安土桃/えま★おうがすと/伏見ガク】"
+  description: "安土桃・えま★おうがすと・伏見ガクによる映画『サイコ・ゴアマン』同時視聴コラボ配信（安土桃チャンネル公開）"
+  hostLiverId: momo-azuchi
+  participantIds:
+    - momo-azuchi
+    - emma-august
+    - gaku-fushimi
+  publishedAt: 2024-01-14T15:38:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-T2MIgMx7tbk
+  youtubeVideoId: T2MIgMx7tbk
+  title: "【Apex Legends】ごった煮エペ講座【にじさんじ/社築/安土桃/エクス・アルビオ】"
+  description: "社築・安土桃・エクス・アルビオによるAPEX Legendsコラボ配信（社築チャンネル公開）"
+  hostLiverId: kizuku-yashiro
+  participantIds:
+    - kizuku-yashiro
+    - momo-azuchi
+    - ex-albio
+  publishedAt: 2020-06-09T15:33:32.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: APEX Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-bXjJw4wQGPQ
+  youtubeVideoId: bXjJw4wQGPQ
+  title: "【#安土桃3D】みんなに届け！【安土桃/にじさんじ】"
+  description: "安土桃の卒業日公開3Dライブ映像。卯月コウ・シスター・クレア・鈴木勝・轟京子・ドーラ・花畑チャイカ・社築・緑仙が出演（安土桃チャンネル公開）"
+  hostLiverId: momo-azuchi
+  participantIds:
+    - momo-azuchi
+    - kou-uzuki
+    - sister-claire
+    - masaru-suzuki
+    - kyoko-todoroki
+    - dola
+    - chaika-hanabatake
+    - kizuku-yashiro
+    - ryushen
+  publishedAt: 2024-01-31T13:00:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Jdrt8AE6mac
+  youtubeVideoId: Jdrt8AE6mac
+  title: "【ストリートファイター６】やるぜ！【安土桃/社築/にじさんじ】＃にじスト部"
+  description: "安土桃と社築による『ストリートファイター6』にじスト部コラボ配信（安土桃チャンネル公開）"
+  hostLiverId: momo-azuchi
+  participantIds:
+    - momo-azuchi
+    - kizuku-yashiro
+  publishedAt: 2023-10-30T15:10:34.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Street Fighter 6
+  isMembersOnly: false
+  addedVia: master
+- id: cur-KMPXMXFaVnA
+  youtubeVideoId: KMPXMXFaVnA
+  title: "ポリスピカデリー - Beat Eater ft. @petragurin 【NIJISANJI | Taka Radjiman】"
+  description: "タカ・ラジマンとペトラ グリンによる『Beat Eater』デュエットカバー動画（タカ・ラジマンチャンネル公開）"
+  hostLiverId: taka-radjiman
+  participantIds:
+    - taka-radjiman
+    - petra-gurin
+  publishedAt: 2023-05-21T12:00:08.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-7SxR2F6-8L8
+  youtubeVideoId: 7SxR2F6-8L8
+  title: "シグナルP - サンドリヨン (Cendrillon) ft. @EnnaAlouette 【NIJISANJI | Taka Radjiman】"
+  description: "タカ・ラジマンとエナー・アールウェットによる『サンドリヨン』デュエットカバー動画（タカ・ラジマンチャンネル公開）"
+  hostLiverId: taka-radjiman
+  participantIds:
+    - taka-radjiman
+    - enna-alouette
+  publishedAt: 2023-05-14T04:00:11.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-OQ_cf-7ZAT4
+  youtubeVideoId: OQ_cf-7ZAT4
+  title: "Giga & KIRA - Getcha! (cover) / Taka Radjiman × Suha Min【にじさんじ】"
+  description: "タカ・ラジマンとミン・スゥーハによる『Getcha!』デュエットカバー動画（タカ・ラジマンチャンネル公開）"
+  hostLiverId: taka-radjiman
+  participantIds:
+    - taka-radjiman
+    - suha-min
+  publishedAt: 2021-05-02T11:30:17.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-DDanWrU3K4A
+  youtubeVideoId: DDanWrU3K4A
+  title: "DAOKO × 岡村靖幸 - Step Up LOVE (remix cover) / Taka Radjiman × 町田ちま 【Kekkai Sensen Ending Theme】【にじさんじ】"
+  description: "タカ・ラジマンと町田ちまによる『ステップアップLOVE』デュエットカバー動画（タカ・ラジマンチャンネル公開）"
+  hostLiverId: taka-radjiman
+  participantIds:
+    - taka-radjiman
+    - chima-machita
+  publishedAt: 2021-03-30T11:00:20.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-sOjK0sZ1GkA
+  youtubeVideoId: sOjK0sZ1GkA
+  title: "【PICO PARK】NIJISANJI International PICO PARK Collab!!【NIJISANJI ID | Hyona Elatiora】"
+  description: "ヒョナ・エラティオラ、タカ・ラジマン、オリバー・エバンス、オ・ジユらが参加したにじさんじ国際PICO PARKコラボ配信（ヒョナ・エラティオラチャンネル公開）"
+  hostLiverId: hyona-elatiora
+  participantIds:
+    - hyona-elatiora
+    - taka-radjiman
+    - oliver-evans
+    - oh-jiyu
+  publishedAt: 2021-08-27T15:48:22.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: PICO PARK
+  isMembersOnly: false
+  addedVia: master
+- id: cur-fejm-SnhMEo
+  youtubeVideoId: fejm-SnhMEo
+  title: "good night."
+  description: "ヒョナ・エラティオラの卒業ラスト配信（ヒョナ・エラティオラチャンネル公開）"
+  hostLiverId: hyona-elatiora
+  participantIds:
+    - hyona-elatiora
+  publishedAt: 2023-10-29T14:42:27.000Z
+  status: archive
+  streamType: live
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-lL1t8lqeqU4
+  youtubeVideoId: lL1t8lqeqU4
+  title: "【MARIO KART 8 DELUXE】not fast but very furious ft. Taka【NIJISANJI | Hyona Elatiora】"
+  description: "ヒョナ・エラティオラとタカ・ラジマンによるマリオカート8DXコラボ配信（ヒョナ・エラティオラチャンネル公開）"
+  hostLiverId: hyona-elatiora
+  participantIds:
+    - hyona-elatiora
+    - taka-radjiman
+  publishedAt: 2022-06-11T14:54:56.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Mario Kart
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Pk-S0QGsdiE
+  youtubeVideoId: Pk-S0QGsdiE
+  title: "【We Were Here】 Maybe We Still Are w/ @HyonaElatiora"
+  description: "レザ・アヴァンルナとヒョナ・エラティオラによる『We Were Here』協力プレイコラボ配信（レザ・アヴァンルナチャンネル公開）"
+  hostLiverId: reza-avanluna
+  participantIds:
+    - reza-avanluna
+    - hyona-elatiora
+  publishedAt: 2022-03-11T15:09:40.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: We Were Here
+  isMembersOnly: false
+  addedVia: master

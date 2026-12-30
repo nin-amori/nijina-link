@@ -428,8 +428,9 @@ describe("knowledge graph builder & insights", () => {
     const moneNode = snapshot.nodes.find((n) => n.id === "mone-kozue");
     const momoNode = snapshot.nodes.find((n) => n.id === "momo-azuchi");
     const ayaneNode = snapshot.nodes.find((n) => n.id === "ayane-shirasa");
+    const takaNode = snapshot.nodes.find((n) => n.id === "taka-radjiman");
     expect(nagiNode?.degree).toBeGreaterThanOrEqual(4);
-    expect(hyonaNode?.degree).toBeGreaterThanOrEqual(12);
+    expect(hyonaNode?.degree).toBeGreaterThanOrEqual(14);
     expect(chitoseNode?.degree).toBeGreaterThanOrEqual(16);
     expect(miyakoNode?.degree).toBeGreaterThanOrEqual(30);
     expect(roaNode?.degree).toBeGreaterThanOrEqual(20);
@@ -451,17 +452,18 @@ describe("knowledge graph builder & insights", () => {
     expect(mayuzumiNode?.degree).toBeGreaterThanOrEqual(14);
     expect(axiaNode?.degree).toBeGreaterThanOrEqual(14);
     expect(natsumeNode?.degree).toBeGreaterThanOrEqual(20);
-    expect(hexNode?.degree).toBeGreaterThanOrEqual(11);
+    expect(hexNode?.degree).toBeGreaterThanOrEqual(14);
     expect(meijiNode?.degree).toBeGreaterThanOrEqual(14);
     expect(kasumiNode?.degree).toBeGreaterThanOrEqual(13);
     expect(kyoNode?.degree).toBeGreaterThanOrEqual(25);
     expect(zealNode?.degree).toBeGreaterThanOrEqual(14);
     expect(kaelixNode?.degree).toBeGreaterThanOrEqual(15);
     expect(moneNode?.degree).toBeGreaterThanOrEqual(16);
-    expect(momoNode?.degree).toBeGreaterThanOrEqual(12);
-    expect(ayaneNode?.degree).toBeGreaterThanOrEqual(12);
+    expect(momoNode?.degree).toBeGreaterThanOrEqual(14);
+    expect(ayaneNode?.degree).toBeGreaterThanOrEqual(14);
+    expect(takaNode?.degree).toBeGreaterThanOrEqual(17);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
-    expect(minDegree).toBeGreaterThanOrEqual(12);
+    expect(minDegree).toBeGreaterThanOrEqual(13);
 
     // Every liver has at least 1 stream preserved in snapshot
     const liversWithStreams = new Set<string>();

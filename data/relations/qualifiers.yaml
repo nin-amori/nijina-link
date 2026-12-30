@@ -4480,3 +4480,263 @@
   sourceUrl: https://www.youtube.com/watch?v=j-Qs9bfee3I
   autoDerived: false
   addedVia: master
+- id: rel-game-phasmo-hex-ren
+  fromLiverId: hex-haywire
+  toLiverId: ren-zotto
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Phasmophobia"
+  labelEn: "Game Collab: Phasmophobia"
+  detailJa: "ヘックス ヘイワイヤーとレン ゾットが『Phasmophobia』でゴースト調査コラボを実施。"
+  detailEn: "Hex Haywire taught Ren Zotto how to hunt ghosts in a Phasmophobia duo collab."
+  sourceUrl: https://www.youtube.com/watch?v=NWDsRu186Co
+  autoDerived: false
+  addedVia: master
+- id: rel-show-rap-enna-hex
+  fromLiverId: enna-alouette
+  toLiverId: hex-haywire
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "企画共演: ラップバトル対決"
+  labelEn: "Collab Showdown: Rap Battle"
+  detailJa: "エナー・アールウェットとヘックス ヘイワイヤーが卒業直前の『Final Showdown』ラップバトル企画で共演。"
+  detailEn: "Enna Alouette and Hex Haywire squared off in a final pre-graduation rap battle collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=FpTlliLe3HE
+  autoDerived: false
+  addedVia: master
+- id: rel-game-mc-uki-hex
+  fromLiverId: uki-violeta
+  toLiverId: hex-haywire
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Minecraft サシコラボ"
+  labelEn: "Game Collab: Minecraft Date"
+  detailJa: "浮奇・ヴィオレタとヘックス ヘイワイヤーがNIJISANJI ENサーバーでのMinecraftサシコラボを実施。"
+  detailEn: "Uki Violeta and Hex Haywire teamed up for a one-on-one Minecraft hangout on the EN server."
+  sourceUrl: https://www.youtube.com/watch?v=Tildm3yPjoQ
+  autoDerived: false
+  addedVia: master
+- id: rel-music-cinema-kotoka-hex
+  fromLiverId: kotoka-torahime
+  toLiverId: hex-haywire
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: シネマ (XSOLEIL 1周年)"
+  labelEn: "Cover: Cinema (XSOLEIL 1st Anniv.)"
+  detailJa: "XSOLEIL 1周年記念カバー『シネマ』で虎姫コトカ・ヴェール・狂蘭メロコ・ヘックス・ドッピオが歌唱共演。"
+  detailEn: "Kotoka Torahime, Ver Vermillion, Meloco Kyoran, Hex Haywire, and Doppio Dropscythe sang Cinema for XSOLEIL's 1st anniversary."
+  sourceUrl: https://www.youtube.com/watch?v=AVkuhPlcNnY
+  autoDerived: false
+  addedVia: master
+- id: rel-show-oekaki-ayane-meruto
+  fromLiverId: ayane-shirasa
+  toLiverId: meruto-kuramochi
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "オフコラボ: お絵描き雑談しらさくが"
+  labelEn: "Off-Collab: Drawing & Chat"
+  detailJa: "白砂あやねと倉持めるとがオフコラボでお絵描き雑談配信を実施。"
+  detailEn: "Ayane Shirasa and Meruto Kuramochi held an off-collab drawing and talk stream."
+  sourceUrl: https://www.youtube.com/watch?v=52FchvSwVjY
+  autoDerived: false
+  addedVia: master
+- id: rel-show-oekaki-ayane-sango
+  fromLiverId: ayane-shirasa
+  toLiverId: sango-suo
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "オフコラボ: お絵描き雑談しらさくが"
+  labelEn: "Off-Collab: Drawing & Chat"
+  detailJa: "白砂あやねが周央サンゴをモデルに迎えてオフコラボお絵描き雑談を実施。"
+  detailEn: "Ayane Shirasa hosted Sango Suo for an off-collab drawing and talk stream."
+  sourceUrl: https://www.youtube.com/watch?v=E2DKmRYksMs
+  autoDerived: false
+  addedVia: master
+- id: rel-show-offcollab-ayane-nei
+  fromLiverId: ayane-shirasa
+  toLiverId: ponto-nei
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "オフコラボ: 激辛食事＆雑談"
+  labelEn: "Off-Collab: Spicy Food Talk"
+  detailJa: "白砂あやねと先斗寧が『あらなみマイクラ』後に初オフコラボの激辛食事配信を実施。"
+  detailEn: "Ayane Shirasa and Nei Ponto held their first off-collab spicy food stream following Aranami Minecraft."
+  sourceUrl: https://www.youtube.com/watch?v=hD4cppmTgRE
+  autoDerived: false
+  addedVia: master
+- id: rel-game-repo-nozomi-ayane
+  fromLiverId: nozomi-ishigami
+  toLiverId: ayane-shirasa
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: R.E.P.O."
+  labelEn: "Game Collab: R.E.P.O."
+  detailJa: "石神のぞみと『うみゃみー』（白砂あやね・水面まどか）の3名で『R.E.P.O.』コラボ配信を実施。"
+  detailEn: "Nozomi Ishigami teamed up with Umyammy (Ayane Shirasa and Madoka Minamo) in R.E.P.O."
+  sourceUrl: https://www.youtube.com/watch?v=V7OCDAhpjmg
+  autoDerived: false
+  addedVia: master
+- id: rel-show-watchalong-momo-emma
+  fromLiverId: momo-azuchi
+  toLiverId: emma-august
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "企画共演: 映画同時視聴"
+  labelEn: "Watchalong: Psycho Goreman"
+  detailJa: "安土桃・えま★おうがすと・伏見ガクの3名で映画『サイコ・ゴアマン』同時視聴コラボを実施。"
+  detailEn: "Momo Azuchi, Emma August, and Gaku Fushimi hosted a Psycho Goreman watchalong together."
+  sourceUrl: https://www.youtube.com/watch?v=Sy6fqbmrL9A
+  autoDerived: false
+  addedVia: master
+- id: rel-show-watchalong-momo-gaku
+  fromLiverId: momo-azuchi
+  toLiverId: gaku-fushimi
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "企画共演: 映画同時視聴"
+  labelEn: "Watchalong: Psycho Goreman"
+  detailJa: "安土桃・えま★おうがすと・伏見ガクの3名で映画『サイコ・ゴアマン』同時視聴コラボを実施。"
+  detailEn: "Momo Azuchi, Emma August, and Gaku Fushimi hosted a Psycho Goreman watchalong together."
+  sourceUrl: https://www.youtube.com/watch?v=Sy6fqbmrL9A
+  autoDerived: false
+  addedVia: master
+- id: rel-game-apex-momo-ex
+  fromLiverId: momo-azuchi
+  toLiverId: ex-albio
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: APEX Legends"
+  labelEn: "Game Collab: APEX Legends"
+  detailJa: "社築・安土桃・エクス・アルビオの3名で『APEX Legends』コラボ配信を実施。"
+  detailEn: "Kizuku Yashiro, Momo Azuchi, and Ex Albio squadded up for an APEX Legends coaching collab."
+  sourceUrl: https://www.youtube.com/watch?v=T2MIgMx7tbk
+  autoDerived: false
+  addedVia: master
+- id: rel-game-sf6-momo-yashiro
+  fromLiverId: momo-azuchi
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: ストリートファイター6 (にじスト部)"
+  labelEn: "Game Collab: Street Fighter 6"
+  detailJa: "安土桃と社築が『ストリートファイター6』にじスト部コラボ配信で対戦・練習を実施。"
+  detailEn: "Momo Azuchi and Kizuku Yashiro practiced and battled together in Street Fighter 6."
+  sourceUrl: https://www.youtube.com/watch?v=Jdrt8AE6mac
+  autoDerived: false
+  addedVia: master
+- id: rel-music-beateater-taka-petra
+  fromLiverId: taka-radjiman
+  toLiverId: petra-gurin
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: Beat Eater"
+  labelEn: "Cover: Beat Eater"
+  detailJa: "タカ・ラジマンとペトラ グリンが『Beat Eater』デュエットカバー動画を公開。"
+  detailEn: "Taka Radjiman and Petra Gurin released a duet cover of Police Piccadilly's Beat Eater."
+  sourceUrl: https://www.youtube.com/watch?v=KMPXMXFaVnA
+  autoDerived: false
+  addedVia: master
+- id: rel-music-cendrillon-taka-enna
+  fromLiverId: taka-radjiman
+  toLiverId: enna-alouette
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: サンドリヨン"
+  labelEn: "Cover: Cendrillon"
+  detailJa: "タカ・ラジマンとエナー・アールウェットが『サンドリヨン』デュエットカバー動画を公開。"
+  detailEn: "Taka Radjiman and Enna Alouette released a duet cover of Signal-P's Cendrillon."
+  sourceUrl: https://www.youtube.com/watch?v=7SxR2F6-8L8
+  autoDerived: false
+  addedVia: master
+- id: rel-music-getcha-taka-suha
+  fromLiverId: taka-radjiman
+  toLiverId: suha-min
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: Getcha!"
+  labelEn: "Cover: Getcha!"
+  detailJa: "タカ・ラジマンとミン・スゥーハが『Getcha!』デュエットカバー動画を公開。"
+  detailEn: "Taka Radjiman and Suha Min released a duet cover of Giga & KIRA's Getcha!."
+  sourceUrl: https://www.youtube.com/watch?v=OQ_cf-7ZAT4
+  autoDerived: false
+  addedVia: master
+- id: rel-music-stepuplove-taka-chima
+  fromLiverId: taka-radjiman
+  toLiverId: chima-machita
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: ステップアップLOVE"
+  labelEn: "Cover: Step Up LOVE"
+  detailJa: "タカ・ラジマンと町田ちまが『ステップアップLOVE』リミックスカバー動画を公開。"
+  detailEn: "Taka Radjiman and Chima Machita released a remix cover of DAOKO x Yasuyuki Okamura's Step Up LOVE."
+  sourceUrl: https://www.youtube.com/watch?v=DDanWrU3K4A
+  autoDerived: false
+  addedVia: master
+- id: rel-game-picopark-hyona-oliver
+  fromLiverId: hyona-elatiora
+  toLiverId: oliver-evans
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 国際 PICO PARK コラボ"
+  labelEn: "Game Collab: International PICO PARK"
+  detailJa: "ヒョナ・エラティオラ、タカ・ラジマン、オリバー・エバンス、オ・ジユらが参加した国際PICO PARKコラボで共演。"
+  detailEn: "Hyona Elatiora, Taka Radjiman, Oliver Evans, and Oh Jiyu teamed up in an international PICO PARK collab."
+  sourceUrl: https://www.youtube.com/watch?v=sOjK0sZ1GkA
+  autoDerived: false
+  addedVia: master
+- id: rel-game-picopark-hyona-jiyu
+  fromLiverId: hyona-elatiora
+  toLiverId: oh-jiyu
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 国際 PICO PARK コラボ"
+  labelEn: "Game Collab: International PICO PARK"
+  detailJa: "ヒョナ・エラティオラ、タカ・ラジマン、オリバー・エバンス、オ・ジユらが参加した国際PICO PARKコラボで共演。"
+  detailEn: "Hyona Elatiora, Taka Radjiman, Oliver Evans, and Oh Jiyu teamed up in an international PICO PARK collab."
+  sourceUrl: https://www.youtube.com/watch?v=sOjK0sZ1GkA
+  autoDerived: false
+  addedVia: master
+- id: rel-game-picopark-taka-oliver
+  fromLiverId: taka-radjiman
+  toLiverId: oliver-evans
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 国際 PICO PARK コラボ"
+  labelEn: "Game Collab: International PICO PARK"
+  detailJa: "ヒョナ・エラティオラ、タカ・ラジマン、オリバー・エバンス、オ・ジユらが参加した国際PICO PARKコラボで共演。"
+  detailEn: "Hyona Elatiora, Taka Radjiman, Oliver Evans, and Oh Jiyu teamed up in an international PICO PARK collab."
+  sourceUrl: https://www.youtube.com/watch?v=sOjK0sZ1GkA
+  autoDerived: false
+  addedVia: master
+- id: rel-game-picopark-taka-jiyu
+  fromLiverId: taka-radjiman
+  toLiverId: oh-jiyu
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 国際 PICO PARK コラボ"
+  labelEn: "Game Collab: International PICO PARK"
+  detailJa: "ヒョナ・エラティオラ、タカ・ラジマン、オリバー・エバンス、オ・ジユらが参加した国際PICO PARKコラボで共演。"
+  detailEn: "Hyona Elatiora, Taka Radjiman, Oliver Evans, and Oh Jiyu teamed up in an international PICO PARK collab."
+  sourceUrl: https://www.youtube.com/watch?v=sOjK0sZ1GkA
+  autoDerived: false
+  addedVia: master
