@@ -430,9 +430,9 @@ describe("knowledge graph builder & insights", () => {
     const ayaneNode = snapshot.nodes.find((n) => n.id === "ayane-shirasa");
     expect(nagiNode?.degree).toBeGreaterThanOrEqual(4);
     expect(hyonaNode?.degree).toBeGreaterThanOrEqual(12);
-    expect(chitoseNode?.degree).toBeGreaterThanOrEqual(11);
+    expect(chitoseNode?.degree).toBeGreaterThanOrEqual(16);
     expect(miyakoNode?.degree).toBeGreaterThanOrEqual(30);
-    expect(roaNode?.degree).toBeGreaterThanOrEqual(10);
+    expect(roaNode?.degree).toBeGreaterThanOrEqual(20);
     expect(ohJiyuNode?.degree).toBeGreaterThanOrEqual(5);
     expect(akiraRayNode?.degree).toBeGreaterThanOrEqual(5);
     expect(ryuHariNode?.degree).toBeGreaterThanOrEqual(3);
@@ -447,21 +447,21 @@ describe("knowledge graph builder & insights", () => {
     expect(melissaNode?.degree).toBeGreaterThanOrEqual(14);
     expect(ninaNode?.degree).toBeGreaterThanOrEqual(7);
     expect(reoNode?.degree).toBeGreaterThanOrEqual(10);
-    expect(mystaNode?.degree).toBeGreaterThanOrEqual(11);
+    expect(mystaNode?.degree).toBeGreaterThanOrEqual(14);
     expect(mayuzumiNode?.degree).toBeGreaterThanOrEqual(14);
     expect(axiaNode?.degree).toBeGreaterThanOrEqual(14);
     expect(natsumeNode?.degree).toBeGreaterThanOrEqual(20);
     expect(hexNode?.degree).toBeGreaterThanOrEqual(11);
-    expect(meijiNode?.degree).toBeGreaterThanOrEqual(10);
-    expect(kasumiNode?.degree).toBeGreaterThanOrEqual(12);
+    expect(meijiNode?.degree).toBeGreaterThanOrEqual(14);
+    expect(kasumiNode?.degree).toBeGreaterThanOrEqual(13);
     expect(kyoNode?.degree).toBeGreaterThanOrEqual(25);
     expect(zealNode?.degree).toBeGreaterThanOrEqual(14);
-    expect(kaelixNode?.degree).toBeGreaterThanOrEqual(10);
+    expect(kaelixNode?.degree).toBeGreaterThanOrEqual(15);
     expect(moneNode?.degree).toBeGreaterThanOrEqual(16);
     expect(momoNode?.degree).toBeGreaterThanOrEqual(12);
     expect(ayaneNode?.degree).toBeGreaterThanOrEqual(12);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
-    expect(minDegree).toBeGreaterThanOrEqual(10);
+    expect(minDegree).toBeGreaterThanOrEqual(12);
 
     // Every liver has at least 1 stream preserved in snapshot
     const liversWithStreams = new Set<string>();

@@ -1980,3 +1980,286 @@
   gameTag: 雀魂
   isMembersOnly: false
   addedVia: master
+- id: cur-EbwMe_YPc7U
+  youtubeVideoId: EbwMe_YPc7U
+  title: "【DEAD BY DAYLIGHT】パッションイングリッシュで逝くデドバ国際コラボ！！【オリバー先生/マナくん/Debone/Zeal/魁星/にじさんじ】"
+  description: "魁星・オリバー・エバンス・緋八マナ・ケイリクス・デボネア・ジール・ギンジョウカによるDead by Daylight国際コラボ配信（魁星チャンネル公開）"
+  hostLiverId: kaisei
+  participantIds:
+    - kaisei
+    - oliver-evans
+    - mana-hibachi
+    - kaelix-debonair
+    - zeal-ginjoka
+  publishedAt: 2025-10-25T16:43:48.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Dead by Daylight
+  isMembersOnly: false
+  addedVia: master
+- id: cur-nAomk0Lqni0
+  youtubeVideoId: nAomk0Lqni0
+  title: "【SUPER BUNNY MAN】 with super alban man 🐰 【NIJISANJI EN | Kaelix Debonair】"
+  description: "ケイリクス・デボネアとアルバーン・ノックスによるSuper Bunny Manデュオコラボ配信（ケイリクス・デボネアチャンネル公開）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - alban-knox
+  publishedAt: 2025-11-11T14:52:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Super Bunny Man
+  isMembersOnly: false
+  addedVia: master
+- id: cur-oTUIxjx9u3w
+  youtubeVideoId: oTUIxjx9u3w
+  title: "【MARIO KART 8】 hopcon rainbow road (with ren!!) 【NIJISANJI EN | Kaelix Debonair】"
+  description: "ケイリクス・デボネアとレン ゾットによるマリオカート8デラックスコラボ配信（ケイリクス・デボネアチャンネル公開）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - ren-zotto
+  publishedAt: 2025-05-02T08:47:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Mario Kart
+  isMembersOnly: false
+  addedVia: master
+- id: cur-9TjiJTShJ8o
+  youtubeVideoId: 9TjiJTShJ8o
+  title: "THE GREAT APE DEBATE (feat. @KaelixDebonair !)"
+  description: "ヴォックス・アクマがケイリクス・デボネアをゲストに迎えた対談コラボ配信（ヴォックス・アクマチャンネル公開）"
+  hostLiverId: vox-akuma
+  participantIds:
+    - vox-akuma
+    - kaelix-debonair
+  publishedAt: 2025-04-06T17:31:23.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-uyUFJoB54jE
+  youtubeVideoId: uyUFJoB54jE
+  title: "【COLLAB】PETRA WONT BULLY ME (Operation Tango)【NIJISANJI EN | Mysta Rias】🕵️‍♂️🦊"
+  description: "ミスタ・リアスとペトラ グリンによるOperation: Tango協力プレイコラボ配信（ミスタ・リアスチャンネル公開）"
+  hostLiverId: mysta-rias
+  participantIds:
+    - mysta-rias
+    - petra-gurin
+  publishedAt: 2021-12-29T14:35:02.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Operation Tango
+  isMembersOnly: false
+  addedVia: master
+- id: cur-eCIj_zX3HXI
+  youtubeVideoId: eCIj_zX3HXI
+  title: "【PUBG】KZHCUP We are the passion family【Fuwa Minato/Mysta Rias/Oliver Evans/NIJISANJI】"
+  description: "KZHCUP PUBG大会での不破湊・ミスタ・リアス・オリバー・エバンスのチームコラボ配信（不破湊チャンネル公開）"
+  hostLiverId: minato-fuwa
+  participantIds:
+    - minato-fuwa
+    - mysta-rias
+    - oliver-evans
+  publishedAt: 2022-09-17T12:50:30.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: PUBG
+  isMembersOnly: false
+  addedVia: master
+- id: cur-nQyYholkW8E
+  youtubeVideoId: nQyYholkW8E
+  title: "【🤜League of Legends】うい！ｗ。MYSTA【ナリ/にじさんじ】"
+  description: "ヤン・ナリとミスタ・リアスによるLeague of Legends交流コラボ配信（ヤン・ナリチャンネル公開）"
+  hostLiverId: yang-nari
+  participantIds:
+    - yang-nari
+    - mysta-rias
+  publishedAt: 2023-02-17T14:43:55.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: League of Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-0mabAM92ie8
+  youtubeVideoId: 0mabAM92ie8
+  title: "【昼やスミ】お！悪魔ちゃんとお茶会~おやつ：知育菓子~【ゲスト:ロアちゃん】"
+  description: "出雲霞の配信企画『昼やスミ』に夢月ロアがゲスト出演した知育菓子お茶会コラボ（出雲霞チャンネル公開）"
+  hostLiverId: kasumi-izumo
+  participantIds:
+    - kasumi-izumo
+    - roa-yuzuki
+  publishedAt: 2019-11-09T10:07:49.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-jel3iRwSMBI
+  youtubeVideoId: jel3iRwSMBI
+  title: "【#ひだまりびより】はじめてのおつかい〜3人で駄菓子やさんにいってみた。【にじさんじ/葉山舞鈴・夢月ロア・シスター・クレア】"
+  description: "葉山舞鈴・夢月ロア・シスター・クレアによる『ひだまりびより』オフコラボ駄菓子企画（シスター・クレアチャンネル公開）"
+  hostLiverId: sister-claire
+  participantIds:
+    - sister-claire
+    - marin-hayama
+    - roa-yuzuki
+  publishedAt: 2019-12-23T12:35:03.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-SC9hc7FigJs
+  youtubeVideoId: SC9hc7FigJs
+  title: "【ARK】小悪魔教室1日目！！りりむまんとアルゲン捕まえるのだ！！2【夢月ロア/魔界ノりりむ/渋谷ハジメ】"
+  description: "夢月ロア・魔界ノりりむ・渋谷ハジメによるにじARK『小悪魔教室』コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - ririmu-makaino
+    - hajime-shibuya
+  publishedAt: 2020-03-12T16:49:13.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: ARK
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ej7dKB_w3xg
+  youtubeVideoId: ej7dKB_w3xg
+  title: "【スプラ】フェスに参加するのだ！【こあくまん＋ちゃいかまん＋ドーラ様】"
+  description: "夢月ロア・魔界ノりりむ・花畑チャイカ・ドーラによるスプラトゥーン2フェス4人コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - ririmu-makaino
+    - chaika-hanabatake
+    - dola
+  publishedAt: 2019-03-16T18:31:25.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-VtXVhTiNqZY
+  youtubeVideoId: VtXVhTiNqZY
+  title: "【Minecraftコラボ】先輩と！にじさば観光【童田明治/郡道美玲/フミ】"
+  description: "童田明治と郡道美玲がフミを案内したMinecraftにじさんじサーバー観光コラボ配信（フミチャンネル公開）"
+  hostLiverId: fumi
+  participantIds:
+    - fumi
+    - meiji-warabeda
+  publishedAt: 2019-11-08T14:08:26.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Lt4RWQraWhM
+  youtubeVideoId: Lt4RWQraWhM
+  title: "ᴄᴏʟʟᴀʙ | FF14 | 最強の11歳と遊ぶ！💜【静凛/にじさんじ】"
+  description: "静凛と童田明治によるFINAL FANTASY XIVコラボ配信（静凛チャンネル公開）"
+  hostLiverId: rin-shizuka
+  participantIds:
+    - rin-shizuka
+    - meiji-warabeda
+  publishedAt: 2019-06-06T18:24:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: FINAL FANTASY XIV
+  isMembersOnly: false
+  addedVia: master
+- id: cur-0R7seB4gbYY
+  youtubeVideoId: 0R7seB4gbYY
+  title: "♡初コラボありめいじすのお家づくり♡"
+  description: "物述有栖と童田明治（ありめいじす）によるMinecraftお家づくり初コラボ配信（物述有栖チャンネル公開）"
+  hostLiverId: alice-mononobe
+  participantIds:
+    - alice-mononobe
+    - meiji-warabeda
+  publishedAt: 2019-03-30T11:47:02.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3qi017tfJ2U
+  youtubeVideoId: 3qi017tfJ2U
+  title: "天才講師”童田明治”先生に来ていただきました。っわ｜FINALFANTASY XIV【にじさんじ/叶】"
+  description: "叶が童田明治を講師に迎えたFINAL FANTASY XIVコラボ配信（叶チャンネル公開）"
+  hostLiverId: kanae
+  participantIds:
+    - kanae
+    - meiji-warabeda
+  publishedAt: 2019-05-29T18:22:23.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: FINAL FANTASY XIV
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Ud2cpmCvFLE
+  youtubeVideoId: Ud2cpmCvFLE
+  title: "よ！~ちとせおねーちゃんと！とっぱつMinecraft！~"
+  description: "宇志海いちごと久遠千歳による突発Minecraftコラボ配信（宇志海いちごチャンネル公開）"
+  hostLiverId: ichigo-ushimi
+  participantIds:
+    - ichigo-ushimi
+    - chitose-kudou
+  publishedAt: 2019-02-23T15:57:21.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-anIIB9o8U6E
+  youtubeVideoId: anIIB9o8U6E
+  title: "くずもちとろあ最終回！"
+  description: "剣持刀也・葛葉・久遠千歳・夢月ロアによる4人コラボ『くずもちとろあ』最終回配信（剣持刀也チャンネル公開）"
+  hostLiverId: kenmochi-toya
+  participantIds:
+    - kenmochi-toya
+    - kuzuha
+    - chitose-kudou
+    - roa-yuzuki
+  publishedAt: 2019-08-29T17:55:35.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-j-Qs9bfee3I
+  youtubeVideoId: j-Qs9bfee3I
+  title: "【マリオカート8DX】にじさんじ先輩vs後輩！マリカGWSP☆彡【にじさんじ/椎名唯華】 HD"
+  description: "先輩チーム（笹木咲・椎名唯華・魔界ノりりむ・鷹宮リオン・竜胆尊）と後輩チーム（リゼ・ヘルエスタ・アンジュ・カトリーナ・夢月ロア・久遠千歳ら）によるマリオカート8DX大型コラボ（椎名唯華チャンネル公開）"
+  hostLiverId: yuika-shiina
+  participantIds:
+    - yuika-shiina
+    - saku-sasaki
+    - ririmu-makaino
+    - rion-takamiya
+    - mikoto-rindo
+    - lize-helesta
+    - ange-katrina
+    - roa-yuzuki
+    - chitose-kudou
+  publishedAt: 2019-05-06T16:38:52.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Mario Kart
+  isMembersOnly: false
+  addedVia: master

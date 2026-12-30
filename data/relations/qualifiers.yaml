@@ -4246,3 +4246,237 @@
   sourceUrl: https://www.youtube.com/watch?v=Si3UcTsU7-4
   autoDerived: false
   addedVia: master
+- id: rel-game-dbd-kaisei-kaelix
+  fromLiverId: kaisei
+  toLiverId: kaelix-debonair
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Dead by Daylight 国際コラボ"
+  labelEn: "Game Collab: Dead by Daylight"
+  detailJa: "魁星・オリバー・エバンス・緋八マナ・ケイリクス・デボネア・ジール・ギンジョウカによるDead by Daylight国際コラボで共演。"
+  detailEn: "Kaisei, Oliver Evans, Mana Hibachi, Kaelix Debonair, and Zeal Ginjoka teamed up in a cross-branch Dead by Daylight collab."
+  sourceUrl: https://www.youtube.com/watch?v=EbwMe_YPc7U
+  autoDerived: false
+  addedVia: master
+- id: rel-game-sbm-kaelix-alban
+  fromLiverId: kaelix-debonair
+  toLiverId: alban-knox
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Super Bunny Man"
+  labelEn: "Game Collab: Super Bunny Man"
+  detailJa: "ケイリクス・デボネアとアルバーン・ノックスが『Super Bunny Man』のデュオ協力配信で共演。"
+  detailEn: "Kaelix Debonair and Alban Knox teamed up for a duo Super Bunny Man collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=nAomk0Lqni0
+  autoDerived: false
+  addedVia: master
+- id: rel-game-mk8-kaelix-ren
+  fromLiverId: kaelix-debonair
+  toLiverId: ren-zotto
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: マリオカート8DX"
+  labelEn: "Game Collab: Mario Kart 8 Deluxe"
+  detailJa: "ケイリクス・デボネアとレン ゾットが『Mario Kart 8 Deluxe』のデュオコラボ配信で共演。"
+  detailEn: "Kaelix Debonair and Ren Zotto raced together in a Mario Kart 8 Deluxe collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=oTUIxjx9u3w
+  autoDerived: false
+  addedVia: master
+- id: rel-show-debate-vox-kaelix
+  fromLiverId: vox-akuma
+  toLiverId: kaelix-debonair
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "企画共演: THE GREAT APE DEBATE"
+  labelEn: "Show Collab: THE GREAT APE DEBATE"
+  detailJa: "ヴォックス・アクマの対談企画『THE GREAT APE DEBATE』にケイリクス・デボネアがゲスト出演。"
+  detailEn: "Kaelix Debonair guested on Vox Akuma's talk show stream THE GREAT APE DEBATE."
+  sourceUrl: https://www.youtube.com/watch?v=9TjiJTShJ8o
+  autoDerived: false
+  addedVia: master
+- id: rel-game-tango-mysta-petra
+  fromLiverId: mysta-rias
+  toLiverId: petra-gurin
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Operation: Tango"
+  labelEn: "Game Collab: Operation: Tango"
+  detailJa: "ミスタ・リアスとペトラ グリンがスパイ協力ゲーム『Operation: Tango』のデュオコラボで共演。"
+  detailEn: "Mysta Rias and Petra Gurin partnered up as co-op agents in Operation: Tango."
+  sourceUrl: https://www.youtube.com/watch?v=uyUFJoB54jE
+  autoDerived: false
+  addedVia: master
+- id: rel-tournament-kzhcup-fuwa-mysta
+  fromLiverId: minato-fuwa
+  toLiverId: mysta-rias
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: KZHCUP PUBG (Passion Family)"
+  labelEn: "Tournament Team: KZHCUP PUBG"
+  detailJa: "KZHCUP PUBG大会にて不破湊・ミスタ・リアス・オリバー・エバンスがチーム『Passion Family』を結成。"
+  detailEn: "Minato Fuwa, Mysta Rias, and Oliver Evans competed together as Passion Family in KZHCUP PUBG."
+  sourceUrl: https://www.youtube.com/watch?v=eCIj_zX3HXI
+  autoDerived: false
+  addedVia: master
+- id: rel-game-lol-nari-mysta
+  fromLiverId: yang-nari
+  toLiverId: mysta-rias
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: League of Legends"
+  labelEn: "Game Collab: League of Legends"
+  detailJa: "ヤン・ナリとミスタ・リアスが『League of Legends』のコラボ配信で交流。"
+  detailEn: "Yang Nari and Mysta Rias played League of Legends together in an EN/KR collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=nQyYholkW8E
+  autoDerived: false
+  addedVia: master
+- id: rel-show-hiruyasumi-kasumi-roa
+  fromLiverId: kasumi-izumo
+  toLiverId: roa-yuzuki
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "企画共演: 昼やスミ ゲスト回"
+  labelEn: "Guest Collab: Hiruyasumi"
+  detailJa: "出雲霞の企画『昼やスミ』に夢月ロアがゲスト出演し、知育菓子お茶会コラボを実施。"
+  detailEn: "Yuzuki Roa appeared as a guest on Kasumi Izumo's Hiruyasumi tea-party collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=0mabAM92ie8
+  autoDerived: false
+  addedVia: master
+- id: rel-show-hidamari-claire-roa
+  fromLiverId: sister-claire
+  toLiverId: roa-yuzuki
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "企画共演: #ひだまりびより"
+  labelEn: "Off-Collab: Hidamari Biyori"
+  detailJa: "葉山舞鈴・夢月ロア・シスター・クレアの3名によるオフコラボ企画『#ひだまりびより』で駄菓子屋おつかいを実施。"
+  detailEn: "Marin Hayama, Yuzuki Roa, and Sister Claire teamed up for the Hidamari Biyori off-collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=jel3iRwSMBI
+  autoDerived: false
+  addedVia: master
+- id: rel-game-ark-roa-hajime
+  fromLiverId: roa-yuzuki
+  toLiverId: hajime-shibuya
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: にじARK 小悪魔教室"
+  labelEn: "Game Collab: Nijisanji ARK"
+  detailJa: "夢月ロア・魔界ノりりむ・渋谷ハジメの3名によるにじARK『小悪魔教室』コラボ配信で共演。"
+  detailEn: "Yuzuki Roa, Ririmu Makaino, and Hajime Shibuya teamed up in Nijisanji ARK."
+  sourceUrl: https://www.youtube.com/watch?v=SC9hc7FigJs
+  autoDerived: false
+  addedVia: master
+- id: rel-game-spla-roa-chaika
+  fromLiverId: roa-yuzuki
+  toLiverId: chaika-hanabatake
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: スプラトゥーン2 フェス"
+  labelEn: "Game Collab: Splatoon 2 Splatfest"
+  detailJa: "夢月ロア・魔界ノりりむ・花畑チャイカ・ドーラの4名でスプラトゥーン2フェス配信を実施。"
+  detailEn: "Yuzuki Roa, Ririmu Makaino, Chaika Hanabatake, and Dola teamed up for a Splatoon 2 Splatfest stream."
+  sourceUrl: https://www.youtube.com/watch?v=ej7dKB_w3xg
+  autoDerived: false
+  addedVia: master
+- id: rel-game-mc-fumi-meiji
+  fromLiverId: fumi
+  toLiverId: meiji-warabeda
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Minecraft にじ鯖観光"
+  labelEn: "Game Collab: Minecraft Server Tour"
+  detailJa: "童田明治と郡道美玲がフミにMinecraftにじさんじサーバーを案内するコラボ配信で共演。"
+  detailEn: "Meiji Warabeda guided Fumi on a tour of the Nijisanji Minecraft server."
+  sourceUrl: https://www.youtube.com/watch?v=VtXVhTiNqZY
+  autoDerived: false
+  addedVia: master
+- id: rel-game-ff14-rin-meiji
+  fromLiverId: rin-shizuka
+  toLiverId: meiji-warabeda
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: FF14 コラボ"
+  labelEn: "Game Collab: FINAL FANTASY XIV"
+  detailJa: "静凛と童田明治が『FINAL FANTASY XIV』コラボ配信で共演。"
+  detailEn: "Rin Shizuka and Meiji Warabeda played FINAL FANTASY XIV together in a collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=Lt4RWQraWhM
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-arimeijisu-alice-meiji
+  fromLiverId: alice-mononobe
+  toLiverId: meiji-warabeda
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コンビ愛称: ありめいじす"
+  labelEn: "Combo: AriMeijis"
+  detailJa: "物述有栖と童田明治のコンビ『ありめいじす』としてMinecraftお家づくりコラボを実施。"
+  detailEn: "Alice Mononobe and Meiji Warabeda collaborated on Minecraft house-building as AriMeijis."
+  sourceUrl: https://www.youtube.com/watch?v=0R7seB4gbYY
+  autoDerived: false
+  addedVia: master
+- id: rel-game-ff14-kanae-meiji
+  fromLiverId: kanae
+  toLiverId: meiji-warabeda
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: FF14 講師コラボ"
+  labelEn: "Game Collab: FFXIV Lesson"
+  detailJa: "叶が童田明治を講師に招いて『FINAL FANTASY XIV』を遊ぶコラボ配信を実施。"
+  detailEn: "Kanae invited Meiji Warabeda as an FFXIV mentor for a collaborative stream."
+  sourceUrl: https://www.youtube.com/watch?v=3qi017tfJ2U
+  autoDerived: false
+  addedVia: master
+- id: rel-game-mc-ichigo-chitose
+  fromLiverId: ichigo-ushimi
+  toLiverId: chitose-kudou
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Minecraft 突発コラボ"
+  labelEn: "Game Collab: Minecraft"
+  detailJa: "宇志海いちごと久遠千歳が突発Minecraftコラボ配信で共演。"
+  detailEn: "Ichigo Ushimi and Chitose Kudou teamed up for an impromptu Minecraft collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=Ud2cpmCvFLE
+  autoDerived: false
+  addedVia: master
+- id: rel-combo-kuzumochitoroa-roa-chitose
+  fromLiverId: roa-yuzuki
+  toLiverId: chitose-kudou
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コラボユニット: くずもちとろあ"
+  labelEn: "Collab Group: Kuzumochitoroa"
+  detailJa: "剣持刀也・葛葉・久遠千歳・夢月ロアの4名ユニット『くずもちとろあ』として共演。"
+  detailEn: "Toya Kenmochi, Kuzuha, Chitose Kudou, and Yuzuki Roa collaborated together as Kuzumochitoroa."
+  sourceUrl: https://www.youtube.com/watch?v=anIIB9o8U6E
+  autoDerived: false
+  addedVia: master
+- id: rel-game-mk8-yuika-chitose
+  fromLiverId: yuika-shiina
+  toLiverId: chitose-kudou
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "企画共演: マリカGWSP 先輩vs後輩"
+  labelEn: "Collab Event: Mario Kart GWSP"
+  detailJa: "『マリオカート8DX にじさんじ先輩vs後輩！マリカGWSP』に椎名唯華・夢月ロア・久遠千歳らが参加し共演。"
+  detailEn: "Yuika Shiina, Yuzuki Roa, Chitose Kudou, and peers faced off in the Mario Kart 8DX Senpai vs Kouhai GWSP."
+  sourceUrl: https://www.youtube.com/watch?v=j-Qs9bfee3I
+  autoDerived: false
+  addedVia: master
