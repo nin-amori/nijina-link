@@ -1646,7 +1646,11 @@ app.get("*", async (c) => {
     pathname.startsWith("/data/") ||
     /\.[a-zA-Z0-9]+$/.test(pathname);
 
-  if (pathname.startsWith("/api/") || isStaticAsset) {
+  if (pathname.startsWith("/api/")) {
+    return c.json({ error: "Not found" }, 404, { "Cache-Control": "no-store" });
+  }
+
+  if (isStaticAsset) {
     return c.env.ASSETS.fetch(c.req.raw);
   }
 

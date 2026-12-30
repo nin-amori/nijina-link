@@ -2,14 +2,28 @@ const baseUrl = (process.env.SMOKE_BASE_URL ?? "http://127.0.0.1:5173").replace(
 const smokeStage = process.env.SMOKE_STAGE ?? "full";
 
 async function assertOk(path: string, check?: (body: string) => void): Promise<Response> {
-  const res = await fetch(`${baseUrl}${path}`);
-  const text = await res.text();
-  if (!res.ok) {
-    throw new Error(`GET ${path} failed with ${res.status}: ${text.slice(0, 200)}`);
+  const maxAttempts = smokeStage === "canary" ? 1 : 4;
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await fetch(`${baseUrl}${path}`, {
+        headers: { "Cache-Control": "no-cache" },
+      });
+      const text = await res.text();
+      if (!res.ok) {
+        throw new Error(`GET ${path} failed with ${res.status}: ${text.slice(0, 200)}`);
+      }
+      if (check) check(text);
+      console.log(`PASS GET ${path} (${res.status})${attempt > 1 ? ` [attempt ${attempt}]` : ""}`);
+      return res;
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 4000));
+      }
+    }
   }
-  if (check) check(text);
-  console.log(`PASS GET ${path} (${res.status})`);
-  return res;
+  throw lastError;
 }
 
 async function run() {

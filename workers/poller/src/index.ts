@@ -203,7 +203,7 @@ async function pollUnofficialClips(
       try {
         const res = await fetch(feed.url, {
           signal: abortController.signal,
-          headers: { "User-Agent": "nijina-link-poller/0.2 (+https://nijina.link)" },
+          headers: { "User-Agent": "nijina-link-poller/0.3 (+https://nijina.link)" },
         });
         if (!res.ok) return;
         const xml = await res.text();

@@ -236,8 +236,8 @@ jobs:
               echo "KV_FLIPPED=1" >> "$GITHUB_ENV"
               echo "Switched active_snapshot_key -> $NEW_SNAPSHOT_KEY, active_clips_key -> $NEW_CLIPS_KEY, active_changelog_key -> $NEW_CHANGELOG_KEY"
             fi
-            echo "Waiting 20s for global edge propagation..."
-            sleep 20
+            echo "Waiting 30s for global edge propagation..."
+            sleep 30
             cd ../..
             SMOKE_STAGE=full pnpm run smoke
           else
