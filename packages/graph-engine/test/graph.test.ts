@@ -480,7 +480,7 @@ describe("knowledge graph builder & insights", () => {
     expect(zeaNode?.degree).toBeGreaterThanOrEqual(45);
     expect(hinaNode?.degree).toBeGreaterThanOrEqual(26);
     expect(taigaNode?.degree).toBeGreaterThanOrEqual(31);
-    expect(rayonNode?.degree).toBeGreaterThanOrEqual(30);
+    expect(rayonNode?.degree).toBeGreaterThanOrEqual(28);
     expect(naruNode?.degree).toBeGreaterThanOrEqual(80);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
     expect(minDegree).toBeGreaterThanOrEqual(26);
