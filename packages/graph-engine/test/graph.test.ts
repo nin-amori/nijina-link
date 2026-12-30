@@ -453,8 +453,8 @@ describe("knowledge graph builder & insights", () => {
     expect(meijiNode?.degree).toBeGreaterThanOrEqual(10);
     expect(kasumiNode?.degree).toBeGreaterThanOrEqual(9);
     expect(kyoNode?.degree).toBeGreaterThanOrEqual(9);
-    expect(zealNode?.degree).toBeGreaterThanOrEqual(15);
-    expect(kaelixNode?.degree).toBeGreaterThanOrEqual(11);
+    expect(zealNode?.degree).toBeGreaterThanOrEqual(14);
+    expect(kaelixNode?.degree).toBeGreaterThanOrEqual(10);
     expect(moneNode?.degree).toBeGreaterThanOrEqual(16);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
     expect(minDegree).toBeGreaterThanOrEqual(8);

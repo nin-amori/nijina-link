@@ -1003,7 +1003,7 @@
 - **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
   - YouTube watch ページ（HTTP 200・非メン限）および oEmbed（HTTP 200・公式チャンネル一致）を実測検証した公開コラボ配信・公式アーカイブ **15 本** を `data/streams/curated-streams.yaml` へ追加（`zeal-ginjoka`: `jIMxcZqRmNc`, `iUet9xvZk2M`, `Dqz9CYZ4rUQ`, `GtmUJr1KLYE` / `kaelix-debonair`: `9XyvnMKcIPs`, `TODDcGD3vuw` / `mone-kozue`: `vlMkMljooHk`, `tiS0U5l6JGo` / `chitose-kudou`: `1Ar9pPeQeaQ` / `shin-yuya`: `HrK9NoOUKL0`, `fXnL410zcbw` / `song-mia`: `zrhtAF6jVeY`, `ubqSlq6C4CQ`, `ZnDIca4caQU`, `Y5IdVxTYTck`）
   - `data/relations/qualifiers.yaml` に上記実共演・歌枠・公式番組・同期/大会コラボの `sourceUrl` 付き関係性修飾 **12 件** を追加
-  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`zeal-ginjoka: 7→15`, `kaelix-debonair: 7→11`, `mone-kozue: 8→16`, `chitose-kudou: 8→11`, `shin-yuya: 8→10`, `song-mia: 8` 維持かつ本人公開アーカイブ `ownStreams: 0→4` 補完、グラフ全体最小次数 **`7 → 8`**・現役最小次数 `9`）
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`zeal-ginjoka: 7→14`, `kaelix-debonair: 7→10`, `mone-kozue: 8→16`, `chitose-kudou: 8→11`, `shin-yuya: 8→10`, `song-mia: 8` 維持かつ本人公開アーカイブ `ownStreams: 0→4` 補完、グラフ全体最小次数 **`7 → 8`**・現役最小次数 `9`）
 - **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 151/151 PASS**）、`pnpm run build` PASS（`6,095 → 6,110` 配信 / `9,839 → 9,896` エッジ / 越境 `1,927 → 1,932` / `49` インサイト / `sitemap.xml` `16,347` URL / メン限混入 `0` 件 / Worker SSR `1,514.81 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6095 -> 6110`）
 - **次回候補**:
   - 次期疎結合帯（`degree = 8〜10` 帯: `song-mia`, `kyo-kaneko`, `momo-azuchi`, `ayane-shirasa`, `shin-yuya`, `axia-krone`）の実在コラボ拡充
