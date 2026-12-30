@@ -1163,6 +1163,86 @@ describe("collaborator extraction golden set", () => {
     ]);
   });
 
+  it("guards #マティーニダンス #綺沙良, MARiA様, Soma Genda, 闇ノ社, and #あの8人でナユタンメドレー solo links while keeping real collabs", () => {
+    const martiniDanceSolo = extractCollaborators(
+      {
+        title: "『 演じないあたしのまま、I will shine until the end 』🍸 #マティーニダンス #綺沙良",
+        description: "Original: https://www.youtube.com/watch?v=wJwacpiYLFM #shorts #踊ってみた",
+        hostLiverId: "uki-violeta",
+      },
+      dataset.livers
+    );
+    expect(martiniDanceSolo.participantIds).toEqual(["uki-violeta"]);
+
+    const martiniDanceRealCollab = extractCollaborators(
+      {
+        title: "綺沙良とマティーニダンス踊ってみた！ #shorts",
+        description: "先輩とコラボ！",
+        hostLiverId: "uki-violeta",
+      },
+      dataset.livers
+    );
+    expect(martiniDanceRealCollab.participantIds.sort()).toEqual(["kisara", "uki-violeta"]);
+
+    const mariaAndYaminoshaSolo = extractCollaborators(
+      {
+        title: "〖 #西園チグサ生誕祭2026 〗✧ BIRTHDAY 3D DANCE LIVE ✧",
+        description:
+          "「極楽浄土」 ■音楽｜MARiA様 ■inst｜symny様\nそう、闇ノ社に勤めるカイジンが！",
+        hostLiverId: "chigusa-nishizono",
+      },
+      dataset.livers
+    );
+    expect(mariaAndYaminoshaSolo.participantIds).toEqual(["chigusa-nishizono"]);
+
+    const somaGendaWithRealCollab = extractCollaborators(
+      {
+        title: "【3D Live Cover】Sun and Moon - aespa【セフィナ マリアマリオネット シスター・クレア 倉持めると】",
+        description:
+          "作曲: Soma Genda, Dirty Orange, ERECA\n歌唱: セフィナ@Seffyna / マリアマリオネット@MariaMarionette / シスター・クレア@Sister_Claire / 倉持めると@KuramochiMeruto",
+        hostLiverId: "seffyna",
+      },
+      dataset.livers
+    );
+    expect(somaGendaWithRealCollab.participantIds.sort()).toEqual([
+      "maria-marionette",
+      "meruto-kuramochi",
+      "seffyna",
+      "sister-claire",
+    ]);
+
+    const nayutanMedleySoloLinks = extractCollaborators(
+      {
+        title: "【#あの8人でナユタンメドレー】猫猫的宇宙論 / 天ヶ瀬むゆ ₍cover₎",
+        description:
+          "Illustration＆Vocal：天ヶ瀬むゆ 〰〰〰 #あの8人でナユタンメドレー 【 先斗寧 】 https://youtu.be/35wvqpbBtDU 【 四季凪アキラ 】 https://youtu.be/ZDYxtnwrvS4 【 風楽奏斗 】 https://youtu.be/lKqoSZQBiaU",
+        hostLiverId: "muyu-amagase",
+      },
+      dataset.livers
+    );
+    expect(nayutanMedleySoloLinks.participantIds).toEqual(["muyu-amagase"]);
+
+    const nayutanMedleyGroupCover = extractCollaborators(
+      {
+        title: "【#あの8人でナユタンメドレー】エイリアンエイリアン【covered by あの8人/にじさんじ】",
+        description:
+          "あの8人▽ 四季凪アキラ @ShikinagiAkira セラフ・ダズルガーデン @SeraphDazzlegarden 風楽奏斗 @FuraKanato 渡会雲雀 @WataraiHibari 天ヶ瀬むゆ @AmagaseMuyu 海妹四葉 @UmiseYotsuha 鏑木ろこ @KaburakiRoco 先斗寧 @PontoNei",
+        hostLiverId: "ponto-nei",
+      },
+      dataset.livers
+    );
+    expect(nayutanMedleyGroupCover.participantIds.sort()).toEqual([
+      "akira-shikinagi",
+      "hibari-watarai",
+      "kanato-fura",
+      "muyu-amagase",
+      "ponto-nei",
+      "roco-kaburaki",
+      "seraph-dazzlegarden",
+      "yotsuha-umise",
+    ]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

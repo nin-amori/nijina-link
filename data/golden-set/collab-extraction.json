@@ -248,5 +248,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["belmond-banderas"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-martini-dance-maria-soma-genda-yaminosha-and-nayutan-relay",
+    "title": "『 演じないあたしのまま 』 #マティーニダンス #綺沙良",
+    "description": "Original: https://www.youtube.com/watch?v=wJwacpiYLFM\n「極楽浄土」 ■音楽｜MARiA様\nLyrics：師走ゆき・Soma Genda Music：Dirty Orange・Soma Genda\nそう、闇ノ社に勤めるカイジンが！\n〰〰〰\n#あの8人でナユタンメドレー\n【 先斗寧 】 https://youtu.be/35wvqpbBtDU\n【 風楽奏斗 】 https://youtu.be/lKqoSZQBiaU\n【 海妹四葉 】 https://youtu.be/scCrQ2gfG3k",
+    "hostLiverId": "uki-violeta",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["uki-violeta"],
+    "expectedExcluded": false
   }
 ]

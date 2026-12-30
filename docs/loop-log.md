@@ -936,6 +936,19 @@
   - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 94（2026-12-30）— 日次自律ループ: 踊ってみた原曲タグ（`#マティーニダンス #綺沙良`）・外部音楽クレジット（`MARiA様`/`Soma Genda`）・`闇ノ社`・ナユタンメドレー個別リンクのコラボ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,470` 件・公開配信 `6,078` 件 / `9,830` エッジ / 越境 `1,930` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/feed.xml`（`200`）・`/sitemap.xml`（`200`）・`/api/snapshot`（`200`, メン限混入 `0` 件・配信 `0` 件ライバー `0` 名・最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）正常。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green（Loop B `526493...` / `526402...`・Loop A `526347...`・Loop C `526331...`）。一方、本番 `6,078` 件の音楽・踊ってみた Shorts・ボイスドラマのコラボ抽出を監査した結果、① 踊ってみた Shorts の原曲アーティストタグ `#マティーニダンス #綺沙良`（`rss-7luZaOLUwdk`, `uki-violeta` → `kisara` 誤検出、一方 `らぶスノ` の `#ボクラノヨル` 実コラボ `rss-LXwoY1aWBaM` は維持対象）、② 3Dダンスライブ/カバー概要欄の外部音楽クレジット `MARiA様`（`rss-R50YIQPAaRo` `極楽浄土` → `maria-marionette` 誤検出）および `Soma Genda`（`rss-qQsuzQjNZ5A`, `rss-tl9HpZmzV08` → `soma-sakayori` 誤検出）、③ ボイスドラマ概要欄の架空会社名 `闇ノ社`（`rss-CkeEB4lUcGU` → `shu-yamino` 誤検出）、④ `#あの8人でナユタンメドレー` ソロ枠概要欄（`rss-XoH959EkFPY`, `muyu-amagase`）の他メンバー個別カバー動画宣伝リンク一覧による `6` 名誤検出（8人合唱版 `rss-a4kIyl0R0Is` は維持対象）の計 `6` 配信・`11` リンクの誤検出を特定
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `\bMARiA\s*様`（大文字小文字区別）・`\bSoma\s+Genda\b`・`闇ノ社` の安全除外を追加
+  - `stripCollabDescriptionBoilerplate` に `#あの8人でナユタンメドレー` 個別リンク一覧ブロックの安全除去を追加（合唱版 `rss-a4kIyl0R0Is` の出演者一覧は維持）
+  - `extractCollaborators` に `#マティーニダンス` 関連 Shorts で `hostLiverId !== "kisara"` かつ共演表現がない場合の `#綺沙良` 原曲タグ除外を追加（`綺沙良とマティーニダンス踊ってみた` 等の実共演は維持）
+  - 本番 `6,078` 件に対する変更後実モジュール照合で **`6` 配信・`11` リンクの誤検出除去（単独化 `5` 件、真陽性除去・意図しない追加 `0` 件、ゼロ配信ライバー `0` 名）** を確認し、ゴールデンセット 1 ケース（計 `28` ケース）と単体回帰テスト 1 件（6 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 146/146 PASS**）、`pnpm run build` PASS（ローカル `6,078` 配信 / `9,833` エッジ / `49` インサイト / `sitemap.xml` `16,252` URL / Worker SSR `1,513.75 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6078 -> 6078`）
+- **次回候補**:
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
+  - 新着配信・カバー動画に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

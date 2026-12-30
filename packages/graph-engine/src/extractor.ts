@@ -158,6 +158,9 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/Hana\s+no\s+Uta/gi, " ")
     .replace(/ハルカ\s+Haruka/gi, " ")
     .replace(/lulu\.\s*\/\s*Mrs\.?\s*GREEN\s*APPLE/gi, " ")
+    .replace(/\bMARiA\s*様/g, " ")
+    .replace(/\bSoma\s+Genda\b/gi, " ")
+    .replace(/闇ノ社/g, " ")
     .replace(/Naraka\s*:?\s*Bladepoint/gi, " ")
     .replace(/\bNina\s+Bobo\b/gi, " ")
     .replace(/恋愛フィロソフィア/g, " ")
@@ -266,6 +269,10 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     .replace(/(?:◎|●|■|▼)?\s*inst\s*[：:]\s*しの(?=\s|$|https?:\/\/)/gi, " ")
     .replace(/フミ[・･]鈴木勝\s*オリジナルステッカー\s*▼?/g, " ")
     .replace(/ꕤ\s*あやかきミュージック・アワー\s*ꕤ[\s\S]{0,700}?(?=･･━━|ꕤ\s*お問い合わせ|$)/g, " ")
+    .replace(
+      /[~～〰〜\-＝=]{2,}\s*#あの8人でナユタンメドレー(?:\s*【[^】\n]{1,30}】\s*(?:https?:\/\/\S*)?){1,10}/g,
+      " "
+    )
     .replace(/@AkagiWen(?=\s*Kの形には自信があります)/gi, " ")
     .replace(/星川サラ(?:さん|そん)?のオリ曲「Cheeky\s*Wink」/gi, " ")
     .replace(/原本\s*[：:]\s*葛葉さんのテキトーリョク/gi, " ")
@@ -541,6 +548,16 @@ export function extractCollaborators(
   ) {
     cleanedForCollab = cleanedForCollab.replace(
       /(?:\/?\s*#?ジョー・?力一(?:\s*(?:先輩|さん|氏))?|@JoeRikiichi\b)/gi,
+      " "
+    );
+  }
+  if (
+    /#?マティーニダンス/.test(cleanedForCollab) &&
+    stream.hostLiverId !== "kisara" &&
+    !/綺沙良\s*(?:先輩|さん|ちゃん)?と(?:踊|歌|コラボ)/.test(cleanedForCollab)
+  ) {
+    cleanedForCollab = cleanedForCollab.replace(
+      /(?:\/?\s*#綺沙良|綺沙良(?:さん|先輩|ちゃん)?の[『「\s]*#?マティーニダンス[』」\s]*)/g,
       " "
     );
   }
