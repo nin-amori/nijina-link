@@ -1243,6 +1243,54 @@ describe("collaborator extraction golden set", () => {
     ]);
   });
 
+  it("guards MV Nara Aprillia, ChroNoiR original song credit, Iris Stage reflection roster, and other-version short promos", () => {
+    const naraAprilliaCredit = extractCollaborators(
+      {
+        title: "Cover - うまぴょい伝説 - Derem Kado & Rai Galilei",
+        description:
+          "Original : うまぴょい伝説 Vocals: Derem Kado @RaiGalilei MV: Nara Aprillia https://x.com/naraaprilia_id",
+        hostLiverId: "derem-kado",
+      },
+      dataset.livers
+    );
+    expect(naraAprilliaCredit.participantIds.sort()).toEqual(["derem-kado", "rai-galilei"]);
+
+    const chronoirOriginalCover = extractCollaborators(
+      {
+        title: "ブラッディ・グルービー / ChroNoiR 歌ってみた【風楽奏斗＆渡会雲雀/にじさんじ】",
+        description:
+          "神過ぎる本家様 https://youtu.be/RGELbl63AQI ChroNoiR 様 ◇葛葉 様 https://x.com/Vamp_Kuzu @Kuzuha ◇叶 様 https://x.com/Kanae_2434 @Kanae ▼Vocal ・風楽奏斗 @FuraKanato ・渡会雲雀 @WataraiHibari",
+        hostLiverId: "hibari-watarai",
+      },
+      dataset.livers
+    );
+    expect(chronoirOriginalCover.participantIds.sort()).toEqual([
+      "hibari-watarai",
+      "kanato-fura",
+    ]);
+
+    const irisStageReflectionSolo = extractCollaborators(
+      {
+        title: "【 #にじきみ 】虹をつないで、キミを見つけたよ。【にじさんじ/山神カルタ】",
+        description:
+          "にじきみの大切な想い出をここにずっと残させてね。 大好きなIris Stage メンバー 🌈⟡˖· ❤️@IshigamiNozomi 🧡@RatnaPetit 💛@TachitsuteToto 💚@TsukinoMito 🩵@ShiorihaRuri 💙@YamagamiKaruta 💜@KuramochiMeruto 🩷@YorumiRena —————————— ˗ˏˋ📢 にじさんじ Girls Idol Festival",
+        hostLiverId: "karuta-yamagami",
+      },
+      dataset.livers
+    );
+    expect(irisStageReflectionSolo.participantIds).toEqual(["karuta-yamagami"]);
+
+    const otherVersionPromoSolo = extractCollaborators(
+      {
+        title: "さつまいもタイム2026",
+        description: "▼矢車のさつまいもタイムバージョンも見てね！ @YagurumaRine #やぐるまちた",
+        hostLiverId: "chima-machita",
+      },
+      dataset.livers
+    );
+    expect(otherVersionPromoSolo.participantIds).toEqual(["chima-machita"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

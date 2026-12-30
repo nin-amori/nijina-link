@@ -160,6 +160,7 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/lulu\.\s*\/\s*Mrs\.?\s*GREEN\s*APPLE/gi, " ")
     .replace(/\bMARiA\s*様/g, " ")
     .replace(/\bSoma\s+Genda\b/gi, " ")
+    .replace(/\bNara\s+Aprillia\b/gi, " ")
     .replace(/闇ノ社/g, " ")
     .replace(/Naraka\s*:?\s*Bladepoint/gi, " ")
     .replace(/\bNina\s+Bobo\b/gi, " ")
@@ -333,6 +334,15 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       /#にじきみ\s*振り返り雑談[\s\S]{0,180}?‧₊˚\s*Iris Stage\s*˚₊[\s\S]{0,450}?(?=▼アイドルフェス|特設サイト|$)/g,
       " "
     )
+    .replace(
+      /大好きな\s*Iris\s*Stage\s*メンバー[\s\S]{0,400}?(?=—{3,}|˗ˏˋ|にじさんじ\s*Girls\s*Idol\s*Festival|$)/gi,
+      " "
+    )
+    .replace(
+      /(?:神過ぎる)?本家様\s+https?:\/\/\S+\s+ChroNoiR\s*様[\s\S]{0,200}?@Kanae\b/gi,
+      " "
+    )
+    .replace(/▼\s*[^\n]{1,30}バージョンも見てね[！!]?\s*@[A-Za-z0-9_.-]+/gi, " ")
     .replace(
       /▼にじさんじ公式YouTubeチャンネルでの同時視聴配信が決定！\s*(?:🌈\s*)?日時[^\n]*?【出演者】[\s\S]{0,360}?(?=🌈|▼|$)/g,
       " "

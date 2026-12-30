@@ -257,5 +257,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["uki-violeta"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-nara-aprillia-chronoir-honke-iris-stage-thanks-and-other-version-promo",
+    "title": "ブラッディ・グルービー / ChroNoiR 歌ってみた【風楽奏斗＆渡会雲雀/にじさんじ】",
+    "description": "神過ぎる本家様 https://youtu.be/RGELbl63AQI ChroNoiR 様 ◇葛葉 様 https://x.com/Vamp_Kuzu @Kuzuha ◇叶 様 https://x.com/Kanae_2434 @Kanae\nMV: Nara Aprillia https://x.com/naraaprilia_id\n▼矢車のさつまいもタイムバージョンも見てね！ @YagurumaRine\n大好きなIris Stage メンバー ❤️@IshigamiNozomi 🧡@RatnaPetit 💛@TachitsuteToto 💚@TsukinoMito 🩵@ShiorihaRuri 💙@YamagamiKaruta 💜@KuramochiMeruto 🩷@YorumiRena —————————— ˗ˏˋ📢 にじさんじ Girls Idol Festival\n▼Vocal ・風楽奏斗 @FuraKanato ・渡会雲雀 @WataraiHibari",
+    "hostLiverId": "hibari-watarai",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["hibari-watarai", "kanato-fura"],
+    "expectedExcluded": false
   }
 ]

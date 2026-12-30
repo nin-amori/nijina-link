@@ -949,6 +949,18 @@
   - 新着配信・カバー動画に対する `inferGameTag` / コラボ抽出精度の継続点検
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 95（2026-12-30）— 日次自律ループ: 外部MV制作者（`Nara Aprillia`）・ChroNoiR原曲クレジット・`#にじきみ`振り返り一覧・他バージョン宣伝リンクのコラボ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,472` 件・公開配信 `6,078` 件 / `9,825` エッジ / 越境 `1,927` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/feed.xml`（`200`）・`/sitemap.xml`（`200`）・`/api/snapshot`（`200`, `gameTag` `2,354 / 6,078` 件・`49` インサイト・メン限混入 `0` 件・配信 `0` 件ライバー `0` 名・最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）正常。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green（Loop B `52657667441` / `52649316825` / `52640256112`・Loop A `52634725536`・Loop C `52633117552`）。一方、本番 `6,078` 件の音楽カバー・Shorts・イベント振り返り配信を監査した結果、① デレム・カド＆ライ・ガリレイ『うまぴょい伝説』カバー（`rss-JYxiMn08aEs`）概要欄の外部 MV 制作者 `MV: Nara Aprillia` による `ナラ・ハラマウン` 誤検出（`1` リンク）、② 渡会雲雀＆風楽奏斗『ブラッディ・グルービー / ChroNoiR 歌ってみた』（`rss-xrfTUfWrKwA`）概要欄の `神過ぎる本家様 ... ChroNoiR 様 ◇葛葉 様 @Kuzuha ◇叶 様 @Kanae` 原曲クレジットによる `葛葉`・`叶` 誤検出（`2` リンク）、③ 山神カルタ単独振り返り配信（`rss-xY2_IGvLrAI`）概要欄の `大好きなIris Stage メンバー` 出演者一覧による `7` 名誤検出、④ 町田ちま単独 Shorts（`rss-el-YKMq34d4`）概要欄の `▼矢車のさつまいもタイムバージョンも見てね！ @YagurumaRine` 宣伝リンクによる `矢車りね` 誤検出（`1` リンク）の計 `4` 配信・`11` リンクの誤検出を特定
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `\bNara\s+Aprillia\b` の安全除外を追加
+  - `stripCollabDescriptionBoilerplate` に `大好きなIris Stage メンバー` 振り返りブロック、`ChroNoiR` 原曲クレジットブロック（`(?:神過ぎる)?本家様 ... ChroNoiR 様 ... @Kanae`）、および `▼...バージョンも見てね！ @...` 宣伝リンクの安全除去を追加
+  - 本番 `6,078` 件に対する変更後実モジュール照合で **`4` 配信・`11` リンクの誤検出除去（単独化 `2` 件、真陽性除去・意図しない追加 `0` 件、ゼロ配信ライバー `0` 名）** を確認し、ゴールデンセット 1 ケース（計 `29` ケース）と単体回帰テスト 1 件（4 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 148/148 PASS**）、`pnpm run build` PASS（Worker SSR `1,513.75 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6078 -> 6078`）
+- **次回候補**:
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
+  - 新着配信・カバー動画に対する `inferGameTag`（`Wii Sports`, `Night Plane` 等）およびコラボ抽出精度の継続点検
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
