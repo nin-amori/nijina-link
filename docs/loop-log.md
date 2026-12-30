@@ -1205,6 +1205,18 @@
   - Open Issue `#15`（`b40455a` 自動ロールバック起票分、`6ec2a41` / `9046cb1` で復旧済み）のクローズ整理確認、および `うみゃみー` 定型フッター（`🏖️🫶うみゃみーとは🪟🫶`）等のコラボ抽出精度点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 116（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 27`）全4名の実在コラボ・公式番組・卒業企画・関係性修飾拡充（最小次数 `27 → 28`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,744` 件・D1切り抜き `554` 件・公開配信 `6,303` 件 / `12,174` エッジ / 越境 `3,071` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: メン限混入 `0` 件・ゼロ配信ライバー `0` 名・`うみゃみーとは` 定型フッター付与4件はいずれも実コラボで誤検出 `0` 件）、`/api/clips`（`200`: `569` 件・メン限混入 `0` 件）、`/api/metrics`（`200`: `49` 枠）、`/feed.xml`（`200`）、`/sitemap.xml`（`200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）、オープン Issue `1` 件（`#15`: `b40455a` の自動ロールバック起票分 — 直後の `6ec2a41` および後続 Loop B `528572...` 等・Loop A `528613...`・Loop C `528602...` すべて Green で復旧済み）。一方、グラフ全体の最小次数 `27` 帯の疎結合ノード全 `4` 名（`nina-kosaka`, `reo-sumeragi`, `roa-yuzuki`, `shin-yuya`）に、YouTube 公式チャンネルおよび公式番組で公開されている実在コラボ・企画・卒業動画が未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP 200）および `watch`（`playabilityStatus: OK`・`isMembersOnlyStream === false`・公式チャンネル一致）を実測検証した公開コラボ配信・公式番組・卒業企画 **11 本** を `data/streams/curated-streams.yaml` へ追加（`nina-kosaka`: `fqE6AxUbgtk`, `9nts0wTcgYs`, `2qV7fQsG7Ds`, `_PNf7lOX1tY`, `ziEq_lqDNKA` / `reo-sumeragi`: `3et9EMGTFD0` / `roa-yuzuki`: `koIOHhhUdDI`, `_BHFaqpYyrk`, `qeVmxz3gMG4`, `-Qui-HChOX0` / `shin-yuya`: `txeY8CrpWQM`）
+  - `data/relations/qualifiers.yaml` に上記実共演（ホラー朗読コラボ・フランス語雑談コラボ・雀魂 EN×ID コラボ・`#FOXGUIN2021` 国際 Among Us・`#くろなん` 新人10人企画・秘密結社Xero・水中マリカ・世界のアソビ大全51・卒業企画「最後の思い出保管箱」）の `sourceUrl` 付き関係性修飾 **17 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`nina-kosaka >= 32`〔ローカル `34`〕, `reo-sumeragi >= 31`〔`32`〕, `roa-yuzuki >= 30`〔`31`〕, `shin-yuya >= 28`〔`28`〕, `hex-haywire >= 28`〔`29`〕、全 240 ライバー最小次数 **`27 → 28`**）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 181/181 PASS**）、`pnpm run build` PASS（ローカル `6,303 → 6,314` 配信 / ローカルエッジ `11,961 → 12,012` / 越境 `3,039 → 3,059` / `42` インサイト / `sitemap.xml` `18,668` URL / Worker SSR `1,548.96 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6303 -> 6314`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 28` 帯: `victoria-brightshield`, `mone-kozue`, `shin-yuya`, `riksa-dhirendra` ※`riksa-dhirendra` 本人主催配信 `own = 0` の補完含む）の実在コラボ拡充
+  - Open Issue `#15`（`b40455a` 自動ロールバック起票分、`6ec2a41` 以降復旧済み）のクローズ整理確認、および `curated-streams.yaml` の既知重複エントリ（`cur-3N7hy8oCYtA` / `cur-gNjqLHGEGPU`）整理検討
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

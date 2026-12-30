@@ -5411,3 +5411,192 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-fqE6AxUbgtk
+  youtubeVideoId: fqE6AxUbgtk
+  title: "READING CREEPYPASTA & STORIES W/ @HexHaywire"
+  description: "狐坂ニナとヘックス・ヘイワイヤーによるホラーストーリー朗読コラボ配信（狐坂ニナチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - hex-haywire
+  publishedAt: 2023-07-04T14:58:53.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-9nts0wTcgYs
+  youtubeVideoId: 9nts0wTcgYs
+  title: "【FRENCH ZATSUDAN】UN STREAM FRANCAIS HON HON HON"
+  description: "狐坂ニナ主催のフランス語雑談コラボ配信（ロゼミ ラブロック、遠藤霊夢、ヴェザリウス バンデージ、ユウ Q ウィルソン出演／狐坂ニナチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - rosemi-lovelock
+    - reimu-endou
+    - vezalius-bandage
+    - yu-q-wilson
+  publishedAt: 2023-07-05T18:40:30.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-2qV7fQsG7Ds
+  youtubeVideoId: 2qV7fQsG7Ds
+  title: "WINNER POV [Mahjong Soul] ft Shu Yamino, Mika Melatika & Hana Macchia【NIJISANJI EN | Nina Kosaka】"
+  description: "狐坂ニナ・闇ノシュウ・ハナ・マキアらによる雀魂国際コラボ配信（狐坂ニナチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - shu-yamino
+    - hana-macchia
+  publishedAt: 2022-04-05T17:05:33.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_PNf7lOX1tY
+  youtubeVideoId: _PNf7lOX1tY
+  title: "🌊【AmongUs】 International collab 2.0 #FOXGUIN2021 【JP/EN】"
+  description: "年越し国際Among Usコラボ「#FOXGUIN2021」ミン・スゥーハ視点配信（狐坂ニナ、ペトラ グリン、明楽レイ、オ・ジユら参加）"
+  hostLiverId: suha-min
+  participantIds:
+    - suha-min
+    - nina-kosaka
+    - petra-gurin
+    - akira-ray
+    - oh-jiyu
+  publishedAt: 2022-01-01T06:42:09.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ziEq_lqDNKA
+  youtubeVideoId: ziEq_lqDNKA
+  title: "[ #FOXGUIN2021 ] NEW YEARS PARTY WITH PETRA AND YOU :)「 NIJISANJI EN - Nina Kosaka 」"
+  description: "年越し国際Among Usコラボ「#FOXGUIN2021」狐坂ニナ視点配信（ペトラ グリン、ミン・スゥーハ、明楽レイ、オ・ジユら参加）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - petra-gurin
+    - suha-min
+    - akira-ray
+    - oh-jiyu
+  publishedAt: 2022-01-01T10:05:54.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3et9EMGTFD0
+  youtubeVideoId: 3et9EMGTFD0
+  title: "【えりぶり＆よいゆめ＆すぷれあ】新人がくろのわに聞きたい100の質問！ #くろなん"
+  description: "ChroNoiR公式番組「くろのわーるがなんかやる」新人10人企画（叶、葛葉、一橋綾人、五木左京、蝸堂みかる、夜牛詩乃、十河ののは、猫屋敷美紅、皇れお、篠宮ゆの、城瀬いすみ、花籠つばさ出演）"
+  hostLiverId: kanae
+  participantIds:
+    - kanae
+    - kuzuha
+    - ayato-hitotsubashi
+    - sakyo-itsuki
+    - mikaru-kadou
+    - shino-yagyu
+    - nonoha-togawa
+    - miku-nekoyashiki
+    - reo-sumeragi
+    - yuno-shinomiya
+    - isumi-shirose
+    - tsubasa-hanakago
+  publishedAt: 2026-01-19T10:00:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-koIOHhhUdDI
+  youtubeVideoId: koIOHhhUdDI
+  title: "【Neverending Nightmares】オカルト大好きな3人で精神世界を彷徨いながら、悪夢の正体に迫るのだ！！【夢月ロア/ましろ/メリッサ・キンレンカ】"
+  description: "秘密結社Xero（夢月ロア・ましろ爻・メリッサ・キンレンカ）によるNeverending Nightmaresコラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - mashiro-meme
+    - melissa-kinrenka
+  publishedAt: 2020-05-07T14:24:47.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_BHFaqpYyrk
+  youtubeVideoId: _BHFaqpYyrk
+  title: "【マイクラTUSB】空に浮かぶ島々を攻略するのだ！！【夢月ロア/メリッサ・キンレンカ/ましろ】"
+  description: "秘密結社Xero（夢月ロア・メリッサ・キンレンカ・ましろ爻）によるMinecraft TUSB攻略コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - melissa-kinrenka
+    - mashiro-meme
+  publishedAt: 2020-05-15T16:10:05.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-qeVmxz3gMG4
+  youtubeVideoId: qeVmxz3gMG4
+  title: "【マリカー】水中マリカーって何なのだ！！？？【夢月ロア/グウェル・オス・ガール】"
+  description: "夢月ロアとグウェル・オス・ガールによるマリオカート8DX「水中マリカ」コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - gwelu-os-gar
+  publishedAt: 2020-08-30T05:30:35.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Mario Kart
+  isMembersOnly: false
+  addedVia: master
+- id: cur--Qui-HChOX0
+  youtubeVideoId: -Qui-HChOX0
+  title: "【アソビ大全】ロアと遊ぶよ！どっちが勝つんだ！？【ルイス・キャミー/夢月ロア/にじさんじ】"
+  description: "ルイス・キャミーと夢月ロアによる世界のアソビ大全51対決コラボ配信（ルイス・キャミーチャンネル公開）"
+  hostLiverId: luis-cammy
+  participantIds:
+    - luis-cammy
+    - roa-yuzuki
+  publishedAt: 2020-06-21T08:11:50.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 世界のアソビ大全51
+  isMembersOnly: false
+  addedVia: master
+- id: cur-txeY8CrpWQM
+  youtubeVideoId: txeY8CrpWQM
+  title: "【🎁 유야의 마지막 추억 보관함 🎁】"
+  description: "シン・ユヤ卒業企画「ユヤの最後の思い出保管箱」（勇気ちひろ、出雲霞、北小路ヒスイ、ソ・ナギ、ヤン・ナリ、オ・ジユ、セフィナ、ハナ・マキアがメッセージ参加）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - chihiro-yuki
+    - kasumi-izumo
+    - hisui-kitakoji
+    - so-nagi
+    - yang-nari
+    - oh-jiyu
+    - seffyna
+    - hana-macchia
+  publishedAt: 2021-06-15T14:30:10.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master

@@ -7492,3 +7492,241 @@
   sourceUrl: https://www.youtube.com/watch?v=gNjqLHGEGPU
   autoDerived: false
   addedVia: master
+
+- id: rel-show-creepypasta-nina-hex
+  fromLiverId: nina-kosaka
+  toLiverId: hex-haywire
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "ホラー朗読コラボ"
+  labelEn: "Creepypasta Reading Collab"
+  detailJa: "狐坂ニナとヘックス・ヘイワイヤーがホラーストーリー朗読コラボ配信で共演。"
+  detailEn: "Nina Kosaka and Hex Haywire co-hosted a Creepypasta & horror stories reading stream."
+  sourceUrl: https://www.youtube.com/watch?v=fqE6AxUbgtk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-lang-french-nina-vezalius
+  fromLiverId: nina-kosaka
+  toLiverId: vezalius-bandage
+  directed: false
+  kind: language_bridge
+  scale: medium
+  labelJa: "フランス語雑談コラボ"
+  labelEn: "French Zatsudan Collab"
+  detailJa: "狐坂ニナ主催のフランス語限定雑談コラボ配信にヴェザリウス・バンデージが出演。"
+  detailEn: "Vezalius Bandage joined Nina Kosaka's French-only Zatsudan collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=9nts0wTcgYs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-lang-french-nina-wilson
+  fromLiverId: nina-kosaka
+  toLiverId: yu-q-wilson
+  directed: false
+  kind: language_bridge
+  scale: medium
+  labelJa: "フランス語雑談コラボ"
+  labelEn: "French Zatsudan Collab"
+  detailJa: "狐坂ニナ主催のフランス語雑談コラボ配信にユウ・Q・ウィルソンが出演。"
+  detailEn: "Yu Q. Wilson joined Nina Kosaka's French Zatsudan collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=9nts0wTcgYs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-mahjongsoul-nina-hana
+  fromLiverId: nina-kosaka
+  toLiverId: hana-macchia
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "雀魂 EN×IDコラボ"
+  labelEn: "Mahjong Soul EN x ID Collab"
+  detailJa: "狐坂ニナとハナ・マキアらが雀魂の国際コラボ卓で対局。"
+  detailEn: "Nina Kosaka and Hana Macchia played Mahjong Soul together in an EN x ID collab."
+  sourceUrl: https://www.youtube.com/watch?v=2qV7fQsG7Ds
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-foxguin2021-nina-suha
+  fromLiverId: nina-kosaka
+  toLiverId: suha-min
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "#FOXGUIN2021 国際Among Us"
+  labelEn: "#FOXGUIN2021 International Among Us"
+  detailJa: "年越し国際Among Usコラボ「#FOXGUIN2021」で狐坂ニナとミン・スゥーハが共演。"
+  detailEn: "Nina Kosaka and Suha Min co-starred in the New Year's #FOXGUIN2021 Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=_PNf7lOX1tY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-foxguin2021-nina-ray
+  fromLiverId: nina-kosaka
+  toLiverId: akira-ray
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "#FOXGUIN2021 国際Among Us"
+  labelEn: "#FOXGUIN2021 International Among Us"
+  detailJa: "年越し国際Among Usコラボ「#FOXGUIN2021」で狐坂ニナと明楽レイが同卓。"
+  detailEn: "Nina Kosaka and Ray Akira played together in the #FOXGUIN2021 Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=ziEq_lqDNKA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-foxguin2021-nina-jiyu
+  fromLiverId: nina-kosaka
+  toLiverId: oh-jiyu
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "#FOXGUIN2021 国際Among Us"
+  labelEn: "#FOXGUIN2021 International Among Us"
+  detailJa: "年越し国際Among Usコラボ「#FOXGUIN2021」で狐坂ニナとオ・ジユが同卓。"
+  detailEn: "Nina Kosaka and Jiyu Oh played together in the #FOXGUIN2021 Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=ziEq_lqDNKA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-chronoir-reo-kanae
+  fromLiverId: reo-sumeragi
+  toLiverId: kanae
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "#くろなん 新人10人質問企画"
+  labelEn: "ChroNoiR #Kuronan Rookies 100 Qs"
+  detailJa: "ChroNoiR公式番組「くろなん」の新人がくろのわに聞きたい100の質問企画で皇れおと叶が共演。"
+  detailEn: "Reo Sumeragi appeared on ChroNoiR's #Kuronan 100 Questions from Rookies special with Kanae."
+  sourceUrl: https://www.youtube.com/watch?v=3et9EMGTFD0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-chronoir-reo-kuzuha
+  fromLiverId: reo-sumeragi
+  toLiverId: kuzuha
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "#くろなん 新人10人質問企画"
+  labelEn: "ChroNoiR #Kuronan Rookies 100 Qs"
+  detailJa: "ChroNoiR公式番組「くろなん」の新人がくろのわに聞きたい100の質問企画で皇れおと葛葉が共演。"
+  detailEn: "Reo Sumeragi appeared on ChroNoiR's #Kuronan 100 Questions from Rookies special with Kuzuha."
+  sourceUrl: https://www.youtube.com/watch?v=3et9EMGTFD0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-chronoir-reo-shino
+  fromLiverId: reo-sumeragi
+  toLiverId: shino-yagyu
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "#くろなん 新人10人質問企画"
+  labelEn: "ChroNoiR #Kuronan Rookies 100 Qs"
+  detailJa: "ChroNoiR公式番組「くろなん」の新人10人企画で皇れおと夜牛詩乃が共演。"
+  detailEn: "Reo Sumeragi and Shino Yagyu co-appeared in ChroNoiR's #Kuronan rookies special."
+  sourceUrl: https://www.youtube.com/watch?v=3et9EMGTFD0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-chronoir-reo-miku
+  fromLiverId: reo-sumeragi
+  toLiverId: miku-nekoyashiki
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "#くろなん 新人10人質問企画"
+  labelEn: "ChroNoiR #Kuronan Rookies 100 Qs"
+  detailJa: "ChroNoiR公式番組「くろなん」の新人10人企画で皇れおと猫屋敷美紅が共演。"
+  detailEn: "Reo Sumeragi and Miku Nekoyashiki co-appeared in ChroNoiR's #Kuronan rookies special."
+  sourceUrl: https://www.youtube.com/watch?v=3et9EMGTFD0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-chronoir-reo-mikaru
+  fromLiverId: reo-sumeragi
+  toLiverId: mikaru-kadou
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "#くろなん 新人10人質問企画"
+  labelEn: "ChroNoiR #Kuronan Rookies 100 Qs"
+  detailJa: "ChroNoiR公式番組「くろなん」の新人10人企画で皇れおと蝸堂みかるが共演。"
+  detailEn: "Reo Sumeragi and Mikaru Kadou co-appeared in ChroNoiR's #Kuronan rookies special."
+  sourceUrl: https://www.youtube.com/watch?v=3et9EMGTFD0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-unit-xero-roa-mashiro
+  fromLiverId: roa-yuzuki
+  toLiverId: mashiro-meme
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "秘密結社Xero"
+  labelEn: "Secret Society Xero"
+  detailJa: "夢月ロア・ましろ爻・メリッサ・キンレンカの3人組「秘密結社Xero」としてNeverending NightmaresやマイクラTUSBで共演。"
+  detailEn: "Roa Yuzuki and Mashiro Meme formed Secret Society Xero with Melissa Kinrenka, collaborating on Neverending Nightmares and Minecraft TUSB."
+  sourceUrl: https://www.youtube.com/watch?v=koIOHhhUdDI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-unit-xero-roa-melissa
+  fromLiverId: roa-yuzuki
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: combo_nickname
+  scale: major
+  labelJa: "秘密結社Xero"
+  labelEn: "Secret Society Xero"
+  detailJa: "夢月ロア・メリッサ・キンレンカ・ましろ爻の3人組「秘密結社Xero」としてホラー・マイクラコラボで継続共演。"
+  detailEn: "Roa Yuzuki and Melissa Kinrenka formed Secret Society Xero with Mashiro Meme across horror and Minecraft collabs."
+  sourceUrl: https://www.youtube.com/watch?v=_BHFaqpYyrk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-mariokart-roa-gwelu
+  fromLiverId: roa-yuzuki
+  toLiverId: gwelu-os-gar
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "水中マリカコラボ"
+  labelEn: "Underwater Mario Kart Collab"
+  detailJa: "夢月ロアとグウェル・オス・ガールがマリオカート8DX「水中マリカ」1対1コラボ配信を実施。"
+  detailEn: "Roa Yuzuki and Gwelu Os Gar played an underwater-themed Mario Kart 8 DX collab together."
+  sourceUrl: https://www.youtube.com/watch?v=qeVmxz3gMG4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-asobi51-roa-luis
+  fromLiverId: roa-yuzuki
+  toLiverId: luis-cammy
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "アソビ大全コラボ"
+  labelEn: "Clubhouse Games Collab"
+  detailJa: "ルイス・キャミーと夢月ロアが『世界のアソビ大全51』2人コラボ配信で対決。"
+  detailEn: "Luis Cammy and Roa Yuzuki faced off in a 1-on-1 Clubhouse Games 51 collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=-Qui-HChOX0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-grad-yuya-seffyna
+  fromLiverId: shin-yuya
+  toLiverId: seffyna
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "卒業企画「最後の思い出保管箱」"
+  labelEn: "Yuya Graduation Memory Box"
+  detailJa: "シン・ユヤの卒業企画動画「ユヤの最後の思い出保管箱」に後輩のセフィナがメッセージ参加。"
+  detailEn: "Seffyna contributed a farewell message to Shin Yuya's graduation tribute video."
+  sourceUrl: https://www.youtube.com/watch?v=txeY8CrpWQM
+  autoDerived: false
+  addedVia: master
