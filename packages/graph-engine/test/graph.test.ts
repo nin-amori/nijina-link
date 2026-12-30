@@ -423,16 +423,19 @@ describe("knowledge graph builder & insights", () => {
     const meijiNode = snapshot.nodes.find((n) => n.id === "meiji-warabeda");
     const kasumiNode = snapshot.nodes.find((n) => n.id === "kasumi-izumo");
     const kyoNode = snapshot.nodes.find((n) => n.id === "kyo-kaneko");
+    const zealNode = snapshot.nodes.find((n) => n.id === "zeal-ginjoka");
+    const kaelixNode = snapshot.nodes.find((n) => n.id === "kaelix-debonair");
+    const moneNode = snapshot.nodes.find((n) => n.id === "mone-kozue");
     expect(nagiNode?.degree).toBeGreaterThanOrEqual(4);
     expect(hyonaNode?.degree).toBeGreaterThanOrEqual(12);
-    expect(chitoseNode?.degree).toBeGreaterThanOrEqual(8);
+    expect(chitoseNode?.degree).toBeGreaterThanOrEqual(11);
     expect(miyakoNode?.degree).toBeGreaterThanOrEqual(30);
     expect(roaNode?.degree).toBeGreaterThanOrEqual(10);
     expect(ohJiyuNode?.degree).toBeGreaterThanOrEqual(5);
     expect(akiraRayNode?.degree).toBeGreaterThanOrEqual(5);
     expect(ryuHariNode?.degree).toBeGreaterThanOrEqual(3);
     expect(ryomaNode?.degree).toBeGreaterThanOrEqual(4);
-    expect(shinYuyaNode?.degree).toBeGreaterThanOrEqual(8);
+    expect(shinYuyaNode?.degree).toBeGreaterThanOrEqual(10);
     expect(pomuNode?.degree).toBeGreaterThanOrEqual(25);
     expect(selenNode?.degree).toBeGreaterThanOrEqual(25);
     expect(kunaiNode?.degree).toBeGreaterThanOrEqual(25);
@@ -450,6 +453,11 @@ describe("knowledge graph builder & insights", () => {
     expect(meijiNode?.degree).toBeGreaterThanOrEqual(10);
     expect(kasumiNode?.degree).toBeGreaterThanOrEqual(9);
     expect(kyoNode?.degree).toBeGreaterThanOrEqual(9);
+    expect(zealNode?.degree).toBeGreaterThanOrEqual(15);
+    expect(kaelixNode?.degree).toBeGreaterThanOrEqual(11);
+    expect(moneNode?.degree).toBeGreaterThanOrEqual(16);
+    const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
+    expect(minDegree).toBeGreaterThanOrEqual(8);
 
     // Every liver has at least 1 stream preserved in snapshot
     const liversWithStreams = new Set<string>();

@@ -1463,3 +1463,255 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-jIMxcZqRmNc
+  youtubeVideoId: jIMxcZqRmNc
+  title: "【Collab】Nijisanji EN L.o.L Collab with Elira, Zeal, Doppio, and Finana!【NIJISANJI EN | Seible】"
+  description: "Seible・Zeal Ginjoka・Elira Pendora・Finana Ryugu・Doppio Dropscytheの5名によるLeague of Legendsコラボ配信（Seibleチャンネル公開）"
+  hostLiverId: seible
+  participantIds:
+    - seible
+    - zeal-ginjoka
+    - elira-pendora
+    - finana-ryugu
+    - doppio-dropscythe
+  publishedAt: 2026-01-25T08:35:56.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: League of Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-iUet9xvZk2M
+  youtubeVideoId: iUet9xvZk2M
+  title: "【GARTIC PHONE】 with NijiEN 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "NIJISANJI EN全体曲『Our Way』MV公開直前にZeal Ginjoka・Elira Pendora・Yu Q. Wilson・闇ノシュウ・Ren Zottoが同時枠で実施したGartic Phoneコラボ（Zeal Ginjokaチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - elira-pendora
+    - yu-q-wilson
+    - shu-yamino
+    - ren-zotto
+  publishedAt: 2026-12-06T04:15:24.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Gartic Phone
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Dqz9CYZ4rUQ
+  youtubeVideoId: Dqz9CYZ4rUQ
+  title: "【Minecraft #NijiENterprise】 Zachary Zucchini 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "NIJISANJI ENのMinecraft企画『#NijiENterprise』にてZeal Ginjoka・Vox Akuma・Elira Pendoraが同時配信で共演（Zeal Ginjokaチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - vox-akuma
+    - elira-pendora
+  publishedAt: 2026-01-29T10:08:19.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-GtmUJr1KLYE
+  youtubeVideoId: GtmUJr1KLYE
+  title: "【GATEHOLT】 ft. BY THE BEAT 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "BY THE BEAT（Zeal Ginjoka・Kaelix Debonair・Seible・Freodore）4名によるGATEHOLTコラボ配信（Zeal Ginjokaチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - kaelix-debonair
+    - seible
+    - freodore
+  publishedAt: 2026-12-05T12:28:59.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: GATEHOLT
+  isMembersOnly: false
+  addedVia: master
+- id: cur-9XyvnMKcIPs
+  youtubeVideoId: 9XyvnMKcIPs
+  title: "【KARAOKE | 歌枠】 💜💛💜💛 【NIJISANJI EN | Kaelix Debonair】"
+  description: "Kaelix Debonair主催の歌枠コラボにClaude Clawmark・Sonny Brisko・闇ノシュウがゲスト出演（Kaelix Debonairチャンネル公開）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - claude-clawmark
+    - sonny-brisko
+    - shu-yamino
+  publishedAt: 2026-11-10T12:27:57.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-TODDcGD3vuw
+  youtubeVideoId: TODDcGD3vuw
+  title: "【L4D2 with BY THE BEAT】 😰 【NIJISANJI EN | Kaelix Debonair】"
+  description: "BY THE BEAT（Kaelix Debonair・Zeal Ginjoka・Freodore・Seible）4名によるLeft 4 Dead 2コラボ配信（Kaelix Debonairチャンネル公開）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - zeal-ginjoka
+    - freodore
+    - seible
+  publishedAt: 2025-05-10T04:04:36.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Left 4 Dead 2
+  isMembersOnly: false
+  addedVia: master
+- id: cur-vlMkMljooHk
+  youtubeVideoId: vlMkMljooHk
+  title: "【Among Us】騙すぞ～！！！！！！！！！✊🏻👻【にじさんじ/梢桃音】"
+  description: "梢桃音・あやかき・七瀬すず菜・早乙女ベリー・雲母たまこ・今宵、××と夢を見る。（猫屋敷美紅・十河ののは・夜牛詩乃・蝸堂みかる）の12名によるハロウィンAmong Usコラボ（梢桃音チャンネル公開）"
+  hostLiverId: mone-kozue
+  participantIds:
+    - mone-kozue
+    - miku-nekoyashiki
+    - nonoha-togawa
+    - shino-yagyu
+    - mikaru-kadou
+    - suzuna-nanase
+    - berry-saotome
+    - tamako-kirara
+    - riko-shiga
+    - nana-tamanoi
+    - lunlun
+    - kisara
+  publishedAt: 2025-10-30T15:03:59.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-tiS0U5l6JGo
+  youtubeVideoId: tiS0U5l6JGo
+  title: "【マリカ杯直前】シェリン＆梢桃音vsレギュラーのタッグバトル！【マリオカート ワールド】#ロクフリにじさんじ"
+  description: "にじさんじ公式番組『LOCK ON FLEEK』にてシェリン・バーガンディ＆梢桃音チームとレイン・パターソン＆ローレン・イロアスチームがマリオカート ワールドでタッグ対戦（にじさんじ公式チャンネル公開）"
+  hostLiverId: mone-kozue
+  participantIds:
+    - mone-kozue
+    - shellin-burgundy
+    - lain-paterson
+    - lauren-iroas
+  publishedAt: 2026-04-03T17:00:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: マリオカート
+  isMembersOnly: false
+  addedVia: master
+- id: cur-1Ar9pPeQeaQ
+  youtubeVideoId: 1Ar9pPeQeaQ
+  title: "【４人コラボ】本気の『UNO』対決を見せてやる。【笹木咲/にじさんじ】"
+  description: "笹木咲・久遠千歳・魔界ノりりむ・卯月コウの4名による本気のUNOコラボ配信（笹木咲チャンネル公開）"
+  hostLiverId: saku-sasaki
+  participantIds:
+    - saku-sasaki
+    - chitose-kudou
+    - ririmu-makaino
+    - kou-uzuki
+  publishedAt: 2019-04-13T17:15:24.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: UNO
+  isMembersOnly: false
+  addedVia: master
+- id: cur-HrK9NoOUKL0
+  youtubeVideoId: HrK9NoOUKL0
+  title: "【 Dead by Daylight 】 Collaboration stream: Survival of the fittest. 【 NIJISANJI ID x KR】"
+  description: "ライ・ガリレイ（NIJISANJI ID）とシン・ユヤ（NIJISANJI KR）らが参加したDead by Daylightコラボ配信（ライ・ガリレイチャンネル公開）"
+  hostLiverId: rai-galilei
+  participantIds:
+    - rai-galilei
+    - shin-yuya
+  publishedAt: 2020-06-02T16:02:23.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Dead by Daylight
+  isMembersOnly: false
+  addedVia: master
+- id: cur-fXnL410zcbw
+  youtubeVideoId: fXnL410zcbw
+  title: "APEX ｜ ２４３４キルリレー　叶視点 #1【にじさんじ/叶】"
+  description: "叶・勇気ちひろ・シン・ユヤの3名で挑戦したApex Legends 2434キルリレー配信（叶チャンネル公開）"
+  hostLiverId: kanae
+  participantIds:
+    - kanae
+    - chihiro-yuki
+    - shin-yuya
+  publishedAt: 2020-09-04T15:42:51.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-zrhtAF6jVeY
+  youtubeVideoId: zrhtAF6jVeY
+  title: "【OVERCOOKED! 2】 5초안에가 끝나지 않아!"
+  description: "ガオン・オ・ジユ・ソン・ミアらによるOvercooked! 2コラボ配信（ガオンチャンネル公開）"
+  hostLiverId: gaon
+  participantIds:
+    - gaon
+    - oh-jiyu
+    - song-mia
+  publishedAt: 2021-07-05T17:01:51.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Overcooked
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ubqSlq6C4CQ
+  youtubeVideoId: ubqSlq6C4CQ
+  title: "【Five Nights at Freddy's】 반년이 지났습니다. 기념으로 다 함께 곰돌이를 찾으러 가죠. 半年が過ぎました。 記念に、みんなでクマを探しに行きましょう。"
+  description: "ソン・ミア・バン・ハダ・セフィナのKR 5期生3名によるデビュー半年記念Five Nights at Freddy'sコラボ（ソン・ミアチャンネル公開）"
+  hostLiverId: song-mia
+  participantIds:
+    - song-mia
+    - ban-hada
+    - seffyna
+  publishedAt: 2021-10-29T17:39:36.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Five Nights at Freddy's
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ZnDIca4caQU
+  youtubeVideoId: ZnDIca4caQU
+  title: "(The Forest) 여름의 시작을 하리선배와 함께...♥"
+  description: "ソン・ミアとリュ・ハリによるThe Forestコラボ配信（ソン・ミアチャンネル公開）"
+  hostLiverId: song-mia
+  participantIds:
+    - song-mia
+    - ryu-hari
+  publishedAt: 2021-06-20T16:01:31.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Y5IdVxTYTck
+  youtubeVideoId: Y5IdVxTYTck
+  title: "HADA ZOO AGAIN"
+  description: "ソン・ミアとバン・ハダによるコラボ配信（ソン・ミアチャンネル公開）"
+  hostLiverId: song-mia
+  participantIds:
+    - song-mia
+    - ban-hada
+  publishedAt: 2021-06-02T03:26:56.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master

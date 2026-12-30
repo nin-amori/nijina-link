@@ -3908,3 +3908,159 @@
   sourceUrl: https://www.youtube.com/watch?v=-rgWDmKCegY
   autoDerived: false
   addedVia: master
+- id: rel-game-lol-zeal-elira
+  fromLiverId: zeal-ginjoka
+  toLiverId: elira-pendora
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: NIJISANJI EN LoL & Minecraft"
+  labelEn: "Game Collab: NIJISANJI EN LoL & Minecraft"
+  detailJa: "Seible枠のLeague of Legendsコラボや『#NijiENterprise』Minecraft・Gartic Phone等でジール・ギンジョウカとエリーラ・ペンドラが共演。"
+  detailEn: "Zeal Ginjoka and Elira Pendora collaborated in NIJISANJI EN League of Legends, NijiENterprise Minecraft, and Gartic Phone streams."
+  sourceUrl: https://www.youtube.com/watch?v=jIMxcZqRmNc
+  autoDerived: false
+  addedVia: master
+- id: rel-game-lol-zeal-finana
+  fromLiverId: zeal-ginjoka
+  toLiverId: finana-ryugu
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: League of Legends"
+  labelEn: "Game Collab: League of Legends"
+  detailJa: "Seible主催のNIJISANJI EN League of Legends 5人コラボでジール・ギンジョウカとフィナーナ竜宮が共演。"
+  detailEn: "Zeal Ginjoka and Finana Ryugu teamed up in Seible's 5-player NIJISANJI EN League of Legends collab."
+  sourceUrl: https://www.youtube.com/watch?v=jIMxcZqRmNc
+  autoDerived: false
+  addedVia: master
+- id: rel-game-gartic-zeal-shu
+  fromLiverId: zeal-ginjoka
+  toLiverId: shu-yamino
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Our Way直前 Gartic Phone"
+  labelEn: "Game Collab: Pre-Our Way Gartic Phone"
+  detailJa: "NIJISANJI EN全体曲『Our Way』MV公開直前のGartic Phone同時コラボでジール・ギンジョウカと闇ノシュウが共演。"
+  detailEn: "Zeal Ginjoka and Shu Yamino played Gartic Phone together ahead of the NIJISANJI EN Our Way MV premiere."
+  sourceUrl: https://www.youtube.com/watch?v=iUet9xvZk2M
+  autoDerived: false
+  addedVia: master
+- id: rel-music-karaoke-kaelix-claude
+  fromLiverId: kaelix-debonair
+  toLiverId: claude-clawmark
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽コラボ: ゲスト歌枠"
+  labelEn: "Music Collab: Guest Karaoke"
+  detailJa: "ケイリクス・デボネアの歌枠コラボにクロード クローマークがゲスト出演しデュエット・合唱を披露。"
+  detailEn: "Claude Clawmark joined Kaelix Debonair onstage as a guest vocalist during his karaoke collab."
+  sourceUrl: https://www.youtube.com/watch?v=9XyvnMKcIPs
+  autoDerived: false
+  addedVia: master
+- id: rel-music-karaoke-kaelix-sonny
+  fromLiverId: kaelix-debonair
+  toLiverId: sonny-brisko
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽コラボ: ゲスト歌枠"
+  labelEn: "Music Collab: Guest Karaoke"
+  detailJa: "ケイリクス・デボネアの歌枠コラボにサニー・ブリスコーがゲスト出演しアニソン・JPOP等を歌唱。"
+  detailEn: "Sonny Brisko joined Kaelix Debonair onstage as a guest vocalist during his karaoke collab."
+  sourceUrl: https://www.youtube.com/watch?v=9XyvnMKcIPs
+  autoDerived: false
+  addedVia: master
+- id: rel-music-karaoke-kaelix-shu
+  fromLiverId: kaelix-debonair
+  toLiverId: shu-yamino
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽コラボ: ゲスト歌枠"
+  labelEn: "Music Collab: Guest Karaoke"
+  detailJa: "ケイリクス・デボネアの歌枠コラボに闇ノシュウがゲスト出演して共演。"
+  detailEn: "Shu Yamino joined Kaelix Debonair onstage as a guest vocalist during his karaoke collab."
+  sourceUrl: https://www.youtube.com/watch?v=9XyvnMKcIPs
+  autoDerived: false
+  addedVia: master
+- id: rel-show-lokufuri-mone-shellin
+  fromLiverId: mone-kozue
+  toLiverId: shellin-burgundy
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組: LOCK ON FLEEK タッグ戦"
+  labelEn: "Official Show: LOCK ON FLEEK Tag Battle"
+  detailJa: "公式番組『LOCK ON FLEEK』のマリカ杯直前企画でシェリン・バーガンディと梢桃音が師弟タッグを結成し参戦。"
+  detailEn: "Shellin Burgundy coached and teamed up with Mone Kozue in a Mario Kart World tag battle on LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=tiS0U5l6JGo
+  autoDerived: false
+  addedVia: master
+- id: rel-game-amongus-mone-miku
+  fromLiverId: mone-kozue
+  toLiverId: miku-nekoyashiki
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: ハロウィン Among Us"
+  labelEn: "Game Collab: Halloween Among Us"
+  detailJa: "梢桃音・あやかき・よいゆめ等12名によるハロウィンAmong Usコラボで梢桃音と猫屋敷美紅が共演。"
+  detailEn: "Mone Kozue and Miku Nekoyashiki played together in a 12-liver Halloween Among Us collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=vlMkMljooHk
+  autoDerived: false
+  addedVia: master
+- id: rel-game-uno-saku-chitose
+  fromLiverId: saku-sasaki
+  toLiverId: chitose-kudou
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 本気のUNO 4人コラボ"
+  labelEn: "Game Collab: Serious UNO 4-Player"
+  detailJa: "笹木咲・久遠千歳・魔界ノりりむ・卯月コウの4名で行われたUNO対決コラボ配信で共演。"
+  detailEn: "Saku Sasaki, Chitose Kudou, Ririmu Makaino, and Kou Uzuki faced off in a 4-player UNO collab."
+  sourceUrl: https://www.youtube.com/watch?v=1Ar9pPeQeaQ
+  autoDerived: false
+  addedVia: master
+- id: rel-game-dbd-rai-yuya
+  fromLiverId: rai-galilei
+  toLiverId: shin-yuya
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Dead by Daylight"
+  labelEn: "Game Collab: Dead by Daylight"
+  detailJa: "NIJISANJI IDのライ・ガリレイとNIJISANJI KRのシン・ユヤがDead by Daylightのクロスコラボで共演。"
+  detailEn: "Rai Galilei and Yuya Shin teamed up in a NIJISANJI ID x KR Dead by Daylight collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=HrK9NoOUKL0
+  autoDerived: false
+  addedVia: master
+- id: rel-game-apex-kanae-yuya
+  fromLiverId: kanae
+  toLiverId: shin-yuya
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Apex 2434キルリレー"
+  labelEn: "Game Collab: Apex 2434 Kill Relay"
+  detailJa: "叶・勇気ちひろ・シン・ユヤの3名で挑戦したApex Legends 2434キルリレー企画で共演。"
+  detailEn: "Kanae, Chihiro Yuki, and Yuya Shin teamed up as a trio for the Apex Legends 2434 Kill Relay challenge."
+  sourceUrl: https://www.youtube.com/watch?v=fXnL410zcbw
+  autoDerived: false
+  addedVia: master
+- id: rel-game-fnaf-mia-hada-seffyna
+  fromLiverId: song-mia
+  toLiverId: ban-hada
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同期コラボ: KR 5期生 半年記念FNaF"
+  labelEn: "Genmate Collab: KR 5th Gen Half-Anniversary FNaF"
+  detailJa: "NIJISANJI KR 5期生のソン・ミア・バン・ハダ・セフィナの3名でデビュー半年記念のFive Nights at Freddy'sコラボを実施。"
+  detailEn: "Song Mia, Ban Hada, and Seffyna celebrated their half-anniversary with a KR 5th gen Five Nights at Freddy's collab."
+  sourceUrl: https://www.youtube.com/watch?v=ubqSlq6C4CQ
+  autoDerived: false
+  addedVia: master
