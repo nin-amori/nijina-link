@@ -1527,6 +1527,83 @@ describe("collaborator extraction golden set", () => {
       })
     ).toBe(true);
   });
+
+  it("matches concatenated distinctive hiragana aliases, delimiter/particle-bounded 叶, and NFD kana while blocking verb false positives", () => {
+    const concatClip = extractCollaborators(
+      {
+        title: "迷惑客(葛葉りりむ)にブチ切れるおまわりさん(釈迦)【VCR STORY】【にじさんじ/切り抜き】 #shorts",
+        description: "元の動画 https://www.youtube.com/watch?v=s193ZYnj7FE",
+        hostLiverId: "kuzuha",
+      },
+      dataset.livers
+    );
+    expect(concatClip.participantIds.sort()).toEqual(["kuzuha", "ririmu-makaino"]);
+
+    const particleRirimu = extractCollaborators(
+      {
+        title: "【VCR STORY】かるびとりりむの大切さを痛感する葛葉【切り抜き/葛葉/にじさんじ/GTA】",
+        description: "",
+        hostLiverId: "kuzuha",
+      },
+      dataset.livers
+    );
+    expect(particleRirimu.participantIds.sort()).toEqual(["kuzuha", "ririmu-makaino"]);
+
+    const particleHonhima = extractCollaborators(
+      {
+        title: "【#にじクアドラ】練習最終日【葛葉/にじさんじ/切り抜き】",
+        description: "00:00 乾ききったほんひまの笑い",
+        hostLiverId: "kuzuha",
+      },
+      dataset.livers
+    );
+    expect(particleHonhima.participantIds.sort()).toEqual(["himawari-honma", "kuzuha"]);
+
+    const kanaeClip = extractCollaborators(
+      {
+        title:
+          "【VCR STORY】コヴァ高にじさんじまとめver.1【切り抜き/にじさんじ/葛葉/りりむ/叶/GTA】",
+        description: "",
+        hostLiverId: "kuzuha",
+      },
+      dataset.livers
+    );
+    expect(kanaeClip.participantIds.sort()).toEqual(["kanae", "kuzuha", "ririmu-makaino"]);
+
+    const kanaeParticleAndHonorific = extractCollaborators(
+      {
+        title: "【#にじZIPPO】ZIPPOとコラボしちゃいます【叶と】",
+        description: "w/叶さん、夜見れなと参加",
+        hostLiverId: "kuzuha",
+      },
+      dataset.livers
+    );
+    expect(kanaeParticleAndHonorific.participantIds.sort()).toEqual([
+      "kanae",
+      "kuzuha",
+      "rena-yorumi",
+    ]);
+
+    const nfdTitleOnly = extractCollaborators(
+      {
+        title: "花籠つは\u3099さ と 夜牛詩乃 #にし\u3099さんし\u3099",
+        description: "",
+        hostLiverId: "shino-yagyu",
+      },
+      dataset.livers
+    );
+    expect(nfdTitleOnly.participantIds.sort()).toEqual(["shino-yagyu", "tsubasa-hanakago"]);
+
+    const verbFalsePositiveGuard = extractCollaborators(
+      {
+        title: "夢が叶いますように！今年の目標を叶える配信",
+        description: "願いが叶う瞬間、3.0は社長がダーツで決めるという",
+        hostLiverId: "kuzuha",
+      },
+      dataset.livers
+    );
+    expect(verbFalsePositiveGuard.participantIds).toEqual(["kuzuha"]);
+  });
 });
 
 describe("inferGameTag", () => {

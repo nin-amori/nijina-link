@@ -302,5 +302,23 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["ex-albio", "kanae", "lunlun"],
     "expectedExcluded": false
+  },
+  {
+    "id": "concatenated-distinctive-hiragana-and-particle-adjacent-aliases",
+    "title": "迷惑客(葛葉りりむ)にブチ切れるおまわりさん【VCR STORY】",
+    "description": "00:00 乾ききったほんひまの笑い / 夢が叶いますように。3.0は社長がダーツで決めるという",
+    "hostLiverId": "kuzuha",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["himawari-honma", "kuzuha", "ririmu-makaino"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "delimiter-bounded-kanae-and-nfd-decomposed-kana",
+    "title": "下ネタに聞こえてしまう花籠つばさ【#にじさんじ/叶/長尾景】",
+    "description": "w/叶さん、夜見れなとコラボ",
+    "hostLiverId": "kei-nagao",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["kanae", "kei-nagao", "rena-yorumi", "tsubasa-hanakago"],
+    "expectedExcluded": false
   }
 ]

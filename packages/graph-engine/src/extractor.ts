@@ -73,9 +73,10 @@ export function isMembersOnlyStream(stream: {
   isMembersOnly?: boolean;
 }): boolean {
   if (stream.isMembersOnly) return true;
-  if (isMembersOnlyText(stream.title)) return true;
+  const title = stream.title.normalize("NFC");
+  if (isMembersOnlyText(title)) return true;
   if (!stream.description) return false;
-  return isMembersOnlyText(stripMembershipPromoFromDescription(stream.description));
+  return isMembersOnlyText(stripMembershipPromoFromDescription(stream.description.normalize("NFC")));
 }
 
 export interface RawStreamMetadata {
@@ -123,6 +124,28 @@ const GENERIC_COLLAB_ALIAS_SKIP = new Set([
   "ray",
   "petit",
   "pog",
+]);
+
+// Unambiguous proper-name hiragana aliases that do not occur inside common
+// Japanese words, allowing detection in concatenated or particle-adjacent
+// clip/stream titles (e.g., 葛葉りりむ, りりむが, ほんひまの).
+const DISTINCTIVE_HIRAGANA_SUBSTRINGS = new Set([
+  "りりむ",
+  "ほんひま",
+  "ふわっち",
+  "あまみゃ",
+  "ぷてち",
+  "はかちぇ",
+  "しいしい",
+  "しずりん",
+  "げんづき",
+  "こんるる",
+  "くどちと",
+  "せとみや",
+  "あづもも",
+  "しがりこ",
+  "たまのい",
+  "まひまひ",
 ]);
 
 /**
@@ -470,7 +493,16 @@ function matchesCandidateName(
 ): boolean {
   const trimmed = rawCandidate.trim();
   const c = normalize(trimmed);
+  if (c === "叶") {
+    return /(?:^|[\s/／・×xX＆&+＋,、|｜【「『(（#＃])叶(?=$|[\s/／・×xX＆&+＋,、|｜】」』)）#＃]|さん|くん|先輩|ちゃん|[とのがをはも])/.test(
+      normalizedNoUrl
+    );
+  }
   if (c.length < 2 || GENERIC_COLLAB_ALIAS_SKIP.has(c)) return false;
+
+  if (DISTINCTIVE_HIRAGANA_SUBSTRINGS.has(c)) {
+    return normalizedNoUrl.includes(c);
+  }
 
   if (ASCII_NAME_RE.test(c)) {
     if (c.length <= 3) {
@@ -523,9 +555,11 @@ export function extractCollaborators(
     };
   }
 
-  const cleanedTitle = stripCollabPromoBoilerplate(stream.title);
+  const normalizedTitle = stream.title.normalize("NFC");
+  const normalizedDescription = stream.description.normalize("NFC");
+  const cleanedTitle = stripCollabPromoBoilerplate(normalizedTitle);
   const cleanedDescription = stripCollabPromoBoilerplate(
-    stripCollabDescriptionBoilerplate(stream.description)
+    stripCollabDescriptionBoilerplate(normalizedDescription)
   );
   const cleanedForCollabRaw = `${cleanedTitle}\n${cleanedDescription}`;
   let cleanedForCollab = /@sudama_chitose\b/i.test(cleanedForCollabRaw)

@@ -1180,6 +1180,19 @@
   - 非公式切り抜き抽出精度（例: `clip-J4vQVlnpPcc`「葛葉りりむ」など区切りなし連結表記の検出）および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 114（2026-12-31）— 日次自律ループ: 連結ひらがな愛称（`りりむ`/`ほんひま`）・区切り/助詞境界 `叶`・Unicode NFC 正規化のコラボ/切り抜き抽出改善
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,742` 件・D1切り抜き `551` 件・公開配信 `6,293` 件 / `11,868` エッジ / 越境 `3,026` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `43` インサイト・`gameTag` `2,518 / 6,293` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名・最小次数 `26`）、`/api/clips`（`200`: `551` 件・メン限混入 `0` 件）、`/api/metrics`（`200`）、`/changelog`・`/stats`・`/livers`・`/feed.xml`・`/sitemap.xml`（すべて `200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）、オープン Issue `1` 件（`#15`: `b40455a` の自動ロールバック起票分 — 直後の `6ec2a41` / Loop B `52838898556` で復旧済み）、直近 Loop B（`52838898556`）・Loop A（`52634725536`）・Loop C（`52761658301`）すべて Green。一方、前回候補の切り抜き・配信抽出を監査した結果、① `clip-J4vQVlnpPcc`（`葛葉りりむ`）や `clip-nbD-X9Clujg`（`りりむが`）・`clip-Pvl-4U9tEiw`（`かるびとりりむの`）・`rss-fQqVByJHysM`（`ほんひまの`）など固有ひらがな愛称の連結・助詞隣接表記、② 1文字名 `叶`（`【叶/椎名唯華】`・`【叶と】`・`w/叶さん`・`#叶` 等）、③ NFD 分解された濁点・半濁点タイトル（`花籠つばさ` 等）が抽出対象外となっていた
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `isMembersOnlyStream` と `extractCollaborators` の入力テキスト（`title` / `description`）に Unicode NFC 正規化（`normalize("NFC")`）を適用
+  - `matchesCandidateName` に `DISTINCTIVE_HIRAGANA_SUBSTRINGS`（`りりむ`, `ほんひま`, `ふわっち`, `あまみゃ`, `ぷてち`, `はかちぇ`, `しいしい`, `しずりん`, `げんづき`, `こんるる`, `くどちと`, `せとみや`, `あづもも`, `しがりこ`, `たまのい`, `まひまひ`）を追加し、一般語を含まない固有ひらがな愛称の連結・助詞隣接一致を有効化
+  - `matchesCandidateName` に区切り文字・敬称（`さん`/`くん`/`先輩`/`ちゃん`）・助詞（`[とのがをはも]`）境界付きの `叶`（`kanae`）判定を追加し、動詞「叶う/叶える」誤爆を防止しつつ共同配信・歌みた・切り抜きの抽出漏れを解消
+  - 本番 `6,293` 配信および `551` 切り抜き全件に対する変更後実モジュール照合で、**`21` 配信・`+21` リンクおよび `8` 切り抜き（`clip-J4vQVlnpPcc`, `clip-nbD-X9Clujg`, `clip-Pvl-4U9tEiw`, `clip-sHfpWVTDlYo`, `clip-poeu_fEXmjk`, `clip-T2446LV86NI`, `clip-qBW0StfwCcQ`, `clip-uYmuX15BsoM`）・`+8` リンクの真陽性補完（誤検出・意図しない削除 `0` 件）** を確認。`data/golden-set/collab-extraction.json` に 2 ケース（計 `35` ケース）、`extractor.test.ts` に単体回帰テスト 1 件（7 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 181/181 PASS**）、`pnpm run build` PASS（ローカル `6,293` 配信 / `11,895` エッジ / 越境 `3,029` / `42` インサイト / `sitemap.xml` `18,530` URL / Worker SSR `1,548.96 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6293 -> 6293`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 26` 帯: `nana-tamanoi`, `mone-kozue`, `rai-galilei`, `madoka-minamo`, `hina-asuka`, `shin-yuya`）の実在コラボ補完検討
+  - Open Issue `#15`（`b40455a` 自動ロールバック起票分、`6ec2a41` で復旧済み）のクローズ整理確認および新着配信・切り抜きへの `inferGameTag` / コラボ抽出精度点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
