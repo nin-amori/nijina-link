@@ -6008,3 +6008,325 @@
   sourceUrl: https://www.youtube.com/watch?v=VAUQ2q6W4x0
   autoDerived: false
   addedVia: master
+
+- id: rel-game-amongus-mayuzumi-mito
+  fromLiverId: mayuzumi-kai
+  toLiverId: mito-tsukino
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲリラAmong Us共演"
+  labelEn: "Guerrilla Among Us Collab"
+  detailJa: "黛灰主催の10名参加ゲリラAmong Usコラボ配信で月ノ美兎と共演。"
+  detailEn: "Kai Mayuzumi and Mito Tsukino played together in Kai's 10-player guerrilla Among Us stream."
+  sourceUrl: https://www.youtube.com/watch?v=RB3rwgtc-Pk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-mayuzumi-ibrahim
+  fromLiverId: mayuzumi-kai
+  toLiverId: ibrahim
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "にじさんじAmonGUYs共演"
+  labelEn: "NIJISANJI AmonGUYs Collab"
+  detailJa: "男9人「にじさんじAmonGUYs」コラボ配信で黛灰とイブラヒムが共演。"
+  detailEn: "Kai Mayuzumi and Ibrahim played together in the 9-member NIJISANJI AmonGUYs stream."
+  sourceUrl: https://www.youtube.com/watch?v=ivcPFLvdrA8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-mayuzumi-leos
+  fromLiverId: mayuzumi-kai
+  toLiverId: leos-vincent
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Among Us 10名コラボ"
+  labelEn: "Among Us 10-Liver Collab"
+  detailJa: "10名参加のAmong Usコラボ配信で黛灰とレオス・ヴィンセントが共演。"
+  detailEn: "Kai Mayuzumi and Leos Vincent joined the same 10-liver Among Us session."
+  sourceUrl: https://www.youtube.com/watch?v=qkPlROsVvMI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-mayuzumi-rion
+  fromLiverId: mayuzumi-kai
+  toLiverId: rion-takamiya
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "送別Among Usコラボ"
+  labelEn: "Farewell Among Us Collab"
+  detailJa: "2022年7月の黛灰に向けたAmong Usコラボ回で鷹宮リオンと共演。"
+  detailEn: "Rion Takamiya joined the July 2022 Among Us session gathered for Kai Mayuzumi."
+  sourceUrl: https://www.youtube.com/watch?v=blBOHjQse3w
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-leader-reo-kanato
+  fromLiverId: reo-sumeragi
+  toLiverId: kanato-fura
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "リーダー精神コラボ & How to Fish"
+  labelEn: "Leader Spirit & How to Fish Collabs"
+  detailJa: "すぷれあリーダー皇れおとVOLTACTIONリーダー風楽奏斗が「一致を目指せ」および「How to Fish」で連続共演。"
+  detailEn: "Splare leader Reo Sumeragi and VOLTACTION leader Kanato Fura teamed up in leader-spirit and How to Fish collabs."
+  sourceUrl: https://www.youtube.com/watch?v=_oBzXLgoPBM
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-fishing-reo-hibari
+  fromLiverId: reo-sumeragi
+  toLiverId: hibari-watarai
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "How to Fish 先輩後輩コラボ"
+  labelEn: "How to Fish Senior-Junior Collab"
+  detailJa: "皇れお・風楽奏斗・渡会雲雀の3名による「How to Fish」コラボ配信で共演。"
+  detailEn: "Reo Sumeragi teamed up with Kanato Fura and Hibari Watarai in How to Fish."
+  sourceUrl: https://www.youtube.com/watch?v=ionllMZk4qk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-sf6-reo-rito
+  fromLiverId: reo-sumeragi
+  toLiverId: rito-usami
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "第1回目隠しスト6選手権"
+  labelEn: "Blindfolded SF6 Championship"
+  detailJa: "皇れお主催「第1回目隠しスト6選手権」で宇佐美リトと対戦・共演。"
+  detailEn: "Reo Sumeragi and Rito Usami competed in the 1st Blindfolded Street Fighter 6 Championship."
+  sourceUrl: https://www.youtube.com/watch?v=-LeJ6VWTA9s
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-sf6-reo-nes
+  fromLiverId: reo-sumeragi
+  toLiverId: nes-sakaki
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "第1回目隠しスト6選手権"
+  labelEn: "Blindfolded SF6 Championship"
+  detailJa: "皇れお主催「第1回目隠しスト6選手権」で榊ネスと対戦・共演。"
+  detailEn: "Reo Sumeragi and Nes Sakaki competed in the 1st Blindfolded Street Fighter 6 Championship."
+  sourceUrl: https://www.youtube.com/watch?v=-LeJ6VWTA9s
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-autumn-madoka-seraph
+  fromLiverId: madoka-minamo
+  toLiverId: seraph-dazzlegarden
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "秋のコラボ歌枠"
+  labelEn: "Autumn Karaoke Collab"
+  detailJa: "長尾景・セラフ・ダズルガーデン・猫屋敷美紅・水面まどかの4名「秋のコラボ歌枠」で共演。"
+  detailEn: "Madoka Minamo and Seraph Dazzlegarden sang together in the 4-member Autumn Karaoke Collab."
+  sourceUrl: https://www.youtube.com/watch?v=UgIYGOicjEc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-autumn-madoka-miku
+  fromLiverId: madoka-minamo
+  toLiverId: miku-nekoyashiki
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "秋のコラボ歌枠"
+  labelEn: "Autumn Karaoke Collab"
+  detailJa: "長尾景・セラフ・ダズルガーデン・猫屋敷美紅・水面まどかの4名「秋のコラボ歌枠」で共演。"
+  detailEn: "Madoka Minamo and Miku Nekoyashiki sang together in the 4-member Autumn Karaoke Collab."
+  sourceUrl: https://www.youtube.com/watch?v=UgIYGOicjEc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-horror-madoka-shino
+  fromLiverId: madoka-minamo
+  toLiverId: shino-yagyu
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "ホラゲオフコラボ『凶寓』"
+  labelEn: "Dread Flats Horror Off-Collab"
+  detailJa: "夜牛詩乃と水面まどかがホラーゲーム『凶寓』オフコラボ配信で共演。"
+  detailEn: "Shino Yagyu and Madoka Minamo teamed up for an off-collab playthrough of Dread Flats."
+  sourceUrl: https://www.youtube.com/watch?v=wtQnBPOtsXs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-plateup-rine-doppio
+  fromLiverId: rine-yaguruma
+  toLiverId: doppio-dropscythe
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "にじフェスチーム国際PlateUp!コラボ"
+  labelEn: "NIJIFes Team PlateUp! International Collab"
+  detailJa: "にじフェスで同チームだった矢車りね・ドッピオ・ミリー・ヴェザリウスの4名で『PlateUp!』国際コラボを実施。"
+  detailEn: "Rine Yaguruma and Doppio Dropscythe reunited their NIJIFes team with Millie and Vezalius in PlateUp!."
+  sourceUrl: https://www.youtube.com/watch?v=-skAqA9OTCk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-plateup-rine-millie
+  fromLiverId: rine-yaguruma
+  toLiverId: millie-parfait
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "にじフェスチーム国際PlateUp!コラボ"
+  labelEn: "NIJIFes Team PlateUp! International Collab"
+  detailJa: "にじフェス同チームの矢車りね・ミリー・パフェらが国際『PlateUp!』コラボで再集結。"
+  detailEn: "Rine Yaguruma and Millie Parfait teamed up again in their NIJIFes PlateUp! international collab."
+  sourceUrl: https://www.youtube.com/watch?v=-skAqA9OTCk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-plateup-rine-vezalius
+  fromLiverId: rine-yaguruma
+  toLiverId: vezalius-bandage
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "にじフェスチーム国際PlateUp!コラボ"
+  labelEn: "NIJIFes Team PlateUp! International Collab"
+  detailJa: "にじフェス同チームの矢車りね・ヴェザリウス バンデージらが国際『PlateUp!』コラボで共演。"
+  detailEn: "Rine Yaguruma and Vezalius Bandage teamed up in their NIJIFes PlateUp! international collab."
+  sourceUrl: https://www.youtube.com/watch?v=-skAqA9OTCk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-talk-rine-nozomi
+  fromLiverId: rine-yaguruma
+  toLiverId: nozomi-ishigami
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "昼活雑談コラボ"
+  labelEn: "Daytime Talk Collab"
+  detailJa: "矢車りねと石神のぞみが「ほぼ初対面！ゆるゆる喋る昼活」雑談コラボ配信で共演。"
+  detailEn: "Rine Yaguruma and Nozomi Ishigami held a relaxed daytime talk collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=7P2_1XnSYP4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-mahjong2025-rine-kanae
+  fromLiverId: rine-yaguruma
+  toLiverId: kanae
+  directed: false
+  kind: tournament_team
+  scale: minor
+  labelJa: "にじさんじ麻雀杯2025 本番C卓"
+  labelEn: "NIJISANJI Mahjong Cup 2025 Table C"
+  detailJa: "「にじさんじ麻雀杯2025」本番C卓で矢車りね・叶・夜見れな・四季凪アキラが同卓対局。"
+  detailEn: "Rine Yaguruma and Kanae faced off in Table C of NIJISANJI Mahjong Cup 2025."
+  sourceUrl: https://www.youtube.com/watch?v=wKsX-JKHCEE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-mtg-momo-hayato
+  fromLiverId: momo-azuchi
+  toLiverId: hayato-kagami
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "MTGコーチング配信共演"
+  labelEn: "MTG Coaching Stream Collab"
+  detailJa: "エクス・アルビオが安土桃にMTGを教える企画で加賀美ハヤト・社築・夢追翔と共演。"
+  detailEn: "Momo Azuchi learned MTG from Ex Albio alongside Hayato Kagami, Kizuku Yashiro, and Kakeru Yumeoi."
+  sourceUrl: https://www.youtube.com/watch?v=Dg2ZVqGgBWY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-sugoroku-momo-debiru
+  fromLiverId: momo-azuchi
+  toLiverId: debidebi-debiru
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "すごろく大会企画共演"
+  labelEn: "Sugoroku Tournament Collab"
+  detailJa: "でびでび・でびる主催の7名参加「世界で一番楽しい！すごろく大会」で安土桃と共演。"
+  detailEn: "Momo Azuchi joined Debidebi Debiru's 7-liver Sugoroku board game tournament."
+  sourceUrl: https://www.youtube.com/watch?v=ZTs7tJITQxg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-sugoroku-momo-elira
+  fromLiverId: momo-azuchi
+  toLiverId: elira-pendora
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "すごろく大会国際共演"
+  labelEn: "Sugoroku Tournament International Collab"
+  detailJa: "でびでび・でびる主催「世界で一番楽しい！すごろく大会」で安土桃とエリーラ ペンドラが共演。"
+  detailEn: "Momo Azuchi and Elira Pendora played together in Debidebi Debiru's Sugoroku tournament."
+  sourceUrl: https://www.youtube.com/watch?v=ZTs7tJITQxg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-fallguys-yuya-etna
+  fromLiverId: shin-yuya
+  toLiverId: etna-crimson
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "KR×ID Fall Guys 女子コラボ"
+  labelEn: "KR x ID Fall Guys Girls Collab"
+  detailJa: "イ・ロハ・シン・ユヤ（KR）とエトナ クリムソンら（ID）がFall Guys国際女子コラボで共演。"
+  detailEn: "Shin Yuya and Etna Crimson teamed up in the NIJISANJI KR x ID Fall Guys girls collab."
+  sourceUrl: https://www.youtube.com/watch?v=4uFVywaJDw8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-biped-yuya-amicia
+  fromLiverId: shin-yuya
+  toLiverId: amicia-michella
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Biped 2人協力コラボ"
+  labelEn: "Biped Co-op Collab"
+  detailJa: "アミシア・ミシェラ（ID）とシン・ユヤ（KR）がパズルアクション『Biped』の2人協力配信で共演。"
+  detailEn: "Amicia Michella and Shin Yuya teamed up for a two-player co-op stream of Biped."
+  sourceUrl: https://www.youtube.com/watch?v=qXxD3WXOKDs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-phasmo-mia-zea
+  fromLiverId: song-mia
+  toLiverId: zea-cornelia
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "KR×ID Phasmophobia 国際コラボ"
+  labelEn: "KR x ID Phasmophobia International Collab"
+  detailJa: "ソン・ミア・リュ・ハリ（KR）とゼア コルネリア・アミシア・ミシェラ（ID）の4名でPhasmophobia国際コラボを実施。"
+  detailEn: "Song Mia and Zea Cornelia played Phasmophobia together with Ryu Hari and Amicia Michella."
+  sourceUrl: https://www.youtube.com/watch?v=zrUBmj7Ivh4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-koshien2021-mia-kaede
+  fromLiverId: song-mia
+  toLiverId: kaede-higuchi
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "にじさんじ甲子園2021夏 VR関西圏立高校"
+  labelEn: "NIJISANJI Koshien 2021 Summer (VR Kansai)"
+  detailJa: "「にじさんじ甲子園2021夏」で樋口楓監督率いるVR関西圏立高校のメンバーとしてソン・ミアが出場。"
+  detailEn: "Song Mia played for Coach Kaede Higuchi's VR Kansai High School in NIJISANJI Koshien 2021 Summer."
+  sourceUrl: https://www.youtube.com/watch?v=DbZWn-9bXrM
+  autoDerived: false
+  addedVia: master

@@ -1120,6 +1120,18 @@
   - 新着配信・非公式切り抜き・アーカイブ集計に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 109（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 20`）全7名の実在コラボ・公式大会・関係性修飾拡充（最小次数 `20 → 21`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,719` 件・D1切り抜き `335` 件・公開配信 `6,223` 件 / `10,911` エッジ / 越境 `2,573` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: メン限混入 `0` 件）、`/api/metrics`（`200`: 集計 `49` 枠）、`/feed.xml`（`200`）、`/sitemap.xml`（`200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新4 run（Loop B `52786106893`, `52776502478`, `52774220234`, `52769521391`）Green（`52768524010` の `/api/clips` カナリア失敗は `8e2fb47` で解消済み）。一方、グラフ全体の最小次数 `20` 帯の疎結合ノード全 `7` 名（`mayuzumi-kai` `20`, `reo-sumeragi` `20`, `madoka-minamo` `20`, `rine-yaguruma` `20`, `momo-azuchi` `20`, `shin-yuya` `20`, `song-mia` `20`）に、YouTube 公式チャンネルおよび共演者チャンネル公開済みの実在コラボ配信・公式大会枠が未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページ（HTTP 200・`playabilityStatus: OK`・`isMembersOnlyStream === false`）および oEmbed（HTTP 200）を実測検証した公開コラボ配信・公式大会 **21 本** を `data/streams/curated-streams.yaml` へ追加（`mayuzumi-kai`: `RB3rwgtc-Pk`, `ivcPFLvdrA8`, `qkPlROsVvMI`, `blBOHjQse3w` / `reo-sumeragi`: `_oBzXLgoPBM`, `-LeJ6VWTA9s`, `ionllMZk4qk` / `madoka-minamo`: `UgIYGOicjEc`, `wtQnBPOtsXs` / `rine-yaguruma`: `-skAqA9OTCk`, `7P2_1XnSYP4`, `wKsX-JKHCEE` / `momo-azuchi`: `Dg2ZVqGgBWY`, `OWQZHMs4lx8`, `ZTs7tJITQxg` / `shin-yuya`: `4uFVywaJDw8`, `qXxD3WXOKDs` / `song-mia`: `zrUBmj7Ivh4`, `uQXl-69KPUY`, `WIXO5CaRU1U`, `DbZWn-9bXrM`）
+  - `data/relations/qualifiers.yaml` に上記実共演（ゲリラ/送別Among Us・リーダー精神/How to Fish・第1回目隠しスト6選手権・秋のコラボ歌枠・凶寓オフコラボ・にじフェスチーム国際PlateUp!・昼活雑談・にじさんじ麻雀杯2025 C卓・MTGコーチング・すごろく大会・KR×ID Fall Guys/Biped/Phasmophobia・にじさんじ甲子園2021夏 VR関西圏立高校）の `sourceUrl` 付き関係性修飾 **23 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`mayuzumi-kai: 14→30`〔実値 `31`〕, `reo-sumeragi: 10→24`〔実値 `24`〕, `madoka-minamo: 23`〔実値 `23`〕, `rine-yaguruma: 40`〔実値 `45`〕, `momo-azuchi: 19→28`〔実値 `29`〕, `shin-yuya: 20→22`〔実値 `22`〕, `song-mia: 20→38`〔実値 `41`〕、全 240 ライバー最小次数 **`20 → 21`**）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 178/178 PASS**）、`pnpm run build` PASS（ローカル `6,223 → 6,244` 配信 / `10,942 → 11,094` エッジ / 越境 `2,576 → 2,664` / `45` インサイト / `sitemap.xml` `17,680` URL / `snapshot.json` `20M` / Worker SSR `1,548.90 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6223 -> 6244`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 21` 帯: `mysta-rias`, `lulu-suzuhara`, `taiga-kaminaga`, `rayon`, `ayane-shirasa`, `hina-asuka`）の実在コラボ補完検討
+  - 新着配信・非公式切り抜き・アーカイブ集計に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

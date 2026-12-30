@@ -3723,3 +3723,387 @@
   gameTag: Minecraft
   isMembersOnly: false
   addedVia: master
+- id: cur-RB3rwgtc-Pk
+  youtubeVideoId: RB3rwgtc-Pk
+  title: "【#ゲリラ宇宙人狼】ゲリラで宇宙行くやつがいるかよ。【黛 灰 / にじさんじ】"
+  description: "黛灰主催のにじさんじ10名によるゲリラAmong Usコラボ配信（黛灰チャンネル公開）"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - haru-kaida
+    - akina-saegusa
+    - mito-tsukino
+    - debidebi-debiru
+    - hayase-sou
+    - minato-fuwa
+    - himawari-honma
+    - rena-yorumi
+    - mikoto-rindo
+  publishedAt: 2020-12-07T18:47:48.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ivcPFLvdrA8
+  youtubeVideoId: ivcPFLvdrA8
+  title: "【#にじさんじAmonGUYs】男9人、宇宙の旅。【黛 灰 / にじさんじ】"
+  description: "黛灰・イブラヒム・エクス・アルビオ・甲斐田晴・加賀美ハヤト・叶・葛葉・三枝明那・不破湊の9名によるAmong Usコラボ配信（黛灰チャンネル公開）"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - ibrahim
+    - ex-albio
+    - haru-kaida
+    - hayato-kagami
+    - kanae
+    - kuzuha
+    - akina-saegusa
+    - minato-fuwa
+  publishedAt: 2020-12-05T14:12:31.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-qkPlROsVvMI
+  youtubeVideoId: qkPlROsVvMI
+  title: "【AmongUs】人足りんかったら行くわ【にじさんじたち】"
+  description: "黛灰・アルス・アルマル・天宮こころ・神田笑一・葛葉・渋谷ハジメ・夕陽リリ・雪城眞尋・レイン・パターソン・レオス・ヴィンセントの10名によるAmong Usコラボ配信（黛灰チャンネル公開）"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - ars-almal
+    - kokoro-amamiya
+    - shoichi-kanda
+    - kuzuha
+    - hajime-shibuya
+    - yuhi-riri
+    - mahiro-yukishiro
+    - lain-paterson
+    - leos-vincent
+  publishedAt: 2021-10-23T19:06:41.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-blBOHjQse3w
+  youtubeVideoId: blBOHjQse3w
+  title: "【AMONGUS】勘違いじゃなければ多分俺のために開かれた会【ありがとう】"
+  description: "黛灰・アクシア・クローネ・三枝明那・鷹宮リオン・不破湊・本間ひまわり・夕陽リリ・竜胆尊の8名によるAmong Usコラボ配信（黛灰チャンネル公開）"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - axia-krone
+    - akina-saegusa
+    - rion-takamiya
+    - minato-fuwa
+    - himawari-honma
+    - yuhi-riri
+    - mikoto-rindo
+  publishedAt: 2022-07-23T17:36:19.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_oBzXLgoPBM
+  youtubeVideoId: _oBzXLgoPBM
+  title: "【 一致を目指せ 】大先輩にリーダー精神を学ぶ！！！【加賀美ハヤト 先輩 / 風楽奏斗 先輩 / 皇れお / にじさんじ】"
+  description: "皇れお・加賀美ハヤト・風楽奏斗の3名によるリーダー精神コラボ配信（皇れおチャンネル公開）"
+  hostLiverId: reo-sumeragi
+  participantIds:
+    - reo-sumeragi
+    - hayato-kagami
+    - kanato-fura
+  publishedAt: 2026-01-29T12:24:15.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur--LeJ6VWTA9s
+  youtubeVideoId: -LeJ6VWTA9s
+  title: "【 スト6 】第1回目隠しスト6選手権！！！【 宇佐美リト / 伊波ライ / 榊ネス / 皇れお / にじさんじ 】"
+  description: "皇れお・宇佐美リト・伊波ライ・榊ネスの4名によるストリートファイター6コラボ企画配信（皇れおチャンネル公開）"
+  hostLiverId: reo-sumeragi
+  participantIds:
+    - reo-sumeragi
+    - rito-usami
+    - rai-inami
+    - nes-sakaki
+  publishedAt: 2026-12-03T13:02:37.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Street Fighter 6
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ionllMZk4qk
+  youtubeVideoId: ionllMZk4qk
+  title: "【 How to Fish 】先輩たちと全力釣りがう！！！！！！！！！ 【 風楽奏斗 / 渡会雲雀 / 皇れお  / にじさんじ 】"
+  description: "皇れお・風楽奏斗・渡会雲雀の3名によるHow to Fishコラボ配信（皇れおチャンネル公開）"
+  hostLiverId: reo-sumeragi
+  participantIds:
+    - reo-sumeragi
+    - kanato-fura
+    - hibari-watarai
+  publishedAt: 2026-08-23T15:04:44.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-UgIYGOicjEc
+  youtubeVideoId: UgIYGOicjEc
+  title: "秋のコラボ歌枠【長尾景/セラフ・ダズルガーデン/猫屋敷美紅/水面まどか/にじさんじ】【supported by DAM】"
+  description: "長尾景・セラフ・ダズルガーデン・猫屋敷美紅・水面まどかの4名による秋のコラボ歌枠（長尾景チャンネル公開）"
+  hostLiverId: kei-nagao
+  participantIds:
+    - kei-nagao
+    - seraph-dazzlegarden
+    - miku-nekoyashiki
+    - madoka-minamo
+  publishedAt: 2026-09-04T15:49:35.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-wtQnBPOtsXs
+  youtubeVideoId: wtQnBPOtsXs
+  title: "〖 凶寓 〗まどちゃとホラゲオフコラボ！ホラー得意と苦手が挑む👵🏻〖 水面まどか / 夜牛詩乃 / にじさんじ 〗"
+  description: "夜牛詩乃と水面まどかによるホラーゲーム『凶寓』オフコラボ配信（夜牛詩乃チャンネル公開）"
+  hostLiverId: shino-yagyu
+  participantIds:
+    - shino-yagyu
+    - madoka-minamo
+  publishedAt: 2026-10-17T13:11:08.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur--skAqA9OTCk
+  youtubeVideoId: -skAqA9OTCk
+  title: "OUR NIJIFES TEAM RETURNS! w. 矢車りね + Millie + Vezalius [PlateUp!]【NIJISANJI  EN | Doppio Dropscythe】"
+  description: "ドッピオ ドロップサイト・矢車りね・ミリー・パフェ・ヴェザリウス バンデージの4名によるPlateUp!国際コラボ配信（ドッピオ ドロップサイトチャンネル公開）"
+  hostLiverId: doppio-dropscythe
+  participantIds:
+    - doppio-dropscythe
+    - rine-yaguruma
+    - millie-parfait
+    - vezalius-bandage
+  publishedAt: 2026-06-26T04:42:52.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: PlateUp!
+  isMembersOnly: false
+  addedVia: master
+- id: cur-7P2_1XnSYP4
+  youtubeVideoId: 7P2_1XnSYP4
+  title: "【雑談コラボ】ほぼ初対面！ゆるゆる喋る昼活【にじさんじ/矢車りね/石神のぞみ】"
+  description: "矢車りねと石神のぞみの2名による雑談コラボ配信（矢車りねチャンネル公開）"
+  hostLiverId: rine-yaguruma
+  participantIds:
+    - rine-yaguruma
+    - nozomi-ishigami
+  publishedAt: 2023-12-29T06:41:26.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-wKsX-JKHCEE
+  youtubeVideoId: wKsX-JKHCEE
+  title: "【#にじさんじ麻雀杯2025】本番C卓！鳴けるだけ鳴かせてもらう【にじさんじ/矢車りね】"
+  description: "にじさんじ麻雀杯2025 本番C卓（矢車りね・夜見れな・叶・四季凪アキラ／矢車りねチャンネル公開）"
+  hostLiverId: rine-yaguruma
+  participantIds:
+    - rine-yaguruma
+    - rena-yorumi
+    - kanae
+    - akira-shikinagi
+  publishedAt: 2025-01-11T06:33:12.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Dg2ZVqGgBWY
+  youtubeVideoId: Dg2ZVqGgBWY
+  title: "エクスが安土桃にMTGを教える様を社長と見守りながら見守られる配信"
+  description: "社築・加賀美ハヤト・エクス・アルビオ・安土桃・夢追翔が参加したMTGコラボ配信（社築チャンネル公開）"
+  hostLiverId: kizuku-yashiro
+  participantIds:
+    - kizuku-yashiro
+    - hayato-kagami
+    - momo-azuchi
+    - ex-albio
+    - kakeru-yumeoi
+  publishedAt: 2019-09-07T16:01:57.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-OWQZHMs4lx8
+  youtubeVideoId: OWQZHMs4lx8
+  title: "ヒーロー募集！オーバーウォッチ　SEEDsコラボ🌟"
+  description: "本間ひまわり・花畑チャイカ・ドーラ・鈴木勝・安土桃らが参加したSEEDsオーバーウォッチコラボ配信（本間ひまわりチャンネル公開）"
+  hostLiverId: himawari-honma
+  participantIds:
+    - himawari-honma
+    - chaika-hanabatake
+    - dola
+    - masaru-suzuki
+    - momo-azuchi
+  publishedAt: 2018-08-01T17:09:39.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Overwatch
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ZTs7tJITQxg
+  youtubeVideoId: ZTs7tJITQxg
+  title: "世界で一番楽しい！ すごろく大会♪【モイラ/長尾景/剣持刀也/eliraPendora/安土桃/アクシア・クローネ/でびでび・でびる/にじさんじ】"
+  description: "でびでび・でびる主催の7名（モイラ・長尾景・剣持刀也・エリーラ ペンドラ・安土桃・アクシア・クローネ・でびでび・でびる）によるすごろく大会コラボ配信（でびでび・でびるチャンネル公開）"
+  hostLiverId: debidebi-debiru
+  participantIds:
+    - debidebi-debiru
+    - moira
+    - kei-nagao
+    - kenmochi-toya
+    - elira-pendora
+    - momo-azuchi
+    - axia-krone
+  publishedAt: 2022-01-03T07:04:47.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-4uFVywaJDw8
+  youtubeVideoId: 4uFVywaJDw8
+  title: "[NIJISANJI Girl collabo] NIJISANJI ID +NIJISANJI KR = IS GOOOD!!"
+  description: "イ・ロハ、シン・ユヤ（KR）とエトナ クリムソン、Miyu Ottavia（ID）によるFall Guys国際コラボ配信（イ・ロハチャンネル公開）"
+  hostLiverId: lee-roha
+  participantIds:
+    - lee-roha
+    - shin-yuya
+    - etna-crimson
+  publishedAt: 2020-10-02T15:11:35.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Fall Guys
+  isMembersOnly: false
+  addedVia: master
+- id: cur-qXxD3WXOKDs
+  youtubeVideoId: qXxD3WXOKDs
+  title: "【Biped】Solving Puzzle with @yuya_shin  !【NIJISANJI ID｜Amicia Michella】"
+  description: "アミシア・ミシェラ（ID）とシン・ユヤ（KR）によるBiped協力パズルコラボ配信（アミシア・ミシェラチャンネル公開）"
+  hostLiverId: amicia-michella
+  participantIds:
+    - amicia-michella
+    - shin-yuya
+  publishedAt: 2020-11-03T16:19:07.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-zrUBmj7Ivh4
+  youtubeVideoId: zrUBmj7Ivh4
+  title: "[Phasmophobia] international collab ! hari pov (with. Zea Senpai, Amicia Senpai, Mia)"
+  description: "リュ・ハリ・ソン・ミア（KR）とゼア コルネリア・アミシア・ミシェラ（ID）の4名によるPhasmophobia国際コラボ（リュ・ハリ視点／リュ・ハリチャンネル公開）"
+  hostLiverId: ryu-hari
+  participantIds:
+    - ryu-hari
+    - amicia-michella
+    - zea-cornelia
+    - song-mia
+  publishedAt: 2022-04-03T15:34:36.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Phasmophobia
+  isMembersOnly: false
+  addedVia: master
+- id: cur-uQXl-69KPUY
+  youtubeVideoId: uQXl-69KPUY
+  title: "【Phasmophobia】Phasmo & Chill: with ZEA, Hari and Mia!【NIJISANJI ID｜Amicia Michella】"
+  description: "アミシア・ミシェラ・ゼア コルネリア（ID）とリュ・ハリ・ソン・ミア（KR）の4名によるPhasmophobia国際コラボ（アミシア・ミシェラ視点／アミシア・ミシェラチャンネル公開）"
+  hostLiverId: amicia-michella
+  participantIds:
+    - amicia-michella
+    - zea-cornelia
+    - ryu-hari
+    - song-mia
+  publishedAt: 2022-04-03T15:30:55.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Phasmophobia
+  isMembersOnly: false
+  addedVia: master
+- id: cur-WIXO5CaRU1U
+  youtubeVideoId: WIXO5CaRU1U
+  title: "【Minecraft】5기생이 드디어 KR서버에!"
+  description: "NIJISANJI KR 5期生（セフィナ・ソン・ミア・バン・ハダ）のKR Minecraftサーバー初コラボ配信（セフィナチャンネル公開）"
+  hostLiverId: seffyna
+  participantIds:
+    - seffyna
+    - song-mia
+    - ban-hada
+  publishedAt: 2021-05-03T17:28:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-DbZWn-9bXrM
+  youtubeVideoId: DbZWn-9bXrM
+  title: "【#にじさんじ甲子園 2021夏】本戦Aリーグ"
+  description: "にじさんじ公式配信「にじさんじ甲子園2021夏 本戦Aリーグ」（主催: 舞元啓介・解説: リゼ・ヘルエスタ、樋口楓監督率いるVR関西圏立高校としてソン・ミアや矢車りねらが出場／にじさんじ公式チャンネル公開）"
+  hostLiverId: kaede-higuchi
+  participantIds:
+    - kaede-higuchi
+    - maimoto-keisuke
+    - lize-helesta
+    - ange-katrina
+    - saku-sasaki
+    - yuika-shiina
+    - song-mia
+    - rine-yaguruma
+    - akira-ray
+    - zea-cornelia
+    - sara-hoshikawa
+    - mito-tsukino
+    - dola
+    - chaika-hanabatake
+    - eru
+    - sayo-amemori
+    - chigusa-nishizono
+    - belmond-banderas
+    - mashiro-meme
+    - youko-akabane
+    - yuhi-riri
+    - selen-tatsuki
+    - debidebi-debiru
+  publishedAt: 2021-08-14T01:04:32.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: パワプロ
+  isMembersOnly: false
+  addedVia: master
