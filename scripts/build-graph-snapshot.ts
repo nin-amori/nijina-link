@@ -29,7 +29,7 @@ const snapshot = buildGraphSnapshot(dataset, {
 const validated = GraphSnapshotSchema.parse(snapshot);
 
 mkdirSync(dirname(outPath), { recursive: true });
-writeFileSync(outPath, JSON.stringify(validated, null, 2), "utf8");
+writeFileSync(outPath, JSON.stringify(validated), "utf8");
 
 // Static SEO fallback files (Worker serves dynamically from R2/KV in production)
 const sitemapXml = generateSitemapXml(validated, DEFAULT_SITE_URL);
