@@ -9,6 +9,7 @@ import {
   mergeClipsBalanced,
   parseSearchResultsHtml,
   parseWatchPageMetadata,
+  refreshAutoSyncedClipMetadata,
   verifyUnofficialClipCandidate,
   type KnownSourceStream,
   type RawClipCandidate,
@@ -403,8 +404,12 @@ async function main() {
     newlyAccepted.push(result.clip);
   }
 
+  const refreshedExistingClips = existingClips
+    .filter((clip) => !isMembersOnlyStream({ title: clip.title, description: clip.description }))
+    .map((clip) => refreshAutoSyncedClipMetadata(clip, dataset.livers));
+
   const mergedClips = mergeClipsBalanced(
-    [...existingClips, ...newlyAccepted],
+    [...refreshedExistingClips, ...newlyAccepted],
     MAX_CLIPS_TOTAL,
     MAX_CLIPS_PER_CHANNEL
   );

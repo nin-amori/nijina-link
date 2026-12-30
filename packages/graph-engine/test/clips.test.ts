@@ -12,9 +12,10 @@ import {
   mergeClipsBalanced,
   parseSearchResultsHtml,
   parseWatchPageMetadata,
+  refreshAutoSyncedClipMetadata,
   verifyUnofficialClipCandidate,
 } from "../src/clips.js";
-import { loadOfficialChannels, loadUnofficialClips } from "../src/loader.js";
+import { loadMasterDataset, loadOfficialChannels, loadUnofficialClips } from "../src/loader.js";
 
 const ACTIVE_LIVER: Liver = {
   id: "kanae",
@@ -452,5 +453,33 @@ describe("unofficial clip extraction & verification", () => {
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
+  });
+
+  it("refreshes auto_sync/poller clips to drop false-positive permission footers and generic まる matches", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const stalePolledClip: UnofficialClip = {
+      id: "clip-TESTperm001",
+      youtubeVideoId: "TESTperm001",
+      title: "【VCR STORY】まるくんの風呂キャンに説法【ルンルン/Kanae/日向まる】",
+      description: "元配信 https://www.youtube.com/watch?v=ev9ERAojeHE\n勇気ちひろさん切り抜き許諾済み",
+      mediaFormat: "short",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "ev9ERAojeHE",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=ev9ERAojeHE",
+      sourceChannelId: "UCzNXpqpdvlibmNc1JpM1o4g",
+      sourceChannelKind: "liver",
+      sourceLiverId: "lunlun",
+      participantIds: ["lunlun", "kanae", "ars-almal", "chihiro-yuki"],
+      publishedAt: "2026-12-30T00:00:00Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    const refreshed = refreshAutoSyncedClipMetadata(stalePolledClip, repoLivers);
+    expect(refreshed.participantIds).toEqual(["lunlun", "kanae"]);
+    expect(refreshed.gameTag).toBe("GTA V");
   });
 });

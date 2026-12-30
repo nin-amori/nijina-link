@@ -113,6 +113,7 @@ const GENERIC_COLLAB_ALIAS_SKIP = new Set([
   "イブ",
   "レイ",
   "ンゴ",
+  "まる",
   "まめねこ",
   "山田",
   "社長",
@@ -367,6 +368,10 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     )
     .replace(
       /健屋(?:花那)?(?:先輩|さん)?の「?これって浮気[？?]?判定シート」?(?:[^@#【\n]{0,40}?(?:https?:\/\/\S+[\s\u200B-\u200F\u202A-\u202E\u2066-\u2069]*)?@SukoyaKana\b)?/gi,
+      " "
+    )
+    .replace(
+      /(?:[^\s、。・\n/／|｜:：【】]{1,24}(?:さん|ちゃん|くん|様)?\s*)?切り抜き許諾(?:申請)?済み/g,
       " "
     );
 }
@@ -1050,6 +1055,14 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/ワンワンバトル/i, "ワンワンバトル"],
   [/ジャンプスケア・?スケアジャンプ/i, "ジャンプスケア・スケアジャンプ"],
   [/ぽちケロ|ぽちっとケロロ/i, "ケロロ軍曹 ぽちっとケロロ"],
+  [/age\s+of\s+empires(?:\s*(?:ii|2)(?:\s*:\s*de)?)?/i, "Age of Empires II"],
+  [/\bmoving\s*out(?:\s*2)?\b/i, "Moving Out"],
+  [/\bproject\s*winter\b|プロジェクトウィンター/i, "Project Winter"],
+  [/\b(?:sons\s+of\s+)?the\s+forest\b/i, "The Forest"],
+  [/\bthe\s+escapists(?:\s*2)?\b/i, "The Escapists 2"],
+  [/(?:【|\[|\()\s*devour\s*(?:】|\]|\))|\bdevour\b/i, "Devour"],
+  [/bird\s*roll\s*64/i, "Bird Roll 64"],
+  [/\bplate\s*up\b|plateup!?/i, "PlateUp!"],
 ];
 
 export interface InferGameTagOptions {

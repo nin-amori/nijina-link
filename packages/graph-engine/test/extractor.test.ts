@@ -1423,6 +1423,42 @@ describe("collaborator extraction golden set", () => {
     expect(petraRealCollabPreserved.participantIds.sort()).toEqual(["freodore", "petra-gurin"]);
   });
 
+  it("guards clipper permission footers (勇気ちひろさん切り抜き許諾済み) and generic まる alias false positives while preserving real collabs", () => {
+    const maruExternalClip = extractCollaborators(
+      {
+        title: "【VCR STORY】まるくんの風呂キャンに説法ケモーノになるちょま【ルンルン/にじさんじ切り抜き/日向まる/まるたけ/GTA】",
+        description: "【VCR STORY】デッキ組んでみたけれど・・・；；【ルンルン/にじさんじ】 #ルンルン #日向まる #まるたけ",
+        hostLiverId: "lunlun",
+      },
+      dataset.livers
+    );
+    expect(maruExternalClip.participantIds).toEqual(["lunlun"]);
+
+    const clipperPermFooter = extractCollaborators(
+      {
+        title: "【2視点】激アツすのらびユニオン利確！【切り抜き/叶/叢雲カゲツ/エクス・アルビオ/VCRSTORY】",
+        description: "にじさんじ／連絡先登録フォームに登録済み\n勇気ちひろさん切り抜き許諾済み",
+        hostLiverId: "kanae",
+      },
+      dataset.livers
+    );
+    expect(clipperPermFooter.participantIds.sort()).toEqual([
+      "ex-albio",
+      "kagetsu-murakumo",
+      "kanae",
+    ]);
+
+    const realArsCollabPreserved = extractCollaborators(
+      {
+        title: "【Minecraft】エビマルでエンドラ討伐！",
+        description: "アルス・アルマル @ArsAlmal と冒険します",
+        hostLiverId: "ex-albio",
+      },
+      dataset.livers
+    );
+    expect(realArsCollabPreserved.participantIds.sort()).toEqual(["ars-almal", "ex-albio"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {
@@ -2188,6 +2224,27 @@ describe("inferGameTag", () => {
       "ケロロ軍曹 ぽちっとケロロ"
     );
     expect(inferGameTag("【妹に運転教わる！？】教えるゲームのはずが")).toBe("妹に運転を教える");
+  });
+
+  it("classifies Age of Empires II, Moving Out, Project Winter, The Forest, The Escapists 2, Devour, Bird Roll 64, and PlateUp! safely", () => {
+    expect(
+      inferGameTag(`【Age of Empires II: DE】 Rai Galilei's: "I dont remember how to wololo..."`)
+    ).toBe("Age of Empires II");
+    expect(inferGameTag("【Moving Out 2】 LAST FIRST YEARS COLLAB!!")).toBe("Moving Out");
+    expect(inferGameTag("【ProjectWinterコラボ】この中に二人、裏切り者がおる")).toBe(
+      "Project Winter"
+    );
+    expect(inferGameTag("(The Forest) 여름의 시작을 하리선배와 함께...♥")).toBe("The Forest");
+    expect(inferGameTag("【The Escapists 2】脱獄せよ！にじさんじ刑務所！！")).toBe(
+      "The Escapists 2"
+    );
+    expect(inferGameTag("👻【Devour】 Scream Party with Hada Miyu Rai 【Horror Game】")).toBe(
+      "Devour"
+    );
+    expect(inferGameTag("【Bird Roll 64 Demo】Bird Rolling Horror【NIJISANJI EN | Freodore】")).toBe(
+      "Bird Roll 64"
+    );
+    expect(inferGameTag("【PLATE UP - TAG】the beauty and da be(a)st")).toBe("PlateUp!");
   });
 
   it("returns undefined for unmatched text", () => {

@@ -19,6 +19,7 @@ import {
   isMembersOnlyStream,
   mergeClipsBalanced,
   mergeStreamsBalanced,
+  refreshAutoSyncedClipMetadata,
   resolveMergedMediaFormat,
 } from "@nijina/graph-engine";
 import {
@@ -397,10 +398,20 @@ async function main() {
             ? row.added_via
             : "auto_sync",
       });
-      if (parsed.success) fromD1Clips.push(parsed.data);
+      if (parsed.success) {
+        fromD1Clips.push(refreshAutoSyncedClipMetadata(parsed.data, dataset.livers));
+      }
     }
 
-    const mergedClips = mergeClipsBalanced([...existingClips, ...fromD1Clips], 2000, 80);
+    const refreshedExistingClips = existingClips
+      .filter((clip) => !isMembersOnlyStream({ title: clip.title, description: clip.description }))
+      .map((clip) => refreshAutoSyncedClipMetadata(clip, dataset.livers));
+
+    const mergedClips = mergeClipsBalanced(
+      [...refreshedExistingClips, ...fromD1Clips],
+      2000,
+      80
+    );
     mergedClipsCount = mergedClips.length;
 
     const chStdout = execFileSync(

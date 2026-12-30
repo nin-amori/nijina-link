@@ -521,31 +521,19 @@ export async function verifyUnofficialClipCandidate(
     defaultFormat: candidate.defaultFormat,
   });
 
-  const extractionHostId =
-    target.kind === "liver" ? target.liverId : "__official__";
-  const extraction = extractCollaborators(
+  const publishedAt = normalizeIsoTimestamp(candidate.publishedAt);
+  const { participantIds, gameTag } = extractClipMetadata(
     {
       title: candidate.title,
       description: candidate.description,
-      hostLiverId: extractionHostId,
-      isMembersOnly: false,
+      sourceChannelKind: target.kind,
+      ...(target.kind === "liver" ? { sourceLiverId: target.liverId } : {}),
+      publishedAt,
     },
     options.livers
   );
-  const participantIds = extraction.participantIds.filter((id) => id !== "__official__");
-
-  const gameTag = inferGameTag(
-    `${candidate.title}\n${candidate.description.slice(0, 300)}`,
-    undefined,
-    "live",
-    {
-      publishedAt: candidate.publishedAt,
-      ...(target.kind === "liver" ? { hostLiverId: target.liverId } : {}),
-    }
-  );
 
   const storedDescription = candidate.description.replace(/\s+/g, " ").trim().slice(0, 600);
-  const publishedAt = normalizeIsoTimestamp(candidate.publishedAt);
 
   const clip: UnofficialClip = {
     id: `clip-${candidate.videoId}`,
@@ -572,6 +560,81 @@ export async function verifyUnofficialClipCandidate(
   };
 
   return { accepted: true, clip };
+}
+
+export function extractClipMetadata(
+  input: {
+    title: string;
+    description: string;
+    sourceChannelKind: "liver" | "official_channel";
+    sourceLiverId?: string;
+    publishedAt: string;
+    existingGameTag?: string;
+  },
+  livers: Liver[]
+): { participantIds: string[]; gameTag?: string } {
+  const extractionHostId =
+    input.sourceChannelKind === "liver" && input.sourceLiverId
+      ? input.sourceLiverId
+      : "__official__";
+  const extraction = extractCollaborators(
+    {
+      title: input.title,
+      description: input.description,
+      hostLiverId: extractionHostId,
+      isMembersOnly: false,
+    },
+    livers
+  );
+  const participantIds = extraction.participantIds.filter((id) => id !== "__official__");
+
+  const gameTag = inferGameTag(
+    `${input.title}\n${input.description.slice(0, 300)}`,
+    input.existingGameTag,
+    "live",
+    {
+      publishedAt: input.publishedAt,
+      ...(input.sourceLiverId ? { hostLiverId: input.sourceLiverId } : {}),
+    }
+  );
+
+  return {
+    participantIds,
+    ...(gameTag ? { gameTag } : {}),
+  };
+}
+
+/**
+ * Re-evaluates collaborator participants and game tags for auto-synced/polled
+ * clips so extractor guard improvements apply to previously persisted entries.
+ */
+export function refreshAutoSyncedClipMetadata(
+  clip: UnofficialClip,
+  livers: Liver[]
+): UnofficialClip {
+  if (clip.addedVia !== "auto_sync" && clip.addedVia !== "poller") {
+    return clip;
+  }
+  const { participantIds, gameTag } = extractClipMetadata(
+    {
+      title: clip.title,
+      description: clip.description,
+      sourceChannelKind: clip.sourceChannelKind,
+      ...(clip.sourceLiverId ? { sourceLiverId: clip.sourceLiverId } : {}),
+      publishedAt: clip.publishedAt,
+    },
+    livers
+  );
+  const next: UnofficialClip = {
+    ...clip,
+    participantIds,
+  };
+  if (gameTag) {
+    next.gameTag = gameTag;
+  } else {
+    delete next.gameTag;
+  }
+  return next;
 }
 
 export function mergeClipsBalanced(

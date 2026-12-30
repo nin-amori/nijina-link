@@ -1095,6 +1095,19 @@
   - 新着配信（`Age of Empires II: DE` 等）に対する `inferGameTag` / コラボ抽出精度の継続点検
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更・非公式切り抜き機能 WIP）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 107（2026-12-30）— 日次自律ループ: 切り抜き許諾フッター・`まる`誤検出ガード、D1切り抜き再抽出統一＆ゲームタグ8タイトル拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,703` 件・D1切り抜き `82` 件・公開配信 `6,205` 件 / `10,794` エッジ / 越境 `2,570` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/clips`（`200`: 全 `154` 件・メン限混入 `0` 件）・`/changelog`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）・`/api/nonexistent-check`（`404`）正常。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・最新 Loop B（`52769521391`, `8e2fb47`）・Loop C（`52761658301`）Green（直前の失敗 2 件 `52768524010` / `52767766888` は `8e2fb47` で修正済み）。一方、新設された非公式切り抜きおよび最新配信を監査した結果、① VCR STORY 切り抜き（`clip-3ByMN-5K964`, `clip-Utaqd9fxRP8`）で外部配信者 `日向まる` / `まるくん` が `ars-almal` の 2 文字ひらがなエイリアス `まる` に誤一致していた点、② 切り抜きチャンネルの定型フッター `勇気ちひろさん切り抜き許諾済み`（`clip-RarzEbOZt18`, `clip-RZda72mOSiU`）により `chihiro-yuki` が誤リンクされていた点、③ `scripts/sync-from-d1.ts` が配信（`streams`）と異なり D1 切り抜き（`clips`）同期時に `extractCollaborators` / `inferGameTag` を再評価していなかった点、④ `Age of Empires II: DE` ほか 8 ゲームタイトルが `gameTag` 未付与だった点を特定
+- **抽出精度・同期パイプライン・テスト改善（`packages/graph-engine/src/extractor.ts`, `clips.ts`, `scripts/sync-from-d1.ts`, `sync-unofficial-clips.ts`, `data/clips/unofficial-clips.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`, `clips.test.ts`）**:
+  - `extractor.ts` の `GENERIC_COLLAB_ALIAS_SKIP` に `まる` を追加（検索エイリアスは維持しつつ `rss-streams` 全件での真陽性喪失 0 件を確認）し、`stripCollabDescriptionBoilerplate` に `(?:[^\s、。・\n/／|｜:：【】]{1,24}(?:さん|ちゃん|くん|様)?\s*)?切り抜き許諾(?:申請)?済み` の安全除去を追加
+  - `GAME_TAG_RULES` 末尾に `Age of Empires II`・`Moving Out`・`Project Winter`・`The Forest`・`The Escapists 2`・`Devour`・`Bird Roll 64`・`PlateUp!` の 8 ルールを追加
+  - `clips.ts` に共通ヘルパー `extractClipMetadata` と `refreshAutoSyncedClipMetadata` を新設し、`sync-from-d1.ts` と `sync-unofficial-clips.ts` の双方で `auto_sync` / `poller` 切り抜きを再評価（メン限チェック含む）するよう統一。`data/clips/unofficial-clips.yaml` の既知 2 件（`clip-3ByMN-5K964`, `clip-RarzEbOZt18`）を更新
+  - ゴールデンセット 1 ケース（計 `33` ケース）・`extractor.test.ts`（96 テスト）・`clips.test.ts`（11 テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **9/9 files 173/173 PASS**）、`pnpm run build` PASS（ローカル `6,205` 配信 / `10,825` エッジ / 越境 `2,573` / `52` 切り抜き / `sitemap.xml` `17,372` URL / Worker SSR `1,536.12 kB`・クライアントエントリ `450.98 kB`・gzip `128.71 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6205 -> 6205`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 18〜19` 帯: `hex-haywire`, `lulu-suzuhara`, `shin-yuya`, `melissa-kinrenka`, `chitose-kudou`, `taiga-kaminaga`, `rayon`, `ayane-shirasa`）の実在コラボ補完検討
+  - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

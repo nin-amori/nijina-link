@@ -293,5 +293,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["finana-ryugu"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-clipper-permission-footer-and-maru-alias",
+    "title": "【VCR STORY】まるくんの風呂キャンに説法ケモーノになるちょま / すのらびユニオン利確【ルンルン/Kanae/エクス・アルビオ】",
+    "description": "日向まる まるたけ ――――――――――\nにじさんじ／連絡先登録フォームに登録済み\n勇気ちひろさん切り抜き許諾済み",
+    "hostLiverId": "lunlun",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["ex-albio", "kanae", "lunlun"],
+    "expectedExcluded": false
   }
 ]
