@@ -1071,6 +1071,18 @@
   - 次期疎結合帯（`degree = 16〜17` 帯: `mone-kozue`, `hyona-elatiora`, `kaelix-debonair`, `hina-asuka`, `mysta-rias`, `momo-azuchi`, `meiji-warabeda`）の実在コラボ補完検討
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 105（2026-12-30）— 日次自律ループ: `roco-kaburaki` エイリアス（`ろってぃ`）・4文字ひらがな助詞「と」抽出改善・`ソフィろこ` コンビ検出＆英語 `Thumbnail (TY ...)` 誤検出ガード
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,558` 件・公開配信 `6,191` 件 / `10,684` エッジ / 越境 `2,520` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `gameTag` `2,449 / 6,191` 件・`49` インサイト・メン限混入 `0` 件・ゼロ配信ライバー `0` 名・最小次数 `16`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（Loop B `52745267946` / `52735337356` / `52724970091` / `52715502862`）Green（`52744841266` の 25 MiB 超過失敗は `4a25c60` で解消済み）。一方、新着及び既存公開配信に対するコラボ抽出監査の結果、① `ソフィア・ヴァレンタイン` の Shorts `2` 件（`rss-kbX1j7yWIqY`「ろってぃと🏃🏻‍♀️🏃🏻‍♀️『 NOT CUTE ANYMORE 』」・`rss-9jR4PgQMxLI`「今週もおつかれ～！ソフィろこで『 otukare 』🐰🎡✨」）で `roco-kaburaki` が未抽出（`ろってぃ` エイリアス不足＋4文字ひらがな後続助詞 `と` 未許可＋`ソフィろこ` 未対応）、② `フレン・E・ルスタリオ` の Shorts（`rss-0_WJuJS1Bj8`「💗えるえると #やってみナイト #shorts」）で `eru` が未抽出（4文字ひらがな `えるえる` ＋助詞 `と`）、③ `フィナーナ・竜宮` のソロ案件配信（`rss-vohFET0yJwI`）概要欄の `☆ Thumbnail - N/A (TY PETRA!)` による `petra-gurin` 誤検出を発見
+- **抽出精度・マスタ・テスト改善（`data/livers/jp.yaml`, `packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `data/livers/jp.yaml` の `roco-kaburaki` `aliases` に `ろってぃ` を追加
+  - `packages/graph-engine/src/extractor.ts` の `matchesCandidateName` で 4 文字純ひらがなエイリアスに対し後続助詞 `と(?![\u3040-\u309F])` を許可し、`extractCollaborators` に当事者ホスト時限定の `ソフィろこ` / `そふぃろこ` 検出（第三者ホスト時は `ソフィ` 部分一致抑止）および `stripCollabDescriptionBoilerplate` へ英語サムネ謝辞 `Thumbnail - N/A (TY ...)` 除去を追加
+  - 本番 `6,191` 件全件に対する実モジュール照合で **`4` 配信のピンポイント改善（真陽性追加 `3` 件：`rss-kbX1j7yWIqY`, `rss-9jR4PgQMxLI`, `rss-0_WJuJS1Bj8`、誤検出除去 `1` 件：`rss-vohFET0yJwI`、意図しない増減 `0` 件）** を確認し、ゴールデンセット 2 ケース（計 `32` ケース）と単体回帰テスト 1 件（6 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **9/9 files 169/169 PASS**）、`pnpm run build` PASS（ローカル `6,191` 配信 / `10,709` エッジ / `48` インサイト / `sitemap.xml` `17,242` URL / Worker SSR `1,535.56 kB`・クライアントエントリ `450.98 kB`・gzip `128.71 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6191 -> 6191`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 16〜17` 帯: `mone-kozue`, `hyona-elatiora`, `kaelix-debonair`, `hina-asuka`, `mysta-rias`, `momo-azuchi`, `meiji-warabeda`）の実在コラボ補完検討
+  - 新着配信（D1 最新取り込み分含む）に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更・非公式切り抜き機能 WIP）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

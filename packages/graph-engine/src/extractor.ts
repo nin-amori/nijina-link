@@ -257,6 +257,7 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       /(?:告知用画像・配信用サムネイル作成|サムネイルイラスト|サムネイラスト|サムネイル|サムネ)(?:[：:]\s*[^\n@]{0,24}|[^\n@：:の]{1,4}\s*[^\n@]{1,24}様\s*)@[A-Za-z0-9_.-]+/g,
       " "
     )
+    .replace(/Thumbnail\s*[-:：]\s*(?:N\/A\s*)?\(TY\s+[^)\n]{1,40}\)/gi, " ")
     .replace(
       /ଳ\s*【\s*まどかちゃん\s*\(\s*水面まどか\s*\)\s*のX(?:とYouTube)?\s*】\s*ଳ(?:\s+(?:https?:\/\/\S+|@[A-Za-z0-9_.-]+)){0,4}/gi,
       " "
@@ -488,9 +489,11 @@ function matchesCandidateName(
   }
 
   if (HIRAGANA_PURE_RE.test(c) && c.length <= 4) {
-    const re = new RegExp(
-      `(?<!${ALL_JA_CHAR_CLASS})${escapeRegExp(c)}(?:(?!${ALL_JA_CHAR_CLASS})|(?=${JAPANESE_HONORIFICS}))`
-    );
+    const suffixBoundary =
+      c.length === 4
+        ? `(?!${ALL_JA_CHAR_CLASS})|(?=${JAPANESE_HONORIFICS}|と(?![\\u3040-\\u309F]))`
+        : `(?!${ALL_JA_CHAR_CLASS})|(?=${JAPANESE_HONORIFICS})`;
+    const re = new RegExp(`(?<!${ALL_JA_CHAR_CLASS})${escapeRegExp(c)}(?:${suffixBoundary})`);
     return re.test(normalizedNoUrl);
   }
 
@@ -589,6 +592,11 @@ export function extractCollaborators(
       " "
     );
   }
+  const isSophiRocoMember =
+    stream.hostLiverId === "sophia-valentine" || stream.hostLiverId === "roco-kaburaki";
+  if (!isSophiRocoMember) {
+    cleanedForCollab = cleanedForCollab.replace(/(?:ソフィろこ|そふぃろこ)/g, " ");
+  }
   const normalized = normalize(cleanedForCollab);
   const rawNoUrl = cleanedForCollab
     .replace(URL_RE, " ")
@@ -604,6 +612,16 @@ export function extractCollaborators(
 
   const participants = new Set<string>([stream.hostLiverId]);
   const matchedBy: Record<string, string[]> = {};
+
+  if (
+    (stream.hostLiverId === "sophia-valentine" || stream.hostLiverId === "roco-kaburaki") &&
+    /(?:ソフィろこ|そふぃろこ)/.test(cleanedForCollab)
+  ) {
+    const partnerId =
+      stream.hostLiverId === "sophia-valentine" ? "roco-kaburaki" : "sophia-valentine";
+    participants.add(partnerId);
+    matchedBy[partnerId] = ["combo:ソフィろこ"];
+  }
 
   for (const liver of livers) {
     if (liver.id === stream.hostLiverId) continue;

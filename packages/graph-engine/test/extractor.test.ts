@@ -1358,6 +1358,71 @@ describe("collaborator extraction golden set", () => {
     expect(feintDanceSolo.participantIds).toEqual(["hayato-kagami"]);
   });
 
+  it("extracts ろってぃと / ソフィろこ / えるえると collabs and guards English Thumbnail TY credits", () => {
+    const rottiShort = extractCollaborators(
+      {
+        title: "ろってぃと🏃🏻‍♀️🏃🏻‍♀️『 NOT CUTE ANYMORE 』",
+        description: "ソフィろこで走ったのだ！！ 師走だからな！！",
+        hostLiverId: "sophia-valentine",
+      },
+      dataset.livers
+    );
+    expect(rottiShort.participantIds.sort()).toEqual(["roco-kaburaki", "sophia-valentine"]);
+
+    const sophiRocoSambaShort = extractCollaborators(
+      {
+        title: "今週もおつかれ～！ソフィろこで『 otukare 』🐰🎡✨",
+        description: "そふぃろこでサンバだ！！！",
+        hostLiverId: "sophia-valentine",
+      },
+      dataset.livers
+    );
+    expect(sophiRocoSambaShort.participantIds.sort()).toEqual([
+      "roco-kaburaki",
+      "sophia-valentine",
+    ]);
+
+    const sophiRocoThirdPartyNotMatched = extractCollaborators(
+      {
+        title: "ソフィろこの切り抜きを見た雑談",
+        description: "",
+        hostLiverId: "akari-shishido",
+      },
+      dataset.livers
+    );
+    expect(sophiRocoThirdPartyNotMatched.participantIds).toEqual(["akari-shishido"]);
+
+    const eruEruWithFuren = extractCollaborators(
+      {
+        title: "💗えるえると #やってみナイト #shorts",
+        description: "",
+        hostLiverId: "furen-e-lustario",
+      },
+      dataset.livers
+    );
+    expect(eruEruWithFuren.participantIds.sort()).toEqual(["eru", "furen-e-lustario"]);
+
+    const thumbnailTyPetraSolo = extractCollaborators(
+      {
+        title: "【Arknights: Endfield】 2.0 SEE YOU AGAIN RHODES ISLAND !! OMG !!",
+        description: "Sponsor: Arknights: Endfield ☆ Thumbnail - N/A (TY PETRA!) ⭒☆━━☆⭒",
+        hostLiverId: "finana-ryugu",
+      },
+      dataset.livers
+    );
+    expect(thumbnailTyPetraSolo.participantIds).toEqual(["finana-ryugu"]);
+
+    const petraRealCollabPreserved = extractCollaborators(
+      {
+        title: "【Orbitals オービタルズ】Retro Sci-Fi Coop w/Petra-senpai【NIJISANJI EN | Freodore】",
+        description: "",
+        hostLiverId: "freodore",
+      },
+      dataset.livers
+    );
+    expect(petraRealCollabPreserved.participantIds.sort()).toEqual(["freodore", "petra-gurin"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

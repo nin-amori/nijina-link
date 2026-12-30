@@ -275,5 +275,23 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["millie-parfait"],
     "expectedExcluded": false
+  },
+  {
+    "id": "sophia-roco-combo-and-rotti-short",
+    "title": "ろってぃと🏃🏻‍♀️🏃🏻‍♀️『 NOT CUTE ANYMORE 』",
+    "description": "ソフィろこで走ったのだ！！ 師走だからな！！",
+    "hostLiverId": "sophia-valentine",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["roco-kaburaki", "sophia-valentine"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-english-thumbnail-ty-petra",
+    "title": "【Arknights: Endfield】 2.0 SEE YOU AGAIN RHODES ISLAND !! OMG !!",
+    "description": "Sponsor: Arknights: Endfield ☆ Thumbnail - N/A (TY PETRA!) ■ Digital/Physical Merchandise",
+    "hostLiverId": "finana-ryugu",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["finana-ryugu"],
+    "expectedExcluded": false
   }
 ]
