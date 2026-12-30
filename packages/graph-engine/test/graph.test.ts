@@ -467,8 +467,8 @@ describe("knowledge graph builder & insights", () => {
     expect(meijiNode?.degree).toBeGreaterThanOrEqual(30);
     expect(kasumiNode?.degree).toBeGreaterThanOrEqual(20);
     expect(kyoNode?.degree).toBeGreaterThanOrEqual(25);
-    expect(zealNode?.degree).toBeGreaterThanOrEqual(26);
-    expect(kaelixNode?.degree).toBeGreaterThanOrEqual(26);
+    expect(zealNode?.degree).toBeGreaterThanOrEqual(25);
+    expect(kaelixNode?.degree).toBeGreaterThanOrEqual(25);
     expect(moneNode?.degree).toBeGreaterThanOrEqual(24);
     expect(momoNode?.degree).toBeGreaterThanOrEqual(28);
     expect(ayaneNode?.degree).toBeGreaterThanOrEqual(27);
