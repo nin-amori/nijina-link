@@ -1193,6 +1193,18 @@
   - Open Issue `#15`（`b40455a` 自動ロールバック起票分、`6ec2a41` で復旧済み）のクローズ整理確認および新着配信・切り抜きへの `inferGameTag` / コラボ抽出精度点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 115（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 26`）全6名の実在コラボ・歌枠・公式企画・関係性修飾拡充（最小次数 `26 → 27`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,743` 件・D1切り抜き `554` 件・公開配信 `6,293` 件 / `11,868` エッジ / 越境 `3,026` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `43` インサイト・`gameTag` `2,518 / 6,293` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名・最小次数 `26`）、`/api/clips`（`200`: `551` 件・メン限混入 `0` 件）、`/api/metrics`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）、オープン Issue `1` 件（`#15`: `b40455a` の自動ロールバック起票分 — 直後の `6ec2a41` および `9046cb1` で復旧済み）、直近 Loop B（`52847420003`）・Loop A（`52634725536`）・Loop C（`52761658301`）すべて Green。一方、グラフ全体の最小次数 `26` 帯の疎結合ノード全 `6` 名（`nana-tamanoi`, `mone-kozue`, `rai-galilei`, `madoka-minamo`, `hina-asuka`, `shin-yuya`）に、YouTube 公式チャンネル上で公開されている実在コラボ配信・歌枠・公式企画が未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP 200）および `watch`（`playabilityStatus: OK`・非メン限・公式チャンネル一致、`gNjqLHGEGPU` は `oEmbed` + 公式記録照合）を実測検証した公開コラボ配信・3D歌枠・カバー・公式企画 **10 本** を `data/streams/curated-streams.yaml` へ追加（`nana-tamanoi`: `1PYfpWdCcdY`, `CBlltFAZlNA` / `mone-kozue`: `9OB97v3D3I8`, `WthhQUtuS4c` / `rai-galilei`: `nePEztui5M0` / `madoka-minamo`: `w5YR3jQo6xM`, `o5s79crPzwo`, `Oz1XS2BmfXk` / `hina-asuka`: `3N7hy8oCYtA` / `shin-yuya`: `gNjqLHGEGPU`）
+  - `data/relations/qualifiers.yaml` に上記実共演（`#幻想四重奏` 3Dコラボ歌枠・ぽとなる『ジャックポットサッドガール』・遊戯王 禊決闘・`#ミリしらガンダムクイズ`・NIJISANJI×VirtuaReal VALORANT 国際コラボ・`#まどちゃバースデー2026`・DAM協力コラボ歌枠・第二回にじメンズプロデュース企画・DJMAX KR×IDコラボ）の `sourceUrl` 付き関係性修飾 **20 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`nana-tamanoi >= 29`〔ローカル `32`〕, `mone-kozue >= 28`〔`28`〕, `rai-galilei >= 30`〔`31`〕, `madoka-minamo >= 30`〔`30`〕, `hina-asuka >= 34`〔`35`〕, `shin-yuya >= 27`〔`27`〕、全 240 ライバー最小次数 **`26 → 27`**）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 181/181 PASS**）、`pnpm run build` PASS（ローカル `6,293 → 6,303` 配信 / ローカルエッジ `11,895 → 11,961`〔本番比 `11,868 → 11,961`〕 / 越境 `3,029 → 3,039` / `42` インサイト / `sitemap.xml` `18,606` URL / Worker SSR `1,548.96 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6293 -> 6303`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 27` 帯: `nina-kosaka`, `reo-sumeragi`, `roa-yuzuki`, `shin-yuya`）の実在コラボ補完検討
+  - Open Issue `#15`（`b40455a` 自動ロールバック起票分、`6ec2a41` / `9046cb1` で復旧済み）のクローズ整理確認、および `うみゃみー` 定型フッター（`🏖️🫶うみゃみーとは🪟🫶`）等のコラボ抽出精度点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

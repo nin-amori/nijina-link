@@ -4107,6 +4107,176 @@
   gameTag: パワプロ
   isMembersOnly: false
   addedVia: master
+- id: cur-1PYfpWdCcdY
+  youtubeVideoId: 1PYfpWdCcdY
+  title: "【 3D歌枠 】今夜は3Dで！？ 全曲全員参加の #幻想四重奏 歌枠開演です！【 にじさんじ / ジョー・力一 町田ちま 伊波ライ 珠乃井ナナ】"
+  description: "珠乃井ナナ・伊波ライ・ジョー・力一・町田ちまによる全曲全員参加の3Dコラボ歌枠『#幻想四重奏』（珠乃井ナナチャンネル公開）"
+  hostLiverId: nana-tamanoi
+  participantIds:
+    - nana-tamanoi
+    - rai-inami
+    - rikiichi-joe
+    - chima-machita
+  publishedAt: 2026-11-25T11:34:36.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-CBlltFAZlNA
+  youtubeVideoId: CBlltFAZlNA
+  title: "【歌ってみた】ジャックポットサッドガール【ぽとなる / にじさんじ】"
+  description: "珠乃井ナナ・ルイス・キャミー・先斗寧・立伝都々（ぽとなる）による『ジャックポットサッドガール』歌ってみたカバー（珠乃井ナナチャンネル公開）"
+  hostLiverId: nana-tamanoi
+  participantIds:
+    - nana-tamanoi
+    - luis-cammy
+    - ponto-nei
+    - toto-tachitsute
+  publishedAt: 2025-05-15T11:00:07.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-9OB97v3D3I8
+  youtubeVideoId: 9OB97v3D3I8
+  title: "【遊戯王】禊　決　闘【長尾景/梢桃音/にじさんじ】"
+  description: "長尾景と梢桃音による遊戯王マスターデュエル禊決闘コラボ配信（長尾景チャンネル公開）"
+  hostLiverId: kei-nagao
+  participantIds:
+    - kei-nagao
+    - mone-kozue
+  publishedAt: 2026-09-25T16:33:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 遊戯王マスターデュエル
+  isMembersOnly: false
+  addedVia: master
+- id: cur-WthhQUtuS4c
+  youtubeVideoId: WthhQUtuS4c
+  title: "考え方がガンダムの悪党すぎる梢桃音 #ミリしらガンダムクイズ #にじさんじ #shorts フミ/梢桃音"
+  description: "フミと梢桃音によるミリしらガンダムクイズコラボショート動画（フミチャンネル公開）"
+  hostLiverId: fumi
+  participantIds:
+    - fumi
+    - mone-kozue
+  publishedAt: 2025-06-09T12:00:54.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: short
+  isMembersOnly: false
+  addedVia: master
+- id: cur-nePEztui5M0
+  youtubeVideoId: nePEztui5M0
+  title: "【 Valorant】Collaboration Stream: \" Oh hey! Is today Monday? What a beautiful Monday!\"【NIJISANJI】"
+  description: "ライ・ガリレイ、リュ・ハリ、アルバーン・ノックス、虎姫コトカ、マリア・マリオネット、闇ノシュウらによるNIJISANJI×VirtuaReal VALORANT国際コラボ（ライ・ガリレイチャンネル公開）"
+  hostLiverId: rai-galilei
+  participantIds:
+    - rai-galilei
+    - ryu-hari
+    - alban-knox
+    - kotoka-torahime
+    - maria-marionette
+    - shu-yamino
+  publishedAt: 2023-11-03T15:38:55.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: VALORANT
+  isMembersOnly: false
+  addedVia: master
+- id: cur-w5YR3jQo6xM
+  youtubeVideoId: w5YR3jQo6xM
+  title: "【 #まどちゃバースデー2026 】告知あり⁉ゲストと歌って食べてお喋り🎂お誕生日パーティ！supported by DAM【 水面まどか / にじさんじ 】"
+  description: "水面まどかの2026年誕生日記念コラボパーティ配信（ゲスト：月ノ美兎・白砂あやね・ぽめろぱんち・ぷりん・らら・もーど・緑仙・夜牛詩乃・栞葉るり・猫屋敷美紅／水面まどかチャンネル公開）"
+  hostLiverId: madoka-minamo
+  participantIds:
+    - madoka-minamo
+    - mito-tsukino
+    - ayane-shirasa
+    - pomelo-punch
+    - purin-lala-mode
+    - ryushen
+    - shino-yagyu
+    - ruri-shioriha
+    - miku-nekoyashiki
+  publishedAt: 2026-10-08T14:14:54.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-o5s79crPzwo
+  youtubeVideoId: o5s79crPzwo
+  title: "【コラボ歌枠】みかるん先輩初めまして！ということで一緒に歌いましょう♫🐌🪟🎤 supported by DAM【蝸堂みかる / 水面まどか / にじさんじ】"
+  description: "水面まどかと蝸堂みかるによる初コラボ歌枠配信 supported by DAM（水面まどかチャンネル公開）"
+  hostLiverId: madoka-minamo
+  participantIds:
+    - madoka-minamo
+    - mikaru-kadou
+  publishedAt: 2026-04-29T14:53:43.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Oz1XS2BmfXk
+  youtubeVideoId: Oz1XS2BmfXk
+  title: "【 コラボ歌枠 】最強拳＆ハッピーギャル2人による超かっこよくて爆アゲな歌枠🎤💕supported by DAM【倉持めると / 水面まどか / にじさんじ】"
+  description: "水面まどかと倉持めるとによるコラボ歌枠配信 supported by DAM（水面まどかチャンネル公開）"
+  hostLiverId: madoka-minamo
+  participantIds:
+    - madoka-minamo
+    - meruto-kuramochi
+  publishedAt: 2026-06-21T13:17:46.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3N7hy8oCYtA
+  youtubeVideoId: 3N7hy8oCYtA
+  title: "【#にじメンプロデュース】第二回にじメンズプロデュース企画"
+  description: "飛鳥ひなと緑仙が共同プロデュースを務めた「第二回にじメンズプロデュース企画」本配信（加賀美ハヤト・グウェル・オス・ガール・ギルザレンⅢ世・三枝明那・不破湊・エクス・アルビオ・神田笑一・シェリン・バーガンディ・春崎エアル・黛灰・白雪巴・健屋花那・ニュイ・ソシエール出演／飛鳥ひなチャンネル公開）"
+  hostLiverId: hina-asuka
+  participantIds:
+    - hina-asuka
+    - hayato-kagami
+    - gwelu-os-gar
+    - gilzaren-iii
+    - akina-saegusa
+    - minato-fuwa
+    - ryushen
+    - ex-albio
+    - shoichi-kanda
+    - shellin-burgundy
+    - air-harusaki
+    - mayuzumi-kai
+    - tomoe-shirayuki
+    - kana-sukoya
+    - nui-sociere
+  publishedAt: 2020-03-13T14:54:39.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-gNjqLHGEGPU
+  youtubeVideoId: gNjqLHGEGPU
+  title: "【🔴 LIVE 】 DJ Yuya & Taka『ID』 【NIJISANJI KR】【DJmax】"
+  description: "シン・ユヤ（NIJISANJI KR）とタカ・ラジマン（NIJISANJI ID）によるDJMAXコラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - taka-radjiman
+  publishedAt: 2020-03-18T12:00:00.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
 
 - id: cur-GGUHpPZfYQ4
   youtubeVideoId: GGUHpPZfYQ4
@@ -5069,5 +5239,175 @@
   streamType: event
   mediaFormat: stream
   gameTag: パワプロ
+  isMembersOnly: false
+  addedVia: master
+- id: cur-1PYfpWdCcdY
+  youtubeVideoId: 1PYfpWdCcdY
+  title: "【 3D歌枠 】今夜は3Dで！？ 全曲全員参加の #幻想四重奏 歌枠開演です！【 にじさんじ / ジョー・力一 町田ちま 伊波ライ 珠乃井ナナ】"
+  description: "珠乃井ナナ・伊波ライ・ジョー・力一・町田ちまによる全曲全員参加の3Dコラボ歌枠『#幻想四重奏』（珠乃井ナナチャンネル公開）"
+  hostLiverId: nana-tamanoi
+  participantIds:
+    - nana-tamanoi
+    - rai-inami
+    - rikiichi-joe
+    - chima-machita
+  publishedAt: 2026-11-25T11:34:36.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-CBlltFAZlNA
+  youtubeVideoId: CBlltFAZlNA
+  title: "【歌ってみた】ジャックポットサッドガール【ぽとなる / にじさんじ】"
+  description: "珠乃井ナナ・ルイス・キャミー・先斗寧・立伝都々（ぽとなる）による『ジャックポットサッドガール』歌ってみたカバー（珠乃井ナナチャンネル公開）"
+  hostLiverId: nana-tamanoi
+  participantIds:
+    - nana-tamanoi
+    - luis-cammy
+    - ponto-nei
+    - toto-tachitsute
+  publishedAt: 2025-05-15T11:00:07.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-9OB97v3D3I8
+  youtubeVideoId: 9OB97v3D3I8
+  title: "【遊戯王】禊　決　闘【長尾景/梢桃音/にじさんじ】"
+  description: "長尾景と梢桃音による遊戯王マスターデュエル禊決闘コラボ配信（長尾景チャンネル公開）"
+  hostLiverId: kei-nagao
+  participantIds:
+    - kei-nagao
+    - mone-kozue
+  publishedAt: 2026-09-25T16:33:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 遊戯王マスターデュエル
+  isMembersOnly: false
+  addedVia: master
+- id: cur-WthhQUtuS4c
+  youtubeVideoId: WthhQUtuS4c
+  title: "考え方がガンダムの悪党すぎる梢桃音 #ミリしらガンダムクイズ #にじさんじ #shorts フミ/梢桃音"
+  description: "フミと梢桃音によるミリしらガンダムクイズコラボショート動画（フミチャンネル公開）"
+  hostLiverId: fumi
+  participantIds:
+    - fumi
+    - mone-kozue
+  publishedAt: 2025-06-09T12:00:54.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: short
+  isMembersOnly: false
+  addedVia: master
+- id: cur-nePEztui5M0
+  youtubeVideoId: nePEztui5M0
+  title: "【 Valorant】Collaboration Stream: \" Oh hey! Is today Monday? What a beautiful Monday!\"【NIJISANJI】"
+  description: "ライ・ガリレイ、リュ・ハリ、アルバーン・ノックス、虎姫コトカ、マリア・マリオネット、闇ノシュウらによるNIJISANJI×VirtuaReal VALORANT国際コラボ（ライ・ガリレイチャンネル公開）"
+  hostLiverId: rai-galilei
+  participantIds:
+    - rai-galilei
+    - ryu-hari
+    - alban-knox
+    - kotoka-torahime
+    - maria-marionette
+    - shu-yamino
+  publishedAt: 2023-11-03T15:38:55.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: VALORANT
+  isMembersOnly: false
+  addedVia: master
+- id: cur-w5YR3jQo6xM
+  youtubeVideoId: w5YR3jQo6xM
+  title: "【 #まどちゃバースデー2026 】告知あり⁉ゲストと歌って食べてお喋り🎂お誕生日パーティ！supported by DAM【 水面まどか / にじさんじ 】"
+  description: "水面まどかの2026年誕生日記念コラボパーティ配信（ゲスト：月ノ美兎・白砂あやね・ぽめろぱんち・ぷりん・らら・もーど・緑仙・夜牛詩乃・栞葉るり・猫屋敷美紅／水面まどかチャンネル公開）"
+  hostLiverId: madoka-minamo
+  participantIds:
+    - madoka-minamo
+    - mito-tsukino
+    - ayane-shirasa
+    - pomelo-punch
+    - purin-lala-mode
+    - ryushen
+    - shino-yagyu
+    - ruri-shioriha
+    - miku-nekoyashiki
+  publishedAt: 2026-10-08T14:14:54.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-o5s79crPzwo
+  youtubeVideoId: o5s79crPzwo
+  title: "【コラボ歌枠】みかるん先輩初めまして！ということで一緒に歌いましょう♫🐌🪟🎤 supported by DAM【蝸堂みかる / 水面まどか / にじさんじ】"
+  description: "水面まどかと蝸堂みかるによる初コラボ歌枠配信 supported by DAM（水面まどかチャンネル公開）"
+  hostLiverId: madoka-minamo
+  participantIds:
+    - madoka-minamo
+    - mikaru-kadou
+  publishedAt: 2026-04-29T14:53:43.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Oz1XS2BmfXk
+  youtubeVideoId: Oz1XS2BmfXk
+  title: "【 コラボ歌枠 】最強拳＆ハッピーギャル2人による超かっこよくて爆アゲな歌枠🎤💕supported by DAM【倉持めると / 水面まどか / にじさんじ】"
+  description: "水面まどかと倉持めるとによるコラボ歌枠配信 supported by DAM（水面まどかチャンネル公開）"
+  hostLiverId: madoka-minamo
+  participantIds:
+    - madoka-minamo
+    - meruto-kuramochi
+  publishedAt: 2026-06-21T13:17:46.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3N7hy8oCYtA
+  youtubeVideoId: 3N7hy8oCYtA
+  title: "【#にじメンプロデュース】第二回にじメンズプロデュース企画"
+  description: "飛鳥ひなと緑仙が共同プロデュースを務めた「第二回にじメンズプロデュース企画」本配信（加賀美ハヤト・グウェル・オス・ガール・ギルザレンⅢ世・三枝明那・不破湊・エクス・アルビオ・神田笑一・シェリン・バーガンディ・春崎エアル・黛灰・白雪巴・健屋花那・ニュイ・ソシエール出演／飛鳥ひなチャンネル公開）"
+  hostLiverId: hina-asuka
+  participantIds:
+    - hina-asuka
+    - hayato-kagami
+    - gwelu-os-gar
+    - gilzaren-iii
+    - akina-saegusa
+    - minato-fuwa
+    - ryushen
+    - ex-albio
+    - shoichi-kanda
+    - shellin-burgundy
+    - air-harusaki
+    - mayuzumi-kai
+    - tomoe-shirayuki
+    - kana-sukoya
+    - nui-sociere
+  publishedAt: 2020-03-13T14:54:39.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-gNjqLHGEGPU
+  youtubeVideoId: gNjqLHGEGPU
+  title: "【🔴 LIVE 】 DJ Yuya & Taka『ID』 【NIJISANJI KR】【DJmax】"
+  description: "シン・ユヤ（NIJISANJI KR）とタカ・ラジマン（NIJISANJI ID）によるDJMAXコラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - taka-radjiman
+  publishedAt: 2020-03-18T12:00:00.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
   isMembersOnly: false
   addedVia: master

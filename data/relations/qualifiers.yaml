@@ -7212,3 +7212,283 @@
   sourceUrl: https://www.youtube.com/watch?v=CUI6_upHkAc
   autoDerived: false
   addedVia: master
+
+- id: rel-music-gensou4-nana-rikiichi
+  fromLiverId: nana-tamanoi
+  toLiverId: rikiichi-joe
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "#幻想四重奏 3Dコラボ歌枠"
+  labelEn: "Gensou Shijuso 3D Singing Collab"
+  detailJa: "珠乃井ナナ・伊波ライ・ジョー・力一・町田ちまの全曲全員参加3D歌枠「#幻想四重奏」で共演。"
+  detailEn: "Nana Tamanoi and Joe Rikiichi co-starred in the full-member 3D singing collab stream #GensouShijuso."
+  sourceUrl: https://www.youtube.com/watch?v=1PYfpWdCcdY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-gensou4-nana-chima
+  fromLiverId: nana-tamanoi
+  toLiverId: chima-machita
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "#幻想四重奏 3Dコラボ歌枠"
+  labelEn: "Gensou Shijuso 3D Singing Collab"
+  detailJa: "珠乃井ナナ・伊波ライ・ジョー・力一・町田ちまの全曲全員参加3D歌枠「#幻想四重奏」で共演。"
+  detailEn: "Nana Tamanoi and Chima Machita co-starred in the full-member 3D singing collab stream #GensouShijuso."
+  sourceUrl: https://www.youtube.com/watch?v=1PYfpWdCcdY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-potonaru-nana-luis
+  fromLiverId: nana-tamanoi
+  toLiverId: luis-cammy
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "ぽとなる『ジャックポットサッドガール』歌ってみた"
+  labelEn: "Potonaru Cover: Jack Pot Sad Girl"
+  detailJa: "ぽとなる（珠乃井ナナ・ルイス・キャミー・先斗寧・立伝都々）による歌ってみた動画で共演。"
+  detailEn: "Nana Tamanoi and Luis Cammy sang together in Potonaru's cover of Jack Pot Sad Girl."
+  sourceUrl: https://www.youtube.com/watch?v=CBlltFAZlNA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-potonaru-nana-ponto
+  fromLiverId: nana-tamanoi
+  toLiverId: ponto-nei
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "ぽとなる『ジャックポットサッドガール』歌ってみた"
+  labelEn: "Potonaru Cover: Jack Pot Sad Girl"
+  detailJa: "ぽとなる（珠乃井ナナ・ルイス・キャミー・先斗寧・立伝都々）による歌ってみた動画で共演。"
+  detailEn: "Nana Tamanoi and Nei Ponto sang together in Potonaru's cover of Jack Pot Sad Girl."
+  sourceUrl: https://www.youtube.com/watch?v=CBlltFAZlNA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-yugioh-kei-mone
+  fromLiverId: kei-nagao
+  toLiverId: mone-kozue
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "遊戯王 禊決闘コラボ"
+  labelEn: "Yu-Gi-Oh! Misogi Duel Collab"
+  detailJa: "にじ遊戯王祭り2026の雪辱戦として長尾景と梢桃音が遊戯王マスターデュエルで決闘コラボを実施。"
+  detailEn: "Kei Nagao and Mone Kozue faced off in a Yu-Gi-Oh! Master Duel grudge-match collab."
+  sourceUrl: https://www.youtube.com/watch?v=9OB97v3D3I8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-gundamquiz-fumi-mone
+  fromLiverId: fumi
+  toLiverId: mone-kozue
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "#ミリしらガンダムクイズ コラボ"
+  labelEn: "Gundam Blind Quiz Collab"
+  detailJa: "フミのミリしらガンダムクイズ企画ショート動画に梢桃音が出演。"
+  detailEn: "Mone Kozue appeared in Fumi's blind Gundam quiz short collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=WthhQUtuS4c
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-valo-rai-hari
+  fromLiverId: rai-galilei
+  toLiverId: ryu-hari
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "NIJISANJI VALORANT 国際コラボ"
+  labelEn: "NIJISANJI VALORANT International Collab"
+  detailJa: "ライ・ガリレイとリュ・ハリがNIJISANJI×VirtuaReal合同VALORANTカスタムで共演。"
+  detailEn: "Rai Galilei and Ryu Hari teamed up in an international NIJISANJI x VirtuaReal VALORANT collab."
+  sourceUrl: https://www.youtube.com/watch?v=nePEztui5M0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-valo-rai-alban
+  fromLiverId: rai-galilei
+  toLiverId: alban-knox
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "NIJISANJI VALORANT 国際コラボ"
+  labelEn: "NIJISANJI VALORANT International Collab"
+  detailJa: "ライ・ガリレイとアルバーン・ノックスがNIJISANJI×VirtuaReal合同VALORANTカスタムで共演。"
+  detailEn: "Rai Galilei and Alban Knox teamed up in an international NIJISANJI x VirtuaReal VALORANT collab."
+  sourceUrl: https://www.youtube.com/watch?v=nePEztui5M0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-valo-rai-kotoka
+  fromLiverId: rai-galilei
+  toLiverId: kotoka-torahime
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "NIJISANJI VALORANT 国際コラボ"
+  labelEn: "NIJISANJI VALORANT International Collab"
+  detailJa: "ライ・ガリレイと虎姫コトカがNIJISANJI×VirtuaReal合同VALORANTカスタムで共演。"
+  detailEn: "Rai Galilei and Kotoka Torahime teamed up in an international NIJISANJI x VirtuaReal VALORANT collab."
+  sourceUrl: https://www.youtube.com/watch?v=nePEztui5M0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-valo-rai-maria
+  fromLiverId: rai-galilei
+  toLiverId: maria-marionette
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "NIJISANJI VALORANT 国際コラボ"
+  labelEn: "NIJISANJI VALORANT International Collab"
+  detailJa: "ライ・ガリレイとマリア・マリオネットがNIJISANJI×VirtuaReal合同VALORANTカスタムで共演。"
+  detailEn: "Rai Galilei and Maria Marionette teamed up in an international NIJISANJI x VirtuaReal VALORANT collab."
+  sourceUrl: https://www.youtube.com/watch?v=nePEztui5M0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-valo-rai-shu
+  fromLiverId: rai-galilei
+  toLiverId: shu-yamino
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "NIJISANJI VALORANT 国際コラボ"
+  labelEn: "NIJISANJI VALORANT International Collab"
+  detailJa: "ライ・ガリレイと闇ノシュウがNIJISANJI×VirtuaReal合同VALORANTカスタムで共演。"
+  detailEn: "Rai Galilei and Shu Yamino teamed up in an international NIJISANJI x VirtuaReal VALORANT collab."
+  sourceUrl: https://www.youtube.com/watch?v=nePEztui5M0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-madocha26-madoka-mito
+  fromLiverId: madoka-minamo
+  toLiverId: mito-tsukino
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "#まどちゃバースデー2026 ゲスト"
+  labelEn: "Madoka Birthday 2026 Guest"
+  detailJa: "水面まどかの2026年誕生日パーティ配信に月ノ美兎がゲスト出演し歌唱・トークで共演。"
+  detailEn: "Mito Tsukino guested on Madoka Minamo's 2026 birthday party stream for songs and talk."
+  sourceUrl: https://www.youtube.com/watch?v=w5YR3jQo6xM
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-madocha26-madoka-purin
+  fromLiverId: madoka-minamo
+  toLiverId: purin-lala-mode
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "#まどちゃバースデー2026 ゲスト"
+  labelEn: "Madoka Birthday 2026 Guest"
+  detailJa: "水面まどかの2026年誕生日パーティ配信にぷりん・らら・もーどがゲスト出演。"
+  detailEn: "Purin Lala Mode guested on Madoka Minamo's 2026 birthday party stream."
+  sourceUrl: https://www.youtube.com/watch?v=w5YR3jQo6xM
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-uta-madoka-mikaru
+  fromLiverId: madoka-minamo
+  toLiverId: mikaru-kadou
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "コラボ歌枠（DAM協力）"
+  labelEn: "Singing Collab (supported by DAM)"
+  detailJa: "水面まどかと蝸堂みかるによる初コラボ歌枠配信（DAM協力）を実施。"
+  detailEn: "Madoka Minamo and Mikaru Kadou held their first singing collab stream supported by DAM."
+  sourceUrl: https://www.youtube.com/watch?v=o5s79crPzwo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-uta-madoka-meruto
+  fromLiverId: madoka-minamo
+  toLiverId: meruto-kuramochi
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "コラボ歌枠（DAM協力）"
+  labelEn: "Singing Collab (supported by DAM)"
+  detailJa: "水面まどかと倉持めるとによるコラボ歌枠配信（DAM協力）を実施。"
+  detailEn: "Madoka Minamo and Meruto Kuramochi held a singing collab stream supported by DAM."
+  sourceUrl: https://www.youtube.com/watch?v=Oz1XS2BmfXk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijimen2-hina-ryushen
+  fromLiverId: hina-asuka
+  toLiverId: ryushen
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "にじメンズプロデュース企画 共同P"
+  labelEn: "NijiMen Produce Co-Producers"
+  detailJa: "飛鳥ひなと緑仙が共同でプロデューサーを務めた人気大型企画「にじメンズプロデュース企画」を開催。"
+  detailEn: "Hina Asuka and Ryushen co-produced the NijiMen Produce variety series together."
+  sourceUrl: https://www.youtube.com/watch?v=3N7hy8oCYtA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijimen2-hina-kagami
+  fromLiverId: hina-asuka
+  toLiverId: hayato-kagami
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "第二回にじメンズプロデュース企画"
+  labelEn: "2nd NijiMen Produce"
+  detailJa: "第二回にじメンズプロデュース企画にて飛鳥ひな（ひなPチーム）が加賀美ハヤトをプロデュース。"
+  detailEn: "Hina Asuka produced Hayato Kagami on Team Hina-P in the 2nd NijiMen Produce event."
+  sourceUrl: https://www.youtube.com/watch?v=3N7hy8oCYtA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijimen2-hina-akina
+  fromLiverId: hina-asuka
+  toLiverId: akina-saegusa
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "第二回にじメンズプロデュース企画"
+  labelEn: "2nd NijiMen Produce"
+  detailJa: "第二回にじメンズプロデュース企画にて飛鳥ひな（ひなPチーム）が三枝明那をプロデュース。"
+  detailEn: "Hina Asuka produced Akina Saegusa on Team Hina-P in the 2nd NijiMen Produce event."
+  sourceUrl: https://www.youtube.com/watch?v=3N7hy8oCYtA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijimen2-hina-mayuzumi
+  fromLiverId: hina-asuka
+  toLiverId: mayuzumi-kai
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "第二回にじメンズプロデュース企画"
+  labelEn: "2nd NijiMen Produce"
+  detailJa: "第二回にじメンズプロデュース企画にて飛鳥ひなと黛灰（緑仙チーム）が共演。"
+  detailEn: "Hina Asuka and Kai Mayuzumi co-starred in the 2nd NijiMen Produce event."
+  sourceUrl: https://www.youtube.com/watch?v=3N7hy8oCYtA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-djmax-yuya-taka
+  fromLiverId: shin-yuya
+  toLiverId: taka-radjiman
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "DJMAX KR×IDコラボ"
+  labelEn: "DJMAX KR x ID Collab"
+  detailJa: "シン・ユヤ（NIJISANJI KR）とタカ・ラジマン（NIJISANJI ID）によるDJMAXコラボ配信を実施。"
+  detailEn: "Shin Yuya and Taka Radjiman held a KR x ID DJMAX collaboration stream."
+  sourceUrl: https://www.youtube.com/watch?v=gNjqLHGEGPU
+  autoDerived: false
+  addedVia: master
