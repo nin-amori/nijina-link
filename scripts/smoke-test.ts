@@ -323,31 +323,6 @@ async function run() {
     }
   });
 
-  await assertOk("/api/clips", (body) => {
-    const data = JSON.parse(body);
-    if (
-      !data.counts ||
-      typeof data.counts.all !== "number" ||
-      typeof data.counts.video !== "number" ||
-      typeof data.counts.short !== "number" ||
-      !Array.isArray(data.items)
-    ) {
-      throw new Error("Unexpected /api/clips payload");
-    }
-  });
-
-  await assertOk("/api/livers/kanae/clips", (body) => {
-    const data = JSON.parse(body);
-    if (
-      data.liverId !== "kanae" ||
-      !data.counts ||
-      typeof data.counts.all !== "number" ||
-      !Array.isArray(data.items)
-    ) {
-      throw new Error("Unexpected /api/livers/kanae/clips payload");
-    }
-  });
-
   await assertOk("/api/pairs/mito-tsukino/kenmochi-toya", (body) => {
     const data = JSON.parse(body);
     if (!data.shortestPath || data.shortestPath.length < 2) {
@@ -356,6 +331,31 @@ async function run() {
   });
 
   if (smokeStage !== "canary") {
+    await assertOk("/api/clips", (body) => {
+      const data = JSON.parse(body);
+      if (
+        !data.counts ||
+        typeof data.counts.all !== "number" ||
+        typeof data.counts.video !== "number" ||
+        typeof data.counts.short !== "number" ||
+        !Array.isArray(data.items)
+      ) {
+        throw new Error("Unexpected /api/clips payload");
+      }
+    });
+
+    await assertOk("/api/livers/kanae/clips", (body) => {
+      const data = JSON.parse(body);
+      if (
+        data.liverId !== "kanae" ||
+        !data.counts ||
+        typeof data.counts.all !== "number" ||
+        !Array.isArray(data.items)
+      ) {
+        throw new Error("Unexpected /api/livers/kanae/clips payload");
+      }
+    });
+
     // Loop C: good submission -> approve_for_research (dry-run skips D1 insert)
     const goodRes = await fetch(`${baseUrl}/api/submissions`, {
       method: "POST",
