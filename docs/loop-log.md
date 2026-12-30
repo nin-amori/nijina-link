@@ -1108,6 +1108,18 @@
   - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 108（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 18〜19`）全8名の実在コラボ・公式企画・関係性修飾拡充（最小次数 `18 → 20`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,708` 件・D1切り抜き `226` 件・公開配信 `6,205` 件 / `10,794` エッジ / 越境 `2,570` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: メン限混入 `0` 件・ゲームタグ `2,473 / 6,205` 件・ゼロ配信ライバー `0` 名）・`/api/clips`（`200`: 全 `244` 件・メン限混入 `0` 件）・`/api/metrics`（`200`: 集計 `49` 枠）・`/stats`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（Loop B `52776502478` / `52774220234` / `52769521391`・Loop A `52634725536`・Loop C `52761658301`）Green（`52768524010` / `52767766888` の `/api/clips` カナリア失敗は `8e2fb47` で解消済み）。一方、グラフ全体の最小次数 `18〜19` 帯の疎結合ノード全 `8` 名（`hex-haywire` `18`, `lulu-suzuhara` `18`, `shin-yuya` `18`, `melissa-kinrenka` `18`, `chitose-kudou` `18`, `taiga-kaminaga` `19`, `rayon` `19`, `ayane-shirasa` `19`）に、YouTube 公式チャンネルおよび共演者チャンネルに公開されている実在コラボ配信・大型企画・公式番組が未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページ（HTTP 200・`playabilityStatus: OK`・非メン限）および oEmbed（HTTP 200・公式チャンネル一致）を実測検証した公開コラボ配信・大型企画・公式番組 **18 本** を `data/streams/curated-streams.yaml` へ追加（`hex-haywire`: `haDoKt03OTg`, `GXPjCZG5TbI` / `lulu-suzuhara`: `1Z9XLaZrQU8`, `SNoGiQDpI7Y` / `shin-yuya`: `3u7X_SQTzj8`, `lXDgxXt7DGQ`, `dS80iRiGO24` / `melissa-kinrenka`: `fv-edjg8UGs`, `_m2QABH50EI` / `chitose-kudou`: `ZnPnlAoSHNI` / `taiga-kaminaga`: `cYZjMOwHTAg`, `WGTgFznniqg`, `RvZu4n9CML0` / `rayon`: `gx4NSkw3N6A`, `U91KvFSDOMM` / `ayane-shirasa`: `Suedf82jnEM`, `u3IJ1Ixpo_E`, `VAUQ2q6W4x0`）
+  - `data/relations/qualifiers.yaml` に上記実共演（NIJISANJI EN Among Us・KR/EN Phasmophobia・ちーむまて/にじピュリナワン・KR×ID L4D2/Overcooked2・にじ鯖Minecraft・VSトリガー・歌詞図解クイズ・#にじさんじバトルロワイヤル・にじさんじ麻雀杯 Lリーグ イエロートパーズ・EXゲマズ×Y4T4 Among Us・しらす牛勝丼・#あらなみマイクラ コロシアム大会）の `sourceUrl` 付き関係性修飾 **24 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`hex-haywire: 18→22`〔実値 `23`〕, `lulu-suzuhara: 18→21`〔実値 `21`〕, `shin-yuya: 18→20`〔実値 `20`〕, `melissa-kinrenka: 18→22`〔実値 `23`〕, `chitose-kudou: 16→34`〔実値 `36`〕, `taiga-kaminaga: 21`, `rayon: 21`, `ayane-shirasa: 19→21`〔実値 `21`〕、全 240 ライバー最小次数 **`18 → 20`**）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 178/178 PASS**）、`pnpm run build` PASS（ローカル `6,205 → 6,223` 配信 / `10,794 → 10,942` エッジ / 越境 `2,570 → 2,576` / `45` インサイト / `sitemap.xml` `17,507` URL / `snapshot.json` `20M` / Worker SSR `1,548.90 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6205 -> 6223`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 20` 帯: `mayuzumi-kai`, `reo-sumeragi`, `madoka-minamo`, `rine-yaguruma`, `momo-azuchi`, `song-mia`, `shin-yuya`）の実在コラボ補完検討
+  - 新着配信・非公式切り抜き・アーカイブ集計に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

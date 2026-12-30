@@ -5672,3 +5672,339 @@
   sourceUrl: https://www.youtube.com/watch?v=1Gq2OjXzUpk
   autoDerived: false
   addedVia: master
+
+- id: rel-game-amongus-hex-claude
+  fromLiverId: hex-haywire
+  toLiverId: claude-clawmark
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: NIJISANJI EN Among Us"
+  labelEn: "Game Collab: NIJISANJI EN Among Us"
+  detailJa: "闇ノシュウ主催の11名参加NIJISANJI EN Among Usコラボでヘックス ヘイワイヤーとクロード クローマークが共演。"
+  detailEn: "Hex Haywire and Claude Clawmark played together in Shu Yamino's 11-liver NIJISANJI EN Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=haDoKt03OTg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-hex-fulgur
+  fromLiverId: hex-haywire
+  toLiverId: fulgur-ovid
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: NIJISANJI EN Among Us"
+  labelEn: "Game Collab: NIJISANJI EN Among Us"
+  detailJa: "闇ノシュウ主催の11名参加NIJISANJI EN Among Usコラボでヘックス ヘイワイヤーとファルガー・オーヴィドが共演。"
+  detailEn: "Hex Haywire and Fulgur Ovid played together in Shu Yamino's 11-liver NIJISANJI EN Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=haDoKt03OTg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-hex-rosemi
+  fromLiverId: hex-haywire
+  toLiverId: rosemi-lovelock
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: NIJISANJI EN Among Us"
+  labelEn: "Game Collab: NIJISANJI EN Among Us"
+  detailJa: "闇ノシュウ主催の11名参加NIJISANJI EN Among Usコラボでヘックス ヘイワイヤーとロゼミ ラブロックが共演。"
+  detailEn: "Hex Haywire and Rosemi Lovelock played together in Shu Yamino's 11-liver NIJISANJI EN Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=haDoKt03OTg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-hex-ryoma
+  fromLiverId: hex-haywire
+  toLiverId: ryoma-barrenwort
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: NIJISANJI EN Among Us"
+  labelEn: "Game Collab: NIJISANJI EN Among Us"
+  detailJa: "闇ノシュウ主催の11名参加NIJISANJI EN Among Usコラボでヘックス ヘイワイヤーと凉舞 バレンウォートが共演。"
+  detailEn: "Hex Haywire and Ryoma Barrenwort played together in Shu Yamino's 11-liver NIJISANJI EN Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=haDoKt03OTg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-phasmo-hex-suha
+  fromLiverId: hex-haywire
+  toLiverId: suha-min
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Phasmophobia 初コラボ"
+  labelEn: "Game Collab: Phasmophobia First Collab"
+  detailJa: "ミン・スゥーハとヘックス ヘイワイヤーがKR/EN越境のPhasmophobia初コラボ配信で共演。"
+  detailEn: "Min Suha and Hex Haywire teamed up for their first KR/EN Phasmophobia collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=GXPjCZG5TbI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-combo-chiimumate-lulu-fuwa
+  fromLiverId: lulu-suzuhara
+  toLiverId: minato-fuwa
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "ちーむまて / にじピュリナワン共演"
+  labelEn: "Chiimu Mate / NIJI Purina ONE Collab"
+  detailJa: "Fall Guys大会チーム「ちーむまて」および2026年「#にじピュリナワン」コラボ配信で鈴原るると不破湊が共演。"
+  detailEn: "Lulu Suzuhara and Minato Fuwa teamed up in Fall Guys squad Chiimu Mate and the 2026 Purina ONE collab."
+  sourceUrl: https://www.youtube.com/watch?v=SNoGiQDpI7Y
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-purina-lulu-kuzuha
+  fromLiverId: lulu-suzuhara
+  toLiverId: kuzuha
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "配信共演: ちーむまて・にじピュリナワン"
+  labelEn: "Stream Collab: Chiimu Mate & Purina ONE"
+  detailJa: "「ちーむまて」Fall Guysおよび2026年「#にじピュリナワン」4人コラボで鈴原るると葛葉が共演。"
+  detailEn: "Lulu Suzuhara and Kuzuha co-starred in Fall Guys and the 2026 Purina ONE 4-liver collab."
+  sourceUrl: https://www.youtube.com/watch?v=1Z9XLaZrQU8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-purina-lulu-himawari
+  fromLiverId: lulu-suzuhara
+  toLiverId: himawari-honma
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "配信共演: ちーむまて・にじピュリナワン"
+  labelEn: "Stream Collab: Chiimu Mate & Purina ONE"
+  detailJa: "「ちーむまて」Fall Guysおよび2026年「#にじピュリナワン」4人コラボで鈴原るると本間ひまわりが共演。"
+  detailEn: "Lulu Suzuhara and Himawari Honma co-starred in Fall Guys and the 2026 Purina ONE 4-liver collab."
+  sourceUrl: https://www.youtube.com/watch?v=1Z9XLaZrQU8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-l4d2-yuya-zea
+  fromLiverId: shin-yuya
+  toLiverId: zea-cornelia
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Left 4 Dead 2 / Overcooked 2"
+  labelEn: "Game Collab: Left 4 Dead 2 & Overcooked 2"
+  detailJa: "NIJISANJI KR×ID国際コラボのLeft 4 Dead 2およびOvercooked 2でシン・ユヤとゼア・コルネリアが共演。"
+  detailEn: "Shin Yuya and ZEA Cornelia played together in NIJISANJI KR x ID Left 4 Dead 2 and Overcooked 2 collabs."
+  sourceUrl: https://www.youtube.com/watch?v=3u7X_SQTzj8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-mc-yuya-mao
+  fromLiverId: shin-yuya
+  toLiverId: mao-matsukai
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: にじ鯖Minecraftコラボ"
+  labelEn: "Game Collab: NIJISANJI Server Minecraft"
+  detailJa: "にじさんじサーバーでのMinecraft共演切り抜き動画でシン・ユヤと魔使マオが共演。"
+  detailEn: "Shin Yuya and Mao Matsukai crossed paths in a shared NIJISANJI Minecraft server collab clip."
+  sourceUrl: https://www.youtube.com/watch?v=dS80iRiGO24
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-vstrigger-kenmochi-melissa
+  fromLiverId: kenmochi-toya
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: VSトリガー 第一回（メイフ回）"
+  labelEn: "Show Collab: VS Trigger Ep.1 (w/ Meifu)"
+  detailJa: "剣持刀也チャンネル公開「VSトリガー 第一回」にメイフとしてメリッサ・キンレンカがゲスト出演し共演。"
+  detailEn: "Melissa Kinrenka appeared as a Meifu guest on Toya Kenmochi's variety show VS Trigger Ep.1."
+  sourceUrl: https://www.youtube.com/watch?v=fv-edjg8UGs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-vstrigger-gaku-melissa
+  fromLiverId: gaku-fushimi
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "番組共演: VSトリガー 第一回（メイフ回）"
+  labelEn: "Show Collab: VS Trigger Ep.1 (w/ Meifu)"
+  detailJa: "TRIGGER対メイフの「VSトリガー 第一回」で伏見ガクとメリッサ・キンレンカが共演。"
+  detailEn: "Gaku Fushimi and Melissa Kinrenka faced off in VS Trigger Ep.1 (TRIGGER vs Meifu)."
+  sourceUrl: https://www.youtube.com/watch?v=fv-edjg8UGs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-kashizukai-kaede-melissa
+  fromLiverId: kaede-higuchi
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "企画共演: 歌詞図解クイズ"
+  labelEn: "Show Collab: Lyric Diagram Quiz"
+  detailJa: "でびでび・でびる主催の7名参加「歌詞図解クイズ」配信で樋口楓とメリッサ・キンレンカが共演。"
+  detailEn: "Kaede Higuchi and Melissa Kinrenka joined Debidebi Debiru's 7-liver lyric diagram quiz."
+  sourceUrl: https://www.youtube.com/watch?v=_m2QABH50EI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-kashizukai-uiha-melissa
+  fromLiverId: uiha-aiba
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "企画共演: 歌詞図解クイズ"
+  labelEn: "Show Collab: Lyric Diagram Quiz"
+  detailJa: "でびでび・でびる主催の7名参加「歌詞図解クイズ」配信で相羽ういはとメリッサ・キンレンカが共演。"
+  detailEn: "Uiha Aiba and Melissa Kinrenka joined Debidebi Debiru's 7-liver lyric diagram quiz."
+  sourceUrl: https://www.youtube.com/watch?v=_m2QABH50EI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-kashizukai-akina-melissa
+  fromLiverId: akina-saegusa
+  toLiverId: melissa-kinrenka
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "企画共演: 歌詞図解クイズ"
+  labelEn: "Show Collab: Lyric Diagram Quiz"
+  detailJa: "でびでび・でびる主催の7名参加「歌詞図解クイズ」配信で三枝明那とメリッサ・キンレンカが共演。"
+  detailEn: "Akina Saegusa and Melissa Kinrenka joined Debidebi Debiru's 7-liver lyric diagram quiz."
+  sourceUrl: https://www.youtube.com/watch?v=_m2QABH50EI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-battleroyale-chitose-dola
+  fromLiverId: chitose-kudou
+  toLiverId: dola
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "企画共演: #にじさんじバトルロワイヤル"
+  labelEn: "Event Collab: NIJISANJI Battle Royale"
+  detailJa: "2019年3月開催「#にじさんじバトルロワイヤル」（ドーラ敗北者の部屋枠）で久遠千歳とドーラが共演。"
+  detailEn: "Chitose Kudou and Dola participated together in the March 2019 NIJISANJI Battle Royale event."
+  sourceUrl: https://www.youtube.com/watch?v=ZnPnlAoSHNI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-battleroyale-chitose-maimoto
+  fromLiverId: chitose-kudou
+  toLiverId: maimoto-keisuke
+  directed: false
+  kind: tournament_team
+  scale: minor
+  labelJa: "同チーム: #にじさんじバトルロワイヤル Aクラス"
+  labelEn: "Team: NIJISANJI Battle Royale Class A"
+  detailJa: "「#にじさんじバトルロワイヤル」Aクラスで久遠千歳と舞元啓介が同じチームとして参戦。"
+  detailEn: "Chitose Kudou and Keisuke Maimoto fought on the same Class A team in NIJISANJI Battle Royale."
+  sourceUrl: https://www.youtube.com/watch?v=ZnPnlAoSHNI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-battleroyale-chitose-yashiro
+  fromLiverId: chitose-kudou
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: tournament_team
+  scale: minor
+  labelJa: "同チーム: #にじさんじバトルロワイヤル Aクラス"
+  labelEn: "Team: NIJISANJI Battle Royale Class A"
+  detailJa: "「#にじさんじバトルロワイヤル」Aクラスで久遠千歳と社築が同じチームとして参戦。"
+  detailEn: "Chitose Kudou and Kizuku Yashiro fought on the same Class A team in NIJISANJI Battle Royale."
+  sourceUrl: https://www.youtube.com/watch?v=ZnPnlAoSHNI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-lleague-taiga-genzuki
+  fromLiverId: taiga-kaminaga
+  toLiverId: tojiro-genzuki
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会同チーム: にじさんじ麻雀杯 Lリーグ（イエロートパーズ）"
+  labelEn: "Tournament Team: L League (Yellow Topaz)"
+  detailJa: "にじさんじ麻雀杯 Lリーグ「イエロートパーズ」で神永タイガと弦月藤士郎がチームメイトとして出場。"
+  detailEn: "Taiga Kaminaga and Tojiro Genzuki teamed up on Yellow Topaz for the NIJISANJI Mahjong Cup L League."
+  sourceUrl: https://www.youtube.com/watch?v=cYZjMOwHTAg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-lleague-taiga-seraph
+  fromLiverId: taiga-kaminaga
+  toLiverId: seraph-dazzlegarden
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会同チーム: にじさんじ麻雀杯 Lリーグ（イエロートパーズ）"
+  labelEn: "Tournament Team: L League (Yellow Topaz)"
+  detailJa: "にじさんじ麻雀杯 Lリーグ「イエロートパーズ」で神永タイガとセラフ・ダズルガーデンがチームメイトとして出場。"
+  detailEn: "Taiga Kaminaga and Seraph Dazzlegarden teamed up on Yellow Topaz for the NIJISANJI Mahjong Cup L League."
+  sourceUrl: https://www.youtube.com/watch?v=WGTgFznniqg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-rayon-ririmu
+  fromLiverId: rayon
+  toLiverId: ririmu-makaino
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: EXゲマズ×Y4T4 Among Us"
+  labelEn: "Game Collab: EX Gamers x Y4T4 Among Us"
+  detailJa: "2026年8月の「EXゲマズ×Y4T4 15人Among Us乱闘＆交流会」でレヨンと魔界ノりりむが共演。"
+  detailEn: "Rayon and Ririmu Makaino played together in the August 2026 EX Gamers x Y4T4 15-player Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=gx4NSkw3N6A
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-rayon-shiina
+  fromLiverId: rayon
+  toLiverId: yuika-shiina
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: EXゲマズ×Y4T4 Among Us"
+  labelEn: "Game Collab: EX Gamers x Y4T4 Among Us"
+  detailJa: "2026年8月の「EXゲマズ×Y4T4 15人Among Us乱闘＆交流会」でレヨンと椎名唯華が共演。"
+  detailEn: "Rayon and Yuika Shiina played together in the August 2026 EX Gamers x Y4T4 15-player Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=gx4NSkw3N6A
+  autoDerived: false
+  addedVia: master
+
+- id: rel-combo-shirasugyukatsudon-ayane-riko
+  fromLiverId: ayane-shirasa
+  toLiverId: riko-shiga
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "しらす牛勝丼（白砂・司賀・夜牛）"
+  labelEn: "Shirasu Gyukatsudon Trio"
+  detailJa: "白砂あやね・司賀りこ・夜牛詩乃の3人組「しらす牛勝丼」で雑談および料理オフコラボを実施。"
+  detailEn: "Ayane Shirasa, Riko Shiga, and Shino Yagyu teamed up as Shirasu Gyukatsudon for talk and cooking streams."
+  sourceUrl: https://www.youtube.com/watch?v=Suedf82jnEM
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-aranami-ayane-miku
+  fromLiverId: ayane-shirasa
+  toLiverId: miku-nekoyashiki
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "企画共演: #あらなみマイクラ コロシアム大会"
+  labelEn: "Event Collab: Aranami Minecraft Colosseum"
+  detailJa: "白砂あやね・夜牛詩乃主催「#あらなみマイクラ ものまね＆バトル大会inあらなみコロシアム」に猫屋敷美紅が参加。"
+  detailEn: "Miku Nekoyashiki joined Ayane Shirasa and Shino Yagyu's Aranami Minecraft Colosseum event."
+  sourceUrl: https://www.youtube.com/watch?v=VAUQ2q6W4x0
+  autoDerived: false
+  addedVia: master

@@ -3376,3 +3376,350 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-haDoKt03OTg
+  youtubeVideoId: haDoKt03OTg
+  title: "shu yamino plays among us in 2024 (nijisanji en)"
+  description: "闇ノシュウ主催のNIJISANJI EN 11名参加Among Usコラボ配信（ヘックス・クロード・ファルガー・ロゼミ・リョウマ等参加／闇ノシュウチャンネル公開）"
+  hostLiverId: shu-yamino
+  participantIds:
+    - shu-yamino
+    - claude-clawmark
+    - elira-pendora
+    - finana-ryugu
+    - fulgur-ovid
+    - hex-haywire
+    - ren-zotto
+    - rosemi-lovelock
+    - ryoma-barrenwort
+    - vantacrow-bringer
+    - yu-q-wilson
+  publishedAt: 2024-07-31T05:15:16.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-GXPjCZG5TbI
+  youtubeVideoId: GXPjCZG5TbI
+  title: "👻【phasmophobia】 First Collab with Hex   첫 콜라보가 호러게임 【KR/EN】"
+  description: "ミン・スゥーハとヘックス ヘイワイヤーによるPhasmophobia初コラボ配信（ミン・スゥーハチャンネル公開）"
+  hostLiverId: suha-min
+  participantIds:
+    - suha-min
+    - hex-haywire
+  publishedAt: 2023-07-26T16:18:04.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Phasmophobia
+  isMembersOnly: false
+  addedVia: master
+- id: cur-1Z9XLaZrQU8
+  youtubeVideoId: 1Z9XLaZrQU8
+  title: "【#にじピュリナワン】猫の元気写真を眺める【ほんひま ふわ3 鈴原3と】"
+  description: "葛葉・本間ひまわり・不破湊・鈴原るるによる#にじピュリナワンPRコラボ配信（葛葉チャンネル公開）"
+  hostLiverId: kuzuha
+  participantIds:
+    - kuzuha
+    - himawari-honma
+    - minato-fuwa
+    - lulu-suzuhara
+  publishedAt: 2026-05-27T13:08:00.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-SNoGiQDpI7Y
+  youtubeVideoId: SNoGiQDpI7Y
+  title: "【Fall Guys】優勝しか勝たん。この4人で大会に出ます。【にじさんじ】"
+  description: "不破湊・本間ひまわり・葛葉・鈴原るる（ちーむまて）によるFall Guysコラボ配信（不破湊チャンネル公開）"
+  hostLiverId: minato-fuwa
+  participantIds:
+    - minato-fuwa
+    - himawari-honma
+    - kuzuha
+    - lulu-suzuhara
+  publishedAt: 2020-09-23T19:52:41.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Fall Guys
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3u7X_SQTzj8
+  youtubeVideoId: 3u7X_SQTzj8
+  title: "【🔴 LIVE 】 좀비 다주겨!!!! with Hana, Zea, Lorou -  Left 4 Dead 2  【 NIJISANJI KR｜Yuya 】"
+  description: "シン・ユヤ、ハナ・マキア、ゼア・コルネリアらによるLeft 4 Dead 2コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - hana-macchia
+    - zea-cornelia
+  publishedAt: 2020-03-23T17:02:25.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-lXDgxXt7DGQ
+  youtubeVideoId: lXDgxXt7DGQ
+  title: "【🔴 LIVE 】【EN】 【OverCooked 2】 Yuya, Miyu, Zea, Plus 【NIJISANJI KR x ID x VR】"
+  description: "シン・ユヤ、ゼア・コルネリアらによるNIJISANJI国際Overcooked! 2コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - zea-cornelia
+  publishedAt: 2020-03-06T16:10:45.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-dS80iRiGO24
+  youtubeVideoId: dS80iRiGO24
+  title: "✂️ 마인크래프트에서도 고통받는 Vtuber가 있다?! ✂️"
+  description: "シン・ユヤと魔使マオ先輩のにじさんじサーバーMinecraft共演公式切り抜き動画（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - mao-matsukai
+  publishedAt: 2020-08-05T11:30:12.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-fv-edjg8UGs
+  youtubeVideoId: fv-edjg8UGs
+  title: "【最強はどっち】VSトリガー 第一回【ゲスト:メイフ】"
+  description: "TRIGGER（剣持刀也・夕陽リリ・伏見ガク）とメイフ（メリッサ・キンレンカ・イブラヒム・フレン・E・ルスタリオ）によるVSトリガー第一回（剣持刀也チャンネル公開）"
+  hostLiverId: kenmochi-toya
+  participantIds:
+    - kenmochi-toya
+    - yuhi-riri
+    - gaku-fushimi
+    - melissa-kinrenka
+    - ibrahim
+    - furen-e-lustario
+  publishedAt: 2022-05-30T13:00:14.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_m2QABH50EI
+  youtubeVideoId: _m2QABH50EI
+  title: "歌詞図解クイズ【樋口楓/メリッサ・キンレンカ/緑仙/早瀬走/相羽ういは/三枝明那/でびでび・でびる】"
+  description: "でびでび・でびる主催、樋口楓・メリッサ・キンレンカ・緑仙・早瀬走・相羽ういは・三枝明那参加の歌詞図解クイズコラボ（でびでび・でびるチャンネル公開）"
+  hostLiverId: debidebi-debiru
+  participantIds:
+    - debidebi-debiru
+    - kaede-higuchi
+    - melissa-kinrenka
+    - ryushen
+    - hayase-sou
+    - uiha-aiba
+    - akina-saegusa
+  publishedAt: 2020-08-05T14:21:48.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ZnPnlAoSHNI
+  youtubeVideoId: ZnPnlAoSHNI
+  title: "【マイクラ映像なし】#にじさんじバトルロワイヤル【にじさんじ / 敗北者の部屋】"
+  description: "鷹宮リオン・緑仙・ドーラ主催の#にじさんじバトルロワイヤル敗北者の部屋枠（久遠千歳・舞元啓介・社築ら総勢28名参加／ドーラチャンネル公開）"
+  hostLiverId: dola
+  participantIds:
+    - dola
+    - rion-takamiya
+    - ryushen
+    - kou-uzuki
+    - kuzuha
+    - chitose-kudou
+    - kyoko-todoroki
+    - maimoto-keisuke
+    - ririmu-makaino
+    - kizuku-yashiro
+    - kasumi-izumo
+    - saku-sasaki
+    - belmond-banderas
+    - himawari-honma
+    - kakeru-yumeoi
+    - meiji-warabeda
+    - ichigo-ushimi
+    - kanae
+    - shoichi-kanda
+    - shiba-kuroi
+    - kenmochi-toya
+    - yuika-shiina
+    - hajime-shibuya
+    - ritsuki-sakura
+    - sister-claire
+    - debidebi-debiru
+    - chaika-hanabatake
+    - kazaki-morinaka
+    - yuhi-riri
+  publishedAt: 2019-03-15T12:55:34.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-cYZjMOwHTAg
+  youtubeVideoId: cYZjMOwHTAg
+  title: "【雀魂-じゃんたま-】Lリーグチーム顔合わせ！～イエロートパーズ🎻～　# ０１【神永タイガ / にじさんじ】"
+  description: "にじさんじ麻雀杯 Lリーグ「イエロートパーズ」（神永タイガ・弦月藤士郎・セラフ・ダズルガーデン）チーム顔合わせ配信（神永タイガチャンネル公開）"
+  hostLiverId: taiga-kaminaga
+  participantIds:
+    - taiga-kaminaga
+    - tojiro-genzuki
+    - seraph-dazzlegarden
+  publishedAt: 2026-11-12T17:44:45.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-WGTgFznniqg
+  youtubeVideoId: WGTgFznniqg
+  title: "【雀魂-じゃんたま-】いよいよ本番！～イエロートパーズ🎻～　【神永タイガ / にじさんじ】"
+  description: "にじさんじ麻雀杯 Lリーグ本番「イエロートパーズ」（神永タイガ・弦月藤士郎・セラフ・ダズルガーデン）視点配信（神永タイガチャンネル公開）"
+  hostLiverId: taiga-kaminaga
+  participantIds:
+    - taiga-kaminaga
+    - tojiro-genzuki
+    - seraph-dazzlegarden
+  publishedAt: 2026-11-21T11:59:34.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-RvZu4n9CML0
+  youtubeVideoId: RvZu4n9CML0
+  title: "【#にじイカ祭り2026】本番。Day１！！！ #神の御籠 #かみかごWIN【神永タイガ  / にじさんじ】"
+  description: "にじさんじイカ祭り2026チーム「神の御籠」（神永タイガ・御子神琴音・フミ・花籠つばさ）Day1本番配信（神永タイガチャンネル公開）"
+  hostLiverId: taiga-kaminaga
+  participantIds:
+    - taiga-kaminaga
+    - kotone-mikogami
+    - fumi
+    - tsubasa-hanakago
+  publishedAt: 2026-11-07T13:15:48.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Splatoon 3
+  isMembersOnly: false
+  addedVia: master
+- id: cur-gx4NSkw3N6A
+  youtubeVideoId: gx4NSkw3N6A
+  title: "Y4T4×EXゲマズで15人あもんぐあす！  | Among Us【にじさんじ/叶】"
+  description: "Y4T4（8名）とEXゲーマーズ（叶・笹木咲・本間ひまわり・葛葉・魔界ノりりむ・椎名唯華・赤羽葉子）による15人Among Us交流会（叶チャンネル公開）"
+  hostLiverId: kanae
+  participantIds:
+    - kanae
+    - saku-sasaki
+    - himawari-honma
+    - kuzuha
+    - ririmu-makaino
+    - yuika-shiina
+    - youko-akabane
+    - ayumu-senri
+    - reina
+    - kotone-mikogami
+    - iruka-kokonami
+    - onotora
+    - eita-kuri
+    - rayon
+    - daichi-tsukahara
+  publishedAt: 2026-08-24T15:00:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-U91KvFSDOMM
+  youtubeVideoId: U91KvFSDOMM
+  title: "【Among Us】　EXゲマズ×Y4T4で乱闘＆交流会　※開始予定時刻は目安です。#やたげまあもあす 【 Rei7 / にじさんじ 】"
+  description: "EXゲマズ×Y4T4 15人Among Us交流会のRei7視点配信（レヨンらY4T4メンバー・EXゲマズ7名参加／Rei7チャンネル公開）"
+  hostLiverId: reina
+  participantIds:
+    - reina
+    - kanae
+    - saku-sasaki
+    - himawari-honma
+    - kuzuha
+    - ririmu-makaino
+    - yuika-shiina
+    - youko-akabane
+    - ayumu-senri
+    - kotone-mikogami
+    - iruka-kokonami
+    - onotora
+    - eita-kuri
+    - rayon
+    - daichi-tsukahara
+  publishedAt: 2026-08-24T15:13:23.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Suedf82jnEM
+  youtubeVideoId: Suedf82jnEM
+  title: "〖 初歩雑談 〗しらす牛勝丼、どこのだれ？？？〖 司賀りこ / 白砂あやね / 夜牛詩乃 / にじさんじ 〗"
+  description: "しらす牛勝丼（司賀りこ・白砂あやね・夜牛詩乃）による初歩雑談コラボ配信（夜牛詩乃チャンネル公開）"
+  hostLiverId: shino-yagyu
+  participantIds:
+    - shino-yagyu
+    - riko-shiga
+    - ayane-shirasa
+  publishedAt: 2026-08-30T05:53:02.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-u3IJ1Ixpo_E
+  youtubeVideoId: u3IJ1Ixpo_E
+  title: "【 しらす牛勝丼が 】しらす牛勝丼作って食べてみる🤍【 司賀りこ / 夜牛詩乃 / 白砂あやね / にじさんじ 】"
+  description: "しらす牛勝丼（司賀りこ・夜牛詩乃・白砂あやね）による料理オフコラボ配信（白砂あやねチャンネル公開）"
+  hostLiverId: ayane-shirasa
+  participantIds:
+    - ayane-shirasa
+    - riko-shiga
+    - shino-yagyu
+  publishedAt: 2026-10-29T11:57:49.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-VAUQ2q6W4x0
+  youtubeVideoId: VAUQ2q6W4x0
+  title: "【 Minecraft 】#あらなみマイクラ ものまね＆バトル大会inあらなみコロシアム🤍審査員視点【 白砂あやね / 夜牛詩乃/ にじさんじ 】"
+  description: "白砂あやね・夜牛詩乃主催の#あらなみマイクラ ものまね＆バトル大会inあらなみコロシアム（猫屋敷美紅・栞葉るり参加／白砂あやねチャンネル公開）"
+  hostLiverId: ayane-shirasa
+  participantIds:
+    - ayane-shirasa
+    - shino-yagyu
+    - miku-nekoyashiki
+    - ruri-shioriha
+  publishedAt: 2026-07-25T12:34:16.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
