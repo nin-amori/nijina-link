@@ -23,6 +23,7 @@ import {
   sortQualifiers,
 } from "@nijina/graph-engine";
 import { BranchBadge } from "../components/BranchBadge";
+import { ArchiveRankingsSection } from "../components/ArchiveRankingsSection";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { LiverCombobox } from "../components/LiverCombobox";
 import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
@@ -46,6 +47,7 @@ const BRANCH_FILTER_OPTIONS = ["ALL", "JP", "EN", "ex-ID", "ex-KR"] as const;
 type StatsBranchFilter = "ALL" | Branch;
 
 export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
+  const [statsView, setStatsView] = useState<"relations" | "archive">("relations");
   const [branchFilter, setBranchFilter] = useState<StatsBranchFilter>("ALL");
   const [pairA, setPairA] = useState<string>(() =>
     snapshot.livers.some((l) => l.id === "mito-tsukino")
@@ -246,6 +248,39 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
         </div>
       </section>
 
+      {/* Top-level view switcher */}
+      <div
+        role="tablist"
+        aria-label="統計表示切替"
+        className="flex max-w-full flex-wrap items-center gap-1 rounded-full border border-zinc-900/[0.06] bg-zinc-900/[0.05] p-1"
+      >
+        {(
+          [
+            ["relations", "関係性・コラボ統計"],
+            ["archive", "スパチャ・ギフト・再生数"],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={statsView === key}
+            onClick={() => setStatsView(key)}
+            className={`whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+              statsView === key
+                ? "bg-zinc-950 text-white shadow-sm"
+                : "text-zinc-600 hover:bg-white/70 hover:text-zinc-950"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {statsView === "archive" ? (
+        <ArchiveRankingsSection livers={snapshot.livers} onNavigate={onNavigate} />
+      ) : (
+        <>
       {/* Top KPI Summary Grid */}
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {kpis.map((kpi) => {
@@ -705,6 +740,8 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
           </div>
         </section>
       </Reveal>
+        </>
+      )}
     </div>
   );
 }

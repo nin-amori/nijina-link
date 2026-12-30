@@ -10,6 +10,7 @@ import {
   OfficialChannelSchema,
   RelationQualifierSchema,
   SiteUpdateEntrySchema,
+  StreamMetricsSchema,
   StreamSchema,
   UnofficialClipSchema,
   type ClipChannel,
@@ -19,6 +20,7 @@ import {
   type OfficialChannel,
   type RelationQualifier,
   type SiteUpdateEntry,
+  type StreamMetrics,
   type UnofficialClip,
 } from "@nijina/schema";
 import { buildOfficialChannelRegistry } from "./clips.js";
@@ -303,4 +305,10 @@ export function loadDataChangeHistory(dataDir: string): DataChangeEntry[] {
   const filePath = join(dataDir, "changelog", "data-changes.yaml");
   if (!existsSync(filePath)) return [];
   return readYamlArray(filePath, (item) => DataChangeEntrySchema.parse(item));
+}
+
+export function loadStreamMetrics(dataDir: string): StreamMetrics[] {
+  const filePath = join(dataDir, "metrics", "stream-metrics.yaml");
+  if (!existsSync(filePath)) return [];
+  return readYamlArray(filePath, (item) => StreamMetricsSchema.parse(item));
 }

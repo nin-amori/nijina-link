@@ -1,18 +1,30 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Clock,
+  Coins,
   ExternalLink,
+  Eye,
+  Gift,
+  MessageSquare,
   Network,
   Play,
   Plus,
   Radio,
   Scissors,
+  ThumbsUp,
   Trophy,
   Users,
 } from "lucide-react";
-import type { GraphSnapshot, Liver, OfficialChannel, UnofficialClip } from "@nijina/schema";
+import type {
+  GraphSnapshot,
+  Liver,
+  OfficialChannel,
+  StreamMetrics,
+  UnofficialClip,
+} from "@nijina/schema";
 import {
   fetchStreamClips,
+  fetchStreamMetrics,
   formatDateTimeJst,
   navigateToScheduleGame,
 } from "../lib/api";
@@ -45,6 +57,10 @@ export function StreamDetailPage({
     items: UnofficialClip[];
     officialChannels: OfficialChannel[];
   } | null>(null);
+  const [streamMetrics, setStreamMetrics] = useState<{
+    streamId: string;
+    metrics: StreamMetrics | null;
+  } | null>(null);
 
   const stream = snapshot.streams.find(
     (s) => s.id === streamId || s.youtubeVideoId === streamId
@@ -62,10 +78,18 @@ export function StreamDetailPage({
         });
       }
     });
+    fetchStreamMetrics(stream.id).then((data) => {
+      if (active && data) {
+        setStreamMetrics({ streamId: stream.id, metrics: data.metrics });
+      }
+    });
     return () => {
       active = false;
     };
   }, [stream?.id]);
+
+  const activeMetrics =
+    stream && streamMetrics?.streamId === stream.id ? streamMetrics.metrics : null;
 
   const officialChannelMap = useMemo(
     () => new Map((streamClipsData?.officialChannels ?? []).map((c) => [c.id, c])),
@@ -316,6 +340,97 @@ export function StreamDetailPage({
           </div>
         </div>
       </article>
+
+      {/* Archive Metrics Card (when collected) */}
+      {activeMetrics && (
+        <section className="editorial-card space-y-3 rounded-2xl p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-extrabold text-slate-900">
+              アーカイブ集計（再生・高評価・スパチャ・ギフト）
+            </h2>
+            <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[10px] font-bold text-zinc-600">
+              {activeMetrics.chatReplayStatus === "complete"
+                ? "チャットリプレイ全件解析"
+                : activeMetrics.chatReplayStatus === "partial"
+                  ? `チャットリプレイ一部解析（${activeMetrics.replayPagesScanned}p）`
+                  : activeMetrics.chatReplayStatus === "unavailable"
+                    ? "チャットリプレイなし"
+                    : "リプレイ未解析"}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="rounded-xl border border-zinc-900/[0.06] bg-zinc-50/70 p-3">
+              <div className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
+                <Eye className="h-3 w-3 text-sky-500" />
+                再生数
+              </div>
+              <div className="mt-1 text-base font-extrabold tabular-nums text-zinc-950">
+                {activeMetrics.viewCount.toLocaleString()}
+              </div>
+            </div>
+            <div className="rounded-xl border border-zinc-900/[0.06] bg-zinc-50/70 p-3">
+              <div className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
+                <ThumbsUp className="h-3 w-3 text-indigo-500" />
+                高評価
+              </div>
+              <div className="mt-1 text-base font-extrabold tabular-nums text-zinc-950">
+                {activeMetrics.likeCount !== undefined
+                  ? activeMetrics.likeCount.toLocaleString()
+                  : "-"}
+              </div>
+            </div>
+            <div className="rounded-xl border border-zinc-900/[0.06] bg-zinc-50/70 p-3">
+              <div className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
+                <Coins className="h-3 w-3 text-amber-500" />
+                スパチャ（参考円）
+              </div>
+              <div className="mt-1 text-base font-extrabold tabular-nums text-zinc-950">
+                {`¥${activeMetrics.superChatAmountJpy.toLocaleString()}`}
+              </div>
+              <div className="text-[10px] text-zinc-400">
+                {`SC ${activeMetrics.superChatCount} / ステッカー ${activeMetrics.superStickerCount}`}
+              </div>
+            </div>
+            <div className="rounded-xl border border-zinc-900/[0.06] bg-zinc-50/70 p-3">
+              <div className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
+                <Gift className="h-3 w-3 text-emerald-500" />
+                ギフト
+              </div>
+              <div className="mt-1 text-base font-extrabold tabular-nums text-zinc-950">
+                {`${activeMetrics.membershipGiftCount.toLocaleString()}個`}
+              </div>
+              <div className="text-[10px] text-zinc-400">
+                {`加入ログ ${activeMetrics.membershipJoinCount}`}
+              </div>
+            </div>
+            <div className="rounded-xl border border-zinc-900/[0.06] bg-zinc-50/70 p-3">
+              <div className="flex items-center gap-1 text-[10px] font-bold text-zinc-500">
+                <MessageSquare className="h-3 w-3 text-rose-500" />
+                チャット数
+              </div>
+              <div className="mt-1 text-base font-extrabold tabular-nums text-zinc-950">
+                {activeMetrics.chatMessageCount.toLocaleString()}
+              </div>
+            </div>
+          </div>
+
+          {Object.keys(activeMetrics.currencyBreakdown).length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {Object.entries(activeMetrics.currencyBreakdown)
+                .sort(([, a], [, b]) => b - a)
+                .map(([code, amt]) => (
+                  <span
+                    key={code}
+                    className="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-700"
+                  >
+                    {`${code} ${amt.toLocaleString()}`}
+                  </span>
+                ))}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Participants + Pairs + Units/Events */}
       <div className="grid gap-5 lg:grid-cols-12">

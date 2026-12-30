@@ -515,3 +515,75 @@ export const ChangelogSnapshotSchema = z.object({
   communityReflections: z.array(CommunityReflectionItemSchema),
 });
 export type ChangelogSnapshot = z.infer<typeof ChangelogSnapshotSchema>;
+
+// Public Archive Metrics (Super Chat, Membership Gifts, Views, Likes, Chat Activity)
+export const ChatReplayStatusSchema = z.enum([
+  "complete",
+  "partial",
+  "unavailable",
+  "not_scanned",
+]);
+export type ChatReplayStatus = z.infer<typeof ChatReplayStatusSchema>;
+
+export const StreamMetricsSchema = z.object({
+  youtubeVideoId: YouTubeVideoIdSchema,
+  streamId: z.string().min(1),
+  hostLiverId: z.string().min(1),
+  title: z.string().min(1),
+  publishedAt: IsoDateTimeSchema,
+  mediaFormat: MediaFormatSchema,
+  viewCount: z.number().int().nonnegative(),
+  likeCount: z.number().int().nonnegative().optional(),
+  durationSeconds: z.number().int().nonnegative().optional(),
+  chatReplayStatus: ChatReplayStatusSchema,
+  chatMessageCount: z.number().int().nonnegative().default(0),
+  superChatCount: z.number().int().nonnegative().default(0),
+  superStickerCount: z.number().int().nonnegative().default(0),
+  superChatAmountJpy: z.number().int().nonnegative().default(0),
+  currencyBreakdown: z.record(z.string(), z.number().nonnegative()).default({}),
+  membershipGiftCount: z.number().int().nonnegative().default(0),
+  membershipGiftEvents: z.number().int().nonnegative().default(0),
+  membershipJoinCount: z.number().int().nonnegative().default(0),
+  replayPagesScanned: z.number().int().nonnegative().default(0),
+  collectedAt: IsoDateTimeSchema,
+});
+export type StreamMetrics = z.infer<typeof StreamMetricsSchema>;
+
+export const LiverMetricsAggregateSchema = z.object({
+  liverId: z.string().min(1),
+  measuredStreams: z.number().int().nonnegative(),
+  replayScannedStreams: z.number().int().nonnegative(),
+  totalViews: z.number().int().nonnegative(),
+  totalLikes: z.number().int().nonnegative(),
+  totalSuperChatJpy: z.number().int().nonnegative(),
+  totalSuperChatCount: z.number().int().nonnegative(),
+  totalSuperStickerCount: z.number().int().nonnegative(),
+  totalMembershipGifts: z.number().int().nonnegative(),
+  totalMembershipJoins: z.number().int().nonnegative(),
+  totalChatMessages: z.number().int().nonnegative(),
+  topStreamId: z.string().min(1).optional(),
+});
+export type LiverMetricsAggregate = z.infer<typeof LiverMetricsAggregateSchema>;
+
+export const MetricsSnapshotSchema = z.object({
+  version: z.string(),
+  generatedAt: IsoDateTimeSchema,
+  fxRatesBaseJpy: z.record(z.string(), z.number().positive()),
+  stats: z.object({
+    totalMeasuredStreams: z.number().int().nonnegative(),
+    replayCompleteStreams: z.number().int().nonnegative(),
+    replayPartialStreams: z.number().int().nonnegative(),
+    replayUnavailableStreams: z.number().int().nonnegative(),
+    totalViews: z.number().int().nonnegative(),
+    totalLikes: z.number().int().nonnegative(),
+    totalSuperChatJpy: z.number().int().nonnegative(),
+    totalSuperChatCount: z.number().int().nonnegative(),
+    totalSuperStickerCount: z.number().int().nonnegative(),
+    totalMembershipGifts: z.number().int().nonnegative(),
+    totalMembershipJoins: z.number().int().nonnegative(),
+    totalChatMessages: z.number().int().nonnegative(),
+  }),
+  liverRankings: z.array(LiverMetricsAggregateSchema),
+  streams: z.array(StreamMetricsSchema),
+});
+export type MetricsSnapshot = z.infer<typeof MetricsSnapshotSchema>;

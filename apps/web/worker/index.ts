@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import {
   SubmissionInputSchema,
   type ChangelogSnapshot,
+  type ChatReplayStatus,
   type ClipMediaFormat,
   type ClipSourceKind,
   type ClipsSnapshot,
@@ -9,7 +10,9 @@ import {
   type EdgeKind,
   type GraphSnapshot,
   type MediaFormat,
+  type MetricsSnapshot,
   type Stream,
+  type StreamMetrics,
   type SubmissionCategory,
   type SubmissionHistoryItem,
   type SubmissionResearchStatus,
@@ -17,8 +20,10 @@ import {
   type UnofficialClip,
 } from "@nijina/schema";
 import {
+  buildMetricsSnapshot,
   buildPageSeoMeta,
   computeSubmissionHashes,
+  DEFAULT_FX_RATES_TO_JPY,
   DEFAULT_SITE_URL,
   evaluateSubmissionWithDecisionsApi,
   generateRobotsTxt,
@@ -1360,6 +1365,205 @@ app.get("/api/changelog", async (c) => {
       ...base,
       communityReflections,
       ...(liveFeed ? { liveFeed } : {}),
+    },
+    200,
+    { "Cache-Control": "public, max-age=120, stale-while-revalidate=300" }
+  );
+});
+
+let cachedMetricsSnapshot: {
+  key: string;
+  expiresAt?: number;
+  data: MetricsSnapshot;
+} | null = null;
+
+async function loadMetricsSnapshot(env: Env, requestUrl: string): Promise<MetricsSnapshot> {
+  if (env.SNAPSHOTS && env.FLAGS) {
+    try {
+      const activeKey = await env.FLAGS.get("active_metrics_key");
+      if (activeKey && cachedMetricsSnapshot?.key === activeKey) {
+        return cachedMetricsSnapshot.data;
+      }
+      if (activeKey) {
+        const obj = await env.SNAPSHOTS.get(activeKey);
+        if (obj) {
+          const data = (await obj.json()) as MetricsSnapshot;
+          cachedMetricsSnapshot = { key: activeKey, data };
+          return data;
+        }
+      }
+    } catch (err) {
+      console.warn(JSON.stringify({ event: "metrics_r2_fallback", error: String(err) }));
+    }
+  }
+
+  if (
+    cachedMetricsSnapshot?.key === "__assets__" &&
+    cachedMetricsSnapshot.expiresAt &&
+    Date.now() < cachedMetricsSnapshot.expiresAt
+  ) {
+    return cachedMetricsSnapshot.data;
+  }
+
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL("/data/metrics.json", requestUrl)));
+    if (res.ok) {
+      const data = (await res.json()) as MetricsSnapshot;
+      cachedMetricsSnapshot = {
+        key: "__assets__",
+        expiresAt: Date.now() + 60_000,
+        data,
+      };
+      return data;
+    }
+  } catch (err) {
+    console.warn(JSON.stringify({ event: "metrics_assets_fallback", error: String(err) }));
+  }
+
+  return (
+    cachedMetricsSnapshot?.data ??
+    buildMetricsSnapshot([], { version: "metrics-empty", fxRatesBaseJpy: DEFAULT_FX_RATES_TO_JPY })
+  );
+}
+
+async function loadMergedMetricsSnapshot(env: Env, requestUrl: string): Promise<MetricsSnapshot> {
+  const base = await loadMetricsSnapshot(env, requestUrl);
+  if (!env.DB) return base;
+
+  interface D1MetricRow {
+    youtube_video_id: string;
+    stream_id: string;
+    host_liver_id: string;
+    title: string;
+    published_at: string;
+    media_format: string;
+    view_count: number;
+    like_count: number | null;
+    duration_seconds: number | null;
+    chat_replay_status: string;
+    chat_message_count: number;
+    super_chat_count: number;
+    super_sticker_count: number;
+    super_chat_amount_jpy: number;
+    currency_breakdown_json: string | null;
+    membership_gift_count: number;
+    membership_gift_events: number;
+    membership_join_count: number;
+    replay_pages_scanned: number;
+    collected_at: string;
+  }
+
+  try {
+    const res = await env.DB.prepare(
+      `SELECT youtube_video_id, stream_id, host_liver_id, title, published_at, media_format,
+              view_count, like_count, duration_seconds, chat_replay_status, chat_message_count,
+              super_chat_count, super_sticker_count, super_chat_amount_jpy, currency_breakdown_json,
+              membership_gift_count, membership_gift_events, membership_join_count,
+              replay_pages_scanned, collected_at
+       FROM stream_metrics
+       ORDER BY published_at DESC
+       LIMIT 2000`
+    ).all<D1MetricRow>();
+
+    const rows = res.results ?? [];
+    if (rows.length === 0) return base;
+
+    const merged = new Map<string, StreamMetrics>(
+      base.streams.map((s) => [s.youtubeVideoId, s])
+    );
+    for (const row of rows) {
+      let currencyBreakdown: Record<string, number> = {};
+      if (row.currency_breakdown_json) {
+        try {
+          const parsed = JSON.parse(row.currency_breakdown_json);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            currencyBreakdown = parsed as Record<string, number>;
+          }
+        } catch {
+          currencyBreakdown = {};
+        }
+      }
+      const prev = merged.get(row.youtube_video_id);
+      if (prev && prev.collectedAt > row.collected_at) continue;
+      merged.set(row.youtube_video_id, {
+        youtubeVideoId: row.youtube_video_id,
+        streamId: row.stream_id,
+        hostLiverId: row.host_liver_id,
+        title: row.title,
+        publishedAt: row.published_at,
+        mediaFormat:
+          row.media_format === "video" || row.media_format === "short"
+            ? row.media_format
+            : "stream",
+        viewCount: Number(row.view_count ?? 0),
+        ...(row.like_count !== null && row.like_count !== undefined
+          ? { likeCount: Number(row.like_count) }
+          : {}),
+        ...(row.duration_seconds !== null && row.duration_seconds !== undefined
+          ? { durationSeconds: Number(row.duration_seconds) }
+          : {}),
+        chatReplayStatus:
+          row.chat_replay_status === "complete" ||
+          row.chat_replay_status === "partial" ||
+          row.chat_replay_status === "unavailable"
+            ? (row.chat_replay_status as ChatReplayStatus)
+            : "not_scanned",
+        chatMessageCount: Number(row.chat_message_count ?? 0),
+        superChatCount: Number(row.super_chat_count ?? 0),
+        superStickerCount: Number(row.super_sticker_count ?? 0),
+        superChatAmountJpy: Number(row.super_chat_amount_jpy ?? 0),
+        currencyBreakdown,
+        membershipGiftCount: Number(row.membership_gift_count ?? 0),
+        membershipGiftEvents: Number(row.membership_gift_events ?? 0),
+        membershipJoinCount: Number(row.membership_join_count ?? 0),
+        replayPagesScanned: Number(row.replay_pages_scanned ?? 0),
+        collectedAt: row.collected_at,
+      });
+    }
+
+    return buildMetricsSnapshot(Array.from(merged.values()), {
+      version: base.version,
+      generatedAt: base.generatedAt,
+      fxRatesBaseJpy: base.fxRatesBaseJpy,
+    });
+  } catch (err) {
+    if (!/no such table:/i.test(String(err))) {
+      console.warn(JSON.stringify({ event: "metrics_d1_fallback", error: String(err) }));
+    }
+    return base;
+  }
+}
+
+app.get("/api/metrics", async (c) => {
+  const liverId = c.req.query("liverId")?.trim() || "";
+  const full = await loadMergedMetricsSnapshot(c.env, c.req.url);
+  if (!liverId) {
+    return c.json(full, 200, {
+      "Cache-Control": "public, max-age=120, stale-while-revalidate=300",
+    });
+  }
+  const filtered = buildMetricsSnapshot(
+    full.streams.filter((s) => s.hostLiverId === liverId),
+    {
+      version: full.version,
+      generatedAt: full.generatedAt,
+      fxRatesBaseJpy: full.fxRatesBaseJpy,
+    }
+  );
+  return c.json(filtered, 200, {
+    "Cache-Control": "public, max-age=120, stale-while-revalidate=300",
+  });
+});
+
+app.get("/api/streams/:id/metrics", async (c) => {
+  const id = c.req.param("id");
+  const full = await loadMergedMetricsSnapshot(c.env, c.req.url);
+  const found =
+    full.streams.find((s) => s.streamId === id || s.youtubeVideoId === id) ?? null;
+  return c.json(
+    {
+      metrics: found,
+      fxRatesBaseJpy: full.fxRatesBaseJpy,
     },
     200,
     { "Cache-Control": "public, max-age=120, stale-while-revalidate=300" }

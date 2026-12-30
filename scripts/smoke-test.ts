@@ -370,6 +370,18 @@ async function run() {
       }
     });
 
+    await assertOk("/api/metrics", (body) => {
+      const data = JSON.parse(body);
+      if (
+        !data.stats ||
+        typeof data.stats.totalMeasuredStreams !== "number" ||
+        !Array.isArray(data.streams) ||
+        !Array.isArray(data.liverRankings)
+      ) {
+        throw new Error("Unexpected /api/metrics payload");
+      }
+    });
+
     // Loop C: good submission -> approve_for_research (dry-run skips D1 insert)
     const goodRes = await fetch(`${baseUrl}/api/submissions`, {
       method: "POST",

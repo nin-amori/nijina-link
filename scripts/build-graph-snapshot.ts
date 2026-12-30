@@ -1,10 +1,16 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { ChangelogSnapshotSchema, ClipsSnapshotSchema, GraphSnapshotSchema } from "@nijina/schema";
+import {
+  ChangelogSnapshotSchema,
+  ClipsSnapshotSchema,
+  GraphSnapshotSchema,
+  MetricsSnapshotSchema,
+} from "@nijina/schema";
 import {
   buildChangelogSnapshot,
   buildClipsSnapshot,
   buildGraphSnapshot,
+  buildMetricsSnapshot,
   DEFAULT_SITE_URL,
   generateRobotsTxt,
   generateSitemapXml,
@@ -16,6 +22,7 @@ import {
   loadDataChangeHistory,
   loadMasterDataset,
   loadOfficialChannels,
+  loadStreamMetrics,
   loadUnofficialClips,
 } from "@nijina/graph-engine/loader";
 import { generateAtomFeedXml } from "@nijina/graph-engine/seo";
@@ -25,6 +32,7 @@ const dataDir = resolve(rootDir, "data");
 const outPath = resolve(rootDir, "apps/web/public/data/snapshot.json");
 const clipsOutPath = resolve(rootDir, "apps/web/public/data/clips.json");
 const changelogOutPath = resolve(rootDir, "apps/web/public/data/changelog.json");
+const metricsOutPath = resolve(rootDir, "apps/web/public/data/metrics.json");
 const loopLogPath = resolve(rootDir, "docs/loop-log.md");
 const sitemapPath = resolve(rootDir, "apps/web/public/sitemap.xml");
 const feedPath = resolve(rootDir, "apps/web/public/feed.xml");
@@ -84,6 +92,16 @@ const changelogSnapshot = ChangelogSnapshotSchema.parse(
 );
 writeFileSync(changelogOutPath, JSON.stringify(changelogSnapshot), "utf8");
 
+// Separate archive metrics snapshot (Super Chat, Membership Gifts, Views, Likes, Chat Replay)
+const streamMetrics = loadStreamMetrics(dataDir);
+const metricsSnapshot = MetricsSnapshotSchema.parse(
+  buildMetricsSnapshot(streamMetrics, {
+    version: `metrics-${validated.referenceDate.replace(/-/g, "")}`,
+    generatedAt: now.toISOString(),
+  })
+);
+writeFileSync(metricsOutPath, JSON.stringify(metricsSnapshot), "utf8");
+
 // Static SEO fallback files (Worker serves dynamically from R2/KV in production)
 const sitemapXml = generateSitemapXml(validated, DEFAULT_SITE_URL);
 const atomFeedXml = generateAtomFeedXml(validated);
@@ -100,6 +118,7 @@ console.log(
       output: "apps/web/public/data/snapshot.json",
       clipsOutput: "apps/web/public/data/clips.json",
       changelogOutput: "apps/web/public/data/changelog.json",
+      metricsOutput: "apps/web/public/data/metrics.json",
       sitemap: "apps/web/public/sitemap.xml",
       feed: "apps/web/public/feed.xml",
       robots: "apps/web/public/robots.txt",
@@ -107,6 +126,7 @@ console.log(
       version: validated.version,
       stats: validated.stats,
       clipsStats: clipsSnapshot.stats,
+      metricsStats: metricsSnapshot.stats,
       changelogStats: changelogSnapshot.stats,
       insightsCount: validated.insights.length,
     },

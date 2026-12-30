@@ -1,6 +1,7 @@
 export * from "./extractor.js";
 export * from "./clips.js";
 export * from "./changelog.js";
+export * from "./metrics.js";
 export * from "./graph-builder.js";
 export * from "./insights.js";
 export * from "./decisions.js";

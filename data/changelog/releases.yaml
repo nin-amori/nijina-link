@@ -1,6 +1,21 @@
 # サイト更新履歴（主要リリース）マスタ
 # docs/loop-log.md の自律改善ログと自動マージして /changelog に表示されます
 
+- id: release-2026-12-31-archive-metrics
+  date: "2026-12-30"
+  title: 公開アーカイブ集計（スパチャ・ギフト・再生数・高評価・ランキング）に対応
+  category: feature
+  scope: both
+  source: release
+  highlights:
+    - 配信アーカイブのチャットリプレイ（全チャット優先・ID重複排除）からスパチャ（Super Chat / Super Sticker）参考円換算額・通貨内訳・メンバーシップギフト個数・メンバー加入件数・チャット件数を自動収集
+    - 動画・ショート・配信の再生数・高評価数・再生時間を併せて取得し、専用ファイル metrics.json / D1 stream_metrics で管理
+    - /stats に「アーカイブ・スパチャ・ギフト集計」ランキング（配信別 / ライバー別）を新設し、/streams/:id に該当配信の集計カードを追加
+  tags:
+    - 配信・コラボ
+    - UI・UX
+    - インフラ
+
 - id: release-2026-12-30-changelog-page
   date: "2026-12-30"
   title: 更新履歴・データ変更ログページ（/changelog）を新設

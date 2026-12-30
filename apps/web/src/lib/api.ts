@@ -5,9 +5,11 @@ import type {
   ClipsSnapshot,
   GraphSnapshot,
   Liver,
+  MetricsSnapshot,
   OfficialChannel,
   ResearchOutcome,
   Stream,
+  StreamMetrics,
   SubmissionInput,
   SubmissionTriageResult,
   TriageDecision,
@@ -377,6 +379,40 @@ export async function fetchChangelog(): Promise<ChangelogApiResponse | null> {
   } catch {
     return null;
   }
+}
+
+export async function fetchMetrics(liverId?: string): Promise<MetricsSnapshot | null> {
+  const qs = liverId ? `?liverId=${encodeURIComponent(liverId)}` : "";
+  try {
+    const res = await fetch(`/api/metrics${qs}`);
+    if (res.ok) return (await res.json()) as MetricsSnapshot;
+  } catch {
+    // fall back to static asset
+  }
+  try {
+    const res = await fetch("/data/metrics.json");
+    if (!res.ok) return null;
+    return (await res.json()) as MetricsSnapshot;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchStreamMetrics(
+  streamId: string
+): Promise<{ metrics: StreamMetrics | null; fxRatesBaseJpy: Record<string, number> } | null> {
+  try {
+    const res = await fetch(`/api/streams/${encodeURIComponent(streamId)}/metrics`);
+    if (res.ok) {
+      return (await res.json()) as {
+        metrics: StreamMetrics | null;
+        fxRatesBaseJpy: Record<string, number>;
+      };
+    }
+  } catch {
+    // ignore
+  }
+  return null;
 }
 
 export async function fetchStreamClips(streamId: string): Promise<ClipsApiResponse | null> {

@@ -57,6 +57,9 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: pnpm run data:sync-clips || echo "Clip sync warning; proceeding with existing dataset."
 
+      - name: Sync public archive metrics & chat replay tallies (incremental)
+        run: pnpm run data:sync-metrics || echo "Metrics sync warning; proceeding with existing dataset."
+
       - name: Build & validate fresh snapshot
         run: |
           pnpm run data:build
@@ -79,13 +82,16 @@ jobs:
             KEY="snapshots/snapshot-${{ github.sha }}-${{ github.run_id }}.json"
             CLIPS_KEY="clips/clips-${{ github.sha }}-${{ github.run_id }}.json"
             CHANGELOG_KEY="changelog/changelog-${{ github.sha }}-${{ github.run_id }}.json"
+            METRICS_KEY="metrics/metrics-${{ github.sha }}-${{ github.run_id }}.json"
             npx wrangler r2 object put "$R2_BUCKET/$KEY" --file public/data/snapshot.json --content-type application/json --remote
             npx wrangler r2 object put "$R2_BUCKET/$CLIPS_KEY" --file public/data/clips.json --content-type application/json --remote
             npx wrangler r2 object put "$R2_BUCKET/$CHANGELOG_KEY" --file public/data/changelog.json --content-type application/json --remote
+            npx wrangler r2 object put "$R2_BUCKET/$METRICS_KEY" --file public/data/metrics.json --content-type application/json --remote
             npx wrangler kv key put --namespace-id "$KV_NAMESPACE_ID" "active_snapshot_key" "$KEY" --remote
             npx wrangler kv key put --namespace-id "$KV_NAMESPACE_ID" "active_clips_key" "$CLIPS_KEY" --remote
             npx wrangler kv key put --namespace-id "$KV_NAMESPACE_ID" "active_changelog_key" "$CHANGELOG_KEY" --remote
-            echo "Switched active_snapshot_key -> $KEY, active_clips_key -> $CLIPS_KEY, active_changelog_key -> $CHANGELOG_KEY"
+            npx wrangler kv key put --namespace-id "$KV_NAMESPACE_ID" "active_metrics_key" "$METRICS_KEY" --remote
+            echo "Switched active_snapshot_key -> $KEY, active_clips_key -> $CLIPS_KEY, active_changelog_key -> $CHANGELOG_KEY, active_metrics_key -> $METRICS_KEY"
           else
             echo "Skipping R2/KV publish (CLOUDFLARE_API_TOKEN not configured)."
           fi
