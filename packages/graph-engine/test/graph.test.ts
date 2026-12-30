@@ -439,27 +439,27 @@ describe("knowledge graph builder & insights", () => {
     const taigaNode = snapshot.nodes.find((n) => n.id === "taiga-kaminaga");
     const rayonNode = snapshot.nodes.find((n) => n.id === "rayon");
     expect(nagiNode?.degree).toBeGreaterThanOrEqual(4);
-    expect(hyonaNode?.degree).toBeGreaterThanOrEqual(22);
+    expect(hyonaNode?.degree).toBeGreaterThanOrEqual(23);
     expect(chitoseNode?.degree).toBeGreaterThanOrEqual(34);
     expect(miyakoNode?.degree).toBeGreaterThanOrEqual(30);
     expect(roaNode?.degree).toBeGreaterThanOrEqual(20);
     expect(ohJiyuNode?.degree).toBeGreaterThanOrEqual(5);
     expect(akiraRayNode?.degree).toBeGreaterThanOrEqual(5);
-    expect(ryuHariNode?.degree).toBeGreaterThanOrEqual(3);
+    expect(ryuHariNode?.degree).toBeGreaterThanOrEqual(28);
     expect(ryomaNode?.degree).toBeGreaterThanOrEqual(4);
-    expect(shinYuyaNode?.degree).toBeGreaterThanOrEqual(22);
+    expect(shinYuyaNode?.degree).toBeGreaterThanOrEqual(24);
     expect(pomuNode?.degree).toBeGreaterThanOrEqual(25);
     expect(selenNode?.degree).toBeGreaterThanOrEqual(25);
     expect(kunaiNode?.degree).toBeGreaterThanOrEqual(25);
     expect(victoriaNode?.degree).toBeGreaterThanOrEqual(25);
     expect(songMiaNode?.degree).toBeGreaterThanOrEqual(38);
     expect(tsumuguNode?.degree).toBeGreaterThanOrEqual(30);
-    expect(melissaNode?.degree).toBeGreaterThanOrEqual(22);
+    expect(melissaNode?.degree).toBeGreaterThanOrEqual(32);
     expect(ninaNode?.degree).toBeGreaterThanOrEqual(7);
     expect(reoNode?.degree).toBeGreaterThanOrEqual(24);
     expect(mystaNode?.degree).toBeGreaterThanOrEqual(25);
     expect(mayuzumiNode?.degree).toBeGreaterThanOrEqual(30);
-    expect(madokaNode?.degree).toBeGreaterThanOrEqual(23);
+    expect(madokaNode?.degree).toBeGreaterThanOrEqual(26);
     expect(rineNode?.degree).toBeGreaterThanOrEqual(40);
     expect(axiaNode?.degree).toBeGreaterThanOrEqual(20);
     expect(natsumeNode?.degree).toBeGreaterThanOrEqual(20);
@@ -467,11 +467,11 @@ describe("knowledge graph builder & insights", () => {
     expect(meijiNode?.degree).toBeGreaterThanOrEqual(30);
     expect(kasumiNode?.degree).toBeGreaterThanOrEqual(20);
     expect(kyoNode?.degree).toBeGreaterThanOrEqual(25);
-    expect(zealNode?.degree).toBeGreaterThanOrEqual(22);
-    expect(kaelixNode?.degree).toBeGreaterThanOrEqual(22);
+    expect(zealNode?.degree).toBeGreaterThanOrEqual(26);
+    expect(kaelixNode?.degree).toBeGreaterThanOrEqual(26);
     expect(moneNode?.degree).toBeGreaterThanOrEqual(24);
     expect(momoNode?.degree).toBeGreaterThanOrEqual(28);
-    expect(ayaneNode?.degree).toBeGreaterThanOrEqual(23);
+    expect(ayaneNode?.degree).toBeGreaterThanOrEqual(27);
     expect(takaNode?.degree).toBeGreaterThanOrEqual(17);
     expect(raiNode?.degree).toBeGreaterThanOrEqual(18);
     expect(utakoNode?.degree).toBeGreaterThanOrEqual(28);
@@ -481,7 +481,7 @@ describe("knowledge graph builder & insights", () => {
     expect(taigaNode?.degree).toBeGreaterThanOrEqual(31);
     expect(rayonNode?.degree).toBeGreaterThanOrEqual(30);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
-    expect(minDegree).toBeGreaterThanOrEqual(22);
+    expect(minDegree).toBeGreaterThanOrEqual(23);
 
     // Every liver has at least 1 stream preserved in snapshot
     const liversWithStreams = new Set<string>();

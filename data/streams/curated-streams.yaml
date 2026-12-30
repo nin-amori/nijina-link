@@ -4321,3 +4321,195 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-V004X5Ub-sk
+  youtubeVideoId: V004X5Ub-sk
+  title: "【AMONG US】 i'm about to plucking cry 【NIJISANJI EN | Kaelix Debonair】"
+  description: "Rosemi Lovelock主催、NIJISANJI EN総勢14名によるAmong Us大型コラボ（ケイリクス・デボネアチャンネル公開）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - claude-clawmark
+    - doppio-dropscythe
+    - elira-pendora
+    - freodore
+    - luca-kaneshiro
+    - rosemi-lovelock
+    - ren-zotto
+    - shu-yamino
+    - vantacrow-bringer
+    - vezalius-bandage
+    - vox-akuma
+    - yu-q-wilson
+    - zeal-ginjoka
+  publishedAt: 2025-08-22T05:13:19.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-mKKkGBRUXaI
+  youtubeVideoId: mKKkGBRUXaI
+  title: "【WATERPARK SIMULATOR】 splishin and a splashin 💦 【NIJISANJI EN | Kaelix Debonair】"
+  description: "ケイリクス・デボネア、セイブル、浮奇・ヴィオレタ、ルカ・カネシロによるWaterpark Simulatorコラボ配信（ケイリクスチャンネル公開）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - seible
+    - uki-violeta
+    - luca-kaneshiro
+  publishedAt: 2026-08-27T07:45:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hMBaIftWWEo
+  youtubeVideoId: hMBaIftWWEo
+  title: "【R.E.P.O.】 ft. NijiEN 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "ジール・ギンジョウカ、エリーラ・ペンドラ、フィナーナ・竜宮、ミリー・パフェ、浮奇・ヴィオレタ、ユウ Q ウィルソンによるR.E.P.O.コラボ配信（ジールチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - elira-pendora
+    - finana-ryugu
+    - millie-parfait
+    - uki-violeta
+    - yu-q-wilson
+  publishedAt: 2026-10-03T05:14:57.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: R.E.P.O.
+  isMembersOnly: false
+  addedVia: master
+- id: cur-FVhcHCyD_dg
+  youtubeVideoId: FVhcHCyD_dg
+  title: "[APEX LEGENDS] (collab) LET'S GOOOOOOOOOOOOOOOOOOOOOOO"
+  description: "リュ・ハリとセレン・龍月、イ・シウによるApex Legendsコラボ配信（リュ・ハリチャンネル公開）"
+  hostLiverId: ryu-hari
+  participantIds:
+    - ryu-hari
+    - selen-tatsuki
+  publishedAt: 2021-09-09T05:17:38.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Ekrin3c_rk8
+  youtubeVideoId: Ekrin3c_rk8
+  title: "[#NIJISANJI_AmongUs] HEY I'M INNOCENT"
+  description: "NIJISANJI EN/KR/ID/JP/VirtuaReal合同Among Us国際コラボ（リュ・ハリ視点／フィナーナ、エリーラ、ぽむ、バン・ハダ、健屋花那、ハナ、デレムら参加）"
+  hostLiverId: ryu-hari
+  participantIds:
+    - ryu-hari
+    - finana-ryugu
+    - elira-pendora
+    - pomu-rainpuff
+    - ban-hada
+    - kana-sukoya
+    - hana-macchia
+    - derem-kado
+  publishedAt: 2021-06-13T05:32:15.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-eOvcWXRNCXE
+  youtubeVideoId: eOvcWXRNCXE
+  title: "【 コラボ歌枠 】ちょっと悪くてカッコイイ曲を歌いましょう👿🎤 supported by DAM【 水面まどか / にじさんじ 】"
+  description: "水面まどか主催、戌亥とこ・渚トラウト・城瀬いすみ・ぽめろ・ぱんち参加のコラボ歌枠配信（水面まどかチャンネル公開）"
+  hostLiverId: madoka-minamo
+  participantIds:
+    - madoka-minamo
+    - toko-inui
+    - trout-nagisa
+    - isumi-shirose
+    - pomelo-punch
+  publishedAt: 2026-09-30T13:21:07.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-B7FNiriBGKk
+  youtubeVideoId: B7FNiriBGKk
+  title: "【 雀魂 】#にじさんじ三麻大会2026 Gブロック🤍【白砂あやね / にじさんじ】"
+  description: "緑仙主催「#にじさんじ三麻大会2026」予選Gブロック（白砂あやね、星川サラ、ソフィア・ヴァレンタイン）の白砂視点配信（白砂あやねチャンネル公開）"
+  hostLiverId: ayane-shirasa
+  participantIds:
+    - ayane-shirasa
+    - sara-hoshikawa
+    - sophia-valentine
+  publishedAt: 2026-03-28T05:48:55.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-lxdCVeyuxY0
+  youtubeVideoId: lxdCVeyuxY0
+  title: "爽やかに激詰めしてくる白砂あやね【 珠乃井ナナ / #にじさんじ 】"
+  description: "「#あらなみマイクラ」での珠乃井ナナ・獅子堂あかり・白砂あやね共演公式切り抜き動画（珠乃井ナナチャンネル公開／元配信 ozJVKapezXo）"
+  hostLiverId: nana-tamanoi
+  participantIds:
+    - nana-tamanoi
+    - akari-shishido
+    - ayane-shirasa
+  publishedAt: 2026-07-10T09:00:35.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-jgvIwMmh-AA
+  youtubeVideoId: jgvIwMmh-AA
+  title: "【誕生日凸待ち】誰か祝ってくれるかな！？ドキドキの凸待ち。【星川サラ/にじさんじ】"
+  description: "2021年8月星川サラ誕生日3分間限定凸待ち配信（叶、葉加瀬冬雪、鈴鹿詩子、山神カルタ、天宮こころ、奈羅花、雪城眞尋、メリッサ・キンレンカ、神田笑一、夢追翔、北小路ヒスイ、剣持刀也、樋口楓、フミら出演）"
+  hostLiverId: sara-hoshikawa
+  participantIds:
+    - sara-hoshikawa
+    - kanae
+    - fuyuki-hakase
+    - utako-suzuka
+    - karuta-yamagami
+    - kokoro-amamiya
+    - naraka
+    - mahiro-yukishiro
+    - melissa-kinrenka
+    - shoichi-kanda
+    - kakeru-yumeoi
+    - hisui-kitakoji
+    - kenmochi-toya
+    - kaede-higuchi
+    - fumi
+  publishedAt: 2021-08-07T17:09:36.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-nvc9kRcZCGs
+  youtubeVideoId: nvc9kRcZCGs
+  title: "【🔴 LIVE 】  #2434キルリレー　開会式がんばります！ 【에이펙스/라이브】"
+  description: "にじさんじAPEX部「#2434キルリレー」開会式・リレー企画のシン・ユヤ視点配信（勇気ちひろ、叶、神田笑一、瀬戸美夜子らとVC合流）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - chihiro-yuki
+    - kanae
+    - shoichi-kanda
+    - miyako-seto
+  publishedAt: 2020-09-04T15:57:48.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master

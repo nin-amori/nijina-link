@@ -1144,6 +1144,18 @@
   - 新着配信・非公式切り抜き・アーカイブ集計に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 111（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 22〜23`）7名の実在コラボ・大会・歌枠・凸待ち・関係性修飾拡充（最小次数 `22 → 23`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,728` 件・D1切り抜き `519` 件・公開配信 `6,256` 件 / `11,149` エッジ / 越境 `2,663` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `47` インサイト・`gameTag` `2,503 / 6,256` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: `519` 件・メン限混入 `0` 件）、`/api/metrics`（`200`: `49` 枠）、`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）・`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run（Loop B `52807328194` / `52796354581` / `52786106893` / `52776502478` / `52774220234`）すべて Green。一方、グラフ全体の最小次数 `22〜23` 帯の疎結合ノード（`kaelix-debonair` `22`, `shin-yuya` `22`, `zeal-ginjoka` `23`, `ryu-hari` `23`, `madoka-minamo` `23`, `ayane-shirasa` `23`, `melissa-kinrenka` `23`, `hyona-elatiora` `23`）のうち 7 名に、YouTube 公式チャンネルおよび共演者チャンネル公開済みの実在コラボ配信・大会・歌枠・凸待ちが未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（HTTP 200）および `player` API（公開設定・非メン限・公式チャンネル一致）を実測検証した公開コラボ配信・大会・歌枠・誕生日凸待ち **10 本** を `data/streams/curated-streams.yaml` へ追加（`kaelix-debonair`: `V004X5Ub-sk`, `mKKkGBRUXaI` / `zeal-ginjoka`: `hMBaIftWWEo` / `ryu-hari`: `FVhcHCyD_dg`, `Ekrin3c_rk8` / `madoka-minamo`: `eOvcWXRNCXE` / `ayane-shirasa`: `B7FNiriBGKk`, `lxdCVeyuxY0` / `melissa-kinrenka`: `jgvIwMmh-AA` / `shin-yuya`: `nvc9kRcZCGs`）
+  - `data/relations/qualifiers.yaml` に上記実共演（NIJISANJI EN 大型Among Us・Waterpark Simulator・R.E.P.O.・EN×KR Apex・国際Among Us・DAMコラボ歌枠・にじさんじ三麻大会2026 Gブロック・#あらなみマイクラ・星川サラ誕生日凸待ち2021・#2434キルリレー開会式）の `sourceUrl` 付き関係性修飾 **14 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`kaelix-debonair: 22→26`, `shin-yuya: 22→24`, `zeal-ginjoka: 22→26`, `ryu-hari: 3→28`〔実値 `29`〕, `madoka-minamo: 23→26`, `ayane-shirasa: 23→27`, `melissa-kinrenka: 22→32`〔実値 `33`〕, `hyona-elatiora: 22→23`、全 240 ライバー最小次数 **`22 → 23`**）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 178/178 PASS**）、`pnpm run build` PASS（ローカル `6,256 → 6,266` 配信 / `11,149 → 11,245` エッジ / 越境 `2,663 → 2,684` / `45` インサイト / `sitemap.xml` `17,853` URL / `snapshot.json` `20M` / 500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6256 -> 6266`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 23〜24` 帯: `hyona-elatiora` `23`, `hex-haywire` `24`, `reo-sumeragi` `24`, `shin-yuya` `24`）の実在コラボ補完検討
+  - 新着配信・非公式切り抜き・アーカイブ集計に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

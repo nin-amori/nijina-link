@@ -6554,3 +6554,199 @@
   sourceUrl: https://www.youtube.com/watch?v=4LHf3_6ivno
   autoDerived: false
   addedVia: master
+
+- id: rel-game-amongus2025-kaelix-elira
+  fromLiverId: kaelix-debonair
+  toLiverId: elira-pendora
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "NIJISANJI EN 大型Among Us"
+  labelEn: "NIJISANJI EN Large Among Us"
+  detailJa: "Rosemi Lovelock主催のNIJISANJI EN総勢14名による大型Among Usコラボでケイリクス・デボネアとエリーラ・ペンドラが共演。"
+  detailEn: "Kaelix Debonair and Elira Pendora played together in Rosemi Lovelock's 14-liver NIJISANJI EN Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=V004X5Ub-sk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus2025-kaelix-rosemi
+  fromLiverId: kaelix-debonair
+  toLiverId: rosemi-lovelock
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "NIJISANJI EN 大型Among Us"
+  labelEn: "NIJISANJI EN Large Among Us"
+  detailJa: "Rosemi Lovelock主催のNIJISANJI EN大型Among Usコラボにケイリクス・デボネアとジール・ギンジョウカらが参戦。"
+  detailEn: "Kaelix Debonair and Zeal Ginjoka joined Rosemi Lovelock's 14-liver NIJISANJI EN Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=V004X5Ub-sk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-waterpark-kaelix-luca
+  fromLiverId: kaelix-debonair
+  toLiverId: luca-kaneshiro
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Waterpark Simulator コラボ"
+  labelEn: "Waterpark Simulator Collab"
+  detailJa: "ケイリクス・デボネア、ルカ・カネシロ、浮奇・ヴィオレタ、セイブルの4名でWaterpark Simulatorを協力プレイ。"
+  detailEn: "Kaelix Debonair teamed up with Luca Kaneshiro, Uki Violeta, and Seible in Waterpark Simulator."
+  sourceUrl: https://www.youtube.com/watch?v=mKKkGBRUXaI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-repo2026-zeal-millie
+  fromLiverId: zeal-ginjoka
+  toLiverId: millie-parfait
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "NIJISANJI EN R.E.P.O. コラボ"
+  labelEn: "NIJISANJI EN R.E.P.O. Collab"
+  detailJa: "ジール・ギンジョウカ配信のNIJISANJI EN R.E.P.O.コラボでミリー・パフェ、エリーラ・ペンドラらと共闘。"
+  detailEn: "Zeal Ginjoka teamed up with Millie Parfait, Elira Pendora, Finana Ryugu, Uki Violeta, and Yu Q. Wilson in R.E.P.O."
+  sourceUrl: https://www.youtube.com/watch?v=hMBaIftWWEo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-apex-hari-selen
+  fromLiverId: ryu-hari
+  toLiverId: selen-tatsuki
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "EN×KR Apex Legends コラボ"
+  labelEn: "EN x KR Apex Legends Collab"
+  detailJa: "リュ・ハリとセレン・龍月、イ・シウがApex Legendsの支部横断トリオコラボで共演。"
+  detailEn: "Ryu Hari teamed up with Selen Tatsuki and Siu Lee in a cross-branch Apex Legends trio collab."
+  sourceUrl: https://www.youtube.com/watch?v=FVhcHCyD_dg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus2021-hari-finana
+  fromLiverId: ryu-hari
+  toLiverId: finana-ryugu
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "国際にじさんじ Among Us"
+  labelEn: "NIJISANJI International Among Us"
+  detailJa: "2021年6月の国際にじさんじAmong Usコラボでリュ・ハリとフィナーナ・竜宮、エリーラ、ぽむらが共演。"
+  detailEn: "Ryu Hari played alongside Finana Ryugu, Elira Pendora, Pomu Rainpuff, and NIJISANJI ID/KR/JP members in Among Us."
+  sourceUrl: https://www.youtube.com/watch?v=Ekrin3c_rk8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus2021-hari-pomu
+  fromLiverId: ryu-hari
+  toLiverId: pomu-rainpuff
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "国際にじさんじ Among Us"
+  labelEn: "NIJISANJI International Among Us"
+  detailJa: "2021年6月の国際にじさんじAmong Usコラボでリュ・ハリとぽむ れいんぱふ、健屋花那らが共演。"
+  detailEn: "Ryu Hari and Pomu Rainpuff co-starred with Kana Sukoya, Hana Macchia, and Derem Kado in international Among Us."
+  sourceUrl: https://www.youtube.com/watch?v=Ekrin3c_rk8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-dam2026-madoka-toko
+  fromLiverId: madoka-minamo
+  toLiverId: toko-inui
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "コラボ歌枠（クール楽曲）"
+  labelEn: "Cool Songs Collab Karaoke"
+  detailJa: "水面まどか主催のコラボ歌枠配信で戌亥とこ・渚トラウト・城瀬いすみ・ぽめろ・ぱんちと共演。"
+  detailEn: "Madoka Minamo hosted Toko Inui, Trout Nagisa, Isumi Shirose, and Pomelo Punch for a collab karaoke stream."
+  sourceUrl: https://www.youtube.com/watch?v=eOvcWXRNCXE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-dam2026-madoka-trout
+  fromLiverId: madoka-minamo
+  toLiverId: trout-nagisa
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "コラボ歌枠（クール楽曲）"
+  labelEn: "Cool Songs Collab Karaoke"
+  detailJa: "水面まどか主催のコラボ歌枠配信で渚トラウト・戌亥とこ・城瀬いすみらとデュエット・合唱を披露。"
+  detailEn: "Madoka Minamo sang together with Trout Nagisa, Toko Inui, and Isumi Shirose on a DAM-supported collab karaoke."
+  sourceUrl: https://www.youtube.com/watch?v=eOvcWXRNCXE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-sanma2026-ayane-sara
+  fromLiverId: ayane-shirasa
+  toLiverId: sara-hoshikawa
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "にじさんじ三麻大会2026 Gブロック"
+  labelEn: "Sanma Cup 2026 Group G"
+  detailJa: "緑仙主催「にじさんじ三麻大会2026」予選Gブロックで白砂あやね・星川サラ・ソフィア・ヴァレンタインが同卓対局。"
+  detailEn: "Ayane Shirasa, Sara Hoshikawa, and Sophia Valentine competed at the same Group G table in Sanma Cup 2026."
+  sourceUrl: https://www.youtube.com/watch?v=B7FNiriBGKk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-aranami-ayane-nana
+  fromLiverId: ayane-shirasa
+  toLiverId: nana-tamanoi
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "あらなみマイクラ共演"
+  labelEn: "Aranami Minecraft Collab"
+  detailJa: "「#あらなみマイクラ」サーバー企画で白砂あやね・珠乃井ナナ・獅子堂あかりが共演。"
+  detailEn: "Ayane Shirasa, Nana Tamanoi, and Akari Shishido interacted in the Aranami Minecraft server event."
+  sourceUrl: https://www.youtube.com/watch?v=lxdCVeyuxY0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-bday2021-melissa-sara
+  fromLiverId: melissa-kinrenka
+  toLiverId: sara-hoshikawa
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "星川サラ誕生日凸待ち2021"
+  labelEn: "Sara Hoshikawa 2021 Birthday Call-in"
+  detailJa: "2021年8月の星川サラ誕生日3分間限定凸待ち配信にメリッサ・キンレンカが出演。"
+  detailEn: "Melissa Kinrenka appeared as a guest on Sara Hoshikawa's 2021 birthday call-in stream."
+  sourceUrl: https://www.youtube.com/watch?v=jgvIwMmh-AA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-2434kill-yuya-shoichi
+  fromLiverId: shin-yuya
+  toLiverId: shoichi-kanda
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "#2434キルリレー 開会式"
+  labelEn: "#2434 Kill Relay Opening"
+  detailJa: "にじさんじAPEX部「#2434キルリレー」開会式でシン・ユヤ・勇気ちひろ・叶・神田笑一・瀬戸美夜子がボイスチャットで共演。"
+  detailEn: "Shin Yuya interacted with Shoichi Kanda, Miyako Seto, Chihiro Yuki, and Kanae during the #2434 Kill Relay opening."
+  sourceUrl: https://www.youtube.com/watch?v=nvc9kRcZCGs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-2434kill-yuya-miyako
+  fromLiverId: shin-yuya
+  toLiverId: miyako-seto
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "#2434キルリレー 開会式"
+  labelEn: "#2434 Kill Relay Opening"
+  detailJa: "にじさんじAPEX部「#2434キルリレー」開会式・バトンリレーでシン・ユヤと瀬戸美夜子が共演。"
+  detailEn: "Shin Yuya and Miyako Seto shared voice chat and relay handoffs during the #2434 Kill Relay event."
+  sourceUrl: https://www.youtube.com/watch?v=nvc9kRcZCGs
+  autoDerived: false
+  addedVia: master
