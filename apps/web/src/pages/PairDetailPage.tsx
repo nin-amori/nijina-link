@@ -219,14 +219,19 @@ export function PairDetailPage({
         </div>
 
         {filteredQualifiers.length > 0 ? (
-          <div className="grid gap-3 md:grid-cols-2">
-            {filteredQualifiers.map((q) => (
-              <RelationQualifierCard
+          <div key={scaleFilter} className="tab-panel-enter grid gap-3 md:grid-cols-2">
+            {filteredQualifiers.map((q, idx) => (
+              <div
                 key={q.id}
-                qualifier={q}
-                liverMap={liverMap}
-                onNavigate={onNavigate}
-              />
+                className="stagger-item"
+                style={{ "--stagger-i": Math.min(idx, 10) } as React.CSSProperties}
+              >
+                <RelationQualifierCard
+                  qualifier={q}
+                  liverMap={liverMap}
+                  onNavigate={onNavigate}
+                />
+              </div>
             ))}
           </div>
         ) : (
@@ -305,15 +310,22 @@ export function PairDetailPage({
         </h2>
         {sharedStreams.length > 0 ? (
           <div className="grid gap-4 md:grid-cols-2">
-            {sharedStreams.map((stream) => (
-              <StreamCard
+            {sharedStreams.map((stream, idx) => (
+              <div
                 key={stream.id}
-                stream={stream}
-                liverMap={liverMap}
-                onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
-                onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
-                onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}
-              />
+                className="stagger-item flex"
+                style={{ "--stagger-i": Math.min(idx, 10) } as React.CSSProperties}
+              >
+                <div className="flex w-full flex-col [&>article]:flex-1">
+                  <StreamCard
+                    stream={stream}
+                    liverMap={liverMap}
+                    onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
+                    onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                    onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}
+                  />
+                </div>
+              </div>
             ))}
           </div>
         ) : (

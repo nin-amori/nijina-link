@@ -150,7 +150,7 @@ export function EventsPage({ snapshot, onNavigate }: EventsPageProps) {
         </div>
       ) : (
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {filteredEvents.map((ev) => {
+        {filteredEvents.map((ev, idx) => {
           const participantSet = new Set(ev.participantIds);
           const participants = ev.participantIds
             .map((id) => liverMap.get(id))
@@ -164,7 +164,8 @@ export function EventsPage({ snapshot, onNavigate }: EventsPageProps) {
             <button
               key={ev.id}
               onClick={() => onNavigate(`/events/${ev.slug}`)}
-              className="group flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
+              style={{ "--stagger-i": Math.min(idx, 11) } as React.CSSProperties}
+              className={`${idx < 12 ? "stagger-item " : ""}editorial-card editorial-card-hover group flex min-w-0 flex-col justify-between rounded-2xl p-5 text-left`}
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">

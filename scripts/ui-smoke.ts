@@ -13,6 +13,7 @@ const ROUTES = [
   "/graph",
   "/schedule",
   "/stats",
+  "/changelog",
   "/livers",
   "/units",
   "/events",

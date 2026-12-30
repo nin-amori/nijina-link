@@ -1,19 +1,31 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { GraphSnapshotSchema } from "@nijina/schema";
+import { ChangelogSnapshotSchema, ClipsSnapshotSchema, GraphSnapshotSchema } from "@nijina/schema";
 import {
+  buildChangelogSnapshot,
+  buildClipsSnapshot,
   buildGraphSnapshot,
   DEFAULT_SITE_URL,
   generateRobotsTxt,
   generateSitemapXml,
+  parseLoopLogMarkdown,
   resolveSnapshotReferenceDate,
 } from "@nijina/graph-engine";
-import { loadMasterDataset } from "@nijina/graph-engine/loader";
+import {
+  loadChangelogReleases,
+  loadDataChangeHistory,
+  loadMasterDataset,
+  loadOfficialChannels,
+  loadUnofficialClips,
+} from "@nijina/graph-engine/loader";
 import { generateAtomFeedXml } from "@nijina/graph-engine/seo";
 
 const rootDir = resolve(import.meta.dirname, "..");
 const dataDir = resolve(rootDir, "data");
 const outPath = resolve(rootDir, "apps/web/public/data/snapshot.json");
+const clipsOutPath = resolve(rootDir, "apps/web/public/data/clips.json");
+const changelogOutPath = resolve(rootDir, "apps/web/public/data/changelog.json");
+const loopLogPath = resolve(rootDir, "docs/loop-log.md");
 const sitemapPath = resolve(rootDir, "apps/web/public/sitemap.xml");
 const feedPath = resolve(rootDir, "apps/web/public/feed.xml");
 const robotsPath = resolve(rootDir, "apps/web/public/robots.txt");
@@ -31,6 +43,47 @@ const validated = GraphSnapshotSchema.parse(snapshot);
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, JSON.stringify(validated), "utf8");
 
+// Separate clips snapshot (keeps snapshot.json safely under Workers 25 MiB limit)
+const officialChannels = loadOfficialChannels(dataDir);
+const unofficialClips = loadUnofficialClips(dataDir, dataset.livers, officialChannels);
+const clipsSnapshot = ClipsSnapshotSchema.parse(
+  buildClipsSnapshot(unofficialClips, officialChannels, {
+    version: `clips-${validated.referenceDate.replace(/-/g, "")}`,
+    generatedAt: now.toISOString(),
+  })
+);
+writeFileSync(clipsOutPath, JSON.stringify(clipsSnapshot), "utf8");
+
+// Separate changelog snapshot (site update history + data change ledger + daily auto-ingestion)
+const loopLogMarkdown = existsSync(loopLogPath) ? readFileSync(loopLogPath, "utf8") : "";
+const loopEntries = parseLoopLogMarkdown(loopLogMarkdown);
+const releases = loadChangelogReleases(dataDir);
+const dataChanges = loadDataChangeHistory(dataDir);
+const changelogSnapshot = ChangelogSnapshotSchema.parse(
+  buildChangelogSnapshot({
+    releases,
+    loopEntries,
+    dataChanges,
+    streams: dataset.streams,
+    clips: unofficialClips,
+    inventory: {
+      totalLivers: validated.stats.totalLivers,
+      activeLivers: validated.stats.activeLivers,
+      graduatedLivers: validated.stats.graduatedLivers,
+      totalGroups: dataset.groups.length,
+      totalEvents: dataset.events.length,
+      totalRelations: dataset.relations.length,
+      totalStreams: validated.stats.totalStreams,
+      totalOfficialChannels: officialChannels.length,
+      totalClips: clipsSnapshot.stats.totalClips,
+      totalEdges: validated.stats.totalEdges,
+    },
+    version: `changelog-${validated.referenceDate.replace(/-/g, "")}`,
+    generatedAt: now.toISOString(),
+  })
+);
+writeFileSync(changelogOutPath, JSON.stringify(changelogSnapshot), "utf8");
+
 // Static SEO fallback files (Worker serves dynamically from R2/KV in production)
 const sitemapXml = generateSitemapXml(validated, DEFAULT_SITE_URL);
 const atomFeedXml = generateAtomFeedXml(validated);
@@ -45,12 +98,16 @@ console.log(
     {
       status: "ok",
       output: "apps/web/public/data/snapshot.json",
+      clipsOutput: "apps/web/public/data/clips.json",
+      changelogOutput: "apps/web/public/data/changelog.json",
       sitemap: "apps/web/public/sitemap.xml",
       feed: "apps/web/public/feed.xml",
       robots: "apps/web/public/robots.txt",
       sitemapUrlCount,
       version: validated.version,
       stats: validated.stats,
+      clipsStats: clipsSnapshot.stats,
+      changelogStats: changelogSnapshot.stats,
       insightsCount: validated.insights.length,
     },
     null,

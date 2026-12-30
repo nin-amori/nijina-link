@@ -53,9 +53,9 @@ export function StreamCard({
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl bg-white transition duration-200 hover:-translate-y-0.5 ${
+      className={`group flex flex-col overflow-hidden rounded-2xl bg-white ${
         inOshiCircle
-          ? "border border-rose-200/80 shadow-[0_1px_2px_rgba(24,24,27,0.03),0_10px_24px_-16px_rgba(244,63,94,0.18)] ring-1 ring-rose-100 hover:border-rose-300"
+          ? "editorial-card-hover border border-rose-200/80 shadow-[0_1px_2px_rgba(24,24,27,0.03),0_10px_24px_-16px_rgba(244,63,94,0.18)] ring-1 ring-rose-100 hover:border-rose-300"
           : "editorial-card editorial-card-hover"
       }`}
     >
@@ -63,7 +63,7 @@ export function StreamCard({
       {isRealYt && (
         <div className="relative aspect-video w-full overflow-hidden bg-zinc-900">
           {playingEmbed ? (
-            <>
+            <div className="popover-enter relative h-full w-full">
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${stream.youtubeVideoId}?autoplay=1`}
                 title={stream.title}
@@ -74,11 +74,11 @@ export function StreamCard({
               <button
                 onClick={() => setPlayingEmbed(false)}
                 aria-label="埋め込み再生を閉じる"
-                className="absolute right-2 top-2 rounded-full bg-zinc-950/80 p-1.5 text-white backdrop-blur-md hover:bg-zinc-950"
+                className="pressable absolute right-2 top-2 rounded-full bg-zinc-950/80 p-1.5 text-white backdrop-blur-md hover:bg-zinc-950"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
-            </>
+            </div>
           ) : (
             <button
               onClick={() => setPlayingEmbed(true)}
@@ -91,7 +91,7 @@ export function StreamCard({
                   alt={stream.title}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition duration-500 ease-out group-hover/thumb:scale-[1.03]"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/thumb:scale-[1.04]"
                   onError={() => setThumbFailed(true)}
                 />
               ) : (
@@ -136,8 +136,8 @@ export function StreamCard({
               </div>
 
               {/* Hover-revealed frosted glass play button (does not block thumbnail art at rest) */}
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition duration-200 group-hover/thumb:opacity-100">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-zinc-950/75 text-white ring-1 ring-white/30 backdrop-blur-md transition duration-200 group-hover/thumb:scale-105">
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/10 opacity-0 transition-opacity duration-250 group-hover/thumb:opacity-100">
+                <span className="inline-flex h-12 w-12 scale-90 items-center justify-center rounded-full bg-zinc-950/78 text-white shadow-[0_10px_28px_-6px_rgba(0,0,0,0.55)] ring-1 ring-white/35 backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/thumb:scale-100">
                   <Play className="ml-0.5 h-5 w-5 fill-white" />
                 </span>
               </div>
@@ -210,7 +210,7 @@ export function StreamCard({
             <button
               key={liver.id}
               onClick={() => onSelectLiver(liver.slug)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-900/[0.08] bg-zinc-50/70 py-0.5 pl-0.5 pr-2 text-[11px] font-semibold text-zinc-700 transition hover:border-zinc-900/25 hover:bg-white hover:text-zinc-950"
+              className="pressable inline-flex items-center gap-1.5 rounded-full border border-zinc-900/[0.08] bg-zinc-50/70 py-0.5 pl-0.5 pr-2 text-[11px] font-semibold text-zinc-700 hover:border-zinc-900/25 hover:bg-white hover:text-zinc-950"
             >
               <LiverAvatar
                 name={liver.nameJa}
@@ -234,20 +234,21 @@ export function StreamCard({
           {participants.length >= 2 && onSelectPair && (
             <button
               onClick={() => onSelectPair(participants[0].slug, participants[1].slug)}
-              className="font-semibold text-zinc-900 transition hover:underline"
+              className="group/link inline-flex items-center gap-0.5 font-semibold text-zinc-900 transition hover:underline"
             >
-              ペア年表 →
+              <span>ペア年表</span>
+              <span className="inline-block transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
             </button>
           )}
           <a
             href={videoUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-0.5 font-medium text-zinc-400 transition hover:text-zinc-900"
+            className="group/yt inline-flex items-center gap-0.5 font-medium text-zinc-400 transition hover:text-zinc-900"
             title="YouTubeで開く"
           >
             YT
-            <ArrowUpRight className="h-3 w-3" />
+            <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover/yt:-translate-y-0.5 group-hover/yt:translate-x-0.5" />
           </a>
         </div>
       </div>

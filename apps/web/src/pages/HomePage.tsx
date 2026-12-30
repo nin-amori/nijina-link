@@ -22,6 +22,7 @@ import { StreamCard } from "../components/StreamCard";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
+import { Reveal } from "../components/Reveal";
 
 interface HomePageProps {
   snapshot: GraphSnapshot;
@@ -105,6 +106,7 @@ export function HomePage({
   const [pulseTab, setPulseTab] = useState<PulseTab>("collab");
   const [collabExpanded, setCollabExpanded] = useState(false);
   const [anchorIndex, setAnchorIndex] = useState(0);
+  const [shuffleKey, setShuffleKey] = useState(0);
 
   const [heroQuery, setHeroQuery] = useState("");
   const [heroSearchOpen, setHeroSearchOpen] = useState(false);
@@ -290,6 +292,7 @@ export function HomePage({
   const handleCycleAnchor = () => {
     if (anchorCandidates.length <= 1) return;
     setAnchorIndex((prev) => (prev + 1) % anchorCandidates.length);
+    setShuffleKey((k) => k + 1);
   };
 
   // LIVE & Upcoming
@@ -461,7 +464,7 @@ export function HomePage({
               )}
 
               {heroSearchOpen && heroQuery.trim().length > 0 && (
-                <div className="absolute left-0 right-0 top-full z-30 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-zinc-900/10 bg-white shadow-[0_16px_40px_-16px_rgba(24,24,27,0.22)]">
+                <div className="popover-enter absolute left-0 right-0 top-full z-30 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-zinc-900/10 bg-white shadow-[0_18px_42px_-16px_rgba(24,24,27,0.26)]">
                   {hasHeroResults ? (
                     <div className="divide-y divide-zinc-100">
                       {heroSearchResults.livers.length > 0 && (
@@ -569,7 +572,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate("/graph")}
-                className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-800"
+                className="pressable inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800"
               >
                 <Network className="h-4 w-4 text-zinc-300" />
                 相関グラフ
@@ -577,7 +580,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={onOpenOshi}
-                className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-700 shadow-[0_1px_2px_rgba(24,24,27,0.03)] transition hover:border-rose-300 hover:bg-rose-50"
+                className="pressable inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-700 shadow-[0_1px_2px_rgba(24,24,27,0.03)] hover:border-rose-300 hover:bg-rose-50"
               >
                 <Heart
                   className={`h-4 w-4 ${oshiIds.length > 0 ? "fill-rose-500 text-rose-500" : "text-rose-500"}`}
@@ -591,13 +594,16 @@ export function HomePage({
 
           {/* Right constellation */}
           <div className="min-w-0 lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl bg-[#0C0C0E] p-2.5 shadow-[0_16px_38px_-18px_rgba(9,9,11,0.55)] ring-1 ring-white/[0.08]">
+            <div className="overflow-hidden rounded-2xl bg-[#0C0C0E] p-2.5 shadow-[0_18px_42px_-18px_rgba(9,9,11,0.58)] ring-1 ring-white/[0.08]">
               <div className="flex flex-wrap items-center justify-between gap-2 px-1.5 pb-2 pt-0.5">
                 <div className="flex min-w-0 items-center gap-2">
                   {oshiIds.length > 0 && (
                     <Heart className="h-3.5 w-3.5 shrink-0 fill-rose-400 text-rose-400" />
                   )}
-                  <span className="truncate text-xs font-bold text-white">
+                  <span
+                    key={activeAnchor?.id ?? "none"}
+                    className="tab-panel-enter truncate text-xs font-bold text-white"
+                  >
                     {activeAnchor ? `${activeAnchor.nameJa} のつながり` : "つながりマップ"}
                   </span>
                 </div>
@@ -607,18 +613,22 @@ export function HomePage({
                     <button
                       type="button"
                       onClick={handleCycleAnchor}
-                      className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-zinc-200 transition hover:bg-white/20"
+                      className="pressable inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-zinc-200 hover:bg-white/20"
                     >
-                      <Shuffle className="h-3 w-3" />
+                      <Shuffle
+                        key={shuffleKey}
+                        className={`h-3 w-3 ${shuffleKey > 0 ? "shuffle-spin" : ""}`}
+                      />
                       切替
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={() => onNavigate("/graph")}
-                    className="text-[11px] font-semibold text-sky-300 transition hover:text-white hover:underline"
+                    className="group inline-flex items-center gap-0.5 text-[11px] font-semibold text-sky-300 transition hover:text-white hover:underline"
                   >
-                    全体 →
+                    <span>全体</span>
+                    <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                   </button>
                 </div>
               </div>
@@ -696,79 +706,90 @@ export function HomePage({
 
       {/* 3. Latest Streams / Videos / Shorts (highest priority for fans) */}
       {latestArchives.length > 0 && (
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Film className="h-4.5 w-4.5 text-zinc-500" />
-              <h2 className="text-lg font-bold tracking-[-0.02em] text-zinc-950 sm:text-xl">
-                最新の配信・動画・ショート
-              </h2>
-            </div>
-            <div className="flex items-center gap-2.5">
-              {oshiIds.length > 0 && (
+        <Reveal>
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Film className="h-4.5 w-4.5 text-zinc-500" />
+                <h2 className="text-lg font-bold tracking-[-0.02em] text-zinc-950 sm:text-xl">
+                  最新の配信・動画・ショート
+                </h2>
+              </div>
+              <div className="flex items-center gap-2.5">
+                {oshiIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setOnlyOshiArchives((v) => !v)}
+                    className={`pressable inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold ${
+                      onlyOshiArchives
+                        ? "bg-rose-600 text-white shadow-sm"
+                        : "border border-zinc-900/10 bg-white text-zinc-700 hover:border-rose-300 hover:text-rose-700"
+                    }`}
+                  >
+                    <Heart
+                      className={`h-3 w-3 ${onlyOshiArchives ? "fill-white" : "text-rose-500"}`}
+                    />
+                    推し圏内のみ
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => setOnlyOshiArchives((v) => !v)}
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition ${
-                    onlyOshiArchives
-                      ? "bg-rose-600 text-white shadow-sm"
-                      : "border border-zinc-900/10 bg-white text-zinc-700 hover:border-rose-300 hover:text-rose-700"
-                  }`}
+                  onClick={() => navigateToScheduleTab("archives", onNavigate)}
+                  className="group inline-flex items-center gap-0.5 text-xs font-semibold text-zinc-600 transition hover:text-zinc-950 hover:underline"
                 >
-                  <Heart
-                    className={`h-3 w-3 ${onlyOshiArchives ? "fill-white" : "text-rose-500"}`}
-                  />
-                  推し圏内のみ
+                  <span>もっと見る</span>
+                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() => navigateToScheduleTab("archives", onNavigate)}
-                className="text-xs font-semibold text-zinc-600 hover:text-zinc-950 hover:underline"
-              >
-                もっと見る →
-              </button>
+              </div>
             </div>
-          </div>
 
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {latestArchives.map((stream) => (
-              <StreamCard
-                key={stream.id}
-                stream={stream}
-                liverMap={liverMap}
-                inOshiCircle={stream.participantIds.some((id) => oshiCircle.has(id))}
-                onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
-                onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
-                onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
-                onSelectGameTag={handleJumpToGame}
-              />
-            ))}
-          </div>
-
-          {popularGameTags.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="mr-1 text-[11px] font-semibold text-zinc-400">
-                人気ゲーム:
-              </span>
-              {popularGameTags.map(([tag, count]) => (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => handleJumpToGame(tag)}
-                  className="inline-flex max-w-full items-center gap-1 rounded-full border border-zinc-900/10 bg-white px-3 py-1 text-[11px] font-semibold text-zinc-700 transition hover:border-zinc-900/25 hover:bg-zinc-950 hover:text-white"
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {latestArchives.map((stream, idx) => (
+                <div
+                  key={stream.id}
+                  className="stagger-item flex"
+                  style={{ "--stagger-i": idx } as React.CSSProperties}
                 >
-                  <span className="truncate">{tag}</span>
-                  <span className="tabular-nums shrink-0 opacity-60">{count}</span>
-                </button>
+                  <div className="flex w-full flex-col [&>article]:flex-1">
+                    <StreamCard
+                      stream={stream}
+                      liverMap={liverMap}
+                      inOshiCircle={stream.participantIds.some((id) => oshiCircle.has(id))}
+                      onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
+                      onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
+                      onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                      onSelectGameTag={handleJumpToGame}
+                    />
+                  </div>
+                </div>
               ))}
             </div>
-          )}
-        </section>
+
+            {popularGameTags.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="mr-1 text-[11px] font-semibold text-zinc-400">
+                  人気ゲーム:
+                </span>
+                {popularGameTags.map(([tag, count]) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => handleJumpToGame(tag)}
+                    className="pressable inline-flex max-w-full items-center gap-1 rounded-full border border-zinc-900/10 bg-white px-3 py-1 text-[11px] font-semibold text-zinc-700 hover:border-zinc-900/25 hover:bg-zinc-950 hover:text-white"
+                  >
+                    <span className="truncate">{tag}</span>
+                    <span className="tabular-nums shrink-0 opacity-60">{count}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </section>
+        </Reveal>
       )}
 
       {/* 4. Bento Pulse Grid: Notable Connections + Birthdays */}
-      <section className="grid gap-5 lg:grid-cols-12">
+      <Reveal delayMs={40}>
+        <section className="grid gap-5 lg:grid-cols-12">
         <div className="editorial-card min-w-0 space-y-4 rounded-3xl p-5 lg:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
@@ -819,9 +840,9 @@ export function HomePage({
           </div>
 
           {pulseTab === "collab" ? (
-            <>
+            <div key="collab" className="tab-panel-enter space-y-4">
               <div className="grid gap-3 sm:grid-cols-2">
-                {displayedCollabs.map((ins) => {
+                {displayedCollabs.map((ins, idx) => {
                   const pairLivers = ins.liverIds
                     .slice(0, 2)
                     .map((id) => liverMap.get(id))
@@ -836,7 +857,8 @@ export function HomePage({
                           onNavigate(`/pairs/${pairLivers[0].slug}/${pairLivers[1].slug}`);
                         }
                       }}
-                      className="group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-zinc-900/[0.08] bg-zinc-50/40 p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-zinc-900/20 hover:bg-white hover:shadow-[0_12px_28px_-16px_rgba(24,24,27,0.18)]"
+                      style={{ "--stagger-i": idx } as React.CSSProperties}
+                      className="stagger-item pressable group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-zinc-900/[0.08] bg-zinc-50/40 p-4 text-left hover:-translate-y-0.5 hover:border-zinc-900/20 hover:bg-white hover:shadow-[0_12px_28px_-16px_rgba(24,24,27,0.18)]"
                     >
                       <div
                         className="absolute inset-y-3 left-0 w-[3px] rounded-r-full"
@@ -888,7 +910,7 @@ export function HomePage({
                   <button
                     type="button"
                     onClick={() => setCollabExpanded((v) => !v)}
-                    className="rounded-full border border-zinc-900/10 bg-white px-4 py-1.5 text-xs font-semibold text-zinc-700 transition hover:border-zinc-900/25 hover:bg-zinc-50"
+                    className="pressable rounded-full border border-zinc-900/10 bg-white px-4 py-1.5 text-xs font-semibold text-zinc-700 hover:border-zinc-900/25 hover:bg-zinc-50"
                   >
                     {collabExpanded
                       ? "折りたたむ"
@@ -896,9 +918,9 @@ export function HomePage({
                   </button>
                 </div>
               )}
-            </>
+            </div>
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div key="topic" className="tab-panel-enter grid gap-3 sm:grid-cols-2">
               {topicInsights.map((ins) => {
                 const gameName = extractTopicGame(ins.titleJa);
                 const avatars = ins.liverIds
@@ -1030,16 +1052,18 @@ export function HomePage({
           <button
             type="button"
             onClick={() => navigateToScheduleTab("birthdays", onNavigate)}
-            className="w-full rounded-full border border-rose-200 bg-white py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-50"
+            className="pressable group w-full rounded-full border border-rose-200 bg-white py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50"
           >
-            カレンダーを見る →
+            カレンダーを見る <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
           </button>
         </aside>
-      </section>
+        </section>
+      </Reveal>
 
       {/* 5. Oshi Recommendations OR compact 1-row quick pick */}
       {oshiIds.length === 0 ? (
-        <section className="flex flex-wrap items-center gap-2 rounded-2xl border border-rose-200/60 bg-gradient-to-r from-rose-50/60 via-white to-white px-4 py-3">
+        <Reveal delayMs={60}>
+          <section className="flex flex-wrap items-center gap-2 rounded-2xl border border-rose-200/60 bg-gradient-to-r from-rose-50/60 via-white to-white px-4 py-3">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700">
             <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
             マイ推しを登録:
@@ -1049,7 +1073,7 @@ export function HomePage({
               key={liver.id}
               type="button"
               onClick={() => onToggleOshi(liver.id)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-900/10 bg-white py-1 pl-1 pr-2.5 text-xs font-semibold text-zinc-800 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
+              className="pressable inline-flex items-center gap-1.5 rounded-full border border-zinc-900/10 bg-white py-1 pl-1 pr-2.5 text-xs font-semibold text-zinc-800 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
             >
               <LiverAvatar
                 name={liver.nameJa}
@@ -1063,9 +1087,11 @@ export function HomePage({
               <Plus className="h-3 w-3 text-rose-500" />
             </button>
           ))}
-        </section>
+          </section>
+        </Reveal>
       ) : (
         oshiRecommendations.length > 0 && (
+          <Reveal delayMs={60}>
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2.5">
@@ -1103,10 +1129,11 @@ export function HomePage({
             </div>
 
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {oshiRecommendations.map(({ liver, viaOshi, edge }) => (
+              {oshiRecommendations.map(({ liver, viaOshi, edge }, idx) => (
                 <div
                   key={liver.id}
-                  className="editorial-card editorial-card-hover flex flex-col justify-between gap-3 rounded-2xl p-4"
+                  style={{ "--stagger-i": idx } as React.CSSProperties}
+                  className="stagger-item editorial-card editorial-card-hover flex flex-col justify-between gap-3 rounded-2xl p-4"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center gap-3">
@@ -1151,7 +1178,7 @@ export function HomePage({
                     <button
                       type="button"
                       onClick={() => onNavigate(`/pairs/${viaOshi.slug}/${liver.slug}`)}
-                      className="flex-1 rounded-full bg-zinc-950 py-1.5 text-white transition hover:bg-zinc-800"
+                      className="pressable flex-1 rounded-full bg-zinc-950 py-1.5 text-white hover:bg-zinc-800"
                     >
                       ペア年表 →
                     </button>
@@ -1160,6 +1187,7 @@ export function HomePage({
               ))}
             </div>
           </section>
+          </Reveal>
         )
       )}
     </div>

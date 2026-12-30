@@ -28,6 +28,7 @@ import { LiverCombobox } from "../components/LiverCombobox";
 import { RelationQualifierBadge } from "../components/RelationQualifierBadge";
 import { SectionSubNav } from "../components/SectionSubNav";
 import { ShareButtons } from "../components/ShareButtons";
+import { Reveal } from "../components/Reveal";
 
 interface StatsPageProps {
   snapshot: GraphSnapshot;
@@ -343,30 +344,30 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
       {/* Rankings Row: Connected TOP 15 & Collaborators TOP 10 */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* つながり数ランキング TOP 15 */}
-        <section className="min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-7">
+        <section className="editorial-card min-w-0 rounded-3xl p-4 sm:p-6 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
-              <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+              <h2 className="flex items-center gap-2 text-lg font-bold tracking-[-0.02em] text-zinc-950">
                 <Trophy className="h-5 w-5 shrink-0 text-amber-500" />
                 <span className="truncate">
                   つながり数ランキング TOP 15
                 </span>
               </h2>
-              <p className="mt-0.5 text-[11px] text-slate-500">
+              <p className="mt-0.5 text-[11px] text-zinc-500">
                 グラフの次数（直接つながりのあるライバー数）順
               </p>
             </div>
 
-            <div className="flex max-w-full flex-wrap rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-bold">
+            <div className="flex max-w-full flex-wrap rounded-full border border-zinc-900/[0.06] bg-zinc-900/[0.04] p-1 text-[11px] font-semibold">
               {BRANCH_FILTER_OPTIONS.map((b) => (
                 <button
                   key={b}
                   type="button"
                   onClick={() => setBranchFilter(b)}
-                  className={`rounded-lg px-2.5 py-1 transition ${
+                  className={`pressable rounded-full px-2.5 py-1 ${
                     branchFilter === b
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-zinc-950 text-white shadow-sm"
+                      : "text-zinc-600 hover:text-zinc-950"
                   }`}
                 >
                   {b}
@@ -375,7 +376,7 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
             </div>
           </div>
 
-          <div className="mt-4 divide-y divide-slate-100">
+          <div key={branchFilter} className="tab-panel-enter mt-4 divide-y divide-zinc-100">
             {filteredTopConnected.map((node, idx) => {
               const rank = idx + 1;
               const liver = liverMap.get(node.id);
@@ -385,7 +386,7 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
                   key={node.id}
                   type="button"
                   onClick={() => onNavigate(`/livers/${node.slug}`)}
-                  className="group flex w-full min-w-0 items-center gap-2.5 py-2.5 text-left transition hover:bg-slate-50/80 sm:gap-3"
+                  className="group flex w-full min-w-0 items-center gap-2.5 py-2.5 text-left transition hover:bg-zinc-50/80 sm:gap-3"
                 >
                   <span
                     className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${rankBadgeClass(
@@ -406,32 +407,36 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="truncate text-sm font-bold text-slate-900 group-hover:text-indigo-700">
+                      <span className="truncate text-sm font-bold text-zinc-900 group-hover:text-zinc-950">
                         {node.nameJa}
                       </span>
                       <BranchBadge branch={node.branch} size="xs" />
                       {liver?.status === "graduated" && (
-                        <span className="shrink-0 rounded bg-slate-200 px-1 py-0.5 text-[9px] font-bold text-slate-600">
+                        <span className="shrink-0 rounded bg-zinc-200 px-1 py-0.5 text-[9px] font-bold text-zinc-600">
                           卒業
                         </span>
                       )}
                     </div>
-                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
                       <div
-                        className="h-full rounded-full transition-all"
-                        style={{ width: `${pct}%`, backgroundColor: node.colorHex }}
+                        className="bar-grow h-full rounded-full"
+                        style={{
+                          width: `${pct}%`,
+                          backgroundColor: node.colorHex,
+                          "--stagger-i": idx,
+                        } as React.CSSProperties}
                       />
                     </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] font-medium text-slate-500">
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] font-medium text-zinc-500">
                       <span>{`コラボ ${node.collabCount}回`}</span>
                     </div>
                   </div>
 
                   <div className="shrink-0 text-right">
-                    <div className="text-sm font-extrabold text-indigo-700 sm:text-base">
+                    <div className="tabular-nums text-sm font-extrabold text-zinc-900 sm:text-base">
                       {node.degree}
                     </div>
-                    <div className="text-[9px] font-bold text-slate-400">
+                    <div className="text-[9px] font-bold text-zinc-400">
                       つながり
                     </div>
                   </div>
@@ -439,7 +444,7 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
               );
             })}
             {filteredTopConnected.length === 0 && (
-              <p className="py-6 text-center text-xs text-slate-500">
+              <p className="py-6 text-center text-xs text-zinc-500">
                 該当支部のランキングデータがありません。
               </p>
             )}
@@ -447,20 +452,20 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
         </section>
 
         {/* コラボ回数ランキング TOP 10 */}
-        <section className="min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-5">
+        <section className="editorial-card min-w-0 rounded-3xl p-4 sm:p-6 lg:col-span-5">
           <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-              <Handshake className="h-5 w-5 shrink-0 text-cyan-600" />
+            <h2 className="flex items-center gap-2 text-lg font-bold tracking-[-0.02em] text-zinc-950">
+              <Handshake className="h-5 w-5 shrink-0 text-sky-600" />
               <span className="truncate">
                 コラボ回数ランキング TOP 10
               </span>
             </h2>
-            <p className="mt-0.5 text-[11px] text-slate-500">
+            <p className="mt-0.5 text-[11px] text-zinc-500">
               記録されたコラボ共演回数順
             </p>
           </div>
 
-          <div className="mt-4 divide-y divide-slate-100">
+          <div className="mt-4 divide-y divide-zinc-100">
             {topCollaborators.map((node, idx) => {
               const rank = idx + 1;
               const pct = Math.max(6, Math.round((node.collabCount / maxCollabInView) * 100));
@@ -469,7 +474,7 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
                   key={node.id}
                   type="button"
                   onClick={() => onNavigate(`/livers/${node.slug}`)}
-                  className="group flex w-full min-w-0 items-center gap-2.5 py-2.5 text-left transition hover:bg-slate-50/80 sm:gap-3"
+                  className="group flex w-full min-w-0 items-center gap-2.5 py-2.5 text-left transition hover:bg-zinc-50/80 sm:gap-3"
                 >
                   <span
                     className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${rankBadgeClass(
@@ -490,27 +495,30 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="truncate text-sm font-bold text-slate-900 group-hover:text-cyan-700">
+                      <span className="truncate text-sm font-bold text-zinc-900 group-hover:text-zinc-950">
                         {node.nameJa}
                       </span>
                       <BranchBadge branch={node.branch} size="xs" />
                     </div>
-                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-cyan-50">
+                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500"
-                        style={{ width: `${pct}%` }}
+                        className="bar-grow h-full rounded-full bg-gradient-to-r from-sky-500 to-zinc-900"
+                        style={{
+                          width: `${pct}%`,
+                          "--stagger-i": idx,
+                        } as React.CSSProperties}
                       />
                     </div>
-                    <div className="mt-1 text-[10px] font-medium text-slate-500">
+                    <div className="mt-1 text-[10px] font-medium text-zinc-500">
                       {`つながり ${node.degree}名`}
                     </div>
                   </div>
 
                   <div className="shrink-0 text-right">
-                    <div className="text-sm font-extrabold text-cyan-700 sm:text-base">
+                    <div className="tabular-nums text-sm font-extrabold text-zinc-900 sm:text-base">
                       {node.collabCount}
                     </div>
-                    <div className="text-[9px] font-bold text-slate-400">
+                    <div className="text-[9px] font-bold text-zinc-400">
                       コラボ
                     </div>
                   </div>
@@ -527,43 +535,45 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
       </div>
 
       {/* 注目コラボ・関係性ペア TOP 15 */}
-      <section className="min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-              <Handshake className="h-5 w-5 shrink-0 text-pink-500" />
-              <span className="truncate">
-                注目コラボ・関係性ペア TOP 15
-              </span>
-            </h2>
-            <p className="mt-0.5 text-[11px] text-slate-500">
-              エッジの重み（コラボ回数・同期/ユニット・音楽・修飾タグを総合評価）順
-            </p>
+      <Reveal>
+        <section className="editorial-card min-w-0 rounded-3xl p-4 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="flex items-center gap-2 text-lg font-bold tracking-[-0.02em] text-zinc-950">
+                <Handshake className="h-5 w-5 shrink-0 text-rose-500" />
+                <span className="truncate">
+                  注目コラボ・関係性ペア TOP 15
+                </span>
+              </h2>
+              <p className="mt-0.5 text-[11px] text-zinc-500">
+                エッジの重み（コラボ回数・同期/ユニット・音楽・修飾タグを総合評価）順
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate("/graph")}
+              className="group inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-zinc-900 hover:underline"
+            >
+              <span>グラフで探索</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate("/graph")}
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-indigo-600 hover:underline"
-          >
-            グラフで探索
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {topPairs.map(({ edge, src, tgt, topQualifiers }, idx) => {
-            const rank = idx + 1;
-            const [normA, normB] = normalizePairSlugs(src.slug, tgt.slug);
-            const srcNode = nodeMap.get(src.id);
-            const tgtNode = nodeMap.get(tgt.id);
+          <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {topPairs.map(({ edge, src, tgt, topQualifiers }, idx) => {
+              const rank = idx + 1;
+              const [normA, normB] = normalizePairSlugs(src.slug, tgt.slug);
+              const srcNode = nodeMap.get(src.id);
+              const tgtNode = nodeMap.get(tgt.id);
 
-            return (
-              <button
-                key={edge.id}
-                type="button"
-                onClick={() => onNavigate(`/pairs/${normA}/${normB}`)}
-                className="group flex min-w-0 flex-col justify-between gap-2.5 rounded-2xl border border-slate-200 bg-slate-50/50 p-3.5 text-left transition hover:border-indigo-300 hover:bg-white hover:shadow-sm"
-              >
+              return (
+                <button
+                  key={edge.id}
+                  type="button"
+                  onClick={() => onNavigate(`/pairs/${normA}/${normB}`)}
+                  style={{ "--stagger-i": Math.min(idx, 11) } as React.CSSProperties}
+                  className="stagger-item pressable group flex min-w-0 flex-col justify-between gap-2.5 rounded-2xl border border-zinc-900/[0.08] bg-zinc-50/50 p-3.5 text-left hover:-translate-y-0.5 hover:border-zinc-900/20 hover:bg-white hover:shadow-sm"
+                >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
                     className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${rankBadgeClass(
@@ -612,11 +622,13 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
               </button>
             );
           })}
-        </div>
-      </section>
+          </div>
+        </section>
+      </Reveal>
 
       {/* デビュー年別ライバー分布 */}
-      <section className="editorial-card flex min-w-0 flex-col rounded-3xl p-4 sm:p-6">
+      <Reveal delayMs={40}>
+        <section className="editorial-card flex min-w-0 flex-col rounded-3xl p-4 sm:p-6">
           <div className="min-w-0">
             <h2 className="flex items-center gap-2 text-lg font-bold tracking-[-0.02em] text-zinc-950">
               <Calendar className="h-5 w-5 shrink-0 text-emerald-600" />
@@ -691,7 +703,8 @@ export function StatsPage({ snapshot, onNavigate }: StatsPageProps) {
               </div>
             ))}
           </div>
-      </section>
+        </section>
+      </Reveal>
     </div>
   );
 }

@@ -1,0 +1,657 @@
+import type {
+  ClipMediaFormat,
+  ClipsSnapshot,
+  Liver,
+  OfficialChannel,
+  UnofficialClip,
+} from "@nijina/schema";
+import {
+  extractCollaborators,
+  inferGameTag,
+  isMembersOnlyStream,
+} from "./extractor.js";
+
+const YOUTUBE_VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+const YOUTUBE_CHANNEL_ID_RE = /^UC[A-Za-z0-9_-]{20,}$/;
+const CLIP_SHORT_HINT_RE =
+  /(?:#\s*shorts?\b|#\s*ショート(?![\u30A0-\u30FFー])|\byoutube\s*shorts\b)/i;
+
+const SOURCE_CUE_RE =
+  /(?:元配信|本配信|切り抜き元|元動画|本編|アーカイブ|配信元|source|original|stream|archive)/i;
+
+const URL_EXTRACT_RE =
+  /https?:\/\/(?:www\.|m\.|music\.)?(?:youtube\.com\/(?:watch\?[^\s"'<>)\]]*|live\/[A-Za-z0-9_-]{11}|shorts\/[A-Za-z0-9_-]{11}|embed\/[A-Za-z0-9_-]{11})|youtu\.be\/[A-Za-z0-9_-]{11})[^\s"'<>)\]]*/gi;
+
+export interface ExtractedSourceUrl {
+  videoId: string;
+  url: string;
+  canonicalUrl: string;
+  hasSourceCue: boolean;
+}
+
+export type OfficialChannelTarget =
+  | {
+      kind: "liver";
+      liverId: string;
+      channelId: string;
+    }
+  | {
+      kind: "official_channel";
+      officialChannelId: string;
+      channelId: string;
+    };
+
+export interface WatchPageMetadata {
+  videoId: string;
+  title: string;
+  description: string;
+  channelId: string;
+  channelName: string;
+  publishedAt: string;
+  canonicalUrl?: string;
+  isShortsEligible: boolean;
+  isLiveContent: boolean;
+}
+
+export interface RawClipCandidate {
+  videoId: string;
+  title: string;
+  description: string;
+  clipChannelId: string;
+  clipChannelName: string;
+  publishedAt: string;
+  url?: string;
+  canonicalUrl?: string;
+  isShortsEligible?: boolean;
+  defaultFormat?: ClipMediaFormat;
+  addedVia?: UnofficialClip["addedVia"];
+}
+
+export interface KnownSourceStream {
+  streamId: string;
+  channelId: string;
+}
+
+export type ClipRejectionReason =
+  | "members_only"
+  | "invalid_video_id"
+  | "invalid_clip_channel_id"
+  | "official_channel_upload"
+  | "no_source_video_url"
+  | "source_channel_not_official";
+
+export type VerifyClipResult =
+  | { accepted: true; clip: UnofficialClip }
+  | { accepted: false; reason: ClipRejectionReason };
+
+export function parseYouTubeVideoIdFromUrl(rawUrl: string): string | null {
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    return null;
+  }
+
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, "").replace(/^m\./, "");
+  if (host === "youtu.be") {
+    const seg = parsed.pathname.split("/").filter(Boolean)[0] ?? "";
+    return YOUTUBE_VIDEO_ID_RE.test(seg) ? seg : null;
+  }
+
+  if (host === "youtube.com" || host === "music.youtube.com" || host === "youtube-nocookie.com") {
+    const pathname = parsed.pathname;
+    if (pathname === "/watch") {
+      const v = parsed.searchParams.get("v") ?? "";
+      return YOUTUBE_VIDEO_ID_RE.test(v) ? v : null;
+    }
+    const match = pathname.match(/^\/(?:live|shorts|embed)\/([A-Za-z0-9_-]{11})(?:\/|$)/);
+    if (match?.[1]) {
+      return match[1];
+    }
+  }
+
+  return null;
+}
+
+function cleanTrailingUrlPunctuation(url: string): string {
+  return url.replace(/[.,;!?、。！？』」】）〉》]+$/u, "");
+}
+
+export function extractSourceVideoUrlsFromDescription(
+  description: string,
+  ownVideoId?: string
+): ExtractedSourceUrl[] {
+  if (!description) return [];
+
+  const found: Array<ExtractedSourceUrl & { order: number }> = [];
+  const seen = new Map<string, number>();
+
+  for (const match of description.matchAll(URL_EXTRACT_RE)) {
+    const rawMatched = cleanTrailingUrlPunctuation(match[0]);
+    const videoId = parseYouTubeVideoIdFromUrl(rawMatched);
+    if (!videoId) continue;
+    if (ownVideoId && videoId === ownVideoId) continue;
+
+    const matchIndex = match.index ?? 0;
+    const rawPrefix = description.slice(Math.max(0, matchIndex - 80), matchIndex);
+    // Stop cue lookback at the end of the previous URL so cues don't bleed across unrelated links
+    const prevUrlIdx = Math.max(
+      rawPrefix.lastIndexOf("http://"),
+      rawPrefix.lastIndexOf("https://")
+    );
+    const prefix =
+      prevUrlIdx !== -1 ? rawPrefix.slice(prevUrlIdx).replace(/^\S+/, "") : rawPrefix;
+    const hasSourceCue = SOURCE_CUE_RE.test(prefix);
+
+    const existingIdx = seen.get(videoId);
+    if (existingIdx !== undefined) {
+      if (hasSourceCue && !found[existingIdx]!.hasSourceCue) {
+        found[existingIdx] = {
+          ...found[existingIdx]!,
+          hasSourceCue: true,
+        };
+      }
+      continue;
+    }
+
+    const canonicalUrl = `https://www.youtube.com/watch?v=${videoId}`;
+    seen.set(videoId, found.length);
+    found.push({
+      videoId,
+      url: rawMatched,
+      canonicalUrl,
+      hasSourceCue,
+      order: found.length,
+    });
+  }
+
+  found.sort((a, b) => {
+    if (a.hasSourceCue !== b.hasSourceCue) return a.hasSourceCue ? -1 : 1;
+    return a.order - b.order;
+  });
+
+  return found.map(({ videoId, url, canonicalUrl, hasSourceCue }) => ({
+    videoId,
+    url,
+    canonicalUrl,
+    hasSourceCue,
+  }));
+}
+
+export function buildOfficialChannelRegistry(
+  livers: Liver[],
+  officialChannels: OfficialChannel[]
+): Map<string, OfficialChannelTarget> {
+  const registry = new Map<string, OfficialChannelTarget>();
+
+  // Register ALL livers (both active and graduated)
+  for (const liver of livers) {
+    if (!liver.youtubeChannelId) continue;
+    registry.set(liver.youtubeChannelId, {
+      kind: "liver",
+      liverId: liver.id,
+      channelId: liver.youtubeChannelId,
+    });
+  }
+
+  // Register official branch / unit / official-clip channels
+  for (const channel of officialChannels) {
+    if (!channel.youtubeChannelId) continue;
+    if (!registry.has(channel.youtubeChannelId)) {
+      registry.set(channel.youtubeChannelId, {
+        kind: "official_channel",
+        officialChannelId: channel.id,
+        channelId: channel.youtubeChannelId,
+      });
+    }
+  }
+
+  return registry;
+}
+
+export function classifyClipMediaFormat(input: {
+  url?: string;
+  canonicalUrl?: string;
+  isShortsEligible?: boolean;
+  title?: string;
+  defaultFormat?: ClipMediaFormat;
+}): ClipMediaFormat {
+  if (input.url && /\/shorts\//i.test(input.url)) return "short";
+  if (input.canonicalUrl && /\/shorts\//i.test(input.canonicalUrl)) return "short";
+  if (input.defaultFormat === "short") return "short";
+  if (input.isShortsEligible === true) return "short";
+  if (CLIP_SHORT_HINT_RE.test(input.title ?? "")) return "short";
+  return "video";
+}
+
+export function extractJsonObjectAfterMarker(html: string, marker: string): string | null {
+  const markerIdx = html.indexOf(marker);
+  if (markerIdx === -1) return null;
+
+  const start = html.indexOf("{", markerIdx + marker.length);
+  if (start === -1) return null;
+
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+
+  for (let i = start; i < html.length; i++) {
+    const ch = html[i]!;
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inString = true;
+    } else if (ch === "{") {
+      depth += 1;
+    } else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        return html.slice(start, i + 1);
+      }
+    }
+  }
+
+  return null;
+}
+
+function normalizeIsoTimestamp(raw: string | undefined): string {
+  if (!raw) return new Date().toISOString();
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return new Date().toISOString();
+  return parsed.toISOString();
+}
+
+export function parseWatchPageMetadata(html: string): WatchPageMetadata | null {
+  const jsonText =
+    extractJsonObjectAfterMarker(html, "var ytInitialPlayerResponse =") ??
+    extractJsonObjectAfterMarker(html, "ytInitialPlayerResponse =");
+
+  let videoDetails: Record<string, unknown> = {};
+  let microformat: Record<string, unknown> = {};
+
+  if (jsonText) {
+    try {
+      const parsed = JSON.parse(jsonText) as {
+        videoDetails?: Record<string, unknown>;
+        microformat?: { playerMicroformatRenderer?: Record<string, unknown> };
+      };
+      videoDetails = parsed.videoDetails ?? {};
+      microformat = parsed.microformat?.playerMicroformatRenderer ?? {};
+    } catch {
+      // fall through to meta/regex extraction
+    }
+  }
+
+  const videoId =
+    (typeof videoDetails.videoId === "string" && videoDetails.videoId) ||
+    html.match(/<meta itemprop="identifier" content="([A-Za-z0-9_-]{11})"/)?.[1] ||
+    html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/(?:watch\?v=|shorts\/)([A-Za-z0-9_-]{11})"/)?.[1] ||
+    "";
+
+  const channelId =
+    (typeof videoDetails.channelId === "string" && videoDetails.channelId) ||
+    (typeof microformat.externalChannelId === "string" && microformat.externalChannelId) ||
+    html.match(/<meta itemprop="channelId" content="(UC[A-Za-z0-9_-]{20,})"/)?.[1] ||
+    html.match(/"channelId":"(UC[A-Za-z0-9_-]{20,})"/)?.[1] ||
+    "";
+
+  if (!YOUTUBE_VIDEO_ID_RE.test(videoId) || !YOUTUBE_CHANNEL_ID_RE.test(channelId)) {
+    return null;
+  }
+
+  const titleObj = microformat.title as { simpleText?: string } | undefined;
+  const title =
+    (typeof videoDetails.title === "string" && videoDetails.title.trim()) ||
+    (typeof titleObj?.simpleText === "string" && titleObj.simpleText.trim()) ||
+    html.match(/<meta property="og:title" content="([^"]+)"/)?.[1]?.trim() ||
+    "";
+
+  const descObj = microformat.description as { simpleText?: string } | undefined;
+  const description =
+    typeof videoDetails.shortDescription === "string"
+      ? videoDetails.shortDescription
+      : typeof descObj?.simpleText === "string"
+        ? descObj.simpleText
+        : "";
+
+  const channelName =
+    (typeof videoDetails.author === "string" && videoDetails.author.trim()) ||
+    (typeof microformat.ownerChannelName === "string" && microformat.ownerChannelName.trim()) ||
+    "Unknown Channel";
+
+  const rawPublished =
+    (typeof microformat.publishDate === "string" && microformat.publishDate) ||
+    (typeof microformat.uploadDate === "string" && microformat.uploadDate) ||
+    html.match(/<meta itemprop="datePublished" content="([^"]+)"/)?.[1];
+
+  const canonicalUrl =
+    (typeof microformat.canonicalUrl === "string" && microformat.canonicalUrl) ||
+    html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ||
+    undefined;
+
+  const isShortsEligible = Boolean(
+    microformat.isShortsEligible === true || (canonicalUrl && /\/shorts\//i.test(canonicalUrl))
+  );
+  const isLiveContent = Boolean(videoDetails.isLiveContent === true);
+
+  return {
+    videoId,
+    title,
+    description,
+    channelId,
+    channelName,
+    publishedAt: normalizeIsoTimestamp(rawPublished),
+    ...(canonicalUrl ? { canonicalUrl } : {}),
+    isShortsEligible,
+    isLiveContent,
+  };
+}
+
+export interface SearchResultCandidate {
+  videoId: string;
+  hintedFormat: ClipMediaFormat;
+}
+
+function collectSearchCandidatesFromNode(
+  node: unknown,
+  found: Map<string, ClipMediaFormat>
+): void {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    for (const item of node) collectSearchCandidatesFromNode(item, found);
+    return;
+  }
+
+  const obj = node as Record<string, unknown>;
+
+  const record = (videoId: unknown, format: ClipMediaFormat) => {
+    if (typeof videoId !== "string" || !YOUTUBE_VIDEO_ID_RE.test(videoId)) return;
+    const prev = found.get(videoId);
+    if (!prev || (prev === "video" && format === "short")) {
+      found.set(videoId, format);
+    }
+  };
+
+  if (obj.reelItemRenderer && typeof obj.reelItemRenderer === "object") {
+    const r = obj.reelItemRenderer as Record<string, unknown>;
+    record(r.videoId, "short");
+  }
+
+  if (obj.shortsLockupViewModel && typeof obj.shortsLockupViewModel === "object") {
+    const s = obj.shortsLockupViewModel as Record<string, unknown>;
+    const entityId = typeof s.entityId === "string" ? s.entityId : "";
+    const match = entityId.match(/([A-Za-z0-9_-]{11})$/);
+    if (match?.[1]) record(match[1], "short");
+    const onTap = JSON.stringify(s.onTap ?? "");
+    const urlMatch = onTap.match(/\/shorts\/([A-Za-z0-9_-]{11})/);
+    if (urlMatch?.[1]) record(urlMatch[1], "short");
+  }
+
+  if (obj.videoRenderer && typeof obj.videoRenderer === "object") {
+    const v = obj.videoRenderer as Record<string, unknown>;
+    const navUrl =
+      (
+        (v.navigationEndpoint as { commandMetadata?: { webCommandMetadata?: { url?: string } } })
+          ?.commandMetadata?.webCommandMetadata?.url
+      ) ?? "";
+    const isShort = /\/shorts\//i.test(navUrl);
+    record(v.videoId, isShort ? "short" : "video");
+  }
+
+  for (const val of Object.values(obj)) {
+    collectSearchCandidatesFromNode(val, found);
+  }
+}
+
+export function parseSearchResultsHtml(html: string): SearchResultCandidate[] {
+  const found = new Map<string, ClipMediaFormat>();
+
+  const jsonText =
+    extractJsonObjectAfterMarker(html, "var ytInitialData =") ??
+    extractJsonObjectAfterMarker(html, "ytInitialData =");
+
+  if (jsonText) {
+    try {
+      const parsed = JSON.parse(jsonText);
+      collectSearchCandidatesFromNode(parsed, found);
+    } catch {
+      // fall through to regex fallback
+    }
+  }
+
+  if (found.size === 0) {
+    const source = jsonText ?? html;
+    for (const m of source.matchAll(/\/shorts\/([A-Za-z0-9_-]{11})/g)) {
+      found.set(m[1]!, "short");
+    }
+    for (const m of source.matchAll(/"videoId":"([A-Za-z0-9_-]{11})"/g)) {
+      if (!found.has(m[1]!)) {
+        found.set(m[1]!, "video");
+      }
+    }
+  }
+
+  return Array.from(found.entries()).map(([videoId, hintedFormat]) => ({
+    videoId,
+    hintedFormat,
+  }));
+}
+
+export async function verifyUnofficialClipCandidate(
+  candidate: RawClipCandidate,
+  options: {
+    livers: Liver[];
+    officialRegistry: Map<string, OfficialChannelTarget>;
+    resolveSourceVideoChannel: (videoId: string) => Promise<string | null>;
+    knownStreamByVideoId?: Map<string, KnownSourceStream>;
+    maxSourceChecks?: number;
+  }
+): Promise<VerifyClipResult> {
+  if (!YOUTUBE_VIDEO_ID_RE.test(candidate.videoId)) {
+    return { accepted: false, reason: "invalid_video_id" };
+  }
+  if (!YOUTUBE_CHANNEL_ID_RE.test(candidate.clipChannelId)) {
+    return { accepted: false, reason: "invalid_clip_channel_id" };
+  }
+  if (
+    isMembersOnlyStream({
+      title: candidate.title,
+      description: candidate.description,
+    })
+  ) {
+    return { accepted: false, reason: "members_only" };
+  }
+  if (options.officialRegistry.has(candidate.clipChannelId)) {
+    return { accepted: false, reason: "official_channel_upload" };
+  }
+
+  const extractedUrls = extractSourceVideoUrlsFromDescription(
+    candidate.description,
+    candidate.videoId
+  );
+  if (extractedUrls.length === 0) {
+    return { accepted: false, reason: "no_source_video_url" };
+  }
+
+  const maxChecks = Math.max(1, options.maxSourceChecks ?? 5);
+  let matchedSource: {
+    src: ExtractedSourceUrl;
+    target: OfficialChannelTarget;
+    streamId?: string;
+  } | null = null;
+
+  for (const src of extractedUrls.slice(0, maxChecks)) {
+    const known = options.knownStreamByVideoId?.get(src.videoId);
+    let resolvedChannelId: string | null = known?.channelId ?? null;
+    if (!resolvedChannelId) {
+      resolvedChannelId = await options.resolveSourceVideoChannel(src.videoId);
+    }
+    if (!resolvedChannelId) continue;
+
+    const target = options.officialRegistry.get(resolvedChannelId);
+    if (target) {
+      matchedSource = {
+        src,
+        target,
+        ...(known?.streamId ? { streamId: known.streamId } : {}),
+      };
+      break;
+    }
+  }
+
+  if (!matchedSource) {
+    return { accepted: false, reason: "source_channel_not_official" };
+  }
+
+  const { src, target, streamId } = matchedSource;
+  const mediaFormat = classifyClipMediaFormat({
+    url: candidate.url,
+    canonicalUrl: candidate.canonicalUrl,
+    isShortsEligible: candidate.isShortsEligible,
+    title: candidate.title,
+    defaultFormat: candidate.defaultFormat,
+  });
+
+  const extractionHostId =
+    target.kind === "liver" ? target.liverId : "__official__";
+  const extraction = extractCollaborators(
+    {
+      title: candidate.title,
+      description: candidate.description,
+      hostLiverId: extractionHostId,
+      isMembersOnly: false,
+    },
+    options.livers
+  );
+  const participantIds = extraction.participantIds.filter((id) => id !== "__official__");
+
+  const gameTag = inferGameTag(
+    `${candidate.title}\n${candidate.description.slice(0, 300)}`,
+    undefined,
+    "live",
+    {
+      publishedAt: candidate.publishedAt,
+      ...(target.kind === "liver" ? { hostLiverId: target.liverId } : {}),
+    }
+  );
+
+  const storedDescription = candidate.description.replace(/\s+/g, " ").trim().slice(0, 600);
+  const publishedAt = normalizeIsoTimestamp(candidate.publishedAt);
+
+  const clip: UnofficialClip = {
+    id: `clip-${candidate.videoId}`,
+    youtubeVideoId: candidate.videoId,
+    title: candidate.title.replace(/\s+/g, " ").trim(),
+    description: storedDescription,
+    mediaFormat,
+    clipChannelId: candidate.clipChannelId,
+    clipChannelName: candidate.clipChannelName.trim() || "Unknown Clipper",
+    sourceVideoId: src.videoId,
+    sourceVideoUrl: src.canonicalUrl,
+    sourceChannelId: target.channelId,
+    sourceChannelKind: target.kind,
+    ...(target.kind === "liver" ? { sourceLiverId: target.liverId } : {}),
+    ...(target.kind === "official_channel"
+      ? { sourceOfficialChannelId: target.officialChannelId }
+      : {}),
+    ...(streamId ? { sourceStreamId: streamId } : {}),
+    participantIds,
+    publishedAt,
+    ...(gameTag ? { gameTag } : {}),
+    isMembersOnly: false,
+    addedVia: candidate.addedVia ?? "auto_sync",
+  };
+
+  return { accepted: true, clip };
+}
+
+export function mergeClipsBalanced(
+  clips: UnofficialClip[],
+  maxTotal = 2000,
+  maxPerChannel = 80
+): UnofficialClip[] {
+  const deduped = new Map<string, UnofficialClip>();
+  for (const clip of clips) {
+    const prev = deduped.get(clip.youtubeVideoId);
+    if (!prev) {
+      deduped.set(clip.youtubeVideoId, clip);
+      continue;
+    }
+    // Prefer short over video when the same ID appears in multiple sources
+    if (prev.mediaFormat === "video" && clip.mediaFormat === "short") {
+      deduped.set(clip.youtubeVideoId, { ...prev, ...clip, mediaFormat: "short" });
+    } else if (clip.publishedAt > prev.publishedAt) {
+      deduped.set(clip.youtubeVideoId, { ...prev, ...clip, mediaFormat: prev.mediaFormat });
+    }
+  }
+
+  const sorted = Array.from(deduped.values()).sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt)
+  );
+  if (sorted.length <= maxTotal) return sorted;
+
+  const channelCounts = new Map<string, number>();
+  const reserved: UnofficialClip[] = [];
+  const overflow: UnofficialClip[] = [];
+
+  for (const clip of sorted) {
+    const bucketKey = `${clip.clipChannelId}::${clip.mediaFormat}`;
+    const count = channelCounts.get(bucketKey) ?? 0;
+    if (count < Math.ceil(maxPerChannel / 2)) {
+      channelCounts.set(bucketKey, count + 1);
+      reserved.push(clip);
+    } else {
+      overflow.push(clip);
+    }
+  }
+
+  if (reserved.length >= maxTotal) {
+    return reserved.slice(0, maxTotal);
+  }
+  return [...reserved, ...overflow.slice(0, maxTotal - reserved.length)].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt)
+  );
+}
+
+export function buildClipsSnapshot(
+  clips: UnofficialClip[],
+  officialChannels: OfficialChannel[],
+  options?: { version?: string; generatedAt?: string }
+): ClipsSnapshot {
+  const generatedAt = options?.generatedAt ?? new Date().toISOString();
+  const datePart = generatedAt.slice(0, 10).replace(/-/g, "");
+  const version = options?.version ?? `clips-${datePart}`;
+
+  const sorted = [...clips].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const videoClips = sorted.filter((c) => c.mediaFormat === "video").length;
+  const shortClips = sorted.filter((c) => c.mediaFormat === "short").length;
+  const clipChannels = new Set(sorted.map((c) => c.clipChannelId)).size;
+  const liverSourcedClips = sorted.filter((c) => c.sourceChannelKind === "liver").length;
+  const officialChannelSourcedClips = sorted.filter(
+    (c) => c.sourceChannelKind === "official_channel"
+  ).length;
+
+  return {
+    version,
+    generatedAt,
+    stats: {
+      totalClips: sorted.length,
+      videoClips,
+      shortClips,
+      clipChannels,
+      liverSourcedClips,
+      officialChannelSourcedClips,
+    },
+    officialChannels,
+    clips: sorted,
+  };
+}

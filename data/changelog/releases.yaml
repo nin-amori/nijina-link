@@ -1,0 +1,35 @@
+# サイト更新履歴（主要リリース）マスタ
+# docs/loop-log.md の自律改善ログと自動マージして /changelog に表示されます
+
+- id: release-2026-12-30-changelog-page
+  date: "2026-12-30"
+  title: 更新履歴・データ変更ログページ（/changelog）を新設
+  category: feature
+  scope: site
+  source: release
+  highlights:
+    - サイトの機能追加・UI改善・抽出精度改善を一覧できる「サイト更新履歴」タブを実装
+    - ライバー・ユニット・企画・関係性修飾・配信・公式ch・非公式切り抜きごとの追加/変更コミット履歴を追える「データ追加・変更履歴」タブを実装
+    - 日別の自動収集件数（公式配信・動画・ショート / 非公式切り抜き）および Loop C コミュニティ反映履歴を確認できる「自動収集・コミュニティ反映」タブを実装
+    - 別ファイル changelog.json / GET /api/changelog で配信し、snapshot.json サイズに影響を与えない構成を採用
+  tags:
+    - UI・UX
+    - データ透明性
+    - SEO
+
+- id: release-2026-12-30-unofficial-clips
+  date: "2026-12-30"
+  title: 非公式切り抜き動画・切り抜きショートの自動収集と公式元動画照合に対応
+  category: feature
+  scope: both
+  source: release
+  highlights:
+    - 概要欄全文から切り抜き元 YouTube 動画URLを抽出し、公式ライバー（現役・卒業240名）またはにじさんじ公式ch・ユニットch（15ch）と確認できた公開切り抜き動画・ショートのみを蓄積
+    - 公式配信（streams）とは分離した clips データ構造（D1 clips テーブル / clips.json）に保存し、ナレッジグラフ指標の純度を維持
+    - /schedule・/livers/:slug に「非公式切り抜き」タブを追加し、/streams/:id に該当配信の切り抜き一覧を表示
+    - 15分 Cron Poller および日次同期スクリプト（data:sync-clips）に組み込み、初回収集で52件（動画10・ショート42）を検証済み蓄積
+  tags:
+    - 切り抜き
+    - 配信・コラボ
+    - UI・UX
+    - インフラ

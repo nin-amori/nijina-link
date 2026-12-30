@@ -326,3 +326,192 @@ export const MasterDatasetSchema = z.object({
   relations: z.array(RelationQualifierSchema).default([]),
 });
 export type MasterDataset = z.infer<typeof MasterDatasetSchema>;
+
+// Unofficial Clips & Official Channels (kept separate from streams/snapshot.json)
+export const YouTubeVideoIdSchema = z.string().regex(/^[A-Za-z0-9_-]{11}$/);
+export const YouTubeChannelIdSchema = z.string().regex(/^UC[A-Za-z0-9_-]{20,}$/);
+
+export const OfficialChannelKindSchema = z.enum([
+  "branch",
+  "official_unit",
+  "official_clips",
+]);
+export type OfficialChannelKind = z.infer<typeof OfficialChannelKindSchema>;
+
+export const OfficialChannelSchema = z.object({
+  id: z.string().min(1),
+  nameJa: z.string().min(1),
+  nameEn: z.string().min(1),
+  branch: BranchSchema.or(z.literal("CROSS")),
+  kind: OfficialChannelKindSchema,
+  youtubeChannelId: YouTubeChannelIdSchema,
+  youtubeHandle: z.string().min(1).optional(),
+  groupId: z.string().min(1).optional(),
+});
+export type OfficialChannel = z.infer<typeof OfficialChannelSchema>;
+
+export const ClipMediaFormatSchema = z.enum(["video", "short"]);
+export type ClipMediaFormat = z.infer<typeof ClipMediaFormatSchema>;
+
+export const ClipSourceKindSchema = z.enum(["liver", "official_channel"]);
+export type ClipSourceKind = z.infer<typeof ClipSourceKindSchema>;
+
+export const UnofficialClipSchema = z.object({
+  id: z.string().min(1),
+  youtubeVideoId: YouTubeVideoIdSchema,
+  title: z.string().min(1),
+  description: z.string().default(""),
+  mediaFormat: ClipMediaFormatSchema,
+  clipChannelId: YouTubeChannelIdSchema,
+  clipChannelName: z.string().min(1),
+  sourceVideoId: YouTubeVideoIdSchema,
+  sourceVideoUrl: z.string().url(),
+  sourceChannelId: YouTubeChannelIdSchema,
+  sourceChannelKind: ClipSourceKindSchema,
+  sourceLiverId: z.string().min(1).optional(),
+  sourceOfficialChannelId: z.string().min(1).optional(),
+  sourceStreamId: z.string().min(1).optional(),
+  participantIds: z.array(z.string().min(1)).default([]),
+  publishedAt: IsoDateTimeSchema,
+  gameTag: z.string().optional(),
+  isMembersOnly: z.literal(false),
+  addedVia: z.enum(["auto_sync", "poller", "community_loop_c"]).default("auto_sync"),
+});
+export type UnofficialClip = z.infer<typeof UnofficialClipSchema>;
+
+export const ClipChannelSchema = z.object({
+  channelId: YouTubeChannelIdSchema,
+  channelName: z.string().min(1),
+  verifiedClipCount: z.number().int().nonnegative().default(0),
+  lastVerifiedAt: IsoDateTimeSchema.optional(),
+  status: z.enum(["active", "paused"]).default("active"),
+});
+export type ClipChannel = z.infer<typeof ClipChannelSchema>;
+
+export const ClipsSnapshotSchema = z.object({
+  version: z.string(),
+  generatedAt: IsoDateTimeSchema,
+  stats: z.object({
+    totalClips: z.number(),
+    videoClips: z.number(),
+    shortClips: z.number(),
+    clipChannels: z.number(),
+    liverSourcedClips: z.number(),
+    officialChannelSourcedClips: z.number(),
+  }),
+  officialChannels: z.array(OfficialChannelSchema),
+  clips: z.array(UnofficialClipSchema),
+});
+export type ClipsSnapshot = z.infer<typeof ClipsSnapshotSchema>;
+
+// Site Update History & Data Change Log (kept separate from snapshot.json)
+export const ChangelogCategorySchema = z.enum([
+  "feature",
+  "ui",
+  "accuracy",
+  "data",
+  "infra",
+  "fix",
+]);
+export type ChangelogCategory = z.infer<typeof ChangelogCategorySchema>;
+
+export const ChangelogScopeSchema = z.enum(["site", "data", "both"]);
+export type ChangelogScope = z.infer<typeof ChangelogScopeSchema>;
+
+export const DataChangeTargetSchema = z.enum([
+  "livers",
+  "groups",
+  "events",
+  "relations",
+  "streams",
+  "official_channels",
+  "clips",
+]);
+export type DataChangeTarget = z.infer<typeof DataChangeTargetSchema>;
+
+export const DataChangeTypeSchema = z.enum(["add", "update", "fix", "sync"]);
+export type DataChangeType = z.infer<typeof DataChangeTypeSchema>;
+
+export const SiteUpdateEntrySchema = z.object({
+  id: z.string().min(1),
+  date: IsoDateSchema,
+  title: z.string().min(1),
+  category: ChangelogCategorySchema,
+  scope: ChangelogScopeSchema,
+  source: z.enum(["release", "loop_log"]),
+  loopNumber: z.number().int().nonnegative().optional(),
+  highlights: z.array(z.string().min(1)).default([]),
+  tags: z.array(z.string().min(1)).default([]),
+});
+export type SiteUpdateEntry = z.infer<typeof SiteUpdateEntrySchema>;
+
+export const DataChangeFileStatSchema = z.object({
+  path: z.string().min(1),
+  target: DataChangeTargetSchema,
+  additions: z.number().int().nonnegative(),
+  deletions: z.number().int().nonnegative(),
+});
+export type DataChangeFileStat = z.infer<typeof DataChangeFileStatSchema>;
+
+export const DataChangeEntrySchema = z.object({
+  id: z.string().min(1),
+  date: IsoDateTimeSchema,
+  commitHash: z.string().min(7).max(40).optional(),
+  commitUrl: z.string().url().optional(),
+  title: z.string().min(1),
+  changeType: DataChangeTypeSchema,
+  targets: z.array(DataChangeTargetSchema).min(1),
+  files: z.array(DataChangeFileStatSchema).default([]),
+  summary: z.string().default(""),
+  addedEntities: z.array(z.string().min(1)).default([]),
+});
+export type DataChangeEntry = z.infer<typeof DataChangeEntrySchema>;
+
+export const DailyAutoIngestionSummarySchema = z.object({
+  date: IsoDateSchema,
+  officialStreams: z.number().int().nonnegative(),
+  officialVideos: z.number().int().nonnegative(),
+  officialShorts: z.number().int().nonnegative(),
+  unofficialVideoClips: z.number().int().nonnegative(),
+  unofficialShortClips: z.number().int().nonnegative(),
+});
+export type DailyAutoIngestionSummary = z.infer<typeof DailyAutoIngestionSummarySchema>;
+
+export const CommunityReflectionItemSchema = z.object({
+  id: z.string().min(1),
+  date: z.string().min(1),
+  title: z.string().min(1),
+  category: z.string().min(1),
+  source: z.enum(["stream_dataset", "d1_submission"]),
+  prUrl: z.string().url().optional(),
+  streamId: z.string().min(1).optional(),
+});
+export type CommunityReflectionItem = z.infer<typeof CommunityReflectionItemSchema>;
+
+export const ChangelogSnapshotSchema = z.object({
+  version: z.string(),
+  generatedAt: IsoDateTimeSchema,
+  inventory: z.object({
+    totalLivers: z.number().int().nonnegative(),
+    activeLivers: z.number().int().nonnegative(),
+    graduatedLivers: z.number().int().nonnegative(),
+    totalGroups: z.number().int().nonnegative(),
+    totalEvents: z.number().int().nonnegative(),
+    totalRelations: z.number().int().nonnegative(),
+    totalStreams: z.number().int().nonnegative(),
+    totalOfficialChannels: z.number().int().nonnegative(),
+    totalClips: z.number().int().nonnegative(),
+    totalEdges: z.number().int().nonnegative(),
+  }),
+  stats: z.object({
+    totalSiteUpdates: z.number().int().nonnegative(),
+    totalDataChanges: z.number().int().nonnegative(),
+    latestLoopNumber: z.number().int().nonnegative(),
+    latestUpdateDate: IsoDateSchema,
+  }),
+  siteUpdates: z.array(SiteUpdateEntrySchema),
+  dataChanges: z.array(DataChangeEntrySchema),
+  dailyAutoIngestion: z.array(DailyAutoIngestionSummarySchema),
+  communityReflections: z.array(CommunityReflectionItemSchema),
+});
+export type ChangelogSnapshot = z.infer<typeof ChangelogSnapshotSchema>;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Clock,
   ExternalLink,
@@ -6,17 +6,20 @@ import {
   Play,
   Plus,
   Radio,
+  Scissors,
   Trophy,
   Users,
 } from "lucide-react";
-import type { GraphSnapshot, Liver } from "@nijina/schema";
+import type { GraphSnapshot, Liver, OfficialChannel, UnofficialClip } from "@nijina/schema";
 import {
+  fetchStreamClips,
   formatDateTimeJst,
   navigateToScheduleGame,
 } from "../lib/api";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { BranchBadge } from "../components/BranchBadge";
 import { Breadcrumb } from "../components/Breadcrumb";
+import { ClipCard } from "../components/ClipCard";
 import { StreamCard } from "../components/StreamCard";
 import { ShareButtons } from "../components/ShareButtons";
 
@@ -37,10 +40,40 @@ export function StreamDetailPage({
 }: StreamDetailPageProps) {
   const [playingEmbed, setPlayingEmbed] = useState(false);
   const [thumbFailed, setThumbFailed] = useState(false);
+  const [streamClipsData, setStreamClipsData] = useState<{
+    streamId: string;
+    items: UnofficialClip[];
+    officialChannels: OfficialChannel[];
+  } | null>(null);
 
   const stream = snapshot.streams.find(
     (s) => s.id === streamId || s.youtubeVideoId === streamId
   );
+
+  useEffect(() => {
+    if (!stream) return;
+    let active = true;
+    fetchStreamClips(stream.id).then((data) => {
+      if (active && data && Array.isArray(data.items)) {
+        setStreamClipsData({
+          streamId: stream.id,
+          items: data.items,
+          officialChannels: data.officialChannels,
+        });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [stream?.id]);
+
+  const officialChannelMap = useMemo(
+    () => new Map((streamClipsData?.officialChannels ?? []).map((c) => [c.id, c])),
+    [streamClipsData?.officialChannels]
+  );
+
+  const streamClips =
+    stream && streamClipsData?.streamId === stream.id ? streamClipsData.items : [];
 
   if (!stream) {
     return (
@@ -400,6 +433,29 @@ export function StreamDetailPage({
           </section>
         )}
       </div>
+
+      {/* Unofficial Clips referencing this stream */}
+      {streamClips.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+            <Scissors className="h-5 w-5 text-amber-600" />
+            {`この配信の非公式切り抜き（${streamClips.length}件）`}
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {streamClips.map((clip) => (
+              <ClipCard
+                key={clip.id}
+                clip={clip}
+                liverMap={liverMap}
+                officialChannelMap={officialChannelMap}
+                onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
+                onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Related Streams */}
       {relatedStreams.length > 0 && (

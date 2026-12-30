@@ -103,6 +103,24 @@ async function run() {
       }
     });
 
+    await assertOk("/changelog", (html) => {
+      if (!html.includes("更新履歴") || !html.includes("https://nijina.link/changelog")) {
+        throw new Error("Changelog page missing expected title or canonical URL");
+      }
+    });
+
+    await assertOk("/api/changelog", (body) => {
+      const data = JSON.parse(body);
+      if (
+        !data.stats ||
+        !Array.isArray(data.siteUpdates) ||
+        !Array.isArray(data.dataChanges) ||
+        !Array.isArray(data.dailyAutoIngestion)
+      ) {
+        throw new Error("Unexpected /api/changelog payload");
+      }
+    });
+
     await assertOk("/privacy", (html) => {
       if (
         !html.includes("プライバシーポリシー") ||
@@ -302,6 +320,31 @@ async function run() {
       !Array.isArray(data.items)
     ) {
       throw new Error("Unexpected /api/livers/kanae/media payload");
+    }
+  });
+
+  await assertOk("/api/clips", (body) => {
+    const data = JSON.parse(body);
+    if (
+      !data.counts ||
+      typeof data.counts.all !== "number" ||
+      typeof data.counts.video !== "number" ||
+      typeof data.counts.short !== "number" ||
+      !Array.isArray(data.items)
+    ) {
+      throw new Error("Unexpected /api/clips payload");
+    }
+  });
+
+  await assertOk("/api/livers/kanae/clips", (body) => {
+    const data = JSON.parse(body);
+    if (
+      data.liverId !== "kanae" ||
+      !data.counts ||
+      typeof data.counts.all !== "number" ||
+      !Array.isArray(data.items)
+    ) {
+      throw new Error("Unexpected /api/livers/kanae/clips payload");
     }
   });
 

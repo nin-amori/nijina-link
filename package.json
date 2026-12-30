@@ -9,6 +9,8 @@
     "data:sync-avatars": "tsx scripts/sync-channel-avatars.ts",
     "data:sync-d1": "tsx scripts/sync-from-d1.ts",
     "data:sync-rss": "tsx scripts/sync-youtube-rss.ts",
+    "data:sync-clips": "tsx scripts/sync-unofficial-clips.ts",
+    "data:sync-changelog": "tsx scripts/sync-changelog.ts",
     "data:build": "tsx scripts/build-graph-snapshot.ts",
     "data:shrink-guard": "tsx scripts/shrink-guard.ts",
     "d1:seed-sql": "tsx scripts/generate-d1-seed.ts",

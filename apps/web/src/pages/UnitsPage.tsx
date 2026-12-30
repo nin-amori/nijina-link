@@ -96,7 +96,7 @@ export function UnitsPage({ snapshot, onNavigate }: UnitsPageProps) {
           )}
         </div>
 
-        <div className="flex max-w-full flex-wrap rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-bold">
+        <div className="flex max-w-full flex-wrap rounded-full border border-zinc-900/[0.06] bg-zinc-900/[0.04] p-1 text-[11px] font-semibold">
           {(
             [
               ["ALL", "すべて"],
@@ -108,10 +108,10 @@ export function UnitsPage({ snapshot, onNavigate }: UnitsPageProps) {
             <button
               key={key}
               onClick={() => setKindFilter(key)}
-              className={`rounded-lg px-2.5 py-1 transition ${
+              className={`pressable rounded-full px-3 py-1 ${
                 kindFilter === key
-                  ? "bg-indigo-600 text-white"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-zinc-950 text-white shadow-sm"
+                  : "text-zinc-600 hover:text-zinc-950"
               }`}
             >
               {label}
@@ -119,15 +119,15 @@ export function UnitsPage({ snapshot, onNavigate }: UnitsPageProps) {
           ))}
         </div>
 
-        <div className="flex flex-wrap rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-bold">
+        <div className="flex flex-wrap rounded-full border border-zinc-900/[0.06] bg-zinc-900/[0.04] p-1 text-[11px] font-semibold">
           {(["ALL", "JP", "EN", "ex-ID", "ex-KR"] as const).map((b) => (
             <button
               key={b}
               onClick={() => setBranchFilter(b)}
-              className={`rounded-lg px-2.5 py-1 transition ${
+              className={`pressable rounded-full px-2.5 py-1 ${
                 branchFilter === b
-                  ? "bg-slate-800 text-white"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-zinc-950 text-white shadow-sm"
+                  : "text-zinc-600 hover:text-zinc-950"
               }`}
             >
               {b === "ALL" ? "ALL" : b}
@@ -155,7 +155,7 @@ export function UnitsPage({ snapshot, onNavigate }: UnitsPageProps) {
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {filteredGroups.map((group) => (
+          {filteredGroups.map((group, idx) => (
             <div
               key={group.id}
               onClick={() => onNavigate(`/units/${group.slug}`)}
@@ -167,7 +167,8 @@ export function UnitsPage({ snapshot, onNavigate }: UnitsPageProps) {
                   onNavigate(`/units/${group.slug}`);
                 }
               }}
-              className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
+              style={{ "--stagger-i": Math.min(idx, 11) } as React.CSSProperties}
+              className={`${idx < 12 ? "stagger-item " : ""}editorial-card editorial-card-hover group flex cursor-pointer flex-col justify-between rounded-2xl p-5`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">

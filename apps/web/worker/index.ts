@@ -1,6 +1,11 @@
 import { Hono } from "hono";
 import {
   SubmissionInputSchema,
+  type ChangelogSnapshot,
+  type ClipMediaFormat,
+  type ClipSourceKind,
+  type ClipsSnapshot,
+  type CommunityReflectionItem,
   type EdgeKind,
   type GraphSnapshot,
   type MediaFormat,
@@ -9,6 +14,7 @@ import {
   type SubmissionHistoryItem,
   type SubmissionResearchStatus,
   type TriageDecision,
+  type UnofficialClip,
 } from "@nijina/schema";
 import {
   buildPageSeoMeta,
@@ -269,6 +275,7 @@ app.get("/api/health", async (c) => {
   let liveTelemetry:
     | {
         d1Streams: number;
+        d1Clips?: number;
         submissionsApproved: number;
         submissionsRejected: number;
         submissionsHold: number;
@@ -280,6 +287,15 @@ app.get("/api/health", async (c) => {
       const streamRow = await c.env.DB.prepare(
         "SELECT COUNT(*) AS cnt FROM streams"
       ).first<{ cnt: number }>();
+      let d1Clips: number | undefined;
+      try {
+        const clipRow = await c.env.DB.prepare(
+          "SELECT COUNT(*) AS cnt FROM clips"
+        ).first<{ cnt: number }>();
+        d1Clips = Number(clipRow?.cnt ?? 0);
+      } catch {
+        // clips table not migrated yet
+      }
       const subRows = await c.env.DB.prepare(
         "SELECT decision, COUNT(*) AS cnt FROM submissions GROUP BY decision"
       ).all<{ decision: string; cnt: number }>();
@@ -288,6 +304,7 @@ app.get("/api/health", async (c) => {
       );
       liveTelemetry = {
         d1Streams: Number(streamRow?.cnt ?? 0),
+        ...(d1Clips !== undefined ? { d1Clips } : {}),
         submissionsApproved: byDecision.get("approve_for_research") ?? 0,
         submissionsRejected: byDecision.get("reject") ?? 0,
         submissionsHold: byDecision.get("hold") ?? 0,
@@ -821,6 +838,532 @@ app.get("/api/streams/:id", async (c) => {
     sharedGroups,
     relatedStreams,
   });
+});
+
+let cachedClipsSnapshot: {
+  key: string;
+  expiresAt?: number;
+  data: ClipsSnapshot;
+} | null = null;
+
+async function loadClipsSnapshot(env: Env, requestUrl: string): Promise<ClipsSnapshot> {
+  if (env.SNAPSHOTS && env.FLAGS) {
+    try {
+      const activeKey = await env.FLAGS.get("active_clips_key");
+      if (activeKey && cachedClipsSnapshot?.key === activeKey) {
+        return cachedClipsSnapshot.data;
+      }
+      if (activeKey) {
+        const obj = await env.SNAPSHOTS.get(activeKey);
+        if (obj) {
+          const data = (await obj.json()) as ClipsSnapshot;
+          cachedClipsSnapshot = { key: activeKey, data };
+          return data;
+        }
+      }
+    } catch (err) {
+      console.warn(JSON.stringify({ event: "clips_r2_fallback", error: String(err) }));
+    }
+  }
+
+  if (
+    cachedClipsSnapshot?.key === "__assets__" &&
+    cachedClipsSnapshot.expiresAt &&
+    Date.now() < cachedClipsSnapshot.expiresAt
+  ) {
+    return cachedClipsSnapshot.data;
+  }
+
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL("/data/clips.json", requestUrl)));
+    if (res.ok) {
+      const data = (await res.json()) as ClipsSnapshot;
+      cachedClipsSnapshot = {
+        key: "__assets__",
+        expiresAt: Date.now() + 60_000,
+        data,
+      };
+      return data;
+    }
+  } catch (err) {
+    console.warn(JSON.stringify({ event: "clips_assets_fallback", error: String(err) }));
+  }
+
+  return (
+    cachedClipsSnapshot?.data ?? {
+      version: "clips-empty",
+      generatedAt: new Date().toISOString(),
+      stats: {
+        totalClips: 0,
+        videoClips: 0,
+        shortClips: 0,
+        clipChannels: 0,
+        liverSourcedClips: 0,
+        officialChannelSourcedClips: 0,
+      },
+      officialChannels: [],
+      clips: [],
+    }
+  );
+}
+
+interface ClipFilter {
+  format?: "all" | ClipMediaFormat;
+  sourceKind?: "all" | ClipSourceKind;
+  liverId?: string;
+  sourceVideoId?: string;
+  q?: string;
+  limit?: number;
+  offset?: number;
+}
+
+async function queryClips(env: Env, requestUrl: string, filter: ClipFilter) {
+  const clipsSnapshot = await loadClipsSnapshot(env, requestUrl);
+  const byVideoId = new Map<string, UnofficialClip>();
+  for (const clip of clipsSnapshot.clips) {
+    byVideoId.set(clip.youtubeVideoId, clip);
+  }
+
+  let source: "d1+snapshot" | "snapshot" = "snapshot";
+  if (env.DB) {
+    interface D1ClipRow {
+      id: string;
+      youtube_video_id: string;
+      title: string;
+      description: string | null;
+      media_format: string;
+      clip_channel_id: string;
+      clip_channel_name: string;
+      source_video_id: string;
+      source_video_url: string;
+      source_channel_id: string;
+      source_channel_kind: string;
+      source_liver_id: string | null;
+      source_official_channel_id: string | null;
+      source_stream_id: string | null;
+      participant_ids_json: string | null;
+      published_at: string;
+      game_tag: string | null;
+      added_via: string | null;
+    }
+
+    try {
+      const res = await env.DB.prepare(
+        `SELECT id, youtube_video_id, title, description, media_format,
+                clip_channel_id, clip_channel_name, source_video_id, source_video_url,
+                source_channel_id, source_channel_kind, source_liver_id, source_official_channel_id,
+                source_stream_id, participant_ids_json, published_at, game_tag, added_via
+         FROM clips
+         WHERE is_members_only = 0
+         ORDER BY published_at DESC
+         LIMIT 500`
+      ).all<D1ClipRow>();
+      source = "d1+snapshot";
+      for (const row of res.results ?? []) {
+        if (!row.youtube_video_id || !row.title) continue;
+        if (isMembersOnlyStream({ title: row.title, description: row.description ?? "" })) {
+          continue;
+        }
+        if (byVideoId.has(row.youtube_video_id)) continue;
+        let participantIds: string[] = [];
+        if (row.participant_ids_json) {
+          try {
+            const parsed = JSON.parse(row.participant_ids_json);
+            if (Array.isArray(parsed)) {
+              participantIds = parsed.filter((x): x is string => typeof x === "string");
+            }
+          } catch {
+            participantIds = [];
+          }
+        }
+        byVideoId.set(row.youtube_video_id, {
+          id: row.id || `clip-${row.youtube_video_id}`,
+          youtubeVideoId: row.youtube_video_id,
+          title: row.title,
+          description: (row.description ?? "").slice(0, 600),
+          mediaFormat: row.media_format === "short" ? "short" : "video",
+          clipChannelId: row.clip_channel_id,
+          clipChannelName: row.clip_channel_name,
+          sourceVideoId: row.source_video_id,
+          sourceVideoUrl: row.source_video_url,
+          sourceChannelId: row.source_channel_id,
+          sourceChannelKind:
+            row.source_channel_kind === "official_channel" ? "official_channel" : "liver",
+          ...(row.source_liver_id ? { sourceLiverId: row.source_liver_id } : {}),
+          ...(row.source_official_channel_id
+            ? { sourceOfficialChannelId: row.source_official_channel_id }
+            : {}),
+          ...(row.source_stream_id ? { sourceStreamId: row.source_stream_id } : {}),
+          participantIds,
+          publishedAt: row.published_at,
+          ...(row.game_tag ? { gameTag: row.game_tag } : {}),
+          isMembersOnly: false,
+          addedVia:
+            row.added_via === "poller" || row.added_via === "community_loop_c"
+              ? row.added_via
+              : "auto_sync",
+        });
+      }
+    } catch (err) {
+      if (!/no such table:/i.test(String(err))) {
+        console.warn(JSON.stringify({ event: "clips_d1_fallback", error: String(err) }));
+      }
+    }
+  }
+
+  let scoped = Array.from(byVideoId.values()).sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt)
+  );
+  if (filter.liverId) {
+    const lid = filter.liverId;
+    scoped = scoped.filter((c) => c.sourceLiverId === lid || c.participantIds.includes(lid));
+  }
+  if (filter.sourceVideoId) {
+    const svid = filter.sourceVideoId;
+    scoped = scoped.filter((c) => c.sourceVideoId === svid);
+  }
+
+  const counts = {
+    all: scoped.length,
+    video: 0,
+    short: 0,
+    liverSourced: 0,
+    officialChannelSourced: 0,
+  };
+  for (const clip of scoped) {
+    if (clip.mediaFormat === "short") counts.short += 1;
+    else counts.video += 1;
+    if (clip.sourceChannelKind === "official_channel") counts.officialChannelSourced += 1;
+    else counts.liverSourced += 1;
+  }
+
+  let filtered = scoped;
+  if (filter.format && filter.format !== "all") {
+    filtered = filtered.filter((c) => c.mediaFormat === filter.format);
+  }
+  if (filter.sourceKind && filter.sourceKind !== "all") {
+    filtered = filtered.filter((c) => c.sourceChannelKind === filter.sourceKind);
+  }
+  if (filter.q && filter.q.trim()) {
+    const qLower = filter.q.trim().toLowerCase();
+    filtered = filtered.filter(
+      (c) =>
+        c.title.toLowerCase().includes(qLower) ||
+        c.clipChannelName.toLowerCase().includes(qLower) ||
+        (c.gameTag ?? "").toLowerCase().includes(qLower)
+    );
+  }
+
+  const limit = Math.min(Math.max(1, Math.floor(filter.limit ?? 48)), 200);
+  const offset = Math.max(0, Math.floor(filter.offset ?? 0));
+
+  return {
+    version: clipsSnapshot.version,
+    source,
+    counts,
+    total: filtered.length,
+    officialChannels: clipsSnapshot.officialChannels,
+    items: filtered.slice(offset, offset + limit),
+  };
+}
+
+app.get("/api/clips", async (c) => {
+  const formatParam = c.req.query("format") ?? "all";
+  const format: "all" | ClipMediaFormat =
+    formatParam === "video" || formatParam === "short" ? formatParam : "all";
+  const sourceKindParam = c.req.query("sourceKind") ?? "all";
+  const sourceKind: "all" | ClipSourceKind =
+    sourceKindParam === "liver" || sourceKindParam === "official_channel"
+      ? sourceKindParam
+      : "all";
+  const limitRaw = Number(c.req.query("limit") ?? "48");
+  const offsetRaw = Number(c.req.query("offset") ?? "0");
+
+  const payload = await queryClips(c.env, c.req.url, {
+    format,
+    sourceKind,
+    liverId: c.req.query("liverId") || undefined,
+    sourceVideoId: c.req.query("sourceVideoId") || undefined,
+    q: c.req.query("q") || undefined,
+    limit: Number.isFinite(limitRaw) ? limitRaw : 48,
+    offset: Number.isFinite(offsetRaw) ? offsetRaw : 0,
+  });
+
+  return c.json(payload, 200, {
+    "Cache-Control": "public, max-age=60, stale-while-revalidate=180",
+  });
+});
+
+app.get("/api/livers/:slug/clips", async (c) => {
+  const snapshot = await loadSnapshot(c.env, c.req.url);
+  const slug = c.req.param("slug");
+  const liver = snapshot.livers.find((l) => l.slug === slug || l.id === slug);
+  if (!liver) {
+    return c.json({ error: "Liver not found" }, 404);
+  }
+  const formatParam = c.req.query("format") ?? "all";
+  const format: "all" | ClipMediaFormat =
+    formatParam === "video" || formatParam === "short" ? formatParam : "all";
+  const limitRaw = Number(c.req.query("limit") ?? "60");
+  const offsetRaw = Number(c.req.query("offset") ?? "0");
+
+  const payload = await queryClips(c.env, c.req.url, {
+    format,
+    liverId: liver.id,
+    limit: Number.isFinite(limitRaw) ? limitRaw : 60,
+    offset: Number.isFinite(offsetRaw) ? offsetRaw : 0,
+  });
+
+  return c.json(
+    { liverId: liver.id, slug: liver.slug, ...payload },
+    200,
+    { "Cache-Control": "public, max-age=60, stale-while-revalidate=180" }
+  );
+});
+
+app.get("/api/streams/:id/clips", async (c) => {
+  const snapshot = await loadSnapshot(c.env, c.req.url);
+  const id = c.req.param("id");
+  const stream = snapshot.streams.find((s) => s.id === id || s.youtubeVideoId === id);
+  const sourceVideoId = stream ? stream.youtubeVideoId : id;
+  if (!/^[A-Za-z0-9_-]{11}$/.test(sourceVideoId)) {
+    return c.json({ error: "Stream not found" }, 404);
+  }
+
+  const payload = await queryClips(c.env, c.req.url, {
+    sourceVideoId,
+    limit: 60,
+    offset: 0,
+  });
+
+  return c.json(
+    { streamId: stream?.id ?? id, sourceVideoId, ...payload },
+    200,
+    { "Cache-Control": "public, max-age=60, stale-while-revalidate=180" }
+  );
+});
+
+let cachedChangelogSnapshot: {
+  key: string;
+  expiresAt?: number;
+  data: ChangelogSnapshot;
+} | null = null;
+
+async function loadChangelogSnapshot(env: Env, requestUrl: string): Promise<ChangelogSnapshot> {
+  if (env.SNAPSHOTS && env.FLAGS) {
+    try {
+      const activeKey = await env.FLAGS.get("active_changelog_key");
+      if (activeKey && cachedChangelogSnapshot?.key === activeKey) {
+        return cachedChangelogSnapshot.data;
+      }
+      if (activeKey) {
+        const obj = await env.SNAPSHOTS.get(activeKey);
+        if (obj) {
+          const data = (await obj.json()) as ChangelogSnapshot;
+          cachedChangelogSnapshot = { key: activeKey, data };
+          return data;
+        }
+      }
+    } catch (err) {
+      console.warn(JSON.stringify({ event: "changelog_r2_fallback", error: String(err) }));
+    }
+  }
+
+  if (
+    cachedChangelogSnapshot?.key === "__assets__" &&
+    cachedChangelogSnapshot.expiresAt &&
+    Date.now() < cachedChangelogSnapshot.expiresAt
+  ) {
+    return cachedChangelogSnapshot.data;
+  }
+
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL("/data/changelog.json", requestUrl)));
+    if (res.ok) {
+      const data = (await res.json()) as ChangelogSnapshot;
+      cachedChangelogSnapshot = {
+        key: "__assets__",
+        expiresAt: Date.now() + 60_000,
+        data,
+      };
+      return data;
+    }
+  } catch (err) {
+    console.warn(JSON.stringify({ event: "changelog_assets_fallback", error: String(err) }));
+  }
+
+  return (
+    cachedChangelogSnapshot?.data ?? {
+      version: "changelog-empty",
+      generatedAt: new Date().toISOString(),
+      inventory: {
+        totalLivers: 0,
+        activeLivers: 0,
+        graduatedLivers: 0,
+        totalGroups: 0,
+        totalEvents: 0,
+        totalRelations: 0,
+        totalStreams: 0,
+        totalOfficialChannels: 0,
+        totalClips: 0,
+        totalEdges: 0,
+      },
+      stats: {
+        totalSiteUpdates: 0,
+        totalDataChanges: 0,
+        latestLoopNumber: 0,
+        latestUpdateDate: new Date().toISOString().slice(0, 10),
+      },
+      siteUpdates: [],
+      dataChanges: [],
+      dailyAutoIngestion: [],
+      communityReflections: [],
+    }
+  );
+}
+
+app.get("/api/changelog", async (c) => {
+  const base = await loadChangelogSnapshot(c.env, c.req.url);
+  let liveFeed:
+    | {
+        d1Streams?: number;
+        d1Clips?: number;
+        recentStreams: Array<{
+          id: string;
+          title: string;
+          publishedAt: string;
+          updatedAt: string;
+          mediaFormat: string;
+          hostLiverId: string;
+        }>;
+        recentClips: Array<{
+          id: string;
+          title: string;
+          publishedAt: string;
+          updatedAt: string;
+          mediaFormat: string;
+          clipChannelName: string;
+          sourceVideoUrl: string;
+          youtubeVideoId: string;
+        }>;
+      }
+    | undefined;
+  let communityReflections: CommunityReflectionItem[] = [...base.communityReflections];
+
+  if (c.env.DB) {
+    try {
+      const streamCountRow = await c.env.DB.prepare("SELECT COUNT(*) AS cnt FROM streams").first<{
+        cnt: number;
+      }>();
+      const recentStreamRows = await c.env.DB.prepare(
+        `SELECT id, title, published_at, updated_at, host_liver_id
+         FROM streams
+         WHERE is_members_only = 0
+         ORDER BY updated_at DESC, published_at DESC
+         LIMIT 8`
+      ).all<{
+        id: string;
+        title: string;
+        published_at: string;
+        updated_at: string;
+        host_liver_id: string;
+      }>();
+
+      let d1Clips: number | undefined;
+      let recentClips: NonNullable<typeof liveFeed>["recentClips"] = [];
+      try {
+        const clipCountRow = await c.env.DB.prepare("SELECT COUNT(*) AS cnt FROM clips").first<{
+          cnt: number;
+        }>();
+        d1Clips = Number(clipCountRow?.cnt ?? 0);
+        const clipRows = await c.env.DB.prepare(
+          `SELECT id, youtube_video_id, title, media_format, clip_channel_name, source_video_url, published_at, updated_at
+           FROM clips
+           WHERE is_members_only = 0
+           ORDER BY updated_at DESC, published_at DESC
+           LIMIT 8`
+        ).all<{
+          id: string;
+          youtube_video_id: string;
+          title: string;
+          media_format: string;
+          clip_channel_name: string;
+          source_video_url: string;
+          published_at: string;
+          updated_at: string;
+        }>();
+        recentClips = (clipRows.results ?? []).map((row) => ({
+          id: row.id,
+          youtubeVideoId: row.youtube_video_id,
+          title: row.title,
+          mediaFormat: row.media_format,
+          clipChannelName: row.clip_channel_name,
+          sourceVideoUrl: row.source_video_url,
+          publishedAt: row.published_at,
+          updatedAt: row.updated_at,
+        }));
+      } catch {
+        // clips table not migrated yet
+      }
+
+      liveFeed = {
+        d1Streams: Number(streamCountRow?.cnt ?? 0),
+        ...(d1Clips !== undefined ? { d1Clips } : {}),
+        recentStreams: (recentStreamRows.results ?? []).map((row) => ({
+          id: row.id,
+          title: row.title,
+          publishedAt: row.published_at,
+          updatedAt: row.updated_at,
+          mediaFormat: "stream",
+          hostLiverId: row.host_liver_id,
+        })),
+        recentClips,
+      };
+
+      // Only expose approved & reflected Loop C items (never rejected/held/pending/client_id_hash)
+      const subRows = await c.env.DB.prepare(
+        `SELECT id, text_content, category, pr_url, created_at
+         FROM submissions
+         WHERE decision = 'approve_for_research'
+           AND research_status IN ('verified_tier1', 'pr_created_tier2')
+           AND text_content IS NOT NULL
+         ORDER BY created_at DESC
+         LIMIT 15`
+      ).all<{
+        id: string;
+        text_content: string;
+        category: string;
+        pr_url: string | null;
+        created_at: string;
+      }>();
+
+      const fromD1: CommunityReflectionItem[] = (subRows.results ?? []).map((row) => ({
+        id: `d1-${row.id}`,
+        date: row.created_at,
+        title: row.text_content.slice(0, 120),
+        category: row.category,
+        source: "d1_submission",
+        ...(row.pr_url ? { prUrl: row.pr_url } : {}),
+      }));
+      if (fromD1.length > 0) {
+        communityReflections = [...fromD1, ...communityReflections]
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, 25);
+      }
+    } catch (err) {
+      console.warn(JSON.stringify({ event: "changelog_d1_fallback", error: String(err) }));
+    }
+  }
+
+  return c.json(
+    {
+      ...base,
+      communityReflections,
+      ...(liveFeed ? { liveFeed } : {}),
+    },
+    200,
+    { "Cache-Control": "public, max-age=120, stale-while-revalidate=300" }
+  );
 });
 
 app.get("/api/pairs/:a/:b", async (c) => {

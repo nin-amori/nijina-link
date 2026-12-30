@@ -165,6 +165,12 @@ export function generateSitemapXml(
     priority: "0.8",
   });
   pushEntry({
+    loc: `${base}/changelog`,
+    lastmod: snapshotLastmod,
+    changefreq: "daily",
+    priority: "0.7",
+  });
+  pushEntry({
     loc: `${base}/terms`,
     lastmod: snapshotLastmod,
     changefreq: "monthly",
@@ -661,6 +667,35 @@ export function buildPageSeoMeta(
         buildBreadcrumbList([
           { name: SITE_NAME, url: `${base}/` },
           { name: "統計・ランキング", url },
+        ]),
+      ],
+    };
+  }
+
+  if (path === "/changelog") {
+    const title = `更新履歴・データ変更ログ | ${SITE_NAME}`;
+    const description = `にじナ！（nijina.link）のサイト更新履歴、自律改善ログ、ライバー（${snapshot.stats.totalLivers}名）・配信（${snapshot.stats.totalStreams}件）・関係性データ・非公式切り抜きの追加・変更履歴を一覧できます。`;
+    const url = `${base}/changelog`;
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "website",
+      ogImage: defaultOgImage,
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: title,
+          url,
+          description,
+          inLanguage: "ja",
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "更新履歴・データ変更ログ", url },
         ]),
       ],
     };

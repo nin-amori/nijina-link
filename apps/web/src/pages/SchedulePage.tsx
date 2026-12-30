@@ -1,13 +1,24 @@
 import { useEffect, useMemo, useState } from "react";
-import { Cake, ChevronDown, Film, Heart, Radio, RotateCcw, Search, X } from "lucide-react";
-import type { GraphSnapshot, Liver, MediaFormat, StreamType } from "@nijina/schema";
+import { Cake, ChevronDown, Film, Heart, Radio, RotateCcw, Scissors, Search, X } from "lucide-react";
+import type {
+  ClipMediaFormat,
+  ClipSourceKind,
+  GraphSnapshot,
+  Liver,
+  MediaFormat,
+  OfficialChannel,
+  StreamType,
+  UnofficialClip,
+} from "@nijina/schema";
 import { getOshiCircle, inferMediaFormat } from "@nijina/graph-engine";
 import {
+  fetchClips,
   SCHEDULE_GAME_PRESET_KEY,
   SCHEDULE_TAB_PRESET_KEY,
   type ScheduleTab,
 } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
+import { ClipCard } from "../components/ClipCard";
 import { LiverAvatar } from "../components/LiverAvatar";
 import { StreamCard } from "../components/StreamCard";
 
@@ -46,6 +57,38 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
   // Birthday month filter state (0 = all months)
   const [birthdayMonth, setBirthdayMonth] = useState<number>(0);
 
+  // Unofficial clips state
+  const [clipsData, setClipsData] = useState<{
+    items: UnofficialClip[];
+    officialChannels: OfficialChannel[];
+    total: number;
+  } | null>(null);
+  const [clipFormat, setClipFormat] = useState<"ALL" | ClipMediaFormat>("ALL");
+  const [clipSourceKind, setClipSourceKind] = useState<"ALL" | ClipSourceKind>("ALL");
+  const [clipQuery, setClipQuery] = useState("");
+  const [visibleClipCount, setVisibleClipCount] = useState(ARCHIVE_PAGE_SIZE);
+
+  useEffect(() => {
+    let active = true;
+    fetchClips({ limit: 200 }).then((data) => {
+      if (active && data) {
+        setClipsData({
+          items: data.items,
+          officialChannels: data.officialChannels,
+          total: data.counts.all,
+        });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const officialChannelMap = useMemo(
+    () => new Map((clipsData?.officialChannels ?? []).map((c) => [c.id, c])),
+    [clipsData?.officialChannels]
+  );
+
   const liverMap = useMemo(
     () => new Map<string, Liver>(snapshot.livers.map((l) => [l.id, l])),
     [snapshot.livers]
@@ -55,6 +98,39 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
     () => getOshiCircle(snapshot.edges, oshiIds),
     [snapshot.edges, oshiIds]
   );
+
+  const filteredClips = useMemo(() => {
+    const list = clipsData?.items ?? [];
+    const cq = clipQuery.trim().toLowerCase();
+    return list.filter((clip) => {
+      if (onlyCircle) {
+        const hitSource = clip.sourceLiverId ? circle.has(clip.sourceLiverId) : false;
+        const hitParticipant = clip.participantIds.some((id) => circle.has(id));
+        if (!hitSource && !hitParticipant) return false;
+      }
+      if (clipFormat !== "ALL" && clip.mediaFormat !== clipFormat) return false;
+      if (clipSourceKind !== "ALL" && clip.sourceChannelKind !== clipSourceKind) return false;
+      if (cq) {
+        const hitTitle = clip.title.toLowerCase().includes(cq);
+        const hitCh = clip.clipChannelName.toLowerCase().includes(cq);
+        const hitGame = (clip.gameTag ?? "").toLowerCase().includes(cq);
+        const hitParticipant = clip.participantIds.some((id) => {
+          const l = liverMap.get(id);
+          return l
+            ? l.nameJa.toLowerCase().includes(cq) || l.nameEn.toLowerCase().includes(cq)
+            : false;
+        });
+        if (!hitTitle && !hitCh && !hitGame && !hitParticipant) return false;
+      }
+      return true;
+    });
+  }, [clipsData?.items, onlyCircle, circle, clipFormat, clipSourceKind, clipQuery, liverMap]);
+
+  const visibleClips = useMemo(
+    () => filteredClips.slice(0, visibleClipCount),
+    [filteredClips, visibleClipCount]
+  );
+  const remainingClips = Math.max(0, filteredClips.length - visibleClips.length);
 
   const allUpcoming = useMemo(
     () =>
@@ -74,7 +150,12 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
   const [activeTab, setActiveTab] = useState<ScheduleTab>(() => {
     try {
       const presetTab = sessionStorage.getItem(SCHEDULE_TAB_PRESET_KEY);
-      if (presetTab === "archives" || presetTab === "live" || presetTab === "birthdays") {
+      if (
+        presetTab === "archives" ||
+        presetTab === "clips" ||
+        presetTab === "live" ||
+        presetTab === "birthdays"
+      ) {
         sessionStorage.removeItem(SCHEDULE_TAB_PRESET_KEY);
         return presetTab;
       }
@@ -283,6 +364,7 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
 
   const tabs: Array<{ id: ScheduleTab; label: string; count: number; icon: typeof Film; liveDot?: boolean }> = [
     { id: "archives", label: "公開アーカイブ", count: archiveStreams.length, icon: Film },
+    { id: "clips", label: "非公式切り抜き", count: clipsData?.total ?? 0, icon: Scissors },
     { id: "live", label: "LIVE・予定", count: allUpcoming.length, icon: Radio, liveDot: hasLiveNow },
     { id: "birthdays", label: "誕生日カレンダー", count: sortedBirthdays.length, icon: Cake },
   ];
@@ -354,9 +436,10 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
       {/* Tab 1: Public Archive Search */}
       {activeTab === "archives" && (
         <section
+          key="archives"
           id="archive-search"
           role="tabpanel"
-          className="editorial-card space-y-4 rounded-3xl p-4 sm:p-6"
+          className="tab-panel-enter editorial-card space-y-4 rounded-3xl p-4 sm:p-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="flex items-center gap-2 text-lg font-bold tracking-[-0.02em] text-zinc-950">
@@ -564,9 +647,138 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
         </section>
       )}
 
+      {/* Tab 1.5: Unofficial Clips & Clip Shorts */}
+      {activeTab === "clips" && (
+        <section
+          key="clips"
+          role="tabpanel"
+          className="tab-panel-enter editorial-card space-y-4 rounded-3xl p-4 sm:p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="flex items-center gap-2 text-lg font-bold tracking-[-0.02em] text-zinc-950">
+              <Scissors className="h-4.5 w-4.5 shrink-0 text-amber-600" />
+              非公式切り抜き（動画・ショート）
+            </h2>
+            <span className="tabular-nums shrink-0 rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700">
+              {`${filteredClips.length} 件`}
+            </span>
+          </div>
+
+          <p className="rounded-2xl border border-emerald-200/70 bg-emerald-50/60 px-3.5 py-2.5 text-xs leading-relaxed text-emerald-900">
+            概要欄に切り抜き元の動画URLが記載され、その元動画のチャンネルが公式ライバーまたはにじさんじ公式チャンネルと確認できた公開の非公式切り抜き動画・ショートのみを蓄積しています（メンバーシップ限定は除外）。
+          </p>
+
+          <div className="space-y-3 rounded-2xl border border-slate-100 bg-slate-50/80 p-3 sm:p-4">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                type="search"
+                value={clipQuery}
+                onChange={(e) => {
+                  setClipQuery(e.target.value);
+                  setVisibleClipCount(ARCHIVE_PAGE_SIZE);
+                }}
+                placeholder="タイトル・切り抜きch名・ゲーム名・ライバー名で検索..."
+                aria-label="非公式切り抜きを検索"
+                className="w-full min-w-0 rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+              />
+              {clipQuery && (
+                <button
+                  type="button"
+                  onClick={() => setClipQuery("")}
+                  aria-label="検索語をクリア"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <label className="flex min-w-0 flex-col gap-1">
+                <span className="text-[11px] font-bold text-slate-600">形式</span>
+                <select
+                  value={clipFormat}
+                  onChange={(e) => {
+                    setClipFormat(e.target.value as "ALL" | ClipMediaFormat);
+                    setVisibleClipCount(ARCHIVE_PAGE_SIZE);
+                  }}
+                  aria-label="切り抜き形式フィルタ"
+                  className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                >
+                  <option value="ALL">すべて（動画・ショート）</option>
+                  <option value="video">切り抜き動画</option>
+                  <option value="short">切り抜きショート</option>
+                </select>
+              </label>
+
+              <label className="flex min-w-0 flex-col gap-1">
+                <span className="text-[11px] font-bold text-slate-600">切り抜き元チャンネル</span>
+                <select
+                  value={clipSourceKind}
+                  onChange={(e) => {
+                    setClipSourceKind(e.target.value as "ALL" | ClipSourceKind);
+                    setVisibleClipCount(ARCHIVE_PAGE_SIZE);
+                  }}
+                  aria-label="切り抜き元種別フィルタ"
+                  className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                >
+                  <option value="ALL">すべて（ライバー・公式ch）</option>
+                  <option value="liver">公式ライバー個人ch</option>
+                  <option value="official_channel">にじさんじ公式ch・ユニットch</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          {visibleClips.length > 0 ? (
+            <>
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {visibleClips.map((clip) => (
+                  <ClipCard
+                    key={clip.id}
+                    clip={clip}
+                    liverMap={liverMap}
+                    officialChannelMap={officialChannelMap}
+                    inOshiCircle={
+                      (clip.sourceLiverId ? circle.has(clip.sourceLiverId) : false) ||
+                      clip.participantIds.some((id) => circle.has(id))
+                    }
+                    onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
+                    onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                    onSelectGameTag={handleSelectCardGameTag}
+                  />
+                ))}
+              </div>
+              {remainingClips > 0 && (
+                <div className="flex flex-col items-center gap-1.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleClipCount((c) => c + ARCHIVE_PAGE_SIZE)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-5 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
+                  >
+                    <ChevronDown className="h-4 w-4" />
+                    {`さらに${Math.min(ARCHIVE_PAGE_SIZE, remainingClips)}件表示`}
+                  </button>
+                  <p className="text-[11px] text-slate-500">
+                    {`${visibleClips.length} / ${filteredClips.length} 件を表示中`}
+                  </p>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-10 text-center text-xs font-semibold text-slate-500">
+              {clipsData === null
+                ? "非公式切り抜きを読み込み中..."
+                : "条件に一致する非公式切り抜きはまだ登録されていません。"}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Tab 2: LIVE & Upcoming */}
       {activeTab === "live" && (
-        <section role="tabpanel" className="space-y-4">
+        <section key="live" role="tabpanel" className="tab-panel-enter space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
               <Radio className="h-5 w-5 text-rose-500" />
@@ -582,17 +794,24 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
 
           {upcoming.length > 0 ? (
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {upcoming.map((stream) => (
-                <StreamCard
+              {upcoming.map((stream, idx) => (
+                <div
                   key={stream.id}
-                  stream={stream}
-                  liverMap={liverMap}
-                  inOshiCircle={stream.participantIds.some((id) => circle.has(id))}
-                  onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
-                  onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
-                  onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
-                  onSelectGameTag={handleSelectCardGameTag}
-                />
+                  className="stagger-item flex"
+                  style={{ "--stagger-i": Math.min(idx, 10) } as React.CSSProperties}
+                >
+                  <div className="flex w-full flex-col [&>article]:flex-1">
+                    <StreamCard
+                      stream={stream}
+                      liverMap={liverMap}
+                      inOshiCircle={stream.participantIds.some((id) => circle.has(id))}
+                      onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
+                      onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
+                      onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                      onSelectGameTag={handleSelectCardGameTag}
+                    />
+                  </div>
+                </div>
               ))}
             </div>
           ) : allUpcoming.length === 0 ? (
@@ -637,8 +856,9 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
       {/* Tab 3: Birthday Calendar */}
       {activeTab === "birthdays" && (
         <section
+          key="birthdays"
           role="tabpanel"
-          className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
+          className="tab-panel-enter editorial-card rounded-3xl p-4 sm:p-6"
         >
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
@@ -692,15 +912,16 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
 
           {filteredBirthdays.length > 0 ? (
             <div className="grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              {filteredBirthdays.map((liver) => (
+              {filteredBirthdays.map((liver, idx) => (
                 <button
                   key={liver.id}
                   type="button"
                   onClick={() => onNavigate(`/livers/${liver.slug}`)}
-                  className={`flex min-w-0 items-center gap-2.5 rounded-2xl border p-2.5 text-left transition hover:border-indigo-300 hover:bg-indigo-50 ${
+                  style={{ "--stagger-i": Math.min(idx, 11) } as React.CSSProperties}
+                  className={`${idx < 12 ? "stagger-item " : ""}pressable flex min-w-0 items-center gap-2.5 rounded-2xl border p-2.5 text-left hover:border-zinc-900/20 hover:bg-white hover:shadow-sm ${
                     circle.has(liver.id) && oshiIds.length > 0
-                      ? "border-pink-200 bg-pink-50/40"
-                      : "border-slate-200 bg-slate-50/60"
+                      ? "border-rose-200 bg-rose-50/40"
+                      : "border-zinc-900/[0.06] bg-zinc-50/60"
                   }`}
                 >
                   <LiverAvatar

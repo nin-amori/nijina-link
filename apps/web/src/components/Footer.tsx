@@ -18,6 +18,7 @@ export function Footer({ onNavigate }: FooterProps) {
   ];
 
   const infoLinks = [
+    { path: "/changelog", label: "更新履歴・データログ" },
     { path: "/terms", label: "利用規約" },
     { path: "/privacy", label: "プライバシーポリシー" },
   ];
@@ -58,7 +59,7 @@ export function Footer({ onNavigate }: FooterProps) {
                         e.preventDefault();
                         onNavigate(link.path);
                       }}
-                      className="font-semibold text-zinc-600 transition hover:text-zinc-950 hover:underline"
+                      className="inline-block font-semibold text-zinc-600 underline-offset-4 transition-all duration-200 hover:translate-x-0.5 hover:text-zinc-950 hover:underline"
                     >
                       {link.label}
                     </a>
@@ -78,7 +79,7 @@ export function Footer({ onNavigate }: FooterProps) {
                         e.preventDefault();
                         onNavigate(link.path);
                       }}
-                      className="font-semibold text-zinc-600 transition hover:text-zinc-950 hover:underline"
+                      className="inline-block font-semibold text-zinc-600 underline-offset-4 transition-all duration-200 hover:translate-x-0.5 hover:text-zinc-950 hover:underline"
                     >
                       {link.label}
                     </a>
@@ -89,9 +90,9 @@ export function Footer({ onNavigate }: FooterProps) {
                     href="/feed.xml"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-zinc-600 transition hover:text-zinc-950 hover:underline"
+                    className="group inline-flex items-center gap-1 font-semibold text-zinc-600 underline-offset-4 transition-all duration-200 hover:translate-x-0.5 hover:text-zinc-950 hover:underline"
                   >
-                    <Rss className="h-3.5 w-3.5 shrink-0" />
+                    <Rss className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:-rotate-12" />
                     RSS / Atom
                   </a>
                 </li>
@@ -100,7 +101,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     href="https://x.com/nin_amori"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-zinc-600 transition hover:text-zinc-950 hover:underline"
+                    className="inline-block font-semibold text-zinc-600 underline-offset-4 transition-all duration-200 hover:translate-x-0.5 hover:text-zinc-950 hover:underline"
                   >
                     運営: Amori (@nin_amori)
                   </a>

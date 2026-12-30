@@ -1,0 +1,456 @@
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { stringify as stringifyYaml } from "yaml";
+import type { Liver, OfficialChannel, UnofficialClip } from "@nijina/schema";
+import {
+  buildClipsSnapshot,
+  buildOfficialChannelRegistry,
+  classifyClipMediaFormat,
+  extractSourceVideoUrlsFromDescription,
+  mergeClipsBalanced,
+  parseSearchResultsHtml,
+  parseWatchPageMetadata,
+  verifyUnofficialClipCandidate,
+} from "../src/clips.js";
+import { loadOfficialChannels, loadUnofficialClips } from "../src/loader.js";
+
+const ACTIVE_LIVER: Liver = {
+  id: "kanae",
+  slug: "kanae",
+  nameJa: "叶",
+  nameEn: "Kanae",
+  aliases: ["かなかな"],
+  branch: "JP",
+  status: "active",
+  debutDate: "2018-05-02",
+  birthday: "07-07",
+  colorHex: "#A8D8EA",
+  oshiMark: "🔫",
+  youtubeChannelId: "UCspv01oxUFf_MTSipURRhkA",
+  unitIds: [],
+  summaryJa: "",
+  summaryEn: "",
+};
+
+const GRADUATED_LIVER: Liver = {
+  id: "mayuzumi-kai",
+  slug: "mayuzumi-kai",
+  nameJa: "黛灰",
+  nameEn: "Mayuzumi Kai",
+  aliases: ["まゆゆ"],
+  branch: "JP",
+  status: "graduated",
+  debutDate: "2019-07-24",
+  graduatedDate: "2022-07-28",
+  birthday: "09-28",
+  colorHex: "#2D3748",
+  oshiMark: "💻",
+  youtubeChannelId: "UCb5JxV6vKlYVknoJB8TnyYg",
+  unitIds: [],
+  summaryJa: "",
+  summaryEn: "",
+};
+
+const OFFICIAL_CHANNELS: OfficialChannel[] = [
+  {
+    id: "nijisanji-official",
+    nameJa: "にじさんじ",
+    nameEn: "NIJISANJI Official",
+    branch: "JP",
+    kind: "branch",
+    youtubeChannelId: "UCX7YkU9nEeaoZbkVLVajcMg",
+    youtubeHandle: "@nijisanji",
+  },
+  {
+    id: "rof-mao-official",
+    nameJa: "ROF-MAO",
+    nameEn: "ROF-MAO",
+    branch: "JP",
+    kind: "official_unit",
+    youtubeChannelId: "UCwi4P78SVunSYAGrvC9aKcw",
+    youtubeHandle: "@ROFMAO",
+  },
+];
+
+const LIVERS = [ACTIVE_LIVER, GRADUATED_LIVER];
+const REGISTRY = buildOfficialChannelRegistry(LIVERS, OFFICIAL_CHANNELS);
+const UNOFFICIAL_CLIPPER_ID = "UCclipperTestChannel00001";
+
+describe("unofficial clip extraction & verification", () => {
+  it("extracts YouTube video URLs across formats, ignores channels & ownVideoId, and prioritizes source cues", () => {
+    const desc = [
+      "お借りしたBGM https://www.youtube.com/watch?v=BGMvideo001&t=10s",
+      "チャンネルはこちら https://www.youtube.com/@SomeClipper",
+      "チャンネルID https://www.youtube.com/channel/UCclipperTestChannel00001",
+      "プレイリストのみ https://www.youtube.com/playlist?list=PL123456",
+      "この動画自体 https://youtu.be/OWNvideo001",
+      "▼元配信はこちら！",
+      "https://www.youtube.com/live/SRCvideo001?si=abc123",
+      "こちらも参考: https://m.youtube.com/watch?v=SRCvideo002&feature=share",
+      "ショート元: https://www.youtube.com/shorts/SRCvideo003",
+      "埋め込み: https://www.youtube.com/embed/SRCvideo004",
+      "短縮: https://youtu.be/SRCvideo005?t=42",
+    ].join("\n");
+
+    const extracted = extractSourceVideoUrlsFromDescription(desc, "OWNvideo001");
+    expect(extracted.map((x) => x.videoId)).toEqual([
+      "SRCvideo001",
+      "BGMvideo001",
+      "SRCvideo002",
+      "SRCvideo003",
+      "SRCvideo004",
+      "SRCvideo005",
+    ]);
+    expect(extracted[0]).toEqual({
+      videoId: "SRCvideo001",
+      url: "https://www.youtube.com/live/SRCvideo001?si=abc123",
+      canonicalUrl: "https://www.youtube.com/watch?v=SRCvideo001",
+      hasSourceCue: true,
+    });
+    expect(extracted[1]!.hasSourceCue).toBe(false);
+    expect(extracted[extracted.length - 1]!.hasSourceCue).toBe(false);
+  });
+
+  it("parses watch page metadata even when description contains '};' characters", () => {
+    const playerResponse = {
+      videoDetails: {
+        videoId: "CLPvideo001",
+        title: "叶の爆笑シーン【にじさんじ切り抜き】",
+        shortDescription: "コード例: const a = {}; 元配信: https://www.youtube.com/watch?v=SRCvideo001",
+        channelId: UNOFFICIAL_CLIPPER_ID,
+        author: "テスト切り抜きch",
+        isLiveContent: false,
+      },
+      microformat: {
+        playerMicroformatRenderer: {
+          publishDate: "2026-12-29T10:00:00-08:00",
+          canonicalUrl: "https://www.youtube.com/shorts/CLPvideo001",
+          isShortsEligible: true,
+          ownerChannelName: "テスト切り抜きch",
+          externalChannelId: UNOFFICIAL_CLIPPER_ID,
+        },
+      },
+    };
+    const html = `<html><head></head><body><script>var ytInitialPlayerResponse = ${JSON.stringify(
+      playerResponse
+    )};var extra = 1;</script></body></html>`;
+
+    const meta = parseWatchPageMetadata(html);
+    expect(meta).not.toBeNull();
+    expect(meta!.videoId).toBe("CLPvideo001");
+    expect(meta!.channelId).toBe(UNOFFICIAL_CLIPPER_ID);
+    expect(meta!.isShortsEligible).toBe(true);
+    expect(meta!.description).toContain("SRCvideo001");
+    expect(classifyClipMediaFormat(meta!)).toBe("short");
+  });
+
+  it("parses search results HTML for both regular videos and Shorts", () => {
+    const ytInitialData = {
+      contents: [
+        {
+          videoRenderer: {
+            videoId: "VIDsearch01",
+            navigationEndpoint: {
+              commandMetadata: { webCommandMetadata: { url: "/watch?v=VIDsearch01" } },
+            },
+          },
+        },
+        {
+          reelItemRenderer: {
+            videoId: "SHRTsrch001",
+          },
+        },
+        {
+          shortsLockupViewModel: {
+            entityId: "shorts-shelf-item-SHRTsrch002",
+            onTap: { url: "/shorts/SHRTsrch002" },
+          },
+        },
+      ],
+    };
+    const html = `<script>var ytInitialData = ${JSON.stringify(ytInitialData)};</script>`;
+    const parsed = parseSearchResultsHtml(html);
+    expect(parsed).toEqual([
+      { videoId: "VIDsearch01", hintedFormat: "video" },
+      { videoId: "SHRTsrch001", hintedFormat: "short" },
+      { videoId: "SHRTsrch002", hintedFormat: "short" },
+    ]);
+  });
+
+  it("accepts unofficial clip video sourced from an active liver", async () => {
+    const res = await verifyUnofficialClipCandidate(
+      {
+        videoId: "CLPvideo002",
+        title: "叶の神プレイまとめ【切り抜き】",
+        description: "元配信: https://www.youtube.com/live/SRCkanae001",
+        clipChannelId: UNOFFICIAL_CLIPPER_ID,
+        clipChannelName: "切り抜き職人",
+        publishedAt: "2026-12-30T01:00:00Z",
+        defaultFormat: "video",
+      },
+      {
+        livers: LIVERS,
+        officialRegistry: REGISTRY,
+        knownStreamByVideoId: new Map([
+          ["SRCkanae001", { streamId: "rss-SRCkanae001", channelId: ACTIVE_LIVER.youtubeChannelId }],
+        ]),
+        resolveSourceVideoChannel: async () => {
+          throw new Error("Should not hit network when knownStreamByVideoId matches");
+        },
+      }
+    );
+
+    expect(res.accepted).toBe(true);
+    if (!res.accepted) return;
+    expect(res.clip.mediaFormat).toBe("video");
+    expect(res.clip.sourceChannelKind).toBe("liver");
+    expect(res.clip.sourceLiverId).toBe("kanae");
+    expect(res.clip.sourceStreamId).toBe("rss-SRCkanae001");
+    expect(res.clip.participantIds).toContain("kanae");
+    expect(res.clip.isMembersOnly).toBe(false);
+  });
+
+  it("accepts unofficial clip Short sourced from a graduated liver", async () => {
+    const res = await verifyUnofficialClipCandidate(
+      {
+        videoId: "CLPshort001",
+        title: "伝説の黛灰の名言 #shorts",
+        description: "切り抜き元 https://youtu.be/SRCmayu0001",
+        clipChannelId: UNOFFICIAL_CLIPPER_ID,
+        clipChannelName: "思い出切り抜き",
+        publishedAt: "2026-12-29T00:00:00Z",
+        isShortsEligible: true,
+      },
+      {
+        livers: LIVERS,
+        officialRegistry: REGISTRY,
+        resolveSourceVideoChannel: async (id) =>
+          id === "SRCmayu0001" ? GRADUATED_LIVER.youtubeChannelId : null,
+      }
+    );
+
+    expect(res.accepted).toBe(true);
+    if (!res.accepted) return;
+    expect(res.clip.mediaFormat).toBe("short");
+    expect(res.clip.sourceChannelKind).toBe("liver");
+    expect(res.clip.sourceLiverId).toBe("mayuzumi-kai");
+  });
+
+  it("accepts unofficial clip sourced from official NIJISANJI or unit channels", async () => {
+    for (const ch of OFFICIAL_CHANNELS) {
+      const res = await verifyUnofficialClipCandidate(
+        {
+          videoId: "CLPoff00001",
+          title: "公式企画の神シーン切り抜き",
+          description: "元動画 https://www.youtube.com/watch?v=SRCoff00001",
+          clipChannelId: UNOFFICIAL_CLIPPER_ID,
+          clipChannelName: "公式ファン切り抜き",
+          publishedAt: "2026-12-28T00:00:00Z",
+        },
+        {
+          livers: LIVERS,
+          officialRegistry: REGISTRY,
+          resolveSourceVideoChannel: async () => ch.youtubeChannelId,
+        }
+      );
+
+      expect(res.accepted).toBe(true);
+      if (!res.accepted) continue;
+      expect(res.clip.sourceChannelKind).toBe("official_channel");
+      expect(res.clip.sourceOfficialChannelId).toBe(ch.id);
+      expect(res.clip.sourceLiverId).toBeUndefined();
+    }
+  });
+
+  it("accepts when 1st URL is non-official BGM and 2nd URL is official liver stream", async () => {
+    const res = await verifyUnofficialClipCandidate(
+      {
+        videoId: "CLPmulti001",
+        title: "叶の面白トーク切り抜き",
+        description:
+          "BGM: https://www.youtube.com/watch?v=BGMnonOff01\nアーカイブ: https://www.youtube.com/watch?v=SRCliver001",
+        clipChannelId: UNOFFICIAL_CLIPPER_ID,
+        clipChannelName: "切り抜きch",
+        publishedAt: "2026-12-28T12:00:00Z",
+      },
+      {
+        livers: LIVERS,
+        officialRegistry: REGISTRY,
+        resolveSourceVideoChannel: async (id) => {
+          if (id === "BGMnonOff01") return "UCnonOfficialBGMChannel01";
+          if (id === "SRCliver001") return ACTIVE_LIVER.youtubeChannelId;
+          return null;
+        },
+      }
+    );
+
+    expect(res.accepted).toBe(true);
+    if (!res.accepted) return;
+    expect(res.clip.sourceVideoId).toBe("SRCliver001");
+  });
+
+  it("rejects clips without source URL, from non-official source, by official channels, or members-only", async () => {
+    const noUrl = await verifyUnofficialClipCandidate(
+      {
+        videoId: "CLPrej00001",
+        title: "URLなし切り抜き",
+        description: "楽しかった！ #にじさんじ",
+        clipChannelId: UNOFFICIAL_CLIPPER_ID,
+        clipChannelName: "ch",
+        publishedAt: "2026-12-30T00:00:00Z",
+      },
+      {
+        livers: LIVERS,
+        officialRegistry: REGISTRY,
+        resolveSourceVideoChannel: async () => ACTIVE_LIVER.youtubeChannelId,
+      }
+    );
+    expect(noUrl).toEqual({ accepted: false, reason: "no_source_video_url" });
+
+    const nonOfficialSource = await verifyUnofficialClipCandidate(
+      {
+        videoId: "CLPrej00002",
+        title: "別事務所切り抜き",
+        description: "元配信 https://www.youtube.com/watch?v=SRCother001",
+        clipChannelId: UNOFFICIAL_CLIPPER_ID,
+        clipChannelName: "ch",
+        publishedAt: "2026-12-30T00:00:00Z",
+      },
+      {
+        livers: LIVERS,
+        officialRegistry: REGISTRY,
+        resolveSourceVideoChannel: async () => "UCotherAgencyChannel00001",
+      }
+    );
+    expect(nonOfficialSource).toEqual({
+      accepted: false,
+      reason: "source_channel_not_official",
+    });
+
+    const officialUpload = await verifyUnofficialClipCandidate(
+      {
+        videoId: "CLPrej00003",
+        title: "本人ショート切り抜き",
+        description: "元配信 https://www.youtube.com/watch?v=SRCkanae001",
+        clipChannelId: ACTIVE_LIVER.youtubeChannelId,
+        clipChannelName: "Kanae Channel",
+        publishedAt: "2026-12-30T00:00:00Z",
+      },
+      {
+        livers: LIVERS,
+        officialRegistry: REGISTRY,
+        resolveSourceVideoChannel: async () => ACTIVE_LIVER.youtubeChannelId,
+      }
+    );
+    expect(officialUpload).toEqual({ accepted: false, reason: "official_channel_upload" });
+
+    const membersOnly = await verifyUnofficialClipCandidate(
+      {
+        videoId: "CLPrej00004",
+        title: "【メン限】切り抜き",
+        description: "元配信 https://www.youtube.com/watch?v=SRCkanae001",
+        clipChannelId: UNOFFICIAL_CLIPPER_ID,
+        clipChannelName: "ch",
+        publishedAt: "2026-12-30T00:00:00Z",
+      },
+      {
+        livers: LIVERS,
+        officialRegistry: REGISTRY,
+        resolveSourceVideoChannel: async () => ACTIVE_LIVER.youtubeChannelId,
+      }
+    );
+    expect(membersOnly).toEqual({ accepted: false, reason: "members_only" });
+  });
+
+  it("merges clips preferring short over video and builds accurate snapshot stats", () => {
+    const base: UnofficialClip = {
+      id: "clip-CLPmerge001",
+      youtubeVideoId: "CLPmerge001",
+      title: "Merge Test",
+      description: "",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "ch",
+      sourceVideoId: "SRCkanae001",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=SRCkanae001",
+      sourceChannelId: ACTIVE_LIVER.youtubeChannelId,
+      sourceChannelKind: "liver",
+      sourceLiverId: "kanae",
+      participantIds: ["kanae"],
+      publishedAt: "2026-12-29T00:00:00Z",
+      isMembersOnly: false,
+      addedVia: "auto_sync",
+    };
+
+    const merged = mergeClipsBalanced([
+      base,
+      { ...base, mediaFormat: "short" },
+      {
+        ...base,
+        id: "clip-CLPmerge002",
+        youtubeVideoId: "CLPmerge002",
+        sourceChannelId: OFFICIAL_CHANNELS[0]!.youtubeChannelId,
+        sourceChannelKind: "official_channel",
+        sourceLiverId: undefined,
+        sourceOfficialChannelId: OFFICIAL_CHANNELS[0]!.id,
+      },
+    ]);
+
+    expect(merged).toHaveLength(2);
+    expect(merged.find((c) => c.youtubeVideoId === "CLPmerge001")?.mediaFormat).toBe("short");
+
+    const snap = buildClipsSnapshot(merged, OFFICIAL_CHANNELS);
+    expect(snap.stats).toEqual({
+      totalClips: 2,
+      videoClips: 1,
+      shortClips: 1,
+      clipChannels: 1,
+      liverSourcedClips: 1,
+      officialChannelSourcedClips: 1,
+    });
+  });
+
+  it("loads repository official-channels.yaml cleanly and validates unofficial clip integrity", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoOfficial = loadOfficialChannels(repoDataDir);
+    expect(repoOfficial.length).toBeGreaterThanOrEqual(10);
+    expect(repoOfficial.some((c) => c.youtubeChannelId === "UCX7YkU9nEeaoZbkVLVajcMg")).toBe(true);
+
+    const tmp = mkdtempSync(join(tmpdir(), "nijina-clips-test-"));
+    try {
+      mkdirSync(join(tmp, "channels"), { recursive: true });
+      mkdirSync(join(tmp, "clips"), { recursive: true });
+      writeFileSync(join(tmp, "channels", "official-channels.yaml"), stringifyYaml(OFFICIAL_CHANNELS));
+      writeFileSync(
+        join(tmp, "clips", "unofficial-clips.yaml"),
+        stringifyYaml([
+          {
+            id: "clip-BADoff00001",
+            youtubeVideoId: "BADoff00001",
+            title: "Should fail",
+            description: "",
+            mediaFormat: "video",
+            clipChannelId: ACTIVE_LIVER.youtubeChannelId,
+            clipChannelName: "Official",
+            sourceVideoId: "SRCkanae001",
+            sourceVideoUrl: "https://www.youtube.com/watch?v=SRCkanae001",
+            sourceChannelId: ACTIVE_LIVER.youtubeChannelId,
+            sourceChannelKind: "liver",
+            sourceLiverId: "kanae",
+            participantIds: ["kanae"],
+            publishedAt: "2026-12-30T00:00:00Z",
+            isMembersOnly: false,
+            addedVia: "auto_sync",
+          },
+        ])
+      );
+      expect(() => loadUnofficialClips(tmp, LIVERS, OFFICIAL_CHANNELS)).toThrow(
+        /Official channel upload prohibited/
+      );
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+});

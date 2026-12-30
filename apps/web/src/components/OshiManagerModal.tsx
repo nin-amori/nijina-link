@@ -162,25 +162,25 @@ export function OshiManagerModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 backdrop-blur-sm sm:p-4"
+      className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/45 p-3 backdrop-blur-sm sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="マイ推し管理"
     >
       <div
-        className="max-h-[85vh] w-full max-w-lg overflow-x-hidden overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6"
+        className="modal-panel-enter max-h-[85vh] w-full max-w-lg overflow-x-hidden overflow-y-auto rounded-3xl border border-zinc-900/10 bg-white p-4 shadow-[0_28px_72px_-20px_rgba(9,9,11,0.38)] sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-pink-50 px-2.5 py-0.5 text-[11px] font-bold text-pink-700">
-              <Heart className="h-3.5 w-3.5 fill-pink-500 text-pink-500" />
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
+              <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
               {`マイ推し ${registeredLivers.length}名`}
             </div>
-            <h2 className="mt-1.5 text-lg font-extrabold text-slate-900">マイ推し管理・共有</h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <h2 className="mt-1.5 text-lg font-extrabold tracking-[-0.02em] text-zinc-950">マイ推し管理・共有</h2>
+            <p className="mt-0.5 text-xs text-zinc-500">
               登録データはお使いのブラウザに保存されます。URL共有やJSONバックアップで引き継ぎ可能です。
             </p>
           </div>
@@ -188,7 +188,7 @@ export function OshiManagerModal({
             type="button"
             onClick={onClose}
             aria-label="閉じる"
-            className="shrink-0 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="pressable shrink-0 rounded-full p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-800"
           >
             <X className="h-5 w-5" />
           </button>
@@ -196,7 +196,7 @@ export function OshiManagerModal({
 
         {/* Registered Oshi List */}
         <section className="mt-4">
-          <h3 className="text-xs font-bold text-slate-700">登録中の推しライバー</h3>
+          <h3 className="text-xs font-bold text-zinc-700">登録中の推しライバー</h3>
           {registeredLivers.length === 0 ? (
             <div className="mt-2 rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-5 text-center text-xs text-slate-500">
               まだ登録されていません。下の検索から1クリックで追加できます。

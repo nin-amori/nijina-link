@@ -30,7 +30,7 @@ export function LiverAvatar({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full text-white shadow-sm ${SIZE_CLASSES[size]}`}
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full text-white shadow-sm transition-transform duration-300 ease-out ${SIZE_CLASSES[size]}`}
       style={{
         backgroundColor: colorHex,
         borderWidth: size === "xs" ? 1 : 2,

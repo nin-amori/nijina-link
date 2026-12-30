@@ -39,6 +39,7 @@ describe("seo & sitemap engine", () => {
     expect(locs).toContain("https://nijina.link/units");
     expect(locs).toContain("https://nijina.link/events");
     expect(locs).toContain("https://nijina.link/stats");
+    expect(locs).toContain("https://nijina.link/changelog");
     expect(locs).toContain("https://nijina.link/units/rof-mao");
     expect(locs).toContain("https://nijina.link/events/nijisanji-koshien-2026");
     expect(locs).toContain("https://nijina.link/terms");
@@ -181,6 +182,13 @@ describe("seo & sitemap engine", () => {
     expect(stats.canonicalUrl).toBe("https://nijina.link/stats");
     expect(stats.jsonLd.some((x) => x["@type"] === "CollectionPage")).toBe(true);
     expect(stats.jsonLd.some((x) => x["@type"] === "BreadcrumbList")).toBe(true);
+
+    const changelog = buildPageSeoMeta(snapshot, "/changelog");
+    expect(changelog.status).toBe(200);
+    expect(changelog.title).toContain("更新履歴");
+    expect(changelog.canonicalUrl).toBe("https://nijina.link/changelog");
+    expect(changelog.jsonLd.some((x) => x["@type"] === "CollectionPage")).toBe(true);
+    expect(changelog.jsonLd.some((x) => x["@type"] === "BreadcrumbList")).toBe(true);
 
     const livers = buildPageSeoMeta(snapshot, "/livers");
     expect(livers.status).toBe(200);

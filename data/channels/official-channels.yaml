@@ -1,0 +1,132 @@
+# 公式にじさんじ YouTube チャンネルマスタ（ライバー個人チャンネルは data/livers/*.yaml で管理）
+# 切り抜き元動画URLのチャンネルが本ファイルまたは data/livers/*.yaml（現役・卒業とも）に一致する場合に蓄積対象とする
+
+- id: nijisanji-official
+  nameJa: にじさんじ
+  nameEn: NIJISANJI Official
+  branch: JP
+  kind: branch
+  youtubeChannelId: UCX7YkU9nEeaoZbkVLVajcMg
+  youtubeHandle: "@nijisanji"
+
+- id: nijisanji-en-official
+  nameJa: NIJISANJI EN Official
+  nameEn: NIJISANJI EN Official
+  branch: EN
+  kind: branch
+  youtubeChannelId: UC-JSeFfovhNsEhftt1WHMvg
+  youtubeHandle: "@NIJISANJI_EN"
+
+- id: nijisanji-official-clips
+  nameJa: にじさんじ公式切り抜きチャンネル
+  nameEn: NIJISANJI Official Best Moments
+  branch: JP
+  kind: official_clips
+  youtubeChannelId: UC_T8F2CvqZOwa2kme0WwRhg
+  youtubeHandle: "@nijisanji_kirinuki"
+
+- id: nijisanji-id-official
+  nameJa: NIJISANJI ID Official
+  nameEn: NIJISANJI ID Official
+  branch: ex-ID
+  kind: branch
+  youtubeChannelId: UCbLgcjfsUaCUgJh9SVit8kw
+  youtubeHandle: "@NIJISANJIIDOfficial"
+
+- id: nijisanji-kr-official
+  nameJa: NIJISANJI KR Official
+  nameEn: NIJISANJI KR Official
+  branch: ex-KR
+  kind: branch
+  youtubeChannelId: UCStzBFfjwFYb0qSYHnzFZvw
+  youtubeHandle: "@NIJISANJIKROfficial"
+
+- id: rof-mao-official
+  nameJa: ROF-MAO
+  nameEn: ROF-MAO
+  branch: JP
+  kind: official_unit
+  youtubeChannelId: UCwi4P78SVunSYAGrvC9aKcw
+  youtubeHandle: "@ROFMAO"
+  groupId: rof-mao
+
+- id: chronoir-official
+  nameJa: ChroNoiR
+  nameEn: ChroNoiR
+  branch: JP
+  kind: official_unit
+  youtubeChannelId: UCz6vnIbgiqFT9xUcD6Bp65Q
+  youtubeHandle: "@ChroNoiR"
+  groupId: chronoir
+
+- id: valz-official
+  nameJa: VΔLZ
+  nameEn: VΔLZ
+  branch: JP
+  kind: official_unit
+  youtubeChannelId: UCh-GyPNxvjTsza0ptjnkh1w
+  youtubeHandle: "@VALZ_ch"
+  groupId: valz
+
+- id: voltaction-official
+  nameJa: VOLTACTION
+  nameEn: VOLTACTION
+  branch: JP
+  kind: official_unit
+  youtubeChannelId: UCNRh9kkByBTYLo0IJupnAug
+  youtubeHandle: "@VOLTACTION"
+  groupId: voltaction
+
+- id: nornis-official
+  nameJa: Nornis
+  nameEn: Nornis
+  branch: JP
+  kind: official_unit
+  youtubeChannelId: UCxWcO9CLti4uouUIS5IIF-Q
+  youtubeHandle: "@Nornis"
+  groupId: nornis
+
+- id: idios-official
+  nameJa: Idios
+  nameEn: Idios
+  branch: JP
+  kind: official_unit
+  youtubeChannelId: UCVj0qG8hr8On0r5uYqpGE4w
+  youtubeHandle: "@idios_official"
+  groupId: idios
+
+- id: seitokai-07-official
+  nameJa: 七次元生徒会
+  nameEn: Nanajigen Seitokai
+  branch: JP
+  kind: official_unit
+  youtubeChannelId: UCHRCp0CSacVnTVS2Z4x9xYg
+  youtubeHandle: "@seitokai_07"
+  groupId: nanajigen-seitokai
+
+- id: 3skm-official
+  nameJa: 3SKM
+  nameEn: 3SKM
+  branch: JP
+  kind: official_unit
+  youtubeChannelId: UCiphSlsDcJJQ7mDqR9Q3SdA
+  youtubeHandle: "@3SKM_nijisanji"
+  groupId: 3skm
+
+- id: ayakaki-official
+  nameJa: いずれ菖蒲か杜若
+  nameEn: Ayakaki
+  branch: JP
+  kind: official_unit
+  youtubeChannelId: UCYjdP5F0ds2D6deMo5rpoyw
+  youtubeHandle: "@Ayakaki"
+  groupId: ayakaki
+
+- id: speciale-official
+  nameJa: Speciale
+  nameEn: Speciale
+  branch: JP
+  kind: official_unit
+  youtubeChannelId: UCZzBZtqCowlyG4ZXr6R_pIw
+  youtubeHandle: "@Speciale_nijisanji"
+  groupId: speciale

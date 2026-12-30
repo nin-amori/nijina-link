@@ -9,6 +9,7 @@ export interface ParsedRssEntry {
   videoId: string;
   title: string;
   description: string;
+  fullDescription: string;
   publishedAt: string;
   mediaFormat: MediaFormat;
   excluded: boolean;
@@ -70,6 +71,21 @@ export function buildYouTubePlaylistFeeds(
   return [{ mediaFormat: "stream", url: `${channelBaseUrl}${encodeURIComponent(channelId)}` }];
 }
 
+export function buildClipChannelFeeds(
+  channelId: string,
+  playlistBaseUrl = "https://www.youtube.com/feeds/videos.xml?playlist_id=",
+  channelBaseUrl = "https://www.youtube.com/feeds/videos.xml?channel_id="
+): FeedSpec[] {
+  if (channelId.startsWith("UC") && channelId.length > 2) {
+    const rest = channelId.slice(2);
+    return [
+      { mediaFormat: "video", url: `${playlistBaseUrl}${encodeURIComponent(`UULF${rest}`)}` },
+      { mediaFormat: "short", url: `${playlistBaseUrl}${encodeURIComponent(`UUSH${rest}`)}` },
+    ];
+  }
+  return [{ mediaFormat: "video", url: `${channelBaseUrl}${encodeURIComponent(channelId)}` }];
+}
+
 export function parseYouTubeRssXml(
   xml: string,
   defaultMediaFormat: MediaFormat = "stream"
@@ -83,7 +99,8 @@ export function parseYouTubeRssXml(
     const title = decodeXmlEntities(rawTitle).replace(/\s+/g, " ").trim();
     const rawDesc =
       block.match(/<media:description>([\s\S]*?)<\/media:description>/)?.[1]?.trim() ?? "";
-    const description = decodeXmlEntities(rawDesc).replace(/\s+/g, " ").trim().slice(0, 600);
+    const fullDescription = decodeXmlEntities(rawDesc).trim();
+    const description = fullDescription.replace(/\s+/g, " ").trim().slice(0, 600);
     const publishedAt = block.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() ?? "";
     const linkHref =
       block.match(/<link[^>]*rel="alternate"[^>]*href="([^"]+)"/)?.[1]?.trim() ??
@@ -99,9 +116,10 @@ export function parseYouTubeRssXml(
       videoId,
       title,
       description,
+      fullDescription,
       publishedAt,
       mediaFormat,
-      excluded: isMembersOnlyStream({ title, description }),
+      excluded: isMembersOnlyStream({ title, description: fullDescription }),
     });
   }
   return entries;

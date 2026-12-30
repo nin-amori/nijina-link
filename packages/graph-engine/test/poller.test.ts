@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildClipChannelFeeds,
   buildYouTubePlaylistFeeds,
   computeDiffEntries,
   decodeXmlEntities,
@@ -68,6 +69,7 @@ describe("poller RSS parsing and diff-only D1 writes", () => {
         videoId: "vid00000001",
         title: `APEX & 雑談 "夜枠" 'テスト'`,
         description: "通常配信の概要欄です",
+        fullDescription: "通常配信の概要欄です",
         publishedAt: "2026-12-27T10:00:00+00:00",
         mediaFormat: "video",
         excluded: false,
@@ -76,6 +78,7 @@ describe("poller RSS parsing and diff-only D1 writes", () => {
         videoId: "sh000000001",
         title: "歌ってみたショート",
         description: "",
+        fullDescription: "",
         publishedAt: "2026-12-27T09:30:00+00:00",
         mediaFormat: "short",
         excluded: false,
@@ -84,9 +87,39 @@ describe("poller RSS parsing and diff-only D1 writes", () => {
         videoId: "vid00000002",
         title: "【メン限】まったり雑談",
         description: "",
+        fullDescription: "",
         publishedAt: "2026-12-27T09:00:00+00:00",
         mediaFormat: "video",
         excluded: true,
+      },
+    ]);
+  });
+
+  it("preserves fullDescription beyond 600 chars and builds clip channel UULF/UUSH feeds", () => {
+    const padding = "あ".repeat(650);
+    const sourceUrl = "https://www.youtube.com/live/SRCclip0001";
+    const xml = `
+      <feed>
+        <entry>
+          <yt:videoId>clp00000001</yt:videoId>
+          <title>テスト切り抜き</title>
+          <media:description>${padding} 元配信: ${sourceUrl}</media:description>
+          <published>2026-12-29T10:00:00+00:00</published>
+        </entry>
+      </feed>
+    `;
+    const parsed = parseYouTubeRssXml(xml, "video");
+    expect(parsed[0]!.description.length).toBe(600);
+    expect(parsed[0]!.fullDescription).toContain(sourceUrl);
+
+    expect(buildClipChannelFeeds("UCIeSUTOTkF9Hs7q3SGcO-Ow")).toEqual([
+      {
+        mediaFormat: "video",
+        url: "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFIeSUTOTkF9Hs7q3SGcO-Ow",
+      },
+      {
+        mediaFormat: "short",
+        url: "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHIeSUTOTkF9Hs7q3SGcO-Ow",
       },
     ]);
   });

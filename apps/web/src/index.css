@@ -7,53 +7,293 @@
 
 :root {
   color-scheme: light;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 body {
   font-family: var(--font-sans);
   background-color: #f7f7f5;
+  background-image:
+    radial-gradient(900px circle at 12% -6%, rgba(56, 189, 248, 0.045), transparent 55%),
+    radial-gradient(820px circle at 88% -4%, rgba(244, 114, 182, 0.045), transparent 52%),
+    radial-gradient(760px circle at 50% 0%, rgba(167, 139, 250, 0.03), transparent 48%);
+  background-repeat: no-repeat;
   color: #18181b;
   font-feature-settings: "palt" 1;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes rainbow-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes prism-breathe {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(1.5%, 1.5%, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popoverEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalBackdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tabPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.32);
+  }
+  65% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes routeLoader {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes shuffleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .rainbow-border {
-  background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6, #fbbf24, #34d399);
+  background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6, #fbbf24, #34d399, #38bdf8);
+  background-size: 200% 100%;
+  animation: rainbow-flow 12s linear infinite;
 }
 
 .hero-prism-surface {
-  background-color: #ffffff;
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.96);
+  isolation: isolate;
+}
+
+.hero-prism-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
   background-image:
-    radial-gradient(560px circle at 0% 0%, rgba(56, 189, 248, 0.08), transparent 60%),
-    radial-gradient(520px circle at 100% 0%, rgba(244, 114, 182, 0.07), transparent 58%),
-    radial-gradient(480px circle at 60% 100%, rgba(251, 191, 36, 0.05), transparent 60%);
+    radial-gradient(560px circle at 0% 0%, rgba(56, 189, 248, 0.1), transparent 60%),
+    radial-gradient(520px circle at 100% 0%, rgba(244, 114, 182, 0.09), transparent 58%),
+    radial-gradient(480px circle at 58% 100%, rgba(251, 191, 36, 0.07), transparent 60%),
+    radial-gradient(420px circle at 25% 85%, rgba(167, 139, 250, 0.07), transparent 60%);
+  animation: prism-breathe 14s ease-in-out infinite alternate;
 }
 
 .editorial-card {
-  background-color: #ffffff;
-  border: 1px solid rgba(24, 24, 27, 0.08);
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(24, 24, 27, 0.075);
   box-shadow:
-    0 1px 2px rgba(24, 24, 27, 0.03),
-    0 10px 24px -18px rgba(24, 24, 27, 0.16);
+    0 1px 2px rgba(24, 24, 27, 0.028),
+    0 12px 28px -20px rgba(24, 24, 27, 0.16);
 }
 
 .editorial-card-hover {
   transition:
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms var(--ease-out-expo),
     border-color 200ms ease,
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow 260ms var(--ease-out-expo),
+    background-color 200ms ease;
 }
 
 .editorial-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: rgba(24, 24, 27, 0.18);
+  transform: translateY(-3px);
+  border-color: rgba(24, 24, 27, 0.16);
+  background-color: #ffffff;
   box-shadow:
-    0 2px 4px rgba(24, 24, 27, 0.04),
-    0 16px 32px -18px rgba(24, 24, 27, 0.22);
+    0 2px 6px rgba(24, 24, 27, 0.045),
+    0 20px 38px -20px rgba(24, 24, 27, 0.24);
+}
+
+.pressable {
+  transition:
+    transform 160ms var(--ease-out-expo),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms var(--ease-smooth),
+    opacity 180ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.975);
 }
 
 .glass-card {
   background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+}
+
+.page-enter {
+  animation: pageEnter 260ms var(--ease-out-expo) both;
+}
+
+.popover-enter {
+  transform-origin: top center;
+  animation: popoverEnter 180ms var(--ease-out-expo) both;
+}
+
+.modal-backdrop-enter {
+  animation: modalBackdropEnter 180ms ease-out both;
+}
+
+.modal-panel-enter {
+  animation: modalPanelEnter 240ms var(--ease-out-expo) both;
+}
+
+.stagger-item {
+  animation: staggerIn 320ms var(--ease-out-expo) both;
+  animation-delay: calc(min(var(--stagger-i, 0), 10) * 32ms);
+}
+
+.tab-panel-enter {
+  animation: tabPanelEnter 220ms var(--ease-out-expo) both;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 420ms var(--ease-out-expo),
+    transform 420ms var(--ease-out-expo);
+}
+
+.reveal-section[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heart-pop {
+  animation: heartPop 360ms var(--ease-spring) both;
+}
+
+.bar-grow {
+  transform-origin: left center;
+  animation: barGrow 520ms var(--ease-out-expo) both;
+  animation-delay: calc(min(var(--stagger-i, 0), 12) * 28ms);
+}
+
+.shuffle-spin {
+  animation: shuffleSpin 420ms var(--ease-out-expo);
+}
+
+.route-loader-bar {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(24, 24, 27, 0.08);
+}
+
+.route-loader-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #38bdf8, #a78bfa, #f472b6, transparent);
+  animation: routeLoader 1.15s var(--ease-smooth) infinite;
 }
 
 .no-scrollbar {
@@ -63,4 +303,37 @@ body {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-border,
+  .hero-prism-surface::before,
+  .page-enter,
+  .popover-enter,
+  .modal-backdrop-enter,
+  .modal-panel-enter,
+  .stagger-item,
+  .tab-panel-enter,
+  .heart-pop,
+  .bar-grow,
+  .shuffle-spin,
+  .route-loader-bar::after {
+    animation: none !important;
+  }
+
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .editorial-card-hover,
+  .pressable {
+    transition: none !important;
+  }
+
+  .editorial-card-hover:hover,
+  .pressable:active {
+    transform: none !important;
+  }
 }

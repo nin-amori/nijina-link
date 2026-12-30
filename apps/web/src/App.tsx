@@ -43,6 +43,9 @@ const StreamDetailPage = lazy(() =>
 const StatsPage = lazy(() =>
   import("./pages/StatsPage").then((m) => ({ default: m.StatsPage }))
 );
+const ChangelogPage = lazy(() =>
+  import("./pages/ChangelogPage").then((m) => ({ default: m.ChangelogPage }))
+);
 const TermsPage = lazy(() => import("./pages/TermsPage").then((m) => ({ default: m.TermsPage })));
 const PrivacyPage = lazy(() =>
   import("./pages/PrivacyPage").then((m) => ({ default: m.PrivacyPage }))
@@ -246,6 +249,9 @@ export function App() {
     if (path === "/stats") {
       return <StatsPage snapshot={snapshot} onNavigate={navigate} />;
     }
+    if (path === "/changelog") {
+      return <ChangelogPage snapshot={snapshot} onNavigate={navigate} />;
+    }
     if (path === "/terms") {
       return <TermsPage onNavigate={navigate} />;
     }
@@ -315,9 +321,9 @@ export function App() {
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         {sharedOshiIds && (
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-pink-200 bg-pink-50 px-4 py-3 text-sm text-pink-900 shadow-sm">
+          <div className="popover-enter mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200/80 bg-rose-50/90 px-4 py-3 text-sm text-rose-900 shadow-sm backdrop-blur-sm">
             <div className="flex items-center gap-2 font-bold">
-              <Heart className="h-4 w-4 shrink-0 fill-pink-500 text-pink-500" />
+              <Heart className="heart-pop h-4 w-4 shrink-0 fill-rose-500 text-rose-500" />
               <span>
                 共有されたマイ推しリスト（{sharedOshiIds.length}名）を受け取りました
               </span>
@@ -330,7 +336,7 @@ export function App() {
                   setSharedOshiIds(null);
                   cleanOshiSearchParam();
                 }}
-                className="rounded-lg bg-pink-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-pink-700"
+                className="pressable rounded-full bg-rose-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
               >
                 上書き取り込み
               </button>
@@ -341,7 +347,7 @@ export function App() {
                   setSharedOshiIds(null);
                   cleanOshiSearchParam();
                 }}
-                className="rounded-lg border border-pink-300 bg-white px-3 py-1.5 text-xs font-bold text-pink-700 transition hover:bg-pink-100"
+                className="pressable rounded-full border border-rose-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
               >
                 今の推しに追加
               </button>
@@ -351,7 +357,7 @@ export function App() {
                   setSharedOshiIds(null);
                   cleanOshiSearchParam();
                 }}
-                className="rounded-lg px-2.5 py-1.5 text-xs font-bold text-pink-700 transition hover:bg-pink-100"
+                className="pressable rounded-full px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
               >
                 閉じる
               </button>
@@ -361,15 +367,20 @@ export function App() {
 
         <Suspense
           fallback={
-            <div className="flex min-h-[40vh] items-center justify-center">
-              <div className="text-center">
-                <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-zinc-200 border-t-zinc-900" />
-                <p className="mt-2 text-xs font-medium text-zinc-500">読み込み中...</p>
+            <div className="space-y-4">
+              <div className="route-loader-bar h-[2px] w-full rounded-full" />
+              <div className="flex min-h-[38vh] items-center justify-center">
+                <div className="editorial-card flex items-center gap-3 rounded-full px-5 py-2.5">
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-zinc-200 border-t-zinc-950" />
+                  <p className="text-xs font-semibold tracking-wide text-zinc-600">読み込み中...</p>
+                </div>
               </div>
             </div>
           }
         >
-          {renderPage()}
+          <div key={path} className="page-enter">
+            {renderPage()}
+          </div>
         </Suspense>
       </main>
 

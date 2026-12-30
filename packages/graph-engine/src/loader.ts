@@ -2,14 +2,26 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
 import {
+  ClipChannelSchema,
+  DataChangeEntrySchema,
   EventSchema,
   GroupSchema,
   LiverSchema,
+  OfficialChannelSchema,
   RelationQualifierSchema,
+  SiteUpdateEntrySchema,
   StreamSchema,
+  UnofficialClipSchema,
+  type ClipChannel,
+  type DataChangeEntry,
+  type Liver,
   type MasterDataset,
+  type OfficialChannel,
   type RelationQualifier,
+  type SiteUpdateEntry,
+  type UnofficialClip,
 } from "@nijina/schema";
+import { buildOfficialChannelRegistry } from "./clips.js";
 import { inferGameTag, isMembersOnlyStream, resolveMergedMediaFormat } from "./extractor.js";
 
 function readYamlArray<T>(filePath: string, parseItem: (raw: unknown) => T): T[] {
@@ -188,4 +200,107 @@ export function validateDatasetIntegrity(dataset: MasterDataset): void {
   if (errors.length > 0) {
     throw new Error(`Master dataset integrity check failed:\n- ${errors.join("\n- ")}`);
   }
+}
+
+export function loadOfficialChannels(dataDir: string): OfficialChannel[] {
+  const filePath = join(dataDir, "channels", "official-channels.yaml");
+  if (!existsSync(filePath)) return [];
+  const channels = readYamlArray(filePath, (item) => OfficialChannelSchema.parse(item));
+  const ids = new Set<string>();
+  const channelIds = new Set<string>();
+  for (const ch of channels) {
+    if (ids.has(ch.id)) {
+      throw new Error(`Duplicate official channel id: ${ch.id}`);
+    }
+    if (channelIds.has(ch.youtubeChannelId)) {
+      throw new Error(`Duplicate official YouTube channel id: ${ch.youtubeChannelId}`);
+    }
+    ids.add(ch.id);
+    channelIds.add(ch.youtubeChannelId);
+  }
+  return channels;
+}
+
+export function loadClipChannels(dataDir: string): ClipChannel[] {
+  const filePath = join(dataDir, "clips", "clip-channels.yaml");
+  if (!existsSync(filePath)) return [];
+  const channels = readYamlArray(filePath, (item) => ClipChannelSchema.parse(item));
+  const seen = new Set<string>();
+  for (const ch of channels) {
+    if (seen.has(ch.channelId)) {
+      throw new Error(`Duplicate clip channel id: ${ch.channelId}`);
+    }
+    seen.add(ch.channelId);
+  }
+  return channels;
+}
+
+export function loadUnofficialClips(
+  dataDir: string,
+  livers: Liver[],
+  officialChannels: OfficialChannel[]
+): UnofficialClip[] {
+  const filePath = join(dataDir, "clips", "unofficial-clips.yaml");
+  if (!existsSync(filePath)) return [];
+
+  const clips = readYamlArray(filePath, (item) => UnofficialClipSchema.parse(item));
+  const officialRegistry = buildOfficialChannelRegistry(livers, officialChannels);
+  const liverIds = new Set(livers.map((l) => l.id));
+  const officialIds = new Set(officialChannels.map((c) => c.id));
+  const errors: string[] = [];
+  const clipIds = new Set<string>();
+  const videoIds = new Set<string>();
+
+  for (const clip of clips) {
+    if (clipIds.has(clip.id)) errors.push(`Duplicate clip id: ${clip.id}`);
+    if (videoIds.has(clip.youtubeVideoId)) {
+      errors.push(`Duplicate clip youtubeVideoId: ${clip.youtubeVideoId}`);
+    }
+    clipIds.add(clip.id);
+    videoIds.add(clip.youtubeVideoId);
+
+    if (isMembersOnlyStream(clip)) {
+      errors.push(`Members-only clip prohibited: ${clip.id}`);
+    }
+    if (officialRegistry.has(clip.clipChannelId)) {
+      errors.push(`Official channel upload prohibited in unofficial clips: ${clip.id}`);
+    }
+    if (!officialRegistry.has(clip.sourceChannelId)) {
+      errors.push(`Clip ${clip.id} sourceChannelId is not official: ${clip.sourceChannelId}`);
+    }
+    if (clip.sourceLiverId && !liverIds.has(clip.sourceLiverId)) {
+      errors.push(`Clip ${clip.id} references unknown sourceLiverId: ${clip.sourceLiverId}`);
+    }
+    if (
+      clip.sourceOfficialChannelId &&
+      !officialIds.has(clip.sourceOfficialChannelId)
+    ) {
+      errors.push(
+        `Clip ${clip.id} references unknown sourceOfficialChannelId: ${clip.sourceOfficialChannelId}`
+      );
+    }
+    for (const pid of clip.participantIds) {
+      if (!liverIds.has(pid)) {
+        errors.push(`Clip ${clip.id} references unknown participantId: ${pid}`);
+      }
+    }
+  }
+
+  if (errors.length > 0) {
+    throw new Error(`Unofficial clips integrity check failed:\n- ${errors.join("\n- ")}`);
+  }
+
+  return clips;
+}
+
+export function loadChangelogReleases(dataDir: string): SiteUpdateEntry[] {
+  const filePath = join(dataDir, "changelog", "releases.yaml");
+  if (!existsSync(filePath)) return [];
+  return readYamlArray(filePath, (item) => SiteUpdateEntrySchema.parse(item));
+}
+
+export function loadDataChangeHistory(dataDir: string): DataChangeEntry[] {
+  const filePath = join(dataDir, "changelog", "data-changes.yaml");
+  if (!existsSync(filePath)) return [];
+  return readYamlArray(filePath, (item) => DataChangeEntrySchema.parse(item));
 }

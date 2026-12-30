@@ -203,7 +203,7 @@ export function LiversPage({
         {/* Filter Controls */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Branch pills */}
-          <div className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-1 rounded-full border border-zinc-900/[0.06] bg-zinc-900/[0.04] p-1">
             {BRANCH_OPTIONS.map((branch) => {
               const active = branchFilter === branch;
               const count = branchCounts[branch] ?? 0;
@@ -212,7 +212,7 @@ export function LiversPage({
                   key={branch}
                   type="button"
                   onClick={() => setBranchFilter(branch)}
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                  className={`pressable inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                     active
                       ? "bg-zinc-950 text-white shadow-sm"
                       : "text-zinc-600 hover:bg-white hover:text-zinc-950"
@@ -220,7 +220,7 @@ export function LiversPage({
                 >
                   <span>{branch === "ALL" ? "すべて" : branch}</span>
                   <span
-                    className={`text-[10px] ${active ? "text-indigo-100" : "text-slate-400"}`}
+                    className={`tabular-nums text-[10px] ${active ? "text-zinc-300" : "text-zinc-400"}`}
                   >
                     {count}
                   </span>
@@ -230,7 +230,7 @@ export function LiversPage({
           </div>
 
           {/* Status pills */}
-          <div className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-1 rounded-full border border-zinc-900/[0.06] bg-zinc-900/[0.04] p-1">
             {(
               [
                 ["ALL", "全状態"],
@@ -244,10 +244,10 @@ export function LiversPage({
                   key={status}
                   type="button"
                   onClick={() => setStatusFilter(status)}
-                  className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                  className={`pressable rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                     active
-                      ? "bg-slate-800 text-white shadow-sm"
-                      : "text-slate-600 hover:bg-white hover:text-slate-900"
+                      ? "bg-zinc-950 text-white shadow-sm"
+                      : "text-zinc-600 hover:bg-white hover:text-zinc-950"
                   }`}
                 >
                   {label}
@@ -329,7 +329,7 @@ export function LiversPage({
         </section>
       ) : (
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredLivers.map((liver) => {
+          {filteredLivers.map((liver, idx) => {
             const node = nodeMap.get(liver.id);
             const degree = node?.degree ?? 0;
             const collabCount = node?.collabCount ?? 0;
@@ -351,7 +351,8 @@ export function LiversPage({
                     onNavigate(`/livers/${liver.slug}`);
                   }
                 }}
-                className="editorial-card editorial-card-hover group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl focus:outline-none focus:ring-2 focus:ring-zinc-900/20"
+                style={{ "--stagger-i": Math.min(idx, 11) } as React.CSSProperties}
+                className={`${idx < 12 ? "stagger-item " : ""}editorial-card editorial-card-hover group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl focus:outline-none focus:ring-2 focus:ring-zinc-900/20`}
               >
                 {/* Delicate Theme Color Accent Line */}
                 <div className="h-1 w-full shrink-0" style={{ backgroundColor: liver.colorHex }} />
@@ -369,7 +370,7 @@ export function LiversPage({
                         graduated={liver.status === "graduated"}
                       />
                       <div className="min-w-0">
-                        <h2 className="truncate text-sm font-extrabold text-slate-900 group-hover:text-indigo-700">
+                        <h2 className="truncate text-sm font-bold text-zinc-900 transition-colors group-hover:text-zinc-950">
                           {primaryName}
                         </h2>
                         <p className="truncate text-[11px] font-medium text-slate-500">
@@ -390,13 +391,16 @@ export function LiversPage({
                           : `${primaryName}をマイ推しに追加`
                       }
                       aria-pressed={isOshi}
-                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
+                      className={`pressable inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
                         isOshi
-                          ? "border-pink-200 bg-pink-50 text-pink-500 hover:bg-pink-100"
-                          : "border-slate-200 bg-white text-slate-400 hover:border-pink-200 hover:bg-pink-50 hover:text-pink-500"
+                          ? "border-rose-200 bg-rose-50 text-rose-500 hover:bg-rose-100"
+                          : "border-zinc-200 bg-white text-zinc-400 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500"
                       }`}
                     >
-                      <Heart className={`h-4 w-4 ${isOshi ? "fill-pink-500" : ""}`} />
+                      <Heart
+                        key={isOshi ? "on" : "off"}
+                        className={`h-4 w-4 ${isOshi ? "heart-pop fill-rose-500" : ""}`}
+                      />
                     </button>
                   </div>
 
