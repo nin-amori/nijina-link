@@ -1818,6 +1818,79 @@ describe("inferGameTag", () => {
     );
   });
 
+  it("classifies Loop 93 expanded game titles safely without false positives", () => {
+    expect(
+      inferGameTag("年末！ o Detroit: Become Human おデトロイト！クリアまでプレイ")
+    ).toBe("Detroit: Become Human");
+    expect(
+      inferGameTag("【 ムーミン : ムーミン谷の夏まつり 】冬こそ夏祭りなんだよなッ")
+    ).toBe("ムーミン谷の夏まつり");
+    expect(inferGameTag("ウーコンでうーんこ〖 天宮こころ / #にじさんじ 〗")).toBe(
+      "黒神話：悟空"
+    );
+    expect(inferGameTag("「黒神話：悟空」で激強ボス『亡魂』に挑戦")).toBe("黒神話：悟空");
+    expect(inferGameTag("【Pratfall】れおの煌めきを頼りに進みます")).toBe("Pratfall");
+    expect(inferGameTag("犬と一緒にカモ狩り生活【One Billion Ducks/ルイス・キャミー】")).toBe(
+      "One Billion Ducks"
+    );
+    expect(inferGameTag("【sobosuba】やりたかった数字一生増やすチルパズル")).toBe("sobosuba");
+    expect(inferGameTag("【カサネメ様】VS俺様【北見遊征/にじさんじ】")).toBe("カサネメ様");
+    expect(inferGameTag("【HORSEY GAME】 horse")).toBe("HORSEY GAME");
+    expect(inferGameTag("【迷宮校舎】ヴォルタで協力ホラゲから脱出…？")).toBe("迷宮校舎");
+    expect(inferGameTag("ちぎっては投げ！【What the Buck?!/ルイス・キャミー】")).toBe(
+      "What the Buck?!"
+    );
+    expect(inferGameTag("【デスバーガー】人食いバーガーに食物連鎖をわからせる")).toBe(
+      "デスバーガー"
+    );
+    expect(inferGameTag("【タンポポは耐える。】タンポポになって耐えたい")).toBe(
+      "タンポポは耐える。"
+    );
+    expect(inferGameTag("誰もがノスタルジックになれる名作『ぼくのなつやすみ2』")).toBe(
+      "ぼくのなつやすみ"
+    );
+    expect(inferGameTag("【 ito 】7周年を迎える同期は価値観も合っているのか")).toBe("ito");
+    expect(inferGameTag("月ノ美兎のいとこ話")).toBeUndefined();
+    expect(inferGameTag("生命を生み出し文明を築くシミュレーションゲーム『Spore』")).toBe(
+      "Spore"
+    );
+    expect(inferGameTag("アイドル事務所を立ち上げる神ゲー『シャインポスト Be Your アイドル！』")).toBe(
+      "シャインポスト Be Your アイドル！"
+    );
+    expect(inferGameTag("【THE HOUSE OF THE DEAD2 Remake】")).toBe("THE HOUSE OF THE DEAD");
+    expect(inferGameTag("THIS GAME WAS SO CRAZY!! 【Nuclear Nightmare】")).toBe(
+      "Nuclear Nightmare"
+    );
+    expect(inferGameTag("【3/14 twitchアーカイブ】【A Dance Of Fire and Ice】")).toBe(
+      "A Dance of Fire and Ice"
+    );
+    expect(inferGameTag("【산나비】 사슬팔의 오준장과 엔딩까지 가기")).toBe("SANABI");
+    expect(inferGameTag("【IN STARS AND TIME】I'm back in the time loop")).toBe(
+      "IN STARS AND TIME"
+    );
+    expect(inferGameTag("【Survival Quiz CITY｜コラボ後編】")).toBe("Survival Quiz CITY");
+    expect(inferGameTag("【コラボ動画】『ライダーズ リパブリック』で遊んでみた")).toBe(
+      "Riders Republic"
+    );
+    expect(inferGameTag("〔ICARUS〕ICESTORM EXPEDITION")).toBe("ICARUS");
+    expect(inferGameTag("Icarus song cover")).toBeUndefined();
+    expect(inferGameTag("DARQ ¦ 夢を操り少年を救え！")).toBe("DARQ");
+    expect(inferGameTag("【泥棒シミュ】泥棒の腕上がるなぁ～！【Thief Simulator】")).toBe(
+      "Thief Simulator"
+    );
+    expect(inferGameTag("【はぁって言うゲーム】関係性を懸けた闇のゲーム")).toBe(
+      "はぁって言うゲーム"
+    );
+    expect(inferGameTag("Mysta Plays The Game of Life 2 w/ Vox |【TGOL2】")).toBe(
+      "The Game of Life 2"
+    );
+    expect(inferGameTag("どうしてもリッカーのプリケツに目が行くアンジュ・カトリーナ")).toBe(
+      "バイオハザード"
+    );
+    expect(inferGameTag("クッキークリッカー耐久配信")).toBeUndefined();
+    expect(inferGameTag("ごちゃまぜあもあす女子会")).toBe("Among Us");
+  });
+
   it("returns undefined for unmatched text", () => {
     expect(inferGameTag("雑談しながらお茶を飲む枠")).toBeUndefined();
   });

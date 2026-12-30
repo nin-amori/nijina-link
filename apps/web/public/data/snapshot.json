@@ -1,6 +1,6 @@
 {
   "version": "v0.1.0-20261230",
-  "generatedAt": "2026-12-29T23:49:29.564Z",
+  "generatedAt": "2026-12-30T00:49:44.914Z",
   "referenceDate": "2026-12-30",
   "stats": {
     "totalLivers": 240,
@@ -8961,6 +8961,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "stream",
+      "gameTag": "Pratfall",
       "isMembersOnly": false,
       "addedVia": "master"
     },
@@ -9193,6 +9194,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "stream",
+      "gameTag": "The Game of Life 2",
       "isMembersOnly": false,
       "addedVia": "master"
     },
@@ -11771,6 +11773,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "short",
+      "gameTag": "黒神話：悟空",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -11853,6 +11856,7 @@
       "status": "archive",
       "streamType": "event",
       "mediaFormat": "stream",
+      "gameTag": "ムーミン谷の夏まつり",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -13706,6 +13710,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "short",
+      "gameTag": "バイオハザード",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -43408,6 +43413,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "One Billion Ducks",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -46453,6 +46459,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "sobosuba",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -50129,6 +50136,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "カサネメ様",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -51477,6 +51485,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "HORSEY GAME",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -70331,6 +70340,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "What the Buck?!",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -70552,6 +70562,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "迷宮校舎",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -73343,6 +73354,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "デスバーガー",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -74242,6 +74254,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "タンポポは耐える。",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -74744,6 +74757,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "タンポポは耐える。",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -78602,6 +78616,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "video",
+      "gameTag": "はぁって言うゲーム",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -84168,6 +84183,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "ぼくのなつやすみ",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -88645,6 +88661,7 @@
       "status": "archive",
       "streamType": "anniversary",
       "mediaFormat": "video",
+      "gameTag": "ito",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -88677,6 +88694,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "Spore",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -89702,6 +89720,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "シャインポスト Be Your アイドル！",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -92131,6 +92150,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "IN STARS AND TIME",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -98532,6 +98552,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "THE HOUSE OF THE DEAD",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -102246,6 +102267,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "Nuclear Nightmare",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -102632,6 +102654,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "黒神話：悟空",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -102974,6 +102997,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "黒神話：悟空",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -103055,6 +103079,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "黒神話：悟空",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -104590,6 +104615,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "A Dance of Fire and Ice",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -105328,6 +105354,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "SANABI",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -105344,6 +105371,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "SANABI",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -106408,6 +106436,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "stream",
+      "gameTag": "DARQ",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -107847,6 +107876,7 @@
       "status": "archive",
       "streamType": "collab",
       "mediaFormat": "video",
+      "gameTag": "Survival Quiz CITY",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -108554,6 +108584,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "ICARUS",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -108764,6 +108795,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "Riders Republic",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -108780,6 +108812,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "Riders Republic",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },
@@ -110249,6 +110282,7 @@
       "status": "archive",
       "streamType": "live",
       "mediaFormat": "video",
+      "gameTag": "Thief Simulator",
       "isMembersOnly": false,
       "addedVia": "auto_sync"
     },

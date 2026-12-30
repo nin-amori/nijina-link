@@ -924,6 +924,18 @@
   - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 93（2026-12-30）— 日次自律ループ: `inferGameTag` ゲームタグ拡充（Detroit・ムーミン・黒神話：悟空・SANABI 等 28 タイトル 35 件補完）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,467` 件・公開配信 `6,078` 件 / `9,830` エッジ / 越境 `1,930` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/feed.xml`（`200`, `application/atom+xml`）・`/sitemap.xml`（`200`）・`/api/snapshot`（`200`, メン限混入 `0` 件・配信 `0` 件ライバー `0` 名・最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）正常。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green（Loop B `526402...`・Loop A `526347...`・Loop C `526331...`）。一方、本番 `6,078` 件の公開配信中に `Detroit: Become Human`・`ムーミン谷の夏まつり`・`黒神話：悟空`・`SANABI`・`One Billion Ducks`・`Pratfall`・`ito`・`Spore`・`シャインポスト Be Your アイドル！`・`迷宮校舎` 等のゲーム配信 `35` 件が `gameTag` 未付与のまま残存していた
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `GAME_TAG_RULES` の既存ルール `Among Us` に `あもあす`、`バイオハザード` に単語境界付き `リッカー`（`クッキークリッカー` 誤爆防止）を追加
+  - 実在配信確認済みの `Detroit: Become Human`・`ムーミン谷の夏まつり`・`黒神話：悟空`・`Pratfall`（括弧限定）・`One Billion Ducks`・`sobosuba`・`カサネメ様`・`HORSEY GAME`・`迷宮校舎`・`What the Buck?!`・`デスバーガー`・`タンポポは耐える。`・`ぼくのなつやすみ`・`ito`（括弧限定）・`Spore`（限定表記）・`シャインポスト Be Your アイドル！`・`THE HOUSE OF THE DEAD`・`Nuclear Nightmare`・`A Dance of Fire and Ice`・`SANABI`・`IN STARS AND TIME`・`Survival Quiz CITY`・`Riders Republic`・`ICARUS`（括弧限定）・`DARQ`・`Thief Simulator`・`はぁって言うゲーム`・`The Game of Life 2` の 28 ルールを末尾へ追加（既存ルールとの優先順位衝突なし）
+  - 本番 `6,078` 件に対する実モジュール照合で **新規 `35` 件のゲームタグ補完（`2,318 → 2,353` 件、既存タグ変更 `0` 件、誤検出 `0` 件）** を確認し、`extractor.test.ts` に単体回帰テスト 34 アサーション（陽性 31 件・偽陽性抑止 3 件）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 144/144 PASS**）、`pnpm run build` PASS（ローカル `6,078` 配信 / `9,833` エッジ / `49` インサイト / `gameTag` `2,351` 件 / `sitemap.xml` `16,252` URL / Worker SSR `1,513.75 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6078 -> 6078`）
+- **次回候補**:
+  - 踊ってみた Shorts における原曲アーティスト参照（`#マティーニダンス #綺沙良`、`#ボクラノヨル` 等）のコラボ誤検出ガード検討
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
