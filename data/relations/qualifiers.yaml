@@ -4064,3 +4064,185 @@
   sourceUrl: https://www.youtube.com/watch?v=ubqSlq6C4CQ
   autoDerived: false
   addedVia: master
+- id: rel-show-totsu-jiyu-mia
+  fromLiverId: oh-jiyu
+  toLiverId: song-mia
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "誕生日凸待ち共演: オ・ジユ誕生日"
+  labelEn: "Birthday Call-in: Oh Jiyu"
+  detailJa: "オ・ジユの初誕生日凸待ち企画にソン・ミアやソ・ナギ、ナ・セラ、ハ・ユンらが参加し交流。"
+  detailEn: "Song Mia joined Oh Jiyu's first birthday call-in stream alongside KR, ID, EN, and JP peers."
+  sourceUrl: https://www.youtube.com/watch?v=JjHEm7enz70
+  autoDerived: false
+  addedVia: master
+- id: rel-music-otononarue-pomu-kyo
+  fromLiverId: pomu-rainpuff
+  toLiverId: kyo-kaneko
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽コラボ: EN合唱『オトノナルホウへ→』"
+  labelEn: "Music Collab: NIJISANJI EN Group Cover"
+  detailJa: "ぽむ・れいんぱふ誕生日記念のNIJISANJI EN大型合唱カバー『オトノナルホウへ→』に金子鏡が参加。"
+  detailEn: "Kyo Kaneko joined Pomu Rainpuff's large NIJISANJI EN group cover of Oto no naru hou e."
+  sourceUrl: https://www.youtube.com/watch?v=LTRWgZjRViw
+  autoDerived: false
+  addedVia: master
+- id: rel-music-crazy-momo-mugi-sango
+  fromLiverId: momo-azuchi
+  toLiverId: mugi-ienaga
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: CRAZY GONNA CRAZY"
+  labelEn: "Cover Song: CRAZY GONNA CRAZY"
+  detailJa: "安土桃・家長むぎ・周央サンゴの3名で『CRAZY GONNA CRAZY』の歌ってみたカバーを公開。"
+  detailEn: "Momo Azuchi, Mugi Ienaga, and Sango Suo released a trio vocal cover of CRAZY GONNA CRAZY."
+  sourceUrl: https://www.youtube.com/watch?v=zCHcd36Z0RY
+  autoDerived: false
+  addedVia: master
+- id: rel-music-crazy-momo-sango
+  fromLiverId: momo-azuchi
+  toLiverId: sango-suo
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみた: CRAZY GONNA CRAZY"
+  labelEn: "Cover Song: CRAZY GONNA CRAZY"
+  detailJa: "安土桃・家長むぎ・周央サンゴの3名で『CRAZY GONNA CRAZY』の歌ってみたカバーで共演。"
+  detailEn: "Momo Azuchi and Sango Suo collaborated with Mugi Ienaga on a trio cover of CRAZY GONNA CRAZY."
+  sourceUrl: https://www.youtube.com/watch?v=zCHcd36Z0RY
+  autoDerived: false
+  addedVia: master
+- id: rel-music-painter-masaru-momo
+  fromLiverId: masaru-suzuki
+  toLiverId: momo-azuchi
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "音楽コラボ: SEEDs1期生2周年『Paintër』"
+  labelEn: "Music Collab: SEEDs 1st Gen 2nd Anniv"
+  detailJa: "元SEEDs1期生2周年記念の合唱カバー『Paintër』に鈴木勝と安土桃らが同期10名で参加。"
+  detailEn: "Masaru Suzuki and Momo Azuchi joined 10 SEEDs 1st-gen members for the 2nd-anniversary Paintër cover."
+  sourceUrl: https://www.youtube.com/watch?v=bay4TC0iQZ0
+  autoDerived: false
+  addedVia: master
+- id: rel-game-sanma-roco-ayane
+  fromLiverId: roco-kaburaki
+  toLiverId: ayane-shirasa
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: 雀魂 三人麻雀"
+  labelEn: "Game Collab: Mahjong Soul Sanma"
+  detailJa: "鏑木ろこ・栞葉るり・白砂あやねの3名で雀魂の三人麻雀コラボ配信を実施。"
+  detailEn: "Roco Kaburaki, Ruri Shioriha, and Ayane Shirasa played a 3-player Mahjong Soul collab."
+  sourceUrl: https://www.youtube.com/watch?v=ZzSJd5gbiE0
+  autoDerived: false
+  addedVia: master
+- id: rel-game-repo-ayane-nozomi
+  fromLiverId: ayane-shirasa
+  toLiverId: nozomi-ishigami
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: R.E.P.O."
+  labelEn: "Game Collab: R.E.P.O."
+  detailJa: "うみゃみー（白砂あやね・水面まどか）と石神のぞみの3名で協力ホラーゲームR.E.P.O.をプレイ。"
+  detailEn: "Ayane Shirasa, Madoka Minamo, and Nozomi Ishigami teamed up for a R.E.P.O. co-op stream."
+  sourceUrl: https://www.youtube.com/watch?v=hrWRstk7V0Y
+  autoDerived: false
+  addedVia: master
+- id: rel-tournament-spla-fumi-axia
+  fromLiverId: fumi
+  toLiverId: axia-krone
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: 第3回にじスプラ大会『富・名声・力』"
+  labelEn: "Tournament Team: 3rd Niji Splatoon Cup"
+  detailJa: "第3回にじさんじスプラトゥーン大会でフミ・笹木咲・フレン・E・ルスタリオ・アクシア・クローネがチームDを結成。"
+  detailEn: "Fumi, Saku Sasaki, Furen E Lustario, and Axia Krone competed together as Team D in the 3rd Nijisanji Splatoon Tournament."
+  sourceUrl: https://www.youtube.com/watch?v=FzdgYt1xurw
+  autoDerived: false
+  addedVia: master
+- id: rel-game-apex-hayun-axia
+  fromLiverId: ha-yun
+  toLiverId: axia-krone
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Apex マスターチャレンジ"
+  labelEn: "Game Collab: Apex Master Challenge"
+  detailJa: "ハ・ユンとアクシア・クローネがApex Legendsのマスターランク昇格を目指すデュオ配信で共演。"
+  detailEn: "Ha Yun and Axia Krone teamed up in an Apex Legends Master rank challenge duo stream."
+  sourceUrl: https://www.youtube.com/watch?v=xg3v4vJVODg
+  autoDerived: false
+  addedVia: master
+- id: rel-tournament-apex-rion-axia
+  fromLiverId: rion-takamiya
+  toLiverId: axia-krone
+  directed: false
+  kind: tournament_team
+  scale: minor
+  labelJa: "大会チーム: にじさんじApexカスタム『ドブJUMP』"
+  labelEn: "Tournament Team: Nijisanji Apex Custom"
+  detailJa: "にじさんじApexカスタムで鷹宮リオンとアクシア・クローネらがチーム『ドブJUMP』として参戦。"
+  detailEn: "Rion Takamiya and Axia Krone competed together in the Nijisanji Apex Legends Custom."
+  sourceUrl: https://www.youtube.com/watch?v=JEL-bYdCaKk
+  autoDerived: false
+  addedVia: master
+- id: rel-game-apex-yuya-hisui
+  fromLiverId: shin-yuya
+  toLiverId: hisui-kitakoji
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: グリーンデュオ Apex"
+  labelEn: "Game Collab: Green Duo Apex"
+  detailJa: "シン・ユヤと北小路ヒスイが『グリーンデュオ』として初のApex Legendsコラボを実施。"
+  detailEn: "Yuya Shin and Hisui Kitakoji teamed up for their first Apex Legends collab as Green Duo."
+  sourceUrl: https://www.youtube.com/watch?v=8q58Rk1WTC8
+  autoDerived: false
+  addedVia: master
+- id: rel-game-asobi-kasumi-yuya
+  fromLiverId: kasumi-izumo
+  toLiverId: shin-yuya
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: 世界のアソビ大全51"
+  labelEn: "Game Collab: Clubhouse Games 51"
+  detailJa: "出雲霞とシン・ユヤが『世界のアソビ大全51』のタイマンコラボ配信で日韓交流。"
+  detailEn: "Kasumi Izumo and Yuya Shin played Clubhouse Games 51 together in a one-on-one stream."
+  sourceUrl: https://www.youtube.com/watch?v=nBx2EkONgzs
+  autoDerived: false
+  addedVia: master
+- id: rel-show-totsu-yuya-claire
+  fromLiverId: shin-yuya
+  toLiverId: sister-claire
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "企画共演: シン・ユヤ日本語凸待ち"
+  labelEn: "Call-in Guest: Yuya Shin JP Totsu"
+  detailJa: "シン・ユヤの日本語凸待ち企画にシスター・クレアやイ・ロハ、西園チグサらが参加し交流。"
+  detailEn: "Sister Claire, Lee Roha, and KR peers joined Yuya Shin's Japanese call-in stream."
+  sourceUrl: https://www.youtube.com/watch?v=g5f5O5SN5Xs
+  autoDerived: false
+  addedVia: master
+- id: rel-show-acting-yuya-sango
+  fromLiverId: shin-yuya
+  toLiverId: sango-suo
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "企画共演: 周央サンゴの演技指導"
+  labelEn: "Show Collab: Sango Suo Acting Lesson"
+  detailJa: "シン・ユヤが周央サンゴを講師に迎えた演技指導コラボ配信で共演。"
+  detailEn: "Yuya Shin invited Sango Suo for a collaborative acting lesson stream."
+  sourceUrl: https://www.youtube.com/watch?v=Si3UcTsU7-4
+  autoDerived: false
+  addedVia: master

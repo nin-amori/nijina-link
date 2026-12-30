@@ -1010,6 +1010,18 @@
   - 新着配信・歌枠/Shorts に対する `inferGameTag` / コラボ抽出精度の継続点検
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 100（2026-12-30）— 日次自律ループ: 疎結合帯（`degree = 8〜10`）6名の実在コラボ・関係性修飾拡充（最小次数 `8 → 10`・エッジ 10,000 超到達）＆自動ロールバック Issue #10 クローズ
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,475` 件・公開配信 `6,110` 件 / `9,873` エッジ / 越境 `1,929` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/feed.xml`（`200`）・`/sitemap.xml`（`200`）・`/api/snapshot`（`200`: メン限混入 `0` 件・ゲームタグ付与 `2,397 / 6,110` 件・ゼロ配信ライバー `0` 名）正常。オープン PR `0` 件（Loop C 自動 PR `0` 件）。未解決 Issue `1` 件（`#10`: `916e17b` の自動ロールバック起票分 — 直後の `ce1965a` / Loop B `52698602427` で復旧済みのため、履歴確認の上クローズ整理）。一方、グラフ全体の最小次数 `8〜10` の疎結合帯（`song-mia` `8`, `kyo-kaneko` `9`, `momo-azuchi` `9`, `ayane-shirasa` `10`, `shin-yuya` `10`, `axia-krone` `10` ※うち `momo-azuchi` 3配信・`axia-krone` 0配信）に、公式チャンネル公開済みの実在コラボ配信・歌ってみたカバー・大会本戦枠が未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube watch ページ（HTTP 200・`playabilityStatus: OK`・非メン限）および oEmbed（HTTP 200・公式チャンネル一致）を実測検証した公開コラボ配信・記念凸待ち・合唱カバー **14 本** を `data/streams/curated-streams.yaml` へ追加（`song-mia`: `JjHEm7enz70` / `kyo-kaneko`: `LTRWgZjRViw` / `momo-azuchi`: `zCHcd36Z0RY`, `bay4TC0iQZ0` / `ayane-shirasa`: `ZzSJd5gbiE0`, `hrWRstk7V0Y` / `axia-krone`: `FzdgYt1xurw`, `xg3v4vJVODg`, `JEL-bYdCaKk` / `shin-yuya`: `8q58Rk1WTC8`, `nBx2EkONgzs`, `g5f5O5SN5Xs`, `Si3UcTsU7-4`, `KlH_HMTIHTI`）
+  - `data/relations/qualifiers.yaml` に上記実共演・大会チーム・歌みた・誕生日凸待ちの `sourceUrl` 付き関係性修飾 **14 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`song-mia: 8→20`, `kyo-kaneko: 9→25`, `momo-azuchi: 12`, `ayane-shirasa: 12`, `shin-yuya: 10→15`, `axia-krone: 10→14`, `kasumi-izumo: 9→12`、グラフ全体最小次数 **`8 → 10`** ※D1 側の `kaelix-debonair: 10` と整合）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 151/151 PASS**）、`pnpm run build` PASS（ローカル `6,110 → 6,124` 配信 / `10,066` エッジ / 越境 `2,027` / `49` インサイト / `sitemap.xml` `16,531` URL / メン限混入 `0` 件 / Worker SSR `1,514.81 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6110 -> 6124`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 10〜11` 帯: `kaelix-debonair`, `mysta-rias`, `roa-yuzuki`, `meiji-warabeda`, `chitose-kudou`）の実在コラボ拡充
+  - 新着配信・歌枠/Shorts に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
