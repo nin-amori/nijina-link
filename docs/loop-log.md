@@ -961,6 +961,18 @@
   - 新着配信・カバー動画に対する `inferGameTag`（`Wii Sports`, `Night Plane` 等）およびコラボ抽出精度の継続点検
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 96（2026-12-30）— 日次自律ループ: `inferGameTag` ゲームタグ拡充（Night Plane・深夜ドライブイン・MECCHA CHAMELEON 等 17 ルール / 25 件補完）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,473` 件・公開配信 `6,078` 件 / `9,813` エッジ / 越境 `1,927` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/feed.xml`（`200`）・`/sitemap.xml`（`200`）・`/api/snapshot`（`200`, `gameTag` `2,355 / 6,078` 件・メン限タイトル/フラグ混入 `0` 件・配信 `0` 件ライバー `0` 名・最小次数 `6`: `kyo-kaneko`, `roa-yuzuki`）正常。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green（Loop B `526660...` / `526576...` / `526493...` / `526402...`・Loop A `526347...`）。一方、新着配信および既存アーカイブ内に `Night Plane`・`違う冬のぼくら (BOKURA)`・`Midnight Rest Stop | 深夜ドライブイン`・`MECCHA CHAMELEON`（EN 表記）・`みんなでティア表!`・`夜勤清掃`・`MIMESIS`・`DanceDanceRevolution`・`Five Nights at Freddy's` 等 `25` 件のゲーム配信が `gameTag` 未付与のまま残存していた
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - 既存ルール `めっちゃカメレオン` に `meccha\s*chameleon` を、`妹に運転を教える` に `妹に運転(?:を)?教(?:える|わる)` を追加し英語表記・切り抜き表記を統一
+  - `GAME_TAG_RULES` 末尾に `Wii Sports`・`Night Plane`・`違う冬のぼくら`（括弧付き `BOKURA` 含む）・`DanceDanceRevolution`（括弧付き `DDR` 限定で `DDR5` 等を誤爆抑止）・`Five Nights at Freddy's`・`みんなでティア表!`・`Midnight Rest Stop | 深夜ドライブイン`・`夜勤清掃`・`MIMESIS`・`司書のお仕事`・`言い訳キング`・`One Million Coins`・`ワンワンバトル`・`ジャンプスケア・スケアジャンプ`・`ケロロ軍曹 ぽちっとケロロ` の 15 ルールを追加
+  - 本番 `6,078` 件に対する実モジュール照合で **新規 `25` 件のゲームタグ補完（`2,355 → 2,380` 件、既存タグ変更 `0` 件、メン限混入 `0` 件）** を確認し、`extractor.test.ts` に単体回帰テスト 18 アサーション（陽性 17 件・偽陽性抑止 1 件）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 149/149 PASS**）、`pnpm run build` PASS（ローカル `6,078` 配信 / `9,833` エッジ / `49` インサイト / `sitemap.xml` `16,252` URL / Worker SSR `1,514.81 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6078 -> 6078`）
+- **次回候補**:
+  - 疎結合帯（`degree = 6〜7` 帯: `kyo-kaneko`, `roa-yuzuki`, `mayuzumi-kai`, `shin-yuya`, `melissa-kinrenka`）の実在コラボ拡充
+  - 新着配信・歌枠/Shorts に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

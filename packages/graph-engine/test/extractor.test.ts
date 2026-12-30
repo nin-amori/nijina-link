@@ -2019,6 +2019,45 @@ describe("inferGameTag", () => {
     expect(inferGameTag("ごちゃまぜあもあす女子会")).toBe("Among Us");
   });
 
+  it("classifies Loop 96 expanded game titles safely without false positives", () => {
+    expect(inferGameTag("【Night Plane】Air Stewardess Maid!【NIJISANJI EN | Klara Charmwood】")).toBe(
+      "Night Plane"
+    );
+    expect(inferGameTag("3D HANGOUT 🎉┆wii sports session")).toBe("Wii Sports");
+    expect(inferGameTag("【BOKURA】 Renkyotto is kyover 【NIJISANJI EN | Kyo Kaneko】")).toBe(
+      "違う冬のぼくら"
+    );
+    expect(inferGameTag("【DanceDanceRevolution】 #にじさんじダンス部 コラボ")).toBe(
+      "DanceDanceRevolution"
+    );
+    expect(inferGameTag("DDR5 メモリ増設雑談")).toBeUndefined();
+    expect(inferGameTag("first time fnaf player real #shorts #fnaf")).toBe(
+      "Five Nights at Freddy's"
+    );
+    expect(inferGameTag("【みんなでティア表!】クリスマス直前！")).toBe("みんなでティア表!");
+    expect(inferGameTag("【Midnight Rest Stop | 深夜ドライブイン】Alone At Midnight")).toBe(
+      "Midnight Rest Stop | 深夜ドライブイン"
+    );
+    expect(inferGameTag("【夜勤清掃】深夜のオフィス清掃")).toBe("夜勤清掃");
+    expect(inferGameTag("【#にじトイ】初見だらけのMIMESISが面白すぎたww #shorts #mimesis")).toBe(
+      "MIMESIS"
+    );
+    expect(inferGameTag("【司書のお仕事：魔導図書館を片付けろ！】#7")).toBe("司書のお仕事");
+    expect(inferGameTag("【言い訳キング】Excuse,Me!King!")).toBe("言い訳キング");
+    expect(inferGameTag("床一面がお金！！！【One Million Coins】")).toBe("One Million Coins");
+    expect(inferGameTag("NIJIEN MEGA HUMUNGOUS MECCHA CHAMELEON (Shu POV)")).toBe(
+      "めっちゃカメレオン"
+    );
+    expect(inferGameTag("【ワンワンバトル】負け犬♡ざ～こざ～こ")).toBe("ワンワンバトル");
+    expect(inferGameTag("【ジャンプスケア・スケアジャンプ】【にじさんじ/佐伯イッテツ】")).toBe(
+      "ジャンプスケア・スケアジャンプ"
+    );
+    expect(inferGameTag("【 #ぽちケロ 】ケロロ様方と大出動いたしますわ～！")).toBe(
+      "ケロロ軍曹 ぽちっとケロロ"
+    );
+    expect(inferGameTag("【妹に運転教わる！？】教えるゲームのはずが")).toBe("妹に運転を教える");
+  });
+
   it("returns undefined for unmatched text", () => {
     expect(inferGameTag("雑談しながらお茶を飲む枠")).toBeUndefined();
   });
