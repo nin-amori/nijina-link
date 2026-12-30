@@ -6904,3 +6904,311 @@
   sourceUrl: https://www.youtube.com/watch?v=I_OEczvi0XQ
   autoDerived: false
   addedVia: master
+
+- id: rel-game-awayout-kunai-victoria
+  fromLiverId: kunai-nakasato
+  toLiverId: victoria-brightshield
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "A Way Out協力プレイ"
+  labelEn: "A Way Out Co-op"
+  detailJa: "中里苦無とヴィクトリア・ブライトシールドがA Way Outの協力プレイシリーズを実施。"
+  detailEn: "Kunai Nakasato and Victoria Brightshield played through A Way Out together."
+  sourceUrl: https://www.youtube.com/watch?v=Ab6IAQkk_Os
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-lethal-kunai-kyo
+  fromLiverId: kunai-nakasato
+  toLiverId: kyo-kaneko
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Lethal Companyコラボ"
+  labelEn: "Lethal Company Collab"
+  detailJa: "中里苦無のLethal Companyコラボ配信で金子鏡・闇ノシュウと共演。"
+  detailEn: "Kunai Nakasato teamed up with Kyo Kaneko and Shu Yamino in Lethal Company."
+  sourceUrl: https://www.youtube.com/watch?v=OnboVCv3HNY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-pummel-kunai-wilson
+  fromLiverId: kunai-nakasato
+  toLiverId: yu-q-wilson
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "TTT vs Krisis Pummel Party"
+  labelEn: "TTT vs Krisis Pummel Party"
+  detailJa: "TTTとKrisisの6名対抗Pummel Partyコラボで中里苦無とユウ Q ウィルソンが共演。"
+  detailEn: "Kunai Nakasato and Yu Q. Wilson faced off in a TTT vs Krisis Pummel Party collab."
+  sourceUrl: https://www.youtube.com/watch?v=qU8_DbO7nqQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-lethal-victoria-aia
+  fromLiverId: victoria-brightshield
+  toLiverId: aia-amare
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Lethal Companyコラボ"
+  labelEn: "Lethal Company Collab"
+  detailJa: "ヴィクトリア・ブライトシールド主催のLethal Companyコラボでアイア・アマレと共演。"
+  detailEn: "Victoria Brightshield played Lethal Company with Aia Amare, Kunai Nakasato, and Meloco Kyoran."
+  sourceUrl: https://www.youtube.com/watch?v=0inrFenSXl4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-lethal-victoria-meloco
+  fromLiverId: victoria-brightshield
+  toLiverId: meloco-kyoran
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Lethal Companyコラボ"
+  labelEn: "Lethal Company Collab"
+  detailJa: "ヴィクトリア・ブライトシールド主催のLethal Companyコラボで狂蘭メロコと共演。"
+  detailEn: "Victoria Brightshield played Lethal Company with Meloco Kyoran, Kunai Nakasato, and Aia Amare."
+  sourceUrl: https://www.youtube.com/watch?v=0inrFenSXl4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-mkbattle-kunai-ver
+  fromLiverId: kunai-nakasato
+  toLiverId: ver-vermillion
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "NIJISANJI EN マリカ特別戦"
+  labelEn: "NIJISANJI EN Mario Kart Special Battle"
+  detailJa: "NIJISANJI EN公式企画「NIJISANJI EN MARIO KART Special Battle」に共に出場。"
+  detailEn: "Kunai Nakasato and Ver Vermillion both competed in the NIJISANJI EN Mario Kart Special Battle."
+  sourceUrl: https://www.youtube.com/watch?v=_yzNik-iPFA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-mkbattle-victoria-ver
+  fromLiverId: victoria-brightshield
+  toLiverId: ver-vermillion
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "NIJISANJI EN マリカ特別戦 Red Team"
+  labelEn: "NIJISANJI EN MK Battle Red Team"
+  detailJa: "NIJISANJI EN MARIO KART Special BattleのRed Teamメンバーとしてヴィクトリア・ブライトシールドとヴェール ヴァーミリオンが共闘。"
+  detailEn: "Victoria Brightshield and Ver Vermillion raced together on Red Team in the NIJISANJI EN Mario Kart Special Battle."
+  sourceUrl: https://www.youtube.com/watch?v=_yzNik-iPFA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-unravel2-mysta-ren
+  fromLiverId: mysta-rias
+  toLiverId: ren-zotto
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Unravel Two協力プレイ"
+  labelEn: "Unravel Two Co-op"
+  detailJa: "ミスタ・リアスとレン ゾットがUnravel Twoの2人協力プレイコラボを実施。"
+  detailEn: "Mysta Rias and Ren Zotto teamed up for a two-player Unravel Two co-op stream."
+  sourceUrl: https://www.youtube.com/watch?v=tBEIlaS-05o
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-mysta-kyo
+  fromLiverId: mysta-rias
+  toLiverId: kyo-kaneko
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "日英言語交換Among Us"
+  labelEn: "Swapped Language Among Us"
+  detailJa: "ミスタ・リアス主催の日英言語交換Among Usコラボで金子鏡と共演。"
+  detailEn: "Mysta Rias and Kyo Kaneko joined the NIJISANJI Swapped Language Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=mMmfWyraLjE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-mysta-leos
+  fromLiverId: mysta-rias
+  toLiverId: leos-vincent
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "日英言語交換Among Us"
+  labelEn: "Swapped Language Among Us"
+  detailJa: "ミスタ・リアス主催の日英言語交換Among Usコラボでレオス・ヴィンセントと共演。"
+  detailEn: "Mysta Rias and Leos Vincent played together in the NIJISANJI Swapped Language Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=mMmfWyraLjE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-amongus-kyo-shiina
+  fromLiverId: kyo-kaneko
+  toLiverId: yuika-shiina
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "日英言語交換Among Us"
+  labelEn: "Swapped Language Among Us"
+  detailJa: "ミスタ・リアス主催の日英言語交換Among Usコラボで金子鏡と椎名唯華が共演。"
+  detailEn: "Kyo Kaneko and Yuika Shiina joined the NIJISANJI Swapped Language Among Us collab."
+  sourceUrl: https://www.youtube.com/watch?v=mMmfWyraLjE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-fortnite-kyo-alban
+  fromLiverId: kyo-kaneko
+  toLiverId: alban-knox
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Fortniteコラボ"
+  labelEn: "Fortnite Collab"
+  detailJa: "金子鏡とアルバーン・ノックスらがFortniteコラボ配信を実施。"
+  detailEn: "Kyo Kaneko and Alban Knox teamed up in a Fortnite collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=mZ9dyz4yMKA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-ourway-kaelix-aia
+  fromLiverId: kaelix-debonair
+  toLiverId: aia-amare
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "NIJISANJI EN全体曲『Our Way』"
+  labelEn: "NIJISANJI EN 'Our Way'"
+  detailJa: "NIJISANJI EN 5周年記念全体曲『Our Way』でケイリクス・デボネアとアイア・アマレが共演。"
+  detailEn: "Kaelix Debonair and Aia Amare both sang in NIJISANJI EN's 5th anniversary song 'Our Way'."
+  sourceUrl: https://www.youtube.com/watch?v=Jf_H4cKzvhQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-ourway-kaelix-scarle
+  fromLiverId: kaelix-debonair
+  toLiverId: scarle-yonaguni
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "NIJISANJI EN全体曲『Our Way』"
+  labelEn: "NIJISANJI EN 'Our Way'"
+  detailJa: "NIJISANJI EN 5周年記念全体曲『Our Way』でケイリクス・デボネアとスカーレ ヨナグニが共演。"
+  detailEn: "Kaelix Debonair and Scarle Yonaguni both sang in NIJISANJI EN's 5th anniversary song 'Our Way'."
+  sourceUrl: https://www.youtube.com/watch?v=Jf_H4cKzvhQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-seeds23-naru-shiba
+  fromLiverId: naru-naruse
+  toLiverId: shiba-kuroi
+  directed: false
+  kind: music_partner
+  scale: major
+  labelJa: "元SEEDs2期生第3弾組 同期合唱"
+  labelEn: "Ex-SEEDs 2nd Gen Wave 3 Cover"
+  detailJa: "元SEEDs2期生第3弾組の5名（夢追翔・黒井しば・成瀬鳴・矢車りね・ベルモンド・バンデラス）で『オトノナルホウヘ→』を合唱。"
+  detailEn: "Naru Naruse and Shiba Kuroi sang together in the ex-SEEDs 2nd Gen Wave 3 cover of 'Oto no Naru Hou e'."
+  sourceUrl: https://www.youtube.com/watch?v=LTfLs3YH8BY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-nijiapex24-naru-genzuki
+  fromLiverId: naru-naruse
+  toLiverId: tojiro-genzuki
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "にじエペ祭2024 同チーム"
+  labelEn: "NijiApex 2024 Team"
+  detailJa: "にじエペ祭2024本配信にて成瀬鳴・弦月藤士郎・フミの3人チームで出場。"
+  detailEn: "Naru Naruse, Tojiro Genzuki, and Fumi competed on the same trio team in NijiApex 2024."
+  sourceUrl: https://www.youtube.com/watch?v=g_BFqCEvwPc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-nijiapex24-naru-fumi
+  fromLiverId: naru-naruse
+  toLiverId: fumi
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "にじエペ祭2024 同チーム"
+  labelEn: "NijiApex 2024 Team"
+  detailJa: "にじエペ祭2024本配信にて成瀬鳴・フミ・弦月藤士郎の3人チームで出場。"
+  detailEn: "Naru Naruse, Fumi, and Tojiro Genzuki competed on the same trio team in NijiApex 2024."
+  sourceUrl: https://www.youtube.com/watch?v=g_BFqCEvwPc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-asobi-mone-yashiro
+  fromLiverId: mone-kozue
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "アソビ大全 リバーシ指南コラボ"
+  labelEn: "Clubhouse Games Reversi Lesson"
+  detailJa: "梢桃音・司賀りこが社築に世界のアソビ大全51のリバーシを教わるコラボを実施。"
+  detailEn: "Mone Kozue and Riko Shiga learned Reversi from Kizuku Yashiro in Clubhouse Games."
+  sourceUrl: https://www.youtube.com/watch?v=H8DXsIHmNwg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-maplestory2-roa-lulu
+  fromLiverId: roa-yuzuki
+  toLiverId: lulu-suzuhara
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "メイプルストーリー2 コラボ"
+  labelEn: "MapleStory 2 Collab"
+  detailJa: "夢月ロアと鈴原るるらがメイプルストーリー2のコラボ配信を実施。"
+  detailEn: "Yuzuki Roa and Lulu Suzuhara played MapleStory 2 together."
+  sourceUrl: https://www.youtube.com/watch?v=Fp6tO6TTtKE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-ktane-roa-fuwa
+  fromLiverId: roa-yuzuki
+  toLiverId: minato-fuwa
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "爆弾解除コラボ（ししょー＆ロア）"
+  labelEn: "Keep Talking and Nobody Explodes Collab"
+  detailJa: "夢月ロアと不破湊によるKeep Talking and Nobody Explodes協力コラボ配信。"
+  detailEn: "Yuzuki Roa and Minato Fuwa teamed up for Keep Talking and Nobody Explodes."
+  sourceUrl: https://www.youtube.com/watch?v=kSL7j16lENc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-koshien22-hyona-nui
+  fromLiverId: hyona-elatiora
+  toLiverId: nui-sociere
+  directed: false
+  kind: tournament_team
+  scale: major
+  labelJa: "にじさんじ甲子園2022 チョモランマ高校"
+  labelEn: "NIJISANJI Koshien 2022 Chomolungma High"
+  detailJa: "にじさんじ甲子園2022にてニュイ・ソシエール監督率いるチョモランマ高校にヒョナ・エラティオラが出場。"
+  detailEn: "Hyona Elatiora played for Manager Nui Sociere's Chomolungma High in NIJISANJI Koshien 2022."
+  sourceUrl: https://www.youtube.com/watch?v=CUI6_upHkAc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-koshien22-hyona-enna
+  fromLiverId: hyona-elatiora
+  toLiverId: enna-alouette
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "にじさんじ甲子園2022 チョモランマ高校"
+  labelEn: "NIJISANJI Koshien 2022 Chomolungma High"
+  detailJa: "にじさんじ甲子園2022のチョモランマ高校チームメイトとしてヒョナ・エラティオラとエナー・アールウェットが出場。"
+  detailEn: "Hyona Elatiora and Enna Alouette were teammates on Chomolungma High in NIJISANJI Koshien 2022."
+  sourceUrl: https://www.youtube.com/watch?v=CUI6_upHkAc
+  autoDerived: false
+  addedVia: master

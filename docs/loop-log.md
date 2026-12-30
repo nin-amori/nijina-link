@@ -1168,6 +1168,18 @@
   - 新着配信・非公式切り抜き・アーカイブ集計に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 113（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 25`）全9名の実在コラボ・公式企画・音楽動画・関係性修飾拡充（最小次数 `25 → 26`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,739` 件・D1切り抜き `550` 件・公開配信 `6,275` 件 / `11,233` エッジ / 越境 `2,693` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `47` インサイト・`gameTag` `2,509 / 6,275` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: `48` 件・メン限混入 `0` 件）、`/api/metrics`（`200`）、`/changelog`・`/stats`・`/livers`・`/feed.xml`・`/sitemap.xml`（すべて `200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop B `5282823...`, `5282006...` / Loop A `52634725536` / Loop C `52761658301`）Green。一方、グラフ全体の最小次数 `25` 帯の疎結合ノード（`kaelix-debonair`〔本番 `25` / ローカル `26`〕, `mysta-rias`, `kyo-kaneko`, `kunai-nakasato`, `victoria-brightshield`, `mone-kozue`, `roa-yuzuki`, `naru-naruse`, `hyona-elatiora`）に、YouTube 公式チャンネルおよび公式企画で公開されている実在コラボ・大会・音楽動画が未登録のまま残存していた（特に `kunai-nakasato`, `victoria-brightshield`, `naru-naruse` はスナップショット内主催配信 `own = 0` 件）
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（HTTP `200`）および `watch`（`playabilityStatus: OK`・非メン限）を実測検証した公開コラボ配信・公式大会・音楽動画 **18 本** を `data/streams/curated-streams.yaml` へ追加（`kunai-nakasato`: `Ab6IAQkk_Os`, `OnboVCv3HNY`, `qU8_DbO7nqQ` / `victoria-brightshield`: `0inrFenSXl4`, `UQFykLXBuWo`, `_yzNik-iPFA` / `mysta-rias`: `tBEIlaS-05o`, `mMmfWyraLjE`, `fpX2CVwmvzE` / `kyo-kaneko`: `mZ9dyz4yMKA` / `kaelix-debonair`: `Jf_H4cKzvhQ` / `naru-naruse`: `tCF2aLfq21Y`, `LTfLs3YH8BY`, `g_BFqCEvwPc` / `mone-kozue`: `H8DXsIHmNwg` / `roa-yuzuki`: `Fp6tO6TTtKE`, `kSL7j16lENc` / `hyona-elatiora`: `CUI6_upHkAc`）。これにより `kunai-nakasato`（`0→3`）・`victoria-brightshield`（`0→2`）・`naru-naruse`（`0→1`）の主催配信ゼロも解消
+  - `data/relations/qualifiers.yaml` に上記実共演（A Way Out 協力・TTT×Krisis Pummel Party・Lethal Company コラボ・NIJISANJI EN マリカ特別戦・Unravel Two・日英言語交換 Among Us・Fortnite コラボ・NIJISANJI EN『Our Way』・元SEEDs2期生第3弾組合唱・にじエペ祭2024・アソビ大全リバーシ指南・メイプルストーリー2・爆弾解除コラボ・にじさんじ甲子園2022 チョモランマ高校）の `sourceUrl` 付き関係性修飾 **22 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`hyona-elatiora: 25→40`〔実値 `46`〕, `roa-yuzuki: 20→26`〔実値 `27`〕, `kunai-nakasato: 25→28`〔実値 `29`〕, `victoria-brightshield: 25→27`〔実値 `28`〕, `mysta-rias: 25→29`〔実値 `30`〕, `kyo-kaneko: 25→45`〔実値 `52`〕, `kaelix-debonair: 25→30`〔実値 `32`〕, `mone-kozue: 24→26`〔実値 `26`〕, `naru-naruse: >=80`〔実値 `89`〕、全 240 ライバー最小次数 **`25 → 26`**）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 178/178 PASS**）、`pnpm run build` PASS（ローカル `6,275 → 6,293` 配信 / エッジ `11,262 → 11,895`〔本番比 `11,233 → 11,895`〕 / 越境 `2,696 → 3,029` / `42` インサイト / `sitemap.xml` `18,530` URL / `snapshot.json` `21M` / Worker SSR `1,548.90 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6275 -> 6293`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 26` 帯: `mone-kozue`, `rai-galilei`, `madoka-minamo`, `hina-asuka`, `shin-yuya`）の実在コラボ補完検討
+  - 非公式切り抜き抽出精度（例: `clip-J4vQVlnpPcc`「葛葉りりむ」など区切りなし連結表記の検出）および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

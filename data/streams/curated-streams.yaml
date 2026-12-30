@@ -4659,3 +4659,415 @@
   gameTag: Among Us
   isMembersOnly: false
   addedVia: master
+- id: cur-Ab6IAQkk_Os
+  youtubeVideoId: Ab6IAQkk_Os
+  title: "【A WAY OUT P.3】 Breaking out more! With @VictoriaBrightshield !【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里苦無とヴィクトリア・ブライトシールドによるA Way Outコラボ配信Part 3（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - victoria-brightshield
+  publishedAt: 2024-05-12T11:06:17.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: A Way Out
+  isMembersOnly: false
+  addedVia: master
+- id: cur-OnboVCv3HNY
+  youtubeVideoId: OnboVCv3HNY
+  title: "【LETHAL COMPANY】 we're gunna meet quota SO HARD【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里苦無・金子鏡・闇ノシュウらによるLethal Companyコラボ配信（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - kyo-kaneko
+    - shu-yamino
+  publishedAt: 2023-12-06T08:29:37.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Lethal Company
+  isMembersOnly: false
+  addedVia: master
+- id: cur-qU8_DbO7nqQ
+  youtubeVideoId: qU8_DbO7nqQ
+  title: "【PUMMEL PARTY】TTT VS KRISIS, WE GOT THIS!【NIJISANJI EN | Kunai Nakasato】"
+  description: "TTT（中里苦無・クロード クローマーク・ヴィクトリア ブライトシールド）とKrisis（ユウ Q ウィルソン・ベンタクロウ ブリンガー・ヴェザリウス バンデージ）の6名によるPummel Partyコラボ配信（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - claude-clawmark
+    - victoria-brightshield
+    - yu-q-wilson
+    - vantacrow-bringer
+    - vezalius-bandage
+  publishedAt: 2023-11-28T05:08:54.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-0inrFenSXl4
+  youtubeVideoId: 0inrFenSXl4
+  title: "【Lethal Company】CMERE BRACKEN【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア・ブライトシールド、中里苦無、アイア・アマレ、狂蘭メロコによるLethal Companyコラボ配信（ヴィクトリアチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - kunai-nakasato
+    - aia-amare
+    - meloco-kyoran
+  publishedAt: 2024-02-23T05:36:16.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-UQFykLXBuWo
+  youtubeVideoId: UQFykLXBuWo
+  title: "【Lethal Company】OFF TO WORK WE GO【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア・ブライトシールド、ぽむ れいんぱふ、ミリー・パフェ、中里苦無によるLethal Companyコラボ配信（ヴィクトリアチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - pomu-rainpuff
+    - millie-parfait
+    - kunai-nakasato
+  publishedAt: 2023-12-18T05:58:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_yzNik-iPFA
+  youtubeVideoId: _yzNik-iPFA
+  title: "NIJISANJI EN MARIO KART Special Battle【#NIJIEN_MKBattle】"
+  description: "NIJISANJI EN公式企画「NIJISANJI EN MARIO KART Special Battle」本配信（MC: ペトラ グリン・エリーラ ペンドラ、紅組・青組総勢24名出場／NIJISANJI EN公式チャンネル公開）"
+  hostLiverId: petra-gurin
+  participantIds:
+    - petra-gurin
+    - elira-pendora
+    - ren-zotto
+    - yu-q-wilson
+    - luca-kaneshiro
+    - doppio-dropscythe
+    - ver-vermillion
+    - sonny-brisko
+    - victoria-brightshield
+    - vox-akuma
+    - maria-marionette
+    - meloco-kyoran
+    - uki-violeta
+    - millie-parfait
+    - shu-yamino
+    - ike-eveland
+    - vezalius-bandage
+    - reimu-endou
+    - rosemi-lovelock
+    - enna-alouette
+    - alban-knox
+    - claude-clawmark
+    - kunai-nakasato
+  publishedAt: 2024-04-07T07:05:00.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Mario Kart
+  isMembersOnly: false
+  addedVia: master
+- id: cur-tBEIlaS-05o
+  youtubeVideoId: tBEIlaS-05o
+  title: "REN & MYSTA COLLAB 【UNRAVEL 2】 【NIJISANJI EN | Ren Zotto】"
+  description: "レン ゾットとミスタ・リアスによるUnravel Two協力プレイコラボ配信（レン ゾットチャンネル公開）"
+  hostLiverId: ren-zotto
+  participantIds:
+    - ren-zotto
+    - mysta-rias
+  publishedAt: 2023-02-01T17:48:09.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-mMmfWyraLjE
+  youtubeVideoId: mMmfWyraLjE
+  title: "NIJISANJI AMONG US SWAPPED LANGUAGE CHALLENGE!"
+  description: "ミスタ・リアス主催のにじさんじ日英言語交換Among Usコラボ（オリバー・エバンス、エナー・アールウェット、レオス・ヴィンセント、竜胆尊、闇ノシュウ、椎名唯華、虎姫コトカ、金子鏡参加／ミスタチャンネル公開）"
+  hostLiverId: mysta-rias
+  participantIds:
+    - mysta-rias
+    - oliver-evans
+    - enna-alouette
+    - leos-vincent
+    - mikoto-rindo
+    - shu-yamino
+    - yuika-shiina
+    - kotoka-torahime
+    - kyo-kaneko
+  publishedAt: 2023-04-29T16:41:05.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-fpX2CVwmvzE
+  youtubeVideoId: fpX2CVwmvzE
+  title: "【OUTLAST: TRIALS】 w/Luca, Mysta and Shu 【NIJISANJI EN | Ren Zotto】"
+  description: "レン ゾット、ルカ・カネシロ、ミスタ・リアス、闇ノシュウの4名によるThe Outlast Trialsコラボ配信（レン ゾットチャンネル公開）"
+  hostLiverId: ren-zotto
+  participantIds:
+    - ren-zotto
+    - luca-kaneshiro
+    - mysta-rias
+    - shu-yamino
+  publishedAt: 2023-05-27T18:25:24.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-mZ9dyz4yMKA
+  youtubeVideoId: mZ9dyz4yMKA
+  title: "【FORTNITE】 Collab w/ Alban, Merry, Aethel 【NIJISANJI EN | Kyo Kaneko】"
+  description: "金子鏡とアルバーン・ノックスらによるFortniteコラボ配信（金子鏡チャンネル公開）"
+  hostLiverId: kyo-kaneko
+  participantIds:
+    - kyo-kaneko
+    - alban-knox
+  publishedAt: 2022-10-16T17:47:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Jf_H4cKzvhQ
+  youtubeVideoId: Jf_H4cKzvhQ
+  title: "NIJISANJI EN - Our Way (Official Music Video)【English Ver./Japanese Ver.】"
+  description: "NIJISANJI EN 5周年記念全体曲「Our Way」公式MV（ケイリクス・デボネアを含む現役ENライバー28名全員歌唱／NIJISANJI EN公式チャンネル公開）"
+  hostLiverId: elira-pendora
+  participantIds:
+    - aia-amare
+    - alban-knox
+    - claude-clawmark
+    - doppio-dropscythe
+    - elira-pendora
+    - enna-alouette
+    - finana-ryugu
+    - freodore
+    - kaelix-debonair
+    - klara-charmwood
+    - luca-kaneshiro
+    - maria-marionette
+    - meloco-kyoran
+    - millie-parfait
+    - petra-gurin
+    - ren-zotto
+    - ryoma-barrenwort
+    - scarle-yonaguni
+    - seible
+    - shu-yamino
+    - sonny-brisko
+    - uki-violeta
+    - vantacrow-bringer
+    - ver-vermillion
+    - vezalius-bandage
+    - vox-akuma
+    - yu-q-wilson
+    - zeal-ginjoka
+  publishedAt: 2026-12-06T03:00:08.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-tCF2aLfq21Y
+  youtubeVideoId: tCF2aLfq21Y
+  title: "Wake We Up / 歌ってみた Covered by 成瀬鳴"
+  description: "成瀬鳴による「Wake We Up」歌ってみた動画（成瀬鳴チャンネル公開）"
+  hostLiverId: naru-naruse
+  participantIds:
+    - naru-naruse
+  publishedAt: 2024-08-31T12:08:25.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-LTfLs3YH8BY
+  youtubeVideoId: LTfLs3YH8BY
+  title: "オトノナルホウヘ→ / Goose house (Covered by 元SEEDs2期生第3弾組)【歌ってみた/にじさんじ/夢追翔/黒井しば/成瀬鳴/矢車りね/ベルモンド・バンデラス】"
+  description: "元SEEDs2期生第3弾組（夢追翔・黒井しば・成瀬鳴・矢車りね・ベルモンド・バンデラス）による「オトノナルホウヘ→」合唱歌ってみた動画（夢追翔チャンネル公開）"
+  hostLiverId: kakeru-yumeoi
+  participantIds:
+    - kakeru-yumeoi
+    - shiba-kuroi
+    - naru-naruse
+    - rine-yaguruma
+    - belmond-banderas
+  publishedAt: 2023-10-23T11:00:08.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-g_BFqCEvwPc
+  youtubeVideoId: g_BFqCEvwPc
+  title: "【公式】FF7リバースコラボ記念 にじエペ祭2024 本配信【#にじエペさい2024】"
+  description: "にじさんじ公式大会「FF7リバースコラボ記念 にじエペ祭2024」本配信（司会: える・椎名唯華・渡会雲雀、成瀬鳴・弦月藤士郎・フミ組ほか20チーム出場／にじさんじ公式チャンネル公開）"
+  hostLiverId: eru
+  participantIds:
+    - eru
+    - yuika-shiina
+    - hibari-watarai
+    - kizuku-yashiro
+    - furen-e-lustario
+    - mao-matsukai
+    - rena-yorumi
+    - kaede-higuchi
+    - chaika-hanabatake
+    - ha-yun
+    - seraph-dazzlegarden
+    - rito-usami
+    - kanato-fura
+    - oh-jiyu
+    - ittetsu-saiki
+    - kagetsu-murakumo
+    - air-harusaki
+    - kirame-sorahoshi
+    - kazaki-morinaka
+    - reimu-endou
+    - emma-august
+    - rou-koyanagi
+    - meloco-kyoran
+    - wen-akagi
+    - lauren-iroas
+    - lain-paterson
+    - nozomi-ishigami
+    - kuzuha
+    - saku-sasaki
+    - mashiro-meme
+    - kanae
+    - kokoro-amamiya
+    - rion-takamiya
+    - ibrahim
+    - yotsuha-umise
+    - ryushen
+    - shoichi-kanda
+    - yang-nari
+    - manami-aizono
+    - naru-naruse
+    - tojiro-genzuki
+    - fumi
+    - mahiro-yukishiro
+    - belmond-banderas
+    - kotoka-torahime
+    - hajime-shibuya
+    - suha-min
+    - akira-shikinagi
+    - himawari-honma
+    - ars-almal
+    - mana-hibachi
+    - sara-hoshikawa
+    - minato-fuwa
+    - sister-claire
+    - kei-nagao
+    - akari-shishido
+    - shu-yamino
+    - ritsuki-sakura
+    - leos-vincent
+    - mikoto-rindo
+    - miyako-seto
+    - yuhi-riri
+    - maria-marionette
+  publishedAt: 2024-01-12T14:10:10.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-H8DXsIHmNwg
+  youtubeVideoId: H8DXsIHmNwg
+  title: "【アソビ大全】社先生にりこもねでリバーシを教えてもらおうの会【にじさんじ/社築/司賀りこ/梢桃音】"
+  description: "梢桃音・司賀りこ（りこもね）が社築に世界のアソビ大全51のリバーシを教わるコラボ配信（梢桃音チャンネル公開）"
+  hostLiverId: mone-kozue
+  participantIds:
+    - mone-kozue
+    - kizuku-yashiro
+    - riko-shiga
+  publishedAt: 2026-03-18T14:58:52.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 世界のアソビ大全51
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Fp6tO6TTtKE
+  youtubeVideoId: Fp6tO6TTtKE
+  title: "【メイプルストーリー２】えら先生に教えてもらうのだ！【御伽原江良☆鈴原るる☆夢月ロア】"
+  description: "夢月ロア・鈴原るるらによるメイプルストーリー2コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - lulu-suzuhara
+  publishedAt: 2019-08-17T14:39:28.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-kSL7j16lENc
+  youtubeVideoId: kSL7j16lENc
+  title: "【爆弾解除 】ししょーがいれば大体のコトは大丈夫！！【夢月ロア/不破 湊 】"
+  description: "夢月ロアと不破湊による爆弾解除（Keep Talking and Nobody Explodes）コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - minato-fuwa
+  publishedAt: 2020-06-08T14:58:13.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-CUI6_upHkAc
+  youtubeVideoId: CUI6_upHkAc
+  title: "【 #にじさんじ甲子園 2022 】本戦 Bリーグ"
+  description: "にじさんじ公式配信「にじさんじ甲子園2022 本戦 Bリーグ」（主催: 舞元啓介・解説: 社築、ニュイ・ソシエール監督率いるチョモランマ高校にヒョナ・エラティオラ、イブラヒム監督率いる帝国立コーヴァス高校に成瀬鳴・金子鏡らが出場／にじさんじ公式チャンネル公開）"
+  hostLiverId: maimoto-keisuke
+  participantIds:
+    - maimoto-keisuke
+    - kizuku-yashiro
+    - nui-sociere
+    - ange-katrina
+    - marin-hayama
+    - lain-paterson
+    - dola
+    - tomoe-shirayuki
+    - manami-aizono
+    - amicia-michella
+    - kohaku-todo
+    - selen-tatsuki
+    - mikoto-rindo
+    - eli-conifer
+    - hyona-elatiora
+    - enna-alouette
+    - yotsuha-umise
+    - momo-azuchi
+    - hana-macchia
+    - yuhi-riri
+    - scarle-yonaguni
+    - ibrahim
+    - naru-naruse
+    - kyo-kaneko
+    - kuzuha
+    - yuika-shiina
+  publishedAt: 2022-08-13T09:30:51.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: パワプロ
+  isMembersOnly: false
+  addedVia: master
