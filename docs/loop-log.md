@@ -985,6 +985,19 @@
   - 新着配信・歌枠/Shorts に対する `inferGameTag` / コラボ抽出精度の継続点検（例: `Drawing ... from memory` 等ソロShortsの誤リンク抑止検討）
   - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
 
+### Loop 98（2026-12-30）— 日次自律ループ: ソロShorts（`Drawing ... from memory` / `#フェイント返し`）・『これって浮気？判定シート』テンプレート引用のコラボ誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,474` 件・公開配信 `6,095` 件 / `9,842` エッジ / 越境 `1,927` / `50` インサイト / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`, `gameTag` `2,384 / 6,095` 件）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）正常・メン限タイトル/フラグ混入 `0` 件・配信 `0` 件ライバー `0` 名を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run すべて Green（最新 Loop C `52682344627`・Loop B `52682096264`）。一方、本番 `6,095` 件の Shorts・切り抜きコラボ抽出を監査した結果、① `Millie Parfait` ソロ描き企画 Shorts `3` 件（`rss-uF7RRe1c0Bo`, `rss-gCrN5-dPkTw`, `rss-QRKQl8aghNE`: `Drawing Kaelix / Zeal / Freo from memory in 1 minute`）による `kaelix-debonair`・`zeal-ginjoka`・`freodore` 誤検出、② `千凛あゆむ`・`城瀬いすみ` ソロ雑談切り抜き/Shorts `2` 件（`rss-U_SbzWA1KOk`, `rss-OfqlED9TPLA`）概要欄の `健屋(花那)?先輩の「?これって浮気？判定シート」?` テンプレート引用による `kana-sukoya` 誤検出、③ `加賀美ハヤト` ソロ Shorts（`rss-XP_j3vMvRmc`: `#榊ネス さんと踊ると見せかけました！#フェイント返し`）による `nes-sakaki` 誤検出（計 `6` 配信・`6` リンク）を特定
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に `Drawing <Name> from memory` の被写体名マスクを追加（`Drawing from memory` へ正規化し、共演表記がある場合は維持）
+  - `stripCollabDescriptionBoilerplate` に `健屋(?:花那)?(?:先輩|さん)?の「?これって浮気[？?]?判定シート」?`（URL・bidi 制御文字・`@SukoyaKana` 併記含む）のテンプレート引用除去を追加（実コラボ枠 `rss-WzPs2nNaRo8`, `rss--AQ3L7duZiQ`, `rss-ZzePyqHcGQA` は維持）
+  - `extractCollaborators` に `踊ると見せかけ` / `#?フェイント返し` 併記かつ実共演表記がない場合の `#?榊ネス` 誤リンク抑止ガードを追加
+  - 本番 `6,095` 件に対する変更後実モジュール照合で **`6` 配信・`6` リンクの誤検出除去（単独化 `6` 件、意図しない追加 `0` 件、ゼロ配信ライバー `0` 名）** を確認し、ゴールデンセット 1 ケース（計 `30` ケース）と単体回帰テスト 1 件（6 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **7/7 files 151/151 PASS**）、`pnpm run build` PASS（ローカル `6,095` 配信 / `9,862` エッジ / `49` インサイト / `sitemap.xml` `16,298` URL / Worker SSR `1,514.81 kB`・クライアントエントリ `447.26 kB`・gzip `127.77 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6095 -> 6095`）
+- **次回候補**:
+  - 疎結合帯（`degree = 7〜8` 帯: `zeal-ginjoka`, `kaelix-debonair`, `mone-kozue`, `chitose-kudou`, `song-mia`, `shin-yuya` ※今回 `Drawing from memory` 誤リンク除去により `zeal-ginjoka` / `kaelix-debonair` は実次数 `7` へ適正化）の実在コラボ拡充
+  - 新着配信・歌枠/Shorts に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - ワークスペース上のローカル UI 改善（`apps/web/src/` 未コミット変更）の整理・検証・PR 化検討および Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

@@ -1291,6 +1291,73 @@ describe("collaborator extraction golden set", () => {
     expect(otherVersionPromoSolo.participantIds).toEqual(["chima-machita"]);
   });
 
+  it("guards solo Drawing from memory Shorts, Sukoya Kana cheating-sheet credits, and #フェイント返し feint Shorts", () => {
+    const drawingKaelixSolo = extractCollaborators(
+      {
+        title: "✨ Drawing Kaelix from memory in 1 minute",
+        description: "Support me https://streamlabs.com/millieparfaitnijisanjien",
+        hostLiverId: "millie-parfait",
+      },
+      dataset.livers
+    );
+    expect(drawingKaelixSolo.participantIds).toEqual(["millie-parfait"]);
+
+    const drawingZealSolo = extractCollaborators(
+      {
+        title: "✨ Drawing Zeal from memory in 1 minute",
+        description: "",
+        hostLiverId: "millie-parfait",
+      },
+      dataset.livers
+    );
+    expect(drawingZealSolo.participantIds).toEqual(["millie-parfait"]);
+
+    const drawingFreoSolo = extractCollaborators(
+      {
+        title: "✨ Drawing Freo from memory in 1 minute",
+        description: "",
+        hostLiverId: "millie-parfait",
+      },
+      dataset.livers
+    );
+    expect(drawingFreoSolo.participantIds).toEqual(["millie-parfait"]);
+
+    const cheatingSheetClipSolo = extractCollaborators(
+      {
+        title: "【浮気は悪。】浮気判定シートでアイドルらしからぬ発言をする城瀬いすみ 【 城瀬いすみ / にじさんじ 】",
+        description:
+          "動画 : かま太郎様 https://x.com/oudon_chururin 健屋先輩の「これって浮気？判定シート」 https://x.com/sukosuko_sukoya/status/2107121927278166034?s=20 \u202a @SukoyaKana #にじさんじ #shorts",
+        hostLiverId: "isumi-shirose",
+      },
+      dataset.livers
+    );
+    expect(cheatingSheetClipSolo.participantIds).toEqual(["isumi-shirose"]);
+
+    const cheatingSheetCollabPreserved = extractCollaborators(
+      {
+        title: "【激重】実は1番重たい女が判明した瞬間 #浮気判定シート #にじさんじ #VTuber #五十嵐梨花 #立伝都々 #先斗寧",
+        description: "重さは人それぞれ🙂‍↕️ 編集:中野ぽう 様",
+        hostLiverId: "ponto-nei",
+      },
+      dataset.livers
+    );
+    expect(cheatingSheetCollabPreserved.participantIds.sort()).toEqual([
+      "ponto-nei",
+      "rika-igarashi",
+      "toto-tachitsute",
+    ]);
+
+    const feintDanceSolo = extractCollaborators(
+      {
+        title: "#CheekyWink #榊ネス さんと踊ると見せかけました！#フェイント返し #急にやったので滅茶苦茶音割れしている【Cheeky Wink / #星川サラ】",
+        description: "#CheekyWink #星川サラ #榊ネス #加賀美ハヤト",
+        hostLiverId: "hayato-kagami",
+      },
+      dataset.livers
+    );
+    expect(feintDanceSolo.participantIds).toEqual(["hayato-kagami"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

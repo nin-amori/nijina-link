@@ -189,6 +189,10 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/@[A-Za-z0-9_.-]+\s*[（(][^）)\n]{0,16}(?:不参加|お休み|欠席)[^）)\n]*[）)]/g, " ")
     .replace(/【[^】\n]*オリジナルグッズ販売[^】\n]*】/g, " ")
     .replace(
+      /\bDrawing\s+[A-Za-z0-9\u3040-\u30FF\u4E00-\u9FFF・ー._-]{1,30}(?:\s+[A-Za-z0-9\u3040-\u30FF\u4E00-\u9FFF・ー._-]{1,20})?\s+from\s+memory\b/gi,
+      "Drawing from memory"
+    )
+    .replace(
       /(?:◇おしらせ[①②③]?◇\s*)?[A-Za-z0-9\u3040-\u309F\u30A1-\u30F6\u4E00-\u9FFF・ー]{1,20}\s*[×xX]\s*[A-Za-z0-9\u3040-\u309F\u30A1-\u30F6\u4E00-\u9FFF・ー]{1,20}\s*個人グッズ販売/g,
       " "
     );
@@ -358,6 +362,10 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     .replace(/[^\s：:／/]{1,24}[（(]NEFTED[）)]様/gi, " ")
     .replace(
       /(?:[、,\s]*[^\n、,。！!]{1,20}様){1,5}からいただいた電子ピアノを使用させていただいております/g,
+      " "
+    )
+    .replace(
+      /健屋(?:花那)?(?:先輩|さん)?の「?これって浮気[？?]?判定シート」?(?:[^@#【\n]{0,40}?(?:https?:\/\/\S+[\s\u200B-\u200F\u202A-\u202E\u2066-\u2069]*)?@SukoyaKana\b)?/gi,
       " "
     );
 }
@@ -568,6 +576,16 @@ export function extractCollaborators(
   ) {
     cleanedForCollab = cleanedForCollab.replace(
       /(?:\/?\s*#綺沙良|綺沙良(?:さん|先輩|ちゃん)?の[『「\s]*#?マティーニダンス[』」\s]*)/g,
+      " "
+    );
+  }
+  if (
+    /(?:踊ると見せかけ|#?フェイント返し)/.test(cleanedForCollab) &&
+    stream.hostLiverId !== "nes-sakaki" &&
+    !/榊\s*ネス\s*(?:先輩|さん|くん)?と踊ってみた/.test(cleanedForCollab)
+  ) {
+    cleanedForCollab = cleanedForCollab.replace(
+      /#?榊\s*ネス(?:\s*(?:先輩|さん|くん))?(?:\s*と踊ると見せかけ(?:ました)?[!！]?)?/g,
       " "
     );
   }

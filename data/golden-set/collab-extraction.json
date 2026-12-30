@@ -266,5 +266,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["hibari-watarai", "kanato-fura"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-drawing-from-memory-cheating-sheet-and-feint-short",
+    "title": "✨ Drawing Kaelix from memory in 1 minute / #榊ネス さんと踊ると見せかけました！#フェイント返し",
+    "description": "健屋花那先輩のこれって浮気？判定シートをさせてもらたよ～！ https://x.com/sukosuko_sukoya/status/2107121927278166034 @SukoyaKana #CheekyWink #星川サラ #榊ネス",
+    "hostLiverId": "millie-parfait",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["millie-parfait"],
+    "expectedExcluded": false
   }
 ]
