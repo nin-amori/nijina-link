@@ -6330,3 +6330,227 @@
   sourceUrl: https://www.youtube.com/watch?v=DbZWn-9bXrM
   autoDerived: false
   addedVia: master
+
+- id: rel-game-dbd-mysta-vantacrow
+  fromLiverId: mysta-rias
+  toLiverId: vantacrow-bringer
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Dead by Daylight ENコラボ"
+  labelEn: "Dead by Daylight EN Collab"
+  detailJa: "ミスタ・リアスとヴァントクロウ・ブリンガーら5名でDead by Daylightのコラボ配信を実施。"
+  detailEn: "Mysta Rias teamed up with Vantacrow Bringer, Kotoka, Doppio, and Hex for a Dead by Daylight collab."
+  sourceUrl: https://www.youtube.com/watch?v=GGUHpPZfYQ4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-dbd-mysta-kotoka
+  fromLiverId: mysta-rias
+  toLiverId: kotoka-torahime
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Dead by Daylight ENコラボ"
+  labelEn: "Dead by Daylight EN Collab"
+  detailJa: "ミスタ・リアスと虎姫コトカらがDead by Daylightコラボ配信で共演。"
+  detailEn: "Mysta Rias and Kotoka Torahime played Dead by Daylight together in a 5-person EN collab."
+  sourceUrl: https://www.youtube.com/watch?v=GGUHpPZfYQ4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-dbd-mysta-doppio
+  fromLiverId: mysta-rias
+  toLiverId: doppio-dropscythe
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Dead by Daylight ENコラボ"
+  labelEn: "Dead by Daylight EN Collab"
+  detailJa: "ミスタ・リアスとドッピオ・ドロップサイトらがDead by Daylightコラボ配信で共演。"
+  detailEn: "Mysta Rias and Doppio Dropscythe played Dead by Daylight together in an EN collab."
+  sourceUrl: https://www.youtube.com/watch?v=GGUHpPZfYQ4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-dbd-mysta-hex
+  fromLiverId: mysta-rias
+  toLiverId: hex-haywire
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "Dead by Daylight ENコラボ"
+  labelEn: "Dead by Daylight EN Collab"
+  detailJa: "ミスタ・リアスとヘックス・ヘイワイヤーらがDead by Daylightコラボ配信で共演。"
+  detailEn: "Mysta Rias and Hex Haywire played Dead by Daylight together in an EN collab."
+  sourceUrl: https://www.youtube.com/watch?v=GGUHpPZfYQ4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-souryuukai-lulu-hayato
+  fromLiverId: lulu-suzuhara
+  toLiverId: hayato-kagami
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "双龍会紅白ゲーム対決 紅組×白組"
+  labelEn: "Souryuukai Kouhaku Game Showdown"
+  detailJa: "2026年新春3D配信「#双龍会紅白ゲーム対決」で紅組の鈴原るると白組の加賀美ハヤトが5vs5対決で共演。"
+  detailEn: "Lulu Suzuhara (Red Team) and Hayato Kagami (White Team) competed in the 2026 New Year 3D 5v5 showdown."
+  sourceUrl: https://www.youtube.com/watch?v=fRsGz6AyJZU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-event-souryuukai-lulu-furen
+  fromLiverId: lulu-suzuhara
+  toLiverId: furen-e-lustario
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "双龍会紅白ゲーム対決 紅組"
+  labelEn: "Souryuukai Kouhaku Red Team"
+  detailJa: "「#双龍会紅白ゲーム対決」で鈴原るるとフレン・E・ルスタリオが同じ紅組チームとして3D共演。"
+  detailEn: "Lulu Suzuhara and Furen E Lustario teamed up on the Red Team in the 3D New Year game showdown."
+  sourceUrl: https://www.youtube.com/watch?v=fRsGz6AyJZU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-claire-lulu-talk
+  fromLiverId: sister-claire
+  toLiverId: lulu-suzuhara
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "クレアに教えて 1対1対談"
+  labelEn: "Ask Claire 1-on-1 Talk"
+  detailJa: "シスター・クレアのゲスト深掘り企画「クレアに教えて」に鈴原るるが出演し1対1で対談。"
+  detailEn: "Lulu Suzuhara appeared as a guest on Sister Claire's 1-on-1 interview stream."
+  sourceUrl: https://www.youtube.com/watch?v=7vMpzsUnqQw
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-rhyzygy-taiga-joe
+  fromLiverId: taiga-kaminaga
+  toLiverId: rikiichi-joe
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "リジジー特番 トーキングセッション"
+  labelEn: "RhyZyGy Special Talking Session"
+  detailJa: "にじさんじ公式特番「#リジジー特番」でRhyZyGyの神永タイガと先輩ゲストのジョー・力一が共演。"
+  detailEn: "Taiga Kaminaga (RhyZyGy) and senior guest Joe Rikiichi co-starred on the official RhyZyGy special broadcast."
+  sourceUrl: https://www.youtube.com/watch?v=7LXUcW_pEdM
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-lleague2026-taiga-cammy
+  fromLiverId: taiga-kaminaga
+  toLiverId: luis-cammy
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "にじさんじ麻雀杯 Lリーグ2026 本戦"
+  labelEn: "NIJISANJI Mahjong L-League 2026"
+  detailJa: "ルイス・キャミー主催の三人麻雀団体戦「Lリーグ2026」本戦に神永タイガがイエロートパーズ代表として出場。"
+  detailEn: "Taiga Kaminaga competed for Yellow Topaz in Luis Cammy's NIJISANJI Mahjong L-League 2026 Finals."
+  sourceUrl: https://www.youtube.com/watch?v=kW1XMA0Asxc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijitoy103-rayon-maimoto
+  fromLiverId: rayon
+  toLiverId: maimoto-keisuke
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "にじさんじのTOYBOX！ #103"
+  labelEn: "NIJISANJI TOYBOX #103"
+  detailJa: "公式番組「にじさんじのTOYBOX！」#103で舞元啓介・レヨン・Rei7・早乙女ベリーの4名が共演。"
+  detailEn: "Rayon co-starred with Keisuke Maimoto, Rei7, and Berry Saotome on NIJISANJI TOYBOX #103."
+  sourceUrl: https://www.youtube.com/watch?v=27O41emwaV8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijiquiz64-rayon-joe
+  fromLiverId: rayon
+  toLiverId: rikiichi-joe
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "にじクイ #64 Y4T4全員登場回"
+  labelEn: "NijiQuiz #64 (Y4T4 Special)"
+  detailJa: "公式クイズ番組「にじクイ」#64でY4T4全員が登場し、司会のジョー・力一らと対決企画で共演。"
+  detailEn: "Rayon appeared with all of Y4T4 on NijiQuiz #64 hosted by Joe Rikiichi and Oliver Evans."
+  sourceUrl: https://www.youtube.com/watch?v=OdbJ-3cQ4wg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-ikamatsuri2026-rayon-lain
+  fromLiverId: rayon
+  toLiverId: lain-paterson
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "にじイカ祭り2026 チーム緑一色"
+  labelEn: "NIJISANJI Squid Fest 2026 Team Ryuiisou"
+  detailJa: "「にじさんじイカ祭り2026」でレヨン・レイン・パターソン・来栖夏芽・ミン・スゥーハがチーム9「緑一色」として出場。"
+  detailEn: "Rayon teamed up with Lain Paterson, Natsume Kurusu, and Min Suha on Team 9 (Ryuiisou) in Squid Fest 2026."
+  sourceUrl: https://www.youtube.com/watch?v=finWjLaKbmw
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-shirasakuga-ayane-salome
+  fromLiverId: ayane-shirasa
+  toLiverId: salome-hyakumantenbara
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "しらさくが 先輩サシコラボ"
+  labelEn: "Shirasakuga 1-on-1 Talk"
+  detailJa: "白砂あやねのお絵描き雑談企画「しらさくが」に壱百満天原サロメが初の先輩サシコラボゲストとして出演。"
+  detailEn: "Hyakumantenbara Salome guested on Ayane Shirasa's drawing talk stream Shirasakuga for her first 1-on-1 senior collab."
+  sourceUrl: https://www.youtube.com/watch?v=4NUZumErdqA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-idol-ayumu-ayane
+  fromLiverId: ayumu-senri
+  toLiverId: ayane-shirasa
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "アイドルソング コラボ歌枠"
+  labelEn: "Idol Song Duet Karaoke"
+  detailJa: "千凛あゆむと白砂あやねがアイドルソング中心のコラボ歌枠で共演。"
+  detailEn: "Ayumu Senri and Ayane Shirasa sang idol songs together in a duet karaoke stream."
+  sourceUrl: https://www.youtube.com/watch?v=m6bEW1Rpp74
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tournament-spla2020-hina-chaika
+  fromLiverId: hina-asuka
+  toLiverId: chaika-hanabatake
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "にじスプラ大会 Fチーム 花の女子会"
+  labelEn: "NIJISANJI Splatoon Cup Team F"
+  detailJa: "2020年「にじさんじスプラトゥーン大会」Fチーム「花の女子会」（飛鳥ひな・花畑チャイカ・葉加瀬冬雪・魔使マオ）で共闘。"
+  detailEn: "Hina Asuka teamed up with Chaika Hanabatake, Fuyuki Hakase, and Mao Matsukai on Team F in the 2020 Splatoon Cup."
+  sourceUrl: https://www.youtube.com/watch?v=_ZJ5-FdNPMo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-mixup15-hina-kaede
+  fromLiverId: hina-asuka
+  toLiverId: kaede-higuchi
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "にじさんじMIX UP!! #15"
+  labelEn: "NIJISANJI MIX UP!! #15"
+  detailJa: "公式生放送「にじさんじMIX UP!!」#15およびアフタートークで樋口楓・社築・飛鳥ひなが共演。"
+  detailEn: "Hina Asuka co-starred with Kaede Higuchi and Kizuku Yashiro on NIJISANJI MIX UP!! #15 and its aftertalk."
+  sourceUrl: https://www.youtube.com/watch?v=4LHf3_6ivno
+  autoDerived: false
+  addedVia: master

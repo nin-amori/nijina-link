@@ -4107,3 +4107,217 @@
   gameTag: パワプロ
   isMembersOnly: false
   addedVia: master
+
+- id: cur-GGUHpPZfYQ4
+  youtubeVideoId: GGUHpPZfYQ4
+  title: "I AM THE KILLER | DEAD BY DAYLIGHT w/ Friends"
+  description: "ミスタ・リアスとEN同期・後輩（ヴァントクロウ・虎姫コトカ・ドッピオ・ヘックス）によるDead by Daylightコラボ配信（ミスタチャンネル公開）"
+  hostLiverId: mysta-rias
+  participantIds:
+    - mysta-rias
+    - vantacrow-bringer
+    - kotoka-torahime
+    - doppio-dropscythe
+    - hex-haywire
+  publishedAt: 2023-08-12T16:21:13.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Dead by Daylight
+  isMembersOnly: false
+  addedVia: master
+- id: cur-fRsGz6AyJZU
+  youtubeVideoId: fRsGz6AyJZU
+  title: "【新春3D配信】激闘5vs5！紅白対抗ゲーム対決！！#双龍会紅白ゲーム対決【にじさんじ】"
+  description: "リゼ・ヘルエスタ、鈴原るる、フレン・E・ルスタリオ、周央サンゴ、石神のぞみ（紅組）と加賀美ハヤト、社築、甲斐田晴、渡会雲雀、北見遊征（白組）による新春3D紅白対抗ゲーム対決（リゼチャンネル公開）"
+  hostLiverId: lize-helesta
+  participantIds:
+    - lize-helesta
+    - lulu-suzuhara
+    - furen-e-lustario
+    - sango-suo
+    - nozomi-ishigami
+    - hayato-kagami
+    - kizuku-yashiro
+    - haru-kaida
+    - hibari-watarai
+    - yusei-kitami
+  publishedAt: 2026-01-03T13:04:06.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-7vMpzsUnqQw
+  youtubeVideoId: 7vMpzsUnqQw
+  title: "【クレアに教えて🔍✨】るるちゃんのことがも～～～～～～っと知りたい❣🎨【にじさんじ/シスター・クレア】"
+  description: "シスター・クレアの対談企画「クレアに教えて」に鈴原るるがゲスト出演した1対1コラボ配信（シスター・クレアチャンネル公開）"
+  hostLiverId: sister-claire
+  participantIds:
+    - sister-claire
+    - lulu-suzuhara
+  publishedAt: 2026-04-24T12:35:51.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-7LXUcW_pEdM
+  youtubeVideoId: 7LXUcW_pEdM
+  title: "【にじさんじ新人ライバー】RhyZyGyを深掘り！トーキングセッション【#リジジー特番】"
+  description: "にじさんじ公式特番「#リジジー特番」。音大生ユニットRhyZyGy（神永タイガ・山田龍一郎）をMC篠宮ゆの、ゲストジョー・力一が深掘り（にじさんじ公式チャンネル公開）"
+  hostLiverId: taiga-kaminaga
+  participantIds:
+    - taiga-kaminaga
+    - ryuichiro-yamada
+    - yuno-shinomiya
+    - rikiichi-joe
+  publishedAt: 2026-09-16T11:10:32.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-kW1XMA0Asxc
+  youtubeVideoId: kW1XMA0Asxc
+  title: "にじさんじ麻雀杯 Lリーグ2026 本戦【#にじさんじLリーグ】"
+  description: "ルイス・キャミー主催の三人麻雀団体戦「にじさんじ麻雀杯 Lリーグ2026」本戦。イエロートパーズ（神永タイガ・セラフ・ダズルガーデン・弦月藤士郎）ら4チーム12名が対戦（にじさんじ公式チャンネル公開）"
+  hostLiverId: luis-cammy
+  participantIds:
+    - luis-cammy
+    - wen-akagi
+    - tamako-kirara
+    - purin-lala-mode
+    - seraph-dazzlegarden
+    - taiga-kaminaga
+    - tojiro-genzuki
+    - yuika-shiina
+    - reina
+    - kizuku-yashiro
+    - suzuna-nanase
+    - lunlun
+    - shino-yagyu
+  publishedAt: 2026-11-21T12:14:11.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-27O41emwaV8
+  youtubeVideoId: 27O41emwaV8
+  title: "【次代のMC誕生】にじさんじのMCはこうやって育つ【にじトイ 無料パート/舞元啓介／Rei7／レヨン／早乙女ベリー】#103"
+  description: "にじさんじ公式番組「にじさんじのTOYBOX！」#103無料パート。舞元啓介、Rei7、レヨン、早乙女ベリーの4名が出演（にじさんじ公式チャンネル公開）"
+  hostLiverId: maimoto-keisuke
+  participantIds:
+    - maimoto-keisuke
+    - reina
+    - rayon
+    - berry-saotome
+  publishedAt: 2026-10-08T09:00:13.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-OdbJ-3cQ4wg
+  youtubeVideoId: OdbJ-3cQ4wg
+  title: "【2D生配信】Y4T4全員登場！ゲーマーたちはクイズもできるのか！？【#にじクイ #64】"
+  description: "にじさんじ公式クイズ番組「にじクイ」#64。司会・解説のジョー・力一、オリバー・エバンス、チームリーダーの健屋花那・セラフ・ダズルガーデン、およびY4T4全8名が出演（にじさんじ公式チャンネル公開）"
+  hostLiverId: rikiichi-joe
+  participantIds:
+    - rikiichi-joe
+    - oliver-evans
+    - kana-sukoya
+    - seraph-dazzlegarden
+    - reina
+    - kotone-mikogami
+    - ayumu-senri
+    - iruka-kokonami
+    - onotora
+    - daichi-tsukahara
+    - eita-kuri
+    - rayon
+  publishedAt: 2026-07-20T10:16:27.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-finWjLaKbmw
+  youtubeVideoId: finWjLaKbmw
+  title: "【スプラ3】大会当日予選Aリーグ🦑 #緑一色WIN | #にじイカ祭り2026 【レイン・パターソン/にじさんじ】"
+  description: "「塗りまくれ！にじさんじイカ祭り2026」予選Aリーグ・チーム9（緑一色：レイン・パターソン、来栖夏芽、ミン・スゥーハ、レヨン）の本番配信（レインチャンネル公開）"
+  hostLiverId: lain-paterson
+  participantIds:
+    - lain-paterson
+    - natsume-kurusu
+    - suha-min
+    - rayon
+  publishedAt: 2026-11-07T10:45:20.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: スプラトゥーン3
+  isMembersOnly: false
+  addedVia: master
+- id: cur-4NUZumErdqA
+  youtubeVideoId: 4NUZumErdqA
+  title: "【しらさくが】\\初！先輩とのサシコラボ🤍/壱百満天原サロメ先輩とおしゃべり💯🦂【白砂あやね / 壱百満天原サロメ先輩 / にじさんじ 】"
+  description: "白砂あやねのお絵描き雑談企画「しらさくが」に壱百満天原サロメをモデルゲストとして迎えた初の先輩1対1コラボ配信（白砂チャンネル公開）"
+  hostLiverId: ayane-shirasa
+  participantIds:
+    - ayane-shirasa
+    - salome-hyakumantenbara
+  publishedAt: 2026-03-26T13:05:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-m6bEW1Rpp74
+  youtubeVideoId: m6bEW1Rpp74
+  title: "【 コラボ歌枠 】アイドルソング ✦︎ 最高のセトリで盛り上げるよ～！ w/ 白砂あやね先輩 ✦︎ supported by DAM【にじさんじ / 千凛あゆむ】"
+  description: "千凛あゆむと白砂あやねによるアイドルソング中心のコラボ歌枠配信（千凛あゆむチャンネル公開）"
+  hostLiverId: ayumu-senri
+  participantIds:
+    - ayumu-senri
+    - ayane-shirasa
+  publishedAt: 2026-10-22T13:28:32.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_ZJ5-FdNPMo
+  youtubeVideoId: _ZJ5-FdNPMo
+  title: "【#にじスプラ大会  】生きる【Splatoon2】"
+  description: "2020年「にじさんじスプラトゥーン大会」Fチーム「#花の女子会」（飛鳥ひな、葉加瀬冬雪、花畑チャイカ、魔使マオ）の本番飛鳥ひな視点配信（飛鳥ひなチャンネル公開）"
+  hostLiverId: hina-asuka
+  participantIds:
+    - hina-asuka
+    - fuyuki-hakase
+    - chaika-hanabatake
+    - mao-matsukai
+  publishedAt: 2020-06-20T11:21:00.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: スプラトゥーン2
+  isMembersOnly: false
+  addedVia: master
+- id: cur-4LHf3_6ivno
+  youtubeVideoId: 4LHf3_6ivno
+  title: "【公式番組】にじさんじMIX UP!! アフタートーク【#15】"
+  description: "にじさんじ公式番組「にじさんじMIX UP!!」#15（樋口楓、社築、飛鳥ひな他）のアフタートーク配信（樋口楓チャンネル公開）"
+  hostLiverId: kaede-higuchi
+  participantIds:
+    - kaede-higuchi
+    - kizuku-yashiro
+    - hina-asuka
+  publishedAt: 2019-03-11T12:36:24.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
