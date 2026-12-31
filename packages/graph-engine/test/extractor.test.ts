@@ -1465,6 +1465,47 @@ describe("collaborator extraction golden set", () => {
     expect(externalCreatorCreditsGuarded.participantIds).toEqual(["millie-parfait"]);
   });
 
+  it("preserves @mentions immediately following bare サムネ:name labels while guarding genuine thumbnail credits", () => {
+    const valzSplareOutlier = extractCollaborators(
+      {
+        title: "【 OUTLIER 】ばるつすぷれあコラボ！仲良くかくれんぼだってほんとかなぁ^^【 長尾景/にじさんじ 】",
+        description:
+          "サムネ:れおぴ @KaidaHaru @GenzukiTojiro @SumeragiReo @HanakagoTsubasa @ShiroseIsumi @ShinomiyaYuno ながおからのお願い",
+        hostLiverId: "kei-nagao",
+      },
+      dataset.livers
+    );
+    expect(valzSplareOutlier.participantIds.sort()).toEqual([
+      "haru-kaida",
+      "isumi-shirose",
+      "kei-nagao",
+      "reo-sumeragi",
+      "tojiro-genzuki",
+      "tsubasa-hanakago",
+      "yuno-shinomiya",
+    ]);
+
+    const genuineThumbCredit = extractCollaborators(
+      {
+        title: "【 お披露目 】大人可愛い衣装を仕立てて頂きました💜【にじさんじ/える】",
+        description: "サムネ：ちぐちゃん @NishizonoChigusa",
+        hostLiverId: "eru",
+      },
+      dataset.livers
+    );
+    expect(genuineThumbCredit.participantIds).toEqual(["eru"]);
+
+    const explicitThumbMakerCredit = extractCollaborators(
+      {
+        title: "【すごく】重大告知します。【大事】",
+        description: "告知用画像・配信用サムネイル作成：西園チグサ @NishizonoChigusa",
+        hostLiverId: "dola",
+      },
+      dataset.livers
+    );
+    expect(explicitThumbMakerCredit.participantIds).toEqual(["dola"]);
+  });
+
   it("guards clipper permission footers (勇気ちひろさん切り抜き許諾済み) and generic まる alias false positives while preserving real collabs", () => {
     const maruExternalClip = extractCollaborators(
       {
@@ -2426,6 +2467,24 @@ describe("inferGameTag", () => {
       inferGameTag(`【Voidling Bound】 Rai Galilei's: "It mi, im the creatura" #1【NIJISANJI】`)
     ).toBe("Voidling Bound");
     expect(inferGameTag("【DrainSim】深夜に街の水を抜きまくる")).toBe("DrainSim");
+  });
+
+  it("classifies VCR GTA3, VCRGTA, 帰ってきた 魔界村, Propnight, and SPY PARTY safely", () => {
+    expect(
+      inferGameTag("【VCR GTA3】後半まとめ！！ぷてちのギャングストーリー【公式切り抜き/ラトナプティ】")
+    ).toBe("GTA V");
+    expect(
+      inferGameTag("【 切り抜き 】VCRGTA 沢山の思い出ができたスト鯖GTAEND！【アルス・アルマル/にじさんじ】")
+    ).toBe("GTA V");
+    expect(
+      inferGameTag("【帰ってきた 魔界村】帰ってきたよ！年越し魔界村ッ！！！【鈴原るる/にじさんじ】")
+    ).toBe("魔界村");
+    expect(
+      inferGameTag("【Propnight】 Being hunted by these people 【NIJISANJI ID】")
+    ).toBe("Propnight");
+    expect(
+      inferGameTag("Mysta x Alban 👀 |【SPY PARTY】|【NIJISANJI EN | Mysta Rias】")
+    ).toBe("SpyParty");
   });
 
   it("returns undefined for unmatched text", () => {

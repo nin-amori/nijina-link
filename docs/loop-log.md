@@ -1376,6 +1376,19 @@
   - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 130（2026-12-31）— 日次自律ループ: 敬称なしサムネ表記直後のコラボ `@mention` 欠落修正＆`inferGameTag` 拡充（`VCR GTA3`/`VCRGTA`/`魔界村`/`Propnight`/`SpyParty`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,071` 件・D1切り抜き `638` 件・公開配信 `6,460` 件 / `12,504` エッジ / 越境 `3,221` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `gameTag` `2,589 / 6,460` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: `639` 件取得・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/stats`・`/livers`・`/feed.xml`・`/sitemap.xml`（すべて `200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run（すべて `Loop B`）Green。一方、本番配信の抽出精度点検で、① `rss-I48HKP6CGdM`（「【 OUTLIER 】ばるつすぷれあコラボ！」）の概要欄先頭 `サムネ:れおぴ @KaidaHaru @GenzukiTojiro...` において敬称なしサムネ表記が直後のコラボ相手 `@KaidaHaru` を誤って巻き込み `haru-kaida` が抽出漏れしていた点、② `GAME_TAG_RULES` で `rss-DRsMjyC_450`（`【VCR GTA3】`）・`rss-Rl4C7_3Biao` / `rss-NDLK74u8pjQ`（`VCRGTA` / `スト鯖GTA`）、新着 `rss-rr9bPkl-jAk`（`【帰ってきた 魔界村】`）、および `cur-YXnwD5YY4yg` / `cur-5GTsKkjBXLI`（`Propnight`）・`cur-czZf5B2lNCo` / `cur-B58lm6bFAqk`（`SPY PARTY`）が未分類となっていた点を特定
+- **抽出・ゲームタグ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabDescriptionBoilerplate` のサムネ制作者除去正規表現を改善し、敬称（`様`/`さん`/`ちゃん`/`くん`/`氏`）および明示ラベル（`告知用画像・配信用サムネイル作成`/`サムネイル制作`/`サムネ制作`）のない `サムネ:れおぴ @KaidaHaru @GenzukiTojiro` 形式では後続 `@mention` 群を誤除去しないよう修正（既存の正当なサムネクレジット 42 件の誤検出抑止は維持）
+  - `data/streams/rss-streams.yaml` の `rss-I48HKP6CGdM` に `haru-kaida` を同期反映
+  - `GAME_TAG_RULES` の `GTA V` ルールへ `vcr\s*gta(?:\s*[23])?|スト鯖\s*gta` を追加し、新規に `魔界村`・`Propnight`・`SpyParty` の 3 ルールを追加（ローカルスナップショット上で `gameTag` `2,589 → 2,596` [+7件]、加えて D1 新着 `rss-rr9bPkl-jAk` も Loop B 同期時に `魔界村` 付与）
+  - `data/golden-set/collab-extraction.json` に 1 ケース（計 `41` ケース）、`extractor.test.ts` に回帰テスト 2 件（8 アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 198/198 PASS**）、`pnpm run build` PASS（ローカル `6,460` 配信 / `12,531` エッジ / 越境 `3,224` / `41` インサイト / `sitemap.xml` `19,333` URL / メン限混入 `0` 件 / Worker SSR `1,549.70 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6460 -> 6460`）
+- **次回候補**:
+  - Loop B 反映後の `rss-I48HKP6CGdM`（`haru-kaida` 補完）および `rss-rr9bPkl-jAk`（`魔界村`）・`VCR GTA3`/`VCRGTA`・`Propnight`・`SpyParty` の本番 `/api/snapshot` 反映確認
+  - 残余疎結合帯（`degree = 28〜38` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `mone-kozue`, `tsumugu-kataribe`, `hex-haywire`, `ryu-hari`）の実在コラボ拡充検討
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

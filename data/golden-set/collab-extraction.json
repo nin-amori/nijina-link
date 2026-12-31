@@ -375,5 +375,22 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["eli-conifer", "emma-august", "masaru-suzuki", "seraph-dazzlegarden", "toto-tachitsute"],
     "expectedExcluded": false
+  },
+  {
+    "id": "thumbnail-without-honorific-before-collab-mentions",
+    "title": "【 OUTLIER 】ばるつすぷれあコラボ！仲良くかくれんぼだってほんとかなぁ^^【 長尾景/にじさんじ 】",
+    "description": "サムネ:れおぴ @KaidaHaru @GenzukiTojiro @SumeragiReo @HanakagoTsubasa @ShiroseIsumi @ShinomiyaYuno ながおからのお願い",
+    "hostLiverId": "kei-nagao",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [
+      "haru-kaida",
+      "isumi-shirose",
+      "kei-nagao",
+      "reo-sumeragi",
+      "tojiro-genzuki",
+      "tsubasa-hanakago",
+      "yuno-shinomiya"
+    ],
+    "expectedExcluded": false
   }
 ]

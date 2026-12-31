@@ -279,7 +279,7 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     )
     .replace(/(?:↓\s*切り抜き師\s*↓|◆\s*切り抜き師|切り抜き師\s*[：:])[^\n]{0,48}?(?:様|さま)✨?(?=\s|$|https?:\/\/)/g, " ")
     .replace(
-      /(?:告知用画像・配信用サムネイル作成|サムネイルイラスト|サムネイラスト|サムネイル|サムネ)(?:[：:]\s*[^\n@]{0,24}|[^\n@：:の]{1,4}\s*[^\n@]{1,24}様\s*)@[A-Za-z0-9_.-]+/g,
+      /(?:告知用画像・配信用サムネイル作成|サムネイル制作|サムネ制作)[：:]\s*[^\n@]{0,24}@[A-Za-z0-9_.-]+|(?:告知用画像・配信用サムネイル作成|サムネイルイラスト|サムネイラスト|サムネイル|サムネ)(?:[：:]\s*(?:[（(₍]?|[^\n@]{1,24}(?:様|さん|ちゃん|くん|氏)\s*[（(₍]?)|[^\n@：:の]{1,4}\s*[^\n@]{1,24}様\s*)@[A-Za-z0-9_.-]+|(?:サムネイルイラスト|サムネイラスト|サムネイル|サムネ)[：:]\s*[^\n@]{1,24}@[A-Za-z0-9_.-]+(?!(?:[A-Za-z0-9_.-]|\s+@[A-Za-z0-9_.-]+))/g,
       " "
     )
     .replace(/Thumbnail\s*[-:：]\s*(?:N\/A\s*)?\(TY\s+[^)\n]{1,40}\)/gi, " ")
@@ -748,7 +748,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/valorant|ヴァロ|valo\s*部門|(?:team\s*rolen|麻倉シノ|おーめん).*にじクアドラ|にじクアドラ.*(?:team\s*rolen|麻倉シノ|おーめん)/i, "VALORANT"],
   [/\bgta\s*(?:6|vi)\b|grand\s*theft\s*auto\s*(?:6|vi)\b/i, "GTA VI"],
   [
-    /(?<![a-z0-9])gta(?:\s*(?:5|v))?(?![a-z0-9])|にじgta|ストグラ|vcr\s*story|#?vcrstory|#?vstcity|(?<![a-z0-9])#?madtown(?:\s*[αβ])?(?![a-z0-9])|grand\s*theft\s*auto/i,
+    /(?<![a-z0-9])gta(?:\s*(?:5|v))?(?![a-z0-9])|にじgta|ストグラ|vcr\s*gta(?:\s*[23])?|スト鯖\s*gta|vcr\s*story|#?vcrstory|#?vstcity|(?<![a-z0-9])#?madtown(?:\s*[αβ])?(?![a-z0-9])|grand\s*theft\s*auto/i,
     "GTA V",
   ],
   [/マリカ|マリオカート|mario\s*kart/i, "Mario Kart"],
@@ -1117,6 +1117,9 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/pico\s*park|ピコパーク/i, "PICO PARK"],
   [/voidling\s*bound/i, "Voidling Bound"],
   [/\bdrain\s*sim\b|drainsim/i, "DrainSim"],
+  [/魔界村/i, "魔界村"],
+  [/\bpropnight\b/i, "Propnight"],
+  [/\bspy\s*party\b/i, "SpyParty"],
 ];
 
 export interface InferGameTagOptions {
