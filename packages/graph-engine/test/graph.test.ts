@@ -590,4 +590,44 @@ describe("knowledge graph builder & insights", () => {
       expect(s.participantIds).not.toContain("hana-macchia");
     }
   });
+
+  it("preserves full curated cast rosters for truncated large-collab and 3D debut streams", () => {
+    const silhouette = dataset.streams.find((s) => s.youtubeVideoId === "BWpjj4fbIGg");
+    expect(silhouette?.id).toBe("cur-BWpjj4fbIGg");
+    expect(silhouette?.participantIds).toHaveLength(28);
+    expect(silhouette?.participantIds).toEqual(
+      expect.arrayContaining([
+        "hayato-kagami",
+        "klara-charmwood",
+        "kaelix-debonair",
+        "reo-sumeragi",
+        "nana-tamanoi",
+        "berry-saotome",
+        "ittetsu-saiki",
+      ])
+    );
+
+    const sakyo3d = dataset.streams.find((s) => s.youtubeVideoId === "JEbBbsqis8E");
+    expect(sakyo3d?.id).toBe("cur-JEbBbsqis8E");
+    expect(sakyo3d?.participantIds).toHaveLength(38);
+    expect(sakyo3d?.participantIds).toEqual(
+      expect.arrayContaining([
+        "sakyo-itsuki",
+        "maria-marionette",
+        "hayato-kagami",
+        "belmond-banderas",
+        "shellin-burgundy",
+        "minato-fuwa",
+      ])
+    );
+
+    const amongUs = dataset.streams.find((s) => s.youtubeVideoId === "Boi-9y99OUs");
+    expect(amongUs?.id).toBe("cur-Boi-9y99OUs");
+    expect(amongUs?.participantIds).toHaveLength(10);
+    expect(amongUs?.participantIds).toContain("ryuichiro-yamada");
+
+    const arima = dataset.streams.find((s) => s.youtubeVideoId === "yfMTQ7pbAL8");
+    expect(arima?.id).toBe("cur-yfMTQ7pbAL8");
+    expect(arima?.participantIds).toEqual(["rion-takamiya", "nes-sakaki", "kokoro-amamiya"]);
+  });
 });

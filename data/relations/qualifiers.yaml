@@ -10600,3 +10600,199 @@
   sourceUrl: https://www.youtube.com/watch?v=yBz225e4RNc
   autoDerived: false
   addedVia: master
+
+- id: rel-loop132-chorus-silhouette-hayato-klara
+  fromLiverId: hayato-kagami
+  toLiverId: klara-charmwood
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "28名合唱カバー: シルエット"
+  labelEn: "28-Liver Chorus Cover: Silhouette"
+  detailJa: "加賀美ハヤト主催のにじさんじJP+EN28名合唱カバー『シルエット』で、クララ チャームウッドがEN側の参加メンバーとして共演。"
+  detailEn: "Klara Charmwood joined Hayato Kagami's 28-liver JP+EN chorus cover of Silhouette."
+  sourceUrl: https://www.youtube.com/watch?v=BWpjj4fbIGg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-chorus-silhouette-hayato-kaelix
+  fromLiverId: hayato-kagami
+  toLiverId: kaelix-debonair
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "28名合唱カバー: シルエット"
+  labelEn: "28-Liver Chorus Cover: Silhouette"
+  detailJa: "加賀美ハヤト主催のにじさんじJP+EN28名合唱カバー『シルエット』で、ケイリクス・デボネアがEN側の参加メンバーとして共演。"
+  detailEn: "Kaelix Debonair joined Hayato Kagami's 28-liver JP+EN chorus cover of Silhouette."
+  sourceUrl: https://www.youtube.com/watch?v=BWpjj4fbIGg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-chorus-silhouette-hayato-reo
+  fromLiverId: hayato-kagami
+  toLiverId: reo-sumeragi
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "28名合唱カバー: シルエット"
+  labelEn: "28-Liver Chorus Cover: Silhouette"
+  detailJa: "加賀美ハヤト主催のにじさんじJP+EN28名合唱カバー『シルエット』で、皇れおがJP側の参加メンバーとして共演。"
+  detailEn: "Reo Sumeragi joined Hayato Kagami's 28-liver JP+EN chorus cover of Silhouette."
+  sourceUrl: https://www.youtube.com/watch?v=BWpjj4fbIGg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-chorus-silhouette-hayato-nana
+  fromLiverId: hayato-kagami
+  toLiverId: nana-tamanoi
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "28名合唱カバー: シルエット"
+  labelEn: "28-Liver Chorus Cover: Silhouette"
+  detailJa: "加賀美ハヤト主催のにじさんじJP+EN28名合唱カバー『シルエット』で、珠乃井ナナがJP側の参加メンバーとして共演。"
+  detailEn: "Nana Tamanoi joined Hayato Kagami's 28-liver JP+EN chorus cover of Silhouette."
+  sourceUrl: https://www.youtube.com/watch?v=BWpjj4fbIGg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-chorus-silhouette-hayato-berry
+  fromLiverId: hayato-kagami
+  toLiverId: berry-saotome
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "28名合唱カバー: シルエット"
+  labelEn: "28-Liver Chorus Cover: Silhouette"
+  detailJa: "加賀美ハヤト主催のにじさんじJP+EN28名合唱カバー『シルエット』で、早乙女ベリーがJP側の参加メンバーとして共演。"
+  detailEn: "Berry Saotome joined Hayato Kagami's 28-liver JP+EN chorus cover of Silhouette."
+  sourceUrl: https://www.youtube.com/watch?v=BWpjj4fbIGg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-chorus-silhouette-hayato-ittetsu
+  fromLiverId: hayato-kagami
+  toLiverId: ittetsu-saiki
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "28名合唱カバー: シルエット"
+  labelEn: "28-Liver Chorus Cover: Silhouette"
+  detailJa: "加賀美ハヤト主催のにじさんじJP+EN28名合唱カバー『シルエット』で、佐伯イッテツがJP側の参加メンバーとして共演。"
+  detailEn: "Ittetsu Saiki joined Hayato Kagami's 28-liver JP+EN chorus cover of Silhouette."
+  sourceUrl: https://www.youtube.com/watch?v=BWpjj4fbIGg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-3d-itsuki-maria
+  fromLiverId: sakyo-itsuki
+  toLiverId: maria-marionette
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "五木左京3D: N-1グランプリ"
+  labelEn: "Sakyo Itsuki 3D Debut: N-1 Grand Prix"
+  detailJa: "五木左京3Dお披露目の『N-1グランプリ』コーナーで、マリア マリオネットがジョー・力一と共にナレーションを担当。"
+  detailEn: "Maria Marionette narrated the N-1 Grand Prix segment in Sakyo Itsuki's 3D debut alongside Joe Rikiichi."
+  sourceUrl: https://www.youtube.com/watch?v=JEbBbsqis8E
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-3d-itsuki-hayato
+  fromLiverId: sakyo-itsuki
+  toLiverId: hayato-kagami
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "五木左京3D: バンド演奏共演"
+  labelEn: "Sakyo Itsuki 3D Debut: Live Band"
+  detailJa: "五木左京3Dお披露目の『Telecastic fake show』生バンド演奏で、加賀美ハヤトがボーカルとして共演。"
+  detailEn: "Hayato Kagami performed as vocalist for Telecastic fake show in Sakyo Itsuki's 3D debut live band."
+  sourceUrl: https://www.youtube.com/watch?v=JEbBbsqis8E
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-3d-itsuki-elu
+  fromLiverId: sakyo-itsuki
+  toLiverId: eru
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "五木左京3D: バンド演奏共演"
+  labelEn: "Sakyo Itsuki 3D Debut: Live Band"
+  detailJa: "五木左京3Dお披露目の『Telecastic fake show』生バンド演奏で、えるがボーカル＆ベースとして共演。"
+  detailEn: "Elu performed vocals and bass for Telecastic fake show in Sakyo Itsuki's 3D debut live band."
+  sourceUrl: https://www.youtube.com/watch?v=JEbBbsqis8E
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-3d-itsuki-tsubasa
+  fromLiverId: sakyo-itsuki
+  toLiverId: tsubasa-hanakago
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "五木左京3D: バンド演奏共演"
+  labelEn: "Sakyo Itsuki 3D Debut: Live Band"
+  detailJa: "五木左京3Dお披露目の『Telecastic fake show』生バンド演奏で、花籠つばさがギターとして共演。"
+  detailEn: "Tsubasa Hanakago played guitar for Telecastic fake show in Sakyo Itsuki's 3D debut live band."
+  sourceUrl: https://www.youtube.com/watch?v=JEbBbsqis8E
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-3d-itsuki-belmond
+  fromLiverId: sakyo-itsuki
+  toLiverId: belmond-banderas
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "五木左京3D: サイレント会議室"
+  labelEn: "Sakyo Itsuki 3D Debut: Silent Meeting Room"
+  detailJa: "五木左京3Dお披露目の『サイレント会議室』企画にベルモンド・バンデラスが重鎮ゲストとして出演。"
+  detailEn: "Belmond Banderas appeared in the Silent Meeting Room segment of Sakyo Itsuki's 3D debut."
+  sourceUrl: https://www.youtube.com/watch?v=JEbBbsqis8E
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-3d-itsuki-shellin
+  fromLiverId: sakyo-itsuki
+  toLiverId: shellin-burgundy
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "五木左京3D: サイレント会議室"
+  labelEn: "Sakyo Itsuki 3D Debut: Silent Meeting Room"
+  detailJa: "五木左京3Dお披露目の『サイレント会議室』企画にシェリン・バーガンディが重鎮ゲストとして出演。"
+  detailEn: "Shellin Burgundy appeared in the Silent Meeting Room segment of Sakyo Itsuki's 3D debut."
+  sourceUrl: https://www.youtube.com/watch?v=JEbBbsqis8E
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-collab-arima-rion-ness
+  fromLiverId: rion-takamiya
+  toLiverId: nes-sakaki
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "競馬キッズコラボ: 有馬記念2026"
+  labelEn: "Horse Racing Collab: Arima Kinen 2026"
+  detailJa: "第71回有馬記念の同時視聴『競馬キッズコラボ』で鷹宮リオンと榊ネスが共演。"
+  detailEn: "Rion Takamiya and Ness Sakaki teamed up for the Arima Kinen 2026 watch-along collab."
+  sourceUrl: https://www.youtube.com/watch?v=yfMTQ7pbAL8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop132-collab-arima-rion-amamiya
+  fromLiverId: rion-takamiya
+  toLiverId: kokoro-amamiya
+  directed: false
+  kind: shared_hobby
+  scale: minor
+  labelJa: "競馬キッズコラボ: 有馬記念2026"
+  labelEn: "Horse Racing Collab: Arima Kinen 2026"
+  detailJa: "第71回有馬記念の同時視聴『競馬キッズコラボ』で鷹宮リオンと天宮こころが共演。"
+  detailEn: "Rion Takamiya and Kokoro Amamiya teamed up for the Arima Kinen 2026 watch-along collab."
+  sourceUrl: https://www.youtube.com/watch?v=yfMTQ7pbAL8
+  autoDerived: false
+  addedVia: master

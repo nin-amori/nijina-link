@@ -8334,3 +8334,131 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-BWpjj4fbIGg
+  youtubeVideoId: BWpjj4fbIGg
+  title: "【合唱cover】 シルエット 【にじさんじJP+EN28名】"
+  description: "加賀美ハヤト主催、にじさんじJP14名（樋口楓、剣持刀也、町田ちま、リゼ・ヘルエスタ、加賀美ハヤト、星川サラ、不破湊、フレン・E・ルスタリオ、甲斐田晴、渡会雲雀、佐伯イッテツ、珠乃井ナナ、早乙女ベリー、皇れお）とNIJISANJI EN14名（フィナーナ 竜宮、エリーラ ペンドラ、ペトラ グリン、ミリー・パフェ、ルカ・カネシロ、ヴォックス・アクマ、闇ノシュウ、浮奇・ヴィオレタ、スカーレ ヨナグニ、狂蘭 メロコ、ベンタクロウ ブリンガー、クロード クローマーク、クララ チャームウッド、ケイリクス・デボネア）の計28名によるKANA-BOON『シルエット』合唱カバーMV。"
+  hostLiverId: hayato-kagami
+  participantIds:
+    - hayato-kagami
+    - finana-ryugu
+    - elira-pendora
+    - petra-gurin
+    - millie-parfait
+    - luca-kaneshiro
+    - vox-akuma
+    - shu-yamino
+    - uki-violeta
+    - scarle-yonaguni
+    - meloco-kyoran
+    - vantacrow-bringer
+    - claude-clawmark
+    - klara-charmwood
+    - kaelix-debonair
+    - kaede-higuchi
+    - kenmochi-toya
+    - chima-machita
+    - lize-helesta
+    - sara-hoshikawa
+    - minato-fuwa
+    - furen-e-lustario
+    - haru-kaida
+    - hibari-watarai
+    - ittetsu-saiki
+    - nana-tamanoi
+    - berry-saotome
+    - reo-sumeragi
+  publishedAt: 2026-12-28T11:00:11.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-JEbBbsqis8E
+  youtubeVideoId: JEbBbsqis8E
+  title: "【 #五木左京3D 】はじめまして3D！本日はよろしくお願い申し上げます！【にじさんじ / 五木左京】"
+  description: "五木左京の3Dお披露目配信。バンド演奏（緋八マナ、雲母たまこ、星導ショウ、伊波ライ、司賀りこ、加賀美ハヤト、える、花籠つばさ、不破湊、セラフ・ダズルガーデン、魁星）、サイレント会議室（ベルモンド・バンデラス、シェリン・バーガンディ、長尾景）、N-1グランプリ（一橋綾人、ジョー・力一、マリア マリオネット、フレン・E・ルスタリオ、渚トラウト、十河ののは、皇れお）、筋トレチンチロ（赤城ウェン、北見遊征）、および合唱隊16名（エリー・コニファー、健屋花那、えま★おうがすと、雪城眞尋、立伝都々、緑仙、鈴木勝、戌亥とこ、石神のぞみ、蝸堂みかる、夢追翔、オリバー・エバンス、四季凪アキラ、榊ネスほか）を含む計38名が共演。"
+  hostLiverId: sakyo-itsuki
+  participantIds:
+    - sakyo-itsuki
+    - mana-hibachi
+    - tamako-kirara
+    - sho-hoshirube
+    - rai-inami
+    - riko-shiga
+    - belmond-banderas
+    - shellin-burgundy
+    - kei-nagao
+    - ayato-hitotsubashi
+    - rikiichi-joe
+    - maria-marionette
+    - furen-e-lustario
+    - trout-nagisa
+    - nonoha-togawa
+    - reo-sumeragi
+    - hayato-kagami
+    - eru
+    - tsubasa-hanakago
+    - seraph-dazzlegarden
+    - wen-akagi
+    - yusei-kitami
+    - minato-fuwa
+    - kaisei
+    - eli-conifer
+    - kana-sukoya
+    - emma-august
+    - mahiro-yukishiro
+    - toto-tachitsute
+    - ryushen
+    - masaru-suzuki
+    - toko-inui
+    - nozomi-ishigami
+    - mikaru-kadou
+    - kakeru-yumeoi
+    - oliver-evans
+    - akira-shikinagi
+    - nes-sakaki
+  publishedAt: 2026-12-11T13:16:43.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Boi-9y99OUs
+  youtubeVideoId: Boi-9y99OUs
+  title: "【AMONG US】仕事納め記念！ドタバタ宇宙旅行！ w/にじさんじの皆さん【にじさんじ / 五木左京】"
+  description: "レイン・パターソン主催の年末にじさんじAmong Usコラボ（える、ドーラ、ルイス・キャミー、レイン・パターソン、宇佐美リト、魁星、榊ネス、ぷりん・らら・もーど、山田龍一郎、五木左京の計10名参加）の五木左京視点配信。"
+  hostLiverId: sakyo-itsuki
+  participantIds:
+    - sakyo-itsuki
+    - eru
+    - dola
+    - luis-cammy
+    - lain-paterson
+    - rito-usami
+    - kaisei
+    - nes-sakaki
+    - purin-lala-mode
+    - ryuichiro-yamada
+  publishedAt: 2026-12-29T11:37:54.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-yfMTQ7pbAL8
+  youtubeVideoId: yfMTQ7pbAL8
+  title: "【有馬記念】競馬キッズコラボ【にじさんじ/鷹宮リオン】"
+  description: "天宮こころ・榊ネスらと共に行った第71回有馬記念同時視聴コラボの鷹宮リオン視点配信。"
+  hostLiverId: rion-takamiya
+  participantIds:
+    - rion-takamiya
+    - nes-sakaki
+    - kokoro-amamiya
+  publishedAt: 2026-12-27T07:06:46.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
