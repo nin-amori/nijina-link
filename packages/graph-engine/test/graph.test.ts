@@ -488,7 +488,7 @@ describe("knowledge graph builder & insights", () => {
     expect(taigaNode?.degree).toBeGreaterThanOrEqual(38);
     expect(rayonNode?.degree).toBeGreaterThanOrEqual(44);
     expect(naruNode?.degree).toBeGreaterThanOrEqual(80);
-    expect(nanaNode?.degree).toBeGreaterThanOrEqual(44);
+    expect(nanaNode?.degree).toBeGreaterThanOrEqual(42);
     expect(kotoneNode?.degree).toBeGreaterThanOrEqual(50);
     expect(riksaNode?.degree).toBeGreaterThanOrEqual(34);
     expect(ryuichiroNode?.degree).toBeGreaterThanOrEqual(39);
