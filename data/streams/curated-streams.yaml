@@ -7708,3 +7708,319 @@
   gameTag: Stardew Valley
   isMembersOnly: false
   addedVia: master
+- id: cur-2Kgs-I41YQ8
+  youtubeVideoId: 2Kgs-I41YQ8
+  title: "ウエディング・ベル / 緑仙×雨森小夜 Cover"
+  description: "緑仙と雨森小夜によるSugar『ウエディング・ベル』デュエットカバー動画（緑仙チャンネル公開）"
+  hostLiverId: ryushen
+  participantIds:
+    - ryushen
+    - sayo-amemori
+  publishedAt: 2020-06-29T11:00:11.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-54cchVisr2A
+  youtubeVideoId: 54cchVisr2A
+  title: "邦ロックリレー配信 ver.雨森小夜"
+  description: "加賀美ハヤト・三枝明那・雨森小夜・轟京子・緑仙・ジョー・力一・夢追翔の7名による『#にじロック』邦楽ロック歌配信リレー（雨森小夜チャンネル公開）"
+  hostLiverId: sayo-amemori
+  participantIds:
+    - sayo-amemori
+    - hayato-kagami
+    - akina-saegusa
+    - kyoko-todoroki
+    - ryushen
+    - rikiichi-joe
+    - kakeru-yumeoi
+  publishedAt: 2019-08-02T12:03:09.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-a1ENF43IIeI
+  youtubeVideoId: a1ENF43IIeI
+  title: "邦ロックリレー配信02 ver.雨森小夜 　#にじロック"
+  description: "加賀美ハヤト・夢追翔・轟京子・雨森小夜・緑仙・ジョー・力一・三枝明那の7名による『#にじロック』第2弾邦楽ロック歌配信リレー（雨森小夜チャンネル公開）"
+  hostLiverId: sayo-amemori
+  participantIds:
+    - sayo-amemori
+    - hayato-kagami
+    - kakeru-yumeoi
+    - kyoko-todoroki
+    - ryushen
+    - rikiichi-joe
+    - akina-saegusa
+  publishedAt: 2019-12-27T11:31:39.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hewyF3aC8gw
+  youtubeVideoId: hewyF3aC8gw
+  title: "【キキトリック】ヤシロ&ササキのレバガチャダイパン #55【にじさんじ】"
+  description: "社築・笹木咲MCの公式番組『ヤシロ&ササキのレバガチャダイパン #55』。ゲストに町田ちま＆メリッサ・キンレンカ、ナレーションにシェリン・バーガンディが出演（にじさんじ公式チャンネル公開）"
+  hostLiverId: kizuku-yashiro
+  participantIds:
+    - kizuku-yashiro
+    - saku-sasaki
+    - chima-machita
+    - melissa-kinrenka
+    - shellin-burgundy
+  publishedAt: 2021-12-10T10:00:14.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-knlAAaEPJeE
+  youtubeVideoId: knlAAaEPJeE
+  title: "【マリオスポーツミックス】ヤシロ&ササキのレバガチャダイパン #56【にじさんじ】"
+  description: "社築・笹木咲MCの公式番組『ヤシロ&ササキのレバガチャダイパン #56』。ゲストに町田ちま＆メリッサ・キンレンカ、ナレーションにシェリン・バーガンディが出演（にじさんじ公式チャンネル公開）"
+  hostLiverId: kizuku-yashiro
+  participantIds:
+    - kizuku-yashiro
+    - saku-sasaki
+    - chima-machita
+    - melissa-kinrenka
+    - shellin-burgundy
+  publishedAt: 2021-12-17T10:00:15.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-AbLoBuqnMOI
+  youtubeVideoId: AbLoBuqnMOI
+  title: "【メイキング】レバガチャダイパン CONTINUE #12【にじさんじ】"
+  description: "『ヤシロ&ササキのレバガチャダイパン #55〜58』未公開シーン集。社築・笹木咲・町田ちま・メリッサ・キンレンカ・森中花咲・本間ひまわり・シェリン・バーガンディが出演（にじさんじ公式チャンネル公開）"
+  hostLiverId: kizuku-yashiro
+  participantIds:
+    - kizuku-yashiro
+    - saku-sasaki
+    - chima-machita
+    - melissa-kinrenka
+    - kazaki-morinaka
+    - himawari-honma
+    - shellin-burgundy
+  publishedAt: 2022-02-11T10:00:14.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Te0iFUruYCU
+  youtubeVideoId: Te0iFUruYCU
+  title: "【雑談】メイフでおはなしをするだけ【フレン・E・ルスタリオ/メリッサ・キンレンカ/イブラヒム/にじさんじ】"
+  description: "同期トリオ『メイフ』（フレン・E・ルスタリオ、メリッサ・キンレンカ、イブラヒム）による3人雑談コラボ配信（フレン・E・ルスタリオチャンネル公開）"
+  hostLiverId: furen-e-lustario
+  participantIds:
+    - furen-e-lustario
+    - melissa-kinrenka
+    - ibrahim
+  publishedAt: 2020-10-02T16:08:35.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-UuW27SR8uZo
+  youtubeVideoId: UuW27SR8uZo
+  title: "Team VIRuS WIN!! Ryoma POV #NIJI_TEKKEN8 Tournament【#NIJISANJI EN | #RyomaBarrenwort】"
+  description: "『#NIJI_TEKKEN8』大会本番。Team VIRuS（凉舞 バレンウォート、伊波ライ、ヴェザリウス・バンデージ、セフィナ）による優勝視点配信（凉舞 バレンウォートチャンネル公開）"
+  hostLiverId: ryoma-barrenwort
+  participantIds:
+    - ryoma-barrenwort
+    - rai-inami
+    - vezalius-bandage
+    - seffyna
+  publishedAt: 2024-12-15T09:36:15.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: TEKKEN 8
+  isMembersOnly: false
+  addedVia: master
+- id: cur-oNuTz8GaG1o
+  youtubeVideoId: oNuTz8GaG1o
+  title: "【#NIJI_TEKKEN8】 #NIJI_VIRuSWIN  大会本番！ w/ 伊波ライ Vezalius Bandage Ryoma Barrenwort【にじさんじ | セフィナ】"
+  description: "『#NIJI_TEKKEN8』大会本番。Team VIRuS（セフィナ、伊波ライ、ヴェザリウス・バンデージ、凉舞 バレンウォート）による合同本番配信（セフィナチャンネル公開）"
+  hostLiverId: seffyna
+  participantIds:
+    - seffyna
+    - rai-inami
+    - vezalius-bandage
+    - ryoma-barrenwort
+  publishedAt: 2024-12-15T06:48:14.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: TEKKEN 8
+  isMembersOnly: false
+  addedVia: master
+- id: cur--ZSCynq5u7I
+  youtubeVideoId: -ZSCynq5u7I
+  title: "【#NIJI_TEKKEN8】 Team3顔合わせと練習! w/ 伊波ライ Vezalius Bandage Ryoma Barrenwort【にじさんじ | セフィナ】"
+  description: "『#NIJI_TEKKEN8』Team3（Team VIRuS：セフィナ、伊波ライ、ヴェザリウス・バンデージ、凉舞 バレンウォート）の顔合わせ＆練習配信（セフィナチャンネル公開）"
+  hostLiverId: seffyna
+  participantIds:
+    - seffyna
+    - rai-inami
+    - vezalius-bandage
+    - ryoma-barrenwort
+  publishedAt: 2024-12-14T11:30:57.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: TEKKEN 8
+  isMembersOnly: false
+  addedVia: master
+- id: cur-qjQOIe9yY6Q
+  youtubeVideoId: qjQOIe9yY6Q
+  title: "【MHW】よわよわだけど4人いたら強いのだ！！【よわよわモンハン部】"
+  description: "夢月ロア、戌亥とこ、鷹宮リオン、リゼ・ヘルエスタの『よわよわモンハン部』4名によるモンスターハンター：ワールド協力配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - toko-inui
+    - rion-takamiya
+    - lize-helesta
+  publishedAt: 2019-08-21T14:36:56.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Monster Hunter
+  isMembersOnly: false
+  addedVia: master
+- id: cur-XAJQVW0l2-k
+  youtubeVideoId: XAJQVW0l2-k
+  title: "【漫画】4人で行った焼肉で事件発生！？会計時にまさかの・・・【マンガ動画】【アニメ】にじさんじ☆ぷちさんじ VTuber"
+  description: "にじさんじ公式漫画動画『にじさんじ☆ぷちさんじ』。夢月ロア・ベルモンド・バンデラス・宇志海いちごらの焼肉コラボエピソードをアニメ化（にじさんじ公式チャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - belmond-banderas
+    - ichigo-ushimi
+  publishedAt: 2020-03-13T09:00:14.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-L79DEkpf1Lk
+  youtubeVideoId: L79DEkpf1Lk
+  title: "🐤⭐️ キュートなキューたい #踊ってみた #ふぃことりすた"
+  description: "梢桃音、ソフィア・ヴァレンタイン、立伝都々、司賀りこ、七瀬すず菜、雲母たまこの『#ふぃことりすた』6名による踊ってみたショート動画（梢桃音チャンネル公開）"
+  hostLiverId: mone-kozue
+  participantIds:
+    - mone-kozue
+    - sophia-valentine
+    - toto-tachitsute
+    - riko-shiga
+    - suzuna-nanase
+    - tamako-kirara
+  publishedAt: 2026-12-30T09:00:21.000Z
+  status: archive
+  streamType: music
+  mediaFormat: short
+  isMembersOnly: false
+  addedVia: master
+- id: cur-JebSygojkM4
+  youtubeVideoId: JebSygojkM4
+  title: "DESIRE (Official Music Video) | NIJISANJI EN"
+  description: "NIJISANJI EN同期ユニット『TTT』（中里苦無、ヴィクトリア ブライトシールド、クロード クローマーク）テーマ曲『DESIRE』公式MV。歌唱をエナー・アールウェットとマリア マリオネットが担当（NIJISANJI EN Officialチャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - victoria-brightshield
+    - claude-clawmark
+    - enna-alouette
+    - maria-marionette
+  publishedAt: 2024-04-26T03:00:06.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Vz7CnEZ898Y
+  youtubeVideoId: Vz7CnEZ898Y
+  title: "【PARTY ANIMALS】First TTT collab!【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里苦無、ヴィクトリア ブライトシールド、クロード クローマークの同期ユニット『TTT』初コラボによるParty Animals配信（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - victoria-brightshield
+    - claude-clawmark
+  publishedAt: 2023-11-04T02:18:50.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Party Animals
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Tb7d45G0Fw4
+  youtubeVideoId: Tb7d45G0Fw4
+  title: "【RABBIT AND STEEL】 wabbit game :3 With Vivi, Joel, Juniper !"
+  description: "中里苦無がヴィクトリア ブライトシールドらと協力プレイしたRabbit and Steelコラボ配信（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - victoria-brightshield
+  publishedAt: 2024-05-11T03:07:28.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Rabbit and Steel
+  isMembersOnly: false
+  addedVia: master
+- id: cur-8LW0kVd7fQE
+  youtubeVideoId: 8LW0kVd7fQE
+  title: "【A WAY OUT P.2】 Breaking out! With @VictoriaBrightshield  !【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里苦無とヴィクトリア ブライトシールドの同期ペアによる協力脱獄ゲーム『A Way Out』パート2配信（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - victoria-brightshield
+  publishedAt: 2024-05-04T23:45:32.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: A Way Out
+  isMembersOnly: false
+  addedVia: master
+- id: cur-f4cGSOEuK6w
+  youtubeVideoId: f4cGSOEuK6w
+  title: "【PUMMEL PARTY】XSOLEIL FIRST COLLAB! POV: Babysitter【NIJISANJI EN│Hex Haywire】"
+  description: "ヘックス ヘイワイヤー、ドッピオ ドロップサイト、ヴェール ヴァーミリオン、狂蘭メロコ、虎姫コトカらによるNIJISANJI EN 7期生『XSOLEIL』初コラボPummel Party配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - doppio-dropscythe
+    - ver-vermillion
+    - meloco-kyoran
+    - kotoka-torahime
+  publishedAt: 2022-12-17T04:27:17.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Pummel Party
+  isMembersOnly: false
+  addedVia: master
+- id: cur-fmvJW0nqIHE
+  youtubeVideoId: fmvJW0nqIHE
+  title: "❤️ ホワイトデー恋愛相談❤️【にじさんじ／イロハ / リュハリ】"
+  description: "リュ・ハリと元NIJISANJI KR先輩イ・ロハによるホワイトデー恋愛相談サシコラボ配信（リュ・ハリチャンネル公開）"
+  hostLiverId: ryu-hari
+  participantIds:
+    - ryu-hari
+    - lee-roha
+  publishedAt: 2026-03-14T17:16:04.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master

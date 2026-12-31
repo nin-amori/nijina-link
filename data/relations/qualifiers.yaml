@@ -9998,3 +9998,297 @@
   sourceUrl: https://www.youtube.com/watch?v=J-2iFqmUcW0
   autoDerived: false
   addedVia: master
+
+- id: rel-loop129-music-ryushen-sayo-wedding
+  fromLiverId: ryushen
+  toLiverId: sayo-amemori
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "カバー歌唱: ウエディング・ベル"
+  labelEn: "Cover Duet: Wedding Bell"
+  detailJa: "緑仙と雨森小夜がSugar『ウエディング・ベル』のデュエットカバー動画を公開。"
+  detailEn: "Ryushen and Sayo Amemori released a duet cover of Sugar's Wedding Bell."
+  sourceUrl: https://www.youtube.com/watch?v=2Kgs-I41YQ8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-event-sayo-kagami-nijirock
+  fromLiverId: sayo-amemori
+  toLiverId: hayato-kagami
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "歌リレー企画: #にじロック"
+  labelEn: "Music Relay: NijiRock"
+  detailJa: "雨森小夜・加賀美ハヤトら7名が邦楽ロック歌配信リレー『#にじロック』で共演。"
+  detailEn: "Sayo Amemori and Hayato Kagami joined the 7-liver Japanese rock singing relay NijiRock."
+  sourceUrl: https://www.youtube.com/watch?v=54cchVisr2A
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-event-sayo-akina-nijirock
+  fromLiverId: sayo-amemori
+  toLiverId: akina-saegusa
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "歌リレー企画: #にじロック"
+  labelEn: "Music Relay: NijiRock"
+  detailJa: "雨森小夜・三枝明那ら7名が邦楽ロック歌配信リレー『#にじロック』で共演。"
+  detailEn: "Sayo Amemori and Akina Saegusa joined the 7-liver Japanese rock singing relay NijiRock."
+  sourceUrl: https://www.youtube.com/watch?v=54cchVisr2A
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-show-melissa-kizuku-levagacha
+  fromLiverId: melissa-kinrenka
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組: レバガチャダイパン #55/#56"
+  labelEn: "Official Show: Levagacha Daipan #55/#56"
+  detailJa: "社築・笹木咲MCの公式番組『ヤシロ&ササキのレバガチャダイパン』#55・#56にメリッサ・キンレンカが出演。"
+  detailEn: "Melissa Kinrenka appeared as a guest on Kizuku Yashiro and Saku Sasaki's official show Levagacha Daipan #55 and #56."
+  sourceUrl: https://www.youtube.com/watch?v=hewyF3aC8gw
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-show-melissa-sasaki-levagacha
+  fromLiverId: melissa-kinrenka
+  toLiverId: saku-sasaki
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組: レバガチャダイパン #55/#56"
+  labelEn: "Official Show: Levagacha Daipan #55/#56"
+  detailJa: "社築・笹木咲MCの公式番組『ヤシロ&ササキのレバガチャダイパン』#55・#56にメリッサ・キンレンカが出演。"
+  detailEn: "Melissa Kinrenka appeared as a guest on Kizuku Yashiro and Saku Sasaki's official show Levagacha Daipan #55 and #56."
+  sourceUrl: https://www.youtube.com/watch?v=hewyF3aC8gw
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-show-melissa-chima-levagacha
+  fromLiverId: melissa-kinrenka
+  toLiverId: chima-machita
+  directed: false
+  kind: same_show
+  scale: major
+  labelJa: "歌うまコンビ出演: レバガチャダイパン"
+  labelEn: "Official Show Duo: Levagacha Daipan"
+  detailJa: "町田ちまとメリッサ・キンレンカが歌うまコンビとして『ヤシロ&ササキのレバガチャダイパン』#55・#56にペア出演。"
+  detailEn: "Chima Machita and Melissa Kinrenka appeared together as a vocal duo on Levagacha Daipan #55 and #56."
+  sourceUrl: https://www.youtube.com/watch?v=hewyF3aC8gw
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-show-melissa-himawari-levagacha
+  fromLiverId: melissa-kinrenka
+  toLiverId: himawari-honma
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "公式特番: レバガチャ CONTINUE #12"
+  labelEn: "Official Special: Levagacha CONTINUE #12"
+  detailJa: "公式番組特別編『レバガチャダイパン CONTINUE #12』の#55〜58未公開回でメリッサ・キンレンカと本間ひまわりが同回出演。"
+  detailEn: "Melissa Kinrenka and Himawari Honma were featured in the Levagacha CONTINUE #12 behind-the-scenes special."
+  sourceUrl: https://www.youtube.com/watch?v=AbLoBuqnMOI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-tourney-ryoma-rai-tekken8
+  fromLiverId: ryoma-barrenwort
+  toLiverId: rai-inami
+  directed: false
+  kind: tournament_team
+  scale: major
+  labelJa: "大会チーム: #NIJI_TEKKEN8 Team VIRuS"
+  labelEn: "Tournament Team: NIJI TEKKEN 8 Team VIRuS"
+  detailJa: "『#NIJI_TEKKEN8』大会で凉舞 バレンウォートと伊波ライがTeam VIRuSとしてタッグ出場・優勝。"
+  detailEn: "Ryoma Barrenwort and Rai Inami teamed up on Team VIRuS and won the NIJI TEKKEN 8 tournament."
+  sourceUrl: https://www.youtube.com/watch?v=UuW27SR8uZo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-tourney-ryoma-seffyna-tekken8
+  fromLiverId: ryoma-barrenwort
+  toLiverId: seffyna
+  directed: false
+  kind: tournament_team
+  scale: major
+  labelJa: "大会チーム: #NIJI_TEKKEN8 Team VIRuS"
+  labelEn: "Tournament Team: NIJI TEKKEN 8 Team VIRuS"
+  detailJa: "『#NIJI_TEKKEN8』大会で凉舞 バレンウォートとセフィナがTeam VIRuSとしてタッグ出場・優勝。"
+  detailEn: "Ryoma Barrenwort and Seffyna teamed up on Team VIRuS and won the NIJI TEKKEN 8 tournament."
+  sourceUrl: https://www.youtube.com/watch?v=UuW27SR8uZo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-tourney-ryoma-vezalius-tekken8
+  fromLiverId: ryoma-barrenwort
+  toLiverId: vezalius-bandage
+  directed: false
+  kind: tournament_team
+  scale: major
+  labelJa: "大会チーム: #NIJI_TEKKEN8 Team VIRuS"
+  labelEn: "Tournament Team: NIJI TEKKEN 8 Team VIRuS"
+  detailJa: "『#NIJI_TEKKEN8』大会で凉舞 バレンウォートとヴェザリウス・バンデージがTeam VIRuSとしてタッグ出場・優勝。"
+  detailEn: "Ryoma Barrenwort and Vezalius Bandage teamed up on Team VIRuS and won the NIJI TEKKEN 8 tournament."
+  sourceUrl: https://www.youtube.com/watch?v=UuW27SR8uZo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-game-roa-toko-monhan
+  fromLiverId: roa-yuzuki
+  toLiverId: toko-inui
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム企画: よわよわモンハン部"
+  labelEn: "Game Group: Yowayowa Monster Hunter Club"
+  detailJa: "夢月ロアと戌亥とこが『よわよわモンハン部』4人メンバーとしてモンスターハンター：ワールドを協力プレイ。"
+  detailEn: "Roa Yuzuki and Toko Inui played Monster Hunter: World together in the Yowayowa Monster Hunter Club."
+  sourceUrl: https://www.youtube.com/watch?v=qjQOIe9yY6Q
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-game-roa-rion-monhan
+  fromLiverId: roa-yuzuki
+  toLiverId: rion-takamiya
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム企画: よわよわモンハン部"
+  labelEn: "Game Group: Yowayowa Monster Hunter Club"
+  detailJa: "夢月ロアと鷹宮リオンが『よわよわモンハン部』4人メンバーとしてモンスターハンター：ワールドを協力プレイ。"
+  detailEn: "Roa Yuzuki and Rion Takamiya played Monster Hunter: World together in the Yowayowa Monster Hunter Club."
+  sourceUrl: https://www.youtube.com/watch?v=qjQOIe9yY6Q
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-game-roa-lize-monhan
+  fromLiverId: roa-yuzuki
+  toLiverId: lize-helesta
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム企画: よわよわモンハン部"
+  labelEn: "Game Group: Yowayowa Monster Hunter Club"
+  detailJa: "夢月ロアとリゼ・ヘルエスタが『よわよわモンハン部』4人メンバーとしてモンスターハンター：ワールドを協力プレイ。"
+  detailEn: "Roa Yuzuki and Lize Helesta played Monster Hunter: World together in the Yowayowa Monster Hunter Club."
+  sourceUrl: https://www.youtube.com/watch?v=qjQOIe9yY6Q
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-other-roa-belmond-yakiniku
+  fromLiverId: roa-yuzuki
+  toLiverId: belmond-banderas
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "公式漫画化: ぷちさんじ（焼肉エピソード）"
+  labelEn: "Official Short Anime: Puchisanji Yakiniku"
+  detailJa: "夢月ロア・ベルモンド・バンデラス・宇志海いちごらのコラボ後焼肉会計エピソードが『にじさんじ☆ぷちさんじ』で公式アニメ化。"
+  detailEn: "Roa Yuzuki, Belmond Banderas, and Ichigo Ushimi's post-collab yakiniku story was adapted into NIJISANJI Puchisanji."
+  sourceUrl: https://www.youtube.com/watch?v=XAJQVW0l2-k
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-music-mone-sophia-ficotorista
+  fromLiverId: mone-kozue
+  toLiverId: sophia-valentine
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "踊ってみたユニット: #ふぃことりすた"
+  labelEn: "Dance Collab Unit: Ficotorista"
+  detailJa: "梢桃音とソフィア・ヴァレンタインら6名が『#ふぃことりすた』として踊ってみたショート動画を公開。"
+  detailEn: "Mone Kozue and Sophia Valentine joined the 6-member dance unit Ficotorista for a YouTube Short."
+  sourceUrl: https://www.youtube.com/watch?v=L79DEkpf1Lk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-music-mone-toto-ficotorista
+  fromLiverId: mone-kozue
+  toLiverId: toto-tachitsute
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "踊ってみたユニット: #ふぃことりすた"
+  labelEn: "Dance Collab Unit: Ficotorista"
+  detailJa: "梢桃音と立伝都々ら6名が『#ふぃことりすた』として踊ってみたショート動画を公開。"
+  detailEn: "Mone Kozue and Toto Tachitsute joined the 6-member dance unit Ficotorista for a YouTube Short."
+  sourceUrl: https://www.youtube.com/watch?v=L79DEkpf1Lk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-music-kunai-enna-desire
+  fromLiverId: kunai-nakasato
+  toLiverId: enna-alouette
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "TTT楽曲MV企画: DESIRE"
+  labelEn: "TTT Theme MV: DESIRE"
+  detailJa: "TTTテーマ曲『DESIRE』公式MVにおいてエナー・アールウェットがボーカルを担当。"
+  detailEn: "Enna Alouette provided vocals for TTT's official theme song MV DESIRE."
+  sourceUrl: https://www.youtube.com/watch?v=JebSygojkM4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-music-kunai-maria-desire
+  fromLiverId: kunai-nakasato
+  toLiverId: maria-marionette
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "TTT楽曲MV企画: DESIRE"
+  labelEn: "TTT Theme MV: DESIRE"
+  detailJa: "TTTテーマ曲『DESIRE』公式MVにおいてマリア マリオネットがボーカルを担当。"
+  detailEn: "Maria Marionette provided vocals for TTT's official theme song MV DESIRE."
+  sourceUrl: https://www.youtube.com/watch?v=JebSygojkM4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-game-kunai-vivi-partyanimals
+  fromLiverId: kunai-nakasato
+  toLiverId: victoria-brightshield
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "TTT初コラボ: Party Animals"
+  labelEn: "TTT First Collab: Party Animals"
+  detailJa: "中里苦無とヴィクトリア ブライトシールドらが同期ユニット『TTT』初コラボでParty Animalsをプレイ。"
+  detailEn: "Kunai Nakasato and Victoria Brightshield played Party Animals in TTT's first group collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=Vz7CnEZ898Y
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-game-hex-doppio-pummel
+  fromLiverId: hex-haywire
+  toLiverId: doppio-dropscythe
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "XSOLEIL初コラボ: Pummel Party"
+  labelEn: "XSOLEIL First Collab: Pummel Party"
+  detailJa: "ヘックス ヘイワイヤーとドッピオ ドロップサイトらがNIJISANJI EN 7期生『XSOLEIL』初コラボでPummel Partyをプレイ。"
+  detailEn: "Hex Haywire and Doppio Dropscythe played Pummel Party in XSOLEIL's first group collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=f4cGSOEuK6w
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop129-other-ryu-roha-whiteday
+  fromLiverId: ryu-hari
+  toLiverId: lee-roha
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "サシコラボ: ホワイトデー恋愛相談"
+  labelEn: "Duo Collab: White Day Advice"
+  detailJa: "リュ・ハリとイ・ロハがホワイトデー恋愛相談サシコラボ配信を実施。"
+  detailEn: "Ryu Hari and Lee Roha hosted a White Day romance advice duo collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=fmvJW0nqIHE
+  autoDerived: false
+  addedVia: master

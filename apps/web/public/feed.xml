@@ -5,7 +5,16 @@
   <subtitle>にじさんじ非公式ナレッジグラフ＆活動データベースの最新公開配信・動画更新フィード（メンバーシップ限定は除外）</subtitle>
   <link href="https://nijina.link/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://nijina.link/" rel="alternate" type="text/html"/>
-  <updated>2026-12-31T11:52:31.814Z</updated>
+  <updated>2026-12-31T12:52:03.692Z</updated>
+  <entry>
+    <id>https://nijina.link/streams/cur-L79DEkpf1Lk</id>
+    <title>🐤⭐️ キュートなキューたい #踊ってみた #ふぃことりすた</title>
+    <link href="https://nijina.link/streams/cur-L79DEkpf1Lk" rel="alternate" type="text/html"/>
+    <updated>2026-12-30T09:00:21.000Z</updated>
+    <published>2026-12-30T09:00:21.000Z</published>
+    <author><name>梢桃音</name></author>
+    <summary type="text">主催: 梢桃音 / 出演: 梢桃音・ソフィア・ヴァレンタイン・立伝都々・司賀りこ・七瀬すず菜 / 梢桃音、ソフィア・ヴァレンタイン、立伝都々、司賀りこ、七瀬すず菜、雲母たまこの『#ふぃことりすた』6名による踊ってみたショート動画（梢桃音チャンネル公開）</summary>
+  </entry>
   <entry>
     <id>https://nijina.link/streams/cur-nlr52LVrnQE</id>
     <title>No mis-steaks here… | Animated Shorts【NIJISANJI EN】</title>
@@ -375,14 +384,5 @@
     <published>2026-12-29T13:00:41.000Z</published>
     <author><name>エリー・コニファー</name></author>
     <summary type="text">主催: エリー・コニファー / 出演: エリー・コニファー / 【お願い】こちらの件について、他のライバーさまやクリエイターさまをはじめ所属や活動の場を問わずわたくし以外の方へお尋ねになることは、配信のコメントやSNSなども含め、どうかお控えいただきますようお願い申し上げます。 【ごあいさつ】みなさま、おかエリーなさい。お越しくださり、ありが</summary>
-  </entry>
-  <entry>
-    <id>https://nijina.link/streams/rss-j4WgCjZwmKw</id>
-    <title>フライングゲット✨️ 踊ってみた!!❤️‍🩹</title>
-    <link href="https://nijina.link/streams/rss-j4WgCjZwmKw" rel="alternate" type="text/html"/>
-    <updated>2026-12-29T12:56:47.000Z</updated>
-    <published>2026-12-29T12:56:47.000Z</published>
-    <author><name>石神のぞみ</name></author>
-    <summary type="text">主催: 石神のぞみ / 出演: 石神のぞみ</summary>
   </entry>
 </feed>

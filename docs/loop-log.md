@@ -1364,6 +1364,18 @@
   - 残余疎結合帯（`degree = 36〜38` 帯: `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `mone-kozue`, `hex-haywire`, `ryu-hari`, `ryoma-barrenwort` および `39` 帯）の実在コラボ拡充検討
   - D1 の Loop C キューおよび `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 129（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 36〜38`）8名の実在コラボ・公式番組・歌企画・関係性修飾拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,048` 件・D1切り抜き `627` 件・公開配信 `6,441` 件 / `12,494` エッジ / 越境 `3,218` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: メン限混入 `0` 件・ゼロ配信ライバー `0` 名・Loop 128 対象 `rss-FaQ7ZjWNc3I` `Voidling Bound` / `rss-nmgKcC9w6F0` `DrainSim` / `rss-u-2FCKdaaW8` 等反映確認）、`/api/clips`（`200`: 合計 `627` 件・メン限混入 `0` 件・`clip-r4JHPboO4x8` / `clip-wGj_-q1Bq_o` の `PICO PARK` 付与確認）、`/api/metrics`（`200`）・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 10 run（Loop B 9 件・Loop C 1 件）すべて Green。一方、残余疎結合帯 `degree = 36〜38` の 8 名（`kunai-nakasato` `36`, `mone-kozue` `37`, `melissa-kinrenka` `38`, `ryoma-barrenwort` `38`, `roa-yuzuki` `38`, `sayo-amemori` `38`, `hex-haywire` `38`, `ryu-hari` `38`）に、YouTube 公式チャンネルおよび本人/共演者チャンネルで公開されている実在コラボ・公式番組・歌企画が未収録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP `200`）および `watch`（`playabilityStatus: OK`・非メン限・公式/本人チャンネル一致）を実測検証した公開コラボ・公式番組・音楽企画 **19 本** を `data/streams/curated-streams.yaml` へ追加（`sayo-amemori`: `2Kgs-I41YQ8`, `54cchVisr2A`, `a1ENF43IIeI` / `melissa-kinrenka`: `hewyF3aC8gw`, `knlAAaEPJeE`, `AbLoBuqnMOI`, `Te0iFUruYCU` / `ryoma-barrenwort`: `UuW27SR8uZo`, `oNuTz8GaG1o`, `-ZSCynq5u7I` / `roa-yuzuki`: `qjQOIe9yY6Q`, `XAJQVW0l2-k` / `mone-kozue`: `L79DEkpf1Lk` / `kunai-nakasato`: `JebSygojkM4`, `Vz7CnEZ898Y`, `Tb7d45G0Fw4`, `8LW0kVd7fQE` / `hex-haywire`: `f4cGSOEuK6w` / `ryu-hari`: `fmvJW0nqIHE`）
+  - `data/relations/qualifiers.yaml` に上記実共演（『ウエディング・ベル』カバー・`#にじロック`・`レバガチャダイパン #55/#56/CONTINUE #12`・`#NIJI_TEKKEN8` Team VIRuS・よわよわモンハン部・`にじさんじ☆ぷちさんじ`・`#ふぃことりすた`・TTT『DESIRE』MV＆初コラボ・XSOLEIL初コラボ・ホワイトデー恋愛相談）の `sourceUrl` 付き関係性修飾 **21 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数・主催配信下限回帰アサーションを更新（`melissa-kinrenka: 37→42`, `ryoma-barrenwort: 4→40`, `roa-yuzuki: 37→39`, `sayo-amemori >= 39`, `kunai-nakasato` `own: 9→13`, `hex-haywire` `own >= 7`, `roa-yuzuki` `own >= 25`）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 195/195 PASS**）、`pnpm run build` PASS（ローカル `6,441 → 6,460` 配信 / ローカルエッジ `12,521 → 12,531`〔本番比 `12,494 → 12,531`〕 / 越境 `3,221 → 3,224`〔本番比 `3,218 → 3,224`〕 / `41` インサイト / `sitemap.xml` `19,333` URL / メン限混入 `0` 件 / Worker SSR `1,549.56 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6441 -> 6460`）
+- **次回候補**:
+  - 残余疎結合帯（`degree = 36〜39` 帯: `kunai-nakasato`, `chitose-kudou`, `mone-kozue`, `tsumugu-kataribe`, `hex-haywire`, `ryu-hari`, `roa-yuzuki`, `sayo-amemori`, `klara-charmwood`, `zeal-ginjoka`, `kaelix-debonair`, `nana-tamanoi`, `ryuichiro-yamada`）の実在コラボ拡充検討
+  - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
