@@ -1242,6 +1242,18 @@
   - オープン Issue `#15`（`b40455a` 自動ロールバック起票分、`6ec2a41` 以降復旧済み）のクローズ整理確認、および新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 119（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 31`）実在コラボ・公式番組・関係性修飾拡充＆Issue `#15` クローズ整理
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `8,754` 件・D1切り抜き `574` 件・公開配信 `6,333` 件 / `12,166` エッジ / 越境 `3,156` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `gameTag` `2,539 / 6,333` 件・`43` インサイト・メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: 返却 `48` 件 / D1合計 `573` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）、直近 GitHub Actions 最新5 run（Loop B `528824...`・`528749...`・`528661...` / Loop A `528613...` / Loop C `528602...`）すべて Green。オープン Issue `1` 件（`#15`: `b40455a` の自動ロールバック起票分 — 直後の `6ec2a41` / Loop B `52838898556` 以降6連続 Green で復旧済みのため履歴確認の上クローズ整理）。また疎結合帯 `degree = 31` の `axia-krone` 本人チャンネル RSS エントリ `5DVKzbpfF5E` は `LIVE_STREAM_OFFLINE` で再生不可（卒業に伴う本人枠非公開化）を確認する一方、共演者・公式チャンネル公開済みの実在コラボ・公式企画が `mone-kozue`, `lulu-suzuhara`, `rai-galilei`, `ryuichiro-yamada`, `roa-yuzuki`, `axia-krone` の6名で未登録のまま残存していた（なお `victoria-brightshield` は 240名範囲内の実在コラボ `31/31` 全件収録済みを確認）
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP `200`）および `watch`（`playabilityStatus: OK`・非メン限・公式チャンネル一致）を実測検証した公開コラボ配信・公式番組・3D企画 **16 本** を `data/streams/curated-streams.yaml` へ追加（`mone-kozue`: `Ug1JNzB69r0`, `2Xh9zUIkSSw`, `F7Tsxcb153c` / `lulu-suzuhara`: `Smiwz4XIR4M`, `SVARews5jyg`, `_fahqRm28Cc`, `4gnjlctxSKA` / `rai-galilei`: `AR6PuCmNR7c`, `Uof1bxbyGZE`, `VRxqlxCLHqY` / `ryuichiro-yamada`: `Ox7R43LMSXY` / `roa-yuzuki`: `6UEgMwSMejs` / `axia-krone`: `MGJrEROSVCQ`, `Symo4DkIp48`, `GFedJXD9LSc`, `zWlOf8TOiYw`）
+  - `data/relations/qualifiers.yaml` に上記実共演（3Dショート楽曲カラオケ・3D飲み会・Zepp Namba前日食事コラボ・にじさんじおもちゃコンペ・でびでび裁判・`#にじNELLマットレス`・にじスプラ祭りチーム14・Speaking English Practice・`#にじイカ祭り2026` 練習プラベ・MF文庫J スコップ無双CM・マリオパーティ・Tower of Fantasy・帝華高校野球部 Phasmophobia）の `sourceUrl` 付き関係性修飾 **21 件**（`619 → 640` 件）を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`mone-kozue: 30→34`〔実値 `35`〕, `lulu-suzuhara: 30→40`〔`42`〕, `rai-galilei: 30→40`〔`41`〕, `ryuichiro-yamada >= 33`〔`34`〕, `roa-yuzuki: 30→37`〔`38`〕, `axia-krone: 20→33`〔`34`〕）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 182/182 PASS**）、`pnpm run build` PASS（ローカル `6,333 → 6,349` 配信 / ローカルエッジ `12,192 → 12,257`〔本番比 `12,166 → 12,257`〕 / 越境 `3,159 → 3,181`〔本番比 `3,156 → 3,181`〕 / `42` インサイト / `sitemap.xml` `18,948` URL / メン限混入 `0` 件 / Worker SSR `1,548.96 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6333 -> 6349`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 32` 帯: `zeal-ginjoka`, `kaelix-debonair`, `nana-tamanoi`, `reo-sumeragi`, `taiga-kaminaga`, `kotone-mikogami`, `rayon`, `riksa-dhirendra`）の実在コラボ拡充検討
+  - 非公式切り抜き抽出精度（例: `clip-lhFvogHgK18` の `えびお` / `不破＆` 検出など）および新着配信に対する `inferGameTag` / コラボ抽出精度の点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

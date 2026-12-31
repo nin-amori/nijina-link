@@ -5841,3 +5841,282 @@
   gameTag: Party Animals
   isMembersOnly: false
   addedVia: master
+- id: cur-Ug1JNzB69r0
+  youtubeVideoId: Ug1JNzB69r0
+  title: "【3Dカラオケ】ショートでよく聞く歌カラオケコラボ❤️‍🔥【戌亥とこ/梢桃音/早乙女ベリー/ドーラ/レイン・パターソン/にじさんじ】"
+  description: "レイン・パターソン、戌亥とこ、梢桃音、早乙女ベリー、ドーラの5名による3Dショート楽曲カラオケコラボ配信（レイン・パターソンチャンネル公開）"
+  hostLiverId: lain-paterson
+  participantIds:
+    - lain-paterson
+    - toko-inui
+    - mone-kozue
+    - berry-saotome
+    - dola
+  publishedAt: 2026-07-08T11:37:25.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-2Xh9zUIkSSw
+  youtubeVideoId: 2Xh9zUIkSSw
+  title: "【3Ⅾ飲み会】レディーキラーをレディー達と飲む♪【えま★おうがすと・文野環・竜胆尊・梢桃音/にじさんじ所属】"
+  description: "えま★おうがすと、文野環、竜胆尊、梢桃音の4名による3D飲み会・カラオケコラボ配信（えま★おうがすとチャンネル公開）"
+  hostLiverId: emma-august
+  participantIds:
+    - emma-august
+    - tamaki-fumino
+    - mikoto-rindo
+    - mone-kozue
+  publishedAt: 2026-03-09T12:02:57.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-F7Tsxcb153c
+  youtubeVideoId: F7Tsxcb153c
+  title: "【遊戯王マスターデュエル】もねちと🫶デュエルしてあそぶの会！！！【梢桃音さん/七瀬すず菜/にじさんじ】"
+  description: "七瀬すず菜と梢桃音による遊戯王マスターデュエルサシコラボ配信（七瀬すず菜チャンネル公開）"
+  hostLiverId: suzuna-nanase
+  participantIds:
+    - suzuna-nanase
+    - mone-kozue
+  publishedAt: 2026-06-27T05:12:49.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 遊戯王マスターデュエル
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Smiwz4XIR4M
+  youtubeVideoId: Smiwz4XIR4M
+  title: "【Zeppnamba前日】みんなでごはんたべてきた！【にじさんじ/ドーラ 本間ひまわり 鈴原るる える 花畑チャイカ ラトナプティ】"
+  description: "Zepp Namba公演前日にドーラ、本間ひまわり、鈴原るる、える、花畑チャイカ、ラトナ・プティの6名で行った雑談コラボ配信（ドーラチャンネル公開）"
+  hostLiverId: dola
+  participantIds:
+    - dola
+    - himawari-honma
+    - lulu-suzuhara
+    - eru
+    - chaika-hanabatake
+    - ratna-petit
+  publishedAt: 2020-02-20T16:48:00.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-SVARews5jyg
+  youtubeVideoId: SVARews5jyg
+  title: "にじさんじおもちゃコンペ【加賀美ハヤト/鈴原るる/轟京子/舞元啓介/ジョー・力一】"
+  description: "加賀美ハヤト、鈴原るる、轟京子、舞元啓介、ジョー・力一の5名による企画配信『#にじさんじおもちゃコンペ』（ジョー・力一チャンネル公開）"
+  hostLiverId: rikiichi-joe
+  participantIds:
+    - rikiichi-joe
+    - hayato-kagami
+    - lulu-suzuhara
+    - kyoko-todoroki
+    - maimoto-keisuke
+  publishedAt: 2019-12-15T15:10:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_fahqRm28Cc
+  youtubeVideoId: _fahqRm28Cc
+  title: "でびでび裁判【でびでび・でびる/周防パトラ/竜胆尊/鈴原るる/鷹宮リオン/夜見れな】"
+  description: "でびでび・でびる、竜胆尊、鈴原るる、鷹宮リオン、夜見れな（および周防パトラ）によるコラボ企画配信『でびでび裁判』（でびでび・でびるチャンネル公開）"
+  hostLiverId: debidebi-debiru
+  participantIds:
+    - debidebi-debiru
+    - mikoto-rindo
+    - lulu-suzuhara
+    - rion-takamiya
+    - rena-yorumi
+  publishedAt: 2021-06-10T12:41:45.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-4gnjlctxSKA
+  youtubeVideoId: 4gnjlctxSKA
+  title: "【リレー配信WEEK】みんなの「夜と眠り」の川柳を詠む会 『#にじNELLマットレス 』【にじさんじ/鈴原るる / 栞葉るり】"
+  description: "鈴原るると栞葉るりによるリレー配信企画『#にじNELLマットレス』コラボ配信（鈴原るるチャンネル公開）"
+  hostLiverId: lulu-suzuhara
+  participantIds:
+    - lulu-suzuhara
+    - ruri-shioriha
+  publishedAt: 2026-04-12T12:14:32.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-AR6PuCmNR7c
+  youtubeVideoId: AR6PuCmNR7c
+  title: "【Splatoon3】チーム14初顔合わせ、ないすとぅーみーとゅー【にじさんじ/夢追翔/天宮こころ/ソ・ナギ/Rai Galilei】"
+  description: "にじさんじスプラ祭りチーム14（夢追翔、天宮こころ、ソ・ナギ、Rai Galilei）の顔合わせSplatoon 3コラボ配信（夢追翔チャンネル公開）"
+  hostLiverId: kakeru-yumeoi
+  participantIds:
+    - kakeru-yumeoi
+    - kokoro-amamiya
+    - so-nagi
+    - rai-galilei
+  publishedAt: 2022-10-13T14:17:13.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Uof1bxbyGZE
+  youtubeVideoId: Uof1bxbyGZE
+  title: "【雑談】Speaking English Practice w/Rai【長尾景/にじさんじ】"
+  description: "長尾景とRai Galileiによる英語練習・国際サシ雑談コラボ配信（長尾景チャンネル公開）"
+  hostLiverId: kei-nagao
+  participantIds:
+    - kei-nagao
+    - rai-galilei
+  publishedAt: 2022-08-29T06:31:12.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-VRxqlxCLHqY
+  youtubeVideoId: VRxqlxCLHqY
+  title: "【遊戯王凸待ち】23万人記念に決闘！！！！！【にじさんじフミ】#遊戯王マスターデュエル"
+  description: "フミ23万人記念の遊戯王マスターデュエル凸待ち配信（参加者: 山神カルタ、オリバー・エバンス、オ・ジユ、渋谷ハジメ、Rai Galilei、星川サラ、鈴木勝、タカ・ラジマン／フミチャンネル公開）"
+  hostLiverId: fumi
+  participantIds:
+    - fumi
+    - karuta-yamagami
+    - oliver-evans
+    - oh-jiyu
+    - hajime-shibuya
+    - rai-galilei
+    - sara-hoshikawa
+    - masaru-suzuki
+    - taka-radjiman
+  publishedAt: 2023-05-17T16:17:47.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  gameTag: 遊戯王マスターデュエル
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Ox7R43LMSXY
+  youtubeVideoId: Ox7R43LMSXY
+  title: "【スプラトゥーン３】ごった煮プラべに飛び込む【にじさんじ / 山田龍一郎】"
+  description: "山田龍一郎、長尾景、榊ネス、オリバー・エバンス、七瀬すず菜、千凛あゆむ、セフィナ、ミラン・ケストレルによる#にじイカ祭り2026事前プラベ配信（山田龍一郎チャンネル公開）"
+  hostLiverId: ryuichiro-yamada
+  participantIds:
+    - ryuichiro-yamada
+    - kei-nagao
+    - nes-sakaki
+    - oliver-evans
+    - suzuna-nanase
+    - ayumu-senri
+    - seffyna
+    - milan-kestrel
+  publishedAt: 2026-10-31T11:57:41.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-6UEgMwSMejs
+  youtubeVideoId: 6UEgMwSMejs
+  title: "にじさんじ × MF文庫J『スコップ無双「スコップ波動砲！」(　｀・ω・´)♂〓〓〓〓★(゜Д　゜　;;;).:∴ドゴォォ』YouTube特別版CM"
+  description: "にじさんじ公式YouTube特別版CM（ナレーション: ベルモンド・バンデラス／協力: 宇志海いちご、卯月コウ、黒井しば、笹木咲、静凛、鷹宮リオン、轟京子、矢車りね、夢月ロア、童田明治／にじさんじ公式チャンネル公開）"
+  hostLiverId: belmond-banderas
+  participantIds:
+    - belmond-banderas
+    - ichigo-ushimi
+    - kou-uzuki
+    - shiba-kuroi
+    - saku-sasaki
+    - rin-shizuka
+    - rion-takamiya
+    - kyoko-todoroki
+    - rine-yaguruma
+    - roa-yuzuki
+    - meiji-warabeda
+  publishedAt: 2019-05-09T07:59:36.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-MGJrEROSVCQ
+  youtubeVideoId: MGJrEROSVCQ
+  title: "マリオパーティ スーパースターズ | 実は初のパーティかもしれないんだよね・・・ w/笹木 レオス アクシア【にじさんじ/叶】"
+  description: "叶、笹木咲、レオス・ヴィンセント、アクシア・クローネの4名によるマリオパーティ スーパースターズコラボ配信（叶チャンネル公開）"
+  hostLiverId: kanae
+  participantIds:
+    - kanae
+    - saku-sasaki
+    - leos-vincent
+    - axia-krone
+  publishedAt: 2022-04-07T13:57:58.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Symo4DkIp48
+  youtubeVideoId: Symo4DkIp48
+  title: "Tower of Fantasyとかいうゲームを後輩王(アクシアくん)と実況プレイ／幻塔"
+  description: "卯月コウとアクシア・クローネによる『Tower of Fantasy（幻塔）』サシ実況コラボ配信（卯月コウチャンネル公開）"
+  hostLiverId: kou-uzuki
+  participantIds:
+    - kou-uzuki
+    - axia-krone
+  publishedAt: 2022-05-05T11:27:25.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-GFedJXD9LSc
+  youtubeVideoId: GFedJXD9LSc
+  title: "【#帝華高校野球部】秋合宿で青特獲得！？Phasmophobiaホラゲー【にじさんじ/鷹宮リオン】"
+  description: "にじさんじ甲子園・帝華高校野球部メンバー（鷹宮リオン、天宮こころ、舞元啓介、アクシア・クローネ）によるPhasmophobiaコラボ配信（鷹宮リオンチャンネル公開）"
+  hostLiverId: rion-takamiya
+  participantIds:
+    - rion-takamiya
+    - kokoro-amamiya
+    - maimoto-keisuke
+    - axia-krone
+  publishedAt: 2021-10-09T14:18:09.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Phasmophobia
+  isMembersOnly: false
+  addedVia: master
+- id: cur-zWlOf8TOiYw
+  youtubeVideoId: zWlOf8TOiYw
+  title: "【Among Us】伝説のインポスター \" 復活 \"【不破湊/にじさんじ】"
+  description: "不破湊、黛灰、三枝明那、アクシア・クローネ、本間ひまわり、夕陽リリ、鷹宮リオン、竜胆尊の8名によるAmong Usコラボ配信（不破湊チャンネル公開）"
+  hostLiverId: minato-fuwa
+  participantIds:
+    - minato-fuwa
+    - mayuzumi-kai
+    - akina-saegusa
+    - axia-krone
+    - himawari-honma
+    - yuhi-riri
+    - rion-takamiya
+    - mikoto-rindo
+  publishedAt: 2022-07-23T17:39:51.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master

@@ -442,11 +442,12 @@ describe("knowledge graph builder & insights", () => {
     const nanaNode = snapshot.nodes.find((n) => n.id === "nana-tamanoi");
     const kotoneNode = snapshot.nodes.find((n) => n.id === "kotone-mikogami");
     const riksaNode = snapshot.nodes.find((n) => n.id === "riksa-dhirendra");
+    const ryuichiroNode = snapshot.nodes.find((n) => n.id === "ryuichiro-yamada");
     expect(nagiNode?.degree).toBeGreaterThanOrEqual(4);
     expect(hyonaNode?.degree).toBeGreaterThanOrEqual(40);
     expect(chitoseNode?.degree).toBeGreaterThanOrEqual(34);
     expect(miyakoNode?.degree).toBeGreaterThanOrEqual(30);
-    expect(roaNode?.degree).toBeGreaterThanOrEqual(30);
+    expect(roaNode?.degree).toBeGreaterThanOrEqual(37);
     expect(ohJiyuNode?.degree).toBeGreaterThanOrEqual(5);
     expect(akiraRayNode?.degree).toBeGreaterThanOrEqual(5);
     expect(ryuHariNode?.degree).toBeGreaterThanOrEqual(28);
@@ -465,7 +466,7 @@ describe("knowledge graph builder & insights", () => {
     expect(mayuzumiNode?.degree).toBeGreaterThanOrEqual(30);
     expect(madokaNode?.degree).toBeGreaterThanOrEqual(42);
     expect(rineNode?.degree).toBeGreaterThanOrEqual(40);
-    expect(axiaNode?.degree).toBeGreaterThanOrEqual(20);
+    expect(axiaNode?.degree).toBeGreaterThanOrEqual(33);
     expect(natsumeNode?.degree).toBeGreaterThanOrEqual(20);
     expect(hexNode?.degree).toBeGreaterThanOrEqual(37);
     expect(meijiNode?.degree).toBeGreaterThanOrEqual(30);
@@ -473,13 +474,13 @@ describe("knowledge graph builder & insights", () => {
     expect(kyoNode?.degree).toBeGreaterThanOrEqual(45);
     expect(zealNode?.degree).toBeGreaterThanOrEqual(25);
     expect(kaelixNode?.degree).toBeGreaterThanOrEqual(30);
-    expect(moneNode?.degree).toBeGreaterThanOrEqual(30);
+    expect(moneNode?.degree).toBeGreaterThanOrEqual(34);
     expect(momoNode?.degree).toBeGreaterThanOrEqual(28);
     expect(ayaneNode?.degree).toBeGreaterThanOrEqual(45);
     expect(takaNode?.degree).toBeGreaterThanOrEqual(17);
-    expect(raiNode?.degree).toBeGreaterThanOrEqual(30);
+    expect(raiNode?.degree).toBeGreaterThanOrEqual(40);
     expect(utakoNode?.degree).toBeGreaterThanOrEqual(28);
-    expect(luluNode?.degree).toBeGreaterThanOrEqual(30);
+    expect(luluNode?.degree).toBeGreaterThanOrEqual(40);
     expect(zeaNode?.degree).toBeGreaterThanOrEqual(45);
     expect(hinaNode?.degree).toBeGreaterThanOrEqual(34);
     expect(taigaNode?.degree).toBeGreaterThanOrEqual(31);
@@ -488,6 +489,7 @@ describe("knowledge graph builder & insights", () => {
     expect(nanaNode?.degree).toBeGreaterThanOrEqual(29);
     expect(kotoneNode?.degree).toBeGreaterThanOrEqual(31);
     expect(riksaNode?.degree).toBeGreaterThanOrEqual(31);
+    expect(ryuichiroNode?.degree).toBeGreaterThanOrEqual(33);
     expect(dataset.streams.filter((s) => s.hostLiverId === "riksa-dhirendra").length).toBeGreaterThanOrEqual(2);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
     expect(minDegree).toBeGreaterThanOrEqual(28);

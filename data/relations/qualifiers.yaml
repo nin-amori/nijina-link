@@ -8150,3 +8150,297 @@
   sourceUrl: https://www.youtube.com/watch?v=VMk6WvMS3Uo
   autoDerived: false
   addedVia: master
+
+- id: rel-music-3dkaraoke-mone-toko
+  fromLiverId: mone-kozue
+  toLiverId: toko-inui
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "3Dカラオケコラボ共演"
+  labelEn: "3D Karaoke Collab"
+  detailJa: "レイン・パターソン主催の3Dショート楽曲カラオケコラボで梢桃音と戌亥とこが共演。"
+  detailEn: "Mone Kozue and Toko Inui co-starred in Lain Paterson's 5-liver 3D karaoke collab."
+  sourceUrl: https://www.youtube.com/watch?v=Ug1JNzB69r0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-music-3dkaraoke-mone-dola
+  fromLiverId: mone-kozue
+  toLiverId: dola
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "3Dカラオケコラボ共演"
+  labelEn: "3D Karaoke Collab"
+  detailJa: "レイン・パターソン主催の3Dショート楽曲カラオケコラボで梢桃音とドーラが共演。"
+  detailEn: "Mone Kozue and Dola co-starred in Lain Paterson's 5-liver 3D karaoke collab."
+  sourceUrl: https://www.youtube.com/watch?v=Ug1JNzB69r0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-3dnomi-mone-tamaki
+  fromLiverId: mone-kozue
+  toLiverId: tamaki-fumino
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "3D飲み会コラボ共演"
+  labelEn: "3D Drinking Stream Collab"
+  detailJa: "えま★おうがすと主催の3D飲み会コラボで梢桃音・文野環・竜胆尊が共演。"
+  detailEn: "Mone Kozue and Tamaki Fumino co-starred in Emma August's 3D drinking collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=2Xh9zUIkSSw
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-3dnomi-mone-mikoto
+  fromLiverId: mone-kozue
+  toLiverId: mikoto-rindo
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "3D飲み会コラボ共演"
+  labelEn: "3D Drinking Stream Collab"
+  detailJa: "えま★おうがすと主催の3D飲み会コラボで梢桃音・文野環・竜胆尊が共演。"
+  detailEn: "Mone Kozue and Mikoto Rindo co-starred in Emma August's 3D drinking collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=2Xh9zUIkSSw
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-zepp-lulu-dola
+  fromLiverId: lulu-suzuhara
+  toLiverId: dola
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "Zepp Namba前日食事コラボ"
+  labelEn: "Zepp Namba Pre-Show Dinner Collab"
+  detailJa: "Zepp Namba公演前日にドーラ、本間ひまわり、鈴原るる、える、花畑チャイカ、ラトナ・プティでコラボ配信を実施。"
+  detailEn: "Lulu Suzuhara and Dola streamed a pre-show dinner collab before Zepp Namba."
+  sourceUrl: https://www.youtube.com/watch?v=Smiwz4XIR4M
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-zepp-lulu-eru
+  fromLiverId: lulu-suzuhara
+  toLiverId: eru
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "Zepp Namba前日食事コラボ"
+  labelEn: "Zepp Namba Pre-Show Dinner Collab"
+  detailJa: "Zepp Namba公演前日にドーラ、本間ひまわり、鈴原るる、える、花畑チャイカ、ラトナ・プティでコラボ配信を実施。"
+  detailEn: "Lulu Suzuhara and Elu streamed a pre-show dinner collab before Zepp Namba."
+  sourceUrl: https://www.youtube.com/watch?v=Smiwz4XIR4M
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-zepp-lulu-chaika
+  fromLiverId: lulu-suzuhara
+  toLiverId: chaika-hanabatake
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "Zepp Namba前日食事コラボ"
+  labelEn: "Zepp Namba Pre-Show Dinner Collab"
+  detailJa: "Zepp Namba公演前日にドーラ、本間ひまわり、鈴原るる、える、花畑チャイカ、ラトナ・プティでコラボ配信を実施。"
+  detailEn: "Lulu Suzuhara and Chaika Hanabatake streamed a pre-show dinner collab before Zepp Namba."
+  sourceUrl: https://www.youtube.com/watch?v=Smiwz4XIR4M
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-zepp-lulu-ratna
+  fromLiverId: lulu-suzuhara
+  toLiverId: ratna-petit
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "Zepp Namba前日食事コラボ"
+  labelEn: "Zepp Namba Pre-Show Dinner Collab"
+  detailJa: "Zepp Namba公演前日にドーラ、本間ひまわり、鈴原るる、える、花畑チャイカ、ラトナ・プティでコラボ配信を実施。"
+  detailEn: "Lulu Suzuhara and Ratna Petit streamed a pre-show dinner collab before Zepp Namba."
+  sourceUrl: https://www.youtube.com/watch?v=Smiwz4XIR4M
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-toycompe-lulu-rikiichi
+  fromLiverId: lulu-suzuhara
+  toLiverId: rikiichi-joe
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "企画共演: にじさんじおもちゃコンペ"
+  labelEn: "Collab Show: NIJISANJI Toy Pitch"
+  detailJa: "企画配信『にじさんじおもちゃコンペ』で鈴原るるとジョー・力一らが共演。"
+  detailEn: "Lulu Suzuhara and Joe Rikiichi co-starred in the NIJISANJI Toy Pitch collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=SVARews5jyg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-debitrial-lulu-yorumi
+  fromLiverId: lulu-suzuhara
+  toLiverId: rena-yorumi
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "企画共演: でびでび裁判"
+  labelEn: "Collab Show: Debidebi Trial"
+  detailJa: "でびでび・でびる主催の企画配信『でびでび裁判』で鈴原るると夜見れな・竜胆尊・鷹宮リオンが共演。"
+  detailEn: "Lulu Suzuhara and Rena Yorumi co-starred in Debidebi Debiru's trial collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=_fahqRm28Cc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-nell-lulu-ruri
+  fromLiverId: lulu-suzuhara
+  toLiverId: ruri-shioriha
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "リレー企画共演: #にじNELLマットレス"
+  labelEn: "Relay Collab: #NijiNELL"
+  detailJa: "『#にじNELLマットレス』川柳コラボ配信で鈴原るると栞葉るりが共演。"
+  detailEn: "Lulu Suzuhara and Ruri Shioriha co-hosted the #NijiNELL senryu relay collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=4gnjlctxSKA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-spla-rai-yumeoi
+  fromLiverId: rai-galilei
+  toLiverId: kakeru-yumeoi
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: にじスプラ祭り チーム14"
+  labelEn: "Tournament Team: Niji Spla Festival Team 14"
+  detailJa: "にじさんじスプラ祭り2022 チーム14（夢追翔・天宮こころ・ソ・ナギ・ライ・ガリレイ）として出場。"
+  detailEn: "Rai Galilei and Kakeru Yumeoi teamed up on Team 14 for NIJISANJI Splatoon Festival."
+  sourceUrl: https://www.youtube.com/watch?v=AR6PuCmNR7c
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-spla-rai-amamiya
+  fromLiverId: rai-galilei
+  toLiverId: kokoro-amamiya
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: にじスプラ祭り チーム14"
+  labelEn: "Tournament Team: Niji Spla Festival Team 14"
+  detailJa: "にじさんじスプラ祭り2022 チーム14（夢追翔・天宮こころ・ソ・ナギ・ライ・ガリレイ）として出場。"
+  detailEn: "Rai Galilei and Kokoro Amamiya teamed up on Team 14 for NIJISANJI Splatoon Festival."
+  sourceUrl: https://www.youtube.com/watch?v=AR6PuCmNR7c
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-english-rai-kei
+  fromLiverId: rai-galilei
+  toLiverId: kei-nagao
+  directed: false
+  kind: language_bridge
+  scale: medium
+  labelJa: "国際サシ雑談: Speaking English Practice"
+  labelEn: "1-on-1 Chat: Speaking English Practice"
+  detailJa: "長尾景チャンネルの英語練習サシ雑談コラボにライ・ガリレイが出演。"
+  detailEn: "Rai Galilei joined Kei Nagao for a 1-on-1 English practice chat stream."
+  sourceUrl: https://www.youtube.com/watch?v=Uof1bxbyGZE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-spla-yamada-oliver
+  fromLiverId: ryuichiro-yamada
+  toLiverId: oliver-evans
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: #にじイカ祭り2026 練習プラベ"
+  labelEn: "Game Collab: Splatoon 3 Private Practice"
+  detailJa: "『#にじイカ祭り2026』に向けたスプラトゥーン3合同練習プラベで山田龍一郎とオリバー・エバンスが共演。"
+  detailEn: "Ryuichiro Yamada and Oliver Evans played together in a Splatoon 3 private lobby practice."
+  sourceUrl: https://www.youtube.com/watch?v=Ox7R43LMSXY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-spla-yamada-suzuna
+  fromLiverId: ryuichiro-yamada
+  toLiverId: suzuna-nanase
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: #にじイカ祭り2026 練習プラベ"
+  labelEn: "Game Collab: Splatoon 3 Private Practice"
+  detailJa: "『#にじイカ祭り2026』に向けたスプラトゥーン3合同練習プラベで山田龍一郎と七瀬すず菜が共演。"
+  detailEn: "Ryuichiro Yamada and Suzuna Nanase played together in a Splatoon 3 private lobby practice."
+  sourceUrl: https://www.youtube.com/watch?v=Ox7R43LMSXY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-spla-yamada-seffyna
+  fromLiverId: ryuichiro-yamada
+  toLiverId: seffyna
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: #にじイカ祭り2026 練習プラベ"
+  labelEn: "Game Collab: Splatoon 3 Private Practice"
+  detailJa: "『#にじイカ祭り2026』に向けたスプラトゥーン3合同練習プラベで山田龍一郎とセフィナが共演。"
+  detailEn: "Ryuichiro Yamada and Seffyna played together in a Splatoon 3 private lobby practice."
+  sourceUrl: https://www.youtube.com/watch?v=Ox7R43LMSXY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-collab-mfbunko-roa-kou
+  fromLiverId: roa-yuzuki
+  toLiverId: kou-uzuki
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "公式CM共演: MF文庫J スコップ無双"
+  labelEn: "Official CM Co-star: MF Bunko J"
+  detailJa: "にじさんじ×MF文庫J『スコップ無双』YouTube特別版CMで夢月ロアと卯月コウらが共演。"
+  detailEn: "Roa Yuzuki and Kou Uzuki co-starred in the NIJISANJI x MF Bunko J special YouTube CM."
+  sourceUrl: https://www.youtube.com/watch?v=6UEgMwSMejs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-marioparty-axia-kanae
+  fromLiverId: axia-krone
+  toLiverId: kanae
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: マリオパーティ スーパースターズ"
+  labelEn: "Game Collab: Mario Party Superstars"
+  detailJa: "叶・笹木咲・レオス・ヴィンセント・アクシア・クローネの4名によるマリオパーティコラボ配信で共演。"
+  detailEn: "Axia Krone played Mario Party Superstars with Kanae, Saku Sasaki, and Leos Vincent."
+  sourceUrl: https://www.youtube.com/watch?v=MGJrEROSVCQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-tof-axia-kou
+  fromLiverId: axia-krone
+  toLiverId: kou-uzuki
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "サシコラボ: Tower of Fantasy（幻塔）"
+  labelEn: "1-on-1 Collab: Tower of Fantasy"
+  detailJa: "卯月コウとアクシア・クローネによる『Tower of Fantasy（幻塔）』サシ実況コラボ。"
+  detailEn: "Axia Krone and Kou Uzuki teamed up for a 1-on-1 Tower of Fantasy collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=Symo4DkIp48
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-phasmo-axia-maimoto
+  fromLiverId: axia-krone
+  toLiverId: maimoto-keisuke
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: #帝華高校野球部 Phasmophobia"
+  labelEn: "Game Collab: Teika High Phasmophobia"
+  detailJa: "にじさんじ甲子園・帝華高校野球部メンバー（鷹宮リオン・天宮こころ・舞元啓介・アクシア・クローネ）のPhasmophobiaコラボで共演。"
+  detailEn: "Axia Krone and Keisuke Maimoto teamed up with Teika High members in Phasmophobia."
+  sourceUrl: https://www.youtube.com/watch?v=GFedJXD9LSc
+  autoDerived: false
+  addedVia: master
