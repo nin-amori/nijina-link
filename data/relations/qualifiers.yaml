@@ -9368,3 +9368,339 @@
   sourceUrl: https://www.youtube.com/watch?v=3B5OaFFCAyI
   autoDerived: false
   addedVia: master
+
+- id: rel-loop125-game-riksa-rai-footsies
+  fromLiverId: riksa-dhirendra
+  toLiverId: rai-galilei
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "3-GU コラボ: FOOTSIES"
+  labelEn: "3-GU Collab: FOOTSIES"
+  detailJa: "NIJISANJI ID 同期トリオ『3-GU』（リクサ、ライ、タカ）で格闘ゲーム『FOOTSIES』コラボ配信を実施。"
+  detailEn: "3-GU (Riksa Dhirendra, Rai Galilei, and Taka Radjiman) played FOOTSIES together."
+  sourceUrl: https://www.youtube.com/watch?v=-a-9OvKgPVg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-riksa-taka-footsies
+  fromLiverId: riksa-dhirendra
+  toLiverId: taka-radjiman
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "3-GU コラボ: FOOTSIES"
+  labelEn: "3-GU Collab: FOOTSIES"
+  detailJa: "NIJISANJI ID 同期トリオ『3-GU』（リクサ、ライ、タカ）で格闘ゲーム『FOOTSIES』コラボ配信を実施。"
+  detailEn: "3-GU (Riksa Dhirendra, Rai Galilei, and Taka Radjiman) played FOOTSIES together."
+  sourceUrl: https://www.youtube.com/watch?v=-a-9OvKgPVg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-riksa-amicia-mhw
+  fromLiverId: riksa-dhirendra
+  toLiverId: amicia-michella
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: Astral Wifi モンハンワールド"
+  labelEn: "Game Collab: Astral Wifi Monster Hunter World"
+  detailJa: "リクサ・ディレンドラ、タカ・ラジマン、アミシア・ミシェラの『Astral Wifi』で『Monster Hunter: World』狩猟コラボを実施。"
+  detailEn: "Astral Wifi (Riksa Dhirendra, Taka Radjiman, and Amicia Michella) hunted together in Monster Hunter: World."
+  sourceUrl: https://www.youtube.com/watch?v=6HOhrniVlgw
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-other-nina-meloco-drinking
+  fromLiverId: nina-kosaka
+  toLiverId: meloco-kyoran
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "サシ飲み雑談コラボ"
+  labelEn: "1-on-1 Drinking Zatsudan"
+  detailJa: "狐坂ニナと後輩の狂蘭メロコがサシでの飲み雑談コラボ配信を実施。"
+  detailEn: "Nina Kosaka hosted a one-on-one drinking chat stream with her kouhai Meloco Kyoran."
+  sourceUrl: https://www.youtube.com/watch?v=yHSI59lCq1Y
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-other-nina-oliver-drinks
+  fromLiverId: nina-kosaka
+  toLiverId: oliver-evans
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "雑談共演: 飲み雑談コラボ"
+  labelEn: "Collab Chat: Drinks & Talks"
+  detailJa: "狐坂ニナ、オリバー・エバンスらが飲み雑談コラボ配信を実施。"
+  detailEn: "Nina Kosaka and Oliver Evans chatted together over drinks."
+  sourceUrl: https://www.youtube.com/watch?v=z7sk9dfOPlU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-other-nina-kyo-tierlist
+  fromLiverId: nina-kosaka
+  toLiverId: kyo-kaneko
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "サシ企画: NIJISANJI EN ティア表"
+  labelEn: "Duo Stream: NIJISANJI EN Tier List"
+  detailJa: "狐坂ニナと金子鏡が2人で『NIJISANJI EN TIER LIST』コラボ企画配信を実施。"
+  detailEn: "Nina Kosaka and Kyo Kaneko made a NIJISANJI EN tier list together."
+  sourceUrl: https://www.youtube.com/watch?v=Aqb8Ig8Ccek
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-nina-pomu-uno
+  fromLiverId: nina-kosaka
+  toLiverId: pomu-rainpuff
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: UNO! コラボ"
+  labelEn: "Game Collab: UNO!"
+  detailJa: "狐坂ニナ、ぽむ れいんぱふ、ロゼミ ラブロックらがUNO!コラボ配信で対戦。"
+  detailEn: "Nina Kosaka played UNO! with Pomu Rainpuff and Rosemi Lovelock."
+  sourceUrl: https://www.youtube.com/watch?v=MpgHzplUtIA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-nina-rosemi-uno
+  fromLiverId: nina-kosaka
+  toLiverId: rosemi-lovelock
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: UNO! コラボ"
+  labelEn: "Game Collab: UNO!"
+  detailJa: "狐坂ニナ、ぽむ れいんぱふ、ロゼミ ラブロックらがUNO!コラボ配信で対戦。"
+  detailEn: "Nina Kosaka played UNO! with Pomu Rainpuff and Rosemi Lovelock."
+  sourceUrl: https://www.youtube.com/watch?v=MpgHzplUtIA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-nina-millie-unrailed
+  fromLiverId: nina-kosaka
+  toLiverId: millie-parfait
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Unrailed! コラボ"
+  labelEn: "Game Collab: Unrailed!"
+  detailJa: "狐坂ニナ、オリバー・エバンス、ミリー・パフェらが『Unrailed!』コラボ配信を実施。"
+  detailEn: "Nina Kosaka teamed up with Oliver Evans and Millie Parfait in Unrailed!."
+  sourceUrl: https://www.youtube.com/watch?v=dGi0sY5VSGY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-klara-enna-repo
+  fromLiverId: klara-charmwood
+  toLiverId: enna-alouette
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: R.E.P.O."
+  labelEn: "Game Collab: R.E.P.O."
+  detailJa: "クララ チャームウッド、エナー・アールウェット、アルバーン・ノックス、ドッピオ、ジール、ケイリクスの6名でR.E.P.O.コラボを実施。"
+  detailEn: "Klara Charmwood played R.E.P.O. with Enna Alouette, Alban Knox, Doppio Dropscythe, Zeal Ginjoka, and Kaelix Debonair."
+  sourceUrl: https://www.youtube.com/watch?v=8JL9hbAkgh4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-klara-zeal-repo
+  fromLiverId: klara-charmwood
+  toLiverId: zeal-ginjoka
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: R.E.P.O."
+  labelEn: "Game Collab: R.E.P.O."
+  detailJa: "クララ チャームウッド、ジール・ギンジョウカ、ケイリクス・デボネアらがR.E.P.O.コラボ配信で共演。"
+  detailEn: "Klara Charmwood teamed up with Zeal Ginjoka, Kaelix Debonair, and EN peers in R.E.P.O."
+  sourceUrl: https://www.youtube.com/watch?v=8JL9hbAkgh4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-klara-kaelix-repo
+  fromLiverId: klara-charmwood
+  toLiverId: kaelix-debonair
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: R.E.P.O."
+  labelEn: "Game Collab: R.E.P.O."
+  detailJa: "クララ チャームウッド、ジール・ギンジョウカ、ケイリクス・デボネアらがR.E.P.O.コラボ配信で共演。"
+  detailEn: "Klara Charmwood teamed up with Zeal Ginjoka, Kaelix Debonair, and EN peers in R.E.P.O."
+  sourceUrl: https://www.youtube.com/watch?v=8JL9hbAkgh4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-combo-nijisss-klara-eli
+  fromLiverId: klara-charmwood
+  toLiverId: eli-conifer
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "ユニット/コラボ愛称: #にじSSS"
+  labelEn: "Collab Trio: NijiSSS"
+  detailJa: "エリー・コニファー、榊ネス、クララ チャームウッドの使用人トリオ『#にじSSS』としてオフコラボお茶会・PEAK・Escape Simulator 2・歌みたショート等を継続実施。"
+  detailEn: "Klara Charmwood, Eli Conifer, and Sakaki Ness collaborate as the servant trio NijiSSS across off-collabs, games, and song covers."
+  sourceUrl: https://www.youtube.com/watch?v=j9e1SXGTvME
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-combo-nijisss-klara-ness
+  fromLiverId: klara-charmwood
+  toLiverId: nes-sakaki
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "ユニット/コラボ愛称: #にじSSS"
+  labelEn: "Collab Trio: NijiSSS"
+  detailJa: "エリー・コニファー、榊ネス、クララ チャームウッドの使用人トリオ『#にじSSS』としてオフコラボお茶会・PEAK・Escape Simulator 2・歌みたショート等を継続実施。"
+  detailEn: "Klara Charmwood, Eli Conifer, and Sakaki Ness collaborate as the servant trio NijiSSS across off-collabs, games, and song covers."
+  sourceUrl: https://www.youtube.com/watch?v=F4TR_E7k9Ck
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-btb-zeal-freodore-gateholt
+  fromLiverId: zeal-ginjoka
+  toLiverId: freodore
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同期フルパ: Gateholt"
+  labelEn: "Wave Collab: Gateholt"
+  detailJa: "BY THE BEATの4名（フリオドール、ジール・ギンジョウカ、セイブル、ケイリクス・デボネア）で『Gateholt』コラボおよび公式インタビュー動画に出演。"
+  detailEn: "Zeal Ginjoka, Freodore, Seible, and Kaelix Debonair teamed up in Gateholt and appeared in a BY THE BEAT interview."
+  sourceUrl: https://www.youtube.com/watch?v=Ikx5atx4LKs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-btb-kaelix-seible-gateholt
+  fromLiverId: kaelix-debonair
+  toLiverId: seible
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同期フルパ: Gateholt"
+  labelEn: "Wave Collab: Gateholt"
+  detailJa: "BY THE BEATの4名（フリオドール、ジール・ギンジョウカ、セイブル、ケイリクス・デボネア）で『Gateholt』コラボおよび公式インタビュー動画に出演。"
+  detailEn: "Kaelix Debonair, Seible, Freodore, and Zeal Ginjoka teamed up in Gateholt and appeared in a BY THE BEAT interview."
+  sourceUrl: https://www.youtube.com/watch?v=nJNshMGARVg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-other-zeal-kaelix-offcollab-short
+  fromLiverId: zeal-ginjoka
+  toLiverId: kaelix-debonair
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "公式ショート: オフコラボ切り抜き"
+  labelEn: "Official Short: Off-Collab Shenanigans"
+  detailJa: "NIJISANJI EN公式チャンネルにてジール・ギンジョウカとケイリクス・デボネアのオフコラボハイライト動画が公開。"
+  detailEn: "NIJISANJI EN Official featured Zeal Ginjoka and Kaelix Debonair in an off-collab highlight short."
+  sourceUrl: https://www.youtube.com/watch?v=3TEQqldapIU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-combo-beautypeach-mone-kisara
+  fromLiverId: mone-kozue
+  toLiverId: kisara
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コンビ愛称: びゅーてぃーぴーち (#びゅてぃぴ)"
+  labelEn: "Duo Nickname: Beauty Peach"
+  detailJa: "梢桃音と綺沙良のお姉さん組コンビ『びゅーてぃーぴーち』として初コラボから忘年会配信、鳴き麻雀まで継続コラボ。"
+  detailEn: "Mone Kozue and Kisara collaborate as the duo Beauty Peach from their first puzzle stream to year-end drinking streams."
+  sourceUrl: https://www.youtube.com/watch?v=cOm-9g4zIFo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-mone-nana-mahjong
+  fromLiverId: mone-kozue
+  toLiverId: nana-tamanoi
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: あやかき酒飲み鳴き麻雀"
+  labelEn: "Game Collab: Ayakaki Mahjong"
+  detailJa: "梢桃音、綺沙良、珠乃井ナナの3名で『雀魂』鳴き麻雀コラボおよびあやかき初同期Gartic Phoneコラボで共演。"
+  detailEn: "Mone Kozue, Kisara, and Nana Tamanoi played Mahjong Soul together alongside their debut Ayakaki wave Gartic Phone collab."
+  sourceUrl: https://www.youtube.com/watch?v=7CjBqQU5TT8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-ryuichiro-riri-phasmo
+  fromLiverId: ryuichiro-yamada
+  toLiverId: yuhi-riri
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "大会チーム共演: ただイカ (Phasmophobia)"
+  labelEn: "Team Collab: Tada Ika (Phasmophobia)"
+  detailJa: "にじイカ祭り2026出場チーム『ただイカ』（山田龍一郎、夕陽リリ、緋八マナ、千凛あゆむ）でPhasmophobiaコラボを実施。"
+  detailEn: "Ryuichiro Yamada, Riri Yuhi, Mana Hibachi, and Ayumu Senri of team Tada Ika played Phasmophobia together."
+  sourceUrl: https://www.youtube.com/watch?v=Ee7agF80d_Q
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-ryuichiro-mana-phasmo
+  fromLiverId: ryuichiro-yamada
+  toLiverId: mana-hibachi
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "大会チーム共演: ただイカ (Phasmophobia)"
+  labelEn: "Team Collab: Tada Ika (Phasmophobia)"
+  detailJa: "にじイカ祭り2026出場チーム『ただイカ』（山田龍一郎、夕陽リリ、緋八マナ、千凛あゆむ）でPhasmophobiaコラボを実施。"
+  detailEn: "Ryuichiro Yamada, Riri Yuhi, Mana Hibachi, and Ayumu Senri of team Tada Ika played Phasmophobia together."
+  sourceUrl: https://www.youtube.com/watch?v=Ee7agF80d_Q
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-game-ryuichiro-eita-apex
+  fromLiverId: ryuichiro-yamada
+  toLiverId: eita-kuri
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "サシコラボ: 初FPS Apex Legends"
+  labelEn: "Duo Collab: First-Time Apex Legends"
+  detailJa: "山田龍一郎が九里詠太に教わりながら人生初のApex Legendsに挑戦した1対1コラボ配信を実施。"
+  detailEn: "Ryuichiro Yamada tried Apex Legends for the first time with coaching from Eita Kuri."
+  sourceUrl: https://www.youtube.com/watch?v=ej7oOqYm0t4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-other-ryuichiro-rikiichi-talk
+  fromLiverId: ryuichiro-yamada
+  toLiverId: rikiichi-joe
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "サシ対談: ミュージシャン初コラボ対談"
+  labelEn: "1-on-1 Talk: Musician Collaboration"
+  detailJa: "作曲担当・山田龍一郎が先輩のジョー・力一と初の1対1音楽対談コラボ配信を実施。"
+  detailEn: "Ryuichiro Yamada hosted his first one-on-one musician talk collaboration with Joe Rikiichi."
+  sourceUrl: https://www.youtube.com/watch?v=jcaSvhuf068
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop125-event-ryuichiro-nagao-suminaga
+  fromLiverId: ryuichiro-yamada
+  toLiverId: kei-nagao
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "大型大会企画: スミナガ祭り"
+  labelEn: "Tournament Event: Suminaga Festival"
+  detailJa: "長尾景主催のスプラトゥーン3大型企画『スミナガ祭り』（全16名参加）に山田龍一郎が出場。"
+  detailEn: "Ryuichiro Yamada participated in the 16-liver Splatoon 3 tournament Suminaga Festival organized by Kei Nagao."
+  sourceUrl: https://www.youtube.com/watch?v=w7LXCanCLaU
+  autoDerived: false
+  addedVia: master

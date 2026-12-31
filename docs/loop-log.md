@@ -1315,6 +1315,18 @@
   - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キューおよび `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 125（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 34〜37`）7名の実在コラボ・公式企画・ショートカバー・関係性修飾拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `8,907` 件・D1切り抜き `577` 件・公開配信 `6,401` 件 / `12,470` エッジ / 越境 `3,199` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `43` インサイト・`gameTag` `2,584 / 6,401` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: D1合計 `577` 件・メン限混入 `0` 件）、`/api/metrics`（`200`: 集計 `49` 枠）・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run（Loop B `52927321008` / `52918878634` / `52912649875` / `52904974307`・Loop C `52904950779`）すべて Green。一方、前回候補の疎結合帯 `degree = 34〜37` の 7 名（`riksa-dhirendra` `34`, `nina-kosaka` `37`, `klara-charmwood` `37`, `zeal-ginjoka` `37`, `kaelix-debonair` `37`, `mone-kozue` `37`, `ryuichiro-yamada` `37`）に、YouTube 公式チャンネルおよび本人/共演者チャンネルで公開されている実在コラボ配信・オフコラボ・公式企画・大会枠が未収録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP `200`）および `watch`（`playabilityStatus: OK`・非メン限・公式/本人チャンネル一致）を実測検証した公開コラボ配信・公式企画・ショート動画 **23 本** を `data/streams/curated-streams.yaml` へ追加（`riksa-dhirendra`: `-a-9OvKgPVg`, `6HOhrniVlgw` / `nina-kosaka`: `yHSI59lCq1Y`, `z7sk9dfOPlU`, `Aqb8Ig8Ccek`, `MpgHzplUtIA`, `dGi0sY5VSGY` / `klara-charmwood`: `8JL9hbAkgh4`, `F4TR_E7k9Ck`, `Qr087KezqTU`, `j9e1SXGTvME`, `r_4YKfLz-eY` / `zeal-ginjoka`・`kaelix-debonair`: `Ikx5atx4LKs`, `nJNshMGARVg`, `3TEQqldapIU` / `mone-kozue`: `7CjBqQU5TT8`, `cOm-9g4zIFo`, `0L7Kx-Uyxrw`, `hFBsb-8Q3jE` / `ryuichiro-yamada`: `Ee7agF80d_Q`, `ej7oOqYm0t4`, `w7LXCanCLaU`, `jcaSvhuf068` ※検証時に `UNPLAYABLE`／メン限だった `m5-ErEzlaiQ` は除外）
+  - `data/relations/qualifiers.yaml` に上記実共演（3-GU FOOTSIES・Astral Wifi MHW・飲み雑談・TIERS・UNO!・Unrailed!・R.E.P.O.・`#にじSSS` お茶会/PEAK/Escape Simulator 2/ショート歌みた・BY THE BEAT Gateholt/公式インタビュー/公式ショート・`びゅーてぃーぴーち`・あやかき鳴き麻雀/初Gartic Phone・ただイカ Phasmophobia・初Apex・スミナガ祭り・ミュージシャン対談）の `sourceUrl` 付き関係性修飾 **24 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数・主催配信下限回帰アサーションを更新（`nina-kosaka >= 37`〔`own >= 13`〕, `mone-kozue >= 37`, `ryuichiro-yamada >= 38`, `klara-charmwood >= 39`, `riksa-dhirendra >= 34`〔`own >= 6`〕）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 188/188 PASS**）、`pnpm run build` PASS（ローカル `6,401 → 6,424` 配信 / ローカルエッジ `12,494 → 12,499`〔本番比 `12,470 → 12,499`〕 / 越境 `3,202 → 3,205`〔本番比 `3,199 → 3,205`〕 / `41` インサイト / `sitemap.xml` `19,265` URL / メン限混入 `0` 件 / Worker SSR `1,549.13 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6401 -> 6424`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 37〜38` 帯: `zeal-ginjoka`, `kaelix-debonair`, `nina-kosaka`, `mone-kozue`, `tsumugu-kataribe`, `ryoma-barrenwort`, `hex-haywire`, `mayuzumi-kai`, `ryu-hari`, `ryuichiro-yamada` ＆ `kunai-nakasato` `36` / `chitose-kudou` `36`）の実在コラボ拡充検討
+  - 新着切り抜き（`clip-eYaSLtDnU-s` の `#めろこ` 等）および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

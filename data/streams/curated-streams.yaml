@@ -7077,3 +7077,370 @@
   mediaFormat: video
   isMembersOnly: false
   addedVia: master
+- id: cur--a-9OvKgPVg
+  youtubeVideoId: -a-9OvKgPVg
+  title: "(FOOTSIES) 3-GU MAIN KAKI【NIJISANJI ID】"
+  description: "リクサ・ディレンドラ、ライ・ガリレイ、タカ・ラジマンの3-GUによる格闘ゲームFOOTSIESコラボ配信（リクサチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - rai-galilei
+    - taka-radjiman
+  publishedAt: 2021-02-20T15:11:50.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-6HOhrniVlgw
+  youtubeVideoId: 6HOhrniVlgw
+  title: "【NIJISANJI ID】ASTRAL WIFI COLLAB - BERBURU DENGAN TERANG BULAN! (Monster Hunter World)"
+  description: "リクサ・ディレンドラ、タカ・ラジマン、アミシア・ミシェラのユニットAstral WifiによるMonster Hunter: Worldコラボ配信（リクサチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - taka-radjiman
+    - amicia-michella
+  publishedAt: 2020-05-04T17:08:48.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Monster Hunter
+  isMembersOnly: false
+  addedVia: master
+- id: cur-yHSI59lCq1Y
+  youtubeVideoId: yHSI59lCq1Y
+  title: "DRINKING ZATSUDAN WITH MY KOUHAI @MelocoKyoran"
+  description: "狐坂ニナと後輩・狂蘭メロコによる1対1の飲み雑談コラボ配信（狐坂ニナチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - meloco-kyoran
+  publishedAt: 2023-07-03T15:51:15.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-z7sk9dfOPlU
+  youtubeVideoId: z7sk9dfOPlU
+  title: "DRINKS AND TALKS WITH @MikaMelatika & @OliverEvans"
+  description: "狐坂ニナ、オリバー・エバンスらによる飲み雑談コラボ配信（狐坂ニナチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - oliver-evans
+  publishedAt: 2023-06-30T20:40:12.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Aqb8Ig8Ccek
+  youtubeVideoId: Aqb8Ig8Ccek
+  title: "NIJISANJI EN TIER LIST with @KyoKaneko 【NIJISANJI EN | NINA KOSAKA】"
+  description: "狐坂ニナと金子鏡によるNIJISANJI ENティア表作成コラボ配信（狐坂ニナチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - kyo-kaneko
+  publishedAt: 2023-06-29T20:52:25.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-MpgHzplUtIA
+  youtubeVideoId: MpgHzplUtIA
+  title: "[ UNO! Collab ] with NIJISANJI EN!【Nina Kosaka | NIJISANJI EN】"
+  description: "狐坂ニナ、ぽむ れいんぱふ、ロゼミ ラブロックらによるUNO!コラボ配信（狐坂ニナチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - pomu-rainpuff
+    - rosemi-lovelock
+  publishedAt: 2021-12-08T05:24:45.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-dGi0sY5VSGY
+  youtubeVideoId: dGi0sY5VSGY
+  title: "[ Unrailed! Collab ] with NIJISANJI EN!【Nina Kosaka | NIJISANJI EN】"
+  description: "狐坂ニナ、オリバー・エバンス、ミリー・パフェらによるUnrailed!コラボ配信（狐坂ニナチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - oliver-evans
+    - millie-parfait
+  publishedAt: 2021-12-03T17:03:40.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-8JL9hbAkgh4
+  youtubeVideoId: 8JL9hbAkgh4
+  title: "【R.E.P.O】MAID DOES A REPO COLLAB!【NIJISANJI EN | Klara Charmwood】"
+  description: "クララ チャームウッド、エナー・アールウェット、アルバーン・ノックス、ドッピオ ドロップサイト、ジール・ギンジョウカ、ケイリクス・デボネアによるR.E.P.O.コラボ配信（クララチャンネル公開）"
+  hostLiverId: klara-charmwood
+  participantIds:
+    - klara-charmwood
+    - enna-alouette
+    - alban-knox
+    - doppio-dropscythe
+    - zeal-ginjoka
+    - kaelix-debonair
+  publishedAt: 2025-07-24T15:25:46.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: R.E.P.O.
+  isMembersOnly: false
+  addedVia: master
+- id: cur-F4TR_E7k9Ck
+  youtubeVideoId: F4TR_E7k9Ck
+  title: "【#PEAK】#にじSSS コラボ🏔️今度こそ、頂きのその先へ…！エレガントに再挑戦！ with 榊ネス、Klara Charmwood【#エリーコニファー/#にじさんじ】"
+  description: "エリー・コニファー、榊ネス、クララ チャームウッドの使用人トリオ『#にじSSS』によるPEAK登山コラボ配信（エリー・コニファーチャンネル公開）"
+  hostLiverId: eli-conifer
+  participantIds:
+    - eli-conifer
+    - nes-sakaki
+    - klara-charmwood
+  publishedAt: 2026-10-06T14:12:48.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: PEAK
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Qr087KezqTU
+  youtubeVideoId: Qr087KezqTU
+  title: "〖Escape Simulator 2〗《#メイドの日》#にじSSS の皆様と！エレガントに謎を解き怪しいお城から脱出してみせましょう『脱出ルームシミュレーター2』〖#エリーコニファー/#にじさんじ〗"
+  description: "メイドの日特別コラボ。エリー・コニファー、榊ネス、クララ チャームウッドの『#にじSSS』によるEscape Simulator 2脱出コラボ配信（エリー・コニファーチャンネル公開）"
+  hostLiverId: eli-conifer
+  participantIds:
+    - eli-conifer
+    - nes-sakaki
+    - klara-charmwood
+  publishedAt: 2026-05-10T04:38:53.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-j9e1SXGTvME
+  youtubeVideoId: j9e1SXGTvME
+  title: "【OFF-COLLAB】NijiSSS Elegant Tea Party!【NIJISANJI EN | Klara Charmwood】"
+  description: "クララ チャームウッド、エリー・コニファー、榊ネスの『#にじSSS』による初オフコラボお茶会配信（クララチャンネル公開）"
+  hostLiverId: klara-charmwood
+  participantIds:
+    - klara-charmwood
+    - eli-conifer
+    - nes-sakaki
+  publishedAt: 2026-08-05T15:14:46.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-r_4YKfLz-eY
+  youtubeVideoId: r_4YKfLz-eY
+  title: "【Cover】Niccori^^ Survey Team Theme【NijiSSS / にじSSS】#shorts #nijisanji"
+  description: "クララ チャームウッド、エリー・コニファー、榊ネスの『にじSSS』による『にっこり^^調査隊のテーマ』ショートカバー動画（クララチャンネル公開）"
+  hostLiverId: klara-charmwood
+  participantIds:
+    - klara-charmwood
+    - eli-conifer
+    - nes-sakaki
+  publishedAt: 2026-05-10T02:00:46.000Z
+  status: archive
+  streamType: music
+  mediaFormat: short
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Ikx5atx4LKs
+  youtubeVideoId: Ikx5atx4LKs
+  title: "【Gateholt】Cleansing Evil with BY THE BEAT【NIJISANJI EN | Freodore】"
+  description: "BY THE BEAT全員（フリオドール、ジール・ギンジョウカ、セイブル、ケイリクス・デボネア）によるGateholtコラボ配信（フリオドールチャンネル公開）"
+  hostLiverId: freodore
+  participantIds:
+    - freodore
+    - zeal-ginjoka
+    - seible
+    - kaelix-debonair
+  publishedAt: 2026-12-05T12:37:16.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: GATEHOLT
+  isMembersOnly: false
+  addedVia: master
+- id: cur-nJNshMGARVg
+  youtubeVideoId: nJNshMGARVg
+  title: "Most Romantic? Picky? Scary? Get to know BY THE BEAT!【NIJISANJI EN】"
+  description: "NIJISANJI EN公式企画。BY THE BEATの4名（ジール・ギンジョウカ、フリオドール、セイブル、ケイリクス・デボネア）による公式インタビュー動画（NIJISANJI EN Officialチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - freodore
+    - seible
+    - kaelix-debonair
+  publishedAt: 2025-04-18T02:00:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3TEQqldapIU
+  youtubeVideoId: 3TEQqldapIU
+  title: "Off-Collab Shenanigans @ZealGinjoka @KaelixDebonair 【NIJISANJI EN】"
+  description: "NIJISANJI EN公式ショート動画。ジール・ギンジョウカとケイリクス・デボネアのオフコラボハイライト（NIJISANJI EN Officialチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - kaelix-debonair
+  publishedAt: 2026-11-13T02:30:14.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: short
+  isMembersOnly: false
+  addedVia: master
+- id: cur-7CjBqQU5TT8
+  youtubeVideoId: 7CjBqQU5TT8
+  title: "【雀魂】あやかきの酒飲み達で第二回鳴き麻雀(幸)【にじさんじ/梢桃音視点】"
+  description: "あやかき（梢桃音、綺沙良、珠乃井ナナ）による第二回鳴き麻雀（雀魂）コラボ配信（梢桃音チャンネル公開）"
+  hostLiverId: mone-kozue
+  participantIds:
+    - mone-kozue
+    - kisara
+    - nana-tamanoi
+  publishedAt: 2026-12-04T11:49:11.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-cOm-9g4zIFo
+  youtubeVideoId: cOm-9g4zIFo
+  title: "告知あり！びゅてぃぴ忘年会🍺【綺沙良/梢桃音/にじさんじ】"
+  description: "綺沙良と梢桃音のコンビ『びゅーてぃーぴーち』による年末忘年会コラボ配信（綺沙良チャンネル公開）"
+  hostLiverId: kisara
+  participantIds:
+    - kisara
+    - mone-kozue
+  publishedAt: 2026-12-12T11:02:26.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-0L7Kx-Uyxrw
+  youtubeVideoId: 0L7Kx-Uyxrw
+  title: "【Gartic Phone】初同期コラボ！ゆるい絵ならまかせてください【梢桃音/にじさんじ】"
+  description: "あやかき全5名（梢桃音、司賀りこ、珠乃井ナナ、綺沙良、ルンルン）による記念すべき初同期Gartic Phoneコラボ配信（梢桃音チャンネル公開）"
+  hostLiverId: mone-kozue
+  participantIds:
+    - mone-kozue
+    - riko-shiga
+    - nana-tamanoi
+    - kisara
+    - lunlun
+  publishedAt: 2024-06-29T11:53:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Gartic Phone
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hFBsb-8Q3jE
+  youtubeVideoId: hFBsb-8Q3jE
+  title: "【チックタック】綺沙良ちゃんとコラボ！二人ともお姉さんだし謎解きだったら余裕だ～！#びゅーてぃーぴーち【にじさんじ/梢桃音】"
+  description: "梢桃音と綺沙良のコンビ『#びゅーてぃーぴーち』によるTick Tock: A Tale for Two初コラボ配信（梢桃音チャンネル公開）"
+  hostLiverId: mone-kozue
+  participantIds:
+    - mone-kozue
+    - kisara
+  publishedAt: 2024-07-21T15:46:38.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Ee7agF80d_Q
+  youtubeVideoId: Ee7agF80d_Q
+  title: "【 Phasmophobia 】ただイカのためならホラゲもやる w/ 夕陽リリさん 緋八マナさん 千凛あゆむさん【【にじさんじ / 山田龍一郎】"
+  description: "にじイカ祭り2026出場チーム『ただイカ』（山田龍一郎、夕陽リリ、緋八マナ、千凛あゆむ）によるPhasmophobiaコラボ配信（山田龍一郎チャンネル公開）"
+  hostLiverId: ryuichiro-yamada
+  participantIds:
+    - ryuichiro-yamada
+    - yuhi-riri
+    - mana-hibachi
+    - ayumu-senri
+  publishedAt: 2026-11-28T15:11:23.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Phasmophobia
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ej7oOqYm0t4
+  youtubeVideoId: ej7oOqYm0t4
+  title: "【 APEX 】人生ではじめてFPSをやる  w/九里詠太さん【にじさんじ / 山田龍一郎】"
+  description: "山田龍一郎がY4T4・九里詠太に教わりながら初のApex Legendsに挑戦した1対1コラボ配信（山田龍一郎チャンネル公開）"
+  hostLiverId: ryuichiro-yamada
+  participantIds:
+    - ryuichiro-yamada
+    - eita-kuri
+  publishedAt: 2026-11-28T10:06:01.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: APEX Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-w7LXCanCLaU
+  youtubeVideoId: w7LXCanCLaU
+  title: "【スプラトゥーン３】スミナガ祭りに参戦【にじさんじ / 山田龍一郎】"
+  description: "長尾景主催のスプラトゥーン3大型大会企画『スミナガ祭り』（山田龍一郎ほか全16名参加）の山田龍一郎視点配信（山田龍一郎チャンネル公開）"
+  hostLiverId: ryuichiro-yamada
+  participantIds:
+    - ryuichiro-yamada
+    - kei-nagao
+    - kizuku-yashiro
+    - air-harusaki
+    - belmond-banderas
+    - kana-sukoya
+    - kirame-sorahoshi
+    - kohaku-todo
+    - lain-paterson
+    - yotsuha-umise
+    - wen-akagi
+    - milan-kestrel
+    - nes-sakaki
+    - tamako-kirara
+    - mikaru-kadou
+    - isumi-shirose
+  publishedAt: 2026-11-29T13:48:08.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: スプラトゥーン3
+  isMembersOnly: false
+  addedVia: master
+- id: cur-jcaSvhuf068
+  youtubeVideoId: jcaSvhuf068
+  title: "【初コラボ 】今年にじさんじで一番アツいミュージシャンとの対談【にじさんじ / 山田龍一郎・ジョー・力一さん】"
+  description: "山田龍一郎と先輩ライバー・ジョー・力一による初の音楽対談コラボ配信（山田龍一郎チャンネル公開）"
+  hostLiverId: ryuichiro-yamada
+  participantIds:
+    - ryuichiro-yamada
+    - rikiichi-joe
+  publishedAt: 2026-09-27T11:21:38.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master

@@ -461,7 +461,7 @@ describe("knowledge graph builder & insights", () => {
     expect(songMiaNode?.degree).toBeGreaterThanOrEqual(38);
     expect(tsumuguNode?.degree).toBeGreaterThanOrEqual(30);
     expect(melissaNode?.degree).toBeGreaterThanOrEqual(37);
-    expect(ninaNode?.degree).toBeGreaterThanOrEqual(32);
+    expect(ninaNode?.degree).toBeGreaterThanOrEqual(37);
     expect(reoNode?.degree).toBeGreaterThanOrEqual(44);
     expect(mystaNode?.degree).toBeGreaterThanOrEqual(38);
     expect(mayuzumiNode?.degree).toBeGreaterThanOrEqual(30);
@@ -475,7 +475,7 @@ describe("knowledge graph builder & insights", () => {
     expect(kyoNode?.degree).toBeGreaterThanOrEqual(45);
     expect(zealNode?.degree).toBeGreaterThanOrEqual(37);
     expect(kaelixNode?.degree).toBeGreaterThanOrEqual(37);
-    expect(moneNode?.degree).toBeGreaterThanOrEqual(34);
+    expect(moneNode?.degree).toBeGreaterThanOrEqual(37);
     expect(momoNode?.degree).toBeGreaterThanOrEqual(28);
     expect(ayaneNode?.degree).toBeGreaterThanOrEqual(45);
     expect(takaNode?.degree).toBeGreaterThanOrEqual(17);
@@ -490,11 +490,12 @@ describe("knowledge graph builder & insights", () => {
     expect(nanaNode?.degree).toBeGreaterThanOrEqual(39);
     expect(kotoneNode?.degree).toBeGreaterThanOrEqual(50);
     expect(riksaNode?.degree).toBeGreaterThanOrEqual(34);
-    expect(ryuichiroNode?.degree).toBeGreaterThanOrEqual(36);
-    expect(klaraNode?.degree).toBeGreaterThanOrEqual(37);
+    expect(ryuichiroNode?.degree).toBeGreaterThanOrEqual(38);
+    expect(klaraNode?.degree).toBeGreaterThanOrEqual(39);
     expect(dataset.streams.filter((s) => s.hostLiverId === "kunai-nakasato").length).toBeGreaterThanOrEqual(8);
     expect(dataset.streams.filter((s) => s.hostLiverId === "chitose-kudou").length).toBeGreaterThanOrEqual(2);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "riksa-dhirendra").length).toBeGreaterThanOrEqual(4);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "riksa-dhirendra").length).toBeGreaterThanOrEqual(6);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "nina-kosaka").length).toBeGreaterThanOrEqual(13);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
     expect(minDegree).toBeGreaterThanOrEqual(28);
 
