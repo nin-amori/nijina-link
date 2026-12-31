@@ -14275,6 +14275,7 @@
   hostLiverId: kuzuha
   participantIds:
     - kuzuha
+    - kanae
   publishedAt: 2026-12-25T08:09:00.000Z
   status: archive
   streamType: live
@@ -14508,6 +14509,7 @@
   hostLiverId: ange-katrina
   participantIds:
     - ange-katrina
+    - belmond-banderas
   publishedAt: 2026-12-25T05:11:18.000Z
   status: archive
   streamType: live
@@ -17443,6 +17445,7 @@
   hostLiverId: yuika-shiina
   participantIds:
     - yuika-shiina
+    - saku-sasaki
   publishedAt: 2026-12-24T10:00:09.000Z
   status: archive
   streamType: live
@@ -18760,6 +18763,7 @@
   hostLiverId: saku-sasaki
   participantIds:
     - saku-sasaki
+    - yuika-shiina
   publishedAt: 2026-12-23T18:26:39.000Z
   status: archive
   streamType: live
@@ -32675,6 +32679,7 @@
   hostLiverId: saku-sasaki
   participantIds:
     - saku-sasaki
+    - yuika-shiina
   publishedAt: 2026-12-17T18:25:21.000Z
   status: archive
   streamType: live
@@ -50065,6 +50070,7 @@
   hostLiverId: gaku-fushimi
   participantIds:
     - gaku-fushimi
+    - kenmochi-toya
   publishedAt: 2026-12-07T19:36:17.000Z
   status: archive
   streamType: live
@@ -102738,6 +102744,7 @@
   hostLiverId: klara-charmwood
   participantIds:
     - klara-charmwood
+    - ryoma-barrenwort
   publishedAt: 2024-06-29T03:50:19.000Z
   status: archive
   streamType: music
@@ -106193,6 +106200,7 @@
   hostLiverId: layla-alstroemeria
   participantIds:
     - layla-alstroemeria
+    - nara-haramaung
   publishedAt: 2023-03-15T08:08:04.000Z
   status: archive
   streamType: anniversary

@@ -428,5 +428,32 @@
       "toko-inui"
     ],
     "expectedExcluded": false
+  },
+  {
+    "id": "duo-combo-nickname-belan-and-sakuyui",
+    "title": "【#にじパラとお正月】ベルアンでスイパラコラボ紹介🍰💕",
+    "description": "さくゆいでもまた遊びたいね！",
+    "hostLiverId": "ange-katrina",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["ange-katrina", "belmond-banderas"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "third-party-combo-dance-sakuyui-taisou-not-matched",
+    "title": "【#踊ってみた】ハイパーうろ覚えさくゆい体操【にじさんじ/舞元啓介】#Shorts",
+    "description": "さくゆい最高！",
+    "hostLiverId": "maimoto-keisuke",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["maimoto-keisuke"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "topic-only-megutte-mention-does-not-add-meloco",
+    "title": "狂蘭メロコを巡ってリモーネ先生と怒鳴り合うルンルン【にじさんじ切り抜き】",
+    "description": "ー元配信ーーーーー 【VCR STORY】今日が終わりませんように【ルンルン/にじさんじ】 #ルンルン #狂蘭メロコ #VCRSTORY",
+    "hostLiverId": "lunlun",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["lunlun"],
+    "expectedExcluded": false
   }
 ]

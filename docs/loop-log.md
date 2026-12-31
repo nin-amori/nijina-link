@@ -1462,6 +1462,19 @@
   - コラボ抽出精度点検（`rss-iwJNtPbdQHU`「ベルアン」・`rss-rmQWgVXDE7Q`「さくゆい」等の2名コンビ愛称判定、および切り抜き `clip-yvvNTlskuTY` の話題言及ガード検討）
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ拡充と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 137（2027-01-01）— 日次自律ループ: 2名コンビ愛称コラボ抽出一般化（`DUO_COMBO_RULES` 18組）＆ タイトル話題言及（`<Name>を巡って`）誤検出ガード
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,181` 件・D1切り抜き `671` 件・公開配信 `6,500` 件 / `12,871` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `43` インサイト・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 136 対象 `rss-I3LVLu9i5J0` `World of Horror` / `rss-DTAZjaxRhnI` `gogh` / `cur-dGi0sY5VSGY` `Unrailed!` / `cur-Qr087KezqTU` `Escape Simulator` / `cur-FuF97eh3v7s` `Golf With Your Friends` の本番反映を確認）、`/api/clips`（`200`: D1 合計 `671` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 5 run（すべて `Loop B`）Green。一方、本番 `6,500` 配信・`671` 切り抜き全件のコラボ抽出点検において、① `ソフィろこ` のみ個別実装だった 2名コンビ愛称判定が他の主要コンビ（`ベルアン` `rss-iwJNtPbdQHU`・`さくゆい` `rss-rmQWgVXDE7Q` / `rss-FNP6j5k130M` / `rss-t5zrVmAATfM`・`ChroNoiR` `rss--iPEVGTVPOk`・`咎人` `rss-mE5gFrdLI6k`・`Denauth` `rss-eZ7Cgi8fuUQ`・`LAN_Nee3s` `rss-j3sPkU-OsCo`）に未適用で `8` 配信で相方抽出漏れしていた点、② `clip-yvvNTlskuTY`（「狂蘭メロコを巡ってリモーネ先生と怒鳴り合うルンルン」）で話題対象としての `狂蘭メロコを巡って`＋ハッシュタグ `#狂蘭メロコ` により `meloco-kyoran` が誤検出されていた点を特定
+- **抽出・データ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `extractCollaborators` の `ソフィろこ` 個別分岐を 18 組のテーブル `DUO_COMBO_RULES`（`ソフィろこ`・`ベルアン`・`さくゆい`・`Crossick`・`えりぶり`・`おしぃりぃ`・`リゼるる`・`でびるる`・`紅ズワイガニ`・`スローンズ`・`LAN_Nee3s`、および概要欄フッター誤爆防止の `titleOnly` 指定 7 組: `ChroNoiR`・`咎人`・`舞元力一`・`Denauth`・`うみゃみー`・`RhyZyGy`・`ぽっぷん・パーラー`）へ一般化し、ホストが 2 名メンバーのどちらかである場合のみ相方を補完（第三者の `さくゆい体操` 等での誤検出を抑止）
+  - `TOPIC_MENTION_TITLE_RE`（`([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})を巡(?:って|る(?:争い|戦い|議論|騒動))`）を追加し、タイトル上で話題言及のみに現れ・他箇所のタイトル共起や `@handle`/チャンネルID 等の強い共演根拠を持たないライバーの平文/ハッシュタグ誤検出を抑止（明示共演タイトル時は維持）
+  - 本番 `6,500` 配信・`671` 切り抜き全件に対する差分検証で、**配信真陽性補完 `8` 件・切り抜き誤検出除去 `1` 件（`clip-yvvNTlskuTY`）・意図しない変更 `0` 件** を確認し、`data/streams/rss-streams.yaml` の対象 `8` 件を同期更新
+  - `data/golden-set/collab-extraction.json` に 3 ケース（計 `47` ケース）、`extractor.test.ts` に単体テスト 1 件（8 アサーション・計 `121` テスト）、`clips.test.ts` に `refreshAutoSyncedClipMetadata` 回帰テスト 1 件を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 209/209 PASS**）、`pnpm run build` PASS（ローカル `6,496` 配信 / `12,896` エッジ / 越境 `3,356` / `40` インサイト / `sitemap.xml` `19,734` URL / メン限混入 `0` 件 / Worker SSR `1,552.88 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6500 -> 6496`）
+- **次回候補**:
+  - Loop B 反映後の `rss-iwJNtPbdQHU`（`ベルアン`）・`rss-rmQWgVXDE7Q` / `rss-FNP6j5k130M` / `rss-t5zrVmAATfM`（`さくゆい`）・`rss--iPEVGTVPOk`（`ChroNoiR`）・`rss-mE5gFrdLI6k`（`咎人`）・`rss-eZ7Cgi8fuUQ`（`Denauth`）・`rss-j3sPkU-OsCo`（`LAN_Nee3s`）および `clip-yvvNTlskuTY`（`meloco-kyoran` 誤検出除去）の本番反映確認
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ拡充検討
+  - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

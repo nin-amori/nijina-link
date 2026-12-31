@@ -561,6 +561,38 @@ function matchesCandidateName(
   return normalizedNoUrl.includes(c);
 }
 
+const TOPIC_MENTION_TITLE_RE =
+  /([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})を巡(?:って|る(?:争い|戦い|議論|騒動))/g;
+
+interface DuoComboRule {
+  label: string;
+  members: readonly [string, string];
+  pattern: RegExp;
+  /** Limit matching to title when the unit/combo name commonly appears in solo description footers. */
+  titleOnly?: boolean;
+}
+
+const DUO_COMBO_RULES: readonly DuoComboRule[] = [
+  { label: "ソフィろこ", members: ["sophia-valentine", "roco-kaburaki"], pattern: /(?:ソフィろこ|そふぃろこ)/ },
+  { label: "ベルアン", members: ["belmond-banderas", "ange-katrina"], pattern: /(?:ベルアン|べるあん)/ },
+  { label: "さくゆい", members: ["saku-sasaki", "yuika-shiina"], pattern: /(?:さくゆい|\bsakuyui\b)/i },
+  { label: "Crossick", members: ["kana-sukoya", "tomoe-shirayuki"], pattern: /(?:\bcrossick\b|クロシック)/i },
+  { label: "えりぶり", members: ["ayato-hitotsubashi", "sakyo-itsuki"], pattern: /えりぶり/ },
+  { label: "おしぃりぃ", members: ["yuika-shiina", "ririmu-makaino"], pattern: /おしぃりぃ/ },
+  { label: "リゼるる", members: ["lize-helesta", "lulu-suzuhara"], pattern: /リゼるる/ },
+  { label: "でびるる", members: ["debidebi-debiru", "lulu-suzuhara"], pattern: /でびるる/ },
+  { label: "紅ズワイガニ", members: ["manami-aizono", "akina-saegusa"], pattern: /紅ズワイガニ|紅ずわいがに/ },
+  { label: "スローンズ", members: ["lauren-iroas", "axia-krone"], pattern: /(?:スローンズ|\bthronez\b)/i },
+  { label: "LAN_Nee3s", members: ["layla-alstroemeria", "nara-haramaung"], pattern: /\blan_?nee3s\b/i },
+  { label: "ChroNoiR", members: ["kuzuha", "kanae"], pattern: /(?:\bchronoir\b|くろのわ|クロノワ)/i, titleOnly: true },
+  { label: "咎人", members: ["kenmochi-toya", "gaku-fushimi"], pattern: /(?:咎人|とがびと)/, titleOnly: true },
+  { label: "舞元力一", members: ["maimoto-keisuke", "rikiichi-joe"], pattern: /舞元力一/, titleOnly: true },
+  { label: "Denauth", members: ["klara-charmwood", "ryoma-barrenwort"], pattern: /\bdenauth\b/i, titleOnly: true },
+  { label: "うみゃみー", members: ["madoka-minamo", "ayane-shirasa"], pattern: /うみゃみー/, titleOnly: true },
+  { label: "RhyZyGy", members: ["taiga-kaminaga", "ryuichiro-yamada"], pattern: /\brhyzygy\b/i, titleOnly: true },
+  { label: "ぽっぷん・パーラー", members: ["purin-lala-mode", "pomelo-punch"], pattern: /ぽっぷん[・･]?パーラー/, titleOnly: true },
+];
+
 export function extractCollaborators(
   stream: RawStreamMetadata,
   livers: Liver[]
@@ -580,7 +612,13 @@ export function extractCollaborators(
   const cleanedDescription = stripCollabPromoBoilerplate(
     stripCollabDescriptionBoilerplate(normalizedDescription)
   );
-  const cleanedForCollabRaw = `${cleanedTitle}\n${cleanedDescription}`;
+  const topicTargets: string[] = [];
+  for (const m of cleanedTitle.matchAll(TOPIC_MENTION_TITLE_RE)) {
+    if (m[1]) topicTargets.push(m[1]);
+  }
+  const titleWithoutTopic = cleanedTitle.replace(TOPIC_MENTION_TITLE_RE, " ");
+  const titleWithoutTopicNorm = normalize(titleWithoutTopic.replace(URL_RE, " "));
+  const cleanedForCollabRaw = `${titleWithoutTopic}\n${cleanedDescription.replace(TOPIC_MENTION_TITLE_RE, " ")}`;
   let cleanedForCollab = /@sudama_chitose\b/i.test(cleanedForCollabRaw)
     ? cleanedForCollabRaw.replace(/\bChitose\b/gi, " ")
     : cleanedForCollabRaw;
@@ -650,10 +688,14 @@ export function extractCollaborators(
       " "
     );
   }
-  const isSophiRocoMember =
-    stream.hostLiverId === "sophia-valentine" || stream.hostLiverId === "roco-kaburaki";
-  if (!isSophiRocoMember) {
-    cleanedForCollab = cleanedForCollab.replace(/(?:ソフィろこ|そふぃろこ)/g, " ");
+  for (const combo of DUO_COMBO_RULES) {
+    if (!combo.titleOnly && !combo.members.includes(stream.hostLiverId)) {
+      const globalPattern = new RegExp(
+        combo.pattern.source,
+        combo.pattern.flags.includes("g") ? combo.pattern.flags : `${combo.pattern.flags}g`
+      );
+      cleanedForCollab = cleanedForCollab.replace(globalPattern, " ");
+    }
   }
   const normalized = normalize(cleanedForCollab);
   const rawNoUrl = cleanedForCollab
@@ -673,17 +715,42 @@ export function extractCollaborators(
     "#"
   );
 
+  const topicOnlyLiverIds = new Set<string>();
+  if (topicTargets.length > 0) {
+    for (const liver of livers) {
+      if (liver.id === stream.hostLiverId) continue;
+      const candidates = [liver.nameJa, liver.nameEn, ...liver.aliases].filter(
+        (c) => !ambiguousAliases.has(normalize(c))
+      );
+      const mentionedAsTopic = topicTargets.some((target) => {
+        const normTarget = normalize(target);
+        return candidates.some((c) => matchesCandidateName(target, normTarget, c));
+      });
+      if (!mentionedAsTopic) continue;
+      const alsoInTitleOutsideTopic = candidates.some((c) =>
+        matchesCandidateName(titleWithoutTopic, titleWithoutTopicNorm, c)
+      );
+      if (!alsoInTitleOutsideTopic) {
+        topicOnlyLiverIds.add(liver.id);
+      }
+    }
+  }
+
   const participants = new Set<string>([stream.hostLiverId]);
   const matchedBy: Record<string, string[]> = {};
 
-  if (
-    (stream.hostLiverId === "sophia-valentine" || stream.hostLiverId === "roco-kaburaki") &&
-    /(?:ソフィろこ|そふぃろこ)/.test(cleanedForCollab)
-  ) {
-    const partnerId =
-      stream.hostLiverId === "sophia-valentine" ? "roco-kaburaki" : "sophia-valentine";
-    participants.add(partnerId);
-    matchedBy[partnerId] = ["combo:ソフィろこ"];
+  for (const combo of DUO_COMBO_RULES) {
+    if (combo.members[0] !== stream.hostLiverId && combo.members[1] !== stream.hostLiverId) {
+      continue;
+    }
+    const targetText = combo.titleOnly ? cleanedTitle : cleanedForCollab;
+    if (combo.pattern.test(targetText)) {
+      const partnerId =
+        combo.members[0] === stream.hostLiverId ? combo.members[1] : combo.members[0];
+      participants.add(partnerId);
+      const prev = matchedBy[partnerId] ?? [];
+      matchedBy[partnerId] = [...prev, `combo:${combo.label}`];
+    }
   }
 
   for (const liver of livers) {
@@ -709,25 +776,28 @@ export function extractCollaborators(
       reasons.push("name_hashtag");
     }
 
-    const candidates = [liver.nameJa, liver.nameEn, ...liver.aliases];
-    if (liver.nameJa.includes("・")) {
-      const dotlessJa = liver.nameJa.replace(/・/g, "");
-      if (dotlessJa.length >= 5) {
-        candidates.push(dotlessJa);
+    if (!topicOnlyLiverIds.has(liver.id)) {
+      const candidates = [liver.nameJa, liver.nameEn, ...liver.aliases];
+      if (liver.nameJa.includes("・")) {
+        const dotlessJa = liver.nameJa.replace(/・/g, "");
+        if (dotlessJa.length >= 5) {
+          candidates.push(dotlessJa);
+        }
       }
-    }
-    for (const candidate of candidates) {
-      const c = normalize(candidate);
-      if (ambiguousAliases.has(c)) continue;
-      if (matchesCandidateName(rawNoUrl, normalizedNoUrl, candidate)) {
-        reasons.push(`name:${candidate}`);
-        break;
+      for (const candidate of candidates) {
+        const c = normalize(candidate);
+        if (ambiguousAliases.has(c)) continue;
+        if (matchesCandidateName(rawNoUrl, normalizedNoUrl, candidate)) {
+          reasons.push(`name:${candidate}`);
+          break;
+        }
       }
     }
 
     if (reasons.length > 0) {
       participants.add(liver.id);
-      matchedBy[liver.id] = reasons;
+      const prev = matchedBy[liver.id] ?? [];
+      matchedBy[liver.id] = [...prev, ...reasons];
     }
   }
 

@@ -662,5 +662,18 @@ describe("unofficial clip extraction & verification", () => {
       participantIds: ["zeal-ginjoka"],
     };
     expect(refreshAutoSyncedClipMetadata(picoParkClip, repoLivers).gameTag).toBe("PICO PARK");
+
+    const topicOnlyClip: UnofficialClip = {
+      ...dotlessClip,
+      id: "clip-TESTtopic01",
+      youtubeVideoId: "TESTtopc01",
+      title: "狂蘭メロコを巡ってリモーネ先生と怒鳴り合うルンルン【にじさんじ切り抜き】",
+      description: "#ルンルン #るんちょま #狂蘭メロコ #リモーネ先生 #VCRSTORY",
+      sourceLiverId: "lunlun",
+      participantIds: ["lunlun", "meloco-kyoran"],
+    };
+    expect(refreshAutoSyncedClipMetadata(topicOnlyClip, repoLivers).participantIds).toEqual([
+      "lunlun",
+    ]);
   });
 });

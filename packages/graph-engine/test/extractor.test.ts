@@ -1605,6 +1605,91 @@ describe("collaborator extraction golden set", () => {
     expect(oliverTypo.participantIds.sort()).toEqual(["belmond-banderas", "oliver-evans"]);
   });
 
+  it("extracts duo combo nicknames (ベルアン/さくゆい/ChroNoiR/咎人/Denauth/LAN_Nee3s) only for combo members and guards topic-only を巡って mentions", () => {
+    const belan = extractCollaborators(
+      {
+        title: "【#にじパラとお正月】ベルアンでスイパラコラボ紹介🍰💕試食もするしてぇてぇもありまァす！！",
+        description: "",
+        hostLiverId: "ange-katrina",
+      },
+      dataset.livers
+    );
+    expect(belan.participantIds.sort()).toEqual(["ange-katrina", "belmond-banderas"]);
+
+    const sakuyui = extractCollaborators(
+      {
+        title: "VCR STORY┊︎今日もさくゆいさんぽ！6日目。",
+        description: "",
+        hostLiverId: "saku-sasaki",
+      },
+      dataset.livers
+    );
+    expect(sakuyui.participantIds.sort()).toEqual(["saku-sasaki", "yuika-shiina"]);
+
+    const chronoirTitle = extractCollaborators(
+      {
+        title: "【VCR STORY】ChroNoiR報告会【葛葉/にじさんじ/切り抜き】",
+        description: "",
+        hostLiverId: "kuzuha",
+      },
+      dataset.livers
+    );
+    expect(chronoirTitle.participantIds.sort()).toEqual(["kanae", "kuzuha"]);
+
+    const chronoirFooterOnlyNotMatched = extractCollaborators(
+      {
+        title: "【VCR STORY】Day12｜閉店間際の葛葉",
+        description: "ChroNoiR公式チャンネルもチェック！",
+        hostLiverId: "kuzuha",
+      },
+      dataset.livers
+    );
+    expect(chronoirFooterOnlyNotMatched.participantIds).toEqual(["kuzuha"]);
+
+    const denauthCover = extractCollaborators(
+      {
+        title: "ロメオ / Romeo【Cover by Denauth】",
+        description: "Denauth's first group cover!",
+        hostLiverId: "klara-charmwood",
+      },
+      dataset.livers
+    );
+    expect(denauthCover.participantIds.sort()).toEqual(["klara-charmwood", "ryoma-barrenwort"]);
+
+    const lanNee3s = extractCollaborators(
+      {
+        title: "Kaboonga!! HAPPY 3RD ANNIVERSARY #LAN_NEE3s!",
+        description: "",
+        hostLiverId: "layla-alstroemeria",
+      },
+      dataset.livers
+    );
+    expect(lanNee3s.participantIds.sort()).toEqual(["layla-alstroemeria", "nara-haramaung"]);
+
+    const topicOnlyMegutte = extractCollaborators(
+      {
+        title: "狂蘭メロコを巡ってリモーネ先生と怒鳴り合うルンルン【にじさんじ切り抜き】",
+        description: "#ルンルン #るんちょま #狂蘭メロコ #リモーネ先生 #VCRSTORY",
+        hostLiverId: "lunlun",
+      },
+      dataset.livers
+    );
+    expect(topicOnlyMegutte.participantIds).toEqual(["lunlun"]);
+
+    const explicitCollabWithTopicPreserved = extractCollaborators(
+      {
+        title: "狂蘭メロコを巡って勝負するルンルン【ルンルン / 狂蘭メロコ】",
+        description: "#ルンルン #狂蘭メロコ",
+        hostLiverId: "lunlun",
+      },
+      dataset.livers
+    );
+    expect(explicitCollabWithTopicPreserved.participantIds.sort()).toEqual([
+      "lunlun",
+      "meloco-kyoran",
+    ]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {
