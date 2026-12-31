@@ -57712,9 +57712,10 @@
   hostLiverId: seraph-dazzlegarden
   participantIds:
     - seraph-dazzlegarden
+    - hibari-watarai
   publishedAt: 2026-12-02T06:46:36.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync

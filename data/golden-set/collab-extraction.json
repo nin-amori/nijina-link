@@ -320,5 +320,33 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["kanae", "kei-nagao", "rena-yorumi", "tsubasa-hanakago"],
     "expectedExcluded": false
+  },
+  {
+    "id": "short-surname-and-hiragana-clip-aliases-with-boundary-guards",
+    "title": "【VCR STORY/不破＆葛葉視点】最終日！カオスな結婚式【切り抜き/にじさんじ/メロコ/えびお/りりむ/渡会/レイン/ひまわり/リオン/GTA】",
+    "description": "歌枠の思い出: ひまわりの約束 / オリオンをなぞる / ヘビーレイン (いずれも一般名詞・曲名のため非コラボ)",
+    "hostLiverId": "kuzuha",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [
+      "ex-albio",
+      "hibari-watarai",
+      "himawari-honma",
+      "kuzuha",
+      "lain-paterson",
+      "meloco-kyoran",
+      "minato-fuwa",
+      "rion-takamiya",
+      "ririmu-makaino"
+    ],
+    "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-flower-orion-and-heavy-rain",
+    "title": "【歌枠】ひまわりの約束 / オリオン / ヘビーレインを歌う夜",
+    "description": "今日のセットリスト：ひまわり畑・オリオン座・ヘビーレイン・えびおどり",
+    "hostLiverId": "mito-tsukino",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["mito-tsukino"],
+    "expectedExcluded": false
   }
 ]

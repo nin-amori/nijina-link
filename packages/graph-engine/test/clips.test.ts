@@ -482,4 +482,43 @@ describe("unofficial clip extraction & verification", () => {
     expect(refreshed.participantIds).toEqual(["lunlun", "kanae"]);
     expect(refreshed.gameTag).toBe("GTA V");
   });
+
+  it("refreshes auto_sync/poller clips to capture 不破＆, えびお, 渡会, ひまわり, レイン, and リオン", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const vcrClip: UnofficialClip = {
+      id: "clip-TESTvcr001",
+      youtubeVideoId: "TESTvcr001",
+      title:
+        "【VCR STORY/不破＆葛葉視点】最終日！カオスな結婚式【切り抜き/にじさんじ/メロコ/えびお/りりむ/渡会/ひまわり/レイン/リオン/GTA】",
+      description: "本編 https://www.youtube.com/watch?v=kV5lU7LDiEg",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "kV5lU7LDiEg",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=kV5lU7LDiEg",
+      sourceChannelId: "UCSFCh5NL4qXrAy9u-u2lX3g",
+      sourceChannelKind: "liver",
+      sourceLiverId: "kuzuha",
+      participantIds: ["kuzuha", "meloco-kyoran", "ririmu-makaino"],
+      publishedAt: "2026-12-31T00:06:11Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    const refreshed = refreshAutoSyncedClipMetadata(vcrClip, repoLivers);
+    expect(refreshed.participantIds.sort()).toEqual([
+      "ex-albio",
+      "hibari-watarai",
+      "himawari-honma",
+      "kuzuha",
+      "lain-paterson",
+      "meloco-kyoran",
+      "minato-fuwa",
+      "rion-takamiya",
+      "ririmu-makaino",
+    ]);
+    expect(refreshed.gameTag).toBe("GTA V");
+  });
 });

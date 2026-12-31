@@ -1254,6 +1254,18 @@
   - 非公式切り抜き抽出精度（例: `clip-lhFvogHgK18` の `えびお` / `不破＆` 検出など）および新着配信に対する `inferGameTag` / コラボ抽出精度の点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 120（2026-12-31）— 日次自律ループ: 非公式切り抜き・配信コラボ抽出エイリアス拡充（`不破`/`えびお`/`渡会`/`ひまわり`/`レイン`/`リオン`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `8,754` 件・D1切り抜き `574` 件・公開配信 `6,349` 件 / `12,231` エッジ / 越境 `3,178` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: メン限混入 `0` 件・`gameTag` `2,547 / 6,349` 件）・`/api/clips`（`200`: `574` 件・メン限混入 `0` 件）・`/api/metrics`（`200`: `49` 枠）・`/changelog`・`/stats`・`/livers`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop B `52890320680` 等 4 件 / Loop A `52861375085` / Loop C `52860209056`）すべて Green。一方、本番切り抜き全 `574` 件および公開配信 `6,349` 件に対する抽出精度点検で、`clip-lhFvogHgK18`（「不破＆葛葉視点」「えびお」）・`clip-i9Ch1MnW9T0`（「不破」）・`clip-poeu_fEXmjk`（「レイン」「ひまわり」「渡会」「不破」「リオン」）・`rss-7XHpNg3mVaA`（「大ジャンプ中の渡会をスナイパーで射抜くセラフ」）における通称・苗字エイリアス未登録による抽出漏れを特定
+- **マスタ・テスト改善（`data/livers/jp.yaml`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `data/livers/jp.yaml` に既存の他ライバーと重複しない 6 エイリアスを追加（`minato-fuwa`: `不破`, `ex-albio`: `えびお`, `hibari-watarai`: `渡会`, `himawari-honma`: `ひまわり`, `lain-paterson`: `レイン`, `rion-takamiya`: `リオン`）
+  - 本番 `6,349` 配信および `574` 切り抜き全件に対する変更後 `extractCollaborators` 照合で、**`8` 件の真陽性補完（`clip-lhFvogHgK18` +2, `clip-i9Ch1MnW9T0` +1, `clip-poeu_fEXmjk` +5, `rss-7XHpNg3mVaA` +1 含む）かつ誤検出 `0` 件** を確認し、`data/streams/rss-streams.yaml` の `rss-7XHpNg3mVaA` を同期更新
+  - `data/golden-set/collab-extraction.json` に 2 ケース（計 `37` ケース：`clip-lhFvogHgK18` 型抽出＋「ひまわりの約束」「オリオン」「ヘビーレイン」「えびおどり」境界ガード）を追加し、`packages/graph-engine/test/clips.test.ts` に `refreshAutoSyncedClipMetadata` 回帰テスト 1 件（計 `12` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 185/185 PASS**）、`pnpm run build` PASS（ローカル `6,349` 配信 / ローカルエッジ `12,257` / 越境 `3,181` / `42` インサイト / `sitemap.xml` `18,948` URL / メン限混入 `0` 件 / Worker SSR `1,548.96 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6349 -> 6349`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 30〜32` 帯: `nana-tamanoi`, `rayon`, `zeal-ginjoka`, `kaelix-debonair`, `reo-sumeragi`, `taiga-kaminaga`, `kotone-mikogami`, `riksa-dhirendra`）の実在コラボ拡充検討
+  - 新着配信（`rss-rEj-S7XIBq0`「インボギア」等）・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
