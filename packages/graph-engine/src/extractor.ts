@@ -401,7 +401,8 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     .replace(
       /(?:[^\s、。・\n/／|｜:：【】]{1,24}(?:さん|ちゃん|くん|様)?\s*)?切り抜き許諾(?:申請)?済み/g,
       " "
-    );
+    )
+    .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\s+[^\s]{1,24}を巡る(?:争い|戦い|議論|騒動)(?=\s|$)/g, " ");
 }
 
 const HANDLE_BRANCH_SUFFIX_RE = /_(?:nijisanji|2434|y4t4|en|jp|id|kr)$/i;
@@ -743,7 +744,7 @@ export function inferStreamType(
 }
 
 const GAME_TAG_RULES: Array<[RegExp, string]> = [
-  [/minecraft|マイクラ|マインクラフト|にじ鯖|にじサバ|にじクラ/i, "Minecraft"],
+  [/minecraft|マイクラ|マインクラフト|にじ鯖|にじサバ|にじクラ|vcraftenchanted/i, "Minecraft"],
   [/apex|(?<![ァ-ヴー])エペ(?![ァ-ヴー])|peace祭/i, "APEX Legends"],
   [/valorant|ヴァロ|valo\s*部門|(?:team\s*rolen|麻倉シノ|おーめん).*にじクアドラ|にじクアドラ.*(?:team\s*rolen|麻倉シノ|おーめん)/i, "VALORANT"],
   [/\bgta\s*(?:6|vi)\b|grand\s*theft\s*auto\s*(?:6|vi)\b/i, "GTA VI"],
@@ -756,11 +757,11 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/雀魂|麻雀|じゃんたま|ジャンタマ|mahjong\s*soul/i, "雀魂"],
   [/パワプロ|栄冠ナイン/i, "パワプロ"],
   [/スプラ|splatoon|イカ祭り|ビックラン|ビッグラン|サーモンラン/i, "Splatoon"],
-  [/ポケモン|ポケットモンスター|pok[eé]mon|ぽこ\s*あ(?:\s*ポケモン)?|ポケチャン/i, "ポケモン"],
+  [/ポケモン|ポケットモンスター|pok[eé]mon|ぽこ\s*あ(?:\s*ポケモン)?|ぽこポケ|ポケチャン/i, "ポケモン"],
   [/\bark\b|にじark/i, "ARK"],
   [/モンハン|モンスターハンター|monster\s*hunter|ワイルズ|mhwilds/i, "Monster Hunter"],
   [
-    /league\s+of\s+legends|しゃるる杯|(?:#|【\s*|［\s*)ltk\d*\b|\bltk\s+season\b|(?:#|【\s*|［\s*)lol\b|にじ3D\s*lol\b|(?<=[\u3040-\u30FF\u4E00-\u9FFF])lol(?![a-z0-9])|(?<![a-z0-9])lol\s*(?:カスタム|ランク|配信|練習|本番|大会|スクリム|ソロ|デュオ|フルパ|部門|コラボ|初心者)|(?:ヤスオ|botレーン).*にじクアドラ|にじクアドラ.*(?:ヤスオ|botレーン)/i,
+    /league\s+of\s+legends|しゃるる杯|(?:#|【\s*|［\s*)ltk\d*\b|\bltk\s+season\b|(?:#|【\s*|［\s*)lol\b|#?にじ(?:さんじ)?lol\b|にじ3D\s*lol\b|(?<=[\u3040-\u30FF\u4E00-\u9FFF])lol(?![a-z0-9])|(?<![a-z0-9])lol\s*(?:カスタム|ランク|配信|練習|本番|大会|スクリム|ソロ|デュオ|フルパ|部門|コラボ|初心者)|(?:ヤスオ|botレーン).*にじクアドラ|にじクアドラ.*(?:ヤスオ|botレーン)/i,
     "League of Legends",
   ],
   [/(?<![A-Za-z0-9])LoL(?![A-Za-z0-9])/, "League of Legends"],
@@ -1008,7 +1009,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/round\s*and\s*round\s*inc/i, "Round and Round Inc."],
   [/capcom\s*fighting\s*collection/i, "Capcom Fighting Collection"],
   [/piece\s+and\s+quiet/i, "Piece and Quiet"],
-  [/cursed\s*companions/i, "Cursed Companions"],
+  [/cursed\s*companions?\b|#?cursedcompanions\b/i, "Cursed Companions"],
   [/acts\s+of\s+blood/i, "Acts of Blood"],
   [/that'?s\s*not\s*my\s*neighbor/i, "That's Not My Neighbor"],
   [/インボ[キギ]ア|\binvokyr\b/i, "インボキア"],
@@ -1120,11 +1121,15 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/魔界村/i, "魔界村"],
   [/\bpropnight\b/i, "Propnight"],
   [/\bspy\s*party\b/i, "SpyParty"],
+  [/違う星のぼくら/i, "違う星のぼくら"],
+  [/home\s*sweet\s*home/i, "Home Sweet Home"],
+  [/bakery\s*simulator/i, "Bakery Simulator"],
 ];
 
 export interface InferGameTagOptions {
   publishedAt?: string;
   hostLiverId?: string;
+  description?: string;
 }
 
 const NIJI_QUADRA_LOL_ONLY_HOSTS = new Set([
@@ -1179,6 +1184,58 @@ function inferNijiQuadraGameTag(
   return undefined;
 }
 
+const EXPLICIT_PLAYING_GAME_RE =
+  /プレイ中のゲーム[：:]\s*([^\n※]+?)(?=\s+https?:|\s+編集[：:]|\s+※|$)/i;
+const OPENING_PLAYS_GAME_RE =
+  /^.{0,120}?\bplays\s+([A-Za-z0-9][A-Za-z0-9:\s'’.-]{1,40}?)(?=\s+[『「【(]|\s+https?:|\s*[.!?\n]|$)/i;
+const OPENING_BRACKET_GAME_RE = /^\s*【\s*([^】]{2,40})\s*】/;
+const EXPLICIT_DESC_GAME_HASHTAG_RE =
+  /#(?:にじ(?:さんじ)?lol|minecraft|valorant|apex|mahjongsoul|cursedcompanions)\b/gi;
+
+function matchGameTagRules(normalizedText: string): string | undefined {
+  for (const [re, tag] of GAME_TAG_RULES) {
+    if (re.test(normalizedText)) return tag;
+  }
+  return undefined;
+}
+
+/**
+ * Extracts a game tag only from unambiguous game metadata cues in stream
+ * descriptions (never from generic boilerplate, past-stream links, or rules).
+ */
+function inferGameTagFromDescription(description: string): string | undefined {
+  const normalizedDesc = description.normalize("NFKC").replace(/\s+/g, " ").trim();
+  if (!normalizedDesc) return undefined;
+
+  const playingMatch = normalizedDesc.match(EXPLICIT_PLAYING_GAME_RE);
+  if (playingMatch?.[1]) {
+    const tag = matchGameTagRules(playingMatch[1]);
+    if (tag) return tag;
+  }
+
+  const playsMatch = normalizedDesc.match(OPENING_PLAYS_GAME_RE);
+  if (playsMatch?.[1]) {
+    const tag = matchGameTagRules(playsMatch[1]);
+    if (tag) return tag;
+  }
+
+  const bracketMatch = normalizedDesc.match(OPENING_BRACKET_GAME_RE);
+  if (bracketMatch?.[1]) {
+    const tag = matchGameTagRules(bracketMatch[1]);
+    if (tag) return tag;
+  }
+
+  const hashtagMatches = normalizedDesc.match(EXPLICIT_DESC_GAME_HASHTAG_RE);
+  if (hashtagMatches) {
+    for (const hashtag of hashtagMatches) {
+      const tag = matchGameTagRules(hashtag);
+      if (tag) return tag;
+    }
+  }
+
+  return undefined;
+}
+
 export function inferGameTag(
   text: string,
   existing?: string | null,
@@ -1188,10 +1245,14 @@ export function inferGameTag(
   if (existing && existing.trim().length > 0) return existing.trim();
   if (streamType === "music") return undefined;
   const normalizedText = text.normalize("NFKC");
-  for (const [re, tag] of GAME_TAG_RULES) {
-    if (re.test(normalizedText)) return tag;
+  const ruleTag = matchGameTagRules(normalizedText);
+  if (ruleTag) return ruleTag;
+  const quadraTag = inferNijiQuadraGameTag(normalizedText, options);
+  if (quadraTag) return quadraTag;
+  if (options?.description) {
+    return inferGameTagFromDescription(options.description);
   }
-  return inferNijiQuadraGameTag(normalizedText, options);
+  return undefined;
 }
 
 const SHORT_HINT_RE = /(?:#\s*shorts?\b|#\s*ショート(?![\u30A0-\u30FFー])|\byoutube\s*shorts\b)/i;

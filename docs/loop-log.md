@@ -1413,6 +1413,19 @@
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `zeal-ginjoka`, `taiga-kaminaga`, `ryuichiro-yamada`, `roa-yuzuki`, `sayo-amemori`）の実在コラボ拡充検討
   - 新着配信・切り抜きに対する `inferGameTag`（例: `rss--NTZHIiiWXg`「mahjong probably」概要欄 `Mahjong Soul` 等）およびコラボ抽出精度（`rss-_e-Y01ryfDA` チャプター誤検出等）の継続点検と D1 Loop C キュー定期観測
 
+### Loop 133（2027-01-01）— 日次自律ループ: チャプター話題誤検出ガード（`rss-_e-Y01ryfDA`）＆`inferGameTag` 安全概要欄フォールバック・ゲームルール拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,101` 件・D1切り抜き `650` 件・公開配信 `6,482` 件 / `12,837` エッジ / 越境 `3,344` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `42` インサイト・`gameTag` `2,594 / 6,482` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名・Loop 132 対象 `cur-BWpjj4fbIGg` `28` 名 / `cur-JEbBbsqis8E` `38` 名 / `cur-Boi-9y99OUs` `10` 名 / `cur-yfMTQ7pbAL8` `3` 名 反映確認）、`/api/clips`（`200`: 全 `642` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（Loop B `52993977196`・`52986055408`・`52976651816`・Loop C `52976577932`）すべて Green（`52985739357` は `9e1d3c2` で解消済み）。一方、前回候補の抽出精度監査で ① `rss-_e-Y01ryfDA`（叶のソロ振り返り切り抜き）が概要欄チャプター `26:06 狂蘭メロコを巡る争い` により `meloco-kyoran` を誤検出していた点、② `rss--NTZHIiiWXg`（「whatever we want (mahjong probably)」概要欄 `plays Mahjong Soul`）・`rss-o0qDlvYRVqk`（`プレイ中のゲーム：#違う星のぼくら`）・`rss-byz6mSmgnlw`（`プレイ中のゲーム：#CursedCompanions`）・`rss-L3joUNBxjz0`（`【Home Sweet Home】`）・`rss-9r9j8qADs2c` 等 3 件（`#にじさんじLOL #にじLOL`）・`rss-SnY1p0yzdTs` / `rss-ZNdIsN7U1J4`（`ぽこポケ`）・`rss-vwSNw1Om-Y8`（`VCraftENchanted`）・`rss-N_ncyFt1Xck`（`Bakery Simulator`）等の計 `14` 件が `gameTag` 未分類となっていた点を特定
+- **抽出・ゲームタグ・テスト改善（`packages/graph-engine/src/extractor.ts`, `loader.ts`, `scripts/sync-from-d1.ts`, `scripts/sync-youtube-rss.ts`, `apps/web/worker/index.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabDescriptionBoilerplate` にタイムスタンプ付き話題表記 `を巡る(?:争い|戦い|議論|騒動)` ガードを追加し、`rss-_e-Y01ryfDA` の誤検出を除去（`vsルンルン` 等の実共演チャプターは維持）
+  - `GAME_TAG_RULES` に `ぽこポケ`（`ポケモン`）・`vcraftenchanted`（`Minecraft`）・`#?にじ(?:さんじ)?lol\b`（`League of Legends`）・`#?cursedcompanions\b`（`Cursed Companions`）・`違う星のぼくら`・`Home Sweet Home`・`Bakery Simulator` を追加
+  - `InferGameTagOptions` に `description?: string` を追加し、タイトル未一致時のみ明示的メタデータ（`プレイ中のゲーム：...`・冒頭 `plays <Game>`・冒頭 `【<Game>】`・明示ゲームハッシュタグ）から安全に補完する `inferGameTagFromDescription` を実装し、全 4 同期/取得経路（`loader.ts` / `sync-from-d1.ts` / `sync-youtube-rss.ts` / `worker/index.ts`）へ接続
+  - 本番 `6,482` 件全件照合で **誤コラボ除去 `1` 件（`rss-_e-Y01ryfDA`）・ゲームタグ補完 `+14` 件（既存タグ変更 `0` 件・誤検出 `0` 件）** を確認し、ゴールデンセット 1 ケース（計 `42` ケース）と単体回帰テスト 2 件を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 201/201 PASS**）、`pnpm run build` PASS（ローカル `6,478` 配信・`12,865` エッジ・越境 `3,347`・`sitemap.xml` `19,685` URL・メン限混入 `0` 件・Worker SSR `1,551.68 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6482 -> 6478`）
+- **次回候補**:
+  - Loop B 反映後の `rss-_e-Y01ryfDA`（単独化）および `rss--NTZHIiiWXg`（`雀魂`）・`rss-o0qDlvYRVqk`（`違う星のぼくら`）・`rss-L3joUNBxjz0`（`Home Sweet Home`）等の本番 `/api/snapshot` 反映確認
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `zeal-ginjoka`, `taiga-kaminaga`, `ryuichiro-yamada`, `roa-yuzuki`, `sayo-amemori`）の実在コラボ拡充検討
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

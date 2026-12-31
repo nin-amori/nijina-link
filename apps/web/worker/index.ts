@@ -637,6 +637,7 @@ app.get("/api/livers/:slug/media", async (c) => {
           {
             publishedAt: row.published_at,
             hostLiverId: row.host_liver_id,
+            description: cleanDesc,
           }
         );
         const mediaFormat = resolveMergedMediaFormat({

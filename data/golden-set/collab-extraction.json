@@ -392,5 +392,14 @@
       "yuno-shinomiya"
     ],
     "expectedExcluded": false
+  },
+  {
+    "id": "chapter-topic-conflict-does-not-add-meloco",
+    "title": "【#VCRSTORY】＃最終日 今回のVCR STORYを振り返り感想を語る叶【にじさんじ/叶/切り抜き】",
+    "description": "◇元配信： ＃16 お話の最後。 | #VCRSTORY【にじさんじ/叶】 https://www.youtube.com/watch?v=N5M5ga2D5a8 ◇チャプター 00:00 大型犯罪「サーバールーム●盗」 26:06 狂蘭メロコを巡る争い 33:25 VCR STORY完結",
+    "hostLiverId": "kanae",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["kanae"],
+    "expectedExcluded": false
   }
 ]

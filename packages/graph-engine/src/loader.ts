@@ -76,6 +76,7 @@ export function loadMasterDataset(dataDir: string): MasterDataset {
         {
           publishedAt: stream.publishedAt,
           hostLiverId: stream.hostLiverId,
+          description: stream.description,
         }
       );
       const mediaFormat = resolveMergedMediaFormat({

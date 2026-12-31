@@ -188,6 +188,7 @@ async function main() {
               {
                 publishedAt: parsed.data.publishedAt,
                 hostLiverId: parsed.data.hostLiverId,
+                description: parsed.data.description,
               }
             );
             const mediaFormat = resolveMergedMediaFormat({
@@ -263,6 +264,7 @@ async function main() {
       {
         publishedAt: publishedIso,
         hostLiverId: row.host_liver_id,
+        description: cleanDesc,
       }
     );
 

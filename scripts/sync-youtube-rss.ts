@@ -232,6 +232,7 @@ async function main() {
               {
                 publishedAt: parsed.data.publishedAt,
                 hostLiverId: parsed.data.hostLiverId,
+                description: parsed.data.description,
               }
             );
             const mediaFormat = resolveMergedMediaFormat({
@@ -312,16 +313,18 @@ async function main() {
         ? new Date(entry.publishedAt).toISOString()
         : new Date().toISOString();
       const streamType = inferStreamType(entry.title, extraction.participantIds.length);
+      const cleanDesc = entry.description.replace(/\s+/g, " ").trim();
       const gameTag = inferGameTag(entry.title, undefined, streamType, {
         publishedAt: publishedIso,
         hostLiverId: liver.id,
+        description: cleanDesc,
       });
 
       const candidate = {
         id: `rss-${entry.videoId}`,
         youtubeVideoId: entry.videoId,
         title: entry.title,
-        description: entry.description.replace(/\s+/g, " ").trim(),
+        description: cleanDesc,
         hostLiverId: liver.id,
         participantIds: extraction.participantIds,
         publishedAt: publishedIso,

@@ -1707,6 +1707,27 @@ describe("collaborator extraction golden set", () => {
       dataset.livers
     );
     expect(realRenZotto.participantIds.sort()).toEqual(["alban-knox", "ren-zotto"]);
+
+    const chapterConflictGuard = extractCollaborators(
+      {
+        title: "【#VCRSTORY】＃最終日 今回のVCR STORYを振り返り感想を語る叶【にじさんじ/叶/切り抜き】",
+        description:
+          "◇チャプター 00:00 大型犯罪「サーバールーム●盗」 26:06 狂蘭メロコを巡る争い 33:25 VCR STORY完結",
+        hostLiverId: "kanae",
+      },
+      dataset.livers
+    );
+    expect(chapterConflictGuard.participantIds).toEqual(["kanae"]);
+
+    const realChapterInteraction = extractCollaborators(
+      {
+        title: "【VCR STORY】Day13｜怪盗キッドが大量発生し、収拾がつかなくなる葛葉たち 【葛葉/にじさんじ/切り抜き】",
+        description: "〇タイムスタンプ 00:00 お宝は頂いていくぜ 15:44 vsルンルン",
+        hostLiverId: "kuzuha",
+      },
+      dataset.livers
+    );
+    expect(realChapterInteraction.participantIds.sort()).toEqual(["kuzuha", "lunlun"]);
   });
 });
 
@@ -2485,6 +2506,53 @@ describe("inferGameTag", () => {
     expect(
       inferGameTag("Mysta x Alban 👀 |【SPY PARTY】|【NIJISANJI EN | Mysta Rias】")
     ).toBe("SpyParty");
+  });
+
+  it("classifies ぽこポケ, VCraftENchanted, Bakery Simulator, and unambiguous description cues safely", () => {
+    expect(
+      inferGameTag("回路解説のための準備がガチすぎる夢追翔【ぽこポケ/公式切り抜き/にじさんじ/夢追翔】")
+    ).toBe("ポケモン");
+    expect(inferGameTag("【VCraftENchanted】The torches incident")).toBe("Minecraft");
+    expect(
+      inferGameTag("チルいパン屋経営のはずが毎日大惨事を起こしてしまう七瀬すず菜【Bakery Simulator/七瀬すず菜/切り抜き】")
+    ).toBe("Bakery Simulator");
+    expect(
+      inferGameTag("whatever we want (mahjong probably) 【NIJISANJI EN | Ren Zotto】", undefined, "live", {
+        description: "Ren Zotto of NIJISANJI EN's ILUNA Ren Zotto plays Mahjong Soul 『Ren Zotto Music』",
+      })
+    ).toBe("雀魂");
+    expect(
+      inferGameTag("戌亥にライン越えの刺し方をされて配信を終わらせるアンジュ・カトリーナ #にじさんじ #切り抜き", undefined, "live", {
+        description:
+          "プレイ中のゲーム：#違う星のぼくら https://store-jp.nintendo.com/item/software/D70010000102087 #Minecraft",
+      })
+    ).toBe("違う星のぼくら");
+    expect(
+      inferGameTag("チャイカの愛してるが刺さらないアンジュ・カトリーナ #にじさんじ #切り抜き", undefined, "live", {
+        description: "プレイ中のゲーム：#CursedCompanions https://store.steampowered.com/app/3265230/",
+      })
+    ).toBe("Cursed Companions");
+    expect(
+      inferGameTag("⧛ ホラゲー👻 ⧚ にじ３Dでホラゲーしてみる（後ろ姿！）〖 にじさんじ / イロハ 〗", undefined, "live", {
+        description: "【Home Sweet Home】 初見です",
+      })
+    ).toBe("Home Sweet Home");
+    expect(
+      inferGameTag("🔇音量注意⚠️宇宙もお化けは怖い！/ 【 にじさんじ / イロハ 】 #shorts", undefined, "live", {
+        description: "#にじさんじ #にじさんじ切り抜き #shorts #イロハ #にじさんじLOL #にじLOL",
+      })
+    ).toBe("League of Legends");
+    // Generic boilerplate links or pasted origin-stream notes should NOT trigger game tags
+    expect(
+      inferGameTag("【雑談】Speaking English Practice w/Rai【長尾景/にじさんじ】", undefined, "collab", {
+        description: "Last stream: https://youtube.com/live/example PEAK collaboration",
+      })
+    ).toBeUndefined();
+    expect(
+      inferGameTag("聖ファビュラス学園の校則とは #にじ甲2026 #にじさんじ #狂蘭メロコ", undefined, "live", {
+        description: "元配信： 【DrainSim】Drain 深夜に街の水を抜きまくる",
+      })
+    ).toBeUndefined();
   });
 
   it("returns undefined for unmatched text", () => {
