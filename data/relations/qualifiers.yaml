@@ -9046,3 +9046,325 @@
   sourceUrl: https://www.youtube.com/watch?v=7hMJAdEposw
   autoDerived: false
   addedVia: master
+
+- id: rel-loop124-apex-fuwa-rayon
+  fromLiverId: minato-fuwa
+  toLiverId: rayon
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Apex朝活フルパ"
+  labelEn: "Game Collab: Morning Apex Full Squad"
+  detailJa: "不破湊・皇れお・レヨンで早朝Apex Legendsフルパコラボを実施。"
+  detailEn: "Minato Fuwa, Reo Sumeragi, and Rayon teamed up for an early-morning Apex Legends squad stream."
+  sourceUrl: https://www.youtube.com/watch?v=Um08XCSDljI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-apex-reo-rayon
+  fromLiverId: reo-sumeragi
+  toLiverId: rayon
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Apex朝活フルパ"
+  labelEn: "Game Collab: Morning Apex Full Squad"
+  detailJa: "皇れお・不破湊・レヨンで早朝Apex Legendsフルパコラボを実施。"
+  detailEn: "Reo Sumeragi, Minato Fuwa, and Rayon teamed up for an early-morning Apex Legends squad stream."
+  sourceUrl: https://www.youtube.com/watch?v=Um08XCSDljI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-lol-rayon-kokoro
+  fromLiverId: rayon
+  toLiverId: kokoro-amamiya
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: にじLoLカスタム"
+  labelEn: "Game Collab: Niji LoL Custom"
+  detailJa: "天宮こころ・イブラヒムら先輩ライバーとレヨンがLeague of Legendsカスタムで共演。"
+  detailEn: "Rayon played in a NIJISANJI League of Legends custom lobby alongside Kokoro Amamiya and senpai livers."
+  sourceUrl: https://www.youtube.com/watch?v=g_yoP7UhXKs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-lol-rayon-toru
+  fromLiverId: rayon
+  toLiverId: toru-koshimizu
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: にじLoLカスタム"
+  labelEn: "Game Collab: Niji LoL Custom"
+  detailJa: "小清水透ら先輩ライバーとレヨンがLeague of Legendsカスタムで共演。"
+  detailEn: "Rayon and Toru Koshimizu joined a NIJISANJI League of Legends custom lobby."
+  sourceUrl: https://www.youtube.com/watch?v=g_yoP7UhXKs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-lol-rayon-soma
+  fromLiverId: rayon
+  toLiverId: soma-sakayori
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: にじLoLカスタム"
+  labelEn: "Game Collab: Niji LoL Custom"
+  detailJa: "酒寄颯馬・レヨンらがLeague of Legendsカスタムで共演。"
+  detailEn: "Rayon and Soma Sakayori played together in a NIJISANJI League of Legends custom."
+  sourceUrl: https://www.youtube.com/watch?v=g_yoP7UhXKs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-lol-rayon-akari
+  fromLiverId: rayon
+  toLiverId: akari-shishido
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: にじLoLカスタム"
+  labelEn: "Game Collab: Niji LoL Custom"
+  detailJa: "獅子堂あかり・レヨンらがLeague of Legendsカスタムで共演。"
+  detailEn: "Rayon and Akari Shishido joined a NIJISANJI League of Legends custom lobby."
+  sourceUrl: https://www.youtube.com/watch?v=g_yoP7UhXKs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-lol-rayon-rion
+  fromLiverId: rayon
+  toLiverId: rion-takamiya
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: にじLoLカスタム"
+  labelEn: "Game Collab: Niji LoL Custom"
+  detailJa: "鷹宮リオン・レヨンらがLeague of Legendsカスタムで共演。"
+  detailEn: "Rayon and Rion Takamiya played together in a NIJISANJI League of Legends custom."
+  sourceUrl: https://www.youtube.com/watch?v=g_yoP7UhXKs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-lol-rayon-sho
+  fromLiverId: rayon
+  toLiverId: sho-hoshirube
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: にじLoLカスタム"
+  labelEn: "Game Collab: Niji LoL Custom"
+  detailJa: "星導ショウ・レヨンらがLeague of Legendsカスタムで共演。"
+  detailEn: "Rayon and Sho Hoshirube played together in a NIJISANJI League of Legends custom."
+  sourceUrl: https://www.youtube.com/watch?v=g_yoP7UhXKs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-dbd-rayon-hibari
+  fromLiverId: rayon
+  toLiverId: hibari-watarai
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Dead by Daylight"
+  labelEn: "Game Collab: Dead by Daylight"
+  detailJa: "渡会雲雀・弦月藤士郎・夕陽リリ・男虎・レヨンでDead by Daylight突発コラボを実施。"
+  detailEn: "Rayon teamed up with Hibari Watarai, Tojiro Genzuki, Riri Yuhi, and Onotora in Dead by Daylight."
+  sourceUrl: https://www.youtube.com/watch?v=eXgF8XAgpp8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-dbd-rayon-genzuki
+  fromLiverId: rayon
+  toLiverId: tojiro-genzuki
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Dead by Daylight"
+  labelEn: "Game Collab: Dead by Daylight"
+  detailJa: "弦月藤士郎・渡会雲雀・夕陽リリ・男虎・レヨンでDead by Daylight突発コラボを実施。"
+  detailEn: "Rayon and Tojiro Genzuki played Dead by Daylight together in a spontaneous collab."
+  sourceUrl: https://www.youtube.com/watch?v=eXgF8XAgpp8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-dbd-rayon-riri
+  fromLiverId: rayon
+  toLiverId: yuhi-riri
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Dead by Daylight"
+  labelEn: "Game Collab: Dead by Daylight"
+  detailJa: "夕陽リリ・渡会雲雀・弦月藤士郎・男虎・レヨンでDead by Daylight突発コラボを実施。"
+  detailEn: "Rayon and Riri Yuhi played Dead by Daylight together in a spontaneous collab."
+  sourceUrl: https://www.youtube.com/watch?v=eXgF8XAgpp8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-music-id-intoreality-riksa
+  fromLiverId: riksa-dhirendra
+  toLiverId: etna-crimson
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "公式MV共演: into reality"
+  labelEn: "Official MV: into reality"
+  detailJa: "NIJISANJI ID 1周年記念公式楽曲『into reality』にリクサ・ディレンドラ、エトナ クリムソンら9名が参加。"
+  detailEn: "Riksa Dhirendra and Etna Crimson sang together on NIJISANJI ID's 1st anniversary official song 'into reality'."
+  sourceUrl: https://www.youtube.com/watch?v=BR-aIzE3QI0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-event-nijiday-riksa-amicia
+  fromLiverId: riksa-dhirendra
+  toLiverId: amicia-michella
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "公式企画: にじさんじの日リレー"
+  labelEn: "Official Relay: NIJISANJI Day"
+  detailJa: "NIJISANJI ID公式『#NIJISANJI_Day』リレー配信にリクサ・ディレンドラ、アミシア・ミシェラ、ハナ・マキア、タカ・ラジマンが出演。"
+  detailEn: "Riksa Dhirendra and Amicia Michella appeared in NIJISANJI ID's official #NIJISANJI_Day relay stream."
+  sourceUrl: https://www.youtube.com/watch?v=tiEw_bfNhbo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-music-klara-riri-turing
+  fromLiverId: klara-charmwood
+  toLiverId: yuhi-riri
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌コラボ: チューリングラブ"
+  labelEn: "Duet Cover: Turing Love"
+  detailJa: "クララ・チャームウッドと夕陽リリが『チューリングラブ』デュエットショートカバーを公開。"
+  detailEn: "Klara Charmwood and Riri Yuhi released a duet cover short of 'Turing Love'."
+  sourceUrl: https://www.youtube.com/watch?v=OER0k-L_Kl0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-collab-meloco-klara-tea
+  fromLiverId: meloco-kyoran
+  toLiverId: klara-charmwood
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "サシ雑談: メイドお茶会"
+  labelEn: "1-on-1 Chat: Tea Party"
+  detailJa: "狂蘭メロコとクララ・チャームウッドがサシ飲みお茶会雑談配信を実施。"
+  detailEn: "Meloco Kyoran hosted a one-on-one tea party drinking chat stream with Klara Charmwood."
+  sourceUrl: https://www.youtube.com/watch?v=Bdk7LVSeuwE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-game-klara-alban-mpj
+  fromLiverId: klara-charmwood
+  toLiverId: alban-knox
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: マリオパーティ ジャンボリー"
+  labelEn: "Game Collab: Mario Party Jamboree"
+  detailJa: "クララ・チャームウッド、凉舞 バレンウォート、アルバーン・ノックスらがスーパー マリオパーティ ジャンボリーで共演。"
+  detailEn: "Klara Charmwood, Ryoma Barrenwort, and Alban Knox played Super Mario Party Jamboree together."
+  sourceUrl: https://www.youtube.com/watch?v=zrGQkHldPXA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-game-kaelix-kotoka-mk8
+  fromLiverId: kaelix-debonair
+  toLiverId: kotoka-torahime
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: goodbye MK8DX 大型コラボ"
+  labelEn: "Game Collab: Goodbye MK8DX Lobby"
+  detailJa: "ケイリクス・デボネア、ジール・ギンジョウカ、虎姫コトカらNIJISANJI EN 12名でマリオカート8DX大型コラボを実施。"
+  detailEn: "Kaelix Debonair and Kotoka Torahime joined a 12-liver NIJISANJI EN Mario Kart 8 Deluxe farewell lobby."
+  sourceUrl: https://www.youtube.com/watch?v=Ur0FJVQac4k
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-game-zeal-kotoka-mk8
+  fromLiverId: zeal-ginjoka
+  toLiverId: kotoka-torahime
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: goodbye MK8DX 大型コラボ"
+  labelEn: "Game Collab: Goodbye MK8DX Lobby"
+  detailJa: "ジール・ギンジョウカ、ケイリクス・デボネア、虎姫コトカらNIJISANJI EN 12名でマリオカート8DX大型コラボを実施。"
+  detailEn: "Zeal Ginjoka and Kotoka Torahime joined a 12-liver NIJISANJI EN Mario Kart 8 Deluxe farewell lobby."
+  sourceUrl: https://www.youtube.com/watch?v=Ur0FJVQac4k
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-event-enroute-zeal-alban
+  fromLiverId: zeal-ginjoka
+  toLiverId: alban-knox
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "大会共演: NIJI EN-Route! Mario Kart World Cup"
+  labelEn: "Tournament: NIJI EN-Route! Mario Kart World Cup"
+  detailJa: "NIJISANJI EN 5周年記念公式大会『NIJI EN-Route!』でジール・ギンジョウカやケイリクス・デボネア、クララ・チャームウッドら20名が出場、アルバーン・ノックスらがMCを担当。"
+  detailEn: "Zeal Ginjoka, Kaelix Debonair, Klara Charmwood, and 17 peers raced in NIJI EN-Route! hosted by Alban Knox and Claude Clawmark."
+  sourceUrl: https://www.youtube.com/watch?v=EGNZCYsXox0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-game-kunai-pomu-lethal
+  fromLiverId: kunai-nakasato
+  toLiverId: pomu-rainpuff
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Lethal Company"
+  labelEn: "Game Collab: Lethal Company"
+  detailJa: "中里苦無、ヴィクトリア・ブライトシールド、ぽむ れいんぱふ、ミリー・パフェでLethal Companyコラボを実施。"
+  detailEn: "Kunai Nakasato teamed up with Victoria Brightshield, Pomu Rainpuff, and Millie Parfait in Lethal Company."
+  sourceUrl: https://www.youtube.com/watch?v=ENNIY-5H020
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-game-kunai-aia-lethal
+  fromLiverId: kunai-nakasato
+  toLiverId: aia-amare
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Lethal Company"
+  labelEn: "Game Collab: Lethal Company"
+  detailJa: "中里苦無、アイア アマレ、狂蘭メロコ、ヴィクトリア・ブライトシールドらでLethal Companyコラボを実施。"
+  detailEn: "Kunai Nakasato played Lethal Company alongside Aia Amare, Meloco Kyoran, and Victoria Brightshield."
+  sourceUrl: https://www.youtube.com/watch?v=7WajZ4KhYMs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-event-levagacha-axia-yashiro
+  fromLiverId: axia-krone
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: same_event
+  scale: medium
+  labelJa: "大型公式企画: レバガチャダイパン杯 スマブラ大運動会2021"
+  labelEn: "Official Special: Levagacha Smash Sports Day 2021"
+  detailJa: "『ヤシロ&ササキのレバガチャダイパン』特別紅白戦（総勢24名）でアクシア・クローネが笹木軍として出場。"
+  detailEn: "Axia Krone competed on Team Sasaki in the 24-liver Levagacha Daipan Super Smash Bros. Sports Festival 2021."
+  sourceUrl: https://www.youtube.com/watch?v=y9vCVlEtbzE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop124-music-chitose-sayo-kofuku
+  fromLiverId: chitose-kudou
+  toLiverId: sayo-amemori
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "MV制作協力: 幸福な死を"
+  labelEn: "Music Video Collab: Kofuku na Shi wo"
+  detailJa: "久遠千歳歌唱カバー『幸福な死を』の映像（movie）を雨森小夜が制作。"
+  detailEn: "Sayo Amemori created the music video for Chitose Kudou's vocal cover 'Kofuku na Shi wo'."
+  sourceUrl: https://www.youtube.com/watch?v=3B5OaFFCAyI
+  autoDerived: false
+  addedVia: master

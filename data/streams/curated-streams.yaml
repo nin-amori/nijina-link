@@ -6706,3 +6706,374 @@
   mediaFormat: video
   isMembersOnly: false
   addedVia: master
+- id: cur-Um08XCSDljI
+  youtubeVideoId: Um08XCSDljI
+  title: "【APEX】魂の朝活フルパ【不破湊/れお君/レヨンくん/にじさんじ】"
+  description: "不破湊・皇れお・レヨンによるApex Legends早朝フルパコラボ（不破湊チャンネル公開）"
+  hostLiverId: minato-fuwa
+  participantIds:
+    - minato-fuwa
+    - reo-sumeragi
+    - rayon
+  publishedAt: 2026-09-23T23:46:19.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: APEX Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-g_yoP7UhXKs
+  youtubeVideoId: g_yoP7UhXKs
+  title: "【LOL】先輩方とにじLOLカスタム！"
+  description: "レヨン・天宮こころ・イブラヒム・小清水透・酒寄颯馬・獅子堂あかり・鷹宮リオン・星導ショウ・Rei7・ローレン・イロアスによるにじLoLカスタム配信（レヨンチャンネル公開）"
+  hostLiverId: rayon
+  participantIds:
+    - rayon
+    - kokoro-amamiya
+    - ibrahim
+    - toru-koshimizu
+    - soma-sakayori
+    - akari-shishido
+    - rion-takamiya
+    - sho-hoshirube
+    - reina
+    - lauren-iroas
+  publishedAt: 2026-08-17T15:39:29.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: League of Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-GoDFFi2iK28
+  youtubeVideoId: GoDFFi2iK28
+  title: "【#やたげまあもあす 】EXゲマズの先輩方とAmong Us！w Y4T4"
+  description: "EXゲマズ（赤羽葉子・叶・葛葉・笹木咲・本間ひまわり・魔界ノりりむ・椎名唯華）とレヨンによるコラボAmong Us配信（レヨンチャンネル公開）"
+  hostLiverId: rayon
+  participantIds:
+    - rayon
+    - youko-akabane
+    - kanae
+    - kuzuha
+    - saku-sasaki
+    - himawari-honma
+    - ririmu-makaino
+    - yuika-shiina
+  publishedAt: 2026-08-24T15:06:55.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-eXgF8XAgpp8
+  youtubeVideoId: eXgF8XAgpp8
+  title: "【Dead by Daylight】突発先輩コラボ遅刻マン"
+  description: "レヨン・渡会雲雀・男虎・弦月藤士郎・夕陽リリによる突発Dead by Daylightフルパコラボ（レヨンチャンネル公開）"
+  hostLiverId: rayon
+  participantIds:
+    - rayon
+    - hibari-watarai
+    - onotora
+    - tojiro-genzuki
+    - yuhi-riri
+  publishedAt: 2026-08-29T13:56:48.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Dead by Daylight
+  isMembersOnly: false
+  addedVia: master
+- id: cur-BR-aIzE3QI0
+  youtubeVideoId: BR-aIzE3QI0
+  title: "NIJISANJI ID - into reality [Official Music Video]"
+  description: "NIJISANJI ID 1周年記念オリジナル楽曲『into reality』公式MV（タカ・ラジマン、ゼア・コルネリア、ハナ・マキア、ライ・ガリレイ、アミシア・ミシェラ、リクサ・ディレンドラ、ナラ・ハラマウン、ライラ・アルストロエメリア、エトナ クリムソンら参加／NIJISANJI ID公式チャンネル公開）"
+  hostLiverId: taka-radjiman
+  participantIds:
+    - taka-radjiman
+    - zea-cornelia
+    - hana-macchia
+    - rai-galilei
+    - amicia-michella
+    - riksa-dhirendra
+    - nara-haramaung
+    - layla-alstroemeria
+    - etna-crimson
+  publishedAt: 2020-09-13T11:00:13.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-tiEw_bfNhbo
+  youtubeVideoId: tiEw_bfNhbo
+  title: "【#NIJISANJI_Day】Relay Streaming! 【NIJISANJI ID】"
+  description: "にじさんじの日リレー配信 NIJISANJI ID公式枠（アミシア・ミシェラ、ハナ・マキア、リクサ・ディレンドラ、タカ・ラジマンら出演／NIJISANJI ID公式チャンネル公開）"
+  hostLiverId: amicia-michella
+  participantIds:
+    - amicia-michella
+    - hana-macchia
+    - riksa-dhirendra
+    - taka-radjiman
+  publishedAt: 2020-02-02T15:25:08.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-OER0k-L_Kl0
+  youtubeVideoId: OER0k-L_Kl0
+  title: "【Cover】Turing Love【Klara Charmwood / Yuuhi Riri】#shorts #nijisanji"
+  description: "クララ・チャームウッドと夕陽リリによる『チューリングラブ』デュエットショートカバー（クララ・チャームウッドチャンネル公開）"
+  hostLiverId: klara-charmwood
+  participantIds:
+    - klara-charmwood
+    - yuhi-riri
+  publishedAt: 2026-02-14T02:00:19.000Z
+  status: archive
+  streamType: music
+  mediaFormat: short
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Bdk7LVSeuwE
+  youtubeVideoId: Bdk7LVSeuwE
+  title: "TEA PARTY (DRINKING) W/ REAL MAIDO ガチメイドさんとサシ雑談【NIJISANJI EN | Meloco Kyoran】"
+  description: "狂蘭メロコとクララ・チャームウッドによるサシ飲み雑談コラボ（狂蘭メロコチャンネル公開）"
+  hostLiverId: meloco-kyoran
+  participantIds:
+    - meloco-kyoran
+    - klara-charmwood
+  publishedAt: 2024-07-09T15:26:09.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-zrGQkHldPXA
+  youtubeVideoId: zrGQkHldPXA
+  title: "【SUPER MARIO PARTY JAMBOREE】DENYAUTH PARTY TIME!【NIJISANJI EN | Klara Charmwood】"
+  description: "クララ・チャームウッド、凉舞 バレンウォート、アルバーン・ノックスらによるスーパー マリオパーティ ジャンボリーコラボ（クララ・チャームウッドチャンネル公開）"
+  hostLiverId: klara-charmwood
+  participantIds:
+    - klara-charmwood
+    - ryoma-barrenwort
+    - alban-knox
+  publishedAt: 2024-10-19T04:40:59.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: マリオパーティ
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Ur0FJVQac4k
+  youtubeVideoId: Ur0FJVQac4k
+  title: "goodbye mario kart 8 deluxe 【NIJISANJI EN | Kaelix Debonair】"
+  description: "ケイリクス・デボネア、ユウ Q. ウィルソン、浮奇・ヴィオレタ、ベンタクロウ ブリンガー、ヴェザリウス バンデージ、闇ノシュウ、セイブル、エリーラ ペンドラ、虎姫コトカ、遠藤霊夢、フィナーナ 竜宮、ジール・ギンジョウカによるマリオカート8DX大型コラボ（ケイリクス・デボネアチャンネル公開）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - yu-q-wilson
+    - uki-violeta
+    - vantacrow-bringer
+    - vezalius-bandage
+    - shu-yamino
+    - seible
+    - elira-pendora
+    - kotoka-torahime
+    - reimu-endou
+    - finana-ryugu
+    - zeal-ginjoka
+  publishedAt: 2025-05-24T06:02:54.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Mario Kart
+  isMembersOnly: false
+  addedVia: master
+- id: cur-jLJtzSgEsxw
+  youtubeVideoId: jLJtzSgEsxw
+  title: "【UNO】 BY THE BEAT COLLAB 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "BY THE BEAT（ジール・ギンジョウカ、フリオドール、セイブル、ケイリクス・デボネア）によるUNOコラボ配信（ジール・ギンジョウカチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - freodore
+    - seible
+    - kaelix-debonair
+  publishedAt: 2025-03-29T03:38:44.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: UNO
+  isMembersOnly: false
+  addedVia: master
+- id: cur-to1-hxOjQeg
+  youtubeVideoId: to1-hxOjQeg
+  title: "【R.E.P.O.】 れんしゅう、れんしゅう！ 🏀 【NIJISANJI EN | Kaelix Debonair】"
+  description: "ケイリクス・デボネア、ベンタクロウ ブリンガー、ジール・ギンジョウカによるR.E.P.O.言語縛り罰ゲームコラボ（ケイリクス・デボネアチャンネル公開）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - vantacrow-bringer
+    - zeal-ginjoka
+  publishedAt: 2025-05-11T04:13:09.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: R.E.P.O.
+  isMembersOnly: false
+  addedVia: master
+- id: cur-EGNZCYsXox0
+  youtubeVideoId: EGNZCYsXox0
+  title: "NIJI EN-Route! Mario Kart World Cup【#NIJI_ENRoute】"
+  description: "NIJISANJI EN 5周年記念マリオカートワールド公式大会本配信。MC：アルバーン・ノックス、クロード クローマーク、出場：NIJISANJI EN 20名（NIJISANJI EN公式チャンネル公開）"
+  hostLiverId: alban-knox
+  participantIds:
+    - alban-knox
+    - claude-clawmark
+    - elira-pendora
+    - petra-gurin
+    - luca-kaneshiro
+    - shu-yamino
+    - vox-akuma
+    - sonny-brisko
+    - uki-violeta
+    - maria-marionette
+    - ren-zotto
+    - doppio-dropscythe
+    - meloco-kyoran
+    - ver-vermillion
+    - vezalius-bandage
+    - vantacrow-bringer
+    - yu-q-wilson
+    - klara-charmwood
+    - freodore
+    - seible
+    - zeal-ginjoka
+    - kaelix-debonair
+  publishedAt: 2026-06-06T07:26:08.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Mario Kart
+  isMembersOnly: false
+  addedVia: master
+- id: cur-wvDXJNuA0lg
+  youtubeVideoId: wvDXJNuA0lg
+  title: "【A WAY OUT】 With VIVI! were gunna break out :3c【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里苦無とヴィクトリア・ブライトシールドによるA Way Outコラボ初回配信（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - victoria-brightshield
+  publishedAt: 2024-04-13T23:33:55.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: A Way Out
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ENNIY-5H020
+  youtubeVideoId: ENNIY-5H020
+  title: "【LETHAL COMPANY】 gameplay update..!?【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里苦無、ヴィクトリア・ブライトシールド、ぽむ れいんぱふ、ミリー・パフェによるLethal Companyコラボ配信（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - victoria-brightshield
+    - pomu-rainpuff
+    - millie-parfait
+  publishedAt: 2023-12-18T05:13:20.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Lethal Company
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hvhJ7VzQpKc
+  youtubeVideoId: hvhJ7VzQpKc
+  title: "【LETHAL COMPANY】 Becoming a valuable asset to the company!【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里苦無、アイア アマレ、ミリー・パフェ、ヴィクトリア・ブライトシールドによるLethal Companyコラボ配信（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - aia-amare
+    - millie-parfait
+    - victoria-brightshield
+  publishedAt: 2024-01-06T05:32:30.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Lethal Company
+  isMembersOnly: false
+  addedVia: master
+- id: cur-7WajZ4KhYMs
+  youtubeVideoId: 7WajZ4KhYMs
+  title: "【LETHAL COMPANY】 Here we go again! 【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里苦無、アイア アマレ、狂蘭メロコ、ヴィクトリア・ブライトシールドによるLethal Companyコラボ配信（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - aia-amare
+    - meloco-kyoran
+    - victoria-brightshield
+  publishedAt: 2024-02-23T04:42:56.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Lethal Company
+  isMembersOnly: false
+  addedVia: master
+- id: cur-y9vCVlEtbzE
+  youtubeVideoId: y9vCVlEtbzE
+  title: "レバガチャダイパン杯 にじさんじ秋のスマブラ大運動会2021【大乱闘スマッシュブラザーズ SPECIAL】"
+  description: "『ヤシロ&ササキのレバガチャダイパン』特別企画。実況・シェリン・バーガンディ、社軍・笹木軍総勢24名（アクシア・クローネら参加）によるスマブラSP紅白戦（にじさんじ公式チャンネル公開）"
+  hostLiverId: kizuku-yashiro
+  participantIds:
+    - kizuku-yashiro
+    - saku-sasaki
+    - shellin-burgundy
+    - minato-fuwa
+    - ryushen
+    - chaika-hanabatake
+    - naru-naruse
+    - ritsuki-sakura
+    - shoichi-kanda
+    - marin-hayama
+    - tomoe-shirayuki
+    - lain-paterson
+    - levi-elipha
+    - fumi
+    - kuzuha
+    - tojiro-genzuki
+    - kei-nagao
+    - hajime-shibuya
+    - kokoro-amamiya
+    - yuika-shiina
+    - axia-krone
+    - gwelu-os-gar
+    - kirame-sorahoshi
+    - hisui-kitakoji
+    - mahiro-yukishiro
+  publishedAt: 2021-09-24T14:33:12.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: スマブラ
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3B5OaFFCAyI
+  youtubeVideoId: 3B5OaFFCAyI
+  title: "幸福な死を ／ 久遠千歳"
+  description: "久遠千歳歌唱・雨森小夜映像制作のコラボカバー動画『幸福な死を』（久遠千歳チャンネル公開）"
+  hostLiverId: chitose-kudou
+  participantIds:
+    - chitose-kudou
+    - sayo-amemori
+  publishedAt: 2019-03-25T12:27:43.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master

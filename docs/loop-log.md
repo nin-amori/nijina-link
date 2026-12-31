@@ -1303,6 +1303,18 @@
   - Loop B 反映後の `rss-rEj-S7XIBq0`・`MADTOWNβ`・`誘拐事件`・`clip-l2t2b98zoxM` 本番状態確認、および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 124（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 33〜36`）8名の実在コラボ・公式企画・カバー動画・関係性修飾拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `8,896` 件・D1切り抜き `574` 件・公開配信 `6,382` 件 / `12,418` エッジ / 越境 `3,198` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分、D1 `submissions`: `verified_tier1` 2 件・`pending` 0 件）、`/api/snapshot`（`200`: `43` インサイト・メン限混入 `0` 件・Loop 123 対象 `rss-rEj-S7XIBq0` の `gameTag: "インボキア"` 反映確認）、`/api/clips`（`200`: 全 `574` 件・メン限混入 `0` 件・Loop 123 対象 `clip-l2t2b98zoxM` の `ren-zotto` 誤検出除去＆`GTA V` 付与、`MADTOWNβ` 4 件の `GTA V` 付与、`clip-15jcXzUnm0E` の `誘拐事件` 付与を本番確認）、`/api/metrics`（`200`）・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 10 run（Loop B / Loop C / Loop A）すべて Green。一方、疎結合帯 `degree = 33〜36` の 8 名（`rayon` `33`, `riksa-dhirendra` `34`, `klara-charmwood` `36`, `zeal-ginjoka` `36`, `kaelix-debonair` `36`, `kunai-nakasato` `36`, `axia-krone` `36`, `chitose-kudou` `36`）に、YouTube 公式チャンネルおよび本人/共演者チャンネルで公開されている実在コラボ配信・大型大会・カバー動画が未収録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP `200`）および `watch`（`playabilityStatus: OK`・非メン限・公式/本人チャンネル一致）を実測検証した公開コラボ配信・公式企画・カバー動画 **19 本** を `data/streams/curated-streams.yaml` へ追加（`rayon`: `Um08XCSDljI`, `g_yoP7UhXKs`, `GoDFFi2iK28`, `eXgF8XAgpp8` / `riksa-dhirendra`: `BR-aIzE3QI0`, `tiEw_bfNhbo` / `klara-charmwood`: `OER0k-L_Kl0`, `Bdk7LVSeuwE`, `zrGQkHldPXA` / `zeal-ginjoka`・`kaelix-debonair`: `Ur0FJVQac4k`, `jLJtzSgEsxw`, `to1-hxOjQeg`, `EGNZCYsXox0` / `kunai-nakasato`: `wvDXJNuA0lg`, `ENNIY-5H020`, `hvhJ7VzQpKc`, `7WajZ4KhYMs` / `axia-krone`: `y9vCVlEtbzE` / `chitose-kudou`: `3B5OaFFCAyI`）
+  - `data/relations/qualifiers.yaml` に上記実共演（Apex朝活フルパ・にじLoLカスタム・Dead by Daylight突発コラボ・NIJISANJI ID 1周年MV『into reality』・`#NIJISANJI_Day`・『チューリングラブ』デュエットカバー・メイドお茶会・マリオパーティジャンボリー・MK8DX大型コラボ・NIJI EN-Route! Mario Kart World Cup・Lethal Companyコラボ・レバガチャダイパン杯スマブラ大運動会2021・『幸福な死を』MV制作協力）の `sourceUrl` 付き関係性修飾 **24 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数・主催配信下限回帰アサーションを更新（`rayon >= 44`〔実値 `45`〕, `axia-krone >= 48`〔`50`〕, `klara-charmwood >= 37`〔`37`〕, `zeal-ginjoka >= 37`〔`37`〕, `kaelix-debonair >= 37`〔`37`〕, `kunai-nakasato >= 36`〔`36`, `own >= 8`〕, `chitose-kudou >= 36`〔`36`, `own >= 2`〕）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 188/188 PASS**）、`pnpm run build` PASS（ローカル `6,382 → 6,401` 配信 / ローカルエッジ `12,443 → 12,494`〔本番比 `12,418 → 12,494`〕 / 越境 `3,201 → 3,202`〔本番比 `3,198 → 3,202`〕 / `41` インサイト / `sitemap.xml` `19,237` URL / メン限混入 `0` 件 / Worker SSR `1,549.13 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6382 -> 6401`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 37` 帯: `nina-kosaka`, `mone-kozue`, `ryuichiro-yamada`, `tsumugu-kataribe`, `klara-charmwood`, `zeal-ginjoka`, `kaelix-debonair` ＆ `riksa-dhirendra` `34`）の実在コラボ拡充検討
+  - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キューおよび `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
