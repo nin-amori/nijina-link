@@ -1389,6 +1389,18 @@
   - 残余疎結合帯（`degree = 28〜38` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `mone-kozue`, `tsumugu-kataribe`, `hex-haywire`, `ryu-hari`）の実在コラボ拡充検討
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 131（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 34〜39`）の公式番組・歌ってみた・ユニットコラボ・関係性修飾拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,080` 件・D1切り抜き `641` 件・公開配信 `6,460` 件 / `12,504` エッジ / 越境 `3,221` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: メン限混入 `0` 件・ゼロ配信ライバー `0` 名・Loop 130 対象 `rss-I48HKP6CGdM` `haru-kaida` 補完および `rss-rr9bPkl-jAk` `魔界村`・`VCR GTA3`・`Propnight`・`SpyParty` 反映を確認）、`/api/clips`（`200`: `total: 641` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/stats`・`/livers`・`/feed.xml`・`/sitemap.xml`（すべて `200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run（Loop B `52976651816` 等 4 件・Loop C `52976577932`）すべて Green。一方、疎結合帯 `degree = 34〜39`（`mone-kozue` `37`, `ryu-hari` `38`, `hex-haywire` `38`, `kunai-nakasato` `36`, `riksa-dhirendra` `34`, `kaelix-debonair` `39`, `zeal-ginjoka` `39`, `klara-charmwood` `39`）に公式チャンネルおよび共演者チャンネル公開済みの実在コラボ・公式番組・歌ってみたが未収録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP 200）および `watch`（`playabilityStatus: OK`・非メン限・公式/本人チャンネル一致）を実測検証した公開公式番組・歌ってみた・ユニットコラボ **18 本** を `data/streams/curated-streams.yaml` へ追加（`mone-kozue`: `#にじクイ #49` `3nzmQChuirE` / `#にじクイ #66` `z1x3u1zphh0` / あやかき『だんだん早くなる』`MgZ9zYJoChg` / 綺沙良×梢桃音『トリコロージュ』`ebQmqQcUAFs`、`ryu-hari`: `#にじ鯖夏祭り2026` `2hsefORpmhk` / `Minecraft/VSF BACKROOMS` `RVa37dFyKDs` / `R.E.P.O.` `rtJzMAWlQt8` / 好きなお菓子紹介 `cn4Grlru6h0`、`hex-haywire`: `RVCu8Ro6N_o` / `glvqZ5PMxDE` / `CcxSr213ZL4` / `R4o7cgzKFls`、`kunai-nakasato`: `#NIJIEN_MKBattle` 特訓 `UAVVr1jQcXU`、`riksa-dhirendra`: `CloverMcOver`『Virtual to LIVE』`9P7q951BnQk` / `100% Orange Juice` `MpltD5ylwUA`、`kaelix-debonair` / `zeal-ginjoka` / `klara-charmwood`: `NIJI Mix EN' Match!` `kUh2xNkyWYA` / `BY THE BEAT` デビュー特番 `b0Jn_smn-aw` / `Denauth` デビュー特番 `yBz225e4RNc`）
+  - `data/relations/qualifiers.yaml` に上記実共演の `sourceUrl` 付き関係性修飾 **22 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数・主催配信下限回帰アサーションを更新（`mone-kozue: 37→47`, `ryu-hari: 38→42`, `nana-tamanoi: 39→44`, `kunai-nakasato` `own: 13→14`, `riksa-dhirendra` `own: 6→8`, `hex-haywire` `own: 7→10`）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 198/198 PASS**）、`pnpm run build` PASS（ローカル `6,460 → 6,478` 配信 / ローカルエッジ `12,531 → 12,563`〔本番比 `12,504 → 12,563`〕 / 越境 `3,224 → 3,230`〔本番比 `3,221 → 3,230`〕 / `41` インサイト / `sitemap.xml` `19,383` URL / メン限混入 `0` 件 / Worker SSR `1,549.70 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6460 -> 6478`）
+- **次回候補**:
+  - Loop B 反映後の `mone-kozue`（`37→47`）・`ryu-hari`（`38→42`）・`nana-tamanoi`（`41→44`）の連結増加および新規 18 配信の本番 `/api/snapshot` 反映確認
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `klara-charmwood`, `zeal-ginjoka`, `kaelix-debonair`, `taiga-kaminaga`, `ryuichiro-yamada`）および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

@@ -8024,3 +8024,313 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-3nzmQChuirE
+  youtubeVideoId: 3nzmQChuirE
+  title: "【生配信】フレッシュvsベテランでプレッシャークイズ！【#にじクイ #49】"
+  description: "にじさんじ公式クイズ番組『にじクイ #49』生配信。司会のジョー・力一のもと、健屋花那率いるベテラン軍（オリバー・エバンス、樋口楓、ギルザレンⅢ世、鷹宮リオン、舞元啓介）とセラフ・ダズルガーデン率いるフレッシュ軍（叢雲カゲツ、梢桃音、ルンルン、酒寄颯馬、七瀬すず菜）が対決（にじさんじ公式チャンネル公開）"
+  hostLiverId: rikiichi-joe
+  participantIds:
+    - rikiichi-joe
+    - kana-sukoya
+    - oliver-evans
+    - kaede-higuchi
+    - gilzaren-iii
+    - rion-takamiya
+    - maimoto-keisuke
+    - seraph-dazzlegarden
+    - kagetsu-murakumo
+    - mone-kozue
+    - lunlun
+    - soma-sakayori
+    - suzuna-nanase
+  publishedAt: 2024-09-22T11:44:20.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-z1x3u1zphh0
+  youtubeVideoId: z1x3u1zphh0
+  title: "【全員集合】あやかきとSpecialeが3Dでクイズ対決！ついにこの日が！？【#にじクイ #66】"
+  description: "にじさんじ公式クイズ番組『にじクイ #66』。司会・解説のジョー・力一とセラフ・ダズルガーデン、VTR出題のオリバー・エバンスと健屋花那のもと、『いずれ菖蒲か杜若』（司賀りこ、珠乃井ナナ、綺沙良、梢桃音、ルンルン）と『Speciale』（七瀬すず菜、早乙女ベリー、雲母たまこ、酒寄颯馬、渚トラウト）が3Dで対決（にじさんじ公式チャンネル公開）"
+  hostLiverId: rikiichi-joe
+  participantIds:
+    - rikiichi-joe
+    - seraph-dazzlegarden
+    - riko-shiga
+    - nana-tamanoi
+    - kisara
+    - mone-kozue
+    - lunlun
+    - suzuna-nanase
+    - berry-saotome
+    - tamako-kirara
+    - soma-sakayori
+    - trout-nagisa
+    - oliver-evans
+    - kana-sukoya
+  publishedAt: 2026-11-19T11:00:08.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-MgZ9zYJoChg
+  youtubeVideoId: MgZ9zYJoChg
+  title: "【あやかき】だんだん早くなる covered by珠乃井ナナ×綺沙良×梢桃音×ルンルン×司賀りこ/にじさんじ所属"
+  description: "『いずれ菖蒲か杜若（あやかき）』5名（司賀りこ、珠乃井ナナ、綺沙良、梢桃音、ルンルン）による『だんだん早くなる』歌ってみたコラボ動画（司賀りこチャンネル公開）"
+  hostLiverId: riko-shiga
+  participantIds:
+    - riko-shiga
+    - nana-tamanoi
+    - kisara
+    - mone-kozue
+    - lunlun
+  publishedAt: 2026-07-03T09:00:07.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ebQmqQcUAFs
+  youtubeVideoId: ebQmqQcUAFs
+  title: "✦ トリコロージュ / 綺沙良×梢桃音 cover【歌ってみた】"
+  description: "綺沙良と梢桃音の同期ペア『びゅーてぃーぴーち』による『トリコロージュ』歌ってみたコラボ動画（綺沙良チャンネル公開）"
+  hostLiverId: kisara
+  participantIds:
+    - kisara
+    - mone-kozue
+  publishedAt: 2024-10-04T11:00:26.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-2hsefORpmhk
+  youtubeVideoId: 2hsefORpmhk
+  title: "#にじ鯖夏祭り2026🎆 怖い2人で祭り征服！ｗ / ハリ【ナリ/にじさんじ】"
+  description: "ヤン・ナリとリュ・ハリがセフィナ、桜凛月、長尾景、一橋綾人、渚トラウトらと交流した『#にじ鯖夏祭り2026』Minecraftコラボ配信（ヤン・ナリチャンネル公開）"
+  hostLiverId: yang-nari
+  participantIds:
+    - yang-nari
+    - ryu-hari
+    - seffyna
+    - ritsuki-sakura
+    - kei-nagao
+    - ayato-hitotsubashi
+    - trout-nagisa
+  publishedAt: 2026-08-15T13:27:09.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-RVa37dFyKDs
+  youtubeVideoId: RVa37dFyKDs
+  title: "【Minecraft/VSF BACKROOMS】ハリとEN鯖、遊びに行きます！【にじさんじ／ジユ】"
+  description: "オ・ジユとリュ・ハリがNIJISANJI EN MinecraftサーバーとVSF BACKROOMSを巡るサシコラボ配信（オ・ジユチャンネル公開）"
+  hostLiverId: oh-jiyu
+  participantIds:
+    - oh-jiyu
+    - ryu-hari
+  publishedAt: 2026-11-02T18:14:09.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-rtJzMAWlQt8
+  youtubeVideoId: rtJzMAWlQt8
+  title: "[R.E.P.O] ジユとREPOデート"
+  description: "リュ・ハリとオ・ジユのKR同期ペアによる協力ホラーゲーム『R.E.P.O.』サシコラボ配信（リュ・ハリチャンネル公開）"
+  hostLiverId: ryu-hari
+  participantIds:
+    - ryu-hari
+    - oh-jiyu
+  publishedAt: 2026-11-12T02:33:33.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: R.E.P.O.
+  isMembersOnly: false
+  addedVia: master
+- id: cur-cn4Grlru6h0
+  youtubeVideoId: cn4Grlru6h0
+  title: "2人の好きなお菓子をお前らにしょうかい【ナリ/ハリ/にじさんじ】"
+  description: "ヤン・ナリとリュ・ハリが互いのおすすめのお菓子を紹介し合うサシ雑談コラボ配信（ヤン・ナリチャンネル公開）"
+  hostLiverId: yang-nari
+  participantIds:
+    - yang-nari
+    - ryu-hari
+  publishedAt: 2026-07-12T11:41:18.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-RVCu8Ro6N_o
+  youtubeVideoId: RVCu8Ro6N_o
+  title: "LAST XSOLEIL BOYS COLLAB (w/shock collars 💀) 【6 DAYS】"
+  description: "ヘックス ヘイワイヤー卒業カウントダウン企画として、ドッピオ ドロップサイト、ヴェール ヴァーミリオンのXSOLEIL男子組3名で行った最後のコラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - doppio-dropscythe
+    - ver-vermillion
+  publishedAt: 2024-08-17T14:20:21.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-glvqZ5PMxDE
+  youtubeVideoId: glvqZ5PMxDE
+  title: "XSOLEIL BOYS PLAY FALL GUYS! SMALL BRAINS, BIG HEART! (i missed u)【NIJISANJI EN | Hex Haywire】"
+  description: "ヘックス ヘイワイヤー、ドッピオ ドロップサイト、ヴェール ヴァーミリオンのXSOLEIL男子3名によるFall Guysコラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - doppio-dropscythe
+    - ver-vermillion
+  publishedAt: 2023-01-04T04:15:36.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Fall Guys
+  isMembersOnly: false
+  addedVia: master
+- id: cur-CcxSr213ZL4
+  youtubeVideoId: CcxSr213ZL4
+  title: "XSOLEIL ONE MONTH CELEBRATION + COUNTRY ROADS (take me home)【NIJISANJI EN | Hex Haywire】"
+  description: "NIJISANJI EN 7期生『XSOLEIL』（ヘックス ヘイワイヤー、ドッピオ ドロップサイト、ヴェール ヴァーミリオン、狂蘭メロコ、虎姫コトカ）によるデビュー1か月記念コラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - doppio-dropscythe
+    - ver-vermillion
+    - meloco-kyoran
+    - kotoka-torahime
+  publishedAt: 2023-01-11T05:58:18.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-R4o7cgzKFls
+  youtubeVideoId: R4o7cgzKFls
+  title: "Doppio. Hex. Please stop bullying me. I'm baby. 【3D CHIBI COLLAB HIGHLIGHTS】"
+  description: "ヴェール ヴァーミリオン、ドッピオ ドロップサイト、ヘックス ヘイワイヤーのXSOLEIL男子3名によるVRChat 3Dチビコラボの公式ハイライト動画（ヴェール ヴァーミリオンチャンネル公開）"
+  hostLiverId: ver-vermillion
+  participantIds:
+    - ver-vermillion
+    - doppio-dropscythe
+    - hex-haywire
+  publishedAt: 2024-04-17T03:28:59.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-UAVVr1jQcXU
+  youtubeVideoId: UAVVr1jQcXU
+  title: "【#NIJIEN_MKBattle】 Training arc :3c with vivi! 【NIJISANJI EN | Kunai Nakasato】"
+  description: "『#NIJIEN_MKBattle』に向けた中里苦無とヴィクトリア ブライトシールドのマリオカート特訓サシコラボ配信（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - victoria-brightshield
+  publishedAt: 2024-04-04T03:18:00.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Mario Kart
+  isMembersOnly: false
+  addedVia: master
+- id: cur-9P7q951BnQk
+  youtubeVideoId: 9P7q951BnQk
+  title: "【Arrangement】Virtual to LIVE (Funkot Remix | CloverMcOver Cover) 【NIJISANJI ID】"
+  description: "元NIJISANJI IDユニット『CloverMcOver』（リクサ・ディレンドラ、アミシア・ミシェラ、Rai Galilei、ミユ・オッタヴィア）による『Virtual to LIVE』Funkot Remixカバー動画（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - amicia-michella
+    - rai-galilei
+  publishedAt: 2020-12-20T12:00:12.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-MpltD5ylwUA
+  youtubeVideoId: MpltD5ylwUA
+  title: "(100% Orange Juice) P ADA KOLEB【NIJISANJI】"
+  description: "リクサ・ディレンドラ、ヒョナ・エラティオラ、タカ・ラジマン、レザ・アファンルナの4名による『100% Orange Juice』コラボ配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - hyona-elatiora
+    - taka-radjiman
+    - reza-avanluna
+  publishedAt: 2022-07-28T15:13:16.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 100% Orange Juice
+  isMembersOnly: false
+  addedVia: master
+- id: cur-kUh2xNkyWYA
+  youtubeVideoId: kUh2xNkyWYA
+  title: "NIJI Mix EN' Match! in 2D × 3D【#NIJI_MixMatch】"
+  description: "MCのペトラ グリン・セイブルのもと、3D組（マリア マリオネット、ドッピオ ドロップサイト、ヴェザリウス バンデージ）と2D組（スカーレ ヨナグニ、凉舞 バレンウォート、ケイリクス・デボネア）がペアを組んで挑戦した公式特番（NIJISANJI EN Official公開）"
+  hostLiverId: petra-gurin
+  participantIds:
+    - petra-gurin
+    - seible
+    - maria-marionette
+    - doppio-dropscythe
+    - vezalius-bandage
+    - scarle-yonaguni
+    - ryoma-barrenwort
+    - kaelix-debonair
+  publishedAt: 2025-12-14T06:21:48.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-b0Jn_smn-aw
+  youtubeVideoId: b0Jn_smn-aw
+  title: "Music to Your Ears! “BY THE BEAT” VTuber Debut Program hosted by Wilson & Claude【NIJISANJI EN】"
+  description: "ユウ Q. ウィルソンとクロード クローマークがMCを務め、NIJISANJI EN『BY THE BEAT』（セイブル、ケイリクス・デボネア、フリオドール、ジール・ギンジョウカ）の4名が出演したデビュー特別番組（NIJISANJI EN Official公開）"
+  hostLiverId: yu-q-wilson
+  participantIds:
+    - yu-q-wilson
+    - claude-clawmark
+    - seible
+    - kaelix-debonair
+    - freodore
+    - zeal-ginjoka
+  publishedAt: 2025-03-15T04:34:29.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-yBz225e4RNc
+  youtubeVideoId: yBz225e4RNc
+  title: "“Denauth” VTuber Debut Program hosted by Doppio & Vantacrow【NIJISANJI EN】"
+  description: "ドッピオ ドロップサイトとベンタクロウ ブリンガーがMCを務め、NIJISANJI EN『Denauth』（凉舞 バレンウォート、クララ チャームウッドら）が出演したデビュー特別番組（NIJISANJI EN Official公開）"
+  hostLiverId: doppio-dropscythe
+  participantIds:
+    - doppio-dropscythe
+    - vantacrow-bringer
+    - ryoma-barrenwort
+    - klara-charmwood
+  publishedAt: 2024-05-25T04:06:52.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master

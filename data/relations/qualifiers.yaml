@@ -10292,3 +10292,311 @@
   sourceUrl: https://www.youtube.com/watch?v=fmvJW0nqIHE
   autoDerived: false
   addedVia: master
+
+- id: rel-loop131-show-mone-rikiichi-nijikui49
+  fromLiverId: mone-kozue
+  toLiverId: rikiichi-joe
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "公式番組共演: #にじクイ #49 / #66"
+  labelEn: "Official Show: NIJIKUI #49 & #66"
+  detailJa: "ジョー・力一司会の公式クイズ番組『#にじクイ #49』（フレッシュ軍）および『#にじクイ #66』（あやかきvsSpeciale 3D対決）に梢桃音が出演。"
+  detailEn: "Mone Kozue appeared on official quiz show NIJIKUI #49 and #66 hosted by Joe Rikiichi."
+  sourceUrl: https://www.youtube.com/watch?v=3nzmQChuirE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-show-mone-seraph-nijikui49
+  fromLiverId: mone-kozue
+  toLiverId: seraph-dazzlegarden
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "公式番組共演: #にじクイ #49 / #66"
+  labelEn: "Official Show: NIJIKUI #49 & #66"
+  detailJa: "『#にじクイ #49』でセラフ・ダズルガーデン率いるフレッシュ軍メンバーとして梢桃音が参戦し、『#66』でも共演。"
+  detailEn: "Mone Kozue joined Seraph Dazzlegarden's Fresh Team in NIJIKUI #49 and reunited in #66."
+  sourceUrl: https://www.youtube.com/watch?v=3nzmQChuirE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-show-mone-kagetsu-nijikui49
+  fromLiverId: mone-kozue
+  toLiverId: kagetsu-murakumo
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "公式番組チーム共演: #にじクイ #49"
+  labelEn: "Official Show Team: NIJIKUI #49"
+  detailJa: "『#にじクイ #49』のフレッシュ軍チームメイトとして梢桃音と叢雲カゲツが共演。"
+  detailEn: "Mone Kozue and Kagetsu Murakumo teamed up on the Fresh Team in NIJIKUI #49."
+  sourceUrl: https://www.youtube.com/watch?v=3nzmQChuirE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-show-mone-kaede-nijikui49
+  fromLiverId: mone-kozue
+  toLiverId: kaede-higuchi
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "公式番組共演: #にじクイ #49"
+  labelEn: "Official Show: NIJIKUI #49"
+  detailJa: "『#にじクイ #49』フレッシュvsベテラン生配信対決で梢桃音と樋口楓が共演。"
+  detailEn: "Mone Kozue and Kaede Higuchi faced off in NIJIKUI #49 Fresh vs. Veteran live quiz."
+  sourceUrl: https://www.youtube.com/watch?v=3nzmQChuirE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-show-mone-oliver-nijikui49
+  fromLiverId: mone-kozue
+  toLiverId: oliver-evans
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "公式番組共演: #にじクイ #49 / #66"
+  labelEn: "Official Show: NIJIKUI #49 & #66"
+  detailJa: "『#にじクイ #49』および『#にじクイ #66』で梢桃音とオリバー・エバンスが共演。"
+  detailEn: "Mone Kozue and Oliver Evans co-starred in NIJIKUI #49 and #66."
+  sourceUrl: https://www.youtube.com/watch?v=3nzmQChuirE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-show-mone-trout-nijikui66
+  fromLiverId: mone-kozue
+  toLiverId: trout-nagisa
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式3Dクイズ対決: #にじクイ #66"
+  labelEn: "Official 3D Quiz: NIJIKUI #66"
+  detailJa: "『#にじクイ #66』あやかき×Speciale 3D全員集合対決で梢桃音と渚トラウトが共演。"
+  detailEn: "Mone Kozue and Trout Nagisa competed in the Ayakaki vs. Speciale 3D special of NIJIKUI #66."
+  sourceUrl: https://www.youtube.com/watch?v=z1x3u1zphh0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-music-mone-kisara-tricolore
+  fromLiverId: mone-kozue
+  toLiverId: kisara
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌ってみたデュエット: トリコロージュ"
+  labelEn: "Vocal Cover Duo: Tricologe"
+  detailJa: "綺沙良と梢桃音の同期ペア『びゅーてぃーぴーち』として『トリコロージュ』『magnet -recall-』等のデュエット歌ってみたを公開。"
+  detailEn: "Kisara and Mone Kozue released duet vocal covers including Tricologe and magnet -recall-."
+  sourceUrl: https://www.youtube.com/watch?v=ebQmqQcUAFs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-game-ryu-ritsuki-natsumatsuri
+  fromLiverId: ryu-hari
+  toLiverId: ritsuki-sakura
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Minecraft交流: #にじ鯖夏祭り2026"
+  labelEn: "Minecraft Collab: Summer Fest 2026"
+  detailJa: "『#にじ鯖夏祭り2026』のヤン・ナリ＆リュ・ハリ枠で桜凛月と合流・交流。"
+  detailEn: "Ryu Hari met and hung out with Ritsuki Sakura during the 2026 NIJISANJI Minecraft Summer Festival."
+  sourceUrl: https://www.youtube.com/watch?v=2hsefORpmhk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-game-ryu-kei-natsumatsuri
+  fromLiverId: ryu-hari
+  toLiverId: kei-nagao
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Minecraft交流: #にじ鯖夏祭り2026"
+  labelEn: "Minecraft Collab: Summer Fest 2026"
+  detailJa: "『#にじ鯖夏祭り2026』のヤン・ナリ＆リュ・ハリ枠で長尾景と合流・交流。"
+  detailEn: "Ryu Hari interacted with Kei Nagao during the 2026 NIJISANJI Minecraft Summer Festival."
+  sourceUrl: https://www.youtube.com/watch?v=2hsefORpmhk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-game-ryu-ayato-natsumatsuri
+  fromLiverId: ryu-hari
+  toLiverId: ayato-hitotsubashi
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Minecraft交流: #にじ鯖夏祭り2026"
+  labelEn: "Minecraft Collab: Summer Fest 2026"
+  detailJa: "『#にじ鯖夏祭り2026』のヤン・ナリ＆リュ・ハリ枠で一橋綾人と交流。"
+  detailEn: "Ryu Hari interacted with Ayato Hitotsubashi during the 2026 NIJISANJI Minecraft Summer Festival."
+  sourceUrl: https://www.youtube.com/watch?v=2hsefORpmhk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-game-ryu-trout-natsumatsuri
+  fromLiverId: ryu-hari
+  toLiverId: trout-nagisa
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Minecraft交流: #にじ鯖夏祭り2026"
+  labelEn: "Minecraft Collab: Summer Fest 2026"
+  detailJa: "『#にじ鯖夏祭り2026』のヤン・ナリ＆リュ・ハリ枠で渚トラウトと交流。"
+  detailEn: "Ryu Hari interacted with Trout Nagisa during the 2026 NIJISANJI Minecraft Summer Festival."
+  sourceUrl: https://www.youtube.com/watch?v=2hsefORpmhk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-game-ryu-jiyu-repo
+  fromLiverId: ryu-hari
+  toLiverId: oh-jiyu
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "サシコラボ: R.E.P.O. / Minecraft"
+  labelEn: "Duo Collab: R.E.P.O. & Minecraft"
+  detailJa: "リュ・ハリとオ・ジユのKR同期ペアで『R.E.P.O.』デートやMinecraft EN鯖・VSF BACKROOMS探検サシコラボを実施。"
+  detailEn: "KR wave-mates Ryu Hari and Oh Jiyu teamed up for R.E.P.O. and Minecraft EN server collaborations."
+  sourceUrl: https://www.youtube.com/watch?v=rtJzMAWlQt8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-other-ryu-nari-sweets
+  fromLiverId: ryu-hari
+  toLiverId: yang-nari
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "サシ企画: お菓子紹介・夏祭り"
+  labelEn: "Duo Collab: Sweets Showcase & Summer Fest"
+  detailJa: "ヤン・ナリとリュ・ハリが互いのおすすめ菓子紹介コラボや『#にじ鯖夏祭り2026』ペア行動を実施。"
+  detailEn: "Yang Nari and Ryu Hari hosted a favorite sweets showcase and explored the 2026 Summer Festival together."
+  sourceUrl: https://www.youtube.com/watch?v=cn4Grlru6h0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-show-hex-ver-xsoleil-boys
+  fromLiverId: hex-haywire
+  toLiverId: ver-vermillion
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "XSOLEIL男子組コラボ: Fall Guys・3Dチビ・最終コラボ"
+  labelEn: "XSOLEIL Boys Collab Series"
+  detailJa: "ヘックス ヘイワイヤー、ドッピオ ドロップサイト、ヴェール ヴァーミリオンのXSOLEIL男子3名でFall Guysや3Dチビ企画・卒業前最終コラボを実施。"
+  detailEn: "Hex Haywire, Doppio Dropscythe, and Ver Vermillion teamed up as the XSOLEIL boys across Fall Guys, 3D Chibi, and Hex's farewell collab."
+  sourceUrl: https://www.youtube.com/watch?v=RVCu8Ro6N_o
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-game-kunai-vivi-mkbattle
+  fromLiverId: kunai-nakasato
+  toLiverId: victoria-brightshield
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "マリカ特訓サシコラボ: #NIJIEN_MKBattle"
+  labelEn: "Mario Kart Training Duo: #NIJIEN_MKBattle"
+  detailJa: "中里苦無とヴィクトリア ブライトシールドのTTTペアが『#NIJIEN_MKBattle』本番に向けたマリオカート特訓サシコラボを実施。"
+  detailEn: "TTT duo Kunai Nakasato and Victoria Brightshield held a Mario Kart 8 Deluxe training session for #NIJIEN_MKBattle."
+  sourceUrl: https://www.youtube.com/watch?v=UAVVr1jQcXU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-music-riksa-amicia-vtl
+  fromLiverId: riksa-dhirendra
+  toLiverId: amicia-michella
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "ユニット楽曲: CloverMcOver『Virtual to LIVE』"
+  labelEn: "Unit Cover: CloverMcOver Virtual to LIVE"
+  detailJa: "元NIJISANJI ID同期ユニット『CloverMcOver』としてリクサ・ディレンドラ（編曲）とアミシア・ミシェラ（イラスト・歌唱）らが『Virtual to LIVE』Funkot Remixを公開。"
+  detailEn: "CloverMcOver wave-mates Riksa Dhirendra and Amicia Michella collaborated on a Funkot Remix cover of Virtual to LIVE."
+  sourceUrl: https://www.youtube.com/watch?v=9P7q951BnQk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-game-riksa-taka-orangejuice
+  fromLiverId: riksa-dhirendra
+  toLiverId: taka-radjiman
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲームコラボ: 100% Orange Juice"
+  labelEn: "Game Collab: 100% Orange Juice"
+  detailJa: "リクサ・ディレンドラ、タカ・ラジマン、ヒョナ・エラティオラ、レザ・アファンルナの4名で『100% Orange Juice』コラボ配信を実施。"
+  detailEn: "Riksa Dhirendra, Taka Radjiman, Hyona Elatiora, and Reza Avanluna played 100% Orange Juice together."
+  sourceUrl: https://www.youtube.com/watch?v=MpltD5ylwUA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-show-kaelix-scarle-mixmatch
+  fromLiverId: kaelix-debonair
+  toLiverId: scarle-yonaguni
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式特番2Dチーム共演: NIJI Mix EN' Match!"
+  labelEn: "Official Show 2D Team: NIJI Mix EN' Match!"
+  detailJa: "NIJISANJI EN公式特番『NIJI Mix EN' Match! in 2D × 3D』においてケイリクス・デボネアとスカーレ ヨナグニが2D参加者として共演。"
+  detailEn: "Kaelix Debonair and Scarle Yonaguni appeared together on the 2D team in NIJI Mix EN' Match! in 2D × 3D."
+  sourceUrl: https://www.youtube.com/watch?v=kUh2xNkyWYA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-show-kaelix-ryoma-mixmatch
+  fromLiverId: kaelix-debonair
+  toLiverId: ryoma-barrenwort
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式特番2Dチーム共演: NIJI Mix EN' Match!"
+  labelEn: "Official Show 2D Team: NIJI Mix EN' Match!"
+  detailJa: "NIJISANJI EN公式特番『NIJI Mix EN' Match! in 2D × 3D』においてケイリクス・デボネアと凉舞 バレンウォートが2D参加者として共演。"
+  detailEn: "Kaelix Debonair and Ryoma Barrenwort appeared together on the 2D team in NIJI Mix EN' Match! in 2D × 3D."
+  sourceUrl: https://www.youtube.com/watch?v=kUh2xNkyWYA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-show-kaelix-petra-mixmatch
+  fromLiverId: kaelix-debonair
+  toLiverId: petra-gurin
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "公式特番共演: NIJI Mix EN' Match!"
+  labelEn: "Official Show: NIJI Mix EN' Match!"
+  detailJa: "NIJISANJI EN公式特番『NIJI Mix EN' Match! in 2D × 3D』でMCのペトラ グリンと出演者のケイリクス・デボネアが共演。"
+  detailEn: "Kaelix Debonair joined MC Petra Gurin in the official special NIJI Mix EN' Match! in 2D × 3D."
+  sourceUrl: https://www.youtube.com/watch?v=kUh2xNkyWYA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-show-zeal-wilson-btb-debut
+  fromLiverId: zeal-ginjoka
+  toLiverId: yu-q-wilson
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "デビュー特番MC・出演: BY THE BEAT"
+  labelEn: "Debut Program Host & Guest: BY THE BEAT"
+  detailJa: "ユウ Q. ウィルソン＆クロード クローマーク司会の『BY THE BEAT』デビュー特別番組にジール・ギンジョウカが出演。"
+  detailEn: "Zeal Ginjoka joined the BY THE BEAT debut special hosted by Yu Q. Wilson and Claude Clawmark."
+  sourceUrl: https://www.youtube.com/watch?v=b0Jn_smn-aw
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop131-show-klara-vanta-denauth-debut
+  fromLiverId: klara-charmwood
+  toLiverId: vantacrow-bringer
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "デビュー特番MC・出演: Denauth"
+  labelEn: "Debut Program Host & Guest: Denauth"
+  detailJa: "ドッピオ ドロップサイト＆ベンタクロウ ブリンガー司会の『Denauth』デビュー特別番組にクララ チャームウッドが出演。"
+  detailEn: "Klara Charmwood joined the Denauth debut special hosted by Doppio Dropscythe and Vantacrow Bringer."
+  sourceUrl: https://www.youtube.com/watch?v=yBz225e4RNc
+  autoDerived: false
+  addedVia: master
