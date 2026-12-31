@@ -495,5 +495,32 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["kei-nagao"],
     "expectedExcluded": false
+  },
+  {
+    "id": "thumbnail-credit-without-handle-and-x-status-ref-guarded",
+    "title": "聖夜の三角関係❤クリスマス恋バナ🎄【にじさんじ/ベルモンド・バンデラス/宇佐美リト/アンジュ・カトリーナ】",
+    "description": "もー！とりあっちゃだめ！＞＜ @BelmondBanderas @UsamiRito すこやさんの恋愛取扱説明書 https://x.com/sukosuko_sukoya/status/2122980022298521661 サムネ制作：西園チグサ",
+    "hostLiverId": "ange-katrina",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["ange-katrina", "belmond-banderas", "rito-usami"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "solo-thumbnail-credit-and-illust-special-thanks-guarded",
+    "title": "【朝雑】年末スペシャルに囲まれて、時間が足りない獣【ルンルン/にじさんじ】",
+    "description": "サムネイル える様 x frfrharuka Illust(Special thanks💕): @Seffyna @Seffyna2434",
+    "hostLiverId": "lunlun",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["lunlun"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "jammed-youtube-handles-preserved-after-thumbnail-credit",
+    "title": "【Cursed Companions】ちる☆ぼたの三次会があるよって話ではあるよ ｗチームちる☆ぼた【森中花咲/にじさんじ所属】",
+    "description": "チームメンバー @HonmaHimawari @IgarashiRika @KoyanagiRou@ItsukiSakyo サムネイル左京さんが用意してくれました",
+    "hostLiverId": "kazaki-morinaka",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["himawari-honma", "kazaki-morinaka", "rika-igarashi", "rou-koyanagi", "sakyo-itsuki"],
+    "expectedExcluded": false
   }
 ]

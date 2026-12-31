@@ -1501,6 +1501,19 @@
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ拡充検討
   - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 140（2027-01-01）— 日次自律ループ: サムネ/イラスト/Xポスト参照/試聴ボイス宣伝の誤検出ガード強化＆密着`@handle`救済
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,185` 件・D1切り抜き `688` 件・公開配信 `6,503` 件 / `12,969` エッジ / 越境 `3,385` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `43` インサイト・`gameTag` `2,621 / 6,503` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 139 対象 `cur-LQFGIpehXSo` `8` 名 / `cur-WMhpH4k6tC4` `10` 名 / `cur-hjQzIjss0Xo` `10` 名の本番反映を確認）、`/api/clips`（`200`: `total: 695` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/stats`・`/livers`・`/units`・`/events`・`/schedule`・`/graph`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop A `53054008305`・Loop C `53053256643`・Loop B `53051227564` 等）すべて Green。一方、本番 `6,503` 配信の抽出精度監査において、① `@handle` を伴わないサムネ制作クレジット（`rss-NDSWkkxdb3k` `サムネイル える様 x frfrharuka`・`rss-wrbIV6eqRYs` `サムネ制作：西園チグサ`・`rss-dKKKAi_Ep0U` `サムネイル：西園チグサ先輩 https://twitter.com/...`・`rss-RAYGV7_xM_w` `サムネ ちぐちゃん @NishizonoChigusa`・`rss-GNHBk6KPbyA` `サムネは @NishizonoChigusa`・`rss-z0SMm6l1oCk` `サムネイルは西園チグサさん！！... @NishizonoChigusa`・`rss-hPqcxUtI2o8` `THUMBNAIL ART: @petragurin`）、② `Illust(Special thanks💕): @Seffyna @Seffyna2434`（`rss-ukMT_or4hdY`）、③ 他ライバー X ポスト参照（`rss-mOQQYoP0NG4` `すこやさんの恋愛取扱説明書 https://x.com/sukosuko_sukoya/status/...`）、④ ソロ ASMR ルート試聴動画のペア商品宣伝（`rss-CLdyf8M69aQ`）による `10` 件の誤検出を発見。また、密着ハンドル `@KoyanagiRou@ItsukiSakyo`（`rss-dcLZfpmjWZk`）で後続ハンドルが境界条件によりスキップされていた構造も特定
+- **抽出精度・データ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabDescriptionBoilerplate` 末尾へ非 `@handle`・英語・助詞付きサムネクレジット除去、`Illust(Special thanks...)` クレジット除去、および `<Name>さんの... https://x.com/.../status/...` 参照除去を追加（既存 `浮気判定シート` ガードの後段に配置し `rss-OfqlED9TPLA` 等の再露出ゼロを維持）
+  - `extractCollaborators` に `試聴動画` かつ `ルート` タイトル時のソロボイス試聴商品宣伝ガードを追加
+  - `extractMentionedCollapsedTagLiverIds` で `@handle1@handle2` の密着連結を空白分割してから照合するよう改善し、`rss-dcLZfpmjWZk` の `sakyo-itsuki` を `@ItsukiSakyo` 由来で確実に維持
+  - 本番 `6,503` 配信・切り抜き全件照合で **誤検出 `10` 件・`10` リンク除去（単独化 `7` 件、真陽性削除 `0` 件、意図しない追加 `0` 件、切り抜き差分 `0` 件）** を確認し、`data/streams/rss-streams.yaml` の該当 `6` 件を同期更新、ゴールデンセット `3` ケース（計 `53` ケース）と単体回帰テスト `1` 件（7 アサーション・計 `129` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 218/218 PASS**）、`pnpm run build` PASS（ローカル `6,497` 配信 / `12,895` エッジ / 越境 `3,356` / `40` インサイト / `sitemap.xml` `19,734` URL / メン限混入 `0` 件 / Worker SSR `1,552.88 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6503 -> 6497`）
+- **次回候補**:
+  - Loop B 反映後の `rss-NDSWkkxdb3k`・`rss-RAYGV7_xM_w`・`rss-mOQQYoP0NG4`・`rss-dKKKAi_Ep0U`・`rss-GNHBk6KPbyA`・`rss-wrbIV6eqRYs`・`rss-hPqcxUtI2o8`・`rss-z0SMm6l1oCk`・`rss-CLdyf8M69aQ`・`rss-ukMT_or4hdY` の誤検出除去および `rss-dcLZfpmjWZk` の `sakyo-itsuki` 維持の本番 `/api/snapshot` 反映確認
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `chitose-kudou`, `kunai-nakasato`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki` ※前段で公式/本人動画 `H7BroSExQbY`, `Cq1YbSq1CVA`, `x_DTs3fOXiE`, `Veq0XUJdc_o`, `qvUVzOKzu8Y`, `zUJo4QvsQTk`, `1FccobMCnmY`, `n436djQsQog` は確認済み）の実在コラボ・関係性修飾拡充検討
+  - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

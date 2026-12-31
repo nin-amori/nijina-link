@@ -402,7 +402,23 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       /(?:[^\s、。・\n/／|｜:：【】]{1,24}(?:さん|ちゃん|くん|様)?\s*)?切り抜き許諾(?:申請)?済み/g,
       " "
     )
-    .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\s+[^\s]{1,24}を巡る(?:争い|戦い|議論|騒動)(?=\s|$)/g, " ");
+    .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\s+[^\s]{1,24}を巡る(?:争い|戦い|議論|騒動)(?=\s|$)/g, " ")
+    .replace(/\bTHUMBNAIL\s+ART\s*[：:]\s*@[A-Za-z0-9_.-]+/gi, " ")
+    .replace(/(?:サムネイル|サムネ)\s+[^\s@：:]{1,20}様(?:\s*x\s*[^\s]+)?/gi, " ")
+    .replace(
+      /(?:サムネイルイラスト|サムネイラスト|サムネイル作成|サムネ作成|サムネイル制作|サムネ制作|サムネイル|サムネ)[：:]\s*[^\n@：:]{1,24}(?:様|先輩|さん|ちゃん|くん|氏)?(?=\s*(?:https?:\/\/(?:twitter|x)\.com\/\S+|[-=─━*✧☆■●◆▼▽▷▶※【]|$))/gi,
+      " "
+    )
+    .replace(
+      /(?:サムネイル|サムネ)(?:は|を)?\s*(?:[^\n@：:]{1,20}(?:ちゃん|さん|様|くん|先輩)[!！]*\s*(?:ありがとうございます[!！]*\s*)?)?@[A-Za-z0-9_.-]+(?!(?:\s+@[A-Za-z0-9_.-]+))/gi,
+      " "
+    )
+    .replace(/サムネイル[^\s@：:]{1,16}(?:さん|くん|ちゃん|様)が用意してくれ[^\s]*/gi, " ")
+    .replace(/\bIllust\s*\(\s*Special\s+thanks[^)\n]{0,30}\)\s*[：:]\s*(?:@[A-Za-z0-9_.-]+\s*)+/gi, " ")
+    .replace(
+      /[^\s、。・\n]{1,20}(?:さん|先輩|ちゃん|くん)の[^\s、。・\n]{2,28}\s+https?:\/\/(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+\S*/gi,
+      " "
+    );
 }
 
 const HANDLE_BRANCH_SUFFIX_RE = /_(?:nijisanji|2434|y4t4|en|jp|id|kr)$/i;
@@ -465,9 +481,13 @@ function extractMentionedCollapsedTagLiverIds(
   prefix: "@" | "#"
 ): Set<string> {
   const matched = new Set<string>();
+  const targetText =
+    prefix === "@"
+      ? text.replace(/(@[a-z0-9_.-]{4,})(?=@[a-z0-9_.-]{4,})/gi, "$1 ")
+      : text;
   const tokenBody = prefix === "@" ? "[a-z0-9_.-]{5,}" : "[a-z0-9_]{5,}";
   const re = new RegExp(`(?<![a-z0-9_])${prefix}(${tokenBody})(?![a-z0-9_])`, "gi");
-  for (const match of text.matchAll(re)) {
+  for (const match of targetText.matchAll(re)) {
     const rawHandle = match[1];
     if (!rawHandle) continue;
     const stripped = rawHandle.replace(HANDLE_BRANCH_SUFFIX_RE, "");
@@ -727,9 +747,15 @@ export function extractCollaborators(
   const normalizedTitle = stream.title.normalize("NFC");
   const normalizedDescription = stream.description.normalize("NFC");
   const cleanedTitle = stripCollabPromoBoilerplate(normalizedTitle);
-  const cleanedDescription = stripCollabPromoBoilerplate(
+  let cleanedDescription = stripCollabPromoBoilerplate(
     stripCollabDescriptionBoilerplate(normalizedDescription)
   );
+  if (/試聴動画/.test(normalizedTitle) && /ルート/.test(normalizedTitle)) {
+    cleanedDescription = cleanedDescription
+      .replace(/[^\s×]{1,20}×[^\sに]{1,20}による.{0,30}?(?:ASMR)?ボイスが発売しました[！!]?/g, " ")
+      .replace(/[^\sと]{1,20}と[^\sに]{1,20}に取り合われる/g, " ")
+      .replace(/[^\s／/]{1,20}ルートセット[^\s]*/g, " ");
+  }
   const topicTargets: string[] = [];
   for (const m of cleanedTitle.matchAll(TOPIC_MENTION_TITLE_RE)) {
     if (m[1]) topicTargets.push(m[1]);

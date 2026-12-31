@@ -1957,6 +1957,86 @@ describe("collaborator extraction golden set", () => {
     );
     expect(musicCoverGuard.participantIds).toEqual(["uki-violeta"]);
   });
+
+  it("strips extended thumbnail/illust credits, X status post refs, and solo ASMR route promos while preserving jammed handles", () => {
+    const bareThumbCredit = extractCollaborators(
+      {
+        title: "【Vlog】故郷のイギリスでゆる旅してきた！！！【にじさんじ/星川サラ】",
+        description: "サムネイラスト：しろこ サムネ制作：西園チグサ",
+        hostLiverId: "sara-hoshikawa",
+      },
+      dataset.livers
+    );
+    expect(bareThumbCredit.participantIds).toEqual(["sara-hoshikawa"]);
+
+    const enThumbCredit = extractCollaborators(
+      {
+        title: "【NEW OUTFIT REVEAL TRAILER】",
+        description: "_CREDIT _ 🕊 THUMBNAIL ART: @petragurin 🕊 TRAILER: Some Fiverr Guy !!",
+        hostLiverId: "enna-alouette",
+      },
+      dataset.livers
+    );
+    expect(enThumbCredit.participantIds).toEqual(["enna-alouette"]);
+
+    const particleThumbCredit = extractCollaborators(
+      {
+        title: "【 咀嚼音ASMR / KU100 】メリークリスマス🎄💓お菓子とかいろいろ食べる！【 椎名唯華/にじさんじ】",
+        description: "サムネ ちぐちゃん @NishizonoChigusa",
+        hostLiverId: "yuika-shiina",
+      },
+      dataset.livers
+    );
+    expect(particleThumbCredit.participantIds).toEqual(["yuika-shiina"]);
+
+    const thumbUrlCredit = extractCollaborators(
+      {
+        title: "【Minecraft】#11 ありがとう。涙の最終回！デスしたら企画終了！【花籠つばさ / にじさんじ】",
+        description: "▷Special Thanks サムネイル：西園チグサ先輩 https://twitter.com/Chigusa_24zono",
+        hostLiverId: "tsubasa-hanakago",
+      },
+      dataset.livers
+    );
+    expect(thumbUrlCredit.participantIds).toEqual(["tsubasa-hanakago"]);
+
+    const soloAsmrRoute = extractCollaborators(
+      {
+        title: "【ASMR/KU100】『お試しカノジョ！』森中花咲ルート【試聴動画】",
+        description:
+          "˗ˏˋ 雪城眞尋×森中花咲による\"KU100\"使用ASMRボイスが発売しました！ˎˊ˗ ෆ後輩の雪城眞尋と森中花咲に取り合われる よくばりセット￥4000円(税込)／森中花咲ルートセット￥2500円(税込)／雪城眞尋ルートセット￥3000円(税込)",
+        hostLiverId: "kazaki-morinaka",
+      },
+      dataset.livers
+    );
+    expect(soloAsmrRoute.participantIds).toEqual(["kazaki-morinaka"]);
+
+    // Preserve UWAKI sheet guard ordering so kana-sukoya is not leaked
+    const uwakiSheetGuard = extractCollaborators(
+      {
+        title: "【浮気は悪。】浮気判定シートでアイドルらしからぬ発言をする城瀬いすみ 【 城瀬いすみ / にじさんじ 】",
+        description:
+          "健屋先輩の「これって浮気？判定シート」 https://x.com/sukosuko_sukoya/status/2107121927278166034?s=20 @SukoyaKana",
+        hostLiverId: "isumi-shirose",
+      },
+      dataset.livers
+    );
+    expect(uwakiSheetGuard.participantIds).toEqual(["isumi-shirose"]);
+
+    // Positive check: bare thumbnail label followed by collab @mentions still works
+    const bareThumbCollab = extractCollaborators(
+      {
+        title: "【 OUTLIER 】コラボ配信！",
+        description: "サムネ:れおぴ @KaidaHaru @GenzukiTojiro",
+        hostLiverId: "kei-nagao",
+      },
+      dataset.livers
+    );
+    expect(bareThumbCollab.participantIds.sort()).toEqual([
+      "haru-kaida",
+      "kei-nagao",
+      "tojiro-genzuki",
+    ]);
+  });
 });
 
 describe("inferGameTag", () => {

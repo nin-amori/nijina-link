@@ -16568,7 +16568,6 @@
     - ange-katrina
     - rito-usami
     - belmond-banderas
-    - kana-sukoya
   publishedAt: 2026-12-24T14:13:57.000Z
   status: archive
   streamType: collab
@@ -89559,10 +89558,9 @@
   hostLiverId: sara-hoshikawa
   participantIds:
     - sara-hoshikawa
-    - chigusa-nishizono
   publishedAt: 2026-03-08T09:00:06.000Z
   status: archive
-  streamType: collab
+  streamType: live
   mediaFormat: video
   isMembersOnly: false
   addedVia: auto_sync
@@ -95733,10 +95731,9 @@
   hostLiverId: enna-alouette
   participantIds:
     - enna-alouette
-    - petra-gurin
   publishedAt: 2025-09-23T02:35:13.000Z
   status: archive
-  streamType: collab
+  streamType: live
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -96247,7 +96244,6 @@
     - kanato-fura
     - akina-saegusa
     - wen-akagi
-    - chigusa-nishizono
   publishedAt: 2025-08-31T12:01:47.000Z
   status: archive
   streamType: collab
@@ -101771,10 +101767,9 @@
   hostLiverId: kazaki-morinaka
   participantIds:
     - kazaki-morinaka
-    - mahiro-yukishiro
   publishedAt: 2024-08-31T11:49:24.000Z
   status: archive
-  streamType: collab
+  streamType: live
   mediaFormat: video
   isMembersOnly: false
   addedVia: auto_sync
@@ -105214,7 +105209,6 @@
   hostLiverId: na-sera
   participantIds:
     - na-sera
-    - seffyna
   publishedAt: 2023-09-01T10:00:06.000Z
   status: archive
   streamType: music
