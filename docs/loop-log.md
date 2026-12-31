@@ -1230,6 +1230,18 @@
   - オープン Issue `#15`（`b40455a` 自動ロールバック起票分、`6ec2a41` 以降復旧済み）のクローズ整理確認、および新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 118（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 29〜30`）全5名の実在コラボ・公式番組・大会・関係性修飾拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,752` 件・D1切り抜き `561` 件・公開配信 `6,323` 件 / `12,014` エッジ / 越境 `3,060` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `gameTag` `2,529 / 6,323` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: `557` 件・メン限混入 `0` 件）、`/api/metrics`（`200`）・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）、オープン Issue `1` 件（`#15`: `b40455a` の自動ロールバック起票分 — 直後の `6ec2a41` 以降、最新 Loop B `52874932282`・Loop A `52861375085`・Loop C `52860209056` すべて Green で復旧済み）。一方、グラフ全体の疎結合帯 `degree = 29〜30` 全 `5` 名（`hex-haywire` `29`, `mysta-rias` `30`, `kunai-nakasato` `30`, `madoka-minamo` `30`, `ayane-shirasa` `30`）に、YouTube 公式チャンネルおよび共演者・公式番組で公開されている実在コラボ・大会・バラエティ番組が未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP 200）および `watch`（`playabilityStatus: OK`・非メン限・公式チャンネル一致）を実測検証した公開コラボ配信・公式番組・大会枠 **10 本** を `data/streams/curated-streams.yaml` へ追加（`hex-haywire`: `ovftJV9Q3fU`, `JeAFE2IeFxk`, `zJ7q1eu-CQA` / `mysta-rias`: `OcsTsfwj4CY` / `kunai-nakasato`: `EZeRtwQze9M`, `4HRirNiSSRQ`, `rMZiIzR-2AI`, `9-IPmiRawKU` / `madoka-minamo`・`ayane-shirasa`: `BeuDqZ-sj2E`, `VMk6WvMS3Uo`）
+  - `data/relations/qualifiers.yaml` に上記実共演（EN男子マリカコラボ・NIJI EN 5v5 VALORANT・Fulgur誕生日Crab Game・EN×JP 40人 Crab Game・日本語爆弾解除コラボ・`#NIJISuika2023`・`にじクイ #65`・`LOCK ON FLEEK`）の `sourceUrl` 付き関係性修飾 **15 件**（`605 → 620` 件）を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`hex-haywire: 28→37`〔実値 `38`, `own: 3→4`〕, `mysta-rias: 29→38`〔実値 `39`, `own: 8→9`〕, `kunai-nakasato: 28→35`〔実値 `36`, `own: 3→4`〕, `madoka-minamo: 30→42`〔実値 `44`〕, `ayane-shirasa: 27→45`〔実値 `47`〕）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 182/182 PASS**）、`pnpm run build` PASS（ローカル `6,323 → 6,333` 配信 / ローカルエッジ `12,040 → 12,192`〔本番比 `12,014 → 12,192`〕 / 越境 `3,060 → 3,159` / `42` インサイト / `sitemap.xml` `18,867` URL / Worker SSR `1,548.96 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6323 -> 6333`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 31` 帯: `victoria-brightshield`, `mone-kozue`, `lulu-suzuhara`, `rai-galilei`, `ryuichiro-yamada`, `roa-yuzuki`, `axia-krone` ※`axia-krone` 本人主催枠の公開アーカイブ有無確認含む）の実在コラボ拡充検討
+  - オープン Issue `#15`（`b40455a` 自動ロールバック起票分、`6ec2a41` 以降復旧済み）のクローズ整理確認、および新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

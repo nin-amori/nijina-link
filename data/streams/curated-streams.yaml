@@ -5604,3 +5604,240 @@
   mediaFormat: video
   isMembersOnly: false
   addedVia: master
+- id: cur-ovftJV9Q3fU
+  youtubeVideoId: ovftJV9Q3fU
+  title: "【MARIO KART 8】I'm gay and idk how to drive【NIJISANJI EN | Uki Violeta】"
+  description: "NIJI EN男性ライバー12名（Uki Violeta、Sonny Brisko、Shu Yamino、Luca Kaneshiro、Mysta Rias、Ike Eveland、Vox Akuma、Ren Zotto、Kyo Kaneko、Hex Haywire、Ver Vermillion、Doppio Dropscythe）によるMario Kart 8コラボ（Uki Violetaチャンネル公開）"
+  hostLiverId: uki-violeta
+  participantIds:
+    - uki-violeta
+    - sonny-brisko
+    - shu-yamino
+    - luca-kaneshiro
+    - mysta-rias
+    - ike-eveland
+    - vox-akuma
+    - ren-zotto
+    - kyo-kaneko
+    - hex-haywire
+    - ver-vermillion
+    - doppio-dropscythe
+  publishedAt: 2023-03-16T12:06:34.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Mario Kart
+  isMembersOnly: false
+  addedVia: master
+- id: cur-JeAFE2IeFxk
+  youtubeVideoId: JeAFE2IeFxk
+  title: "【VALORANT】 NijisanjiEN VALORANT 5V5 LOBBY (REAL)【NIJISANJI EN | Hex Haywire】"
+  description: "Hex Haywire、Finana Ryugu、Reimu Endou、Ike Eveland、Vox Akuma、Fulgur Ovid、Selen Tatsuki、Kotoka TorahimeらによるNIJISANJI EN 5v5 VALORANTカスタムコラボ（Hex Haywireチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - finana-ryugu
+    - reimu-endou
+    - ike-eveland
+    - vox-akuma
+    - fulgur-ovid
+    - selen-tatsuki
+    - kotoka-torahime
+  publishedAt: 2023-02-03T23:08:54.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: VALORANT
+  isMembersOnly: false
+  addedVia: master
+- id: cur-zJ7q1eu-CQA
+  youtubeVideoId: zJ7q1eu-CQA
+  title: "【Crab Game】 Glory to Tantan! 【NIJISANJI EN | Fulgur Ovid】"
+  description: "Fulgur Ovidの誕生日記念Crab Game大型コラボ（Taka Radjiman、ZEA Cornelia、Nara Haramaung、Elira Pendora、Finana Ryugu、Selen Tatsuki、Rosemi Lovelock、Petra Gurin、Nina Kosaka、Reimu Endou、Millie Parfait、Vox Akuma、Luca Kaneshiro、Shu Yamino、Sonny Brisko、Uki Violeta、Kyo Kaneko、Aia Amare、Ren Zotto、Doppio Dropscythe、Hex Haywire、Kotoka Torahime参加）"
+  hostLiverId: fulgur-ovid
+  participantIds:
+    - fulgur-ovid
+    - taka-radjiman
+    - zea-cornelia
+    - nara-haramaung
+    - elira-pendora
+    - finana-ryugu
+    - selen-tatsuki
+    - rosemi-lovelock
+    - petra-gurin
+    - nina-kosaka
+    - reimu-endou
+    - millie-parfait
+    - vox-akuma
+    - luca-kaneshiro
+    - shu-yamino
+    - sonny-brisko
+    - uki-violeta
+    - kyo-kaneko
+    - aia-amare
+    - ren-zotto
+    - doppio-dropscythe
+    - hex-haywire
+    - kotoka-torahime
+  publishedAt: 2023-03-26T01:03:45.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Crab Game
+  isMembersOnly: false
+  addedVia: master
+- id: cur-OcsTsfwj4CY
+  youtubeVideoId: OcsTsfwj4CY
+  title: "crab game with nijisanji"
+  description: "Mysta Rias、Meloco Kyoran、Oliver Evans、Yang Nari、佐伯イッテツ、赤城ウェン、宇佐美リト、緋八マナ、星導ショウ、叢雲カゲツ、Luca Kaneshiro、Shu Yamino、Elira Pendora、Kotoka Torahime、Kyo Kaneko、Maria Marionette、Ren Zotto、Doppio Dropscythe、竜胆尊らが参加したEN×JP Crab Game大型コラボ（Mysta Riasチャンネル公開）"
+  hostLiverId: mysta-rias
+  participantIds:
+    - mysta-rias
+    - meloco-kyoran
+    - oliver-evans
+    - yang-nari
+    - ittetsu-saiki
+    - wen-akagi
+    - rito-usami
+    - mana-hibachi
+    - sho-hoshirube
+    - kagetsu-murakumo
+    - luca-kaneshiro
+    - shu-yamino
+    - elira-pendora
+    - kotoka-torahime
+    - kyo-kaneko
+    - maria-marionette
+    - ren-zotto
+    - doppio-dropscythe
+    - mikoto-rindo
+  publishedAt: 2023-08-18T13:02:23.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Crab Game
+  isMembersOnly: false
+  addedVia: master
+- id: cur-EZeRtwQze9M
+  youtubeVideoId: EZeRtwQze9M
+  title: "【爆弾解除 Keep Talking and Nobody Explodes】 頑張る! 【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里苦無とオ・ジユ（Oh Jiyu）による日本語でのKeep Talking and Nobody Explodes爆弾解除コラボ（Kunai Nakasatoチャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - oh-jiyu
+  publishedAt: 2024-03-06T13:50:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-4HRirNiSSRQ
+  youtubeVideoId: 4HRirNiSSRQ
+  title: "[#NIJISuika2023] にじさんじ  SUIKA GAME Tournament [DAY 1] [スイカゲーム] 【NIJISANJI EN | Doppio Dropscythe】"
+  description: "Doppio Dropscytheと闇ノシュウ主催の国際スイカゲーム大会『#NIJISuika2023』DAY1（Pool 8: セフィナ、中里苦無、緋八マナ、オ・ジユ出場／Doppio Dropscytheチャンネル公開）"
+  hostLiverId: doppio-dropscythe
+  participantIds:
+    - doppio-dropscythe
+    - shu-yamino
+    - seffyna
+    - kunai-nakasato
+    - mana-hibachi
+    - oh-jiyu
+  publishedAt: 2023-11-28T23:00:57.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: スイカゲーム
+  isMembersOnly: false
+  addedVia: master
+- id: cur-rMZiIzR-2AI
+  youtubeVideoId: rMZiIzR-2AI
+  title: "[#NIJISuika2023] にじさんじ  SUIKA GAME Tournament [DAY 2] [スイカゲーム] 【NIJISANJI EN | Doppio Dropscythe】"
+  description: "国際スイカゲーム大会『#NIJISuika2023』DAY2 決勝トーナメント（主催: Doppio Dropscythe・闇ノシュウ／TOP 12: レイン・パターソン、Vox Akuma、Maria Marionette、赤城ウェン、叢雲カゲツ、Vezalius Bandage、セフィナ、Aia Amare、Petra Gurin、Claude Clawmark、中里苦無）"
+  hostLiverId: doppio-dropscythe
+  participantIds:
+    - doppio-dropscythe
+    - shu-yamino
+    - lain-paterson
+    - vox-akuma
+    - maria-marionette
+    - wen-akagi
+    - kagetsu-murakumo
+    - vezalius-bandage
+    - seffyna
+    - aia-amare
+    - petra-gurin
+    - claude-clawmark
+    - kunai-nakasato
+  publishedAt: 2023-11-29T23:04:15.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: スイカゲーム
+  isMembersOnly: false
+  addedVia: master
+- id: cur-9-IPmiRawKU
+  youtubeVideoId: 9-IPmiRawKU
+  title: "【 #NIJISuika2023 】DAY2｜パタち視点【レイン・パターソン/にじさんじ】"
+  description: "『#NIJISuika2023』DAY2 決勝トーナメントでのレイン・パターソンと中里苦無（Kunai Nakasato）の対戦枠（レイン・パターソンチャンネル公開）"
+  hostLiverId: lain-paterson
+  participantIds:
+    - lain-paterson
+    - kunai-nakasato
+  publishedAt: 2023-11-29T22:44:37.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: スイカゲーム
+  isMembersOnly: false
+  addedVia: master
+- id: cur-BeuDqZ-sj2E
+  youtubeVideoId: BeuDqZ-sj2E
+  title: "【美術館ロケも】生配信でクイズ決戦！にじクイ秋の陣〜2026〜【#にじクイ #65】"
+  description: "にじさんじ公式クイズ番組『にじクイ #65』生配信スペシャル（司会: ジョー・力一／セラフチーム: セラフ・ダズルガーデン、ましろ爻、ルイス・キャミー、星導ショウ、榊ネス／健屋チーム: 健屋花那、伏見ガク、マリア マリオネット、白砂あやね、ぽめろ・ぱんち／オリバーチーム: オリバー・エバンス、狂蘭メロコ、五十嵐梨花、水面まどか、ぷりん・らら・もーど）"
+  hostLiverId: rikiichi-joe
+  participantIds:
+    - rikiichi-joe
+    - seraph-dazzlegarden
+    - mashiro-meme
+    - luis-cammy
+    - sho-hoshirube
+    - nes-sakaki
+    - kana-sukoya
+    - gaku-fushimi
+    - maria-marionette
+    - ayane-shirasa
+    - pomelo-punch
+    - oliver-evans
+    - meloco-kyoran
+    - rika-igarashi
+    - madoka-minamo
+    - purin-lala-mode
+  publishedAt: 2026-09-17T10:59:06.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-VMk6WvMS3Uo
+  youtubeVideoId: VMk6WvMS3Uo
+  title: "【Party Animals】掴んで、殴って、投げ飛ばせ！4チーム対抗の大乱闘！【2D生配信】 #ロクフリにじさんじ"
+  description: "にじさんじ公式番組『LOCK ON FLEEK』Party Animals 4チーム対抗戦（レイン・パターソン&ローレン・イロアス、アルス・アルマル&加賀美ハヤト、一橋綾人&五木左京、白砂あやね&水面まどか／にじさんじ公式公開）"
+  hostLiverId: hayato-kagami
+  participantIds:
+    - lain-paterson
+    - lauren-iroas
+    - ars-almal
+    - hayato-kagami
+    - ayato-hitotsubashi
+    - sakyo-itsuki
+    - ayane-shirasa
+    - madoka-minamo
+  publishedAt: 2026-09-03T09:59:09.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Party Animals
+  isMembersOnly: false
+  addedVia: master

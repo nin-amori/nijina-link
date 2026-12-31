@@ -7954,3 +7954,199 @@
   sourceUrl: https://www.youtube.com/watch?v=W3aWAPqdPdA
   autoDerived: false
   addedVia: master
+
+- id: rel-game-enboys-mk-hex-sonny
+  fromLiverId: hex-haywire
+  toLiverId: sonny-brisko
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "EN男子マリカコラボ"
+  labelEn: "NIJI EN Boys Mario Kart Collab"
+  detailJa: "NIJISANJI EN男性ライバー12名のMario Kart 8コラボ配信にてヘックス・ヘイワイヤーとサニー・ブリスコーが共演。"
+  detailEn: "Hex Haywire and Sonny Brisko raced together in the 12-player NIJI EN Boys Mario Kart 8 collab."
+  sourceUrl: https://www.youtube.com/watch?v=ovftJV9Q3fU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-enboys-mk-hex-luca
+  fromLiverId: hex-haywire
+  toLiverId: luca-kaneshiro
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "EN男子マリカコラボ"
+  labelEn: "NIJI EN Boys Mario Kart Collab"
+  detailJa: "NIJISANJI EN男性ライバー12名のMario Kart 8コラボ配信にてヘックス・ヘイワイヤーとルカ・カネシロが共演。"
+  detailEn: "Hex Haywire and Luca Kaneshiro raced together in the 12-player NIJI EN Boys Mario Kart 8 collab."
+  sourceUrl: https://www.youtube.com/watch?v=ovftJV9Q3fU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-envalo-hex-ike
+  fromLiverId: hex-haywire
+  toLiverId: ike-eveland
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "NIJI EN 5v5 VALORANT カスタム"
+  labelEn: "NIJI EN 5v5 VALORANT Custom"
+  detailJa: "NIJISANJI EN 5v5 VALORANTカスタムロビー配信にてヘックス・ヘイワイヤーとアイク・イーヴランドが共演。"
+  detailEn: "Hex Haywire and Ike Eveland played together in the NIJISANJI EN 5v5 VALORANT custom lobby."
+  sourceUrl: https://www.youtube.com/watch?v=JeAFE2IeFxk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-tantancrab-hex-petra
+  fromLiverId: hex-haywire
+  toLiverId: petra-gurin
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Crab Game（Fulgur誕生日企画）"
+  labelEn: "Crab Game (Fulgur Birthday)"
+  detailJa: "Fulgur Ovid誕生日記念Crab Game大型コラボにてヘックス・ヘイワイヤーとペトラ・グリンが共演。"
+  detailEn: "Hex Haywire and Petra Gurin joined Fulgur Ovid's birthday Crab Game collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=zJ7q1eu-CQA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-crabgame-mysta-meloco
+  fromLiverId: mysta-rias
+  toLiverId: meloco-kyoran
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "EN×JP 40人 Crab Game"
+  labelEn: "EN×JP 40-Player Crab Game"
+  detailJa: "2023年8月のNIJISANJI EN×JP大型Crab Gameコラボにてミスタ・リアスと狂蘭メロコが共演。"
+  detailEn: "Mysta Rias and Meloco Kyoran joined the large-scale NIJISANJI EN×JP Crab Game collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=OcsTsfwj4CY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-crabgame-mysta-maria
+  fromLiverId: mysta-rias
+  toLiverId: maria-marionette
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "EN×JP 40人 Crab Game"
+  labelEn: "EN×JP 40-Player Crab Game"
+  detailJa: "2023年8月のNIJISANJI EN×JP大型Crab Gameコラボにてミスタ・リアスとマリア・マリオネットが共演。"
+  detailEn: "Mysta Rias and Maria Marionette joined the large-scale NIJISANJI EN×JP Crab Game collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=OcsTsfwj4CY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-crabgame-mysta-wen
+  fromLiverId: mysta-rias
+  toLiverId: wen-akagi
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "EN×JP 40人 Crab Game"
+  labelEn: "EN×JP 40-Player Crab Game"
+  detailJa: "2023年8月のNIJISANJI EN×JP大型Crab Gameコラボにてミスタ・リアスと赤城ウェンが共演。"
+  detailEn: "Mysta Rias and Wen Akagi joined the large-scale NIJISANJI EN×JP Crab Game collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=OcsTsfwj4CY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-ktane-kunai-ohjiyu
+  fromLiverId: kunai-nakasato
+  toLiverId: oh-jiyu
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "日本語爆弾解除コラボ"
+  labelEn: "Japanese Bomb Defusal Collab"
+  detailJa: "日本語進行でのKeep Talking and Nobody Explodes爆弾解除サシコラボで中里苦無とオ・ジユが協力。"
+  detailEn: "Kunai Nakasato and Oh Jiyu teamed up for a Japanese-language Keep Talking and Nobody Explodes collab."
+  sourceUrl: https://www.youtube.com/watch?v=EZeRtwQze9M
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourn-suika23-kunai-lain
+  fromLiverId: kunai-nakasato
+  toLiverId: lain-paterson
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "#NIJISuika2023 決勝対戦"
+  labelEn: "#NIJISuika2023 Finals Match"
+  detailJa: "国際スイカゲーム大会『#NIJISuika2023』DAY2 決勝トーナメントにて中里苦無とレイン・パターソンが対戦。"
+  detailEn: "Kunai Nakasato and Lain Paterson faced off in the #NIJISuika2023 Day 2 Finals."
+  sourceUrl: https://www.youtube.com/watch?v=9-IPmiRawKU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourn-suika23-kunai-seffyna
+  fromLiverId: kunai-nakasato
+  toLiverId: seffyna
+  directed: false
+  kind: tournament_team
+  scale: minor
+  labelJa: "#NIJISuika2023 Pool 8・決勝"
+  labelEn: "#NIJISuika2023 Pool 8 & Finals"
+  detailJa: "国際スイカゲーム大会『#NIJISuika2023』Pool 8およびDAY2 TOP 12にて中里苦無とセフィナが同卓・共演。"
+  detailEn: "Kunai Nakasato and Seffyna competed together in Pool 8 and Top 12 of #NIJISuika2023."
+  sourceUrl: https://www.youtube.com/watch?v=4HRirNiSSRQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijiqui65-madoka-rikiichi
+  fromLiverId: madoka-minamo
+  toLiverId: rikiichi-joe
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組: にじクイ #65"
+  labelEn: "Official Show: NijiQui #65"
+  detailJa: "生配信スペシャル『にじクイ秋の陣〜2026〜』にて水面まどかと司会ジョー・力一がスタジオ共演。"
+  detailEn: "Madoka Minamo and host Joe Rikiichi co-starred in the live special NijiQui #65."
+  sourceUrl: https://www.youtube.com/watch?v=BeuDqZ-sj2E
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijiqui65-ayane-kana
+  fromLiverId: ayane-shirasa
+  toLiverId: kana-sukoya
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "にじクイ #65 健屋チーム"
+  labelEn: "NijiQui #65 Team Sukoya"
+  detailJa: "生配信スペシャル『にじクイ秋の陣〜2026〜』にて白砂あやねと健屋花那が同じ健屋チームとして参戦。"
+  detailEn: "Ayane Shirasa and Kana Sukoya competed together on Team Sukoya in NijiQui #65."
+  sourceUrl: https://www.youtube.com/watch?v=BeuDqZ-sj2E
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lokufuri-madoka-hayato
+  fromLiverId: madoka-minamo
+  toLiverId: hayato-kagami
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組: LOCK ON FLEEK"
+  labelEn: "Official Show: LOCK ON FLEEK"
+  detailJa: "公式番組『LOCK ON FLEEK』Party Animals 4チーム対抗戦にて水面まどかと加賀美ハヤトが共演。"
+  detailEn: "Madoka Minamo and Hayato Kagami competed in the 4-team Party Animals battle on LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=VMk6WvMS3Uo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lokufuri-ayane-lauren
+  fromLiverId: ayane-shirasa
+  toLiverId: lauren-iroas
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組: LOCK ON FLEEK"
+  labelEn: "Official Show: LOCK ON FLEEK"
+  detailJa: "公式番組『LOCK ON FLEEK』Party Animals 4チーム対抗戦にて白砂あやねとローレン・イロアスが共演。"
+  detailEn: "Ayane Shirasa and Lauren Iroas competed in the 4-team Party Animals battle on LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=VMk6WvMS3Uo
+  autoDerived: false
+  addedVia: master
