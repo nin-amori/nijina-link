@@ -177,6 +177,7 @@ function stripCollabPromoBoilerplate(text: string): string {
     .replace(/@ayumuimazu0512/gi, " ")
     .replace(/Toru\s*Hidaka/gi, " ")
     .replace(/有栖\s*永真/g, " ")
+    .replace(/(?:如月\s*れん\s*[-–—:]?\s*)?(?:\bRen\s+Kisaragi\b|\bKisaragi\s+Ren\b)(?:\s*[-–—])?|如月\s*れん/gi, " ")
     .replace(/(?:Ayato\s*Shinozaki|篠崎\s*あやと)/gi, " ")
     .replace(/Lauren\s*Kaori/gi, " ")
     .replace(/Hana\s+no\s+Uta/gi, " ")
@@ -737,7 +738,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/valorant|ヴァロ|valo\s*部門|(?:team\s*rolen|麻倉シノ|おーめん).*にじクアドラ|にじクアドラ.*(?:team\s*rolen|麻倉シノ|おーめん)/i, "VALORANT"],
   [/\bgta\s*(?:6|vi)\b|grand\s*theft\s*auto\s*(?:6|vi)\b/i, "GTA VI"],
   [
-    /(?<![a-z0-9])gta(?:\s*(?:5|v))?(?![a-z0-9])|にじgta|ストグラ|vcr\s*story|#?vcrstory|#?vstcity|grand\s*theft\s*auto/i,
+    /(?<![a-z0-9])gta(?:\s*(?:5|v))?(?![a-z0-9])|にじgta|ストグラ|vcr\s*story|#?vcrstory|#?vstcity|(?<![a-z0-9])#?madtown(?:\s*[αβ])?(?![a-z0-9])|grand\s*theft\s*auto/i,
     "GTA V",
   ],
   [/マリカ|マリオカート|mario\s*kart/i, "Mario Kart"],
@@ -1000,7 +1001,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/cursed\s*companions/i, "Cursed Companions"],
   [/acts\s+of\s+blood/i, "Acts of Blood"],
   [/that'?s\s*not\s*my\s*neighbor/i, "That's Not My Neighbor"],
-  [/インボキア/i, "インボキア"],
+  [/インボ[キギ]ア|\binvokyr\b/i, "インボキア"],
   [/escape\s*from\s*playtime/i, "Escape from Playtime"],
   [/her\s*trees/i, "HER TREES: THE PUZZLE HOUSE"],
   [/\bhow\s+to\s+fish\b/i, "How To Fish"],
@@ -1097,6 +1098,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/(?:【|\[|\()\s*devour\s*(?:】|\]|\))|\bdevour\b/i, "Devour"],
   [/bird\s*roll\s*64/i, "Bird Roll 64"],
   [/\bplate\s*up\b|plateup!?/i, "PlateUp!"],
+  [/(?:【|［|\[)\s*誘拐事件\s*(?:】|］|\])|the\s*kidnapping\s*incident/i, "誘拐事件"],
 ];
 
 export interface InferGameTagOptions {

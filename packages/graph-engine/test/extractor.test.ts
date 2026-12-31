@@ -1603,6 +1603,27 @@ describe("collaborator extraction golden set", () => {
       dataset.livers
     );
     expect(verbFalsePositiveGuard.participantIds).toEqual(["kuzuha"]);
+
+    const renKisaragiGuard = extractCollaborators(
+      {
+        title: "【MADTOWNβ】エクスにチェイスの仕方を教わる伊波【にじさんじ/伊波ライ/エクス・アルビオ/クロノア/如月れん】",
+        description:
+          "エクス・アルビオ -Ex Albio- https://www.youtube.com/@ExAlbio\n如月れん -Ren kisaragi- https://www.youtube.com/@ren_kisaragi__",
+        hostLiverId: "rai-inami",
+      },
+      dataset.livers
+    );
+    expect(renKisaragiGuard.participantIds.sort()).toEqual(["ex-albio", "rai-inami"]);
+
+    const realRenZotto = extractCollaborators(
+      {
+        title: "【NIJISANJI EN】Among Us w/ Ren Zotto & Alban",
+        description: "Ren is imposter!",
+        hostLiverId: "alban-knox",
+      },
+      dataset.livers
+    );
+    expect(realRenZotto.participantIds.sort()).toEqual(["alban-knox", "ren-zotto"]);
   });
 });
 
@@ -2322,6 +2343,18 @@ describe("inferGameTag", () => {
       "Bird Roll 64"
     );
     expect(inferGameTag("【PLATE UP - TAG】the beauty and da be(a)st")).toBe("PlateUp!");
+  });
+
+  it("classifies インボギア/INVOKYR, MADTOWNβ, and 【誘拐事件】 while guarding generic kidnapping mentions", () => {
+    expect(
+      inferGameTag("【#たすかみ】1年振りでも緩い空気で殴り合うたすかみインボギア【鷹宮リオン/ましろ/風楽奏斗/倉持めると】")
+    ).toBe("インボキア");
+    expect(inferGameTag("【INVOKYR】4-player cursed dice survival")).toBe("インボキア");
+    expect(
+      inferGameTag("【MADTOWNβ】エクスにチェイスの仕方を教わる伊波【にじさんじ/伊波ライ/エクス・アルビオ】")
+    ).toBe("GTA V");
+    expect(inferGameTag("【誘拐事件】ビックリシーンまとめ")).toBe("誘拐事件");
+    expect(inferGameTag("ニュースで見た誘拐事件について話す雑談")).toBeUndefined();
   });
 
   it("returns undefined for unmatched text", () => {

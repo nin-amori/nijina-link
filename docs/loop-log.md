@@ -1290,6 +1290,19 @@
   - 次期疎結合帯（`degree = 35〜36` 帯: `rayon`, `klara-charmwood`, `kunai-nakasato`, `axia-krone`, `chitose-kudou`, `zeal-ginjoka`, `kaelix-debonair`）の実在コラボ拡充検討
   - D1 の Loop C キューおよび `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 123（2026-12-31）— 日次自律ループ: 切り抜き外部勢誤検出ガード（如月れん→`ren-zotto`）＆ `inferGameTag` 精度改善（インボギア/`MADTOWNβ`/`誘拐事件`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `8,896` 件・D1切り抜き `574` 件・公開配信 `6,382` 件 / `12,418` エッジ / 越境 `3,198` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: メン限混入 `0` 件・ゼロ配信ライバー `0` 名）・`/api/clips`（`200`: 全 `574` 件・メン限混入 `0` 件）・`/api/metrics`（`200`）・`/changelog`・`/stats`・`/livers`・`/feed.xml`・`/sitemap.xml`（すべて `200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run（Loop B 4 件・Loop C 1 件）すべて Green。一方、前回候補の新着配信・全切り抜き抽出点検で、① `rss-rEj-S7XIBq0`（「たすかみインボギア」）のゲームタグ未付与、② `【MADTOWNβ】` 切り抜き 4 件（`clip-4We6omp3yx8`, `clip-AP3F0bYYQPk`, `clip-BRIZxWSWXeY`, `clip-l2t2b98zoxM`）の `GTA V` 未分類および `clip-l2t2b98zoxM` 概要欄 `如月れん -Ren kisaragi-` による `ren-zotto` 誤検出、③ `clip-15jcXzUnm0E`（`【誘拐事件】`）の未分類を特定
+- **抽出・ゲームタグ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `stripCollabPromoBoilerplate` に外部 VTuber `如月れん` / `Ren Kisaragi` / `Kisaragi Ren` の除外ルールを追加し、`ren-zotto` への誤検出を解消（`Ren Zotto` 本人検出は維持）
+  - `GAME_TAG_RULES` を改善：① `インボ[キギ]ア|\binvokyr\b` → `"インボキア"`、② `GTA V` ルールに `(?<![a-z0-9])#?madtown(?:\s*[αβ])?(?![a-z0-9])` を追加、③ `(?:【|［|\[)\s*誘拐事件\s*(?:】|］|\])|the\s*kidnapping\s*incident` → `"誘拐事件"` を追加（雑談の一般語「誘拐事件」には誤爆しない括弧・英題境界付き）
+  - 本番 `6,382` 配信・`574` 切り抜き全件に対する差分検証で、配信ゲームタグ `+1` 件（`rss-rEj-S7XIBq0` → `インボキア`）・切り抜きゲームタグ `+5` 件（`MADTOWNβ` 4 件 → `GTA V`、`clip-15jcXzUnm0E` → `誘拐事件`）・誤検出除去 `1` 件（`clip-l2t2b98zoxM` の `ren-zotto` 除去）・意図しない変更 `0` 件を確認
+  - ゴールデンセット 1 ケース（計 `38` ケース）・`extractor.test.ts`（`103` テスト）・`clips.test.ts`（`13` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 188/188 PASS**）、`pnpm run build` PASS（ローカル `6,382` 配信 / `12,443` エッジ / 越境 `3,201` / `41` インサイト / `sitemap.xml` `19,167` URL / Worker SSR `1,549.13 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6382 -> 6382`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 35〜36` 帯: `rayon`, `klara-charmwood`, `kunai-nakasato`, `axia-krone`, `chitose-kudou`, `zeal-ginjoka`, `kaelix-debonair`）の実在コラボ拡充検討
+  - Loop B 反映後の `rss-rEj-S7XIBq0`・`MADTOWNβ`・`誘拐事件`・`clip-l2t2b98zoxM` 本番状態確認、および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

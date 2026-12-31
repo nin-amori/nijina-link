@@ -521,4 +521,33 @@ describe("unofficial clip extraction & verification", () => {
     ]);
     expect(refreshed.gameTag).toBe("GTA V");
   });
+
+  it("refreshes MADTOWNβ clips to drop external 如月れん -Ren kisaragi- false positive and infer GTA V", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const madtownClip: UnofficialClip = {
+      id: "clip-TESTmadtown01",
+      youtubeVideoId: "TESTmadt01",
+      title: "【MADTOWNβ】エクスにチェイスの仕方を教わる伊波【にじさんじ/伊波ライ/エクス・アルビオ/クロノア/如月れん】",
+      description:
+        "元動画 https://www.youtube.com/live/eyZRRSJ700I\nエクス・アルビオ -Ex Albio- https://www.youtube.com/@ExAlbio\n如月れん -Ren kisaragi- https://www.youtube.com/@ren_kisaragi__",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "eyZRRSJ700I",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=eyZRRSJ700I",
+      sourceChannelId: "UCX7YkU9nEeaoZbkVLVajcMg",
+      sourceChannelKind: "liver",
+      sourceLiverId: "rai-inami",
+      participantIds: ["rai-inami", "ren-zotto", "ex-albio"],
+      publishedAt: "2026-12-30T00:00:00Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    const refreshed = refreshAutoSyncedClipMetadata(madtownClip, repoLivers);
+    expect(refreshed.participantIds.sort()).toEqual(["ex-albio", "rai-inami"]);
+    expect(refreshed.gameTag).toBe("GTA V");
+  });
 });

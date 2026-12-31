@@ -348,5 +348,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["mito-tsukino"],
     "expectedExcluded": false
+  },
+  {
+    "id": "no-false-positive-external-ren-kisaragi-for-ren-zotto",
+    "title": "【MADTOWNβ】エクスにチェイスの仕方を教わる伊波【にじさんじ/伊波ライ/エクス・アルビオ/クロノア/如月れん】",
+    "description": "伊波ライ https://www.youtube.com/@InamiRai エクス・アルビオ https://www.youtube.com/@ExAlbio 如月れん -Ren kisaragi- https://www.youtube.com/@ren_kisaragi__",
+    "hostLiverId": "rai-inami",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["ex-albio", "rai-inami"],
+    "expectedExcluded": false
   }
 ]
