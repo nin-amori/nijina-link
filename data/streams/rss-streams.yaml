@@ -5079,9 +5079,10 @@
   hostLiverId: belmond-banderas
   participantIds:
     - belmond-banderas
+    - oliver-evans
   publishedAt: 2026-12-28T01:41:07.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: Street Fighter 6
   isMembersOnly: false
@@ -20450,9 +20451,10 @@
   hostLiverId: ange-katrina
   participantIds:
     - ange-katrina
+    - toko-inui
   publishedAt: 2026-12-23T09:00:20.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -39989,6 +39991,8 @@
   hostLiverId: uki-violeta
   participantIds:
     - uki-violeta
+    - shu-yamino
+    - petra-gurin
   publishedAt: 2026-12-14T04:00:01.000Z
   status: archive
   streamType: music
@@ -43079,6 +43083,8 @@
   hostLiverId: sophia-valentine
   participantIds:
     - sophia-valentine
+    - kanae
+    - kanato-fura
     - rai-inami
     - reina
   publishedAt: 2026-12-12T12:15:58.000Z
@@ -44434,6 +44440,8 @@
   hostLiverId: sophia-valentine
   participantIds:
     - sophia-valentine
+    - kanae
+    - kanato-fura
     - rai-inami
     - reina
   publishedAt: 2026-12-11T17:02:35.000Z
@@ -46073,6 +46081,8 @@
   hostLiverId: sophia-valentine
   participantIds:
     - sophia-valentine
+    - kanae
+    - kanato-fura
     - rai-inami
     - reina
   publishedAt: 2026-12-10T17:50:32.000Z
@@ -47934,6 +47944,8 @@
   hostLiverId: sophia-valentine
   participantIds:
     - sophia-valentine
+    - kanae
+    - kanato-fura
     - rai-inami
     - reina
   publishedAt: 2026-12-09T15:04:07.000Z
@@ -55420,6 +55432,7 @@
   hostLiverId: maria-marionette
   participantIds:
     - maria-marionette
+    - enna-alouette
   publishedAt: 2026-12-04T08:38:43.000Z
   status: archive
   streamType: music
@@ -65439,9 +65452,10 @@
   hostLiverId: shu-yamino
   participantIds:
     - shu-yamino
+    - uki-violeta
   publishedAt: 2026-11-19T12:22:04.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -66250,9 +66264,10 @@
   hostLiverId: shu-yamino
   participantIds:
     - shu-yamino
+    - uki-violeta
   publishedAt: 2026-11-16T15:01:30.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -74923,6 +74938,7 @@
   hostLiverId: enna-alouette
   participantIds:
     - enna-alouette
+    - maria-marionette
   publishedAt: 2026-09-25T12:07:52.000Z
   status: archive
   streamType: music
@@ -89867,6 +89883,8 @@
   hostLiverId: doppio-dropscythe
   participantIds:
     - doppio-dropscythe
+    - elira-pendora
+    - maria-marionette
   publishedAt: 2026-02-26T13:28:10.000Z
   status: archive
   streamType: music

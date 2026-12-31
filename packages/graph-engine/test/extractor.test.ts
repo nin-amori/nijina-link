@@ -1542,6 +1542,69 @@ describe("collaborator extraction golden set", () => {
     expect(realArsCollabPreserved.participantIds.sort()).toEqual(["ars-almal", "ex-albio"]);
   });
 
+  it("matches spaceless multi-word English #hashtags while ignoring URL fragments and single-word game tags, and matches 風楽/戌亥/オリバ・エバンス", () => {
+    const danceHashtags = extractCollaborators(
+      {
+        title: "「HOT LIMIT (Overture ver.) #MariaMarionette #EnnaAlouette 」 #にじさんじ",
+        description: "More clips at https://example.com/archive#ukivioleta and #naraka bladepoint",
+        hostLiverId: "enna-alouette",
+      },
+      dataset.livers
+    );
+    expect(danceHashtags.participantIds.sort()).toEqual([
+      "enna-alouette",
+      "maria-marionette",
+    ]);
+
+    const shortHashtags = extractCollaborators(
+      {
+        title: "ソーラン節 自由形 ft. #UkiVioleta #ShuYamino",
+        description: "",
+        hostLiverId: "shu-yamino",
+      },
+      dataset.livers
+    );
+    expect(shortHashtags.participantIds.sort()).toEqual(["shu-yamino", "uki-violeta"]);
+
+    const furaQuadra = extractCollaborators(
+      {
+        title:
+          "【 VALORANT 】#にじクアドラ 本番れつご～！✨ w/叶さん、風楽さん、伊波さん、Rei7さん、Pepperさん 【 ソフィア・ヴァレンタイン / にじさんじ 】",
+        description: "",
+        hostLiverId: "sophia-valentine",
+      },
+      dataset.livers
+    );
+    expect(furaQuadra.participantIds.sort()).toEqual([
+      "kanae",
+      "kanato-fura",
+      "rai-inami",
+      "reina",
+      "sophia-valentine",
+    ]);
+
+    const inuiBokura = extractCollaborators(
+      {
+        title: "戌亥にライン越えの刺し方をされて配信を終わらせるアンジュ・カトリーナ #にじさんじ #切り抜き",
+        description: "",
+        hostLiverId: "ange-katrina",
+      },
+      dataset.livers
+    );
+    expect(inuiBokura.participantIds.sort()).toEqual(["ange-katrina", "toko-inui"]);
+
+    const oliverTypo = extractCollaborators(
+      {
+        title:
+          "【STREET FIGHTER 6】アルジュンの凶悪な戦い方を伝授してもらおう！【ベルモンド・バンデラス/オリバ・エバンス/にじさんじ】",
+        description: "",
+        hostLiverId: "belmond-banderas",
+      },
+      dataset.livers
+    );
+    expect(oliverTypo.participantIds.sort()).toEqual(["belmond-banderas", "oliver-evans"]);
+  });
+
   it("does not exclude public streams with channel membership perk boilerplate", () => {
     const promoCases = [
       {

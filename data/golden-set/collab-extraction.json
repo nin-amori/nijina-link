@@ -401,5 +401,32 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["kanae"],
     "expectedExcluded": false
+  },
+  {
+    "id": "english-spaceless-name-hashtags-and-url-fragment-guard",
+    "title": "#にじたうんでまちあわせ 踊ってみた !! 🔮🐧👟",
+    "description": "Original: https://youtu.be/dgM2nDi4cHs#elirapendora #ukivioleta #shuyamino #petragurin #nijisanji_en",
+    "hostLiverId": "uki-violeta",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["petra-gurin", "shu-yamino", "uki-violeta"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "japanese-surname-and-variant-aliases-fura-inui-oliver",
+    "title": "【 VALORANT 】#にじクアドラ 本番れつご～！✨ w/叶さん、風楽さん、伊波さん、Rei7さん 【 ソフィア・ヴァレンタイン / にじさんじ 】",
+    "description": "違う星のぼくらでは戌亥とアンジュ、スト6はオリバ・エバンス視点も！",
+    "hostLiverId": "sophia-valentine",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [
+      "ange-katrina",
+      "kanae",
+      "kanato-fura",
+      "oliver-evans",
+      "rai-inami",
+      "reina",
+      "sophia-valentine",
+      "toko-inui"
+    ],
+    "expectedExcluded": false
   }
 ]

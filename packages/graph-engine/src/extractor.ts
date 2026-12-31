@@ -412,12 +412,17 @@ function collapseAsciiHandleKey(raw: string): string {
 }
 
 /**
- * Builds an unambiguous lookup from collapsed FirstLast / LastFirst English
- * names (length >= 5) to liver IDs for YouTube @handle mention matching.
+ * Builds unambiguous lookups from collapsed English names to liver IDs:
+ * - `handleMap`: single-word and FirstLast/LastFirst names (length >= 5) for `@handle` mentions
+ * - `multiWordMap`: multi-word FirstLast/LastFirst names (length >= 5) for `#hashtag` mentions
  */
-function buildUniqueCollapsedHandleMap(livers: Liver[]): Map<string, string> {
+function buildUniqueCollapsedHandleMaps(livers: Liver[]): {
+  handleMap: Map<string, string>;
+  multiWordMap: Map<string, string>;
+} {
   const counts = new Map<string, number>();
   const target = new Map<string, string>();
+  const multiWordKeys = new Set<string>();
 
   for (const liver of livers) {
     const parts = liver.nameEn.trim().split(/\s+/).filter(Boolean);
@@ -425,11 +430,13 @@ function buildUniqueCollapsedHandleMap(livers: Liver[]): Map<string, string> {
     const collapsed = collapseAsciiHandleKey(parts.join(""));
     if (collapsed.length >= 5 && !GENERIC_COLLAB_ALIAS_SKIP.has(collapsed)) {
       keys.add(collapsed);
+      if (parts.length >= 2) multiWordKeys.add(collapsed);
     }
     if (parts.length === 2) {
       const reversed = collapseAsciiHandleKey(`${parts[1]}${parts[0]}`);
       if (reversed.length >= 5 && !GENERIC_COLLAB_ALIAS_SKIP.has(reversed)) {
         keys.add(reversed);
+        multiWordKeys.add(reversed);
       }
     }
     for (const key of keys) {
@@ -438,28 +445,34 @@ function buildUniqueCollapsedHandleMap(livers: Liver[]): Map<string, string> {
     }
   }
 
-  const unique = new Map<string, string>();
+  const handleMap = new Map<string, string>();
+  const multiWordMap = new Map<string, string>();
   for (const [key, count] of counts.entries()) {
     if (count === 1) {
       const id = target.get(key);
-      if (id) unique.set(key, id);
+      if (id) {
+        handleMap.set(key, id);
+        if (multiWordKeys.has(key)) multiWordMap.set(key, id);
+      }
     }
   }
-  return unique;
+  return { handleMap, multiWordMap };
 }
 
-function extractMentionedHandleLiverIds(
+function extractMentionedCollapsedTagLiverIds(
   text: string,
-  uniqueHandleMap: Map<string, string>
+  lookupMap: Map<string, string>,
+  prefix: "@" | "#"
 ): Set<string> {
   const matched = new Set<string>();
-  const re = /(?<![a-z0-9_])@([a-z0-9_.-]{5,})(?![a-z0-9_])/gi;
+  const tokenBody = prefix === "@" ? "[a-z0-9_.-]{5,}" : "[a-z0-9_]{5,}";
+  const re = new RegExp(`(?<![a-z0-9_])${prefix}(${tokenBody})(?![a-z0-9_])`, "gi");
   for (const match of text.matchAll(re)) {
     const rawHandle = match[1];
     if (!rawHandle) continue;
     const stripped = rawHandle.replace(HANDLE_BRANCH_SUFFIX_RE, "");
     const key = collapseAsciiHandleKey(stripped);
-    const liverId = uniqueHandleMap.get(key);
+    const liverId = lookupMap.get(key);
     if (liverId) matched.add(liverId);
   }
   return matched;
@@ -652,8 +665,13 @@ export function extractCollaborators(
     .trim();
   const normalizedNoUrl = rawNoUrl.toLowerCase();
   const ambiguousAliases = buildAmbiguousAliasSet(livers);
-  const uniqueHandleMap = buildUniqueCollapsedHandleMap(livers);
-  const mentionedHandleIds = extractMentionedHandleLiverIds(cleanedForCollab, uniqueHandleMap);
+  const { handleMap, multiWordMap } = buildUniqueCollapsedHandleMaps(livers);
+  const mentionedHandleIds = extractMentionedCollapsedTagLiverIds(cleanedForCollab, handleMap, "@");
+  const mentionedHashtagIds = extractMentionedCollapsedTagLiverIds(
+    cleanedForCollab.replace(URL_RE, " "),
+    multiWordMap,
+    "#"
+  );
 
   const participants = new Set<string>([stream.hostLiverId]);
   const matchedBy: Record<string, string[]> = {};
@@ -686,6 +704,9 @@ export function extractCollaborators(
     }
     if (mentionedHandleIds.has(liver.id)) {
       reasons.push("youtube_handle");
+    }
+    if (mentionedHashtagIds.has(liver.id)) {
+      reasons.push("name_hashtag");
     }
 
     const candidates = [liver.nameJa, liver.nameEn, ...liver.aliases];

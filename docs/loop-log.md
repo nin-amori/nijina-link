@@ -1426,6 +1426,19 @@
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `zeal-ginjoka`, `taiga-kaminaga`, `ryuichiro-yamada`, `roa-yuzuki`, `sayo-amemori`）の実在コラボ拡充検討
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 134（2027-01-01）— 日次自律ループ: 英語連結ハッシュタグ `#FirstLast` コラボ抽出＆欠落苗字・表記揺れエイリアス補完（`風楽`/`戌亥`/`オリバ・エバンス`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,114` 件・D1切り抜き `657` 件・公開配信 `6,482` 件 / `12,837` エッジ / 越境 `3,344` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: `42` インサイト・メン限混入 `0` 件・ゼロ配信ライバー `0` 名・Loop 133 対象 `rss-_e-Y01ryfDA` 単独化および `rss--NTZHIiiWXg` `雀魂` / `rss-o0qDlvYRVqk` `違う星のぼくら` / `rss-L3joUNBxjz0` `Home Sweet Home` 反映確認）、`/api/clips`（`200`: D1 合計 `650` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（Loop B `53002829908`・`52993977196`・`52986055408`・`52976651816`・Loop C `52976577932`）すべて Green。一方、本番 `6,482` 配信・`650` 切り抜き全件のコラボ抽出監査で、① `#UkiVioleta`・`#ShuYamino`・`#PetraGurin`・`#EnnaAlouette`・`#MariaMarionette`・`#EliraPendora` 等の英語連結ハッシュタグ（`FirstLast` 形式）が `@handle` のみ対象のため `6` 配信（`8` リンク）で抽出漏れしていた点、② `data/livers/jp.yaml` で `kanato-fura` に `風楽`（`#にじクアドラ` 4 配信で `w/叶さん、風楽さん、伊波さん` 漏れ）・`toko-inui` に `戌亥`（`rss-o0qDlvYRVqk` 漏れ）・`oliver-evans` に `オリバ・エバンス`（`rss-nr7uAp5LWxM` 長音抜けタイトル漏れ）が未登録だった点を特定
+- **抽出・マスタ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/livers/jp.yaml`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `buildUniqueCollapsedHandleMaps` / `extractMentionedCollapsedTagLiverIds` を共通化し、`@handle` 照合に加えて URL 除去後テキスト上の複数語英語連結 `#FirstLast` / `#LastFirst` ハッシュタグを曖昧さゼロ（一意多語のみ）で抽出する `name_hashtag` 照合を追加（単一語ゲームタグ `#naraka` や URL フラグメントは除外）
+  - `data/livers/jp.yaml` の `aliases` に `戌亥`（`toko-inui`）・`風楽`（`kanato-fura`）・`オリバ・エバンス`（`oliver-evans`）を追加
+  - 本番 `6,482` 配信・`650` 切り抜き全件照合で **真陽性 `14` リンク（`12` 配信）補完・既存リンク削除 `0` 件・誤検出 `0` 件** を確認し、`data/streams/rss-streams.yaml` の対象 `12` 配信を更新
+  - `data/golden-set/collab-extraction.json` に 2 ケース（計 `44` ケース）、`extractor.test.ts` に回帰テスト 1 件（5 ケース・計 `116` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 204/204 PASS**）、`pnpm run build` PASS（ローカル `6,478` 配信 / `12,866` エッジ / 越境 `3,347` / `sitemap.xml` `19,686` URL / メン限混入 `0` 件 / Worker SSR `1,551.68 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6482 -> 6478`）
+- **次回候補**:
+  - Loop B 反映後の `rss-KV5K1hjiFSs`・`rss-JFJW-BRLh5Q`・`rss-3ZPKtCSpaPQ`・`rss-Nx6Xu_RGjYU`・`rss-zfR9dV7JG8g`・`rss-YJ_22Dszl_s`（英語連結 `#FirstLast` 補完）および `rss-Marwe6M8wzc` 等 4 件（`kanato-fura` 補完）・`rss-o0qDlvYRVqk`（`toko-inui` 補完）・`rss-nr7uAp5LWxM`（`oliver-evans` 補完）の本番 `/api/snapshot` 反映確認
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `zeal-ginjoka`, `taiga-kaminaga`, `ryuichiro-yamada`, `roa-yuzuki`, `sayo-amemori`）の実在コラボ拡充検討
+  - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
