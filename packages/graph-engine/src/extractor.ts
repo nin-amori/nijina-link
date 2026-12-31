@@ -322,6 +322,10 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       " "
     )
     .replace(/📹?\s*製作者様\s*mugi様/gi, " ")
+    .replace(/◆\s*Editor\s+Kou\s*\(\s*@kousubs\s*\)/gi, " ")
+    .replace(/\bTN\s*credit\s*[：:]\s*Luis\b/gi, " ")
+    .replace(/素敵なサムネイルありがとうございます[！!]?\s*[^\n：:@]{1,24}?様(?=\s|$|https?:\/\/)/g, " ")
+    .replace(/\bZerpent\s+animation\s+by\s+Momo\s+Shi\b/gi, " ")
     .replace(/\bSou\s+@niconicoSou/gi, " ")
     .replace(/MORE\s+DOPPIO\s+SONGS[\s\S]{0,600}?(?=━━|☆━|⭒|【|$)/gi, " ")
     .replace(/👔\s*By\s+The\s+Beat\s*✧[-—\s☾✧]+[\s\S]{0,480}?(?=\s+(?:ft\.|▽|※|【)|$)/gi, " ")
@@ -684,6 +688,12 @@ export function extractCollaborators(
     }
 
     const candidates = [liver.nameJa, liver.nameEn, ...liver.aliases];
+    if (liver.nameJa.includes("・")) {
+      const dotlessJa = liver.nameJa.replace(/・/g, "");
+      if (dotlessJa.length >= 5) {
+        candidates.push(dotlessJa);
+      }
+    }
     for (const candidate of candidates) {
       const c = normalize(candidate);
       if (ambiguousAliases.has(c)) continue;
@@ -1104,6 +1114,9 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
     /テイルズ\s*オブ|\btales\s+of\s+(?:the\s+abyss|vesperia|symphonia|berseria|arise|xillia|graces|innocence|hearts|zestiria|phantasia|destiny|eternia|rebirth|legendia)\b/i,
     "テイルズ オブ",
   ],
+  [/pico\s*park|ピコパーク/i, "PICO PARK"],
+  [/voidling\s*bound/i, "Voidling Bound"],
+  [/\bdrain\s*sim\b|drainsim/i, "DrainSim"],
 ];
 
 export interface InferGameTagOptions {

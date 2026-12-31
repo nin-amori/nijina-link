@@ -366,5 +366,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["lunlun", "meloco-kyoran"],
     "expectedExcluded": false
+  },
+  {
+    "id": "dotless-japanese-names-and-external-credit-guards",
+    "title": "楽団V!VOで #にじたうんでまちあわせ #shorts 【鈴木勝・エリーコニファー・セラフダズルガーデン・立伝都々・えま★おうがすと/にじさんじ】",
+    "description": "◆Editor Kou (@kousubs)\nTN credit: Luis\n素敵なサムネイルありがとうございます！ Sou 様 https://x.com/example\nZerpent animation by Momo Shi",
+    "hostLiverId": "emma-august",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["eli-conifer", "emma-august", "masaru-suzuki", "seraph-dazzlegarden", "toto-tachitsute"],
+    "expectedExcluded": false
   }
 ]

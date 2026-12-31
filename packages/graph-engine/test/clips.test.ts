@@ -614,4 +614,53 @@ describe("unofficial clip extraction & verification", () => {
     };
     expect(refreshAutoSyncedClipMetadata(talesClip, repoLivers).gameTag).toBe("テイルズ オブ");
   });
+
+  it("refreshes clips to capture dotless names (アルスアルマル/エクスアルビオ/セラフダズルガーデン) and infer PICO PARK", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const dotlessClip: UnofficialClip = {
+      id: "clip-TESTdotless1",
+      youtubeVideoId: "TESTdotl01",
+      title:
+        "【VCR STORY】出所後の無線で衝撃の事実を知り絶望する葛葉【切り抜き/にじさんじ/狂蘭メロコ/魔界ノりりむ/アルスアルマル/GTA】",
+      description: "#エクスアルビオ #セラフダズルガーデン",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "xgjd-ovKr0U",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=xgjd-ovKr0U",
+      sourceChannelId: "UCSFCh5NL4qXrAy9u-u2lX3g",
+      sourceChannelKind: "liver",
+      sourceLiverId: "kuzuha",
+      participantIds: ["kuzuha"],
+      publishedAt: "2026-12-31T08:00:07Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    const refreshedDotless = refreshAutoSyncedClipMetadata(dotlessClip, repoLivers);
+    expect(refreshedDotless.participantIds.sort()).toEqual([
+      "ars-almal",
+      "ex-albio",
+      "kuzuha",
+      "meloco-kyoran",
+      "ririmu-makaino",
+      "seraph-dazzlegarden",
+    ]);
+    expect(refreshedDotless.gameTag).toBe("GTA V");
+
+    const picoParkClip: UnofficialClip = {
+      ...dotlessClip,
+      id: "clip-TESTpico001",
+      youtubeVideoId: "TESTpico01",
+      title: "[SONIC PICO PARK COLLAB] The Most Stressful Collab Between By The Beat & Krisisis!",
+      description: "",
+      sourceChannelKind: "official_channel",
+      sourceLiverId: undefined,
+      sourceOfficialChannelId: "nijisanji-official",
+      participantIds: ["zeal-ginjoka"],
+    };
+    expect(refreshAutoSyncedClipMetadata(picoParkClip, repoLivers).gameTag).toBe("PICO PARK");
+  });
 });

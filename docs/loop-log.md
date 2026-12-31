@@ -1351,6 +1351,19 @@
   - 残余疎結合帯（`degree = 36〜38` 帯: `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `mone-kozue`, `hex-haywire`, `ryu-hari`, `ryoma-barrenwort` および `39` 帯）の実在コラボ拡充検討
   - D1 の Loop C キューおよび `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 128（2026-12-31）— 日次自律ループ: 中黒省略表記（`・`なし）自動コラボ抽出・外部制作者クレジット誤検出ガード・`inferGameTag` 拡充（`PICO PARK`/`Voidling Bound`/`DrainSim`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,028` 件・D1切り抜き `625` 件・公開配信 `6,441` 件 / `12,494` エッジ / 越境 `3,218` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`、D1 `submissions`: `verified_tier1` 2 件・`pending` 0 件）、`/api/snapshot`（`200`: `44` インサイト・`gameTag` `2,584 / 6,441` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: `626` 件・メン限混入 `0` 件）、`/api/metrics`（`200`）・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run（すべて `Loop B`）Green。一方、本番 `6,441` 配信・`626` 切り抜き全件を監査した結果、① 中黒 `・` を含むライバー名についてハッシュタグ・連結タイトル（`#セラフダズルガーデン`, `#リゼヘルエスタ`, `#シスタークレア`, `アルスアルマル`, `エクスアルビオ`, `エリーコニファー`, `ぷりんららもーど`）で **配信 `7` 件・切り抜き `3` 件（計 `10` 件・`11` リンク）** が抽出漏れしていた点、② `clip-r4JHPboO4x8` / `clip-wGj_-q1Bq_o` の `PICO PARK`、および `rss-FaQ7ZjWNc3I` の `Voidling Bound`、`rss-nmgKcC9w6F0` の `DrainSim` が `GAME_TAG_RULES` 未登録のため未分類となっていた点を特定
+- **抽出・ゲームタグ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `extractCollaborators` で `liver.nameJa` に中黒 `・` を含む場合、除去後 5 文字以上のドット省略表記を自動照合候補に追加（3〜4 文字の `イロハ`・`ソナギ` 等の誤検出は除外、本番 `6,441` 配信・`626` 切り抜き照合で真陽性 `11` リンク補完・誤検出 `0` 件を確認）
+  - `stripCollabDescriptionBoilerplate` に外部制作者クレジット誤検出ガード（`◆Editor Kou (@kousubs)`, `TN credit: Luis`, `素敵なサムネイルありがとうございます！ ...様`, `Zerpent animation by Momo Shi`）を追加
+  - `GAME_TAG_RULES` に `PICO PARK`（`pico\s*park|ピコパーク`）・`Voidling Bound`・`DrainSim` を追加
+  - `data/golden-set/collab-extraction.json`（計 `40` ケース）・`extractor.test.ts`（`108` テスト）・`clips.test.ts`（`15` テスト）に回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 195/195 PASS**）、`pnpm run build` PASS（ローカル `6,441` 配信 / `12,521` エッジ / 越境 `3,221` / `41` インサイト / `sitemap.xml` `19,304` URL / Worker SSR `1,549.56 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6441 -> 6441`）
+- **次回候補**:
+  - Loop B 反映後の `clip-r4JHPboO4x8` / `clip-wGj_-q1Bq_o`（`PICO PARK`）・`rss-FaQ7ZjWNc3I`（`Voidling Bound`）・中黒省略表記 10 件（`clip-K_4knnmcdWU` / `clip-IECtWaH6_pY` / `clip-gmCv1GNwg7E` / `rss-346rhBXiJac` / `rss-u-2FCKdaaW8` 等）の本番反映確認
+  - 残余疎結合帯（`degree = 36〜38` 帯: `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `mone-kozue`, `hex-haywire`, `ryu-hari`, `ryoma-barrenwort` および `39` 帯）の実在コラボ拡充検討
+  - D1 の Loop C キューおよび `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

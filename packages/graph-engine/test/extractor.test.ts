@@ -1423,6 +1423,48 @@ describe("collaborator extraction golden set", () => {
     expect(petraRealCollabPreserved.participantIds.sort()).toEqual(["freodore", "petra-gurin"]);
   });
 
+  it("matches dotless Japanese names (>= 5 chars) in hashtags/titles and guards external editor/TN/animation credits", () => {
+    const dotlessHashtagAndList = extractCollaborators(
+      {
+        title: "楽団V!VOで #にじたうんでまちあわせ #shorts 【鈴木勝・エリーコニファー・セラフダズルガーデン・立伝都々・えま★おうがすと/にじさんじ】",
+        description: "#シスタークレア #リゼヘルエスタ #ぷりんららもーど",
+        hostLiverId: "emma-august",
+      },
+      dataset.livers
+    );
+    expect(dotlessHashtagAndList.participantIds.sort()).toEqual([
+      "eli-conifer",
+      "emma-august",
+      "lize-helesta",
+      "masaru-suzuki",
+      "purin-lala-mode",
+      "seraph-dazzlegarden",
+      "sister-claire",
+      "toto-tachitsute",
+    ]);
+
+    const shortDotlessNotMatched = extractCollaborators(
+      {
+        title: "イロハ歌の練習をする雑談枠",
+        description: "ソナギという単語のメモ",
+        hostLiverId: "mito-tsukino",
+      },
+      dataset.livers
+    );
+    expect(shortDotlessNotMatched.participantIds).toEqual(["mito-tsukino"]);
+
+    const externalCreatorCreditsGuarded = extractCollaborators(
+      {
+        title: "Solo Highlight Clip",
+        description:
+          "◆Editor Kou (@kousubs)\nTN credit: Luis\n素敵なサムネイルありがとうございます！ Sou 様 https://x.com/sou_tn\nZerpent animation by Momo Shi",
+        hostLiverId: "millie-parfait",
+      },
+      dataset.livers
+    );
+    expect(externalCreatorCreditsGuarded.participantIds).toEqual(["millie-parfait"]);
+  });
+
   it("guards clipper permission footers (勇気ちひろさん切り抜き許諾済み) and generic まる alias false positives while preserving real collabs", () => {
     const maruExternalClip = extractCollaborators(
       {
@@ -2371,6 +2413,19 @@ describe("inferGameTag", () => {
     ).toBe("テイルズ オブ");
     expect(inferGameTag("Tales of the Abyss blind playthrough")).toBe("テイルズ オブ");
     expect(inferGameTag("Tales of friendship and snacks")).toBeUndefined();
+  });
+
+  it("classifies PICO PARK, Voidling Bound, and DrainSim safely", () => {
+    expect(
+      inferGameTag("[SONIC PICO PARK COLLAB] The Most Stressful Collab Between By The Beat & Krisisis!")
+    ).toBe("PICO PARK");
+    expect(
+      inferGameTag("トロールスイッチが入ってしまったケイリクスに振り回されるBY THE BEAT×Krisisisソニックピコパークコラボ")
+    ).toBe("PICO PARK");
+    expect(
+      inferGameTag(`【Voidling Bound】 Rai Galilei's: "It mi, im the creatura" #1【NIJISANJI】`)
+    ).toBe("Voidling Bound");
+    expect(inferGameTag("【DrainSim】深夜に街の水を抜きまくる")).toBe("DrainSim");
   });
 
   it("returns undefined for unmatched text", () => {
