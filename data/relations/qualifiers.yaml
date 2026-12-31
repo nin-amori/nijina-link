@@ -8444,3 +8444,269 @@
   sourceUrl: https://www.youtube.com/watch?v=GFedJXD9LSc
   autoDerived: false
   addedVia: master
+
+- id: rel-game-corekeeper-nana-kanae
+  fromLiverId: nana-tamanoi
+  toLiverId: kanae
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: #特級キーパーズ Core Keeper"
+  labelEn: "Game Collab: Core Keeper"
+  detailJa: "蝸堂みかる・叶・小柳ロウ・珠乃井ナナ・城瀬いすみの5名によるCore Keeperコラボ（#特級キーパーズ）で共演。"
+  detailEn: "Nana Tamanoi and Kanae teamed up in the 5-liver Core Keeper collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=QJWEaq-2wGA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-corekeeper-nana-koyanagi
+  fromLiverId: nana-tamanoi
+  toLiverId: rou-koyanagi
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: #特級キーパーズ Core Keeper"
+  labelEn: "Game Collab: Core Keeper"
+  detailJa: "蝸堂みかる・叶・小柳ロウ・珠乃井ナナ・城瀬いすみの5名によるCore Keeperコラボ（#特級キーパーズ）で共演。"
+  detailEn: "Nana Tamanoi and Rou Koyanagi teamed up in the 5-liver Core Keeper collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=QJWEaq-2wGA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-corekeeper-nana-isumi
+  fromLiverId: nana-tamanoi
+  toLiverId: isumi-shirose
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: #特級キーパーズ Core Keeper"
+  labelEn: "Game Collab: Core Keeper"
+  detailJa: "蝸堂みかる・叶・小柳ロウ・珠乃井ナナ・城瀬いすみの5名によるCore Keeperコラボ（#特級キーパーズ）で共演。"
+  detailEn: "Nana Tamanoi and Isumi Shirose teamed up in the 5-liver Core Keeper collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=QJWEaq-2wGA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijitoy-nana-hakase
+  fromLiverId: nana-tamanoi
+  toLiverId: fuyuki-hakase
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: にじトイ #57"
+  labelEn: "Official Show: Nijisanji Toybox #57"
+  detailJa: "にじさんじ公式番組『にじさんじのTOYBOX！』#57で珠乃井ナナと葉加瀬冬雪・伊波ライが共演。"
+  detailEn: "Nana Tamanoi, Fuyuki Hakase, and Rai Inami co-starred on Nijisanji's TOYBOX! #57."
+  sourceUrl: https://www.youtube.com/watch?v=fGPTL_K49F8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lockon-nana-ars
+  fromLiverId: nana-tamanoi
+  toLiverId: ars-almal
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: LOCK ON FLEEK"
+  labelEn: "Official Show: LOCK ON FLEEK"
+  detailJa: "公式番組『LOCK ON FLEEK』の歌う怪盗団企画で珠乃井ナナとアルス・アルマルらが共演。"
+  detailEn: "Nana Tamanoi and Ars Almal co-starred on NIJISANJI's official show LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=lDWjEEKbys4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lockon-nana-lain
+  fromLiverId: nana-tamanoi
+  toLiverId: lain-paterson
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: LOCK ON FLEEK"
+  labelEn: "Official Show: LOCK ON FLEEK"
+  detailJa: "公式番組『LOCK ON FLEEK』の歌う怪盗団企画で珠乃井ナナとレイン・パターソンが共演。"
+  detailEn: "Nana Tamanoi and Lain Paterson co-starred on NIJISANJI's official show LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=lDWjEEKbys4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lockon-rayon-lauren
+  fromLiverId: rayon
+  toLiverId: lauren-iroas
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: LOCK ON FLEEK"
+  labelEn: "Official Show: LOCK ON FLEEK"
+  detailJa: "『LOCK ON FLEEK』Y4T4参戦2D生配信（Gang Beasts）でレヨンとローレン・イロアスが共演。"
+  detailEn: "Rayon and Lauren Iroas co-starred in LOCK ON FLEEK's Y4T4 Gang Beasts special."
+  sourceUrl: https://www.youtube.com/watch?v=qRGrYQauSAk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lockon-rayon-ars
+  fromLiverId: rayon
+  toLiverId: ars-almal
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: LOCK ON FLEEK"
+  labelEn: "Official Show: LOCK ON FLEEK"
+  detailJa: "『LOCK ON FLEEK』Y4T4参戦2D生配信（Gang Beasts）でレヨンとアルス・アルマルが共演。"
+  detailEn: "Rayon and Ars Almal co-starred in LOCK ON FLEEK's Y4T4 Gang Beasts special."
+  sourceUrl: https://www.youtube.com/watch?v=qRGrYQauSAk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-vspogg-rayon-koyanagi
+  fromLiverId: rayon
+  toLiverId: rou-koyanagi
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: #ぶいすぽGG Apex"
+  labelEn: "Tournament Team: VSPO GG Apex"
+  detailJa: "Apex Legends大会『#ぶいすぽGG』に小柳ロウ・レヨン・塚原大地の3名チームで出場。"
+  detailEn: "Rayon, Rou Koyanagi, and Daichi Tsukahara teamed up for the VSPO GG Apex tournament."
+  sourceUrl: https://www.youtube.com/watch?v=-be1ji4AyDQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lockon100-reo-kokoro
+  fromLiverId: reo-sumeragi
+  toLiverId: kokoro-amamiya
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "公式番組共演: ロクフリ放送100回SP"
+  labelEn: "Official Show: LOCK ON FLEEK #100"
+  detailJa: "『LOCK ON FLEEK』放送100回記念凸待ちSPに皇れお・天宮こころら総勢15名のゲストが出演。"
+  detailEn: "Reo Sumeragi and Kokoro Amamiya joined LOCK ON FLEEK's 100th episode call-in special."
+  sourceUrl: https://www.youtube.com/watch?v=6QClI5MXtd4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijitoy-reo-oliver
+  fromLiverId: reo-sumeragi
+  toLiverId: oliver-evans
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: にじトイ #86"
+  labelEn: "Official Show: Nijisanji Toybox #86"
+  detailJa: "にじさんじ公式番組『にじさんじのTOYBOX！』#86「エバンス英会話教室」でオリバー・エバンス、皇れお、ミラン・ケストレルが共演。"
+  detailEn: "Reo Sumeragi, Oliver Evans, and Milan Kestrel co-starred on Nijisanji's TOYBOX! #86."
+  sourceUrl: https://www.youtube.com/watch?v=ZxKnbVJr2NI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lockon-reo-lauren
+  fromLiverId: reo-sumeragi
+  toLiverId: lauren-iroas
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: LOCK ON FLEEK"
+  labelEn: "Official Show: LOCK ON FLEEK"
+  detailJa: "『LOCK ON FLEEK』すぷれあ初参戦回（Ultimate Sheep Raccoon）で皇れおとローレン・イロアス・レイン・パターソンが共演。"
+  detailEn: "Reo Sumeragi and Lauren Iroas co-starred in Splare's debut episode on LOCK ON FLEEK."
+  sourceUrl: https://www.youtube.com/watch?v=4QjQPrKQcCw
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-spla-kotone-kei
+  fromLiverId: kotone-mikogami
+  toLiverId: kei-nagao
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: にじスプラDREAM MATCH"
+  labelEn: "Game Collab: Niji Spla Dream Match"
+  detailJa: "『#にじイカ祭り2026』外伝・にじスプラDREAM MATCHおよび告知プラベで御子神琴音と長尾景らが共演。"
+  detailEn: "Kotone Mikogami and Kei Nagao played together in Niji Spla Dream Match."
+  sourceUrl: https://www.youtube.com/watch?v=qP5JxNAA0Jg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-spla-kotone-fuwa
+  fromLiverId: kotone-mikogami
+  toLiverId: minato-fuwa
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: にじスプラDREAM MATCH"
+  labelEn: "Game Collab: Niji Spla Dream Match"
+  detailJa: "『#にじイカ祭り2026』外伝・にじスプラDREAM MATCHで御子神琴音と不破湊らが共演。"
+  detailEn: "Kotone Mikogami and Minato Fuwa played together in Niji Spla Dream Match."
+  sourceUrl: https://www.youtube.com/watch?v=qP5JxNAA0Jg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-spla-kotone-shishido
+  fromLiverId: kotone-mikogami
+  toLiverId: akari-shishido
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: スプラトゥーン3 コラボフェス"
+  labelEn: "Game Collab: Splatoon 3 Splatfest"
+  detailJa: "御子神琴音・獅子堂あかり・五十嵐梨花・笹木咲の4名によるスプラトゥーン3 レイダースコラボフェス配信で共演。"
+  detailEn: "Kotone Mikogami, Akari Shishido, Rika Igarashi, and Saku Sasaki teamed up in Splatoon 3."
+  sourceUrl: https://www.youtube.com/watch?v=NIS4aMSmsS4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-kuronan-taiga-kanae
+  fromLiverId: taiga-kaminaga
+  toLiverId: kanae
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: #くろなん"
+  labelEn: "Official Show: #Kuronan"
+  detailJa: "ChroNoiR公式番組『くろのわーるがなんかやる』新人スケジュール紹介回で神永タイガと叶が共演。"
+  detailEn: "Taiga Kaminaga appeared on ChroNoiR's official variety show alongside Kanae."
+  sourceUrl: https://www.youtube.com/watch?v=KZeGdGBjO9U
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-kuronan-taiga-kuzuha
+  fromLiverId: taiga-kaminaga
+  toLiverId: kuzuha
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: #くろなん"
+  labelEn: "Official Show: #Kuronan"
+  detailJa: "ChroNoiR公式番組『くろのわーるがなんかやる』新人スケジュール紹介回で神永タイガと葛葉が共演。"
+  detailEn: "Taiga Kaminaga appeared on ChroNoiR's official variety show alongside Kuzuha."
+  sourceUrl: https://www.youtube.com/watch?v=KZeGdGBjO9U
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong-riksa-ars
+  fromLiverId: riksa-dhirendra
+  toLiverId: ars-almal
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会同卓: にじさんじ麻雀杯 Group Q"
+  labelEn: "Tournament Table: Nijisanji Mahjong Cup Group Q"
+  detailJa: "にじさんじ麻雀杯2023 予選Group Qでリクサ・ディレンドラ、叶、アルス・アルマル、物述有栖が同卓。"
+  detailEn: "Riksa Dhirendra and Ars Almal played at the same table in Nijisanji Mahjong Cup Group Q."
+  sourceUrl: https://www.youtube.com/watch?v=kWtBXTCPESA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong-riksa-alice
+  fromLiverId: riksa-dhirendra
+  toLiverId: alice-mononobe
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会同卓: にじさんじ麻雀杯 Group Q"
+  labelEn: "Tournament Table: Nijisanji Mahjong Cup Group Q"
+  detailJa: "にじさんじ麻雀杯2023 予選Group Qでリクサ・ディレンドラ、叶、アルス・アルマル、物述有栖が同卓。"
+  detailEn: "Riksa Dhirendra and Alice Mononobe played at the same table in Nijisanji Mahjong Cup Group Q."
+  sourceUrl: https://www.youtube.com/watch?v=kWtBXTCPESA
+  autoDerived: false
+  addedVia: master

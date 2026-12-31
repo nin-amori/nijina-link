@@ -1266,6 +1266,18 @@
   - 新着配信（`rss-rEj-S7XIBq0`「インボギア」等）・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 121（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 30〜32`）6名の実在コラボ・公式番組・大会枠・関係性修飾拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `8,896` 件・D1切り抜き `574` 件・公開配信 `6,349` 件 / `12,231` エッジ / 越境 `3,178` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分、D1 `submissions` `research_status`: `verified_tier1` 2 件・`pending` 0 件）、`/api/snapshot`（`200`: `44` インサイト・`gameTag` `2,547 / 6,349` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: `574` 件・メン限混入 `0` 件）、`/api/metrics`（`200`: `49` 枠）・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 5 run（Loop B `52896991926`・`52890320680`・`52882499949`・`52874932282`・`52866191648`、Loop A `52861375085`、Loop C `52860209056`）すべて Green。一方、本番疎結合帯 `degree = 30〜32` のうち 6 名（`nana-tamanoi` `30`, `rayon` `30`, `reo-sumeragi` `32`, `taiga-kaminaga` `32`, `kotone-mikogami` `32`, `riksa-dhirendra` `32`）に、YouTube 公式チャンネルおよび公式番組（`LOCK ON FLEEK`・`にじトイ`・`#くろなん`）・大会/コラボ枠で公開されている実在コラボ配信・番組が未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP 200）および `watch`（`playabilityStatus: OK`・非メン限・公式/本人チャンネル一致）を実測検証した公開コラボ配信・公式番組・大会枠 **15 本** を `data/streams/curated-streams.yaml` へ追加（`nana-tamanoi`: `QJWEaq-2wGA`, `fGPTL_K49F8`, `lDWjEEKbys4`, `yxv-87c67Dw` / `rayon`: `qRGrYQauSAk`, `-be1ji4AyDQ`, `0LdsfAYzIgk` / `reo-sumeragi`・`kotone-mikogami`: `6QClI5MXtd4`, `ZxKnbVJr2NI`, `4QjQPrKQcCw` / `kotone-mikogami`: `qP5JxNAA0Jg`, `5WY3zw_H2dE`, `NIS4aMSmsS4` / `taiga-kaminaga`: `KZeGdGBjO9U` / `riksa-dhirendra`: `kWtBXTCPESA`）
+  - `data/relations/qualifiers.yaml` に上記実共演（`#特級キーパーズ` Core Keeper・にじトイ `#57` / `#86`・`LOCK ON FLEEK` 歌う怪盗団 / Y4T4参戦 / 100回凸待ちSP / すぷれあ初参戦・`#ぶいすぽGG` Apex・にじスプラDREAM MATCH・スプラ3コラボフェス・`#くろなん`・にじさんじ麻雀杯 Group Q）の `sourceUrl` 付き関係性修飾 **19 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを D1 同期前後双方で成立する値へ更新（`nana-tamanoi: 29→39`〔ローカル `41` / D1同期 `39`〕, `rayon: 30→33`〔`35` / `33`〕, `reo-sumeragi: 31→44`〔`45`〕, `taiga-kaminaga: 31→34`〔`34`〕, `kotone-mikogami: 31→50`〔`52`〕, `riksa-dhirendra: 31→34`〔`34`, `own: 2→3`〕, `ryuichiro-yamada: 33→36`〔`37`〕）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 185/185 PASS**）、`pnpm run build` PASS（ローカル `6,349 → 6,364` 配信 / ローカルエッジ `12,257 → 12,387`〔本番比 `12,231 → 12,387`〕 / 越境 `3,181 → 3,183` / `41` インサイト / `sitemap.xml` `19,093` URL / メン限混入 `0` 件 / Worker SSR `1,548.96 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6349 -> 6364`）
+- **次回候補**:
+  - 新着配信（`rss-rEj-S7XIBq0`「インボギア」→ `インボキア` 等の表記揺れ）・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の点検
+  - 次期疎結合帯（`degree = 34〜36` 帯: `axia-krone`, `melissa-kinrenka`, `ryu-hari`, `hina-asuka`, `klara-charmwood`, `kunai-nakasato`, `chitose-kudou`）の実在コラボ拡充検討
+  - D1 の Loop C キューおよび `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
