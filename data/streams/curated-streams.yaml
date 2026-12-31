@@ -7444,3 +7444,267 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-nlr52LVrnQE
+  youtubeVideoId: nlr52LVrnQE
+  title: "No mis-steaks here… | Animated Shorts【NIJISANJI EN】"
+  description: "NIJISANJI EN公式アニメーションショート。にじ鯖夏祭り2026でのBY THE BEAT（ジール・ギンジョウカ、フリオドール、セイブル、ケイリクス・デボネア）とY4T4（レヨン、九里詠太）の共演（NIJISANJI EN Officialチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - freodore
+    - seible
+    - kaelix-debonair
+    - rayon
+    - eita-kuri
+  publishedAt: 2026-12-30T02:30:23.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: short
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-G4EWprlqN0c
+  youtubeVideoId: G4EWprlqN0c
+  title: "【ORIGINAL SONG】Yume No Dead End - Nina Kosaka"
+  description: "狐坂ニナのオリジナル楽曲MV。イラストレーションを元NIJISANJI IDのアミシア・ミシェラが担当（狐坂ニナチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - amicia-michella
+  publishedAt: 2022-11-23T01:00:11.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-wBV50s4hGRs
+  youtubeVideoId: wBV50s4hGRs
+  title: "[Mornings with Fox Mom]  A Chat with Ban Hada - the Cutest Captain!"
+  description: "狐坂ニナのトーク企画『Mornings with Fox Mom』第7回。元NIJISANJI KRのバン・ハダをゲストに迎えた対談配信（狐坂ニナチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - ban-hada
+  publishedAt: 2022-08-18T18:15:09.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3lK25CVPXxg
+  youtubeVideoId: 3lK25CVPXxg
+  title: "Making up after a fight JP vs EN #shorts"
+  description: "狐坂ニナ、フミ、闇ノシュウ（翻訳協力）によるJP・EN狐ライバー共演ショート動画（狐坂ニナチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - fumi
+    - shu-yamino
+  publishedAt: 2023-07-05T13:00:03.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: short
+  isMembersOnly: false
+  addedVia: master
+- id: cur-yWWWpUaCxJ4
+  youtubeVideoId: yWWWpUaCxJ4
+  title: "Clean Dad Bod ❤️ #NIJISANJI #NIJISANJI_EN #NinaKosaka #Ethyria #ENVTuber #shorts"
+  description: "NIJISANJI EN公式ショート動画。狐坂ニナ、ミスタ・リアス、イ・ロハ、ヤン・ナリの国際コラボ切り抜き（NIJISANJI EN Officialチャンネル公開）"
+  hostLiverId: nina-kosaka
+  participantIds:
+    - nina-kosaka
+    - mysta-rias
+    - lee-roha
+    - yang-nari
+  publishedAt: 2022-03-25T04:00:24.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: short
+  isMembersOnly: false
+  addedVia: master
+- id: cur-eeyaMUrWOog
+  youtubeVideoId: eeyaMUrWOog
+  title: "【にじさんじ1受けたい授業】ライバーに日本語・英語に関する疑問を聞いてみた！ その謎を言語オタクの水野先生がゆる解説!?【#にじゆる言語トーク】"
+  description: "黛灰企画・司会による日本語・英語トーク特別番組。オリバー・エバンス、アキラ・レイ、闇ノシュウが生徒役として出演（黛灰チャンネル公開）"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - oliver-evans
+    - akira-ray
+    - shu-yamino
+  publishedAt: 2022-07-24T12:06:31.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-wH0--YvEpc4
+  youtubeVideoId: wH0--YvEpc4
+  title: "【#リスナーBUSAIKU !?】リスナーが星川とのデートに挑戦！ 一般女性がメッタ斬り！！【#リスブサ】"
+  description: "黛灰と星川サラによる恋愛シチュエーション企画『#リスナーBUSAIKU !?』コラボ配信（黛灰チャンネル公開）"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - sara-hoshikawa
+  publishedAt: 2022-07-23T12:22:04.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-rlBU145giYI
+  youtubeVideoId: rlBU145giYI
+  title: "【バーチャル朗読劇】お披露目作『バーチャル朗読劇のつくりかた』"
+  description: "黛灰企画による生放送『バーチャル朗読劇』。健屋花那、ベルモンド・バンデラス、周央サンゴが出演（黛灰チャンネル公開）"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - kana-sukoya
+    - belmond-banderas
+    - sango-suo
+  publishedAt: 2022-07-18T13:36:28.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hp_yR_0pG6I
+  youtubeVideoId: hp_yR_0pG6I
+  title: "【初配信】人間のみなさん、よろしくであります。【ぎじさんじ/ジャンク・ダルク】"
+  description: "黛灰による『ぎじさんじ』キャラクター・ジャンク・ダルク（ご主人：安土桃）初配信コラボ企画（黛灰チャンネル公開）"
+  hostLiverId: mayuzumi-kai
+  participantIds:
+    - mayuzumi-kai
+    - momo-azuchi
+  publishedAt: 2022-07-17T14:30:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-P_R_FapO_vE
+  youtubeVideoId: P_R_FapO_vE
+  title: "【 #にじONELIFE 】命を落とせば即終了。PC無知勢の脱出はいかに【にじさんじ / 山田龍一郎】"
+  description: "イブラヒム主催の大型企画『にじさんじDAYZ: ONE LIFE（#にじONELIFE）』への山田龍一郎参加配信（山田龍一郎チャンネル公開）"
+  hostLiverId: ryuichiro-yamada
+  participantIds:
+    - ryuichiro-yamada
+    - ibrahim
+  publishedAt: 2026-11-26T15:07:05.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: DayZ
+  isMembersOnly: false
+  addedVia: master
+- id: cur-qDcImXDUMFQ
+  youtubeVideoId: qDcImXDUMFQ
+  title: "CHO-DARI- / 久遠千歳(Chitose Kudou) cover"
+  description: "久遠千歳によるカバー楽曲動画。映像制作を雨森小夜が担当（久遠千歳チャンネル公開）"
+  hostLiverId: chitose-kudou
+  participantIds:
+    - chitose-kudou
+    - sayo-amemori
+  publishedAt: 2019-06-26T11:58:49.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-oH7Xi__8k7E
+  youtubeVideoId: oH7Xi__8k7E
+  title: "コールボーイ(syudou) - 久遠千歳(Chitose Kudou) cover"
+  description: "久遠千歳による『コールボーイ（syudou）』ソロカバー動画（久遠千歳チャンネル公開）"
+  hostLiverId: chitose-kudou
+  participantIds:
+    - chitose-kudou
+  publishedAt: 2019-07-11T13:57:47.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-PaktgftMKRw
+  youtubeVideoId: PaktgftMKRw
+  title: "【DINKUM】 just another wee farmin stream with senpaissss【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里苦無がマリア マリオネット、ベンタクロウ ブリンガー、ヴェール ヴァーミリオンと遊んだDinkumコラボ配信（中里苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - maria-marionette
+    - vantacrow-bringer
+    - ver-vermillion
+  publishedAt: 2024-03-21T03:54:42.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Dinkum
+  isMembersOnly: false
+  addedVia: master
+- id: cur-d06GIIoxxvU
+  youtubeVideoId: d06GIIoxxvU
+  title: "DRUNK EMO ZATSUDAN W/@RenZotto"
+  description: "ヘックス ヘイワイヤーとレン ゾットによる1対1飲酒雑談コラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - ren-zotto
+  publishedAt: 2023-08-03T04:39:31.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Ss9AjwvRHGk
+  youtubeVideoId: Ss9AjwvRHGk
+  title: "XSOLEIL - HOLD IT DOWN (Official Music Video) | NIJISANJI EN"
+  description: "NIJISANJI EN 7期生ユニット「XSOLEIL」のデビュー曲『HOLD IT DOWN』公式MV（NIJISANJI EN Officialチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - doppio-dropscythe
+    - meloco-kyoran
+    - ver-vermillion
+    - kotoka-torahime
+  publishedAt: 2022-12-07T04:00:09.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-DmFloRfsutg
+  youtubeVideoId: DmFloRfsutg
+  title: "【Feather Party】あやかき×すぺしゃーれ女子組で楽しくわちゃわちゃゲームだ🎮✨【にじさんじ/梢桃音】"
+  description: "あやかき（梢桃音・司賀りこ・珠乃井ナナ・綺沙良・ルンルン）とSpeciale女子組（七瀬すず菜・早乙女ベリー・雲母たまこ）によるFeather Party合同コラボ配信（梢桃音チャンネル公開）"
+  hostLiverId: mone-kozue
+  participantIds:
+    - mone-kozue
+    - riko-shiga
+    - nana-tamanoi
+    - kisara
+    - lunlun
+    - suzuna-nanase
+    - berry-saotome
+    - tamako-kirara
+  publishedAt: 2024-10-05T12:29:35.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Feather Party
+  isMembersOnly: false
+  addedVia: master
+- id: cur-J-2iFqmUcW0
+  youtubeVideoId: J-2iFqmUcW0
+  title: "[Stardew Valley] ひさびさのスタバレ w. JIYU  #12"
+  description: "リュ・ハリと元KR4期生同期オ・ジユによるStardew Valley定期コラボ配信第12回（リュ・ハリチャンネル公開）"
+  hostLiverId: ryu-hari
+  participantIds:
+    - ryu-hari
+    - oh-jiyu
+  publishedAt: 2025-08-25T14:47:08.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Stardew Valley
+  isMembersOnly: false
+  addedVia: master

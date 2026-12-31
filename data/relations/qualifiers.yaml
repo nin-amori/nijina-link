@@ -9704,3 +9704,297 @@
   sourceUrl: https://www.youtube.com/watch?v=w7LXCanCLaU
   autoDerived: false
   addedVia: master
+
+- id: rel-loop127-event-zeal-rayon-natsumatsuri
+  fromLiverId: zeal-ginjoka
+  toLiverId: rayon
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "にじ鯖夏祭り2026 アニメショート共演"
+  labelEn: "NIJISANJI Summer Festival 2026 Animated Short"
+  detailJa: "NIJISANJI EN公式アニメーションショートで、ジール・ギンジョウカ（BY THE BEAT）とレヨン（Y4T4）が夏祭り2026企画を通じて共演。"
+  detailEn: "Zeal Ginjoka (BY THE BEAT) and Rayon (Y4T4) appeared together in a NIJISANJI EN animated short from the 2026 Summer Festival."
+  sourceUrl: https://www.youtube.com/watch?v=nlr52LVrnQE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-event-zeal-eita-natsumatsuri
+  fromLiverId: zeal-ginjoka
+  toLiverId: eita-kuri
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "にじ鯖夏祭り2026 アニメショート共演"
+  labelEn: "NIJISANJI Summer Festival 2026 Animated Short"
+  detailJa: "NIJISANJI EN公式アニメーションショートで、ジール・ギンジョウカ（BY THE BEAT）と九里詠太（Y4T4）が夏祭り2026企画を通じて共演。"
+  detailEn: "Zeal Ginjoka (BY THE BEAT) and Eita Kuri (Y4T4) appeared together in a NIJISANJI EN animated short from the 2026 Summer Festival."
+  sourceUrl: https://www.youtube.com/watch?v=nlr52LVrnQE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-event-kaelix-rayon-natsumatsuri
+  fromLiverId: kaelix-debonair
+  toLiverId: rayon
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "にじ鯖夏祭り2026 アニメショート共演"
+  labelEn: "NIJISANJI Summer Festival 2026 Animated Short"
+  detailJa: "NIJISANJI EN公式アニメーションショートで、ケイリクス・デボネア（BY THE BEAT）とレヨン（Y4T4）が夏祭り2026企画を通じて共演。"
+  detailEn: "Kaelix Debonair (BY THE BEAT) and Rayon (Y4T4) appeared together in a NIJISANJI EN animated short from the 2026 Summer Festival."
+  sourceUrl: https://www.youtube.com/watch?v=nlr52LVrnQE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-event-kaelix-eita-natsumatsuri
+  fromLiverId: kaelix-debonair
+  toLiverId: eita-kuri
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "にじ鯖夏祭り2026 アニメショート共演"
+  labelEn: "NIJISANJI Summer Festival 2026 Animated Short"
+  detailJa: "NIJISANJI EN公式アニメーションショートで、ケイリクス・デボネア（BY THE BEAT）と九里詠太（Y4T4）が夏祭り2026企画を通じて共演。"
+  detailEn: "Kaelix Debonair (BY THE BEAT) and Eita Kuri (Y4T4) appeared together in a NIJISANJI EN animated short from the 2026 Summer Festival."
+  sourceUrl: https://www.youtube.com/watch?v=nlr52LVrnQE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-music-nina-amicia-yume
+  fromLiverId: nina-kosaka
+  toLiverId: amicia-michella
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "楽曲MV制作: Yume No Dead End"
+  labelEn: "Original Song MV: Yume No Dead End"
+  detailJa: "狐坂ニナのオリジナル曲『Yume No Dead End』のMVイラストを元NIJISANJI IDのアミシア・ミシェラが担当。"
+  detailEn: "Amicia Michella illustrated the MV for Nina Kosaka's original song Yume No Dead End."
+  sourceUrl: https://www.youtube.com/watch?v=G4EWprlqN0c
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-other-nina-hada-foxmom
+  fromLiverId: nina-kosaka
+  toLiverId: ban-hada
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "サシ対談: Mornings with Fox Mom"
+  labelEn: "1-on-1 Talk: Mornings with Fox Mom"
+  detailJa: "狐坂ニナのトーク企画『Mornings with Fox Mom』第7回に元NIJISANJI KRのバン・ハダが出演。"
+  detailEn: "Ban Hada guested on episode 7 of Nina Kosaka's talk series Mornings with Fox Mom."
+  sourceUrl: https://www.youtube.com/watch?v=wBV50s4hGRs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-other-nina-fumi-foxshort
+  fromLiverId: nina-kosaka
+  toLiverId: fumi
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "国際ショート共演: JP×EN 狐コラボ"
+  labelEn: "Cross-Branch Short: JP x EN Fox Collab"
+  detailJa: "狐坂ニナとフミが闇ノシュウの翻訳協力のもとJP×EN狐ライバー共演ショート動画を公開。"
+  detailEn: "Nina Kosaka and Fumi collaborated on a JP x EN fox liver short with translation support from Shu Yamino."
+  sourceUrl: https://www.youtube.com/watch?v=3lK25CVPXxg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-other-nina-roha-short
+  fromLiverId: nina-kosaka
+  toLiverId: lee-roha
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "国際コラボハイライト: NIJISANJI EN公式"
+  labelEn: "Cross-Branch Collab Highlight"
+  detailJa: "狐坂ニナ、ミスタ・リアス、イ・ロハ、ヤン・ナリによる国際コラボの一幕がNIJISANJI EN公式ショートで紹介。"
+  detailEn: "Nina Kosaka, Mysta Rias, Lee Roha, and Yang Nari shared a cross-branch collab highlight on NIJISANJI EN Official."
+  sourceUrl: https://www.youtube.com/watch?v=yWWWpUaCxJ4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-other-nina-nari-short
+  fromLiverId: nina-kosaka
+  toLiverId: yang-nari
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "国際コラボハイライト: NIJISANJI EN公式"
+  labelEn: "Cross-Branch Collab Highlight"
+  detailJa: "狐坂ニナ、ミスタ・リアス、イ・ロハ、ヤン・ナリによる国際コラボの一幕がNIJISANJI EN公式ショートで紹介。"
+  detailEn: "Nina Kosaka, Mysta Rias, Lee Roha, and Yang Nari shared a cross-branch collab highlight on NIJISANJI EN Official."
+  sourceUrl: https://www.youtube.com/watch?v=yWWWpUaCxJ4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-show-mayuzumi-shu-gengo
+  fromLiverId: mayuzumi-kai
+  toLiverId: shu-yamino
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "企画番組: #にじゆる言語トーク"
+  labelEn: "Special Show: Niji Yuru Gengo Talk"
+  detailJa: "黛灰企画・司会の日本語・英語トーク特別番組『#にじゆる言語トーク』に闇ノシュウが生徒役として出演。"
+  detailEn: "Shu Yamino appeared as a student guest on Kai Mayuzumi's language talk special."
+  sourceUrl: https://www.youtube.com/watch?v=eeyaMUrWOog
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-show-mayuzumi-oliver-gengo
+  fromLiverId: mayuzumi-kai
+  toLiverId: oliver-evans
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "企画番組: #にじゆる言語トーク"
+  labelEn: "Special Show: Niji Yuru Gengo Talk"
+  detailJa: "黛灰企画・司会の日本語・英語トーク特別番組『#にじゆる言語トーク』にオリバー・エバンスが生徒役として出演。"
+  detailEn: "Oliver Evans appeared as a student guest on Kai Mayuzumi's language talk special."
+  sourceUrl: https://www.youtube.com/watch?v=eeyaMUrWOog
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-show-mayuzumi-akiraray-gengo
+  fromLiverId: mayuzumi-kai
+  toLiverId: akira-ray
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "企画番組: #にじゆる言語トーク"
+  labelEn: "Special Show: Niji Yuru Gengo Talk"
+  detailJa: "黛灰企画・司会の日本語・英語トーク特別番組『#にじゆる言語トーク』にアキラ・レイが生徒役として出演。"
+  detailEn: "Akira Ray appeared as a student guest on Kai Mayuzumi's language talk special."
+  sourceUrl: https://www.youtube.com/watch?v=eeyaMUrWOog
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-other-mayuzumi-sara-busaiku
+  fromLiverId: mayuzumi-kai
+  toLiverId: sara-hoshikawa
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "企画コラボ: #リスナーBUSAIKU !?"
+  labelEn: "Variety Collab: Listener BUSAIKU!?"
+  detailJa: "黛灰と星川サラが恋愛シチュエーション評価企画『#リスナーBUSAIKU !?』コラボ配信を実施。"
+  detailEn: "Kai Mayuzumi and Sara Hoshikawa hosted the Listener BUSAIKU!? dating-scenario collab."
+  sourceUrl: https://www.youtube.com/watch?v=wH0--YvEpc4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-other-mayuzumi-belmond-rodoku
+  fromLiverId: mayuzumi-kai
+  toLiverId: belmond-banderas
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "企画出演: バーチャル朗読劇"
+  labelEn: "Stage Project: Virtual Reading Drama"
+  detailJa: "黛灰企画の生放送『バーチャル朗読劇』にベルモンド・バンデラスが出演。"
+  detailEn: "Belmond Banderas performed in Kai Mayuzumi's live Virtual Reading Drama."
+  sourceUrl: https://www.youtube.com/watch?v=rlBU145giYI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-other-mayuzumi-sango-rodoku
+  fromLiverId: mayuzumi-kai
+  toLiverId: sango-suo
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "企画出演: バーチャル朗読劇"
+  labelEn: "Stage Project: Virtual Reading Drama"
+  detailJa: "黛灰企画の生放送『バーチャル朗読劇』に周央サンゴが出演。"
+  detailEn: "Sango Suo performed in Kai Mayuzumi's live Virtual Reading Drama."
+  sourceUrl: https://www.youtube.com/watch?v=rlBU145giYI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-other-mayuzumi-momo-gijisanji
+  fromLiverId: mayuzumi-kai
+  toLiverId: momo-azuchi
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "キャラ企画: ぎじさんじ ジャンク・ダルク"
+  labelEn: "Character Project: Gijisanji Junk D'Arc"
+  detailJa: "黛灰の『ぎじさんじ』キャラクター・ジャンク・ダルクのご主人役として安土桃が参加。"
+  detailEn: "Momo Azuchi served as the master in Kai Mayuzumi's Gijisanji Junk D'Arc debut stream."
+  sourceUrl: https://www.youtube.com/watch?v=hp_yR_0pG6I
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-event-ryuichiro-ibrahim-onelife
+  fromLiverId: ryuichiro-yamada
+  toLiverId: ibrahim
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大型企画参加: #にじONELIFE"
+  labelEn: "Large Event: NIJI ONE LIFE"
+  detailJa: "イブラヒム主催のにじさんじDayZ大型企画『#にじONELIFE』に山田龍一郎が出場。"
+  detailEn: "Ryuichiro Yamada participated in the NIJI ONE LIFE DayZ event organized by Ibrahim."
+  sourceUrl: https://www.youtube.com/watch?v=P_R_FapO_vE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-music-chitose-sayo-chodari
+  fromLiverId: chitose-kudou
+  toLiverId: sayo-amemori
+  directed: false
+  kind: music_partner
+  scale: medium
+  labelJa: "歌みた映像制作: CHO-DARI-"
+  labelEn: "Cover MV Production: CHO-DARI-"
+  detailJa: "久遠千歳のカバー楽曲『CHO-DARI-』のMV映像制作を雨森小夜が担当。"
+  detailEn: "Sayo Amemori produced the music video for Chitose Kudou's cover of CHO-DARI-."
+  sourceUrl: https://www.youtube.com/watch?v=qDcImXDUMFQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-other-hex-ren-zatsudan
+  fromLiverId: hex-haywire
+  toLiverId: ren-zotto
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "サシコラボ: 飲酒雑談"
+  labelEn: "Duo Collab: Drinking Chat"
+  detailJa: "ヘックス ヘイワイヤーとレン ゾットによる1対1の飲酒雑談コラボ配信を実施。"
+  detailEn: "Hex Haywire and Ren Zotto held a one-on-one drinking chat collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=d06GIIoxxvU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-game-mone-suzuna-featherparty
+  fromLiverId: mone-kozue
+  toLiverId: suzuna-nanase
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "同期グループコラボ: あやかき×Speciale女子組"
+  labelEn: "Cross-Unit Collab: Ayakaki x Speciale"
+  detailJa: "あやかきとSpeciale女子組の8名による『Feather Party』合同ゲームコラボを実施。"
+  detailEn: "Ayakaki and Speciale's female members held an 8-liver Feather Party collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=DmFloRfsutg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop127-game-ryu-jiyu-stardew
+  fromLiverId: ryu-hari
+  toLiverId: oh-jiyu
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "定期ゲームコラボ: Stardew Valley"
+  labelEn: "Recurring Co-op: Stardew Valley"
+  detailJa: "リュ・ハリと元KR4期生同期のオ・ジユが『Stardew Valley』定期協力プレイ配信を実施。"
+  detailEn: "Ryu Hari and ex-KR 4th wave genmate Oh Jiyu played recurring Stardew Valley co-op streams."
+  sourceUrl: https://www.youtube.com/watch?v=J-2iFqmUcW0
+  autoDerived: false
+  addedVia: master
