@@ -357,5 +357,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["ex-albio", "rai-inami"],
     "expectedExcluded": false
+  },
+  {
+    "id": "hiragana-meroko-hashtag-clip-match",
+    "title": "因縁の相手に罵られ、怒りの自己紹介を繰り出すちょま！！【#にじさんじ切り抜き #shorts #Vtuber #ルンルン #リモ先 #めろこ #にじさんじ 】",
+    "description": "▼元の配信はこちら 【VCR STORY】今日が終わりませんように【ルンルン/にじさんじ】 ルンルンさん @Lunlun_nijisanji",
+    "hostLiverId": "lunlun",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["lunlun", "meloco-kyoran"],
+    "expectedExcluded": false
   }
 ]

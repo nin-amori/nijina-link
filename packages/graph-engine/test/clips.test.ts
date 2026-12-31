@@ -550,4 +550,68 @@ describe("unofficial clip extraction & verification", () => {
     expect(refreshed.participantIds.sort()).toEqual(["ex-albio", "rai-inami"]);
     expect(refreshed.gameTag).toBe("GTA V");
   });
+
+  it("refreshes clips to capture #めろこ and infer #pukey, CODENAMES ONLINE, and #テイルズオブジアビス", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const merokoClip: UnofficialClip = {
+      id: "clip-TESTmeroko1",
+      youtubeVideoId: "TESTmeroko1",
+      title:
+        "因縁の相手に罵られ、怒りの自己紹介を繰り出すちょま！！【#にじさんじ切り抜き #shorts #Vtuber #ルンルン #リモ先 #めろこ #にじさんじ 】",
+      description: "▼元の配信はこちら 【VCR STORY】今日が終わりませんように【ルンルン/にじさんじ】",
+      mediaFormat: "short",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "6uo97zNC3Hw",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=6uo97zNC3Hw",
+      sourceChannelId: "UCzNXpqpdvlibmNc1JpM1o4g",
+      sourceChannelKind: "liver",
+      sourceLiverId: "lunlun",
+      participantIds: ["lunlun"],
+      publishedAt: "2026-12-31T08:00:07Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    const refreshedMeroko = refreshAutoSyncedClipMetadata(merokoClip, repoLivers);
+    expect(refreshedMeroko.participantIds.sort()).toEqual(["lunlun", "meloco-kyoran"]);
+    expect(refreshedMeroko.gameTag).toBe("GTA V");
+
+    const codenamesClip: UnofficialClip = {
+      ...merokoClip,
+      id: "clip-TESTcodenames",
+      youtubeVideoId: "TESTcode001",
+      title: "先輩の靴を舐めるつむり【にじさんじ切り抜き/蝸堂みかる】",
+      description: "🎥 元配信はこちら 👉 【 CODENAMES ONLINE 】 協力連想ワード探し！",
+      sourceLiverId: "mikaru-kadou",
+      participantIds: ["mikaru-kadou"],
+    };
+    expect(refreshAutoSyncedClipMetadata(codenamesClip, repoLivers).gameTag).toBe("CODENAMES");
+
+    const pukeyClip: UnofficialClip = {
+      ...merokoClip,
+      id: "clip-TESTpukey001",
+      youtubeVideoId: "TESTpukey01",
+      title: "勝利し活き活きし過ぎなきいさま #あやかき #pukey #飲酒配信",
+      description: "",
+      sourceLiverId: "kisara",
+      participantIds: ["kisara"],
+    };
+    expect(refreshAutoSyncedClipMetadata(pukeyClip, repoLivers).gameTag).toBe(
+      "PUKEY GODDESS SHOT TRICK"
+    );
+
+    const talesClip: UnofficialClip = {
+      ...merokoClip,
+      id: "clip-TESTtales001",
+      youtubeVideoId: "TESTtales01",
+      title: "待望のリメイク発表に一瞬で感情が爆発するエリーラ #テイルズオブジアビス #elirapendora",
+      description: "",
+      sourceLiverId: "elira-pendora",
+      participantIds: ["elira-pendora"],
+    };
+    expect(refreshAutoSyncedClipMetadata(talesClip, repoLivers).gameTag).toBe("テイルズ オブ");
+  });
 });

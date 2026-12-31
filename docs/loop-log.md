@@ -1327,6 +1327,18 @@
   - 新着切り抜き（`clip-eYaSLtDnU-s` の `#めろこ` 等）および新着配信に対する `inferGameTag` / コラボ抽出精度の継続点検
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 126（2026-12-31）— 日次自律ループ: 切り抜きひらがなエイリアス補完（`めろこ`）＆ `inferGameTag` 拡充（`TETRIS99`・`#pukey`・`CODENAMES`・`テイルズ オブ`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `8,923` 件・D1切り抜き `586` 件・公開配信 `6,424` 件 / `12,473` エッジ / 越境 `3,202` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`、D1 `submissions`: `verified_tier1` + `hold` `2` 件・`pending` `0` 件）、`/api/snapshot`（`200`: `43` インサイト・`gameTag` `2,585 / 6,424` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: `594` 件取得・メン限混入 `0` 件）、`/api/metrics`（`200`）・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run（Loop B `52934869248` 等）すべて Green。一方、前回候補の新着切り抜き・配信点検において、① `clip-eYaSLtDnU-s`（「…#ルンルン #リモ先 #めろこ…」）が `data/livers/en.yaml` の `meloco-kyoran` にひらがな表記 `めろこ` 未登録のため抽出漏れしていた点、② `rss-ilYoQsg_CmQ`（「【耐久】TETRIS99…」）が `\btetris\b` の単語境界により `テトリス` 未分類となっていた点、③ `clip-k695l1V7k8U` / `clip-C9lOyfG83e4`（`#pukey`）が `PUKEY GODDESS SHOT TRICK` 未分類、④ `clip-e5R8UEVEzII`（`【 CODENAMES ONLINE 】`）および `clip-wL-5Vqi_kto`（`#テイルズオブジアビス`）が未分類となっていた点を特定
+- **マスタ・抽出・テスト改善（`data/livers/en.yaml`, `packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `data/livers/en.yaml` の `meloco-kyoran` `aliases` に `めろこ` を追加（本番 `6,424` 配信・`594` 切り抜き全件照合で `clip-eYaSLtDnU-s` の真陽性補完 `1` 件・誤検出 `0` 件を確認）
+  - `packages/graph-engine/src/extractor.ts` の `GAME_TAG_RULES` を改善：① `テトリス` ルールを `\btetris(?:\s*99)?\b` へ拡張、② `PUKEY GODDESS SHOT TRICK` ルールへ `#pukey\b` を追加、③ `\bcodenames(?:\s+online)?\b|コードネーム` → `"CODENAMES"`、④ `テイルズ\s*オブ|\btales\s+of\s+(?:the\s+abyss|...)` → `"テイルズ オブ"` を追加（本番全件照合で配信 `+1`・切り抜き `+4` 件のタグ補完、既存タグ変更・誤検出 `0` 件）
+  - `data/golden-set/collab-extraction.json` に `#めろこ` 抽出ケース（計 `39` ケース）、`extractor.test.ts`（`105` テスト）および `clips.test.ts`（`14` テスト）に回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 191/191 PASS**）、`pnpm run build` PASS（ローカル `6,424` 配信 / `12,499` エッジ / 越境 `3,205` / `41` インサイト / `sitemap.xml` `19,265` URL / Worker SSR `1,549.43 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6424 -> 6424`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 36〜38` 帯: `kunai-nakasato`, `chitose-kudou`, `zeal-ginjoka`, `kaelix-debonair`, `nina-kosaka`, `mone-kozue`, `tsumugu-kataribe`, `ryoma-barrenwort`, `hex-haywire`, `mayuzumi-kai`, `ryu-hari`, `ryuichiro-yamada`）の実在コラボ拡充検討
+  - Loop B 反映後の `clip-eYaSLtDnU-s`（`meloco-kyoran` 追加）・`rss-ilYoQsg_CmQ`（`テトリス`）・`clip-k695l1V7k8U` / `clip-C9lOyfG83e4`（`PUKEY GODDESS SHOT TRICK`）・`clip-e5R8UEVEzII`（`CODENAMES`）・`clip-wL-5Vqi_kto`（`テイルズ オブ`）の本番反映確認、および新着配信・切り抜き点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

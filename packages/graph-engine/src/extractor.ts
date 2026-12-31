@@ -762,7 +762,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/trpg|クトゥルフ|\bcoc\b/i, "TRPG"],
   [/elden ring|エルデンリング/i, "Elden Ring"],
   [/スマブラ|smash bros/i, "スマブラ"],
-  [/pukey\s*goddess/i, "PUKEY GODDESS SHOT TRICK"],
+  [/pukey\s*goddess|#pukey\b/i, "PUKEY GODDESS SHOT TRICK"],
   [
     /ゼルダ|zelda|\btloz\b|時のオカリナ|時オカ|ocarina\s+of\s+time|majora's\s+mask|twilight\s+princess|wind\s+waker|breath\s+of\s+the\s+wild|tears\s+of\s+the\s+kingdom/i,
     "ゼルダの伝説",
@@ -836,7 +836,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/\bpubg\b|パブジ/i, "PUBG"],
   [/darktide/i, "Warhammer 40K: Darktide"],
   [/parking\s*together/i, "Parking Together!"],
-  [/テトリス|\btetris\b|ぷよテト/i, "テトリス"],
+  [/テトリス|\btetris(?:\s*99)?\b|ぷよテト/i, "テトリス"],
   [/プロセカ|プロジェクトセカイ/i, "プロジェクトセカイ"],
   [/雨のちハレ女/i, "雨のちハレ女"],
   [/\bmother\s*[123]\b|【\s*mother\s*】|マザー[123]/i, "MOTHER"],
@@ -1099,6 +1099,11 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/bird\s*roll\s*64/i, "Bird Roll 64"],
   [/\bplate\s*up\b|plateup!?/i, "PlateUp!"],
   [/(?:【|［|\[)\s*誘拐事件\s*(?:】|］|\])|the\s*kidnapping\s*incident/i, "誘拐事件"],
+  [/\bcodenames(?:\s+online)?\b|コードネーム/i, "CODENAMES"],
+  [
+    /テイルズ\s*オブ|\btales\s+of\s+(?:the\s+abyss|vesperia|symphonia|berseria|arise|xillia|graces|innocence|hearts|zestiria|phantasia|destiny|eternia|rebirth|legendia)\b/i,
+    "テイルズ オブ",
+  ],
 ];
 
 export interface InferGameTagOptions {

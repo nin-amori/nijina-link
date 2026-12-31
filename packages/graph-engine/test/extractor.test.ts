@@ -2357,6 +2357,22 @@ describe("inferGameTag", () => {
     expect(inferGameTag("ニュースで見た誘拐事件について話す雑談")).toBeUndefined();
   });
 
+  it("classifies TETRIS99, #pukey, CODENAMES ONLINE, and Tales of series safely", () => {
+    expect(
+      inferGameTag("【耐久】TETRIS99 平均順位10位以下にならないと配信終われま１０!!【レオス・ヴィンセント/にじさんじ】")
+    ).toBe("テトリス");
+    expect(
+      inferGameTag("勝利し活き活きし過ぎなきいさま #vtuber #にじさんじ #綺沙良 #あやかき #pukey #飲酒配信")
+    ).toBe("PUKEY GODDESS SHOT TRICK");
+    expect(inferGameTag("【 CODENAMES ONLINE 】 協力連想ワード探し！")).toBe("CODENAMES");
+    expect(inferGameTag("コードネームで遊ぼう")).toBe("CODENAMES");
+    expect(
+      inferGameTag("待望のリメイク発表に一瞬で感情が爆発するエリーラ #テイルズオブジアビス #nijisanji_en")
+    ).toBe("テイルズ オブ");
+    expect(inferGameTag("Tales of the Abyss blind playthrough")).toBe("テイルズ オブ");
+    expect(inferGameTag("Tales of friendship and snacks")).toBeUndefined();
+  });
+
   it("returns undefined for unmatched text", () => {
     expect(inferGameTag("雑談しながらお茶を飲む枠")).toBeUndefined();
   });
