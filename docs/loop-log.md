@@ -1217,6 +1217,19 @@
   - Open Issue `#15`（`b40455a` 自動ロールバック起票分、`6ec2a41` 以降復旧済み）のクローズ整理確認、および `curated-streams.yaml` の既知重複エントリ（`cur-3N7hy8oCYtA` / `cur-gNjqLHGEGPU`）整理検討
   - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 117（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 28`）5名の実在コラボ・本人配信・関係性修飾拡充＆`curated-streams.yaml` 重複10件整理
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / D1配信 `8,746` 件・D1切り抜き `554` 件・公開配信 `6,314` 件 / `11,985` エッジ / 越境 `3,056` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分）、`/api/snapshot`（`200`: メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: `554` 件・メン限混入 `0` 件）、`/api/metrics`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）、オープン Issue `1` 件（`#15`: `b40455a` 自動ロールバック起票分 — 直後の `6ec2a41` および後続 Loop B `52866191648` 等・Loop A `52861375085`・Loop C `52860209056` すべて Green で復旧済み）。一方、本番/ローカル双方の疎結合帯（`degree = 28` 帯: `victoria-brightshield`, `mone-kozue`, `riksa-dhirendra`〔スナップショット本人主催 `own = 0`〕, `kotone-mikogami`〔本番 `28`〕, `rayon`〔本番 `28`〕）に公式公開済みの実在コラボ・公式番組・本人枠が未登録で残存しており、あわせて `data/streams/curated-streams.yaml` 内に同一エントリの重複10件（`cur-1PYfpWdCcdY`〜`cur-gNjqLHGEGPU`）を検知した
+- **データ・テスト改善（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/loader.test.ts`, `packages/graph-engine/test/graph.test.ts`）**:
+  - `data/streams/curated-streams.yaml` から同一重複10件を除去し、`loader.test.ts` に `curated-streams.yaml` の ID・`youtubeVideoId` 重複ゼロを検証する回帰テストを追加
+  - YouTube `oEmbed`（全件 HTTP 200）および `watch`（`playabilityStatus: OK`・非メン限・公式チャンネル一致）を実測検証した公開コラボ配信・公式番組・本人枠 **9 本** を `data/streams/curated-streams.yaml` へ追加（`victoria-brightshield`: `LMED1KCY_zY`, `FuF97eh3v7s` / `mone-kozue`: `O0MHwdzmIsA`, `wnoQ2kh0cwY` / `riksa-dhirendra`: `rrbgc6FbnYg`, `m93S-tkkMGQ`, `DMc3ZiSijBY` / `kotone-mikogami`: `WQR67_KrMKU`, `W3aWAPqdPdA` / `rayon`: `W3aWAPqdPdA`）。これにより `riksa-dhirendra` の本人主催配信ゼロ（`own: 0→2`）を解消
+  - `data/relations/qualifiers.yaml` に上記実共演（EN公式舞台『Terrasanji』・Golf With Friends・LOCK ON FLEEK マリカ対決・もこどろ Phasmophobia・`#くろなん` 外国語指示検証・100% Orange Juice・MIMESIS 4人コラボ・`#ガチY4T4バトル`）の `sourceUrl` 付き関係性修飾 **16 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`victoria-brightshield: 27→30`〔実値 `31`〕, `mone-kozue: 28→30`〔`31`〕, `riksa-dhirendra >= 31`〔`32`, `own >= 2`〕, `kotone-mikogami >= 31`〔`32`〕, `rayon: 28→30`〔`32`〕、なお `shin-yuya` は240名範囲内の実在コラボ28名すべて収録済みのため下限 `28` を維持）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 182/182 PASS**）、`pnpm run build` PASS（ローカル `6,314 → 6,323` 配信 / ローカルエッジ `12,012 → 12,040` / 越境 `3,059 → 3,063` / `42` インサイト / `sitemap.xml` `18,705` URL / メン限混入 `0` 件 / Worker SSR `1,548.96 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6314 -> 6323`）
+- **次回候補**:
+  - 次期疎結合帯（`degree = 29〜30` 帯: `hex-haywire`, `mysta-rias`, `kunai-nakasato`, `madoka-minamo`, `ayane-shirasa`）の実在コラボ拡充検討
+  - オープン Issue `#15`（`b40455a` 自動ロールバック起票分、`6ec2a41` 以降復旧済み）のクローズ整理確認、および新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - D1 の Loop C キュー（保留 2 件含む）および `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

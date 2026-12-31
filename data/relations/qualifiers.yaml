@@ -7730,3 +7730,227 @@
   sourceUrl: https://www.youtube.com/watch?v=txeY8CrpWQM
   autoDerived: false
   addedVia: master
+
+- id: rel-show-terrasanji-vivi-klara
+  fromLiverId: victoria-brightshield
+  toLiverId: klara-charmwood
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式舞台企画: Terrasanji"
+  labelEn: "Official Stage: Terrasanji"
+  detailJa: "NIJISANJI EN公式舞台劇『Terrasanji: Echoes of the Dark Realm』にてヴィクトリアとクララ（キャスト・衣装デザイン）が共演。"
+  detailEn: "Victoria Brightshield and Klara Charmwood collaborated on NIJISANJI EN's official stage play Terrasanji: Echoes of the Dark Realm."
+  sourceUrl: https://www.youtube.com/watch?v=LMED1KCY_zY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-terrasanji-vivi-ryoma
+  fromLiverId: victoria-brightshield
+  toLiverId: ryoma-barrenwort
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式舞台企画: Terrasanji"
+  labelEn: "Official Stage: Terrasanji"
+  detailJa: "NIJISANJI EN公式舞台劇『Terrasanji: Echoes of the Dark Realm』にてヴィクトリアと涼舞バレンウォートがキャストとして共演。"
+  detailEn: "Victoria Brightshield and Ryoma Barrenwort performed together as cast members in Terrasanji: Echoes of the Dark Realm."
+  sourceUrl: https://www.youtube.com/watch?v=LMED1KCY_zY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-golf-vivi-fulgur
+  fromLiverId: victoria-brightshield
+  toLiverId: fulgur-ovid
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: Golf With Friends"
+  labelEn: "Game Collab: Golf With Friends"
+  detailJa: "浮奇主催の『Golf With Your Friends』8人コラボ配信にてヴィクトリアとファルガー・オーヴィドが共演。"
+  detailEn: "Victoria Brightshield and Fulgur Ovid played Golf With Your Friends together in an 8-liver EN collab."
+  sourceUrl: https://www.youtube.com/watch?v=FuF97eh3v7s
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-lockonfleek-mone-ibrahim
+  fromLiverId: mone-kozue
+  toLiverId: ibrahim
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組: LOCK ON FLEEK マリカ対決"
+  labelEn: "Official Show: LOCK ON FLEEK"
+  detailJa: "公式番組『LOCK ON FLEEK』のSwitch 2『マリオカート ワールド』生配信対決にて梢桃音とイブラヒムが共演。"
+  detailEn: "Mone Kozue and Ibrahim raced together in the LOCK ON FLEEK Mario Kart World live special."
+  sourceUrl: https://www.youtube.com/watch?v=O0MHwdzmIsA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-phasmo-mone-luis
+  fromLiverId: mone-kozue
+  toLiverId: luis-cammy
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: もこどろ Phasmophobia"
+  labelEn: "Game Collab: Mokodoro Phasmophobia"
+  detailJa: "早乙女ベリー・梢桃音・ルイス・キャミー・夜見れなの『もこどろ』4人コラボでPhasmophobia幽霊調査を実施。"
+  detailEn: "Mone Kozue and Luis Cammy teamed up in the 4-member Mokodoro Phasmophobia collab."
+  sourceUrl: https://www.youtube.com/watch?v=wnoQ2kh0cwY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-phasmo-mone-rena
+  fromLiverId: mone-kozue
+  toLiverId: rena-yorumi
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: もこどろ Phasmophobia"
+  labelEn: "Game Collab: Mokodoro Phasmophobia"
+  detailJa: "早乙女ベリー・梢桃音・ルイス・キャミー・夜見れなの『もこどろ』4人コラボでPhasmophobia幽霊調査を実施。"
+  detailEn: "Mone Kozue and Rena Yorumi teamed up in the 4-member Mokodoro Phasmophobia collab."
+  sourceUrl: https://www.youtube.com/watch?v=wnoQ2kh0cwY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-kuronan-riksa-kanae
+  fromLiverId: riksa-dhirendra
+  toLiverId: kanae
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組: #くろなん 外国語指示検証"
+  labelEn: "Official Show: ChroNoiR"
+  detailJa: "ChroNoiR公式番組『#くろなん』外国語指示検証回にリクサ・ディレンドラが通話ゲスト出演し叶と共演。"
+  detailEn: "Riksa Dhirendra guested on ChroNoiR's foreign-language challenge episode alongside Kanae."
+  sourceUrl: https://www.youtube.com/watch?v=rrbgc6FbnYg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-kuronan-riksa-kuzuha
+  fromLiverId: riksa-dhirendra
+  toLiverId: kuzuha
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組: #くろなん 外国語指示検証"
+  labelEn: "Official Show: ChroNoiR"
+  detailJa: "ChroNoiR公式番組『#くろなん』外国語指示検証回にリクサ・ディレンドラが通話ゲスト出演し葛葉と共演。"
+  detailEn: "Riksa Dhirendra guested on ChroNoiR's foreign-language challenge episode alongside Kuzuha."
+  sourceUrl: https://www.youtube.com/watch?v=rrbgc6FbnYg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-kuronan-riksa-oliver
+  fromLiverId: riksa-dhirendra
+  toLiverId: oliver-evans
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組: #くろなん 外国語指示検証"
+  labelEn: "Official Show: ChroNoiR"
+  detailJa: "ChroNoiR公式番組『#くろなん』外国語指示検証回にてリクサ・ディレンドラとオリバー・エバンスが共演。"
+  detailEn: "Riksa Dhirendra and Oliver Evans co-starred on ChroNoiR's foreign-language challenge episode."
+  sourceUrl: https://www.youtube.com/watch?v=rrbgc6FbnYg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-kuronan-riksa-vox
+  fromLiverId: riksa-dhirendra
+  toLiverId: vox-akuma
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組: #くろなん 外国語指示検証"
+  labelEn: "Official Show: ChroNoiR"
+  detailJa: "ChroNoiR公式番組『#くろなん』外国語指示検証回にリクサ・ディレンドラとヴォックス・アクマが外国語出題ゲストとして共演。"
+  detailEn: "Riksa Dhirendra and Vox Akuma guested together on ChroNoiR's foreign-language challenge episode."
+  sourceUrl: https://www.youtube.com/watch?v=rrbgc6FbnYg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-oj-riksa-hana
+  fromLiverId: riksa-dhirendra
+  toLiverId: hana-macchia
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ゲーム共演: 100% Orange Juice"
+  labelEn: "Game Collab: 100% Orange Juice"
+  detailJa: "リクサ・ディレンドラ主催の『100% Orange Juice』コラボ配信にてハナ・マキアらと共演。"
+  detailEn: "Riksa Dhirendra hosted Hana Macchia, Rai Galilei, and Etna Crimson in 100% Orange Juice."
+  sourceUrl: https://www.youtube.com/watch?v=m93S-tkkMGQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-mimesis-kotone-kaede
+  fromLiverId: kotone-mikogami
+  toLiverId: kaede-higuchi
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: MIMESIS 4人コラボ"
+  labelEn: "Game Collab: MIMESIS"
+  detailJa: "『にじトイ』共演をきっかけに御子神琴音・九里詠太・樋口楓・佐伯イッテツの4名で『MIMESIS』コラボ配信を実施。"
+  detailEn: "Kotone Mikogami and Kaede Higuchi teamed up with Eita Kuri and Ittetsu Saiki in MIMESIS."
+  sourceUrl: https://www.youtube.com/watch?v=WQR67_KrMKU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-mimesis-kotone-ittetsu
+  fromLiverId: kotone-mikogami
+  toLiverId: ittetsu-saiki
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: MIMESIS 4人コラボ"
+  labelEn: "Game Collab: MIMESIS"
+  detailJa: "『にじトイ』共演をきっかけに御子神琴音・九里詠太・樋口楓・佐伯イッテツの4名で『MIMESIS』コラボ配信を実施。"
+  detailEn: "Kotone Mikogami and Ittetsu Saiki teamed up with Eita Kuri and Kaede Higuchi in MIMESIS."
+  sourceUrl: https://www.youtube.com/watch?v=WQR67_KrMKU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-y4t4battle-kotone-sophia
+  fromLiverId: kotone-mikogami
+  toLiverId: sophia-valentine
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式特番: #ガチY4T4バトル"
+  labelEn: "Official Special: Gachi Y4T4 Battle"
+  detailJa: "公式特番『〜ここらでちょっくらバトっとく？ガチンコY4T4バトル〜』にて御子神琴音と先輩MCソフィア・ヴァレンタインが共演。"
+  detailEn: "Kotone Mikogami and senpai MC Sophia Valentine co-starred in the official Y4T4 battle special."
+  sourceUrl: https://www.youtube.com/watch?v=W3aWAPqdPdA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-y4t4battle-rayon-sophia
+  fromLiverId: rayon
+  toLiverId: sophia-valentine
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式特番: #ガチY4T4バトル"
+  labelEn: "Official Special: Gachi Y4T4 Battle"
+  detailJa: "公式特番『〜ここらでちょっくらバトっとく？ガチンコY4T4バトル〜』にてレヨンと先輩MCソフィア・ヴァレンタインが共演。"
+  detailEn: "Rayon and senpai MC Sophia Valentine co-starred in the official Y4T4 battle special."
+  sourceUrl: https://www.youtube.com/watch?v=W3aWAPqdPdA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-y4t4battle-rayon-ibrahim
+  fromLiverId: rayon
+  toLiverId: ibrahim
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式特番: #ガチY4T4バトル"
+  labelEn: "Official Special: Gachi Y4T4 Battle"
+  detailJa: "公式特番『〜ここらでちょっくらバトっとく？ガチンコY4T4バトル〜』にてレヨンと先輩MCイブラヒムが共演。"
+  detailEn: "Rayon and senpai MC Ibrahim co-starred in the official Y4T4 battle special."
+  sourceUrl: https://www.youtube.com/watch?v=W3aWAPqdPdA
+  autoDerived: false
+  addedVia: master
