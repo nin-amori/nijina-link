@@ -2618,6 +2618,51 @@ describe("inferGameTag", () => {
     ).toBeUndefined();
   });
 
+  it("classifies World of Horror, gogh, Unrailed!, Escape Simulator, Golf With Your Friends, L4D2, Trine, Don't Starve Together, and other co-op/indie titles safely", () => {
+    expect(
+      inferGameTag(`【World of Horrors】 Rai Galilei's: "Until i pull out my weapon"【NIJISANJI】`)
+    ).toBe("World of Horror");
+    expect(
+      inferGameTag(`【gogh: FWYA】 Rai Galilei's: "I draw thumbnel, n maybe somthin else"【NIJISANJI】`)
+    ).toBe("gogh");
+    expect(inferGameTag("[ Unrailed! Collab ] with NIJISANJI EN!")).toBe("Unrailed!");
+    expect(
+      inferGameTag("〖Escape Simulator 2〗『脱出ルームシミュレーター2』")
+    ).toBe("Escape Simulator");
+    expect(inferGameTag("【GOLF WITH FRIENDS】f*ck it we ball")).toBe("Golf With Your Friends");
+    expect(inferGameTag("【爆弾解除 Keep Talking and Nobody Explodes】 頑張る!")).toBe(
+      "Keep Talking and Nobody Explodes"
+    );
+    expect(inferGameTag("【🔴 LIVE 】 with Hana, Zea, Lorou - Left 4 Dead 2")).toBe(
+      "Left 4 Dead 2"
+    );
+    expect(inferGameTag("【Trineコラボ】SF組でもファンタジーしたい")).toBe("Trine");
+    expect(inferGameTag("【Neverending Nightmares】悪夢の正体に迫るのだ！！")).toBe(
+      "Neverending Nightmares"
+    );
+    expect(inferGameTag("100% Orange Juice - Kolaborasi")).toBe("100% Orange Juice");
+    expect(inferGameTag("Tower of Fantasyとかいうゲームを実況プレイ／幻塔")).toBe(
+      "Tower of Fantasy"
+    );
+    expect(inferGameTag("【Don't Starve Together】 ft. Friends")).toBe("Don't Starve Together");
+    expect(inferGameTag("【Biped】Solving Puzzle with @yuya_shin !")).toBe("Biped");
+    expect(inferGameTag("【WATERPARK SIMULATOR】 splishin and a splashin 💦")).toBe(
+      "Waterpark Simulator"
+    );
+    expect(inferGameTag("【PANICORE】TASUKETEEEEEEEEEE [Collab]")).toBe("PANICORE");
+    expect(inferGameTag("【PUMMEL PARTY】TTT VS KRISIS, WE GOT THIS!")).toBe("Pummel Party");
+    expect(inferGameTag("REN & MYSTA COLLAB 【UNRAVEL 2】")).toBe("Unravel Two");
+    expect(inferGameTag("【FORTNITE】 Collab w/ Alban")).toBe("Fortnite");
+    expect(inferGameTag("【Kemono Friends: Kingdom】Stream Highlights!")).toBe(
+      "Kemono Friends: Kingdom"
+    );
+    expect(inferGameTag("【🔴 LIVE 】 ユヤｖｓナギ 【그림자복도/라이브】")).toBe("Shadow Corridor");
+    // Negative guards for bracket-bounded rules
+    expect(inferGameTag("Van Gogh museum art zatsu stream")).toBeUndefined();
+    expect(inferGameTag("Exploring the shrine and doctrine lore")).toBeUndefined();
+    expect(inferGameTag("Bipedal robot modeling stream")).toBeUndefined();
+  });
+
   it("returns undefined for unmatched text", () => {
     expect(inferGameTag("雑談しながらお茶を飲む枠")).toBeUndefined();
   });

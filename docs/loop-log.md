@@ -1451,6 +1451,17 @@
   - 新着配信・切り抜きに対する `inferGameTag` 拡充点検（`World of Horror` `rss-I3LVLu9i5J0`、`gogh` `rss-DTAZjaxRhnI`、`Unrailed!`、`Escape Simulator`、`Golf With Your Friends` 等）およびコラボ抽出精度点検
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）と D1 Loop C キュー（保留 2 件含む）の定期観測
 
+### Loop 136（2027-01-01）— 日次自律ループ: `inferGameTag` 20タイトル拡充（`World of Horror`/`gogh`/`Unrailed!`/`Escape Simulator`/`Golf With Your Friends` 等 21 件補完）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,180` 件・D1切り抜き `671` 件・公開配信 `6,500` 件 / `12,871` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `43` インサイト・`gameTag` `2,610 / 6,500` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 135 対象 `zeal-ginjoka` `42` / `ryuichiro-yamada` `43` / `taiga-kaminaga` `41` / `sayo-amemori` `49` および新規 18 配信反映確認）、`/api/clips`（`200`: `670` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run（すべて `Loop B`）＋直近 `Loop C` 3 run すべて Green。一方、新着及び既存公開配信の中で `World of Horrors`（`rss-I3LVLu9i5J0`）・`gogh`（`rss-DTAZjaxRhnI`）・`Unrailed!`（`cur-dGi0sY5VSGY`）・`Escape Simulator 2`（`cur-Qr087KezqTU`）・`Golf With Your Friends`（`cur-FuF97eh3v7s`）・`Keep Talking and Nobody Explodes`（`cur-EZeRtwQze9M`）・`Left 4 Dead 2`・`Trine`・`Don't Starve Together` 等 **21 件** の実ゲーム配信が `gameTag` 未付与のまま残存していた
+- **抽出・テスト改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `GAME_TAG_RULES` に `World of Horror`（`world\s*of\s*horrors?|恐怖の世界`）・`gogh`（括弧限定）・`Unrailed!`・`Escape Simulator`・`Golf With Your Friends`・`Keep Talking and Nobody Explodes`・`Left 4 Dead 2`・`Trine`（括弧限定）・`Neverending Nightmares`・`100% Orange Juice`・`Tower of Fantasy`・`Don't Starve Together`・`Biped`（括弧限定）・`Waterpark Simulator`・`PANICORE`・`Pummel Party`・`Unravel Two`・`Fortnite`・`Kemono Friends: Kingdom`・`Shadow Corridor` の 20 ルールを追加
+  - 本番 `6,500` 件全件に対する事前照合で **未分類 `21` 件の新規ゲームタグ補完・既存キュレーションタグ一致 `3` 件・誤検出 `0` 件** を確認し、`extractor.test.ts` に単体回帰テスト 1 件（23 アサーション: 陽性 20 件・括弧境界偽陽性抑止 3 件）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 205/205 PASS**）、`pnpm run build` PASS（ローカル `6,496` 配信 / `12,896` エッジ / 越境 `3,356` / `gameTag` `2,646` 件 / `40` インサイト / `sitemap.xml` `19,734` URL / メン限混入 `0` 件 / Worker SSR `1,552.88 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6500 -> 6496`）
+- **次回候補**:
+  - Loop B 反映後の `rss-I3LVLu9i5J0`（`World of Horror`）・`rss-DTAZjaxRhnI`（`gogh`）・`cur-dGi0sY5VSGY`（`Unrailed!`）・`cur-Qr087KezqTU`（`Escape Simulator`）・`cur-FuF97eh3v7s`（`Golf With Your Friends`）等の本番 `/api/snapshot` 反映確認
+  - コラボ抽出精度点検（`rss-iwJNtPbdQHU`「ベルアン」・`rss-rmQWgVXDE7Q`「さくゆい」等の2名コンビ愛称判定、および切り抜き `clip-yvvNTlskuTY` の話題言及ガード検討）
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
