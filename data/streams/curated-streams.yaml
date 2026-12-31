@@ -8462,3 +8462,335 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-_luVLqXzikk
+  youtubeVideoId: _luVLqXzikk
+  title: "【#にじプロセカフェス】よっしゃいくぞ！Cチーム！うなれ～～～！！！！【立伝都々/にじさんじ】"
+  description: "にじさんじプロセカフェスティバル団体Cチーム『超ULTRRRRRA C』（立伝都々、轟京子、鏑木ろこ、狂蘭メロコ、ジール・ギンジョウカ）の本番視点配信（立伝都々チャンネル公開）"
+  hostLiverId: toto-tachitsute
+  participantIds:
+    - toto-tachitsute
+    - kyoko-todoroki
+    - roco-kaburaki
+    - meloco-kyoran
+    - zeal-ginjoka
+  publishedAt: 2025-08-23T12:57:45.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-SqHdyLyQD9g
+  youtubeVideoId: SqHdyLyQD9g
+  title: "【#にじプロセカフェス / 団体Cチーム】✋🏾＿─¯¯＿─🤚🏾がんばろね！【轟京子視点】"
+  description: "にじさんじプロセカフェスティバル団体Cチーム『超ULTRRRRRA C』（轟京子、鏑木ろこ、狂蘭メロコ、立伝都々、ジール・ギンジョウカ）の本番視点配信（轟京子チャンネル公開）"
+  hostLiverId: kyoko-todoroki
+  participantIds:
+    - kyoko-todoroki
+    - roco-kaburaki
+    - meloco-kyoran
+    - toto-tachitsute
+    - zeal-ginjoka
+  publishedAt: 2025-08-23T12:49:24.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_QYqvKWFly4
+  youtubeVideoId: _QYqvKWFly4
+  title: "【#HBDKD25】 partying with friENds!! 🥳 【NIJISANJI EN | Kaelix Debonair】"
+  description: "ケイリクス・デボネア誕生日記念のNIJISANJI EN 9名によるJackbox＆Gartic Phoneコラボ配信（BY THE BEAT 4名、ヴォックス・アクマ、闇ノシュウ、ユウ Q. ウィルソン、ドッピオ ドロップサイト、ヴェール ヴァーミリオン参加）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - zeal-ginjoka
+    - freodore
+    - seible
+    - vox-akuma
+    - shu-yamino
+    - yu-q-wilson
+    - doppio-dropscythe
+    - ver-vermillion
+  publishedAt: 2025-11-07T07:41:35.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  gameTag: Gartic Phone
+  isMembersOnly: false
+  addedVia: master
+- id: cur-idaV7nP8F1Y
+  youtubeVideoId: idaV7nP8F1Y
+  title: "【Don't Starve Together】 ft. Friends 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "ジール・ギンジョウカ、浮奇・ヴィオレタ、ベンタクロウ ブリンガー、ユウ Q. ウィルソン、ケイリクス・デボネアの5名によるDon't Starve Togetherコラボ配信（ジール・ギンジョウカチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - uki-violeta
+    - vantacrow-bringer
+    - yu-q-wilson
+    - kaelix-debonair
+  publishedAt: 2026-10-30T05:07:24.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-puwfuixS2so
+  youtubeVideoId: puwfuixS2so
+  title: "【YAPYAP】 Squad Up 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "ジール・ギンジョウカ、エリーラ ペンドラ、浮奇・ヴィオレタ、サニー・ブリスコー、ドッピオ ドロップサイト、ケイリクス・デボネアの6名によるYAPYAPコラボ配信（ジール・ギンジョウカチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - elira-pendora
+    - uki-violeta
+    - sonny-brisko
+    - doppio-dropscythe
+    - kaelix-debonair
+  publishedAt: 2026-02-21T06:19:12.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-7BiqfWv03kc
+  youtubeVideoId: 7BiqfWv03kc
+  title: "【DEAD BY DAYLIGHT】 🐰🔪‼️ 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "ジール・ギンジョウカ、オリバー・エバンス、緋八マナ、魁星、ケイリクス・デボネアの5名によるJP×EN国際Dead by Daylightコラボ配信（ジール・ギンジョウカチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - oliver-evans
+    - mana-hibachi
+    - kaisei
+    - kaelix-debonair
+  publishedAt: 2025-10-25T17:15:07.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Dead by Daylight
+  isMembersOnly: false
+  addedVia: master
+- id: cur-VCHfxkrCY7U
+  youtubeVideoId: VCHfxkrCY7U
+  title: "【Splatoon3】（２枠目）ちょっと感覚戻りつつの個人練2日目【セラフ・ダズルガーデン/にじさんじ】"
+  description: "にじイカ祭り2026に向けたセラフ・ダズルガーデン、フレン・E・ルスタリオ、ミラン・ケストレル、花籠つばさ、山田龍一郎によるスプラトゥーン3即席プラベコラボ（セラフ・ダズルガーデンチャンネル公開）"
+  hostLiverId: seraph-dazzlegarden
+  participantIds:
+    - seraph-dazzlegarden
+    - furen-e-lustario
+    - milan-kestrel
+    - tsubasa-hanakago
+    - ryuichiro-yamada
+  publishedAt: 2026-10-30T19:29:45.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-oAPJc3Gq-ok
+  youtubeVideoId: oAPJc3Gq-ok
+  title: "【スプラトゥーン３】S＋昇格戦＋ごちゃまぜプラべ【にじさんじ / 山田龍一郎】"
+  description: "山田龍一郎、フレン・E・ルスタリオ、セラフ・ダズルガーデン、花籠つばさ、渚トラウト、九里詠太、弦月藤士郎が参加した『#にじイカ祭り2026』ごちゃまぜプラベ配信（山田龍一郎チャンネル公開）"
+  hostLiverId: ryuichiro-yamada
+  participantIds:
+    - ryuichiro-yamada
+    - furen-e-lustario
+    - seraph-dazzlegarden
+    - tsubasa-hanakago
+    - trout-nagisa
+    - eita-kuri
+    - tojiro-genzuki
+  publishedAt: 2026-11-02T12:42:57.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-5_HW6rUxhaA
+  youtubeVideoId: 5_HW6rUxhaA
+  title: "【スプラトゥーン３】#にじイカ祭り2026 本番 ただイカ、楽しむぞ。【にじさんじ / 山田龍一郎】"
+  description: "『塗りまくれ！にじさんじイカ祭り2026』チーム20「ただのイカ地元に帰る」（山田龍一郎、夕陽リリ、緋八マナ、千凛あゆむ）の本番配信（山田龍一郎チャンネル公開）"
+  hostLiverId: ryuichiro-yamada
+  participantIds:
+    - ryuichiro-yamada
+    - yuhi-riri
+    - mana-hibachi
+    - ayumu-senri
+  publishedAt: 2026-11-07T12:41:41.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-fDyzcgPCdK8
+  youtubeVideoId: fDyzcgPCdK8
+  title: "【スプラトゥーン3】イカ祭りチーム『神の御籠』の皆様と！！魂のチーム練習2日目【御子神琴音 / にじさんじ】"
+  description: "『#にじイカ祭り2026』チーム1「神の御籠」（御子神琴音、神永タイガ、フミ、花籠つばさ）とチーム3（社築、セラフ・ダズルガーデン、魁星、イ・ロハ）による対抗戦＆合同FB交流配信（御子神琴音チャンネル公開）"
+  hostLiverId: kotone-mikogami
+  participantIds:
+    - kotone-mikogami
+    - taiga-kaminaga
+    - fumi
+    - tsubasa-hanakago
+    - kizuku-yashiro
+    - seraph-dazzlegarden
+    - kaisei
+    - lee-roha
+  publishedAt: 2026-11-04T19:17:18.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-diUPLodlQAQ
+  youtubeVideoId: diUPLodlQAQ
+  title: "RhyZyGy｜Like an Explosion【MV】"
+  description: "RhyZyGy（神永タイガ、山田龍一郎）の公式デビューオリジナル楽曲『Like an Explosion』ミュージックビデオ（RhyZyGy公式チャンネル公開）"
+  hostLiverId: taiga-kaminaga
+  participantIds:
+    - taiga-kaminaga
+    - ryuichiro-yamada
+  publishedAt: 2026-08-28T12:30:06.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-w-M6VBr8zhY
+  youtubeVideoId: w-M6VBr8zhY
+  title: "【誕生日】初凸待ち会場【にじさんじ/社築】"
+  description: "社築の誕生日記念初凸待ち配信。叶、赤羽葉子、笹木咲、本間ひまわり、魔界ノりりむ、葛葉、椎名唯華、轟京子、シスター・クレア、竜胆尊、でびでび・でびる、鷹宮リオン、フレン・E・ルスタリオ、鈴木勝、北小路ヒスイ、エリー・コニファー、月ノ美兎、リゼ・ヘルエスタ、弦月藤士郎、雨森小夜らが出演（社築チャンネル公開）"
+  hostLiverId: kizuku-yashiro
+  participantIds:
+    - kizuku-yashiro
+    - kanae
+    - youko-akabane
+    - saku-sasaki
+    - himawari-honma
+    - ririmu-makaino
+    - kuzuha
+    - yuika-shiina
+    - kyoko-todoroki
+    - sister-claire
+    - mikoto-rindo
+    - debidebi-debiru
+    - rion-takamiya
+    - furen-e-lustario
+    - masaru-suzuki
+    - hisui-kitakoji
+    - eli-conifer
+    - mito-tsukino
+    - lize-helesta
+    - tojiro-genzuki
+    - sayo-amemori
+  publishedAt: 2020-11-23T15:22:39.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-nrFKOk4TObg
+  youtubeVideoId: nrFKOk4TObg
+  title: "ソラニン / にじロック Cover"
+  description: "緑仙、加賀美ハヤト、三枝明那、雨森小夜、轟京子、ジョー・力一、夢追翔の7名によるASIAN KUNG-FU GENERATION『ソラニン』にじロックカバーMV（緑仙チャンネル公開）"
+  hostLiverId: ryushen
+  participantIds:
+    - ryushen
+    - hayato-kagami
+    - akina-saegusa
+    - sayo-amemori
+    - kyoko-todoroki
+    - rikiichi-joe
+    - kakeru-yumeoi
+  publishedAt: 2019-08-02T13:57:46.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-cZFJZ1EfuDw
+  youtubeVideoId: cZFJZ1EfuDw
+  title: "舞元力一#12【ゲスト：雨森小夜】"
+  description: "舞元啓介・ジョー・力一の深夜ラジオ番組『舞元力一』第12回（ゲスト：雨森小夜／ジョー・力一チャンネル公開）"
+  hostLiverId: rikiichi-joe
+  participantIds:
+    - rikiichi-joe
+    - maimoto-keisuke
+    - sayo-amemori
+  publishedAt: 2019-04-20T17:55:14.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-DMAaZtLTNvI
+  youtubeVideoId: DMAaZtLTNvI
+  title: "HIGH IQ LETHAL COMPANY PLAYS 😱【LETHAL COMPANY w/KRISIS】"
+  description: "ヘックス ヘイワイヤーとNIJISANJI EN KRISIS（ユウ Q. ウィルソン、ベンタクロウ ブリンガー、ヴェザリウス バンデージ）の4名によるLethal Companyコラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - yu-q-wilson
+    - vantacrow-bringer
+    - vezalius-bandage
+  publishedAt: 2023-12-16T17:37:32.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Lethal Company
+  isMembersOnly: false
+  addedVia: master
+- id: cur-DkLM5ObhXXY
+  youtubeVideoId: DkLM5ObhXXY
+  title: "EMO GHOST HUNTERS 【PHASMOPHOBIA COLLAB】 【NIJISANJI EN | Ren Zotto】"
+  description: "レン ゾットとヘックス ヘイワイヤーによるPhasmophobiaサシコラボ配信（レン ゾットチャンネル公開）"
+  hostLiverId: ren-zotto
+  participantIds:
+    - ren-zotto
+    - hex-haywire
+  publishedAt: 2024-08-05T16:41:46.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Phasmophobia
+  isMembersOnly: false
+  addedVia: master
+- id: cur-tZXbeTxxAGg
+  youtubeVideoId: tZXbeTxxAGg
+  title: "【NIJISANJI ID】Trust me not (Deceit)"
+  description: "リクサ・ディレンドラ、ハナ・マキア、ゼア・コルネリア、ライ・ガリレイ、タカ・ラジマンらNIJISANJI IDメンバーによるDeceitコラボ配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - hana-macchia
+    - zea-cornelia
+    - rai-galilei
+    - taka-radjiman
+  publishedAt: 2020-03-01T14:53:08.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-o68d_q2kLsg
+  youtubeVideoId: o68d_q2kLsg
+  title: "(Minecraft) Emang【NIJISANJI】"
+  description: "リクサ・ディレンドラ、ナラ・ハラマウン、レザ・アファンルナ、アミシア・ミシェラの4名によるMinecraft 1.19探検コラボ配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - nara-haramaung
+    - reza-avanluna
+    - amicia-michella
+  publishedAt: 2022-06-21T14:06:05.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master

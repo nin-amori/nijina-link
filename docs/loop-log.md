@@ -1439,6 +1439,18 @@
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `zeal-ginjoka`, `taiga-kaminaga`, `ryuichiro-yamada`, `roa-yuzuki`, `sayo-amemori`）の実在コラボ拡充検討
   - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 135（2027-01-01）— 日次自律ループ: 疎結合帯（`degree = 34〜39`）6名の実在コラボ・公式大会・凸待ち・関係性修飾拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,175` 件・D1切り抜き `663` 件・公開配信 `6,482` 件 / `12,840` エッジ / 越境 `3,344` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `43` インサイト・メン限混入 `0` 件・ゼロ配信ライバー `0` 名・Loop 134 対象 `rss-KV5K1hjiFSs` / `rss-JFJW-BRLh5Q` / `rss-3ZPKtCSpaPQ` / `rss-Nx6Xu_RGjYU` / `rss-zfR9dV7JG8g` / `rss-YJ_22Dszl_s` / `rss-Marwe6M8wzc` / `rss-o0qDlvYRVqk` / `rss-nr7uAp5LWxM` 反映確認）、`/api/clips`（`200`: `total: 658` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（Loop B `53011710635`・`53002829908`・`52993977196`・`52986055408`）すべて Green。一方、疎結合帯 `degree = 34〜39` の 6 名（`zeal-ginjoka` `39`, `ryuichiro-yamada` `39`, `taiga-kaminaga` `39`, `sayo-amemori` `39`, `hex-haywire` `38`, `riksa-dhirendra` `34`）に、YouTube 公式・本人・共演者チャンネルで公開済みの大会チーム配信・ごちゃまぜプラベ・誕生日凸待ち・歌カバー・ゲームコラボが未収録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP 200）および `watch`（`playabilityStatus: OK`・非メン限・チャンネル一致）を実測検証した公開コラボ配信・公式大会・カバー MV **18 本** を `data/streams/curated-streams.yaml` へ追加（`zeal-ginjoka`: `#にじプロセカフェス` Cチーム `_luVLqXzikk`・`SqHdyLyQD9g` / `#HBDKD25` `_QYqvKWFly4` / `Don't Starve Together` `idaV7nP8F1Y` / `YAPYAP` `puwfuixS2so` / 国際DBD `7BiqfWv03kc`、`ryuichiro-yamada`: `#にじイカ祭り2026` プラベ `VCHfxkrCY7U`・`oAPJc3Gq-ok` / 本番 `5_HW6rUxhaA`、`taiga-kaminaga`: `#にじイカ祭り2026` 対抗戦・合同FB `fDyzcgPCdK8` / RhyZyGy『Like an Explosion』`diUPLodlQAQ`、`sayo-amemori`: 社築誕生日初凸待ち `w-M6VBr8zhY` / にじロック『ソラニン』`nrFKOk4TObg` / `舞元力一#12` `cZFJZ1EfuDw`、`hex-haywire`: `Lethal Company w/KRISIS` `DMAaZtLTNvI` / `Phasmophobia` `DkLM5ObhXXY`、`riksa-dhirendra`: `Deceit` `tZXbeTxxAGg` / `Minecraft 1.19` `o68d_q2kLsg`）
+  - `data/relations/qualifiers.yaml` に上記実共演の `sourceUrl` 付き関係性修飾 **21 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数・主催配信下限回帰アサーションを更新（`zeal-ginjoka: 39→42`, `ryuichiro-yamada: 39→43`, `taiga-kaminaga: 38→41`, `sayo-amemori: 39→49`, `riksa-dhirendra` `own: 8→10`, `hex-haywire` `own: 10→11`）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 204/204 PASS**）、`pnpm run build` PASS（ローカル `6,478 → 6,496` 配信 / ローカルエッジ `12,866 → 12,896`〔本番比 `12,840 → 12,896`〕 / 越境 `3,347 → 3,356`〔本番比 `3,344 → 3,356`〕 / `40` インサイト / `sitemap.xml` `19,734` URL / メン限混入 `0` 件 / Worker SSR `1,551.68 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6482 -> 6496`）
+- **次回候補**:
+  - Loop B 反映後の `zeal-ginjoka`（`39→42+`）・`ryuichiro-yamada`（`39→43+`）・`taiga-kaminaga`（`39→41+`）・`sayo-amemori`（`39→49+`）および新規 18 配信の本番 `/api/snapshot` 反映確認
+  - 新着配信・切り抜きに対する `inferGameTag` 拡充点検（`World of Horror` `rss-I3LVLu9i5J0`、`gogh` `rss-DTAZjaxRhnI`、`Unrailed!`、`Escape Simulator`、`Golf With Your Friends` 等）およびコラボ抽出精度点検
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）と D1 Loop C キュー（保留 2 件含む）の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

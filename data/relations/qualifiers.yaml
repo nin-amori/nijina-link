@@ -10796,3 +10796,297 @@
   sourceUrl: https://www.youtube.com/watch?v=yfMTQ7pbAL8
   autoDerived: false
   addedVia: master
+
+- id: rel-loop135-event-proseka-zeal-toto
+  fromLiverId: zeal-ginjoka
+  toLiverId: toto-tachitsute
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム共演: #にじプロセカフェス 超ULTRRRRRA C"
+  labelEn: "Tournament Team: NIJI Proseka Fes Team C"
+  detailJa: "『にじさんじプロセカフェスティバル』団体Cチーム「超ULTRRRRRA C」でジール・ギンジョウカと立伝都々がチームメイトとして出場。"
+  detailEn: "Zeal Ginjoka and Toto Tachitsute competed together as teammates on Team Hyper ULTRRRRRA C in Nijisanji Proseka Festival."
+  sourceUrl: https://www.youtube.com/watch?v=_luVLqXzikk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-event-proseka-zeal-kyoko
+  fromLiverId: zeal-ginjoka
+  toLiverId: kyoko-todoroki
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム共演: #にじプロセカフェス 超ULTRRRRRA C"
+  labelEn: "Tournament Team: NIJI Proseka Fes Team C"
+  detailJa: "『にじさんじプロセカフェスティバル』団体Cチーム「超ULTRRRRRA C」でジール・ギンジョウカと轟京子がチームメイトとして共演。"
+  detailEn: "Zeal Ginjoka and Kyoko Todoroki teamed up on Team Hyper ULTRRRRRA C in Nijisanji Proseka Festival."
+  sourceUrl: https://www.youtube.com/watch?v=SqHdyLyQD9g
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-event-proseka-zeal-roco
+  fromLiverId: zeal-ginjoka
+  toLiverId: roco-kaburaki
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム共演: #にじプロセカフェス 超ULTRRRRRA C"
+  labelEn: "Tournament Team: NIJI Proseka Fes Team C"
+  detailJa: "『にじさんじプロセカフェスティバル』団体Cチーム「超ULTRRRRRA C」でジール・ギンジョウカと鏑木ろこがチームメイトとして共演。"
+  detailEn: "Zeal Ginjoka and Roco Kaburaki teamed up on Team Hyper ULTRRRRRA C in Nijisanji Proseka Festival."
+  sourceUrl: https://www.youtube.com/watch?v=V7hHyAwbZ18
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-dbd-zeal-oliver
+  fromLiverId: zeal-ginjoka
+  toLiverId: oliver-evans
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "国際コラボ: Dead by Daylight"
+  labelEn: "International Collab: Dead by Daylight"
+  detailJa: "ジール・ギンジョウカ主催のJP×EN国際Dead by Daylightコラボでオリバー・エバンスらと共演。"
+  detailEn: "Zeal Ginjoka hosted an international Dead by Daylight collaboration alongside Oliver Evans, Mana Hibachi, Kaisei, and Kaelix Debonair."
+  sourceUrl: https://www.youtube.com/watch?v=7BiqfWv03kc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-dbd-zeal-mana
+  fromLiverId: zeal-ginjoka
+  toLiverId: mana-hibachi
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "国際コラボ: Dead by Daylight"
+  labelEn: "International Collab: Dead by Daylight"
+  detailJa: "ジール・ギンジョウカ主催のJP×EN国際Dead by Daylightコラボで緋八マナらと共演。"
+  detailEn: "Zeal Ginjoka and Mana Hibachi played together in a JP-EN Dead by Daylight collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=7BiqfWv03kc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-dbd-zeal-kaisei
+  fromLiverId: zeal-ginjoka
+  toLiverId: kaisei
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "国際コラボ: Dead by Daylight"
+  labelEn: "International Collab: Dead by Daylight"
+  detailJa: "ジール・ギンジョウカ主催のJP×EN国際Dead by Daylightコラボで魁星らと共演。"
+  detailEn: "Zeal Ginjoka and Kaisei played together in a JP-EN Dead by Daylight collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=7BiqfWv03kc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-hbdkd25-zeal-shu
+  fromLiverId: zeal-ginjoka
+  toLiverId: shu-yamino
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "誕生会コラボ: #HBDKD25 Jackbox & Gartic Phone"
+  labelEn: "Birthday Collab: #HBDKD25 Jackbox & Gartic Phone"
+  detailJa: "ケイリクス・デボネア誕生日記念9人ENコラボでジール・ギンジョウカと闇ノシュウが共演。"
+  detailEn: "Zeal Ginjoka and Shu Yamino joined Kaelix Debonair's 9-liver #HBDKD25 birthday Jackbox and Gartic Phone collab."
+  sourceUrl: https://www.youtube.com/watch?v=_QYqvKWFly4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-hbdkd25-zeal-vox
+  fromLiverId: zeal-ginjoka
+  toLiverId: vox-akuma
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "誕生会コラボ: #HBDKD25 Jackbox & Gartic Phone"
+  labelEn: "Birthday Collab: #HBDKD25 Jackbox & Gartic Phone"
+  detailJa: "ケイリクス・デボネア誕生日記念9人ENコラボでジール・ギンジョウカとヴォックス・アクマが共演。"
+  detailEn: "Zeal Ginjoka and Vox Akuma joined Kaelix Debonair's 9-liver #HBDKD25 birthday Jackbox and Gartic Phone collab."
+  sourceUrl: https://www.youtube.com/watch?v=_QYqvKWFly4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-ika-yamada-furen
+  fromLiverId: ryuichiro-yamada
+  toLiverId: furen-e-lustario
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "にじイカ祭り2026: スプラごちゃまぜプラベ"
+  labelEn: "Niji Ika Matsuri 2026: Mixed Splatoon Practice"
+  detailJa: "『#にじイカ祭り2026』練習期間の即席・ごちゃまぜプライベートマッチで山田龍一郎とフレン・E・ルスタリオが共演し絶対音感ネタで盛り上がった。"
+  detailEn: "Ryuichiro Yamada and Furen E Lustario teamed up in mixed Splatoon 3 private lobbies ahead of Niji Ika Matsuri 2026."
+  sourceUrl: https://www.youtube.com/watch?v=oAPJc3Gq-ok
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-ika-yamada-seraph
+  fromLiverId: ryuichiro-yamada
+  toLiverId: seraph-dazzlegarden
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "にじイカ祭り2026: スプラごちゃまぜプラベ"
+  labelEn: "Niji Ika Matsuri 2026: Mixed Splatoon Practice"
+  detailJa: "『#にじイカ祭り2026』練習期間の即席・ごちゃまぜプライベートマッチで山田龍一郎とセラフ・ダズルガーデンが共演。"
+  detailEn: "Ryuichiro Yamada and Seraph Dazzlegarden played together in mixed Splatoon 3 practice lobbies for Niji Ika Matsuri 2026."
+  sourceUrl: https://www.youtube.com/watch?v=VCHfxkrCY7U
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-ika-yamada-trout
+  fromLiverId: ryuichiro-yamada
+  toLiverId: trout-nagisa
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "にじイカ祭り2026: スプラごちゃまぜプラベ"
+  labelEn: "Niji Ika Matsuri 2026: Mixed Splatoon Practice"
+  detailJa: "『#にじイカ祭り2026』練習期間のごちゃまぜプライベートマッチで山田龍一郎と渚トラウトが共演。"
+  detailEn: "Ryuichiro Yamada and Trout Nagisa played together in mixed Splatoon 3 private lobbies for Niji Ika Matsuri 2026."
+  sourceUrl: https://www.youtube.com/watch?v=oAPJc3Gq-ok
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-ika-yamada-tojiro
+  fromLiverId: ryuichiro-yamada
+  toLiverId: tojiro-genzuki
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "にじイカ祭り2026: スプラごちゃまぜプラベ"
+  labelEn: "Niji Ika Matsuri 2026: Mixed Splatoon Practice"
+  detailJa: "『#にじイカ祭り2026』練習期間のごちゃまぜプライベートマッチで山田龍一郎と弦月藤士郎が共演。"
+  detailEn: "Ryuichiro Yamada and Tojiro Genzuki played together in mixed Splatoon 3 private lobbies for Niji Ika Matsuri 2026."
+  sourceUrl: https://www.youtube.com/watch?v=oAPJc3Gq-ok
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-ika-taiga-kaisei
+  fromLiverId: taiga-kaminaga
+  toLiverId: kaisei
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "にじイカ祭り2026: 対抗戦・合同FB交流"
+  labelEn: "Niji Ika Matsuri 2026: Scrim & Joint Feedback"
+  detailJa: "『#にじイカ祭り2026』神の御籠（チーム1）とチーム3の対抗戦後、魁星らと合同でジェットパック実演を含むFB交流を実施。"
+  detailEn: "Taiga Kaminaga and Kaisei exchanged post-scrim Splatoon 3 feedback between Team 1 and Team 3 for Niji Ika Matsuri 2026."
+  sourceUrl: https://www.youtube.com/watch?v=fDyzcgPCdK8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-ika-taiga-roha
+  fromLiverId: taiga-kaminaga
+  toLiverId: lee-roha
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "にじイカ祭り2026: 対抗戦・合同FB交流"
+  labelEn: "Niji Ika Matsuri 2026: Scrim & Joint Feedback"
+  detailJa: "『#にじイカ祭り2026』神の御籠（チーム1）とチーム3の対抗戦・合同FB交流で神永タイガとイ・ロハが共演。"
+  detailEn: "Taiga Kaminaga and Lee Roha interacted during Team 1 vs Team 3 scrim and joint feedback for Niji Ika Matsuri 2026."
+  sourceUrl: https://www.youtube.com/watch?v=fDyzcgPCdK8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-show-sayo-yashiro-totsu
+  fromLiverId: sayo-amemori
+  toLiverId: kizuku-yashiro
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "誕生日企画: 社築初凸待ち会場"
+  labelEn: "Birthday Totsumachi: Kizuku Yashiro 2020"
+  detailJa: "社築の2020年誕生日記念『初凸待ち会場』に雨森小夜が滑り込みで駆けつけ祝福した。"
+  detailEn: "Sayo Amemori dropped in near the end of Kizuku Yashiro's first birthday totsumachi stream in November 2020."
+  sourceUrl: https://www.youtube.com/watch?v=w-M6VBr8zhY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-show-sayo-hisui-totsu
+  fromLiverId: sayo-amemori
+  toLiverId: hisui-kitakoji
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "誕生日企画共演: 社築初凸待ち会場"
+  labelEn: "Birthday Totsumachi Co-guest: Kizuku Yashiro 2020"
+  detailJa: "社築の2020年誕生日記念『初凸待ち会場』に雨森小夜と北小路ヒスイが共にゲスト来場した。"
+  detailEn: "Sayo Amemori and Hisui Kitakoji both appeared as guests on Kizuku Yashiro's November 2020 birthday totsumachi."
+  sourceUrl: https://www.youtube.com/watch?v=w-M6VBr8zhY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-show-sayo-rikiichi-radio
+  fromLiverId: sayo-amemori
+  toLiverId: rikiichi-joe
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "深夜ラジオ・音楽共演: 舞元力一＆にじロック"
+  labelEn: "Radio & Music: MaimotoRikiichi & NijiRock"
+  detailJa: "深夜ラジオ『舞元力一#12』ゲスト出演および7名歌唱カバー『ソラニン / にじロック Cover』で雨森小夜とジョー・力一が共演。"
+  detailEn: "Sayo Amemori guested on MaimotoRikiichi #12 and sang alongside Joe Rikiichi in the NijiRock cover of Solanin."
+  sourceUrl: https://www.youtube.com/watch?v=cZFJZ1EfuDw
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-hex-wilson-lethal
+  fromLiverId: hex-haywire
+  toLiverId: yu-q-wilson
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "コラボ配信: Lethal Company w/ KRISIS"
+  labelEn: "Collab Stream: Lethal Company w/ KRISIS"
+  detailJa: "ヘックス ヘイワイヤーがKRISIS（ユウ Q. ウィルソン、ベンタクロウ ブリンガー、ヴェザリウス バンデージ）を招いてLethal Companyコラボを実施。"
+  detailEn: "Hex Haywire hosted a Lethal Company collaboration with KRISIS members Yu Q. Wilson, Vantacrow Bringer, and Vezalius Bandage."
+  sourceUrl: https://www.youtube.com/watch?v=DMAaZtLTNvI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-hex-ren-phasmo
+  fromLiverId: hex-haywire
+  toLiverId: ren-zotto
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "サシコラボ: Phasmophobia"
+  labelEn: "Duo Collab: Phasmophobia"
+  detailJa: "レン ゾットとヘックス ヘイワイヤーの2名によるPhasmophobiaサシコラボ『EMO GHOST HUNTERS』を実施。"
+  detailEn: "Ren Zotto and Hex Haywire teamed up for the EMO GHOST HUNTERS Phasmophobia duo collab."
+  sourceUrl: https://www.youtube.com/watch?v=DkLM5ObhXXY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-riksa-hana-deceit
+  fromLiverId: riksa-dhirendra
+  toLiverId: hana-macchia
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "NIJISANJI IDコラボ: Deceit"
+  labelEn: "NIJISANJI ID Collab: Deceit"
+  detailJa: "リクサ・ディレンドラ、ハナ・マキア、ゼア・コルネリア、ライ・ガリレイ、タカ・ラジマンらでDeceitコラボ配信を実施。"
+  detailEn: "Riksa Dhirendra and Hana Macchia played Deceit together alongside ZEA Cornelia, Rai Galilei, and Taka Radjiman."
+  sourceUrl: https://www.youtube.com/watch?v=tZXbeTxxAGg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop135-game-riksa-nara-mc
+  fromLiverId: riksa-dhirendra
+  toLiverId: nara-haramaung
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "NIJISANJI IDコラボ: Minecraft 1.19探検"
+  labelEn: "NIJISANJI ID Collab: Minecraft 1.19 Exploration"
+  detailJa: "リクサ・ディレンドラ、ナラ・ハラマウン、レザ・アファンルナ、アミシア・ミシェラの4名でMinecraft 1.19探検コラボを実施。"
+  detailEn: "Riksa Dhirendra explored Minecraft 1.19 together with Nara Haramaung, Reza Avanluna, and Amicia Michella."
+  sourceUrl: https://www.youtube.com/watch?v=o68d_q2kLsg
+  autoDerived: false
+  addedVia: master
