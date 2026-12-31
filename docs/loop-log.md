@@ -1488,6 +1488,19 @@
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ拡充検討
   - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 139（2027-01-01）— 日次自律ループ: Poller の後追い概要欄更新（`description` 差分追従）実装＆欠落大型コラボ 3 配信補完
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,182` 件・D1切り抜き `687` 件・公開配信 `6,500` 件 / `12,871` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※D1 `submissions` `verified_tier1`・`hold` 2 件 / `pending` 0 件）、`/api/snapshot`（`200`: `43` インサイト・`gameTag` `2,628 / 6,500` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 138 対象 12 配信すべての本番反映を確認）、`/api/clips`（`200`: `total: 687` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（Loop B 5 件・Loop A 3 件・Loop C 3 件）すべて Green。一方、年末大型コラボの監査において、① `rss-LQFGIpehXSo`（『元日だよ！にじさんじバスターズ3Dバラエティ番組』・YouTube 公開概要欄に 7 名の共演者 `@handle` 記載済み）が初回取得時の仮概要欄（`サムネイル 笹木咲`）のまま固定されて **6 名欠落**（2 名扱い）、② `rss-WMhpH4k6tC4`（レイン・パターソン Among Us 10 名村・YouTube 公開概要欄に 9 名の共演者 `@handle` 記載済み）が空概要欄のまま固定されて **9 名欠落**（1 名扱い）、③ 同村のえる視点 `rss-hjQzIjss0Xo` も 1 名扱いとなっていた点を確認。根本原因として `workers/poller/src/rss.ts` の `computeDiffEntries` が `title` と `mediaFormat` の変更のみを検知しており、`index.ts` の `SELECT` も `description` を取得していなかったため、配信枠作成後の概要欄追記が D1 へ書き戻されない構造を特定
+- **Poller 改善・データ・テスト拡充（`workers/poller/src/rss.ts`, `workers/poller/src/index.ts`, `packages/graph-engine/test/poller.test.ts`, `data/streams/curated-streams.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - `workers/poller/src/rss.ts` に `normalizePollerDescription` と `PollerDiffResult.updatedDescription` を追加し、既存 D1 の `description` が 600 文字以下（キュレーション完全版等を上書きしない安全ガード）かつ RSS の正規化済み概要欄が非空・実質変化した場合に `changeKind: "update"` を発火（空白/改行差のみの場合は書込 0 件を維持）
+  - `workers/poller/src/index.ts` の `SELECT`（通常・フォールバック両方）に `description` を追加し、`ON CONFLICT(youtube_video_id) DO UPDATE SET` を `length(excluded.description) > 0 AND length(streams.description) <= 600` ガード付きに強化、完了ログへ `updatedDescription` を出力
+  - `packages/graph-engine/test/poller.test.ts` に後追い概要欄補完・仮概要欄更新・空白差スキップ・600 文字超保護・空候補保護の回帰テストを追加
+  - YouTube `oEmbed`（HTTP 200）および `watch`（非メン限・チャンネル一致・全共演者記載）を実測検証した 3 配信（`cur-LQFGIpehXSo`: にじさんじバスターズ 8 名 / `cur-WMhpH4k6tC4`: レイン視点 Among Us 10 名 / `cur-hjQzIjss0Xo`: える視点 Among Us 10 名）を `data/streams/curated-streams.yaml` に追加し、`graph.test.ts` に完全参加者保持の回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 214/214 PASS**）、`pnpm run build` PASS（ローカル `6,497` 配信 / `12,896` エッジ / 越境 `3,356` / `sitemap.xml` `19,735` URL / メン限混入 `0` 件 / Worker SSR `1,552.88 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6500 -> 6497`）
+- **次回候補**:
+  - Loop B 反映後の `cur-LQFGIpehXSo`（8 名）・`cur-WMhpH4k6tC4`（10 名）・`cur-hjQzIjss0Xo`（10 名）の本番 `/api/snapshot` 反映確認、および `nijina-link-poller` デプロイ後の Cron ログで `updatedDescription` による自動追従動作確認
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ拡充検討
+  - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

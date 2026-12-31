@@ -26,6 +26,7 @@ export interface PollerCandidateStream {
 
 export interface PollerExistingEntry {
   title: string;
+  description?: string;
   mediaFormat?: MediaFormat;
 }
 
@@ -38,7 +39,12 @@ export interface PollerDiffResult {
   >;
   insertedNew: number;
   updatedTitle: number;
+  updatedDescription: number;
   unchangedSkipped: number;
+}
+
+export function normalizePollerDescription(input: string): string {
+  return input.replace(/\s+/g, " ").trim().slice(0, 600);
 }
 
 export interface FeedSpec {
@@ -100,7 +106,7 @@ export function parseYouTubeRssXml(
     const rawDesc =
       block.match(/<media:description>([\s\S]*?)<\/media:description>/)?.[1]?.trim() ?? "";
     const fullDescription = decodeXmlEntities(rawDesc).trim();
-    const description = fullDescription.replace(/\s+/g, " ").trim().slice(0, 600);
+    const description = normalizePollerDescription(fullDescription);
     const publishedAt = block.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() ?? "";
     const linkHref =
       block.match(/<link[^>]*rel="alternate"[^>]*href="([^"]+)"/)?.[1]?.trim() ??
@@ -161,6 +167,7 @@ export function computeDiffEntries(
   > = [];
   let insertedNew = 0;
   let updatedTitle = 0;
+  let updatedDescription = 0;
   let unchangedSkipped = 0;
 
   for (const candidate of deduped.values()) {
@@ -174,16 +181,31 @@ export function computeDiffEntries(
     const existingTitle = typeof rawExisting === "string" ? rawExisting : rawExisting.title;
     const existingFormat =
       typeof rawExisting === "string" ? undefined : rawExisting.mediaFormat;
+    const rawExistingDescription =
+      typeof rawExisting === "string" ? undefined : rawExisting.description;
 
     const titleChanged = existingTitle !== candidate.title;
     const formatChanged =
       existingFormat !== undefined && existingFormat !== candidate.mediaFormat;
     const formatBackfillNeeded =
       typeof rawExisting !== "string" && existingFormat === undefined;
+    const candidateDescription = normalizePollerDescription(candidate.description ?? "");
+    // Only backfill/refresh descriptions when D1 holds <= 600 chars (never clobber full curated texts)
+    // and the new RSS description is non-empty and materially changed.
+    const descriptionChanged =
+      rawExistingDescription !== undefined &&
+      candidateDescription.length > 0 &&
+      rawExistingDescription.length <= 600 &&
+      normalizePollerDescription(rawExistingDescription) !== candidateDescription;
 
-    if (titleChanged || formatChanged || formatBackfillNeeded) {
+    if (titleChanged || formatChanged || formatBackfillNeeded || descriptionChanged) {
       toWrite.push({ ...candidate, changeKind: "update" });
-      updatedTitle += 1;
+      if (titleChanged || formatChanged || formatBackfillNeeded) {
+        updatedTitle += 1;
+      }
+      if (descriptionChanged) {
+        updatedDescription += 1;
+      }
     } else {
       unchangedSkipped += 1;
     }
@@ -193,6 +215,7 @@ export function computeDiffEntries(
     toWrite,
     insertedNew,
     updatedTitle,
+    updatedDescription,
     unchangedSkipped,
   };
 }

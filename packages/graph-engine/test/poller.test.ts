@@ -255,6 +255,104 @@ describe("poller RSS parsing and diff-only D1 writes", () => {
     expect(diff.unchangedSkipped).toBe(1);
     expect(diff.insertedNew).toBe(0);
     expect(diff.updatedTitle).toBe(0);
+    expect(diff.updatedDescription).toBe(0);
+  });
+
+  it("updates D1 when description is backfilled or amended after stream creation, while skipping whitespace-only diffs and >600-char curated texts", () => {
+    const curatedLongDesc = "完全版概要欄 ".repeat(100);
+    const existing = new Map([
+      [
+        "backfill001",
+        { title: "【AmongUs】宇宙旅行", description: "", mediaFormat: "stream" as const },
+      ],
+      [
+        "amended0001",
+        {
+          title: "3Dバラエティ番組",
+          description: "サムネイル 笹木咲",
+          mediaFormat: "stream" as const,
+        },
+      ],
+      [
+        "samews00001",
+        {
+          title: "通常配信",
+          description: "  通常\n概要欄  ",
+          mediaFormat: "stream" as const,
+        },
+      ],
+      [
+        "curated0001",
+        {
+          title: "完全版アーカイブ",
+          description: curatedLongDesc,
+          mediaFormat: "stream" as const,
+        },
+      ],
+      [
+        "emptycand01",
+        {
+          title: "既存概要欄保持",
+          description: "既存のコラボ記載 @Kanae",
+          mediaFormat: "stream" as const,
+        },
+      ],
+    ]);
+
+    const diff = computeDiffEntries(
+      [
+        {
+          videoId: "backfill001",
+          title: "【AmongUs】宇宙旅行",
+          description: "参加者: @ItsukiSakyo @UsamiRito",
+          liverId: "lain-paterson",
+          publishedAt: "2026-12-28T09:58:58Z",
+          mediaFormat: "stream",
+        },
+        {
+          videoId: "amended0001",
+          title: "3Dバラエティ番組",
+          description: "アンジュ・カトリーナ @AngeKatrina 剣持刀也 @KenmochiToya サムネイル 笹木咲",
+          liverId: "chaika-hanabatake",
+          publishedAt: "2026-12-30T14:47:06Z",
+          mediaFormat: "stream",
+        },
+        {
+          videoId: "samews00001",
+          title: "通常配信",
+          description: "通常 概要欄",
+          liverId: "kanae",
+          publishedAt: "2026-12-30T10:00:00Z",
+          mediaFormat: "stream",
+        },
+        {
+          videoId: "curated0001",
+          title: "完全版アーカイブ",
+          description: "短縮版概要欄",
+          liverId: "kuzuha",
+          publishedAt: "2026-12-30T11:00:00Z",
+          mediaFormat: "stream",
+        },
+        {
+          videoId: "emptycand01",
+          title: "既存概要欄保持",
+          description: "",
+          liverId: "mito-tsukino",
+          publishedAt: "2026-12-30T12:00:00Z",
+          mediaFormat: "stream",
+        },
+      ],
+      existing
+    );
+
+    expect(diff.insertedNew).toBe(0);
+    expect(diff.updatedTitle).toBe(0);
+    expect(diff.updatedDescription).toBe(2);
+    expect(diff.unchangedSkipped).toBe(3);
+    expect(diff.toWrite.map((x) => ({ videoId: x.videoId, changeKind: x.changeKind }))).toEqual([
+      { videoId: "backfill001", changeKind: "update" },
+      { videoId: "amended0001", changeKind: "update" },
+    ]);
   });
 
   it("partitions 200 items into 5 exact non-overlapping slots with batchSize 40", () => {

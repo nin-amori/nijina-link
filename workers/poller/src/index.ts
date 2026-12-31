@@ -12,6 +12,7 @@ import {
   buildYouTubePlaylistFeeds,
   computeDiffEntries,
   decodeXmlEntities,
+  normalizePollerDescription,
   parseYouTubeRssXml,
   selectBatchSlot,
   type FeedSpec,
@@ -26,6 +27,7 @@ export {
   buildYouTubePlaylistFeeds,
   computeDiffEntries,
   decodeXmlEntities,
+  normalizePollerDescription,
   parseYouTubeRssXml,
   selectBatchSlot,
   type FeedSpec,
@@ -558,10 +560,15 @@ export default {
       if (hasMediaFormatColumn) {
         try {
           const existingRows = await env.DB.prepare(
-            `SELECT youtube_video_id, title, media_format FROM streams WHERE youtube_video_id IN (${placeholders})`
+            `SELECT youtube_video_id, title, description, media_format FROM streams WHERE youtube_video_id IN (${placeholders})`
           )
             .bind(...chunk)
-            .all<{ youtube_video_id: string; title: string; media_format: string | null }>();
+            .all<{
+              youtube_video_id: string;
+              title: string;
+              description: string | null;
+              media_format: string | null;
+            }>();
           for (const row of existingRows.results ?? []) {
             const fmt: MediaFormat | undefined =
               row.media_format === "video" ||
@@ -571,6 +578,7 @@ export default {
                 : undefined;
             existingEntries.set(row.youtube_video_id, {
               title: row.title,
+              description: row.description ?? "",
               mediaFormat: fmt,
             });
           }
@@ -582,12 +590,15 @@ export default {
       }
 
       const fallbackRows = await env.DB.prepare(
-        `SELECT youtube_video_id, title FROM streams WHERE youtube_video_id IN (${placeholders})`
+        `SELECT youtube_video_id, title, description FROM streams WHERE youtube_video_id IN (${placeholders})`
       )
         .bind(...chunk)
-        .all<{ youtube_video_id: string; title: string }>();
+        .all<{ youtube_video_id: string; title: string; description: string | null }>();
       for (const row of fallbackRows.results ?? []) {
-        existingEntries.set(row.youtube_video_id, { title: row.title });
+        existingEntries.set(row.youtube_video_id, {
+          title: row.title,
+          description: row.description ?? "",
+        });
       }
     }
 
@@ -604,7 +615,7 @@ export default {
               ) VALUES (?, ?, ?, ?, ?, ?, ?, 'archive', 'live', ?, 0, 'auto_sync', ?)
               ON CONFLICT(youtube_video_id) DO UPDATE SET
                 title = excluded.title,
-                description = CASE WHEN length(excluded.description) > 0 THEN excluded.description ELSE streams.description END,
+                description = CASE WHEN length(excluded.description) > 0 AND length(streams.description) <= 600 THEN excluded.description ELSE streams.description END,
                 media_format = excluded.media_format,
                 updated_at = excluded.updated_at`
             );
@@ -631,7 +642,7 @@ export default {
               ) VALUES (?, ?, ?, ?, ?, ?, ?, 'archive', 'live', 0, 'auto_sync', ?)
               ON CONFLICT(youtube_video_id) DO UPDATE SET
                 title = excluded.title,
-                description = CASE WHEN length(excluded.description) > 0 THEN excluded.description ELSE streams.description END,
+                description = CASE WHEN length(excluded.description) > 0 AND length(streams.description) <= 600 THEN excluded.description ELSE streams.description END,
                 updated_at = excluded.updated_at`
             );
             return diff.toWrite.map((entry) =>
@@ -682,6 +693,7 @@ export default {
         unchangedSkipped: diff.unchangedSkipped,
         insertedNew: diff.insertedNew,
         updatedTitle: diff.updatedTitle,
+        updatedDescription: diff.updatedDescription,
         writtenRows: diff.toWrite.length,
         clips: clipStats,
       })

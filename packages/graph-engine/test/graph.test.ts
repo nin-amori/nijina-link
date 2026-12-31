@@ -629,5 +629,29 @@ describe("knowledge graph builder & insights", () => {
     const arima = dataset.streams.find((s) => s.youtubeVideoId === "yfMTQ7pbAL8");
     expect(arima?.id).toBe("cur-yfMTQ7pbAL8");
     expect(arima?.participantIds).toEqual(["rion-takamiya", "nes-sakaki", "kokoro-amamiya"]);
+
+    const busters = dataset.streams.find((s) => s.youtubeVideoId === "LQFGIpehXSo");
+    expect(busters?.id).toBe("cur-LQFGIpehXSo");
+    expect(busters?.participantIds).toHaveLength(8);
+    expect(busters?.participantIds).toEqual(
+      expect.arrayContaining([
+        "chaika-hanabatake",
+        "ange-katrina",
+        "rito-usami",
+        "kenmochi-toya",
+        "nes-sakaki",
+        "saku-sasaki",
+        "sango-suo",
+        "furen-e-lustario",
+      ])
+    );
+
+    const lainAmongUs = dataset.streams.find((s) => s.youtubeVideoId === "WMhpH4k6tC4");
+    expect(lainAmongUs?.id).toBe("cur-WMhpH4k6tC4");
+    expect(lainAmongUs?.participantIds).toHaveLength(10);
+
+    const eluAmongUs = dataset.streams.find((s) => s.youtubeVideoId === "hjQzIjss0Xo");
+    expect(eluAmongUs?.id).toBe("cur-hjQzIjss0Xo");
+    expect(eluAmongUs?.participantIds).toHaveLength(10);
   });
 });

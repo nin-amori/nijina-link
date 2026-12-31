@@ -5,7 +5,16 @@
   <subtitle>にじさんじ非公式ナレッジグラフ＆活動データベースの最新公開配信・動画更新フィード（メンバーシップ限定は除外）</subtitle>
   <link href="https://nijina.link/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://nijina.link/" rel="alternate" type="text/html"/>
-  <updated>2026-12-31T21:51:59.694Z</updated>
+  <updated>2026-12-31T22:50:33.384Z</updated>
+  <entry>
+    <id>https://nijina.link/streams/cur-LQFGIpehXSo</id>
+    <title>元日だよ！にじさんじバスターズ3Dバラエティ番組 ありがとう、にじさんじバスターズ</title>
+    <link href="https://nijina.link/streams/cur-LQFGIpehXSo" rel="alternate" type="text/html"/>
+    <updated>2026-12-30T14:47:06.000Z</updated>
+    <published>2026-12-30T14:47:06.000Z</published>
+    <author><name>花畑チャイカ</name></author>
+    <summary type="text">主催: 花畑チャイカ / 出演: 花畑チャイカ・アンジュ・カトリーナ・宇佐美リト・剣持刀也・榊ネス / にじさんじバスターズ（花畑チャイカ / アンジュ・カトリーナ / 宇佐美リト / 剣持刀也 / 榊ネス / 笹木咲 / 周央サンゴ / フレン・E・ルスタリオ）8名による元日3Dバラエティ番組</summary>
+  </entry>
   <entry>
     <id>https://nijina.link/streams/cur-L79DEkpf1Lk</id>
     <title>🐤⭐️ キュートなキューたい #踊ってみた #ふぃことりすた</title>
@@ -375,14 +384,5 @@
     <author><name>葉山舞鈴</name></author>
     <category term="Path of Exile 2"/>
     <summary type="text">主催: 葉山舞鈴 / 出演: 葉山舞鈴 / /／ ꙳५✍🏻 感想などは #王覇山新衣装 #生け捕り町おこし で投稿してくれると嬉しいです.ᐟ.ᐟ \＼ ఠ ·̫ ఠ きょうのゲーム / game ꕀꕀꕀꕀꕀꕀꕀꕀꕀꕀꕀꕀꕀꕀ‪‎ 𖤐 Path of Exile 2（ パスオブエグザイル 2 ） https://stor</summary>
-  </entry>
-  <entry>
-    <id>https://nijina.link/streams/rss-Yw0g8sUEP2o</id>
-    <title>大切なお知らせ【#エリーコニファー/#にじさんじ】</title>
-    <link href="https://nijina.link/streams/rss-Yw0g8sUEP2o" rel="alternate" type="text/html"/>
-    <updated>2026-12-29T13:00:41.000Z</updated>
-    <published>2026-12-29T13:00:41.000Z</published>
-    <author><name>エリー・コニファー</name></author>
-    <summary type="text">主催: エリー・コニファー / 出演: エリー・コニファー / 【お願い】こちらの件について、他のライバーさまやクリエイターさまをはじめ所属や活動の場を問わずわたくし以外の方へお尋ねになることは、配信のコメントやSNSなども含め、どうかお控えいただきますようお願い申し上げます。 【ごあいさつ】みなさま、おかエリーなさい。お越しくださり、ありが</summary>
   </entry>
 </feed>

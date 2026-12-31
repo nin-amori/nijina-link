@@ -8794,3 +8794,69 @@
   gameTag: Minecraft
   isMembersOnly: false
   addedVia: master
+- id: cur-LQFGIpehXSo
+  youtubeVideoId: LQFGIpehXSo
+  title: "元日だよ！にじさんじバスターズ3Dバラエティ番組 ありがとう、にじさんじバスターズ"
+  description: "にじさんじバスターズ（花畑チャイカ / アンジュ・カトリーナ / 宇佐美リト / 剣持刀也 / 榊ネス / 笹木咲 / 周央サンゴ / フレン・E・ルスタリオ）8名による元日3Dバラエティ番組"
+  hostLiverId: chaika-hanabatake
+  participantIds:
+    - chaika-hanabatake
+    - ange-katrina
+    - rito-usami
+    - kenmochi-toya
+    - nes-sakaki
+    - saku-sasaki
+    - sango-suo
+    - furen-e-lustario
+  publishedAt: 2026-12-30T14:47:06.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-WMhpH4k6tC4
+  youtubeVideoId: WMhpH4k6tC4
+  title: "【AmongUs】久々の宇宙旅行いっくぞ～～～🚀【 レイン・パターソン/にじさんじ 】"
+  description: "レイン・パターソン / 五木左京 / 宇佐美リト / える / 魁星 / 榊ネス / ドーラ / ぷりん・らら・もーど / 山田龍一郎 / ルイス・キャミーによる10名 Among Us コラボ（レイン・パターソン視点）"
+  hostLiverId: lain-paterson
+  participantIds:
+    - lain-paterson
+    - sakyo-itsuki
+    - rito-usami
+    - eru
+    - kaisei
+    - nes-sakaki
+    - dola
+    - purin-lala-mode
+    - ryuichiro-yamada
+    - luis-cammy
+  publishedAt: 2026-12-28T09:58:58.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hjQzIjss0Xo
+  youtubeVideoId: hjQzIjss0Xo
+  title: "【 AmongUs 】年末はみんなで助け合い騙し合い！【にじさんじ/える】"
+  description: "える / 五木左京 / 宇佐美リト / 魁星 / 榊ネス / ドーラ / ぷりん・らら・もーど / 山田龍一郎 / ルイス・キャミー / レイン・パターソンによる10名 Among Us コラボ（える視点）"
+  hostLiverId: eru
+  participantIds:
+    - eru
+    - sakyo-itsuki
+    - rito-usami
+    - kaisei
+    - nes-sakaki
+    - dola
+    - purin-lala-mode
+    - ryuichiro-yamada
+    - luis-cammy
+    - lain-paterson
+  publishedAt: 2026-12-29T10:50:30.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
