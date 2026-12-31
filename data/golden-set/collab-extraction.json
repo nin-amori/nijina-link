@@ -455,5 +455,45 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["lunlun"],
     "expectedExcluded": false
+  },
+  {
+    "id": "explicit-unit-cross-collab-valz-x-splare",
+    "title": "【OUTLIER 】ノォーミーをさがせ VΔLZ さん × すぷれあ【 篠宮ゆの / すぷれあ / にじさんじ 】",
+    "description": "",
+    "hostLiverId": "yuno-shinomiya",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [
+      "haru-kaida",
+      "isumi-shirose",
+      "kei-nagao",
+      "reo-sumeragi",
+      "tojiro-genzuki",
+      "tsubasa-hanakago",
+      "yuno-shinomiya"
+    ],
+    "expectedExcluded": false
+  },
+  {
+    "id": "explicit-unit-host-with-voltaction-de",
+    "title": "【正月耐久】ハードコアで、エンドラ討伐するまで終われません。（with ヴォルタdeリベンジ！）【四季凪アキラ/にじさんじ/Minecraft】",
+    "description": "あけましておめでとうございます！",
+    "hostLiverId": "akira-shikinagi",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [
+      "akira-shikinagi",
+      "hibari-watarai",
+      "kanato-fura",
+      "seraph-dazzlegarden"
+    ],
+    "expectedExcluded": false
+  },
+  {
+    "id": "unit-collab-guards-affiliation-hypothetical-subset-and-dance",
+    "title": "もしVΔLZでカラオケに行ったら？を想像する長尾景【長尾景/VΔLZ/にじさんじ】",
+    "description": "VΔLZ最高！",
+    "hostLiverId": "kei-nagao",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["kei-nagao"],
+    "expectedExcluded": false
   }
 ]

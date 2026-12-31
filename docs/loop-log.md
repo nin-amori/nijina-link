@@ -1475,6 +1475,19 @@
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ拡充検討
   - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 138（2027-01-01）— 日次自律ループ: 明示的ユニットコラボ構文の自動抽出（`UNIT_COLLAB_RULES` 14ユニット・12配信補完）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,182` 件・D1切り抜き `672` 件・公開配信 `6,500` 件 / `12,871` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※D1 `submissions` `verified_tier1`・`hold` 2 件 / `pending` 0 件）、`/api/snapshot`（`200`: `43` インサイト・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 137 対象 `rss-iwJNtPbdQHU` / `rss-rmQWgVXDE7Q` / `rss-FNP6j5k130M` / `rss-t5zrVmAATfM` / `rss--iPEVGTVPOk` / `rss-mE5gFrdLI6k` / `rss-eZ7Cgi8fuUQ` / `rss-j3sPkU-OsCo` の本番反映を確認）、`/api/clips`（`200`: `total: 672` 件・`clip-yvvNTlskuTY` の誤検出除去反映確認・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（Loop B `5303625...` 等 5 件・Loop C `529765...`）すべて Green。一方、本番 `6,500` 配信のタイトル/概要欄を監査した結果、概要欄が空または 600 文字切り詰めにより個人名・`@handle` が記載されず、タイトルのユニットコラボ表現のみが根拠となっている **12 配信**（`rss-dgEkOz4nw_Q`「with ヴォルタdeリベンジ！」・`rss-FTk0jFUwbME`「。withヴォルタ」・`rss-oYiDdNm2ibw`「新シーズン頭はヴォルタで！！」・`rss-tpk8g4AXllc` / `rss-TsCUF4N3m7c` / `rss-k_KrYizvmoc` / `rss-hfx_L2htN5c`「VΔLZ×すぷれあ」・`rss-pOiCWzWu_1A` / `rss-P178Bp8-ElE` / `rss-Jmy1n59V4UA` / `rss-rgJZJc20aBk` / `rss-2DQcPvdVSqQ`「VOLTACTION×3SKM」/「ヴォルタもすくみも」）で共演メンバーが抽出漏れしていた点を特定
+- **抽出・データ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `extractExplicitUnitCollabLiverIds` および固定現役 3 名以上ユニット 14 組の `UNIT_COLLAB_RULES`（`voltaction`, `valz`, `3skm`, `splare`, `krisis`, `by-the-beat`, `rof-mao`, `sanbaka`, `idios`, `oriens`, `dytica`, `speciale`, `ayakaki`, `yoiyume`）を追加し、タイトル限定で ① 異ユニット掛け合わせコラボ構文（`×`/`＆`/`と`/`vs`/`も〜も`/密接カナ連結、ホスト所属必須）および ② ホスト自ユニットの明示同伴構文（`with`/`w/`/`で！！`/`と過ごす` 等）から `status === "active"` メンバーを動的解決して展開
+  - 誤検出防止のため、ソロ所属表記（`【城瀬いすみ / すぷれあ / にじさんじ】`）、仮定/回想タイトル（`もしVΔLZで〜`）、サブセット修飾子（`あやかき×すぺしゃーれ女子組` 等）、および音楽・踊ってみた枠（`#3SKM #Magicチャレンジ` 等）をガード
+  - 本番 `6,500` 配信・`672` 切り抜き全件照合で **真陽性 `12` 配信の補完・既存削除 `0` 件・切り抜き誤検出 `0` 件** を確認し、ローカル `data/streams/rss-streams.yaml` の対象 `11` 件を同期更新（`rss-dgEkOz4nw_Q` は Loop B の `data:sync-d1` にて自動補完）
+  - `data/golden-set/collab-extraction.json` に 3 ケース（計 `50` ケース）、`extractor.test.ts` に単体回帰テスト 1 件（6 アサーション・計 `125` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 213/213 PASS**）、`pnpm run build` PASS（ローカル `6,496` 配信 / `12,896` エッジ / 越境 `3,356` / `40` インサイト / `sitemap.xml` `19,734` URL / メン限混入 `0` 件 / Worker SSR `1,552.88 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6500 -> 6496`）
+- **次回候補**:
+  - Loop B 反映後の `rss-dgEkOz4nw_Q`（4 名）・`rss-FTk0jFUwbME`（4 名）・`rss-oYiDdNm2ibw`（4 名）・`rss-tpk8g4AXllc` / `rss-TsCUF4N3m7c` / `rss-k_KrYizvmoc` / `rss-hfx_L2htN5c`（VΔLZ×すぷれあ 7 名）・`rss-pOiCWzWu_1A` / `rss-P178Bp8-ElE` / `rss-Jmy1n59V4UA` / `rss-rgJZJc20aBk` / `rss-2DQcPvdVSqQ`（VOLTACTION×3SKM 7 名）の本番 `/api/snapshot` 反映確認
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ拡充検討
+  - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

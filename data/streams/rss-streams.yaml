@@ -13021,9 +13021,12 @@
   hostLiverId: akira-shikinagi
   participantIds:
     - akira-shikinagi
+    - kanato-fura
+    - hibari-watarai
+    - seraph-dazzlegarden
   publishedAt: 2026-12-25T14:09:50.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: Phasmophobia
   isMembersOnly: false
@@ -28236,9 +28239,15 @@
   hostLiverId: tojiro-genzuki
   participantIds:
     - tojiro-genzuki
+    - haru-kaida
+    - kei-nagao
+    - isumi-shirose
+    - reo-sumeragi
+    - tsubasa-hanakago
+    - yuno-shinomiya
   publishedAt: 2026-12-19T13:07:17.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -36685,9 +36694,15 @@
   hostLiverId: isumi-shirose
   participantIds:
     - isumi-shirose
+    - haru-kaida
+    - tojiro-genzuki
+    - kei-nagao
+    - reo-sumeragi
+    - tsubasa-hanakago
+    - yuno-shinomiya
   publishedAt: 2026-12-15T18:51:57.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: OUTLIER
   isMembersOnly: false
@@ -37156,9 +37171,15 @@
   hostLiverId: yusei-kitami
   participantIds:
     - yusei-kitami
+    - kanato-fura
+    - hibari-watarai
+    - akira-shikinagi
+    - seraph-dazzlegarden
+    - kaisei
+    - nes-sakaki
   publishedAt: 2026-12-15T14:21:26.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: OUTLIER
   isMembersOnly: false
@@ -37170,9 +37191,15 @@
   hostLiverId: nes-sakaki
   participantIds:
     - nes-sakaki
+    - kanato-fura
+    - hibari-watarai
+    - akira-shikinagi
+    - seraph-dazzlegarden
+    - yusei-kitami
+    - kaisei
   publishedAt: 2026-12-15T14:18:32.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: OUTLIER
   isMembersOnly: false
@@ -37184,9 +37211,15 @@
   hostLiverId: hibari-watarai
   participantIds:
     - hibari-watarai
+    - kanato-fura
+    - akira-shikinagi
+    - seraph-dazzlegarden
+    - yusei-kitami
+    - kaisei
+    - nes-sakaki
   publishedAt: 2026-12-15T14:18:04.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: OUTLIER
   isMembersOnly: false
@@ -37212,9 +37245,15 @@
   hostLiverId: seraph-dazzlegarden
   participantIds:
     - seraph-dazzlegarden
+    - kanato-fura
+    - hibari-watarai
+    - akira-shikinagi
+    - yusei-kitami
+    - kaisei
+    - nes-sakaki
   publishedAt: 2026-12-15T14:16:24.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: OUTLIER
   isMembersOnly: false
@@ -37255,9 +37294,15 @@
   hostLiverId: akira-shikinagi
   participantIds:
     - akira-shikinagi
+    - kanato-fura
+    - hibari-watarai
+    - seraph-dazzlegarden
+    - yusei-kitami
+    - kaisei
+    - nes-sakaki
   publishedAt: 2026-12-15T14:14:20.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: OUTLIER
   isMembersOnly: false
@@ -37303,9 +37348,15 @@
   hostLiverId: yuno-shinomiya
   participantIds:
     - yuno-shinomiya
+    - haru-kaida
+    - tojiro-genzuki
+    - kei-nagao
+    - isumi-shirose
+    - reo-sumeragi
+    - tsubasa-hanakago
   publishedAt: 2026-12-15T13:57:11.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: OUTLIER
   isMembersOnly: false
@@ -37432,9 +37483,15 @@
   hostLiverId: haru-kaida
   participantIds:
     - haru-kaida
+    - tojiro-genzuki
+    - kei-nagao
+    - isumi-shirose
+    - reo-sumeragi
+    - tsubasa-hanakago
+    - yuno-shinomiya
   publishedAt: 2026-12-15T13:53:39.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: OUTLIER
   isMembersOnly: false
@@ -55943,9 +56000,12 @@
   hostLiverId: seraph-dazzlegarden
   participantIds:
     - seraph-dazzlegarden
+    - kanato-fura
+    - hibari-watarai
+    - akira-shikinagi
   publishedAt: 2026-12-03T16:10:57.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: Splatoon
   isMembersOnly: false

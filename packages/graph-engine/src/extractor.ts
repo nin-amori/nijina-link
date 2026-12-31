@@ -593,6 +593,124 @@ const DUO_COMBO_RULES: readonly DuoComboRule[] = [
   { label: "ぽっぷん・パーラー", members: ["purin-lala-mode", "pomelo-punch"], pattern: /ぽっぷん[・･]?パーラー/, titleOnly: true },
 ];
 
+interface UnitCollabRule {
+  unitId: string;
+  patternSource: string;
+  tightJaSource?: string;
+}
+
+const UNIT_COLLAB_RULES: readonly UnitCollabRule[] = [
+  { unitId: "voltaction", patternSource: "(?:voltaction|ヴォルタ)", tightJaSource: "ヴォルタ" },
+  { unitId: "valz", patternSource: "(?:vΔlz|ヴァルツ|ばるつ)", tightJaSource: "(?:ヴァルツ|ばるつ)" },
+  { unitId: "3skm", patternSource: "(?:\\b3skm\\b|すくみ)", tightJaSource: "すくみ" },
+  { unitId: "splare", patternSource: "(?:すぷれあ|\\bsplare\\b)", tightJaSource: "すぷれあ" },
+  { unitId: "krisis", patternSource: "\\bkrisis\\b" },
+  { unitId: "by-the-beat", patternSource: "(?:\\bby\\s*the\\s*beat\\b|\\bbtb\\b)" },
+  { unitId: "rof-mao", patternSource: "(?:\\brof-mao\\b|ろふまお)", tightJaSource: "ろふまお" },
+  { unitId: "sanbaka", patternSource: "さんばか", tightJaSource: "さんばか" },
+  { unitId: "idios", patternSource: "(?:\\bidios\\b|いでぃおす)", tightJaSource: "いでぃおす" },
+  { unitId: "oriens", patternSource: "(?:\\boriens\\b|オリエンス)", tightJaSource: "オリエンス" },
+  { unitId: "dytica", patternSource: "(?:\\bdytica\\b|ディティカ)", tightJaSource: "ディティカ" },
+  { unitId: "speciale", patternSource: "(?:\\bspeciale\\b|すぺしゃーれ)", tightJaSource: "すぺしゃーれ" },
+  { unitId: "ayakaki", patternSource: "(?:あやかき|いずれ菖蒲か杜若)", tightJaSource: "あやかき" },
+  { unitId: "yoiyume", patternSource: "(?:よいゆめ|今宵、××と夢を見る)", tightJaSource: "よいゆめ" },
+];
+
+const UNIT_COLLAB_SKIP_TITLE_RE = /もし|想像|妄想|振り返|思い出/;
+const UNIT_SUBSET_SUFFIX_SOURCE =
+  "(?:の)?(?:女子組|男子組|酒飲み|先輩|後輩|グッズ|ボイス|ライブ|楽曲|曲|オリ曲|切り抜き|記念|イラスト|まとめ)";
+
+function resolveActiveUnitMemberIds(unitId: string, livers: Liver[]): string[] {
+  return livers
+    .filter(
+      (liver) =>
+        liver.status === "active" &&
+        (liver.waveId === unitId || liver.unitIds.includes(unitId))
+    )
+    .map((liver) => liver.id);
+}
+
+function extractExplicitUnitCollabLiverIds(
+  cleanedTitle: string,
+  hostLiverId: string,
+  livers: Liver[]
+): Array<{ liverId: string; unitId: string }> {
+  if (!cleanedTitle) return [];
+  if (UNIT_COLLAB_SKIP_TITLE_RE.test(cleanedTitle)) return [];
+  if (inferStreamType(cleanedTitle, 1) === "music") return [];
+
+  const memberCache = new Map<string, string[]>();
+  const getMembers = (unitId: string): string[] => {
+    const cached = memberCache.get(unitId);
+    if (cached) return cached;
+    const resolved = resolveActiveUnitMemberIds(unitId, livers);
+    memberCache.set(unitId, resolved);
+    return resolved;
+  };
+
+  const results: Array<{ liverId: string; unitId: string }> = [];
+  const seen = new Set<string>();
+  const addUnit = (unitId: string, members: string[]) => {
+    for (const liverId of members) {
+      if (liverId === hostLiverId || seen.has(liverId)) continue;
+      seen.add(liverId);
+      results.push({ liverId, unitId });
+    }
+  };
+
+  // 1. Pairwise cross-unit collab (e.g. "VΔLZ×すぷれあ", "VOLTACTION×3SKM", "ヴォルタもすくみも")
+  for (let i = 0; i < UNIT_COLLAB_RULES.length; i++) {
+    const ruleA = UNIT_COLLAB_RULES[i]!;
+    const membersA = getMembers(ruleA.unitId);
+    if (membersA.length < 2) continue;
+
+    for (let j = i + 1; j < UNIT_COLLAB_RULES.length; j++) {
+      const ruleB = UNIT_COLLAB_RULES[j]!;
+      const membersB = getMembers(ruleB.unitId);
+      if (membersB.length < 2) continue;
+      if (!membersA.includes(hostLiverId) && !membersB.includes(hostLiverId)) continue;
+
+      const pairPattern = new RegExp(
+        `(?:${ruleA.patternSource})(?:\\s*さん)?\\s*(?:[×✕＆&と]|\\bvs\\.?\\b)\\s*(?:${ruleB.patternSource})(?!\\s*${UNIT_SUBSET_SUFFIX_SOURCE})|` +
+          `(?:${ruleB.patternSource})(?:\\s*さん)?\\s*(?:[×✕＆&と]|\\bvs\\.?\\b)\\s*(?:${ruleA.patternSource})(?!\\s*${UNIT_SUBSET_SUFFIX_SOURCE})|` +
+          `(?:${ruleA.patternSource})も\\s*(?:${ruleB.patternSource})\\s*も(?!\\s*${UNIT_SUBSET_SUFFIX_SOURCE})|` +
+          `(?:${ruleB.patternSource})も\\s*(?:${ruleA.patternSource})\\s*も(?!\\s*${UNIT_SUBSET_SUFFIX_SOURCE})`,
+        "i"
+      );
+      const tightPattern =
+        ruleA.tightJaSource && ruleB.tightJaSource
+          ? new RegExp(
+              `(?:${ruleA.tightJaSource}${ruleB.tightJaSource}|${ruleB.tightJaSource}${ruleA.tightJaSource})(?!\\s*${UNIT_SUBSET_SUFFIX_SOURCE})`
+            )
+          : null;
+
+      if (pairPattern.test(cleanedTitle) || (tightPattern && tightPattern.test(cleanedTitle))) {
+        addUnit(ruleA.unitId, membersA);
+        addUnit(ruleB.unitId, membersB);
+      }
+    }
+  }
+
+  // 2. Host's own unit in explicit accompaniment context (e.g. "with ヴォルタdeリベンジ", "w/BY THE BEAT", "頭はヴォルタで！！")
+  for (const rule of UNIT_COLLAB_RULES) {
+    const members = getMembers(rule.unitId);
+    if (members.length < 2 || !members.includes(hostLiverId)) continue;
+
+    const withRe = new RegExp(
+      `(?<![a-zA-Z0-9])(?:with|w/)\\s*(?:${rule.patternSource})(?:$|(?=[\\s(（【\\[)）】\\]!！?？.,、。])|(?=de(?![a-zA-Z])))(?!\\s*${UNIT_SUBSET_SUFFIX_SOURCE})`,
+      "i"
+    );
+    const deRe = new RegExp(
+      `(?:^|[^a-zA-Z0-9ァ-ヶー]|は)(?:${rule.patternSource})(?:で[!！]{1,}|と過ごす|と遊ぶ|とコラボ)(?![a-zA-Z0-9ぁ-んァ-ヶ一-龥])`
+    );
+    if (withRe.test(cleanedTitle) || deRe.test(cleanedTitle)) {
+      addUnit(rule.unitId, members);
+    }
+  }
+
+  return results;
+}
+
 export function extractCollaborators(
   stream: RawStreamMetadata,
   livers: Liver[]
@@ -751,6 +869,16 @@ export function extractCollaborators(
       const prev = matchedBy[partnerId] ?? [];
       matchedBy[partnerId] = [...prev, `combo:${combo.label}`];
     }
+  }
+
+  for (const { liverId, unitId } of extractExplicitUnitCollabLiverIds(
+    cleanedTitle,
+    stream.hostLiverId,
+    livers
+  )) {
+    participants.add(liverId);
+    const prev = matchedBy[liverId] ?? [];
+    matchedBy[liverId] = [...prev, `unit:${unitId}`];
   }
 
   for (const liver of livers) {

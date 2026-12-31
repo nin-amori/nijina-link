@@ -1877,6 +1877,86 @@ describe("collaborator extraction golden set", () => {
     );
     expect(realChapterInteraction.participantIds.sort()).toEqual(["kuzuha", "lunlun"]);
   });
+
+  it("extracts active unit members for explicit unit-collab titles while guarding solo/subset/music mentions", () => {
+    const voltactionWith = extractCollaborators(
+      {
+        title: "【Phasmophobia】ホラゲークリスマス、数年ぶりのファスモフォビア。withヴォルタ【四季凪アキラ/にじさんじ】",
+        description: "",
+        hostLiverId: "akira-shikinagi",
+      },
+      dataset.livers
+    );
+    expect(voltactionWith.participantIds.sort()).toEqual([
+      "akira-shikinagi",
+      "hibari-watarai",
+      "kanato-fura",
+      "seraph-dazzlegarden",
+    ]);
+
+    const voltactionDe = extractCollaborators(
+      {
+        title: "【Splatoon3】新シーズン頭はヴォルタで！！【セラフ・ダズルガーデン/にじさんじ】",
+        description: "",
+        hostLiverId: "seraph-dazzlegarden",
+      },
+      dataset.livers
+    );
+    expect(voltactionDe.participantIds.sort()).toEqual([
+      "akira-shikinagi",
+      "hibari-watarai",
+      "kanato-fura",
+      "seraph-dazzlegarden",
+    ]);
+
+    const voltaction3skmMo = extractCollaborators(
+      {
+        title: "【OUTLIER】ヴォルタもすくみも、全員騙せ。【四季凪アキラ視点/3SKM/VOLTACTION/にじさんじ】",
+        description: "",
+        hostLiverId: "akira-shikinagi",
+      },
+      dataset.livers
+    );
+    expect(voltaction3skmMo.participantIds.sort()).toEqual([
+      "akira-shikinagi",
+      "hibari-watarai",
+      "kaisei",
+      "kanato-fura",
+      "nes-sakaki",
+      "seraph-dazzlegarden",
+      "yusei-kitami",
+    ]);
+
+    const soloAffiliation = extractCollaborators(
+      {
+        title: "【 雑談 】今年を緩く振り返っていきましょう。【城瀬いすみ / すぷれあ / にじさんじ】",
+        description: "すぷれあ所属！",
+        hostLiverId: "isumi-shirose",
+      },
+      dataset.livers
+    );
+    expect(soloAffiliation.participantIds).toEqual(["isumi-shirose"]);
+
+    const subsetGuard = extractCollaborators(
+      {
+        title: "【Feather Party】あやかき×すぺしゃーれ女子組で楽しくわちゃわちゃゲームだ【にじさんじ/梢桃音】",
+        description: "",
+        hostLiverId: "mone-kozue",
+      },
+      dataset.livers
+    );
+    expect(subsetGuard.participantIds).toEqual(["mone-kozue"]);
+
+    const musicCoverGuard = extractCollaborators(
+      {
+        title: "3, 2, 1 Check It 🪄 #3SKM #Magicチャレンジ #Magic",
+        description: "with 3SKM",
+        hostLiverId: "uki-violeta",
+      },
+      dataset.livers
+    );
+    expect(musicCoverGuard.participantIds).toEqual(["uki-violeta"]);
+  });
 });
 
 describe("inferGameTag", () => {
