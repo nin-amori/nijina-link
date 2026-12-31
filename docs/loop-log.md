@@ -1278,6 +1278,18 @@
   - 次期疎結合帯（`degree = 34〜36` 帯: `axia-krone`, `melissa-kinrenka`, `ryu-hari`, `hina-asuka`, `klara-charmwood`, `kunai-nakasato`, `chitose-kudou`）の実在コラボ拡充検討
   - D1 の Loop C キューおよび `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
 
+### Loop 122（2026-12-31）— 日次自律ループ: 疎結合帯（`degree = 32〜35`）8名の実在コラボ・公式番組・大会・関係性修飾拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `8,896` 件・D1切り抜き `574` 件・公開配信 `6,364` 件 / `12,361` エッジ / 越境 `3,180` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2` ※Loop 36 で既対応分、D1 `submissions`: `verified_tier1` 2 件・`pending` 0 件）、`/api/snapshot`（`200`: `43` インサイト・メン限混入 `0` 件・ゼロ配信ライバー `0` 名）、`/api/clips`（`200`: `574` 件・メン限混入 `0` 件）、`/api/metrics`（`200`）・`/feed.xml`（`200`）・`/sitemap.xml`（`200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（Loop B `52904974307` / `52896991926` / `52890320680` / `52882499949`・Loop C `52904950779`）すべて Green。一方、本番/ローカルの疎結合帯 `degree = 32〜35` の 8 名（`zeal-ginjoka` `32`, `kaelix-debonair` `32`, `taiga-kaminaga` `34`, `axia-krone` `34`, `melissa-kinrenka` `34`, `riksa-dhirendra` `34`, `ryu-hari` `35`, `hina-asuka` `35`）に、YouTube 公式チャンネル・本人/共演者チャンネル公開済みの実在コラボ・公式番組・大会卓・個人歌動画が未登録のまま残存していた
+- **データ・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP `200`）および `watch`（`playabilityStatus: OK`・非メン限・公式/本人チャンネル一致）を実測検証した公開コラボ配信・公式番組・大会卓・個人歌動画 **18 本** を `data/streams/curated-streams.yaml` へ追加（`zeal-ginjoka`・`kaelix-debonair`: `Zl8GiFd5Vt0`, `ryABXkWtBDE`, `KO_9pTqZh44`, `BSGiZud1kIo`, `48BSMRMakJU`, `hMhxyVnGXcQ` / `taiga-kaminaga`: `T-Z_GDK4WD0`, `daOH_---DAE`, `0i6-LELnZYM` / `axia-krone`: `QJImofpV7AU`, `HqR1YPL6tTc` / `melissa-kinrenka`: `ZtlpYTuY2rg`, `tAg-kHh3Xvc`, `GDIg1O4ztQQ` / `ryu-hari`: `Z5klYkIcZ0I` / `hina-asuka`: `KMpszFB027E`, `7hMJAdEposw` / `riksa-dhirendra`: `-ov9cBh5e9g`）
+  - `data/relations/qualifiers.yaml` に上記実共演（BTB vs. すぷれあ MECCHA CHAMELEON・にじバラ仮 `#124`・V最協決定戦S4 `#PPPWIN`・にじさんじ麻雀杯2021/2022/2026各卓・深夜Apex・町田ちま20万人記念凸待ち）の `sourceUrl` 付き関係性修飾 **24 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の次数下限回帰アサーションを更新（`zeal-ginjoka: 25→35`〔実値 `36`〕, `kaelix-debonair: 30→35`〔`36`〕, `taiga-kaminaga: 34→38`〔`39`〕, `axia-krone: 33→36`〔`36`〕, `melissa-kinrenka: 32→37`〔`38`〕, `ryu-hari: 28→37`〔`38`〕, `hina-asuka: 34→42`〔`44`〕, `riksa-dhirendra` 本人主催配信 `>= 4`）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 185/185 PASS**）、`pnpm run build` PASS（ローカル `6,364 → 6,382` 配信 / ローカルエッジ `12,387 → 12,443`〔本番比 `12,361 → 12,443`〕 / 越境 `3,183 → 3,201`〔本番比 `3,180 → 3,201`〕 / `41` インサイト / `sitemap.xml` `19,167` URL / `snapshot.json` `21M` / Worker SSR `1,548.96 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6364 -> 6382`）
+- **次回候補**:
+  - 新着配信（`rss-rEj-S7XIBq0`「インボギア」→ `インボキア` 表記揺れ等）および非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の点検
+  - 次期疎結合帯（`degree = 35〜36` 帯: `rayon`, `klara-charmwood`, `kunai-nakasato`, `axia-krone`, `chitose-kudou`, `zeal-ginjoka`, `kaelix-debonair`）の実在コラボ拡充検討
+  - D1 の Loop C キューおよび `/api/health`・`/api/clips`・`/api/metrics`・`/changelog`・`/feed.xml` の定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

@@ -8710,3 +8710,339 @@
   sourceUrl: https://www.youtube.com/watch?v=kWtBXTCPESA
   autoDerived: false
   addedVia: master
+
+- id: rel-game-chameleon-zeal-reo
+  fromLiverId: zeal-ginjoka
+  toLiverId: reo-sumeragi
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: BTB vs. すぷれあ MECCHA CHAMELEON"
+  labelEn: "Game Collab: BTB vs. SPLARE MECCHA CHAMELEON"
+  detailJa: "BY THE BEATとすぷれあの合同MECCHA CHAMELEON対抗戦でジール・ギンジョウカと皇れおが共演。"
+  detailEn: "Zeal Ginjoka and Reo Sumeragi faced off in the BY THE BEAT vs. SPLARE MECCHA CHAMELEON collab."
+  sourceUrl: https://www.youtube.com/watch?v=Zl8GiFd5Vt0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-chameleon-zeal-yuno
+  fromLiverId: zeal-ginjoka
+  toLiverId: yuno-shinomiya
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: BTB vs. すぷれあ MECCHA CHAMELEON"
+  labelEn: "Game Collab: BTB vs. SPLARE MECCHA CHAMELEON"
+  detailJa: "BY THE BEATとすぷれあの合同MECCHA CHAMELEON対抗戦でジール・ギンジョウカと篠宮ゆのが共演。"
+  detailEn: "Zeal Ginjoka and Yuno Shinomiya played together in the BY THE BEAT vs. SPLARE MECCHA CHAMELEON collab."
+  sourceUrl: https://www.youtube.com/watch?v=Zl8GiFd5Vt0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-chameleon-zeal-isumi
+  fromLiverId: zeal-ginjoka
+  toLiverId: isumi-shirose
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: BTB vs. すぷれあ MECCHA CHAMELEON"
+  labelEn: "Game Collab: BTB vs. SPLARE MECCHA CHAMELEON"
+  detailJa: "BY THE BEATとすぷれあの合同MECCHA CHAMELEON対抗戦でジール・ギンジョウカと城瀬いすみが共演。"
+  detailEn: "Zeal Ginjoka and Isumi Shirose played together in the BY THE BEAT vs. SPLARE MECCHA CHAMELEON collab."
+  sourceUrl: https://www.youtube.com/watch?v=Zl8GiFd5Vt0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-chameleon-zeal-tsubasa
+  fromLiverId: zeal-ginjoka
+  toLiverId: tsubasa-hanakago
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: BTB vs. すぷれあ MECCHA CHAMELEON"
+  labelEn: "Game Collab: BTB vs. SPLARE MECCHA CHAMELEON"
+  detailJa: "BY THE BEATとすぷれあの合同MECCHA CHAMELEON対抗戦でジール・ギンジョウカと花籠つばさが共演。"
+  detailEn: "Zeal Ginjoka and Tsubasa Hanakago played together in the BY THE BEAT vs. SPLARE MECCHA CHAMELEON collab."
+  sourceUrl: https://www.youtube.com/watch?v=Zl8GiFd5Vt0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-chameleon-kaelix-reo
+  fromLiverId: kaelix-debonair
+  toLiverId: reo-sumeragi
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: BTB vs. すぷれあ MECCHA CHAMELEON"
+  labelEn: "Game Collab: BTB vs. SPLARE MECCHA CHAMELEON"
+  detailJa: "BY THE BEATとすぷれあの合同MECCHA CHAMELEON対抗戦でケイリクス・デボネアと皇れおが共演。"
+  detailEn: "Kaelix Debonair and Reo Sumeragi faced off in the BY THE BEAT vs. SPLARE MECCHA CHAMELEON collab."
+  sourceUrl: https://www.youtube.com/watch?v=Zl8GiFd5Vt0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-chameleon-kaelix-yuno
+  fromLiverId: kaelix-debonair
+  toLiverId: yuno-shinomiya
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: BTB vs. すぷれあ MECCHA CHAMELEON"
+  labelEn: "Game Collab: BTB vs. SPLARE MECCHA CHAMELEON"
+  detailJa: "BY THE BEATとすぷれあの合同MECCHA CHAMELEON対抗戦でケイリクス・デボネアと篠宮ゆのが共演。"
+  detailEn: "Kaelix Debonair and Yuno Shinomiya played together in the BY THE BEAT vs. SPLARE MECCHA CHAMELEON collab."
+  sourceUrl: https://www.youtube.com/watch?v=Zl8GiFd5Vt0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-chameleon-kaelix-isumi
+  fromLiverId: kaelix-debonair
+  toLiverId: isumi-shirose
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: BTB vs. すぷれあ MECCHA CHAMELEON"
+  labelEn: "Game Collab: BTB vs. SPLARE MECCHA CHAMELEON"
+  detailJa: "BY THE BEATとすぷれあの合同MECCHA CHAMELEON対抗戦でケイリクス・デボネアと城瀬いすみが共演。"
+  detailEn: "Kaelix Debonair and Isumi Shirose played together in the BY THE BEAT vs. SPLARE MECCHA CHAMELEON collab."
+  sourceUrl: https://www.youtube.com/watch?v=Zl8GiFd5Vt0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-chameleon-kaelix-tsubasa
+  fromLiverId: kaelix-debonair
+  toLiverId: tsubasa-hanakago
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: BTB vs. すぷれあ MECCHA CHAMELEON"
+  labelEn: "Game Collab: BTB vs. SPLARE MECCHA CHAMELEON"
+  detailJa: "BY THE BEATとすぷれあの合同MECCHA CHAMELEON対抗戦でケイリクス・デボネアと花籠つばさが共演。"
+  detailEn: "Kaelix Debonair and Tsubasa Hanakago played together in the BY THE BEAT vs. SPLARE MECCHA CHAMELEON collab."
+  sourceUrl: https://www.youtube.com/watch?v=Zl8GiFd5Vt0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijibara-taiga-ibrahim
+  fromLiverId: taiga-kaminaga
+  toLiverId: ibrahim
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: にじバラ仮 #124"
+  labelEn: "Official Show: Nijibara #124"
+  detailJa: "公式番組『にじさんじのB級バラエティ（仮）』#124に神永タイガが初ゲスト出演しMCのイブラヒムと共演。"
+  detailEn: "Taiga Kaminaga made his guest debut alongside MC Ibrahim on NIJISANJI's B-Grade Variety #124."
+  sourceUrl: https://www.youtube.com/watch?v=T-Z_GDK4WD0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijibara-taiga-hayase
+  fromLiverId: taiga-kaminaga
+  toLiverId: hayase-sou
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: にじバラ仮 #124"
+  labelEn: "Official Show: Nijibara #124"
+  detailJa: "公式番組『にじさんじのB級バラエティ（仮）』#124に神永タイガが初ゲスト出演しMCの早瀬走と共演。"
+  detailEn: "Taiga Kaminaga co-starred with MC Sou Hayase on NIJISANJI's B-Grade Variety #124."
+  sourceUrl: https://www.youtube.com/watch?v=T-Z_GDK4WD0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-nijibara-taiga-debiru
+  fromLiverId: taiga-kaminaga
+  toLiverId: debidebi-debiru
+  directed: false
+  kind: same_show
+  scale: medium
+  labelJa: "公式番組共演: にじバラ仮 #124"
+  labelEn: "Official Show: Nijibara #124"
+  detailJa: "公式番組『にじさんじのB級バラエティ（仮）』#124でゲストの神永タイガとリポーターのでびでび・でびるが共演。"
+  detailEn: "Taiga Kaminaga and reporter Debidebi Debiru appeared together on NIJISANJI's B-Grade Variety #124."
+  sourceUrl: https://www.youtube.com/watch?v=T-Z_GDK4WD0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong2022-axia-ritsuki
+  fromLiverId: axia-krone
+  toLiverId: ritsuki-sakura
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2022 予選F卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2022"
+  detailJa: "新春！にじさんじ麻雀杯2022 予選F卓でアクシア・クローネ、桜凛月、竜胆尊、本間ひまわりが同卓。"
+  detailEn: "Axia Krone and Ritsuki Sakura played at the same preliminary table in NIJISANJI Mahjong Cup 2022."
+  sourceUrl: https://www.youtube.com/watch?v=QJImofpV7AU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-vsaikyo4-axia-chigusa
+  fromLiverId: axia-krone
+  toLiverId: chigusa-nishizono
+  directed: false
+  kind: tournament_team
+  scale: medium
+  labelJa: "大会チーム: VTuber最協決定戦S4 #PPPWIN"
+  labelEn: "Tournament Team: VSaikyo S4 #PPPWIN"
+  detailJa: "VTuber最協決定戦 Season4にアクシア・クローネと西園チグサらがチーム『#PPPWIN』で出場。"
+  detailEn: "Axia Krone and Chigusa Nishizono competed together on team #PPPWIN in VSaikyo Season 4."
+  sourceUrl: https://www.youtube.com/watch?v=HqR1YPL6tTc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-game-apex-melissa-mahiro
+  fromLiverId: melissa-kinrenka
+  toLiverId: mahiro-yukishiro
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "ゲーム共演: 深夜Apex Legendsコラボ"
+  labelEn: "Game Collab: Late-Night Apex Legends"
+  detailJa: "夕陽リリ、メリッサ・キンレンカ、雪城眞尋の3名で深夜Apex Legendsコラボ配信を実施。"
+  detailEn: "Melissa Kinrenka teamed up with Mahiro Yukishiro and Riri Yuhi for late-night Apex Legends."
+  sourceUrl: https://www.youtube.com/watch?v=ZtlpYTuY2rg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong2021-melissa-rena
+  fromLiverId: melissa-kinrenka
+  toLiverId: rena-yorumi
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2021 予選K卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2021"
+  detailJa: "新春！にじさんじ麻雀杯2021 予選K卓でメリッサ・キンレンカ、夜見れな、椎名唯華、シェリン・バーガンディが同卓。"
+  detailEn: "Melissa Kinrenka and Rena Yorumi played at Table K in NIJISANJI Mahjong Cup 2021."
+  sourceUrl: https://www.youtube.com/watch?v=tAg-kHh3Xvc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong2021-melissa-shiina
+  fromLiverId: melissa-kinrenka
+  toLiverId: yuika-shiina
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2021 予選K卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2021"
+  detailJa: "新春！にじさんじ麻雀杯2021 予選K卓でメリッサ・キンレンカと椎名唯華らが同卓。"
+  detailEn: "Melissa Kinrenka and Yuika Shiina played at Table K in NIJISANJI Mahjong Cup 2021."
+  sourceUrl: https://www.youtube.com/watch?v=tAg-kHh3Xvc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong2022-melissa-leos
+  fromLiverId: melissa-kinrenka
+  toLiverId: leos-vincent
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2022 予選O卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2022"
+  detailJa: "新春！にじさんじ麻雀杯2022 予選O卓でメリッサ・キンレンカ、レオス・ヴィンセント、剣持刀也、舞元啓介が同卓。"
+  detailEn: "Melissa Kinrenka and Leos Vincent played at Table O in NIJISANJI Mahjong Cup 2022."
+  sourceUrl: https://www.youtube.com/watch?v=GDIg1O4ztQQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong2022-melissa-maimoto
+  fromLiverId: melissa-kinrenka
+  toLiverId: maimoto-keisuke
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2022 予選O卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2022"
+  detailJa: "新春！にじさんじ麻雀杯2022 予選O卓でメリッサ・キンレンカと舞元啓介らが同卓。"
+  detailEn: "Melissa Kinrenka and Keisuke Maimoto played at Table O in NIJISANJI Mahjong Cup 2022."
+  sourceUrl: https://www.youtube.com/watch?v=GDIg1O4ztQQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong2026-hari-wen
+  fromLiverId: ryu-hari
+  toLiverId: wen-akagi
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2026 予選G卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2026"
+  detailJa: "新春！にじさんじ麻雀杯2026 予選G卓でリュ・ハリ、赤城ウェン、小野町春香、蝸堂みかるが同卓。"
+  detailEn: "Ryu Hari and Wen Akagi played at Table G in NIJISANJI Mahjong Cup 2026."
+  sourceUrl: https://www.youtube.com/watch?v=Z5klYkIcZ0I
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong2026-hari-mikaru
+  fromLiverId: ryu-hari
+  toLiverId: mikaru-kadou
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2026 予選G卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2026"
+  detailJa: "新春！にじさんじ麻雀杯2026 予選G卓でリュ・ハリと蝸堂みかるらが同卓。"
+  detailEn: "Ryu Hari and Mikaru Kadou played at Table G in NIJISANJI Mahjong Cup 2026."
+  sourceUrl: https://www.youtube.com/watch?v=Z5klYkIcZ0I
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong2026-hari-haruka
+  fromLiverId: ryu-hari
+  toLiverId: haruka-onomachi
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2026 予選G卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2026"
+  detailJa: "新春！にじさんじ麻雀杯2026 予選G卓でリュ・ハリと小野町春香らが同卓。"
+  detailEn: "Ryu Hari and Haruka Onomachi played at Table G in NIJISANJI Mahjong Cup 2026."
+  sourceUrl: https://www.youtube.com/watch?v=Z5klYkIcZ0I
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong2021-hina-marin
+  fromLiverId: hina-asuka
+  toLiverId: marin-hayama
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2021 予選C卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2021"
+  detailJa: "新春！にじさんじ麻雀杯2021 予選C卓で飛鳥ひな、葉山舞鈴、ルイス・キャミー、フミが同卓。"
+  detailEn: "Hina Asuka and Marin Hayama played at Table C in NIJISANJI Mahjong Cup 2021."
+  sourceUrl: https://www.youtube.com/watch?v=KMpszFB027E
+  autoDerived: false
+  addedVia: master
+
+- id: rel-tourney-mahjong2021-hina-luis
+  fromLiverId: hina-asuka
+  toLiverId: luis-cammy
+  directed: false
+  kind: same_event
+  scale: minor
+  labelJa: "大会同卓: にじさんじ麻雀杯2021 予選C卓"
+  labelEn: "Tournament Table: NIJISANJI Mahjong Cup 2021"
+  detailJa: "新春！にじさんじ麻雀杯2021 予選C卓で飛鳥ひなとルイス・キャミーらが同卓。"
+  detailEn: "Hina Asuka and Luis Cammy played at Table C in NIJISANJI Mahjong Cup 2021."
+  sourceUrl: https://www.youtube.com/watch?v=KMpszFB027E
+  autoDerived: false
+  addedVia: master
+
+- id: rel-show-totsu-chima-hina
+  fromLiverId: hina-asuka
+  toLiverId: chima-machita
+  directed: false
+  kind: other
+  scale: minor
+  labelJa: "記念凸待ち共演: 町田ちま20万人記念"
+  labelEn: "Anniversary Call-in: Machita Chima 200k"
+  detailJa: "町田ちま20万人記念凸待ち配信に飛鳥ひなが凸出演。"
+  detailEn: "Hina Asuka called into Chima Machita's 200k subscriber celebration stream."
+  sourceUrl: https://www.youtube.com/watch?v=7hMJAdEposw
+  autoDerived: false
+  addedVia: master

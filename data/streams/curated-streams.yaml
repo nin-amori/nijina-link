@@ -6405,3 +6405,304 @@
   gameTag: 雀魂
   isMembersOnly: false
   addedVia: master
+- id: cur-Zl8GiFd5Vt0
+  youtubeVideoId: Zl8GiFd5Vt0
+  title: "【MECCHA CHAMELEON】 BTB vs. SPLARE ‼️ 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "BY THE BEAT（Zeal Ginjoka・Seible・Kaelix Debonair・Freodore）とすぷれあ（皇れお・篠宮ゆの・城瀬いすみ・花籠つばさ）の8名によるMECCHA CHAMELEON対抗戦（Zeal Ginjokaチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - seible
+    - kaelix-debonair
+    - freodore
+    - reo-sumeragi
+    - yuno-shinomiya
+    - isumi-shirose
+    - tsubasa-hanakago
+  publishedAt: 2026-06-25T13:32:35.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: めっちゃカメレオン
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ryABXkWtBDE
+  youtubeVideoId: ryABXkWtBDE
+  title: "【Splatoon3】 Our Souls are Intertwined ft. Kaelix 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "Zeal GinjokaとKaelix DebonairによるSplatoon 3 Side Order SoulLinkデュオコラボ（Zeal Ginjokaチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - kaelix-debonair
+  publishedAt: 2025-04-04T03:50:09.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-KO_9pTqZh44
+  youtubeVideoId: KO_9pTqZh44
+  title: "【Off Collab】 Chatting then Smashing 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "Zeal GinjokaとKaelix Debonairによる雑談＆スマブラ オフコラボ配信（Zeal Ginjokaチャンネル公開）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - kaelix-debonair
+  publishedAt: 2026-01-08T01:19:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: スマブラ
+  isMembersOnly: false
+  addedVia: master
+- id: cur-BSGiZud1kIo
+  youtubeVideoId: BSGiZud1kIo
+  title: "video call with @ZealGinjoka 📞 【NIJISANJI EN | Kaelix Debonair】"
+  description: "Kaelix DebonairとZeal Ginjokaによるビデオ通話風デュオ雑談配信（Kaelix Debonairチャンネル公開）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - zeal-ginjoka
+  publishedAt: 2025-05-31T02:10:01.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-48BSMRMakJU
+  youtubeVideoId: 48BSMRMakJU
+  title: "【#にじ鯖夏祭り2026】 BY THE DESERT 【NIJISANJI EN | Zeal Ginjoka】"
+  description: "BY THE BEAT（Zeal Ginjoka・Seible・Kaelix Debonair・Freodore）4名での#にじ鯖夏祭り2026 Minecraft配信（Zeal Ginjoka視点）"
+  hostLiverId: zeal-ginjoka
+  participantIds:
+    - zeal-ginjoka
+    - seible
+    - kaelix-debonair
+    - freodore
+  publishedAt: 2026-08-15T13:56:48.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hMhxyVnGXcQ
+  youtubeVideoId: hMhxyVnGXcQ
+  title: "【#にじ鯖夏祭り2026】 going to the festival with my boys 🎆 【NIJISANJI EN | Kaelix Debonair】"
+  description: "BY THE BEAT（Kaelix Debonair・Zeal Ginjoka・Seible・Freodore）4名での#にじ鯖夏祭り2026 Minecraft配信（Kaelix Debonair視点）"
+  hostLiverId: kaelix-debonair
+  participantIds:
+    - kaelix-debonair
+    - zeal-ginjoka
+    - seible
+    - freodore
+  publishedAt: 2026-08-15T13:38:33.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-T-Z_GDK4WD0
+  youtubeVideoId: T-Z_GDK4WD0
+  title: "【私は麦！】にじさんじのB級バラエティ（仮） #124 【オーツの麦！】"
+  description: "にじさんじ公式番組『にじさんじのB級バラエティ（仮）』#124（MC: イブラヒム・早瀬走／ゲスト: 七瀬すず菜・神永タイガ／リポーター: でびでび・でびる／ナレーション等: 家長むぎ・周央サンゴ／にじさんじ公式チャンネル公開）"
+  hostLiverId: ibrahim
+  participantIds:
+    - ibrahim
+    - hayase-sou
+    - suzuna-nanase
+    - taiga-kaminaga
+    - debidebi-debiru
+    - mugi-ienaga
+    - sango-suo
+  publishedAt: 2026-11-24T15:00:08.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-daOH_---DAE
+  youtubeVideoId: daOH_---DAE
+  title: "⋙ オフコラボ!! ⋮❙⋮ イエトパ打ち上げ会!!! ⋮❙⋮ 弦月藤士郎 / 神永タイガ / セラフ・ダズルガーデン / にじさんじ ⋘"
+  description: "弦月藤士郎・神永タイガ・セラフ・ダズルガーデン（にじさんじ麻雀杯 Lリーグ・イエロートパーズ）によるオフコラボ打ち上げ配信（弦月藤士郎チャンネル公開）"
+  hostLiverId: tojiro-genzuki
+  participantIds:
+    - tojiro-genzuki
+    - taiga-kaminaga
+    - seraph-dazzlegarden
+  publishedAt: 2026-12-01T18:50:36.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-0i6-LELnZYM
+  youtubeVideoId: 0i6-LELnZYM
+  title: "【先輩初コラボ】伊波ライ先輩と究極の二択＆お悩み相談をさせていただきます！！！【神永タイガ / にじさんじ】"
+  description: "神永タイガと伊波ライによる先輩初コラボ（神永タイガチャンネル公開）"
+  hostLiverId: taiga-kaminaga
+  participantIds:
+    - taiga-kaminaga
+    - rai-inami
+  publishedAt: 2026-10-28T13:27:53.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-QJImofpV7AU
+  youtubeVideoId: QJImofpV7AU
+  title: "【#にじさんじ麻雀杯】安上がりの鬼、特急券いつでも買います【 竜胆尊 / にじさんじ 】"
+  description: "新春！にじさんじ麻雀杯2022 予選グループF（竜胆尊・本間ひまわり・桜凛月・アクシア・クローネ／竜胆尊チャンネル公開）"
+  hostLiverId: mikoto-rindo
+  participantIds:
+    - mikoto-rindo
+    - himawari-honma
+    - ritsuki-sakura
+    - axia-krone
+  publishedAt: 2022-01-08T06:50:51.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-HqR1YPL6tTc
+  youtubeVideoId: HqR1YPL6tTc
+  title: "【APEX】V最協決定戦、本番。 #PPPWIN【にじさんじ/西園チグサ】"
+  description: "VTuber最協決定戦 Season4（#PPPWIN）に西園チグサとアクシア・クローネらが同チームで出場（西園チグサチャンネル公開）"
+  hostLiverId: chigusa-nishizono
+  participantIds:
+    - chigusa-nishizono
+    - axia-krone
+  publishedAt: 2022-04-17T13:31:13.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: APEX Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ZtlpYTuY2rg
+  youtubeVideoId: ZtlpYTuY2rg
+  title: "【APEX】深夜の【メリッサ・キンレンカ／雪城眞尋／夕陽リリ/にじさんじ】"
+  description: "夕陽リリ・メリッサ・キンレンカ・雪城眞尋の3名による深夜Apex Legendsコラボ（夕陽リリチャンネル公開）"
+  hostLiverId: yuhi-riri
+  participantIds:
+    - yuhi-riri
+    - melissa-kinrenka
+    - mahiro-yukishiro
+  publishedAt: 2021-08-17T20:22:19.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: APEX Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-tAg-kHh3Xvc
+  youtubeVideoId: tAg-kHh3Xvc
+  title: "【#にじさんじ麻雀杯】K卓　夜見れな視点　がんばるよー【夜見れな／にじさんじ】"
+  description: "新春！にじさんじ麻雀杯2021 予選K卓（夜見れな・椎名唯華・メリッサ・キンレンカ・シェリン・バーガンディ／夜見れなチャンネル公開）"
+  hostLiverId: rena-yorumi
+  participantIds:
+    - rena-yorumi
+    - yuika-shiina
+    - melissa-kinrenka
+    - shellin-burgundy
+  publishedAt: 2021-01-09T10:35:21.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-GDIg1O4ztQQ
+  youtubeVideoId: GDIg1O4ztQQ
+  title: "【#にじさんじ麻雀杯】3億兆倍役満 親1万劾連荘 マッド雀鬼ティスト レオス・ヴィンセント【雀魂】"
+  description: "新春！にじさんじ麻雀杯2022 予選O卓（レオス・ヴィンセント・メリッサ・キンレンカ・剣持刀也・舞元啓介／レオス・ヴィンセントチャンネル公開）"
+  hostLiverId: leos-vincent
+  participantIds:
+    - leos-vincent
+    - melissa-kinrenka
+    - kenmochi-toya
+    - maimoto-keisuke
+  publishedAt: 2022-01-08T12:42:40.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Z5klYkIcZ0I
+  youtubeVideoId: Z5klYkIcZ0I
+  title: "【#にじさんじ麻雀杯2026】頑張る！！！！！　[G卓]"
+  description: "新春！にじさんじ麻雀杯2026 予選G卓（リュ・ハリ・小野町春香・蝸堂みかる・赤城ウェン／リュ・ハリチャンネル公開）"
+  hostLiverId: ryu-hari
+  participantIds:
+    - ryu-hari
+    - haruka-onomachi
+    - mikaru-kadou
+    - wen-akagi
+  publishedAt: 2026-01-10T08:52:16.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-KMpszFB027E
+  youtubeVideoId: KMpszFB027E
+  title: "【#にじさんじ麻雀杯/予選Cグループ】飛鳥ひなです。【にじさんじ/飛鳥ひな/葉山舞鈴/ルイス・キャミー/フミ】"
+  description: "新春！にじさんじ麻雀杯2021 予選C卓（飛鳥ひな・葉山舞鈴・ルイス・キャミー・フミ／飛鳥ひなチャンネル公開）"
+  hostLiverId: hina-asuka
+  participantIds:
+    - hina-asuka
+    - marin-hayama
+    - luis-cammy
+    - fumi
+  publishedAt: 2021-01-09T05:17:24.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-7hMJAdEposw
+  youtubeVideoId: 7hMJAdEposw
+  title: "【20万人記念】コミュ障によるコミュ障克服凸待ち🥺告知あり【町田ちま/にじさんじ】"
+  description: "町田ちま20万人記念凸待ち配信（町田ちま、飛鳥ひな、ベルモンド・バンデラス、来栖夏芽、レヴィ・エリファ、小野町春香、葉加瀬冬雪、轟京子、えま★おうがすと、早瀬走、舞元啓介、ジョー・力一、矢車りね／町田ちまチャンネル公開）"
+  hostLiverId: chima-machita
+  participantIds:
+    - chima-machita
+    - hina-asuka
+    - belmond-banderas
+    - natsume-kurusu
+    - levi-elipha
+    - haruka-onomachi
+    - fuyuki-hakase
+    - kyoko-todoroki
+    - emma-august
+    - hayase-sou
+    - maimoto-keisuke
+    - rikiichi-joe
+    - rine-yaguruma
+  publishedAt: 2020-11-21T15:52:27.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur--ov9cBh5e9g
+  youtubeVideoId: -ov9cBh5e9g
+  title: "【#NIJINYANJI】Nyanyanyanyanyanyanya!【 @RiksaDhirendra 】"
+  description: "#NIJINYANJI 国際リレー企画 リクサ・ディレンドラ枠（Riksa Dhirendraチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+  publishedAt: 2021-02-03T04:45:10.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
