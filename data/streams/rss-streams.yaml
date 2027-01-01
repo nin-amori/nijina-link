@@ -97324,7 +97324,6 @@
   hostLiverId: eli-conifer
   participantIds:
     - eli-conifer
-    - kaede-higuchi
   publishedAt: 2025-07-25T06:00:42.000Z
   status: archive
   streamType: event
@@ -102187,8 +102186,6 @@
   hostLiverId: gaon
   participantIds:
     - gaon
-    - meloco-kyoran
-    - rikiichi-joe
   publishedAt: 2024-08-14T06:15:01.000Z
   status: archive
   streamType: event

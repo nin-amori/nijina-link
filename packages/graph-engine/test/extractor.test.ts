@@ -2086,6 +2086,91 @@ describe("collaborator extraction golden set", () => {
       "petra-gurin",
     ]);
   });
+
+  it("guards solo radio topic summaries, extended #にじ24ラジオ organizer credits, and サイレン甲子園 solo references", () => {
+    const soloRadioTopics = extractCollaborators(
+      {
+        title: "✧︎* 深夜ラジオ┊2026年12月30日(水)のにゃるらじ🌙〖猫屋敷美紅 / にじさんじ〗",
+        description:
+          "話したこと：詩乃ちゃん10万人耐久通話/今年のベスト配信！/富士フィルムX100VIをレンタルしたよ！/緊張のほぐし方 皆様こんばんは🌙 今日も1日お疲れさまでした☕ 美紅のノクターにゃルラジオ",
+        hostLiverId: "miku-nekoyashiki",
+      },
+      dataset.livers
+    );
+    expect(soloRadioTopics.participantIds).toEqual(["miku-nekoyashiki"]);
+
+    const soloRadioMultilineTopics = extractCollaborators(
+      {
+        title: "✧︎* 深夜ラジオ┊2027年1月1日のにゃるらじ🌙〖猫屋敷美紅 / にじさんじ〗",
+        description: "話したこと：詩乃ちゃんとお話した思い出\n今日の雑談テーマ",
+        hostLiverId: "miku-nekoyashiki",
+      },
+      dataset.livers
+    );
+    expect(soloRadioMultilineTopics.participantIds).toEqual(["miku-nekoyashiki"]);
+
+    const niji24PlanCredit = extractCollaborators(
+      {
+        title: "【#にじ24ラジオ】出張版3Cラジオ！ド深夜？ド早朝？を担当する！！！【花籠つばさ 篠宮ゆの / にじさんじ】",
+        description: "企画：五木さん @ItsukiSakyo ゲスト兼レギュラー @ShinomiyaYuno",
+        hostLiverId: "tsubasa-hanakago",
+      },
+      dataset.livers
+    );
+    expect(niji24PlanCredit.participantIds.sort()).toEqual([
+      "tsubasa-hanakago",
+      "yuno-shinomiya",
+    ]);
+
+    const niji24OrganizerCredit = extractCollaborators(
+      {
+        title: "【 #にじ24ラジオ 】トップバッター行くぞ✨️1夜限りの復活!? のぞめるRadio!!【倉持めると/にじさんじ】",
+        description: "☽ #にじ24ラジオ 主催!! ☽ @ItsukiSakyo ☽ のぞめるの「のぞ」の方 ☽ @IshigamiNozomi",
+        hostLiverId: "meruto-kuramochi",
+      },
+      dataset.livers
+    );
+    expect(niji24OrganizerCredit.participantIds.sort()).toEqual([
+      "meruto-kuramochi",
+      "nozomi-ishigami",
+    ]);
+
+    const sirenSoloCoachRef = extractCollaborators(
+      {
+        title: "【#にじさんじ甲子園】全部わたくし：はんなり大人ラジオCMかと思ったらサイレンでしたあああああああああーーーーー #にじさんじサイレン甲子園 【#エリーコニファー/#にじさんじ】",
+        description:
+          "エリコニサイレン、リターンズ📣 全部わたくしです。 エリコニナインで、でろーん監督の入場時のハカ：",
+        hostLiverId: "eli-conifer",
+      },
+      dataset.livers
+    );
+    expect(sirenSoloCoachRef.participantIds).toEqual(["eli-conifer"]);
+
+    const sirenOrganizerThanks = extractCollaborators(
+      {
+        title: "【#にじさんじサイレン甲子園 2024】 いぃぃぃぃぃぃぃぃぃいー！！！！",
+        description:
+          "最高の企画 https://www.youtube.com/live/gAdDArdgBjA?si=uamgUk-STCERnVPh ジョー・力一 @JoeRikiichi さん 狂蘭メロコ \u202A@MelocoKyoran さん ありがとうございました！",
+        hostLiverId: "gaon",
+      },
+      dataset.livers
+    );
+    expect(sirenOrganizerThanks.participantIds).toEqual(["gaon"]);
+
+    // Positive check: real collab with ゲスト in title keeps description names
+    const realGuestCollab = extractCollaborators(
+      {
+        title: "【コラボラジオ】ゲスト回！",
+        description: "話したこと：夜牛詩乃ちゃんとゲームの話",
+        hostLiverId: "miku-nekoyashiki",
+      },
+      dataset.livers
+    );
+    expect(realGuestCollab.participantIds.sort()).toEqual([
+      "miku-nekoyashiki",
+      "shino-yagyu",
+    ]);
+  });
 });
 
 describe("inferGameTag", () => {

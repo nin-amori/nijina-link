@@ -1538,6 +1538,20 @@
   - 残余疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と関係性修飾拡充検討
   - 新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 143（2027-01-01）— 日次自律ループ: 深夜ラジオ話題列挙・`#にじ24ラジオ` 企画表記・`#にじさんじサイレン甲子園` の誤検出ガード強化
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,194` 件・D1切り抜き `696` 件・公開配信 `6,520` 件 / `13,008` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `40` インサイト・メン限混入 `0` 件・ゼロ参加ライバー `0` 名）、`/api/clips`（`200`: `total: 693` 件・メン限混入 `0` 件・Loop 142 対象 `clip-nzicEVaB5MA` の `["lunlun"]` 単独化反映を確認）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 5 run（Loop B 3 件・Loop A 1 件・Loop C 1 件）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube RSS 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,520` 配信のコラボ抽出監査において、① 猫屋敷美紅の個人深夜ラジオ `rss-Htw6xZc3GJw` の話題列挙（`話したこと：詩乃ちゃん10万人耐久通話/...`）による `shino-yagyu` 誤検出、② `#にじ24ラジオ` 参加枠 `rss-Y67lniLbQAc`（`企画：五木さん @ItsukiSakyo`）および `rss-kWkMmwjI36g`（`#にじ24ラジオ 主催!! ☽ @ItsukiSakyo`）の企画主催者クレジットによる `sakyo-itsuki` 誤検出、③ `#にじさんじサイレン甲子園` 単独投稿 `rss-rPKrGrp5snU`（`全部わたくしです` / `でろーん監督`）による `kaede-higuchi` 誤検出、および `rss-glAroKjVOe4`（`最高の企画 ... ジョー・力一 @JoeRikiichi さん 狂蘭メロコ @MelocoKyoran さん ありがとうございました！`）の大会主催者謝辞による誤検出を特定
+- **抽出精度・データ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `extractCollaborators` でタイトルにコラボ/ゲスト/凸待ち/サシ飲み等の明示がない場合に限り、概要欄の `話したこと：...` 話題サマリ行（改行区切りおよび D1 整形後の `皆様こんばんは` / `美紅のノクターにゃルラジオ` 等の区切り前）を照合対象から除去するガードを追加
+  - `stripCollabDescriptionBoilerplate` の `#にじ24ラジオ` / 五木左京主催クレジット除去を `企画：五木さん @ItsukiSakyo`・`#にじ24ラジオ 主催!! ☽ @ItsukiSakyo` へ一般化し、あわせて `#にじさんじサイレン甲子園 2024` 主催者謝辞（`ジョー・力一 @JoeRikiichi さん 狂蘭メロコ @MelocoKyoran さん`）の除去ルールを追加
+  - `extractCollaborators` に `#にじさんじサイレン甲子園` / `全部わたくし` タイトルかつ `樋口楓` / `@HiguchiKaede` 未明示時の `でろーん監督` ガードを追加
+  - 本番 `6,520` 配信・`693` 切り抜き全件に対する差分検証で、**対象 `5` 配信（`rss-Htw6xZc3GJw`, `rss-Y67lniLbQAc`, `rss-kWkMmwjI36g`, `rss-rPKrGrp5snU`, `rss-glAroKjVOe4`）の誤検出除去・意図しない配信変更 `0` 件・切り抜き変更 `0` 件** を確認し、ローカル `data/streams/rss-streams.yaml` の該当 `2` 件（`rss-rPKrGrp5snU`, `rss-glAroKjVOe4`）を更新（D1 側にのみ追従済み概要欄を持つ `rss-Htw6xZc3GJw`, `rss-Y67lniLbQAc`, `rss-kWkMmwjI36g` は Loop B の `data:sync-d1` にて自動反映）
+  - `data/golden-set/collab-extraction.json` に `3` ケース（計 `57` ケース）、`extractor.test.ts` に単体回帰テスト `1` 件（`7` アサーション: 個人ラジオ単行/複数行・`#にじ24ラジオ` 企画/主催・サイレン甲子園 2 種・`ゲスト` タイトル時の陽性維持、計 `134` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 223/223 PASS**）、`pnpm run build` PASS（ローカル `6,514` 配信 / `12,895` エッジ / 越境 `3,356` / `40` インサイト / `sitemap.xml` `19,751` URL / メン限混入 `0` 件 / Worker SSR `1,552.88 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6520 -> 6514`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で `rss-Htw6xZc3GJw`（単独化）・`rss-Y67lniLbQAc`（2名化）・`rss-kWkMmwjI36g`（2名化）・`rss-rPKrGrp5snU`（単独化）・`rss-glAroKjVOe4`（単独化）の反映確認
+  - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）の概要欄追記追従、および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

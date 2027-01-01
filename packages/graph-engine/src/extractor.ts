@@ -385,10 +385,17 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       /※許可を得たライバーのみお名前をお借りしています。?[\s\S]{0,1600}?(?=game→|https?:\/\/store\.steampowered|$)/g,
       " "
     )
-    .replace(/(?:リレーだ！\s*|▼\s*)?主催(?:\s*の左京)?[▼：:\s]*@ItsukiSakyo/gi, " ")
+    .replace(
+      /(?:リレーだ！\s*|▼\s*)?(?:#?にじ24ラジオ\s*)?(?:主催|企画)(?:\s*の左京)?[：:!\s☽▼]*?(?:五木(?:左京)?(?:さん|先輩)?\s*)?@ItsukiSakyo/gi,
+      " "
+    )
     .replace(/五木さんの企画にお呼ばれしました！[^@\n]{0,40}@ItsukiSakyo/gi, " ")
     .replace(/にじ24ラジオ主催[^\n@]{0,40}@ItsukiSakyo/gi, " ")
     .replace(/五木左京さん\s*@ItsukiSakyo\s*主催の『にじさんじ24時間ラジオリレー』/gi, " ")
+    .replace(
+      /最高の企画\s+https?:\/\/\S+\s+ジョー・?力一\s+@JoeRikiichi\s*さん\s*狂蘭メロコ\s*[\u200B-\u200F\u202A-\u202E\u2066-\u2069]*@MelocoKyoran\s*さん\s*ありがとうございました！?/gi,
+      " "
+    )
     .replace(/[^\s：:／/]{1,24}[（(]NEFTED[）)]様/gi, " ")
     .replace(
       /(?:[、,\s]*[^\n、,。！!]{1,20}様){1,5}からいただいた電子ピアノを使用させていただいております/g,
@@ -747,8 +754,18 @@ export function extractCollaborators(
   const normalizedTitle = stream.title.normalize("NFC");
   const normalizedDescription = stream.description.normalize("NFC");
   const cleanedTitle = stripCollabPromoBoilerplate(normalizedTitle);
+  const descriptionForStrip =
+    !/(?:コラボ|ゲスト|凸待ち|サシ飲み|\bw\/|\bwith\b)/i.test(normalizedTitle)
+      ? (normalizedDescription.includes("\n")
+          ? normalizedDescription.replace(/(?:^|\n)\s*話したこと[：:][^\n]{1,240}/g, "\n")
+          : normalizedDescription
+        ).replace(
+          /話したこと[：:][\s\S]{1,240}?(?=\s+(?:皆様こんばんは|今日も1日お疲れ|美紅のノクターにゃルラジオ|❁|▼|◆|■)|$)/g,
+          " "
+        )
+      : normalizedDescription;
   let cleanedDescription = stripCollabPromoBoilerplate(
-    stripCollabDescriptionBoilerplate(normalizedDescription)
+    stripCollabDescriptionBoilerplate(descriptionForStrip)
   );
   if (/試聴動画/.test(normalizedTitle) && /ルート/.test(normalizedTitle)) {
     cleanedDescription = cleanedDescription
@@ -776,6 +793,12 @@ export function extractCollaborators(
     cleanedForCollab = cleanedForCollab
       .replace(/(?:ペトラ\s*ナイトメア|@ptrrr_nightmare\b|petra\s*nightmare)/gi, " ")
       .replace(/ペトラ(?:さん|ちゃん|くん|様|先輩|氏)?|\bPetra(?:-?san|-?chan)?\b/gi, " ");
+  }
+  if (
+    (/#?にじさんじサイレン甲子園/.test(normalizedTitle) || /全部わたくし/.test(normalizedTitle)) &&
+    !/樋口\s*楓|@HiguchiKaede\b/i.test(cleanedForCollabRaw)
+  ) {
+    cleanedForCollab = cleanedForCollab.replace(/でろーん監督/g, " ");
   }
   if (
     /とっておきの一撃を！?/.test(cleanedForCollab) &&
