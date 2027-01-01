@@ -11384,3 +11384,171 @@
   sourceUrl: https://www.youtube.com/watch?v=Ht4Qhajrc5c
   autoDerived: false
   addedVia: master
+
+- id: rel-loop151-game-victoria-elira-mahjong
+  fromLiverId: victoria-brightshield
+  toLiverId: elira-pendora
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "新年雀魂コラボ"
+  labelEn: "New Year Mahjong Soul Collab"
+  detailJa: "ヴィクトリア ブライトシールドとエリーラ ペンドラが『雀魂』新年4人コラボで対局。"
+  detailEn: "Victoria Brightshield and Elira Pendora played Mahjong Soul together in the 2024 New Year collab."
+  sourceUrl: https://www.youtube.com/watch?v=ZtnOHPWZ1aM
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop151-game-victoria-shu-mahjong
+  fromLiverId: victoria-brightshield
+  toLiverId: shu-yamino
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "新年雀魂コラボ"
+  labelEn: "New Year Mahjong Soul Collab"
+  detailJa: "ヴィクトリア ブライトシールドと闇ノシュウが『雀魂』新年4人コラボで対局。"
+  detailEn: "Victoria Brightshield and Shu Yamino played Mahjong Soul together in the 2024 New Year collab."
+  sourceUrl: https://www.youtube.com/watch?v=WHr2phbljQ0
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop151-game-victoria-doppio-mahjong
+  fromLiverId: victoria-brightshield
+  toLiverId: doppio-dropscythe
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "新年雀魂コラボ"
+  labelEn: "New Year Mahjong Soul Collab"
+  detailJa: "ヴィクトリア ブライトシールドとドッピオ ドロップサイトが『雀魂』新年4人コラボで対局。"
+  detailEn: "Victoria Brightshield and Doppio Dropscythe played Mahjong Soul together in the 2024 New Year collab."
+  sourceUrl: https://www.youtube.com/watch?v=ZtnOHPWZ1aM
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop151-game-victoria-millie-lethal
+  fromLiverId: victoria-brightshield
+  toLiverId: millie-parfait
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Lethal Companyコラボ"
+  labelEn: "Lethal Company Collab"
+  detailJa: "ヴィクトリア ブライトシールドとミリー・パフェが『Lethal Company』4人コラボで共演。"
+  detailEn: "Victoria Brightshield and Millie Parfait teamed up in a 4-player Lethal Company collab."
+  sourceUrl: https://www.youtube.com/watch?v=UBwM_XFxGRI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop151-game-kunai-millie-lethal
+  fromLiverId: kunai-nakasato
+  toLiverId: millie-parfait
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Lethal Companyコラボ"
+  labelEn: "Lethal Company Collab"
+  detailJa: "中里 苦無とミリー・パフェが『Lethal Company』4人コラボで共演。"
+  detailEn: "Kunai Nakasato and Millie Parfait teamed up in a 4-player Lethal Company collab."
+  sourceUrl: https://www.youtube.com/watch?v=UBwM_XFxGRI
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop151-game-kunai-claude-lethal
+  fromLiverId: kunai-nakasato
+  toLiverId: claude-clawmark
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Lethal Companyコラボ"
+  labelEn: "Lethal Company Collab"
+  detailJa: "中里 苦無とクロード クローマークが『Lethal Company』コラボで共演。"
+  detailEn: "Kunai Nakasato and Claude Clawmark teamed up in a Lethal Company collab."
+  sourceUrl: https://www.youtube.com/watch?v=GSCO-drdsBQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop151-show-riksa-derem-chantai
+  fromLiverId: riksa-dhirendra
+  toLiverId: derem-kado
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "Chit Chat Chantai"
+  labelEn: "Chit Chat Chantai"
+  detailJa: "リクサ・ディレンドラとデレム・カドがトーク番組『Chit Chat Chantai』第4回で共演。"
+  detailEn: "Riksa Dhirendra and Derem Kado appeared together on Chit Chat Chantai Episode 4."
+  sourceUrl: https://www.youtube.com/watch?v=qH9uRjKzx5g
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop151-game-riksa-amicia-awayout
+  fromLiverId: riksa-dhirendra
+  toLiverId: amicia-michella
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "A Way Out協力"
+  labelEn: "A Way Out Co-op"
+  detailJa: "リクサ・ディレンドラとアミシア・ミシェラが『A Way Out』2人協力プレイで脱獄に挑戦。"
+  detailEn: "Riksa Dhirendra and Amicia Michella played A Way Out together in a co-op stream."
+  sourceUrl: https://www.youtube.com/watch?v=orGPIIZ-zBM
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop151-game-riksa-hana-mc
+  fromLiverId: riksa-dhirendra
+  toLiverId: hana-macchia
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "NIJISANJI ID マイクラ"
+  labelEn: "NIJISANJI ID Minecraft"
+  detailJa: "リクサ・ディレンドラとハナ・マキアが『Minecraft』建築コラボで共演。"
+  detailEn: "Riksa Dhirendra and Hana Macchia collaborated in a Minecraft building stream."
+  sourceUrl: https://www.youtube.com/watch?v=kUGyJDvDUsg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop151-game-yuya-suha-wewerehere
+  fromLiverId: shin-yuya
+  toLiverId: suha-min
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "We Were Here協力"
+  labelEn: "We Were Here Co-op"
+  detailJa: "シン・ユヤとミン・スゥーハが『We Were Here』2人協力コラボで共演。"
+  detailEn: "Shin Yuya and Min Suha teamed up in a We Were Here co-op stream."
+  sourceUrl: https://www.youtube.com/watch?v=ccqjHbFbPDk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop151-game-yuya-suha-lol
+  fromLiverId: shin-yuya
+  toLiverId: suha-min
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "KR LoLコラボ"
+  labelEn: "KR League of Legends Collab"
+  detailJa: "シン・ユヤとミン・スゥーハが『League of Legends』NIJISANJI KRコラボで共闘。"
+  detailEn: "Shin Yuya and Min Suha played League of Legends together in a NIJISANJI KR collab."
+  sourceUrl: https://www.youtube.com/watch?v=VOWMhPPxckY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop151-game-debi-roa-mc
+  fromLiverId: debidebi-debiru
+  toLiverId: roa-yuzuki
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "あくまいくら"
+  labelEn: "Akumaicraft"
+  detailJa: "でびでび・でびると夢月ロアが「あくまいくら」Minecraftコラボで共演。"
+  detailEn: "Debidebi Debiru and Yuzuki Roa collaborated in an Akumaicraft Minecraft stream."
+  sourceUrl: https://www.youtube.com/watch?v=ZzrhC2AEl4o
+  autoDerived: false
+  addedVia: master

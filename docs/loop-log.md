@@ -1643,6 +1643,18 @@
   - `/live` ページおよび新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 151（2027-01-01）— 日次自律ループ: 疎結合帯（`degree = 28〜39`）実在コラボ 18 配信・関係性修飾 12 件拡充＆ Issue `#18` クローズ整理
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,293` 件・D1切り抜き `717` 件・公開配信 `6,539` 件 / `13,023` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `40` インサイト・`gameTag` `2,674 / 6,539` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 150 対象 `11` 配信すべての本番反映を確認）、`/api/live`（`200`: 配信中 `18` 件・予定 `32` 件）・`/api/clips`（`200`: `total: 718` 件、`limit=200` メン限混入 `0` 件）・`/api/metrics`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）、直近 Loop B（`53127995291`・`53122458769`）・Loop A・Loop C すべて Green。オープン Issue `#18`（`9acb5f0` 時点の自動ロールバック起票分）は後続 `47e5dfc`（`53122458769`）および `4631247`（`53127995291`）で復旧済みのため確認の上クローズ整理。なお `rss-RaSjYj4Hv2M` の概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、疎結合帯（`degree = 28〜39`：`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `hex-haywire`, `roa-yuzuki`）について YouTube 公開配信を精査し、本人・共演者・公式チャンネル公開済みの実在コラボ `18` 本および未登録の関係性修飾 `12` 件を特定した
+- **データ・関係性修飾・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP `200`）および `watch`（`playabilityStatus: OK`・非メン限・チャンネル一致）を実測検証した公開コラボ配信・大型特番 **18 本**（`539 → 557` 件）を `data/streams/curated-streams.yaml` へ追加（`victoria-brightshield`: `GSCO-drdsBQ`, `UBwM_XFxGRI`, `ZtnOHPWZ1aM`, `jzEej10XJGI` / `shu-yamino`: `WHr2phbljQ0` / `kunai-nakasato`: `oO5qw1QE4yY`, `DPWTySs6DU0` / `enna-alouette`: `zUMc47dR0XE` / `roa-yuzuki`: `lkx_UCS5VzA` / `debidebi-debiru`: `ZzrhC2AEl4o` / `shin-yuya`: `ccqjHbFbPDk` / `suha-min`: `VOWMhPPxckY` / `riksa-dhirendra`: `orGPIIZ-zBM`, `HU20ellMOWs`, `kUGyJDvDUsg`, `qH9uRjKzx5g`, `CHeRiZDwAvQ` / 公式特番『にじさんじ学院24時 最強クラス決定戦 完全版』`XGdqUJ_BcuA` 29 名 ※年齢制限 `LOGIN_REQUIRED` だった `P1cjjeg9gNc` は除外）
+  - `data/relations/qualifiers.yaml` に上記実共演（EN 新年雀魂コラボ・Lethal Company 4人コラボ・Chit Chat Chantai 第4回・A Way Out 協力・ID マイクラ・KR We Were Here / LoL コラボ・あくまいくら）の `sourceUrl` 付き関係性修飾 **12 件**（`850 → 862` 件）を追加
+  - `packages/graph-engine/test/graph.test.ts` の主催配信数下限回帰アサーション（`kunai-nakasato: 17→19`, `victoria-brightshield: 10→14`, `shin-yuya: 28→29`, `riksa-dhirendra: 12→17`, `roa-yuzuki: 28→29`）および `cur-XGdqUJ_BcuA` / `cur-ZtnOHPWZ1aM` / `cur-lkx_UCS5VzA` / `cur-HU20ellMOWs` の参加者保持テストを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 246/246 PASS**）、`pnpm run build` PASS（ローカル `6,533 → 6,551` 配信 / ローカルエッジ `12,879 → 12,910` / 越境 `3,353` / `40` インサイト / `sitemap.xml` `19,804` URL / メン限混入 `0` 件 / Worker SSR `1,569.36 kB`・クライアントエントリ `466.04 kB`・gzip `130.99 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6539 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で新規 `18` 配信（`cur-XGdqUJ_BcuA`・`cur-ZtnOHPWZ1aM`・`cur-lkx_UCS5VzA`・`cur-HU20ellMOWs`・`cur-ccqjHbFbPDk` 等）および関係性修飾 `12` 件の本番反映確認
+  - 新着配信・切り抜き・`/live` に対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）のさらなる他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

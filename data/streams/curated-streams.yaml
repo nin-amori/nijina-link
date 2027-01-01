@@ -9405,3 +9405,302 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-GSCO-drdsBQ
+  youtubeVideoId: GSCO-drdsBQ
+  title: "【Lethal Company】GOTTA LOOT【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールド、中里 苦無、クロード クローマークらによる『Lethal Company』コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - kunai-nakasato
+    - claude-clawmark
+  publishedAt: 2023-12-08T05:32:20.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Lethal Company
+  isMembersOnly: false
+  addedVia: master
+- id: cur-UBwM_XFxGRI
+  youtubeVideoId: UBwM_XFxGRI
+  title: "【Lethal Company】i love looting!【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールド、中里 苦無、ミリー・パフェ、アイア アマレによる『Lethal Company』4人コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - kunai-nakasato
+    - millie-parfait
+    - aia-amare
+  publishedAt: 2024-01-06T06:37:39.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Lethal Company
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ZtnOHPWZ1aM
+  youtubeVideoId: ZtnOHPWZ1aM
+  title: "【Mahjong Soul】V for Victory! Time to PON!【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールド、エリーラ ペンドラ、闇ノシュウ、ドッピオ ドロップサイトによる『雀魂』新年麻雀コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - elira-pendora
+    - shu-yamino
+    - doppio-dropscythe
+  publishedAt: 2024-01-03T03:51:00.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-WHr2phbljQ0
+  youtubeVideoId: WHr2phbljQ0
+  title: "Happy New Year!! Mahjong!!!【NIJISANJI EN | Shu Yamino】"
+  description: "闇ノシュウ、エリーラ ペンドラ、ドッピオ ドロップサイト、ヴィクトリア ブライトシールドによる『雀魂』新年麻雀コラボ配信（闇ノシュウチャンネル公開）"
+  hostLiverId: shu-yamino
+  participantIds:
+    - shu-yamino
+    - elira-pendora
+    - doppio-dropscythe
+    - victoria-brightshield
+  publishedAt: 2024-01-03T04:57:42.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-jzEej10XJGI
+  youtubeVideoId: jzEej10XJGI
+  title: "【The Quarry】this is why i stay indoors!!【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールドと中里 苦無による『The Quarry』2人協力コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - kunai-nakasato
+  publishedAt: 2024-06-22T19:32:34.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: The Quarry
+  isMembersOnly: false
+  addedVia: master
+- id: cur-oO5qw1QE4yY
+  youtubeVideoId: oO5qw1QE4yY
+  title: "【SUPER ANIMAL ROYALE】With TTT! 【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里 苦無とヴィクトリア ブライトシールドによる『Super Animal Royale』コラボ配信（中里 苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - victoria-brightshield
+  publishedAt: 2023-11-21T04:01:17.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-DPWTySs6DU0
+  youtubeVideoId: DPWTySs6DU0
+  title: "【CUPHEAD】With Vivi! 【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里 苦無とヴィクトリア ブライトシールドによる『Cuphead』2人協力コラボ配信（中里 苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - victoria-brightshield
+  publishedAt: 2023-11-12T00:27:52.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-zUMc47dR0XE
+  youtubeVideoId: zUMc47dR0XE
+  title: "just chatting, just colleagues with @HexHaywire"
+  description: "エナー・アールウェットとヘックス ヘイワイヤーによる2人雑談コラボ配信（エナー・アールウェットチャンネル公開）"
+  hostLiverId: enna-alouette
+  participantIds:
+    - enna-alouette
+    - hex-haywire
+  publishedAt: 2023-05-12T17:26:58.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-lkx_UCS5VzA
+  youtubeVideoId: lkx_UCS5VzA
+  title: "ちとせとろあ"
+  description: "夢月ロアと久遠千歳による2人コラボ雑談動画（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - chitose-kudou
+  publishedAt: 2019-08-30T18:56:07.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ZzrhC2AEl4o
+  youtubeVideoId: ZzrhC2AEl4o
+  title: "【あくまいくら】 猫、この世にいない説【夢月ロア/でびでび・でびる】"
+  description: "でびでび・でびると夢月ロアによる「あくまいくら」Minecraftコラボ配信（でびでび・でびるチャンネル公開）"
+  hostLiverId: debidebi-debiru
+  participantIds:
+    - debidebi-debiru
+    - roa-yuzuki
+  publishedAt: 2019-05-22T18:53:09.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ccqjHbFbPDk
+  youtubeVideoId: ccqjHbFbPDk
+  title: "【🔴 LIVE 】 with suha ★【NIJISANJI KR】"
+  description: "シン・ユヤとミン・スゥーハによる『We Were Here』2人協力コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - suha-min
+  publishedAt: 2020-02-11T10:53:40.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: We Were Here
+  isMembersOnly: false
+  addedVia: master
+- id: cur-VOWMhPPxckY
+  youtubeVideoId: VOWMhPPxckY
+  title: "【LoL】 실버 유야가 캐리해주는 방송 【NIJISANJI KR｜Suha】"
+  description: "ミン・スゥーハとシン・ユヤによる『League of Legends』コラボ配信（ミン・スゥーハチャンネル公開）"
+  hostLiverId: suha-min
+  participantIds:
+    - suha-min
+    - shin-yuya
+  publishedAt: 2020-04-19T08:04:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: League of Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-orGPIIZ-zBM
+  youtubeVideoId: orGPIIZ-zBM
+  title: "(A Way Out) Kerja Sama? Kerjain Bersama? Kerja Nyamain?【NIJISANJI ID】"
+  description: "リクサ・ディレンドラとアミシア・ミシェラによる『A Way Out』2人協力コラボ配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - amicia-michella
+  publishedAt: 2021-08-26T16:17:03.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: A Way Out
+  isMembersOnly: false
+  addedVia: master
+- id: cur-HU20ellMOWs
+  youtubeVideoId: HU20ellMOWs
+  title: "(Mahjong Soul) Collabo Mahjong agaiinn!【NIJISANJI ID】"
+  description: "リクサ・ディレンドラ、タカ・ラジマン、ライ・ガリレイのNIJISANJI ID 1期生（3SetBBQ）による『雀魂』コラボ配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - taka-radjiman
+    - rai-galilei
+  publishedAt: 2021-01-22T17:31:58.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 雀魂
+  isMembersOnly: false
+  addedVia: master
+- id: cur-kUGyJDvDUsg
+  youtubeVideoId: kUGyJDvDUsg
+  title: "【NIJISANJI ID】Make a Green boi House feat. Hana Macchia (Minecraft)"
+  description: "リクサ・ディレンドラとハナ・マキアによる『Minecraft』コラボ配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - hana-macchia
+  publishedAt: 2020-02-07T12:38:31.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-qH9uRjKzx5g
+  youtubeVideoId: qH9uRjKzx5g
+  title: "(Chit Chat Chantai) Kiat-kiat mencari diskon ramadhan ala Derem Kado【NIJISANJI ID】"
+  description: "リクサ・ディレンドラとデレム・カドによる『Chit Chat Chantai』トーク番組コラボ配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - derem-kado
+  publishedAt: 2021-04-27T14:19:44.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-CHeRiZDwAvQ
+  youtubeVideoId: CHeRiZDwAvQ
+  title: "【NIJISANJI ID】sansom? JYUSOM? _YUICHISOM? wolsom. (Minecraft)"
+  description: "リクサ・ディレンドラとナラ・ハラマウンによる『Minecraft』建築リノベーションコラボ配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - nara-haramaung
+  publishedAt: 2020-06-12T16:27:58.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-XGdqUJ_BcuA
+  youtubeVideoId: XGdqUJ_BcuA
+  title: "【2025年末】にじさんじ学院 最強クラス決定戦 完全版"
+  description: "2025年12月31日放送の年末バラエティ特番『にじさんじ学院24時 最強クラス決定戦』未公開シーン含む完全版（にじさんじ公式チャンネル公開、出演28名＋ナレーション1名）"
+  hostLiverId: hayato-kagami
+  participantIds:
+    - hayato-kagami
+    - furen-e-lustario
+    - lain-paterson
+    - yotsuha-umise
+    - kanato-fura
+    - rai-inami
+    - yusei-kitami
+    - mito-tsukino
+    - maimoto-keisuke
+    - lize-helesta
+    - roco-kaburaki
+    - rito-usami
+    - kagetsu-murakumo
+    - toto-tachitsute
+    - kenmochi-toya
+    - chaika-hanabatake
+    - yuika-shiina
+    - sara-hoshikawa
+    - kei-nagao
+    - akari-shishido
+    - ittetsu-saiki
+    - kaede-higuchi
+    - kou-uzuki
+    - saku-sasaki
+    - rion-takamiya
+    - leos-vincent
+    - meloco-kyoran
+    - milan-kestrel
+    - shellin-burgundy
+  publishedAt: 2026-12-30T12:00:07.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master

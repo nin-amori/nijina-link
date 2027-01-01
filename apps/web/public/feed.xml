@@ -5,7 +5,7 @@
   <subtitle>にじさんじ非公式ナレッジグラフ＆活動データベースの最新公開配信・動画更新フィード（メンバーシップ限定は除外）</subtitle>
   <link href="https://nijina.link/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://nijina.link/" rel="alternate" type="text/html"/>
-  <updated>2027-01-01T10:49:41.542Z</updated>
+  <updated>2027-01-01T11:53:16.394Z</updated>
   <entry>
     <id>https://nijina.link/streams/cur-LQFGIpehXSo</id>
     <title>元日だよ！にじさんじバスターズ3Dバラエティ番組 ありがとう、にじさんじバスターズ</title>
@@ -14,6 +14,15 @@
     <published>2026-12-30T14:47:06.000Z</published>
     <author><name>花畑チャイカ</name></author>
     <summary type="text">主催: 花畑チャイカ / 出演: 花畑チャイカ・アンジュ・カトリーナ・宇佐美リト・剣持刀也・榊ネス / にじさんじバスターズ（花畑チャイカ / アンジュ・カトリーナ / 宇佐美リト / 剣持刀也 / 榊ネス / 笹木咲 / 周央サンゴ / フレン・E・ルスタリオ）8名による元日3Dバラエティ番組</summary>
+  </entry>
+  <entry>
+    <id>https://nijina.link/streams/cur-XGdqUJ_BcuA</id>
+    <title>【2025年末】にじさんじ学院 最強クラス決定戦 完全版</title>
+    <link href="https://nijina.link/streams/cur-XGdqUJ_BcuA" rel="alternate" type="text/html"/>
+    <updated>2026-12-30T12:00:07.000Z</updated>
+    <published>2026-12-30T12:00:07.000Z</published>
+    <author><name>加賀美ハヤト</name></author>
+    <summary type="text">主催: 加賀美ハヤト / 出演: 加賀美ハヤト・フレン・E・ルスタリオ・レイン・パターソン・海妹四葉・風楽奏斗 / 2025年12月31日放送の年末バラエティ特番『にじさんじ学院24時 最強クラス決定戦』未公開シーン含む完全版（にじさんじ公式チャンネル公開、出演28名＋ナレーション1名）</summary>
   </entry>
   <entry>
     <id>https://nijina.link/streams/cur-L79DEkpf1Lk</id>
@@ -374,15 +383,5 @@
     <published>2026-12-29T13:04:53.000Z</published>
     <author><name>アルバーン・ノックス</name></author>
     <summary type="text">主催: アルバーン・ノックス / 出演: アルバーン・ノックス / Check out my Voice Packs and Merch here!: https://nijisanji-store.com/collections/alban-knox Game: -----------------------------------------</summary>
-  </entry>
-  <entry>
-    <id>https://nijina.link/streams/rss-iALdH6qhIdY</id>
-    <title>【 Path of Exile 2 】エンドゲーム５日目！デュエリスト王覇山、新ビルド研究。（ 新リーグ1.0.1 - Conquerors of Wraeclast ）【 にじさんじ┊︎葉山舞鈴 】</title>
-    <link href="https://nijina.link/streams/rss-iALdH6qhIdY" rel="alternate" type="text/html"/>
-    <updated>2026-12-29T13:03:29.000Z</updated>
-    <published>2026-12-29T13:03:29.000Z</published>
-    <author><name>葉山舞鈴</name></author>
-    <category term="Path of Exile 2"/>
-    <summary type="text">主催: 葉山舞鈴 / 出演: 葉山舞鈴 / /／ ꙳५✍🏻 感想などは #王覇山新衣装 #生け捕り町おこし で投稿してくれると嬉しいです.ᐟ.ᐟ \＼ ఠ ·̫ ఠ きょうのゲーム / game ꕀꕀꕀꕀꕀꕀꕀꕀꕀꕀꕀꕀꕀꕀ‪‎ 𖤐 Path of Exile 2（ パスオブエグザイル 2 ） https://stor</summary>
   </entry>
 </feed>
