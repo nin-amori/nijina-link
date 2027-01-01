@@ -1576,6 +1576,10 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/ドキドキサバイバル/i, "ドキドキサバイバル"],
   [/santa\s*simulator/i, "Santa Simulator"],
   [/(?:【|『|「|\[)\s*夜勤事件\s*(?:】|』|」|\])/, "夜勤事件"],
+  [/(?:【|\[|『|「|\b)1\/8192(?:\b|】|\]|』|」)/i, "1/8192"],
+  [/(?:【|\[|『|「)\s*ウラヤマ\s*(?:】|\]|』|」)/, "ウラヤマ"],
+  [/にじらす|にじ\s*rust|(?:【|\[|〖)\s*rust\s*(?:】|\]|〗)/i, "Rust"],
+  [/(?<![A-Za-z0-9])RUST(?![A-Za-z0-9])/, "Rust"],
 ];
 
 export interface InferGameTagOptions {
@@ -1642,7 +1646,15 @@ const EXPLICIT_STEAM_GAME_URL_RE =
   /(?:プレイ中のゲーム|プレイゲーム|遊んだゲーム|Game)[：:]\s*(https?:\/\/store\.steampowered\.com\/app\/\d+\/[^\s]+)/i;
 const FRAMED_STEAM_BLOCK_RE =
   /(?:={4,}|୨୧[┈\-─]{4,}୨୧)\s*([^=୨୧\n]{2,100}?)\s+https?:\/\/store\.steampowered\.com\/app\/\d+\/[^\s]+\s*(?:={4,}|୨୧[┈\-─]{4,}୨୧)/i;
-const SINGLE_STEAM_URL_RE = /https?:\/\/store\.steampowered\.com\/app\/\d+/gi;
+const STEAM_POINTER_LABEL_RE =
+  /([^\s\n/／|｜▼▽■●◆※:：↓]{2,32})\s*(?:👇|☟|▼|▽|→|⇒|⇨)\s*(https?:\/\/store\.steampowered\.com\/app\/(\d+)\/[^\s]*)/i;
+const SINGLE_STEAM_URL_RE = /https?:\/\/store\.steampowered\.com\/app\/(\d+)/i;
+const SINGLE_STEAM_URL_GLOBAL_RE = /https?:\/\/store\.steampowered\.com\/app\/\d+/gi;
+const STEAM_APP_ID_GAME_TAGS: Readonly<Record<string, string>> = {
+  "2939550": "ウラヤマ",
+  "3948460": "妹に運転を教える",
+  "4968640": "Japanese Ramen Simulator",
+};
 const OPENING_PLAYS_GAME_RE =
   /^.{0,120}?\bplays\s+([A-Za-z0-9][A-Za-z0-9:\s'’.-]{1,40}?)(?=\s+[『「【(]|\s+https?:|\s*[.!?\n]|$)/i;
 const OPENING_BRACKET_GAME_RE = /^\s*【\s*([^】]{2,40})\s*】/;
@@ -1677,11 +1689,37 @@ function inferGameTagFromDescription(description: string): string | undefined {
     if (tag) return tag;
   }
 
-  if ((normalizedDesc.match(SINGLE_STEAM_URL_RE)?.length ?? 0) === 1) {
+  if ((normalizedDesc.match(SINGLE_STEAM_URL_GLOBAL_RE)?.length ?? 0) === 1) {
     const framedSteamMatch = normalizedDesc.match(FRAMED_STEAM_BLOCK_RE);
     if (framedSteamMatch?.[1]) {
       const tag = matchGameTagRules(framedSteamMatch[1]);
       if (tag) return tag;
+    }
+    const steamPointerMatch = normalizedDesc.match(STEAM_POINTER_LABEL_RE);
+    if (steamPointerMatch && steamPointerMatch.index !== undefined) {
+      const prefixContext = normalizedDesc.slice(
+        Math.max(0, steamPointerMatch.index - 20),
+        steamPointerMatch.index
+      );
+      if (!/やるかも|やる予定|プレイ予定/.test(prefixContext)) {
+        const appTag = steamPointerMatch[3] ? STEAM_APP_ID_GAME_TAGS[steamPointerMatch[3]] : undefined;
+        const tag =
+          appTag ??
+          (steamPointerMatch[2] ? matchGameTagRules(steamPointerMatch[2]) : undefined) ??
+          (steamPointerMatch[1] ? matchGameTagRules(steamPointerMatch[1]) : undefined);
+        if (tag) return tag;
+      }
+    }
+    const singleSteamMatch = normalizedDesc.match(SINGLE_STEAM_URL_RE);
+    if (singleSteamMatch && singleSteamMatch.index !== undefined) {
+      const prefixContext = normalizedDesc.slice(
+        Math.max(0, singleSteamMatch.index - 30),
+        singleSteamMatch.index
+      );
+      if (!/やるかも|やる予定|プレイ予定/.test(prefixContext)) {
+        const appTag = singleSteamMatch[1] ? STEAM_APP_ID_GAME_TAGS[singleSteamMatch[1]] : undefined;
+        if (appTag) return appTag;
+      }
     }
   }
 

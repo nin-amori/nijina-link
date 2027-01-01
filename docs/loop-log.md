@@ -1655,6 +1655,18 @@
   - 新着配信・切り抜き・`/live` に対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）のさらなる他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 152（2027-01-01）— 日次自律ループ: `inferGameTag` 新規タイトル（`1/8192`/`ウラヤマ`/`Rust`）＆単一 Steam URL / 指差しラベル補完（6 配信＋ライブ枠）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,307` 件・D1切り抜き `719` 件・公開配信 `6,557` 件 / `13,052` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `41` インサイト・`gameTag` `2,683 / 6,557` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 151 対象 `cur-XGdqUJ_BcuA` `29` 名 / `cur-ZtnOHPWZ1aM` `4` 名 / `cur-lkx_UCS5VzA` `2` 名 / `cur-HU20ellMOWs` `3` 名 / `cur-ccqjHbFbPDk` `2` 名の本番反映を確認）、`/api/live`（`200`: 配信中 `19` 件・予定 `35` 件）・`/api/clips`（`200`: `total: 719` 件・メン限混入 `0` 件）・`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 3 run（すべて `Loop B`）Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,557` 配信および `/api/live` の `inferGameTag` 監査において、① `1/8192`（`rss-wqFCtNp2Ml0`・`rss--WF-5aYiPgI` および配信中 `yt--WF-5aYiPgI`）・`にじらす`（`rss-MUnHn19CcT0` `Rust`）が `GAME_TAG_RULES` 未登録だった点、② `rss-TK-yLp1j5Oo`（`ウラヤマ☟ https://store.steampowered.com/app/2939550/_/`）・`rss-_Z877Kiwvlo`（`https://store.steampowered.com/app/4968640/`）・`rss-x6RztT1chBE`（`https://store.steampowered.com/app/3948460/_/`）の単一 Steam URL / 指差しラベル表記が未分類だった点を特定
+- **ゲームタグ抽出・テスト改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `GAME_TAG_RULES` に `1/8192`・`ウラヤマ`・`Rust`（`にじらす`/`にじRUST`/`【Rust】`・大文字境界限定 `RUST`）を追加（ポケモン色違い確率 `1/8192` や英語 `"shake off the rust"` の誤検出を回避）
+  - `inferGameTagFromDescription` の単一 Steam URL ブロックへ `STEAM_POINTER_LABEL_RE`（`ウラヤマ☟ ...` 等）と `STEAM_APP_ID_GAME_TAGS`（`2939550`: `ウラヤマ`, `3948460`: `妹に運転を教える`, `4968640`: `Japanese Ramen Simulator`）を追加し、`やるかも|やる予定|プレイ予定` 前置（`rss-LcYeArUXTNw` 等）を除外
+  - 本番 `6,557` 配信全件照合で **新規ゲームタグ補完 `+6` 件（`rss-wqFCtNp2Ml0`, `rss--WF-5aYiPgI`, `rss-_Z877Kiwvlo`, `rss-x6RztT1chBE`, `rss-TK-yLp1j5Oo`, `rss-MUnHn19CcT0`）・既存タグ変更 `0` 件・誤検出 `0` 件** を確認し、`extractor.test.ts` に単体回帰テスト 1 件（`10` アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 247/247 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `40` インサイト / `gameTag` `2,711` 件 / `sitemap.xml` `19,804` URL / メン限混入 `0` 件 / クライアントエントリ `466.04 kB`・gzip `130.99 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot`・`/api/live` 上で `rss-wqFCtNp2Ml0` / `rss--WF-5aYiPgI`（`1/8192`）・`rss-TK-yLp1j5Oo`（`ウラヤマ`）・`rss-MUnHn19CcT0`（`Rust`）・`rss-_Z877Kiwvlo`（`Japanese Ramen Simulator`）・`rss-x6RztT1chBE`（`妹に運転を教える`）の本番反映確認
+  - 新着配信・切り抜き・`/live` に対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

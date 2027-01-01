@@ -3419,6 +3419,41 @@ describe("inferGameTag", () => {
     ).toBeUndefined();
   });
 
+  it("matches Loop 152 new game titles (1/8192, ウラヤマ, Rust) and safe single Steam URL / pointer fallbacks", () => {
+    expect(inferGameTag("【1/8192】あけおめ運試しチャンネル【酒寄颯馬/にじさんじ】")).toBe("1/8192");
+    expect(
+      inferGameTag("【1/8192】開運できなかったらガチASMR！今年は3時間縛り！！in2027【魁星/にじさんじ】")
+    ).toBe("1/8192");
+    expect(inferGameTag("【ポケモン】色違い確率1/8192厳選耐久")).toBe("ポケモン");
+    expect(
+      inferGameTag("ホラーゲームでパラダイス #shorts 【 伊波ライ / にじさんじ 】", undefined, "live", {
+        description: "Movie : 細ゆづ 様 ウラヤマ☟ https://store.steampowered.com/app/2939550/_/",
+      })
+    ).toBe("ウラヤマ");
+    expect(
+      inferGameTag("【 雑談 】 こんばんは。両足筋肉痛です【 蝸堂みかる / にじさんじ 】", undefined, "live", {
+        description: "やるかも↓ sobosuba https://store.steampowered.com/app/1946560/sobosuba/",
+      })
+    ).toBeUndefined();
+    expect(inferGameTag("【切り抜き動画】にじらす でヒーローとヘリ討伐【にじさんじ/桜凛月】")).toBe("Rust");
+    expect(inferGameTag("shake off the rust in ranked")).toBeUndefined();
+    expect(
+      inferGameTag("閉店後にまかないを食べてたら #shorts【鈴木勝/にじさんじ】", undefined, "live", {
+        description: "https://store.steampowered.com/app/4968640/",
+      })
+    ).toBe("Japanese Ramen Simulator");
+    expect(
+      inferGameTag("運転より大事なことがある兄 #shorts【鈴木勝/にじさんじ】", undefined, "live", {
+        description: "https://store.steampowered.com/app/3948460/_/?l=japanese",
+      })
+    ).toBe("妹に運転を教える");
+    expect(
+      inferGameTag("【雑談】また今度遊ぶかも枠", undefined, "live", {
+        description: "やるかも↓ https://store.steampowered.com/app/4968640/",
+      })
+    ).toBeUndefined();
+  });
+
   it("returns undefined for unmatched text", () => {
     expect(inferGameTag("雑談しながらお茶を飲む枠")).toBeUndefined();
   });
