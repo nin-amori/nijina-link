@@ -494,14 +494,14 @@ describe("knowledge graph builder & insights", () => {
     expect(ryuichiroNode?.degree).toBeGreaterThanOrEqual(43);
     expect(klaraNode?.degree).toBeGreaterThanOrEqual(39);
     expect(sayoNode?.degree).toBeGreaterThanOrEqual(49);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "kunai-nakasato").length).toBeGreaterThanOrEqual(15);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "kunai-nakasato").length).toBeGreaterThanOrEqual(17);
     expect(dataset.streams.filter((s) => s.hostLiverId === "chitose-kudou").length).toBeGreaterThanOrEqual(5);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "victoria-brightshield").length).toBeGreaterThanOrEqual(5);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "shin-yuya").length).toBeGreaterThanOrEqual(22);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "riksa-dhirendra").length).toBeGreaterThanOrEqual(11);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "victoria-brightshield").length).toBeGreaterThanOrEqual(10);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "shin-yuya").length).toBeGreaterThanOrEqual(28);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "riksa-dhirendra").length).toBeGreaterThanOrEqual(12);
     expect(dataset.streams.filter((s) => s.hostLiverId === "nina-kosaka").length).toBeGreaterThanOrEqual(17);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "hex-haywire").length).toBeGreaterThanOrEqual(12);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "roa-yuzuki").length).toBeGreaterThanOrEqual(26);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "hex-haywire").length).toBeGreaterThanOrEqual(16);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "roa-yuzuki").length).toBeGreaterThanOrEqual(28);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
     expect(minDegree).toBeGreaterThanOrEqual(28);
 
@@ -655,5 +655,30 @@ describe("knowledge graph builder & insights", () => {
     const eluAmongUs = dataset.streams.find((s) => s.youtubeVideoId === "hjQzIjss0Xo");
     expect(eluAmongUs?.id).toBe("cur-hjQzIjss0Xo");
     expect(eluAmongUs?.participantIds).toHaveLength(10);
+
+    const krOffCollab = dataset.streams.find((s) => s.youtubeVideoId === "BLjkZNN-R_o");
+    expect(krOffCollab?.id).toBe("cur-BLjkZNN-R_o");
+    expect(krOffCollab?.participantIds).toHaveLength(6);
+
+    const victoriaChained = dataset.streams.find((s) => s.youtubeVideoId === "_41Qa5uf3qk");
+    expect(victoriaChained?.id).toBe("cur-_41Qa5uf3qk");
+    expect(victoriaChained?.participantIds).toEqual([
+      "victoria-brightshield",
+      "reimu-endou",
+      "enna-alouette",
+      "maria-marionette",
+    ]);
+
+    const riksaGgd = dataset.streams.find((s) => s.youtubeVideoId === "Ht4Qhajrc5c");
+    expect(riksaGgd?.id).toBe("cur-Ht4Qhajrc5c");
+    expect(riksaGgd?.participantIds).toHaveLength(10);
+
+    const kunaiDinkum = dataset.streams.find((s) => s.youtubeVideoId === "RmQedFJT7tM");
+    expect(kunaiDinkum?.id).toBe("cur-RmQedFJT7tM");
+    expect(kunaiDinkum?.participantIds).toEqual([
+      "kunai-nakasato",
+      "maria-marionette",
+      "vantacrow-bringer",
+    ]);
   });
 });

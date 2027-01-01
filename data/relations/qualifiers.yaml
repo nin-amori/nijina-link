@@ -11230,3 +11230,157 @@
   sourceUrl: https://www.youtube.com/watch?v=e3WhPX9nIl8
   autoDerived: false
   addedVia: master
+
+- id: rel-loop146-collab-yuya-gaon-off
+  fromLiverId: shin-yuya
+  toLiverId: gaon
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "KRオフコラボ: 闇鍋・料理企画"
+  labelEn: "KR Off-Collab: Mystery Hotpot Cooking"
+  detailJa: "シン・ユヤとガオンを含むNIJISANJI KRメンバーがオフコラボで闇鍋料理企画を実施。"
+  detailEn: "Shin Yuya and Gaon joined fellow NIJISANJI KR members for an off-collab mystery hotpot cooking stream."
+  sourceUrl: https://www.youtube.com/watch?v=BLjkZNN-R_o
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop146-game-victoria-reimu-chained
+  fromLiverId: victoria-brightshield
+  toLiverId: reimu-endou
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ENコラボ: Chained Together"
+  labelEn: "EN Collab: Chained Together"
+  detailJa: "ヴィクトリア ブライトシールドと遠藤霊夢が4人協力『Chained Together』コラボ配信で共演。"
+  detailEn: "Victoria Brightshield and Reimu Endou teamed up with EN senpais in a 4-player Chained Together collab."
+  sourceUrl: https://www.youtube.com/watch?v=_41Qa5uf3qk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop146-game-victoria-enna-chained
+  fromLiverId: victoria-brightshield
+  toLiverId: enna-alouette
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ENコラボ: Chained Together"
+  labelEn: "EN Collab: Chained Together"
+  detailJa: "ヴィクトリア ブライトシールドとエナー・アールウェットが4人協力『Chained Together』コラボ配信で共演。"
+  detailEn: "Victoria Brightshield and Enna Alouette teamed up in a 4-player Chained Together collab."
+  sourceUrl: https://www.youtube.com/watch?v=_41Qa5uf3qk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop146-game-victoria-maria-chained
+  fromLiverId: victoria-brightshield
+  toLiverId: maria-marionette
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ENコラボ: Chained Together"
+  labelEn: "EN Collab: Chained Together"
+  detailJa: "ヴィクトリア ブライトシールドとマリア マリオネットが4人協力『Chained Together』コラボ配信で共演。"
+  detailEn: "Victoria Brightshield and Maria Marionette teamed up in a 4-player Chained Together collab."
+  sourceUrl: https://www.youtube.com/watch?v=_41Qa5uf3qk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop146-unit-victoria-claude-ttt
+  fromLiverId: victoria-brightshield
+  toLiverId: claude-clawmark
+  directed: false
+  kind: other
+  scale: medium
+  labelJa: "TTT半年記念トークコラボ"
+  labelEn: "TTT Half-Anniversary Hot Takes"
+  detailJa: "NIJISANJI ENの同期ユニットTTTとして半年記念トーク『HOT TAKES FOR HALF-ANNIVERSARY』を実施。"
+  detailEn: "Victoria Brightshield and Claude Clawmark celebrated TTT's half-anniversary together on stream."
+  sourceUrl: https://www.youtube.com/watch?v=48kifByI804
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop146-game-kunai-vanta-dinkum
+  fromLiverId: kunai-nakasato
+  toLiverId: vantacrow-bringer
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ENコラボ: Dinkum"
+  labelEn: "EN Collab: Dinkum"
+  detailJa: "中里 苦無とベンタクロウ ブリンガーがマリア マリオネットと共に『Dinkum』開拓コラボを実施。"
+  detailEn: "Kunai Nakasato and Vantacrow Bringer played Dinkum together alongside Maria Marionette."
+  sourceUrl: https://www.youtube.com/watch?v=RmQedFJT7tM
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop146-game-riksa-derem-ggd
+  fromLiverId: riksa-dhirendra
+  toLiverId: derem-kado
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ID大型コラボ: Goose Goose Duck"
+  labelEn: "ID Group Collab: Goose Goose Duck"
+  detailJa: "リクサ・ディレンドラとデレム カドが『Goose Goose Duck』NIJISANJI IDコラボで共演。"
+  detailEn: "Riksa Dhirendra and Derem Kado joined the 11-member NIJISANJI ID Goose Goose Duck collab."
+  sourceUrl: https://www.youtube.com/watch?v=Ht4Qhajrc5c
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop146-game-riksa-nagisa-ggd
+  fromLiverId: riksa-dhirendra
+  toLiverId: nagisa-arcinia
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ID大型コラボ: Goose Goose Duck"
+  labelEn: "ID Group Collab: Goose Goose Duck"
+  detailJa: "リクサ・ディレンドラとナギサ アルシニアが『Goose Goose Duck』NIJISANJI IDコラボで共演。"
+  detailEn: "Riksa Dhirendra and Nagisa Arcinia joined the 11-member NIJISANJI ID Goose Goose Duck collab."
+  sourceUrl: https://www.youtube.com/watch?v=Ht4Qhajrc5c
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop146-game-riksa-layla-ggd
+  fromLiverId: riksa-dhirendra
+  toLiverId: layla-alstroemeria
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ID大型コラボ: Goose Goose Duck"
+  labelEn: "ID Group Collab: Goose Goose Duck"
+  detailJa: "リクサ・ディレンドラとライラ アルストロエメリアが『Goose Goose Duck』NIJISANJI IDコラボで共演。"
+  detailEn: "Riksa Dhirendra and Layla Alstroemeria joined the 11-member NIJISANJI ID Goose Goose Duck collab."
+  sourceUrl: https://www.youtube.com/watch?v=Ht4Qhajrc5c
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop146-game-riksa-reza-ggd
+  fromLiverId: riksa-dhirendra
+  toLiverId: reza-avanluna
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ID大型コラボ: Goose Goose Duck"
+  labelEn: "ID Group Collab: Goose Goose Duck"
+  detailJa: "リクサ・ディレンドラとレザ・アヴァンルナが『Goose Goose Duck』NIJISANJI IDコラボで共演。"
+  detailEn: "Riksa Dhirendra and Reza Avanluna joined the 11-member NIJISANJI ID Goose Goose Duck collab."
+  sourceUrl: https://www.youtube.com/watch?v=Ht4Qhajrc5c
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop146-game-riksa-hyona-ggd
+  fromLiverId: riksa-dhirendra
+  toLiverId: hyona-elatiora
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ID大型コラボ: Goose Goose Duck"
+  labelEn: "ID Group Collab: Goose Goose Duck"
+  detailJa: "リクサ・ディレンドラとヒョナ・エラティオラが『Goose Goose Duck』NIJISANJI IDコラボで共演。"
+  detailEn: "Riksa Dhirendra and Hyona Elatiora joined the 11-member NIJISANJI ID Goose Goose Duck collab."
+  sourceUrl: https://www.youtube.com/watch?v=Ht4Qhajrc5c
+  autoDerived: false
+  addedVia: master

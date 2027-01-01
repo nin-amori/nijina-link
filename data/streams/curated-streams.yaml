@@ -9110,3 +9110,298 @@
   gameTag: It Takes Two
   isMembersOnly: false
   addedVia: master
+- id: cur-BLjkZNN-R_o
+  youtubeVideoId: BLjkZNN-R_o
+  title: "【🔴LIVE】 闇鍋 料理作り ~オフコラボ~   l   암흑 부대찌개 만들기 ~오프콜라보~ 【라이브】"
+  description: "シン・ユヤ、明楽レイ、ミン・スゥーハ、ガオン、リュ・ハリ、オ・ジユらによるNIJISANJI KR闇鍋料理オフコラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - akira-ray
+    - suha-min
+    - gaon
+    - ryu-hari
+    - oh-jiyu
+  publishedAt: 2020-11-14T14:53:41.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-W1uf0s1c5l0
+  youtubeVideoId: W1uf0s1c5l0
+  title: "【🔴LIVE】 カスミ先輩と二人で遊びましょう！카스미선배와 둘이서 놀아요!  【라이브】"
+  description: "シン・ユヤと出雲霞による2人コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - kasumi-izumo
+  publishedAt: 2020-10-22T16:02:37.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-p0p5438gK2A
+  youtubeVideoId: p0p5438gK2A
+  title: "【🔴 Fall guys】 ふたりでデート / Collabo with @HanaMacchia  【폴가이즈/라이브】"
+  description: "シン・ユヤとハナ・マキアによる『Fall Guys』KR×IDデュオコラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - hana-macchia
+  publishedAt: 2020-09-22T16:31:19.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Fall Guys
+  isMembersOnly: false
+  addedVia: master
+- id: cur-ClzVd9eW--I
+  youtubeVideoId: ClzVd9eW--I
+  title: "【🔴 LIVE 】 #YUNIBO  久しぶりに一緒に遊ぶことになりました！ 楽しい! 【에이펙스/라이브】"
+  description: "シン・ユヤと西園チグサらによる#YUNIBO『Apex Legends』コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - chigusa-nishizono
+  publishedAt: 2020-09-21T19:47:57.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-uhO-aYdyh_g
+  youtubeVideoId: uhO-aYdyh_g
+  title: "【🔴 LIVE 】 #2434キルリレー #YUNIBO    一緒に遊ぼう！  【에이펙스/라이브】"
+  description: "にじさんじ2434キルリレー企画でのシン・ユヤと西園チグサら#YUNIBOコラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - chigusa-nishizono
+  publishedAt: 2020-09-04T21:35:19.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Apex Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_41Qa5uf3qk
+  youtubeVideoId: _41Qa5uf3qk
+  title: "【Chained Together】oh nyooo stuck together w/my cute senpai.. 🥵【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールド、遠藤霊夢、エナー・アールウェット、マリア マリオネットによる『Chained Together』コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - reimu-endou
+    - enna-alouette
+    - maria-marionette
+  publishedAt: 2024-07-06T05:47:48.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Chained Together
+  isMembersOnly: false
+  addedVia: master
+- id: cur-2VKmW7Dr0A8
+  youtubeVideoId: 2VKmW7Dr0A8
+  title: "【The Quarry - PT.3】SUMMER CAMP GONE WRONG WITH KUNAI ❗😱【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールドと中里 苦無による『The Quarry』Part 3コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - kunai-nakasato
+  publishedAt: 2024-06-29T22:36:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-I-yU5zSisFQ
+  youtubeVideoId: I-yU5zSisFQ
+  title: "【The Quarry】Surviving Summer Camp with Kunai!【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールドと中里 苦無による『The Quarry』コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - kunai-nakasato
+  publishedAt: 2024-06-02T01:38:05.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-xz8Ea6-WDJQ
+  youtubeVideoId: xz8Ea6-WDJQ
+  title: "【A Way Out】BUSTIN' OUT WITH MY KUNAI【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールドと中里 苦無による『A Way Out』コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - kunai-nakasato
+  publishedAt: 2024-04-13T23:40:40.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: A Way Out
+  isMembersOnly: false
+  addedVia: master
+- id: cur-48kifByI804
+  youtubeVideoId: 48kifByI804
+  title: "【TTT】HOT TAKES FOR HALF-ANNIVERSARY【NIJISANJI EN | Victoria Brightshield】"
+  description: "NIJISANJI ENユニットTTT（ヴィクトリア ブライトシールド、中里 苦無、クロード クローマーク）によるハーフアニバーサリー記念コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - kunai-nakasato
+    - claude-clawmark
+  publishedAt: 2024-04-28T00:13:29.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Ht4Qhajrc5c
+  youtubeVideoId: Ht4Qhajrc5c
+  title: "Goose Goose Duck - What the Duck Doin?"
+  description: "リクサ・ディレンドラ、ナラ・ハラマウン、デレム カド、アミシア・ミシェラ、ナギサ アルシニア、ライラ アルストロエメリア、レザ・アヴァンルナ、ヒョナ・エラティオラ、ハナ・マキア、ミカ・メラティカ、ライ・ガリレイによる『Goose Goose Duck』大人数コラボ（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - nara-haramaung
+    - derem-kado
+    - amicia-michella
+    - nagisa-arcinia
+    - layla-alstroemeria
+    - reza-avanluna
+    - hyona-elatiora
+    - hana-macchia
+    - rai-galilei
+  publishedAt: 2023-07-14T14:34:30.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Goose Goose Duck
+  isMembersOnly: false
+  addedVia: master
+- id: cur-RmQedFJT7tM
+  youtubeVideoId: RmQedFJT7tM
+  title: "【DINKUM】 Farm time! w/ Maria and Vanta【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里 苦無、マリア マリオネット、ベンタクロウ ブリンガーによる『Dinkum』コラボ配信（中里 苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - maria-marionette
+    - vantacrow-bringer
+  publishedAt: 2024-01-02T18:15:23.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Dinkum
+  isMembersOnly: false
+  addedVia: master
+- id: cur-GocsgINw4eU
+  youtubeVideoId: GocsgINw4eU
+  title: "【LETHAL COMPANY】 Here we go again【NIJISANJI EN | Kunai Nakasato】"
+  description: "中里 苦無、クロード クローマーク、ヴィクトリア ブライトシールドらによる『Lethal Company』コラボ配信（中里 苦無チャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - claude-clawmark
+    - victoria-brightshield
+  publishedAt: 2023-12-08T04:33:18.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Lethal Company
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hBoixvCZqPg
+  youtubeVideoId: hBoixvCZqPg
+  title: "! learning more Japanese w/@MelocoKyoran  !"
+  description: "ヘックス ヘイワイヤーと狂蘭メロコによる日本語学習コラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - meloco-kyoran
+  publishedAt: 2024-07-03T16:18:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-VkjpSm7qMTc
+  youtubeVideoId: VkjpSm7qMTc
+  title: "【#にじGTA】 LEMME SHOW YOU A GOOD TIME, PARTNER 🤠 (このゲームが下手) w/@MelocoKyoran 【NIJISANJ GTA】"
+  description: "ヘックス ヘイワイヤーと狂蘭メロコによる#にじGTAコラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - meloco-kyoran
+  publishedAt: 2024-06-20T15:28:12.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: GTA V
+  isMembersOnly: false
+  addedVia: master
+- id: cur-q0XS1MTtHPY
+  youtubeVideoId: q0XS1MTtHPY
+  title: "the past within w/@EnnaAlouette (bc no one else would join) 😔"
+  description: "ヘックス ヘイワイヤーとエナー・アールウェットによる『The Past Within』2人協力コラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - enna-alouette
+  publishedAt: 2024-05-29T17:30:56.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Y0j7Mt14_aE
+  youtubeVideoId: Y0j7Mt14_aE
+  title: "getting drunk on Japanese sake w/@MelocoKyoran"
+  description: "ヘックス ヘイワイヤーと狂蘭メロコによる日本酒飲酒コラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - meloco-kyoran
+  publishedAt: 2024-03-02T16:19:45.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-iP1UH6Rf_iw
+  youtubeVideoId: iP1UH6Rf_iw
+  title: "【Fall Guys】 ろあるまりんの運動会【夢月ロア/アルス・アルマル/葉山舞鈴】"
+  description: "夢月ロア、アルス・アルマル、葉山舞鈴の「ろあるまりん」による『Fall Guys』コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - ars-almal
+    - marin-hayama
+  publishedAt: 2020-08-26T13:55:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Fall Guys
+  isMembersOnly: false
+  addedVia: master
+- id: cur-An3FZrKzZlM
+  youtubeVideoId: An3FZrKzZlM
+  title: "【Human Fall Flat】ふにゃ×ふにゃ×ふにゃ【夢月ロア/アルス・アルマル/葉山舞鈴】"
+  description: "夢月ロア、アルス・アルマル、葉山舞鈴の「ろあるまりん」による『Human: Fall Flat』コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - ars-almal
+    - marin-hayama
+  publishedAt: 2020-05-29T14:34:38.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
