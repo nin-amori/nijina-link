@@ -641,9 +641,12 @@
   hostLiverId: reo-sumeragi
   participantIds:
     - reo-sumeragi
+    - isumi-shirose
+    - tsubasa-hanakago
+    - yuno-shinomiya
   publishedAt: 2026-12-29T13:46:28.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: R.E.P.O.
   isMembersOnly: false
@@ -45533,7 +45536,6 @@
   hostLiverId: yuhi-riri
   participantIds:
     - yuhi-riri
-    - isumi-shirose
   publishedAt: 2026-12-11T09:00:02.000Z
   status: archive
   streamType: music
@@ -51458,6 +51460,7 @@
   participantIds:
     - toru-koshimizu
     - ririmu-makaino
+    - purin-lala-mode
   publishedAt: 2026-12-07T08:00:20.000Z
   status: archive
   streamType: collab
@@ -58572,7 +58575,6 @@
   hostLiverId: yuhi-riri
   participantIds:
     - yuhi-riri
-    - isumi-shirose
   publishedAt: 2026-12-01T09:00:02.000Z
   status: archive
   streamType: music
@@ -72973,7 +72975,6 @@
   participantIds:
     - tojiro-genzuki
     - rai-inami
-    - kyoko-todoroki
   publishedAt: 2026-10-12T12:00:11.000Z
   status: archive
   streamType: music
@@ -87369,7 +87370,6 @@
   hostLiverId: ryu-hari
   participantIds:
     - ryu-hari
-    - so-nagi
   publishedAt: 2026-04-24T13:00:06.000Z
   status: archive
   streamType: music
@@ -97414,7 +97414,6 @@
   hostLiverId: maria-marionette
   participantIds:
     - maria-marionette
-    - zeal-ginjoka
   publishedAt: 2025-07-20T12:00:06.000Z
   status: archive
   streamType: music
@@ -99179,7 +99178,6 @@
     - oliver-evans
     - belmond-banderas
     - kana-sukoya
-    - kyoko-todoroki
   publishedAt: 2025-04-02T12:00:06.000Z
   status: archive
   streamType: music
@@ -108325,7 +108323,6 @@
   hostLiverId: so-nagi
   participantIds:
     - so-nagi
-    - yang-nari
     - gaon
   publishedAt: 2021-12-21T11:00:13.000Z
   status: archive
@@ -108948,7 +108945,6 @@
   hostLiverId: akira-ray
   participantIds:
     - akira-ray
-    - yang-nari
   publishedAt: 2021-08-07T12:00:11.000Z
   status: archive
   streamType: music

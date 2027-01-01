@@ -1617,6 +1617,19 @@
   - 新着配信・切り抜きに対する `inferGameTag`（例: `Woodo` 以外の `Moldwasher` / `IGNITED ENTRY` / `Astrophobia` 等は既存対応済み、未分類ゲームタイトル定期監査）およびコラボ抽出精度の継続点検
   - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）の概要欄追記追従、疎結合帯の未開拓エッジ探索、および D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 149（2027-01-01）— 日次自律ループ: `@handle` 制作スタッフクレジット誤検出ガード（編集/MIX/Illust）＆助詞前接ひらがな敬称（`とぷりんちゃん`）・`4人で`+`ラストすぷれあ`補完
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,266` 件・D1切り抜き `704` 件・公開配信 `6,539` 件 / `13,018` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `40` インサイト・`gameTag` `2,668 / 6,539` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 148 対象 `rss-7y98ssNbl9Y` 単独化および `rss-LXwoY1aWBaM`・`rss-da0JvdWFfbs`・`rss-tAyxL75zXFo`・`rss-_WXPcECJ3S8`・`rss-OkkBA8EHusQ`・`rss-kI7klHpkhXY` の本番反映を確認）、`/api/clips`（`200`: `total: 704` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run（Loop B・Loop C）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,539` 配信・`704` 切り抜き全件のコラボ抽出監査において、① `@handle` 表記の舞台裏制作クレジット（`rss-eb6X-Ejox28`・`rss-_WuGsirGDcI` `編集：@ShiroseIsumi`、`rss-T1u67tslYTA` `MIXミックス: @ZealGinjoka`、`rss-HZb5Q-9QFdA` `Illust: @SoNagi`、`rss-TcLkHw8teYU` `▾Illust 轟京子 @TodorokiKyoko`、`rss-bFPctUgIvjg` `❏■Illustration➠轟京子 @TodorokiKyoko`、`rss-bqQ11q8jkzY` `illust : @YangNari`、`rss-H9PPtvpOT0Q` `Illustration：양나리 (@NariYang2434)`）により `8` 配信で非共演の制作担当ライバーが誤検出されていた点、② 助詞 `と` が直前に付いた短尺ひらがな敬称 `とぷりんちゃん`（`rss-5ZHCUlXvb8w`）が `(?<!ALL_JA_CHAR_CLASS)` 境界に阻まれ `purin-lala-mode` を抽出漏れしていた点、③ `rss-kTdseqmKD6M`（`【 R.E.P.O. 】４人でお年玉かっさらいにいくぞ！！！！`、概要欄 `2026ラストすぷれあ`）で `splare` 他 3 名が抽出漏れしていた点を特定
+- **抽出精度・データ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabDescriptionBoilerplate` に `@handle` 付き制作スタッフクレジット除去（`編集`/`動画編集`/`MIXミックス`/`MIX`/`Mix`/`Illustration`/`Illust`、他ラベル横断防止境界付き）を追加（`chorus` や `Vocals` 併記コラボは維持）
+  - `matchesCandidateName` の 2〜4 文字純ひらがな分岐へ `(?<=[とやも])${escaped}(?=${JAPANESE_HONORIFICS})` を追加し、`とぷりんちゃん` 等を誤爆ゼロで救済
+  - `extractExplicitUnitCollabLiverIds` へホスト自ユニット人数（`4人で`/`４人で`）＋ `(?:20\d{2}\s*)?ラスト<unit>` 条件を追加し、`rss-kTdseqmKD6M` から `splare` 全 4 名を抽出
+  - 本番 `6,539` 配信・`704` 切り抜き全件照合で **誤検出 `8` 配信除去・コラボ補完 `2` 配信（`rss-5ZHCUlXvb8w`, `rss-kTdseqmKD6M`）・意図しない配信/切り抜き変更 `0` 件** を確認し、`data/streams/rss-streams.yaml` の該当 `10` 件を同期更新、ゴールデンセット `3` ケース（計 `69` ケース）と単体回帰テスト `1` 件（`6` アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 245/245 PASS**）、`pnpm run build` PASS（ローカル `6,533` 配信 / `12,879` エッジ / 越境 `3,353` / `40` インサイト / `sitemap.xml` `19,755` URL / メン限混入 `0` 件 / Worker SSR `1,568.21 kB`・クライアントエントリ `466.19 kB`・gzip `131.01 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6539 -> 6533`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で `rss-kTdseqmKD6M`（`splare` 4 名）・`rss-5ZHCUlXvb8w`（`purin-lala-mode` 追加 3 名）および制作クレジット誤検出除去 8 件（`rss-eb6X-Ejox28`, `rss-_WuGsirGDcI`, `rss-TcLkHw8teYU`, `rss-HZb5Q-9QFdA`, `rss-T1u67tslYTA`, `rss-bFPctUgIvjg`, `rss-bqQ11q8jkzY`, `rss-H9PPtvpOT0Q`）の本番反映確認
+  - `inferGameTag` 未分類タイトル・明示ラベル補完（`ToHeart`・`I'm on Observation Duty`・`Japanese Ramen Simulator`・`MIMESIS`・`遊んだゲーム 【ドキドキサバイバル 海辺のsecret】`・`Nintendo Switch Resort` 等）および `rss-RaSjYj4Hv2M` 概要欄追従点検
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

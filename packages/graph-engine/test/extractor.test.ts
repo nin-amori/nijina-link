@@ -2363,6 +2363,87 @@ describe("collaborator extraction golden set", () => {
     );
     expect(lolicorollSoloPractice.participantIds).toEqual(["luis-cammy"]);
   });
+
+  it("guards @handle staff credits (編集/MIX/Illust) and extracts particle+hiragana honorifics and 4人で+ラストすぷれあ", () => {
+    const editorHandleCredit = extractCollaborators(
+      {
+        title: "もっふんろ〜る / すぷれあ 踊ってみた🩵゛ #shorts #夕陽リリ #にじさんじ",
+        description: "編集： @ShiroseIsumi ありがとう✨",
+        hostLiverId: "yuhi-riri",
+      },
+      dataset.livers
+    );
+    expect(editorHandleCredit.participantIds).toEqual(["yuhi-riri"]);
+
+    const mixAndIllustHandleCredits = extractCollaborators(
+      {
+        title: "【Dance&Singing Cover】Selfish Princess ♡ Wagamama Hime【Maria Marionette｜Nijisanji EN】",
+        description: "♡MIXミックス: @ZealGinjoka ♡Illust: @YangNari",
+        hostLiverId: "maria-marionette",
+      },
+      dataset.livers
+    );
+    expect(mixAndIllustHandleCredits.participantIds).toEqual(["maria-marionette"]);
+
+    const mvIllustWithRealFeaturedVocal = extractCollaborators(
+      {
+        title: "『さよならインターバル(Music Video)』弦月藤士郎 feat. 伊波ライ",
+        description:
+          "▾Music/Lyrics 弦月藤士郎 @GenzukiTojiro ▾Vocal 伊波ライ @InamiRai ▾Illust 轟京子 @TodorokiKyoko https://x.com/KT_seeds",
+        hostLiverId: "tojiro-genzuki",
+      },
+      dataset.livers
+    );
+    expect(mvIllustWithRealFeaturedVocal.participantIds.sort()).toEqual([
+      "rai-inami",
+      "tojiro-genzuki",
+    ]);
+
+    const chorusPreservedWhileIllustGuarded = extractCollaborators(
+      {
+        title: "怪獣(Covered by レヴィ・エリファ)",
+        description:
+          "❏■Illustration➠轟京子 @TodorokiKyoko ❏■chorus ベルモンド・バンデラス @BelmondBanderas 健屋花那 @SukoyaKana オリバー・エバンス @OliverEvans",
+        hostLiverId: "levi-elipha",
+      },
+      dataset.livers
+    );
+    expect(chorusPreservedWhileIllustGuarded.participantIds.sort()).toEqual([
+      "belmond-banderas",
+      "kana-sukoya",
+      "levi-elipha",
+      "oliver-evans",
+    ]);
+
+    const particleShortHiraganaHonorific = extractCollaborators(
+      {
+        title: "りりむ先輩とぷりんちゃんによる🎀ゆめかわ講座【小清水 透 / にじさんじ】#shorts #にじクアドラ",
+        description: "編集：@KanoBUCKET",
+        hostLiverId: "toru-koshimizu",
+      },
+      dataset.livers
+    );
+    expect(particleShortHiraganaHonorific.participantIds.sort()).toEqual([
+      "purin-lala-mode",
+      "ririmu-makaino",
+      "toru-koshimizu",
+    ]);
+
+    const splareFourLastUnit = extractCollaborators(
+      {
+        title: "【 R.E.P.O. 】４人でお年玉かっさらいにいくぞ！！！！【 皇れお / すぷれあ / にじさんじ 】",
+        description: "にじさんじ所属🌈🕒高校生アイドルグループ すぷれあ リーダー皇れおです！ 2026ラストすぷれあ",
+        hostLiverId: "reo-sumeragi",
+      },
+      dataset.livers
+    );
+    expect(splareFourLastUnit.participantIds.sort()).toEqual([
+      "isumi-shirose",
+      "reo-sumeragi",
+      "tsubasa-hanakago",
+      "yuno-shinomiya",
+    ]);
+  });
 });
 
 describe("inferGameTag", () => {

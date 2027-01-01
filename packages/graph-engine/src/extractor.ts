@@ -431,7 +431,11 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       /[^\s、。・\n]{1,20}(?:さん|先輩|ちゃん|くん)の[^\s、。・\n]{2,28}\s+https?:\/\/(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+\S*/gi,
       " "
     )
-    .replace(/夜見＆でびちゃんの描き下ろし＆デザインになります[。.]?/g, " ");
+    .replace(/夜見＆でびちゃんの描き下ろし＆デザインになります[。.]?/g, " ")
+    .replace(
+      /(?<![a-zA-Z0-9_\u3040-\u309F\u30A1-\u30F6\u4E00-\u9FFF])(?:編集|動画編集|MIXミックス|MIX|Mix|Illustration|Illust(?:ration)?)\s*[：:➠]?\s*(?:[^\n@/／|｜:：▼▽■▾●★♡]{0,20}?\s*[（(]?)?@[A-Za-z0-9_.-]+\)?(?:\s+https?:\/\/(?:x|twitter)\.com\/\S+)?/gi,
+      " "
+    );
 }
 
 const HANDLE_BRANCH_SUFFIX_RE = /_(?:nijisanji|2434|y4t4|en|jp|id|kr)$/i;
@@ -578,11 +582,14 @@ function matchesCandidateName(
   }
 
   if (HIRAGANA_PURE_RE.test(c) && c.length <= 4) {
+    const escaped = escapeRegExp(c);
     const suffixBoundary =
       c.length === 4
         ? `(?!${ALL_JA_CHAR_CLASS})|(?=${JAPANESE_HONORIFICS}|と(?![\\u3040-\\u309F]))`
         : `(?!${ALL_JA_CHAR_CLASS})|(?=${JAPANESE_HONORIFICS})`;
-    const re = new RegExp(`(?<!${ALL_JA_CHAR_CLASS})${escapeRegExp(c)}(?:${suffixBoundary})`);
+    const re = new RegExp(
+      `(?<!${ALL_JA_CHAR_CLASS})${escaped}(?:${suffixBoundary})|(?<=[とやも])${escaped}(?=${JAPANESE_HONORIFICS})`
+    );
     return re.test(normalizedNoUrl);
   }
 
@@ -703,10 +710,15 @@ function resolveActiveUnitMemberIds(unitId: string, livers: Liver[]): string[] {
     .map((liver) => liver.id);
 }
 
+function toFullWidthDigits(n: number): string {
+  return String(n).replace(/[0-9]/g, (d) => String.fromCharCode(d.charCodeAt(0) + 0xfee0));
+}
+
 function extractExplicitUnitCollabLiverIds(
   cleanedTitle: string,
   hostLiverId: string,
-  livers: Liver[]
+  livers: Liver[],
+  cleanedDescription = ""
 ): Array<{ liverId: string; unitId: string }> {
   if (!cleanedTitle) return [];
   if (UNIT_COLLAB_SKIP_TITLE_RE.test(cleanedTitle) && !/集合/.test(cleanedTitle)) return [];
@@ -776,7 +788,21 @@ function extractExplicitUnitCollabLiverIds(
     const deRe = new RegExp(
       `(?:^|[^a-zA-Z0-9ァ-ヶー]|は)(?:${rule.patternSource})(?:で[!！]{1,}|と過ごす|と遊ぶ|とコラボ)(?![a-zA-Z0-9ぁ-んァ-ヶ一-龥])`
     );
-    if (withRe.test(cleanedTitle) || deRe.test(cleanedTitle)) {
+    const countMatchRe = new RegExp(
+      `(?:^|[^0-9０-９])(?:${members.length}|${toFullWidthDigits(members.length)})人で`
+    );
+    const lastUnitRe = new RegExp(
+      `(?:20\\d{2}\\s*)?ラスト\\s*(?:${rule.patternSource})(?![a-zA-Z0-9ぁ-んァ-ヶ一-龥])`,
+      "i"
+    );
+    const combinedUnitText = cleanedDescription
+      ? `${cleanedTitle}\n${cleanedDescription}`
+      : cleanedTitle;
+    if (
+      withRe.test(cleanedTitle) ||
+      deRe.test(cleanedTitle) ||
+      (countMatchRe.test(cleanedTitle) && lastUnitRe.test(combinedUnitText))
+    ) {
       addUnit(rule.unitId, members);
     }
   }
@@ -1016,7 +1042,8 @@ export function extractCollaborators(
   for (const { liverId, unitId } of extractExplicitUnitCollabLiverIds(
     cleanedTitle,
     stream.hostLiverId,
-    livers
+    livers,
+    cleanedDescription
   )) {
     participants.add(liverId);
     const prev = matchedBy[liverId] ?? [];

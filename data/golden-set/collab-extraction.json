@@ -647,5 +647,32 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["kokoro-amamiya", "lain-paterson", "luis-cammy"],
     "expectedExcluded": false
+  },
+  {
+    "id": "staff-handle-credits-editor-mix-illust-guarded",
+    "title": "『さよならインターバル(Music Video)』弦月藤士郎 feat. 伊波ライ",
+    "description": "▾Music/Lyrics 弦月藤士郎 @GenzukiTojiro ▾Vocal 伊波ライ @InamiRai ▾Illust 轟京子 @TodorokiKyoko https://x.com/KT_seeds\n編集： @ShiroseIsumi MIXミックス: @ZealGinjoka",
+    "hostLiverId": "tojiro-genzuki",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["rai-inami", "tojiro-genzuki"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "particle-short-hiragana-honorific-purin-chan",
+    "title": "りりむ先輩とぷりんちゃんによる🎀ゆめかわ講座【小清水 透 / にじさんじ】#shorts #にじクアドラ",
+    "description": "編集：@KanoBUCKET",
+    "hostLiverId": "toru-koshimizu",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["purin-lala-mode", "ririmu-makaino", "toru-koshimizu"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "four-member-last-splare-unit-collab",
+    "title": "【 R.E.P.O. 】４人でお年玉かっさらいにいくぞ！！！！【 皇れお / すぷれあ / にじさんじ 】",
+    "description": "にじさんじ所属🌈🕒高校生アイドルグループ すぷれあ リーダー皇れおです！ 2026ラストすぷれあ",
+    "hostLiverId": "reo-sumeragi",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["isumi-shirose", "reo-sumeragi", "tsubasa-hanakago", "yuno-shinomiya"],
+    "expectedExcluded": false
   }
 ]
