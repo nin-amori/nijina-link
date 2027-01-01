@@ -14313,6 +14313,7 @@
   hostLiverId: kuzuha
   participantIds:
     - kuzuha
+    - ririmu-makaino
   publishedAt: 2026-12-25T08:08:34.000Z
   status: archive
   streamType: event
@@ -14750,6 +14751,7 @@
   hostLiverId: yuika-shiina
   participantIds:
     - yuika-shiina
+    - kanae
   publishedAt: 2026-12-25T02:52:35.000Z
   status: archive
   streamType: music
@@ -17098,7 +17100,9 @@
   hostLiverId: rayon
   participantIds:
     - rayon
+    - onotora
     - daichi-tsukahara
+    - eita-kuri
   publishedAt: 2026-12-24T11:27:07.000Z
   status: archive
   streamType: collab
@@ -19935,9 +19939,10 @@
   hostLiverId: kuzuha
   participantIds:
     - kuzuha
+    - kanae
   publishedAt: 2026-12-23T13:06:59.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   isMembersOnly: false
   addedVia: auto_sync
@@ -21837,6 +21842,7 @@
   hostLiverId: meloco-kyoran
   participantIds:
     - meloco-kyoran
+    - kanae
     - rena-yorumi
     - lunlun
   publishedAt: 2026-12-22T14:32:14.000Z
@@ -21854,6 +21860,7 @@
   participantIds:
     - lunlun
     - meloco-kyoran
+    - kanae
     - rena-yorumi
   publishedAt: 2026-12-22T14:31:53.000Z
   status: archive
@@ -23932,13 +23939,6 @@
   hostLiverId: karuta-yamagami
   participantIds:
     - karuta-yamagami
-    - mito-tsukino
-    - rena-yorumi
-    - nozomi-ishigami
-    - meruto-kuramochi
-    - ratna-petit
-    - toto-tachitsute
-    - ruri-shioriha
   publishedAt: 2026-12-21T11:28:29.000Z
   status: archive
   streamType: collab
@@ -24296,9 +24296,10 @@
   hostLiverId: salome-hyakumantenbara
   participantIds:
     - salome-hyakumantenbara
+    - ririmu-makaino
   publishedAt: 2026-12-21T09:00:36.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   gameTag: DayZ
   isMembersOnly: false
@@ -24389,7 +24390,6 @@
   hostLiverId: hayato-kagami
   participantIds:
     - hayato-kagami
-    - nes-sakaki
   publishedAt: 2026-12-21T09:00:19.000Z
   status: archive
   streamType: collab
@@ -31475,9 +31475,10 @@
   hostLiverId: furen-e-lustario
   participantIds:
     - furen-e-lustario
+    - eru
   publishedAt: 2026-12-18T09:45:11.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -35813,6 +35814,7 @@
   hostLiverId: kokoro-amamiya
   participantIds:
     - kokoro-amamiya
+    - lulu-suzuhara
   publishedAt: 2026-12-16T09:01:32.000Z
   status: archive
   streamType: music
@@ -39602,9 +39604,10 @@
   hostLiverId: purin-lala-mode
   participantIds:
     - purin-lala-mode
+    - pomelo-punch
   publishedAt: 2026-12-14T10:00:20.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   gameTag: Overcooked
   isMembersOnly: false
@@ -41987,6 +41990,7 @@
   hostLiverId: kuzuha
   participantIds:
     - kuzuha
+    - himawari-honma
     - eita-kuri
   publishedAt: 2026-12-13T03:00:15.000Z
   status: archive
@@ -44651,6 +44655,7 @@
   participantIds:
     - rion-takamiya
     - oliver-evans
+    - purin-lala-mode
     - air-harusaki
   publishedAt: 2026-12-11T16:27:30.000Z
   status: archive
@@ -45592,7 +45597,6 @@
   hostLiverId: uki-violeta
   participantIds:
     - uki-violeta
-    - kisara
   publishedAt: 2026-12-11T08:00:18.000Z
   status: archive
   streamType: collab
@@ -46991,9 +46995,10 @@
   hostLiverId: toru-koshimizu
   participantIds:
     - toru-koshimizu
+    - ririmu-makaino
   publishedAt: 2026-12-10T09:30:38.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   gameTag: League of Legends
   isMembersOnly: false
@@ -48988,6 +48993,7 @@
   hostLiverId: kaede-higuchi
   participantIds:
     - kaede-higuchi
+    - kanae
     - sara-hoshikawa
     - lauren-iroas
   publishedAt: 2026-12-08T16:27:20.000Z
@@ -53822,6 +53828,7 @@
   hostLiverId: yuhi-riri
   participantIds:
     - yuhi-riri
+    - kanae
     - sho-hoshirube
     - akari-shishido
     - eita-kuri
@@ -55457,9 +55464,10 @@
   hostLiverId: sophia-valentine
   participantIds:
     - sophia-valentine
+    - roco-kaburaki
   publishedAt: 2026-12-04T09:00:12.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -57750,6 +57758,7 @@
   hostLiverId: luis-cammy
   participantIds:
     - luis-cammy
+    - kanae
     - nozomi-ishigami
   publishedAt: 2026-12-02T08:00:21.000Z
   status: archive
@@ -57791,7 +57800,12 @@
   hostLiverId: seraph-dazzlegarden
   participantIds:
     - seraph-dazzlegarden
+    - kanato-fura
     - hibari-watarai
+    - akira-shikinagi
+    - yusei-kitami
+    - kaisei
+    - nes-sakaki
   publishedAt: 2026-12-02T06:46:36.000Z
   status: archive
   streamType: collab
@@ -59289,7 +59303,6 @@
   hostLiverId: chima-machita
   participantIds:
     - chima-machita
-    - rine-yaguruma
   publishedAt: 2026-11-30T10:00:15.000Z
   status: archive
   streamType: collab
@@ -61521,9 +61534,10 @@
   hostLiverId: mao-matsukai
   participantIds:
     - mao-matsukai
+    - sister-claire
   publishedAt: 2026-11-27T10:31:27.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -61742,7 +61756,6 @@
   hostLiverId: ayumu-senri
   participantIds:
     - ayumu-senri
-    - kana-sukoya
   publishedAt: 2026-11-27T09:30:12.000Z
   status: archive
   streamType: collab
@@ -61841,9 +61854,10 @@
   hostLiverId: nozomi-ishigami
   participantIds:
     - nozomi-ishigami
+    - kanae
   publishedAt: 2026-11-27T03:00:09.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: video
   gameTag: DayZ
   isMembersOnly: false
@@ -67556,9 +67570,11 @@
   hostLiverId: ver-vermillion
   participantIds:
     - ver-vermillion
+    - meloco-kyoran
+    - doppio-dropscythe
   publishedAt: 2026-11-12T04:29:10.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: BOMBANANA!
   isMembersOnly: false
@@ -67908,6 +67924,7 @@
     - kanato-fura
     - hibari-watarai
     - akira-shikinagi
+    - seraph-dazzlegarden
   publishedAt: 2026-11-10T11:28:47.000Z
   status: archive
   streamType: music
@@ -70024,7 +70041,6 @@
   hostLiverId: isumi-shirose
   participantIds:
     - isumi-shirose
-    - kana-sukoya
   publishedAt: 2026-10-31T10:00:06.000Z
   status: archive
   streamType: collab
@@ -72417,7 +72433,6 @@
   hostLiverId: fumi
   participantIds:
     - fumi
-    - masaru-suzuki
   publishedAt: 2026-10-17T13:52:02.000Z
   status: archive
   streamType: collab
@@ -72441,10 +72456,6 @@
   hostLiverId: hibari-watarai
   participantIds:
     - hibari-watarai
-    - salome-hyakumantenbara
-    - wen-akagi
-    - rou-koyanagi
-    - nozomi-ishigami
   publishedAt: 2026-10-17T11:00:10.000Z
   status: archive
   streamType: collab
@@ -72605,6 +72616,7 @@
   hostLiverId: rion-takamiya
   participantIds:
     - rion-takamiya
+    - kanae
     - akari-shishido
   publishedAt: 2026-10-16T10:00:37.000Z
   status: archive
@@ -73198,9 +73210,11 @@
   hostLiverId: vantacrow-bringer
   participantIds:
     - vantacrow-bringer
+    - yu-q-wilson
+    - vezalius-bandage
   publishedAt: 2026-10-10T13:00:22.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -73241,9 +73255,11 @@
   hostLiverId: vezalius-bandage
   participantIds:
     - vezalius-bandage
+    - yu-q-wilson
+    - vantacrow-bringer
   publishedAt: 2026-10-09T11:00:19.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -73842,6 +73858,8 @@
   hostLiverId: emma-august
   participantIds:
     - emma-august
+    - seraph-dazzlegarden
+    - eli-conifer
     - toto-tachitsute
     - masaru-suzuki
   publishedAt: 2026-10-04T09:00:26.000Z
@@ -78655,6 +78673,7 @@
     - kenmochi-toya
     - mito-tsukino
     - kuzuha
+    - kanae
     - yuika-shiina
     - gaku-fushimi
     - yuhi-riri
@@ -80109,10 +80128,6 @@
   hostLiverId: trout-nagisa
   participantIds:
     - trout-nagisa
-    - suzuna-nanase
-    - berry-saotome
-    - tamako-kirara
-    - soma-sakayori
   publishedAt: 2026-08-13T13:10:06.000Z
   status: archive
   streamType: music
@@ -80135,10 +80150,6 @@
   hostLiverId: soma-sakayori
   participantIds:
     - soma-sakayori
-    - suzuna-nanase
-    - berry-saotome
-    - tamako-kirara
-    - trout-nagisa
   publishedAt: 2026-08-13T13:00:06.000Z
   status: archive
   streamType: music
@@ -81685,7 +81696,6 @@
     - seffyna
     - maria-marionette
     - meruto-kuramochi
-    - soma-sakayori
     - sister-claire
   publishedAt: 2026-08-02T09:00:06.000Z
   status: archive
@@ -82930,7 +82940,6 @@
   hostLiverId: chigusa-nishizono
   participantIds:
     - chigusa-nishizono
-    - maria-marionette
   publishedAt: 2026-07-20T12:00:06.000Z
   status: archive
   streamType: anniversary
@@ -84712,7 +84721,6 @@
   hostLiverId: kakeru-yumeoi
   participantIds:
     - kakeru-yumeoi
-    - tsubasa-hanakago
   publishedAt: 2026-06-28T11:00:06.000Z
   status: archive
   streamType: music
@@ -85143,7 +85151,6 @@
   participantIds:
     - derem-kado
     - rai-galilei
-    - nara-haramaung
   publishedAt: 2026-06-19T12:00:06.000Z
   status: archive
   streamType: music
@@ -86203,9 +86210,12 @@
   hostLiverId: rayon
   participantIds:
     - rayon
+    - onotora
+    - daichi-tsukahara
+    - eita-kuri
   publishedAt: 2026-05-21T22:09:36.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: video
   gameTag: Chained Together
   isMembersOnly: false
@@ -86948,7 +86958,6 @@
   hostLiverId: yuhi-riri
   participantIds:
     - yuhi-riri
-    - soma-sakayori
   publishedAt: 2026-05-06T10:00:06.000Z
   status: archive
   streamType: music
@@ -87063,7 +87072,6 @@
   hostLiverId: kakeru-yumeoi
   participantIds:
     - kakeru-yumeoi
-    - tsubasa-hanakago
   publishedAt: 2026-05-02T11:00:06.000Z
   status: archive
   streamType: music
@@ -87797,8 +87805,6 @@
   hostLiverId: hibari-watarai
   participantIds:
     - hibari-watarai
-    - kuzuha
-    - kanae
     - kanato-fura
   publishedAt: 2026-04-18T10:00:06.000Z
   status: archive
@@ -88943,9 +88949,10 @@
   hostLiverId: chaika-hanabatake
   participantIds:
     - chaika-hanabatake
+    - lize-helesta
   publishedAt: 2026-03-26T05:45:55.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -89339,9 +89346,10 @@
   hostLiverId: chaika-hanabatake
   participantIds:
     - chaika-hanabatake
+    - lize-helesta
   publishedAt: 2026-03-14T06:16:53.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -89360,6 +89368,7 @@
   hostLiverId: lauren-iroas
   participantIds:
     - lauren-iroas
+    - kanae
     - minato-fuwa
     - ibrahim
     - yuhi-riri
@@ -90538,7 +90547,6 @@
   hostLiverId: millie-parfait
   participantIds:
     - millie-parfait
-    - kaelix-debonair
   publishedAt: 2026-02-14T14:00:00.000Z
   status: archive
   streamType: collab
@@ -90814,7 +90822,6 @@
   hostLiverId: millie-parfait
   participantIds:
     - millie-parfait
-    - zeal-ginjoka
   publishedAt: 2026-02-12T14:00:00.000Z
   status: archive
   streamType: collab
@@ -90895,7 +90902,6 @@
   hostLiverId: millie-parfait
   participantIds:
     - millie-parfait
-    - freodore
   publishedAt: 2026-02-10T14:00:00.000Z
   status: archive
   streamType: collab
@@ -92146,7 +92152,6 @@
   hostLiverId: moira
   participantIds:
     - moira
-    - shu-yamino
   publishedAt: 2026-01-06T12:42:01.000Z
   status: archive
   streamType: collab
@@ -92648,6 +92653,7 @@
   hostLiverId: yuhi-riri
   participantIds:
     - yuhi-riri
+    - kanae
     - lauren-iroas
   publishedAt: 2025-12-25T10:00:07.000Z
   status: archive
@@ -95327,7 +95333,12 @@
   hostLiverId: sophia-valentine
   participantIds:
     - sophia-valentine
+    - toru-koshimizu
     - akari-shishido
+    - roco-kaburaki
+    - rika-igarashi
+    - nozomi-ishigami
+    - meruto-kuramochi
   publishedAt: 2025-10-08T11:00:06.000Z
   status: archive
   streamType: collab
@@ -95435,7 +95446,6 @@
   hostLiverId: sister-claire
   participantIds:
     - sister-claire
-    - shino-yagyu
   publishedAt: 2025-10-03T15:30:05.000Z
   status: archive
   streamType: music
@@ -98036,8 +98046,6 @@
   hostLiverId: minato-fuwa
   participantIds:
     - minato-fuwa
-    - kuzuha
-    - ex-albio
   publishedAt: 2025-06-17T10:30:06.000Z
   status: archive
   streamType: music
@@ -98061,6 +98069,7 @@
     - furen-e-lustario
     - meloco-kyoran
     - kuzuha
+    - kanae
     - sara-hoshikawa
     - ibrahim
     - leos-vincent
@@ -104155,6 +104164,7 @@
   hostLiverId: elira-pendora
   participantIds:
     - elira-pendora
+    - finana-ryugu
   publishedAt: 2024-01-13T01:00:09.000Z
   status: archive
   streamType: anniversary
@@ -104802,12 +104812,6 @@
   hostLiverId: muyu-amagase
   participantIds:
     - muyu-amagase
-    - kanato-fura
-    - akira-shikinagi
-    - seraph-dazzlegarden
-    - roco-kaburaki
-    - ponto-nei
-    - yotsuha-umise
   publishedAt: 2023-11-10T11:00:11.000Z
   status: archive
   streamType: music
@@ -108580,9 +108584,11 @@
   hostLiverId: hajime-shibuya
   participantIds:
     - hajime-shibuya
+    - dola
+    - debidebi-debiru
   publishedAt: 2021-10-22T09:00:12.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: video
   isMembersOnly: false
   addedVia: auto_sync
@@ -108595,9 +108601,11 @@
   hostLiverId: hajime-shibuya
   participantIds:
     - hajime-shibuya
+    - dola
+    - debidebi-debiru
   publishedAt: 2021-10-19T09:00:16.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: video
   isMembersOnly: false
   addedVia: auto_sync

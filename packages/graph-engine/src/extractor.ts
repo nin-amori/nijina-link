@@ -425,7 +425,8 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     .replace(
       /[^\s、。・\n]{1,20}(?:さん|先輩|ちゃん|くん)の[^\s、。・\n]{2,28}\s+https?:\/\/(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+\S*/gi,
       " "
-    );
+    )
+    .replace(/夜見＆でびちゃんの描き下ろし＆デザインになります[。.]?/g, " ");
 }
 
 const HANDLE_BRANCH_SUFFIX_RE = /_(?:nijisanji|2434|y4t4|en|jp|id|kr)$/i;
@@ -617,7 +618,8 @@ const DUO_COMBO_RULES: readonly DuoComboRule[] = [
   { label: "Denauth", members: ["klara-charmwood", "ryoma-barrenwort"], pattern: /\bdenauth\b/i, titleOnly: true },
   { label: "うみゃみー", members: ["madoka-minamo", "ayane-shirasa"], pattern: /うみゃみー/, titleOnly: true },
   { label: "RhyZyGy", members: ["taiga-kaminaga", "ryuichiro-yamada"], pattern: /\brhyzygy\b/i, titleOnly: true },
-  { label: "ぽっぷん・パーラー", members: ["purin-lala-mode", "pomelo-punch"], pattern: /ぽっぷん[・･]?パーラー/, titleOnly: true },
+  { label: "ぽっぷん・パーラー", members: ["purin-lala-mode", "pomelo-punch"], pattern: /ぽっぷん[・･]?パーラー|ぽぷぱら/, titleOnly: true },
+  { label: "るるあみゃ", members: ["lulu-suzuhara", "kokoro-amamiya"], pattern: /るるあみゃ/, titleOnly: true },
 ];
 
 interface UnitCollabRule {
@@ -641,6 +643,36 @@ const UNIT_COLLAB_RULES: readonly UnitCollabRule[] = [
   { unitId: "speciale", patternSource: "(?:\\bspeciale\\b|すぺしゃーれ)", tightJaSource: "すぺしゃーれ" },
   { unitId: "ayakaki", patternSource: "(?:あやかき|いずれ菖蒲か杜若)", tightJaSource: "あやかき" },
   { unitId: "yoiyume", patternSource: "(?:よいゆめ|今宵、××と夢を見る)", tightJaSource: "よいゆめ" },
+  { unitId: "xsoleil", patternSource: "\\bxsoleil\\b" },
+  { unitId: "lazulight", patternSource: "\\blazulight\\b" },
+];
+
+interface SubgroupCollabRule {
+  unitId: string;
+  members: readonly string[];
+  pattern: RegExp;
+}
+
+const SUBGROUP_COLLAB_RULES: readonly SubgroupCollabRule[] = [
+  {
+    unitId: "y4t4-boys",
+    members: ["onotora", "daichi-tsukahara", "rayon", "eita-kuri"],
+    pattern: /Y4T4男/i,
+  },
+];
+
+const UNIT_TITLE_COLLAB_PHRASES: ReadonlyArray<{ unitId: string; pattern: RegExp }> = [
+  { unitId: "krisis", pattern: /\bkrisis\s+word\s+wolf\b/i },
+  { unitId: "xsoleil", pattern: /\bxsoleil\s+has\s+gone\b/i },
+  { unitId: "lazulight", pattern: /\blazulight\s+3d\b/i },
+  { unitId: "idios", pattern: /推し色QTTA最強決定戦.*【\s*Idios\s*】/i },
+];
+
+const SLASH_UNIT_PAIR_PHRASES: ReadonlyArray<{ unitIds: readonly [string, string]; pattern: RegExp }> = [
+  {
+    unitIds: ["voltaction", "3skm"],
+    pattern: /(?:voltaction|ヴォルタ)\s*\/\s*(?:3skm|すくみ)|(?:3skm|すくみ)\s*\/\s*(?:voltaction|ヴォルタ)/i,
+  },
 ];
 
 const UNIT_COLLAB_SKIP_TITLE_RE = /もし|想像|妄想|振り返|思い出/;
@@ -663,7 +695,7 @@ function extractExplicitUnitCollabLiverIds(
   livers: Liver[]
 ): Array<{ liverId: string; unitId: string }> {
   if (!cleanedTitle) return [];
-  if (UNIT_COLLAB_SKIP_TITLE_RE.test(cleanedTitle)) return [];
+  if (UNIT_COLLAB_SKIP_TITLE_RE.test(cleanedTitle) && !/集合/.test(cleanedTitle)) return [];
   if (inferStreamType(cleanedTitle, 1) === "music") return [];
 
   const memberCache = new Map<string, string[]>();
@@ -732,6 +764,35 @@ function extractExplicitUnitCollabLiverIds(
     );
     if (withRe.test(cleanedTitle) || deRe.test(cleanedTitle)) {
       addUnit(rule.unitId, members);
+    }
+  }
+
+  // 3. Explicit unit-event title phrases (e.g. "Krisis Word Wolf", "LAZULIGHT 3D ...", "XSOLEIL Has Gone ...")
+  for (const phrase of UNIT_TITLE_COLLAB_PHRASES) {
+    const members = getMembers(phrase.unitId);
+    if (members.length < 2 || !members.includes(hostLiverId)) continue;
+    if (phrase.pattern.test(cleanedTitle)) {
+      addUnit(phrase.unitId, members);
+    }
+  }
+
+  // 4. Explicit slash-separated cross-unit collabs (e.g. "VOLTACTION/3SKM")
+  if (!/切り抜き/.test(cleanedTitle)) {
+    for (const pair of SLASH_UNIT_PAIR_PHRASES) {
+      if (!pair.pattern.test(cleanedTitle)) continue;
+      const membersA = getMembers(pair.unitIds[0]);
+      const membersB = getMembers(pair.unitIds[1]);
+      if (!membersA.includes(hostLiverId) && !membersB.includes(hostLiverId)) continue;
+      addUnit(pair.unitIds[0], membersA);
+      addUnit(pair.unitIds[1], membersB);
+    }
+  }
+
+  // 5. Fixed-roster subgroup collabs (e.g. "Y4T4男")
+  for (const subgroup of SUBGROUP_COLLAB_RULES) {
+    if (!subgroup.members.includes(hostLiverId)) continue;
+    if (subgroup.pattern.test(cleanedTitle)) {
+      addUnit(subgroup.unitId, [...subgroup.members]);
     }
   }
 

@@ -558,5 +558,49 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["eli-conifer"],
     "expectedExcluded": false
+  },
+  {
+    "id": "duo-combo-poppara-and-ruruamya-extract-partners",
+    "title": "【ぽぷぱらコラボ】友情崩壊する可能性のあるovercooked2を二人でやってみた結果餌やりをし続けるティルトぷりん",
+    "description": "にじさんじ所属🌈ぽっぷん・パーラーのsweet担当 ぷりん・らら・もーど",
+    "hostLiverId": "purin-lala-mode",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["pomelo-punch", "purin-lala-mode"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "y4t4-boys-gathering-with-year-review-extracts-all-four",
+    "title": "【年末まったり会】クリスマスイブY4T4男集合！プレゼント交換＆今年振り返り！",
+    "description": "にじさんじ所属のレヨンです",
+    "hostLiverId": "rayon",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["daichi-tsukahara", "eita-kuri", "onotora", "rayon"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "slash-voltaction-3skm-collab-and-clip-slash-tag-guard",
+    "title": "大ジャンプ中の渡会をスナイパーで射抜くセラフ【セラフ・ダズルガーデン/VOLTACTION/3SKM/IMPACT/にじさんじ】",
+    "description": "【Credits】 CRAZY NEET",
+    "hostLiverId": "seraph-dazzlegarden",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [
+      "akira-shikinagi",
+      "hibari-watarai",
+      "kaisei",
+      "kanato-fura",
+      "nes-sakaki",
+      "seraph-dazzlegarden",
+      "yusei-kitami"
+    ],
+    "expectedExcluded": false
+  },
+  {
+    "id": "debi-chan-dora-chan-collab-and-yorumi-merch-footer-guard",
+    "title": "【コラボ動画】『ライダーズ リパブリック』でびちゃんとドラちゃんと遊んでみた（前半）【にじさんじ/渋谷ハジメ】",
+    "description": "提供：ユービーアイソフト株式会社",
+    "hostLiverId": "hajime-shibuya",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["debidebi-debiru", "dola", "hajime-shibuya"],
+    "expectedExcluded": false
   }
 ]

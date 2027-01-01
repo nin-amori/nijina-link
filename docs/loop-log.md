@@ -1552,6 +1552,20 @@
   - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）の概要欄追記追従、および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 144（2027-01-01）— 日次自律ループ: コンビ愛称・ユニットコラボ構文拡充（`ぽぷぱら`/`るるあみゃ`/`Y4T4男集合`/`VOLTACTION/3SKM`/`Krisis`/`XSOLEIL`/`LazuLight`/`Idios`/`でびちゃん・ドラちゃん`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,197` 件・D1切り抜き `702` 件・公開配信 `6,520` 件 / `13,019` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `40` インサイト・メン限混入 `0` 件・Loop 143 対象 `rss-Htw6xZc3GJw` 単独化 / `rss-Y67lniLbQAc` 2名化 / `rss-kWkMmwjI36g` 2名化 / `rss-rPKrGrp5snU` 単独化 / `rss-glAroKjVOe4` 単独化 本番反映を確認）、`/api/clips`（`200`: `total: 696` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/stats`・`/livers`・`/units`・`/events`・`/schedule`・`/graph`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 10 run（Loop B・Loop A・Loop C）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,520` 配信のコラボ抽出監査において、① コンビ略称・愛称の抽出漏れ（`rss-34ud3Tt70Yw` `ぽぷぱらコラボ`・`rss-wPoqxB0JRS0` `るるあみゃ新人二人で踊ってみた`）、② サブユニット `Y4T4男` の抽出漏れ（`rss-0wyfBofVhAw` `Y4T4男初コラボ`・`rss-XOcsfBSEAf8` `Y4T4男集合！...今年振り返り！` ※`振り返` スキップ語による除外）、③ スラッシュ区切りユニットコラボ `VOLTACTION/3SKM`（`rss-7XHpNg3mVaA`）および明示的ユニット企画タイトル（`rss-O7HbOuDcU8E`・`rss-i1eK2qqacy0` `Krisis Word Wolf`、`rss-OjkWkMS5Td0` `XSOLEIL Has Gone...`、`rss-CzyiHg96emA` `LAZULIGHT 3D KEHAIGIRI`、`rss-lZ9JC10u3rs` `#推し色QTTA ... 【Idios】`）の抽出漏れ、④ `でびちゃん` / `ドラちゃん` 表記（`rss-x2qa7COI9u8`・`rss-7DnVCIQCqas`）の抽出漏れ（計 `12` 配信）を特定
+- **抽出精度・マスタ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/livers/jp.yaml`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `DUO_COMBO_RULES` に `ぽぷぱら`（`ぽっぷん・パーラー` パターン拡張）と `るるあみゃ`（`lulu-suzuhara` × `kokoro-amamiya`、`titleOnly: true`）を追加
+  - `extractExplicitUnitCollabLiverIds` に固定サブユニット `SUBGROUP_COLLAB_RULES`（`Y4T4男`: `onotora`, `daichi-tsukahara`, `rayon`, `eita-kuri`）、`SLASH_UNIT_PAIR_PHRASES`（`VOLTACTION/3SKM` ※切り抜きタグ列挙ガード付）、`UNIT_TITLE_COLLAB_PHRASES`（`Krisis Word Wolf` / `XSOLEIL Has Gone` / `LAZULIGHT 3D` / `推し色QTTA最強決定戦...【Idios】`）を追加し、`集合` を含む場合は `振り返` スキップを解除
+  - `stripCollabDescriptionBoilerplate` へ `夜見＆でびちゃんの描き下ろし＆デザインになります` グッズ告知ガードを追加した上で、`data/livers/jp.yaml` の `debidebi-debiru` に `でびちゃん`・`dola` に `ドラちゃん` エイリアスを追加（全 `6,520` 配信・`696` 切り抜き照合で `rena-yorumi` ソロ配信等の誤爆 `0` 件を確認）
+  - 本番 `6,520` 配信・`696` 切り抜き全件に対する差分検証で **対象 `12` 配信のコラボ補完・意図しない配信変更 `0` 件・切り抜き変更 `0` 件** を確認し、ローカル `data/streams/rss-streams.yaml` を最新ルールで同期更新
+  - `data/golden-set/collab-extraction.json` に `4` ケース（計 `61` ケース）、`extractor.test.ts` に単体回帰テスト `1` 件（`7` アサーション、計 `140` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 228/228 PASS**）、`pnpm run build` PASS（ローカル `6,514` 配信 / `12,879` エッジ / 越境 `3,353` / `41` インサイト / `sitemap.xml` `19,735` URL / メン限混入 `0` 件 / Worker SSR `1,552.88 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6520 -> 6514`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で対象 `12` 配信（`rss-wPoqxB0JRS0`, `rss-34ud3Tt70Yw`, `rss-XOcsfBSEAf8`, `rss-0wyfBofVhAw`, `rss-7XHpNg3mVaA`, `rss-OjkWkMS5Td0`, `rss-O7HbOuDcU8E`, `rss-i1eK2qqacy0`, `rss-CzyiHg96emA`, `rss-lZ9JC10u3rs`, `rss-x2qa7COI9u8`, `rss-7DnVCIQCqas`）の本番反映確認
+  - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）の概要欄追記追従、および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

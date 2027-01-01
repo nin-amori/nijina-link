@@ -2171,6 +2171,98 @@ describe("collaborator extraction golden set", () => {
       "shino-yagyu",
     ]);
   });
+
+  it("extracts duo/subgroup/unit collabs (ぽぷぱら, るるあみゃ, Y4T4男, VOLTACTION/3SKM, Krisis/XSOLEIL/LazuLight/Idios, でびちゃん・ドラちゃん) while guarding clip slash tags and merch footers", () => {
+    const ruruamyaDance = extractCollaborators(
+      {
+        title: "*.『もっふんろ〜る』癒しまちゅ🐻┊るるあみゃ新人二人で踊ってみた♡ #すぷれあ",
+        description: "#shorts #踊ってみた",
+        hostLiverId: "kokoro-amamiya",
+      },
+      dataset.livers
+    );
+    expect(ruruamyaDance.participantIds.sort()).toEqual(["kokoro-amamiya", "lulu-suzuhara"]);
+
+    const krisisWordWolf = extractCollaborators(
+      {
+        title: "Krisis Word Wolf!!!",
+        description: "#vtuber #NijisanjiEn #Krisis",
+        hostLiverId: "vantacrow-bringer",
+      },
+      dataset.livers
+    );
+    expect(krisisWordWolf.participantIds.sort()).toEqual([
+      "vantacrow-bringer",
+      "vezalius-bandage",
+      "yu-q-wilson",
+    ]);
+
+    const xsoleilBombanana = extractCollaborators(
+      {
+        title: "【BOMBANANA】 XSOLEIL Has Gone Absolutely BANANAS 🍌💥 (Send Help) 【NIJISANJI EN ♦️ Ver Vermillion】",
+        description: "Our annual XSOLEIL collab lol",
+        hostLiverId: "ver-vermillion",
+      },
+      dataset.livers
+    );
+    expect(xsoleilBombanana.participantIds.sort()).toEqual([
+      "doppio-dropscythe",
+      "meloco-kyoran",
+      "ver-vermillion",
+    ]);
+
+    const lazulight3d = extractCollaborators(
+      {
+        title: "LAZULIGHT 3D KEHAIGIRI CHALLENGE 【NIJISANJI EN | Elira Pendora】",
+        description: "LazuLight tries the popular sword fighting game Kehaigiri",
+        hostLiverId: "elira-pendora",
+      },
+      dataset.livers
+    );
+    expect(lazulight3d.participantIds.sort()).toEqual(["elira-pendora", "finana-ryugu"]);
+
+    const idiosQtta = extractCollaborators(
+      {
+        title: "【#推し色QTTA】あなたの推し色はどれだ！？推し色QTTA最強決定戦！！【Idios】",
+        description: "提供：MARUCHAN QTTA 5名のメンバーがそれぞれの #推し色QTTA を紹介！",
+        hostLiverId: "sophia-valentine",
+      },
+      dataset.livers
+    );
+    expect(idiosQtta.participantIds.sort()).toEqual([
+      "akari-shishido",
+      "meruto-kuramochi",
+      "nozomi-ishigami",
+      "rika-igarashi",
+      "roco-kaburaki",
+      "sophia-valentine",
+      "toru-koshimizu",
+    ]);
+
+    const clipSlashTagsGuarded = extractCollaborators(
+      {
+        title: "【映画風】にじさんじAmong usハロウィンコラボ ～激闘の最終試合～【にじさんじ/切り抜き/あやかき/Speciale/よいゆめ/Among Us】",
+        description: "元配信: ルンルン・司賀りこ",
+        hostLiverId: "mone-kozue",
+      },
+      dataset.livers
+    );
+    expect(clipSlashTagsGuarded.participantIds.sort()).toEqual([
+      "lunlun",
+      "mone-kozue",
+      "riko-shiga",
+    ]);
+
+    const yorumiMerchFooterGuarded = extractCollaborators(
+      {
+        title: "【 アビスの宝石職人 】#04 💎宝石店の店長です。",
+        description: "グッズ販売.ᐟ.ᐟ 夜見＆でびちゃんの描き下ろし＆デザインになります。",
+        hostLiverId: "rena-yorumi",
+      },
+      dataset.livers
+    );
+    expect(yorumiMerchFooterGuarded.participantIds).toEqual(["rena-yorumi"]);
+  });
 });
 
 describe("inferGameTag", () => {
