@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { Liver } from "@nijina/schema";
 import {
   buildLiveStreamsResponse,
+  collectLiveGameTags,
   countLiveAndUpcomingByBranch,
   extractYouTubeVideoIdFromUrl,
   matchChannelNameToLiver,
+  matchesLiveBranchFilter,
   parseNijisanjiStreamsHtml,
 } from "../src/live.js";
 
@@ -237,6 +239,67 @@ describe("live stream parser & liver matcher", () => {
     expect(counts.OFFICIAL).toEqual({ live: 0, upcoming: 1, total: 1 });
     expect(counts["ex-ID"]).toEqual({ live: 0, upcoming: 0, total: 0 });
     expect(counts["ex-KR"]).toEqual({ live: 0, upcoming: 0, total: 0 });
+  });
+
+  it("matches branch filters and collects scoped game tags by frequency", () => {
+    const nowMs = Date.parse("2027-01-01T16:00:00+09:00");
+    const html = wrapNextData([
+      {
+        id: "jp-apex-1",
+        title: "【APEX】年越しランク",
+        url: "https://www.youtube.com/watch?v=JPapex00001",
+        "start-at": "2027-01-01T15:00:00+09:00",
+        "end-at": null,
+        status: "on_air",
+        platform: "youtube",
+        channel: { name: "Kanae Channel" },
+      },
+      {
+        id: "jp-apex-2",
+        title: "【APEX】朝ランク",
+        url: "https://www.youtube.com/watch?v=JPapex00002",
+        "start-at": "2027-01-01T18:00:00+09:00",
+        "end-at": null,
+        status: "not_on_air",
+        platform: "youtube",
+        channel: { name: "Kuzuha Channel" },
+      },
+      {
+        id: "en-val",
+        title: "【VALORANT】Ranked",
+        url: "https://www.youtube.com/watch?v=ENval000001",
+        "start-at": "2027-01-01T19:00:00+09:00",
+        "end-at": null,
+        status: "not_on_air",
+        platform: "youtube",
+        channel: { name: "Alban Knox 【NIJISANJI EN】" },
+      },
+      {
+        id: "off-mc",
+        title: "【マイクラ】公式企画",
+        url: "https://www.youtube.com/watch?v=OFFmc000001",
+        "start-at": "2027-01-01T20:00:00+09:00",
+        "end-at": null,
+        status: "not_on_air",
+        platform: "youtube",
+        channel: { name: "にじさんじ" },
+      },
+    ]);
+
+    const parsed = parseNijisanjiStreamsHtml(html, SAMPLE_LIVERS, nowMs);
+    const allItems = [...parsed.live, ...parsed.upcoming];
+
+    expect(collectLiveGameTags(allItems, 8)).toEqual([
+      ["APEX Legends", 2],
+      ["Minecraft", 1],
+      ["VALORANT", 1],
+    ]);
+
+    const enItems = allItems.filter((item) => matchesLiveBranchFilter(item, "EN"));
+    expect(collectLiveGameTags(enItems, 8)).toEqual([["VALORANT", 1]]);
+
+    const officialItems = allItems.filter((item) => matchesLiveBranchFilter(item, "OFFICIAL"));
+    expect(collectLiveGameTags(officialItems, 8)).toEqual([["Minecraft", 1]]);
   });
 
   it("throws when __NEXT_DATA__ script is missing", () => {

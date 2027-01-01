@@ -275,6 +275,37 @@ export interface LiveBranchCountBreakdown {
 }
 
 /**
+ * Returns whether a live/upcoming stream matches the selected branch filter.
+ */
+export function matchesLiveBranchFilter(
+  item: LiveStreamItem,
+  branchFilter: LiveBranchFilterKey
+): boolean {
+  if (branchFilter === "ALL") return true;
+  if (branchFilter === "OFFICIAL") return Boolean(item.isOfficialChannel);
+  return !item.isOfficialChannel && item.branch === branchFilter;
+}
+
+/**
+ * Collects the most frequent game tags from live/upcoming items,
+ * sorted by count descending and Japanese locale collation.
+ */
+export function collectLiveGameTags(
+  items: readonly LiveStreamItem[],
+  limit = 8
+): Array<[string, number]> {
+  const counts = new Map<string, number>();
+  for (const item of items) {
+    const tag = item.gameTag?.trim();
+    if (!tag) continue;
+    counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"))
+    .slice(0, limit);
+}
+
+/**
  * Aggregate live and upcoming stream counts by branch filter key
  * (treating official channels separately from individual liver branches).
  */

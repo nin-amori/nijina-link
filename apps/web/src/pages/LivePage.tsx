@@ -1,7 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, Clock, Film, Gamepad2, Heart, Radio, RefreshCw, Search, X } from "lucide-react";
 import type { GraphSnapshot, Liver, LiveStreamItem, LiveStreamsResponse } from "@nijina/schema";
-import { countLiveAndUpcomingByBranch, getOshiCircle, type LiveBranchFilterKey } from "@nijina/graph-engine";
+import {
+  collectLiveGameTags,
+  countLiveAndUpcomingByBranch,
+  getOshiCircle,
+  matchesLiveBranchFilter,
+  type LiveBranchFilterKey,
+} from "@nijina/graph-engine";
 import {
   formatDateTimeJst,
   navigateToScheduleGame,
@@ -59,17 +65,28 @@ export function LivePage({
   const rawLive = liveData?.live ?? [];
   const rawUpcoming = liveData?.upcoming ?? [];
 
+  const circleScopedLive = useMemo(
+    () =>
+      onlyCircle && oshiIds.length > 0
+        ? rawLive.filter((item) => Boolean(item.liverId && circle.has(item.liverId)))
+        : rawLive,
+    [rawLive, onlyCircle, oshiIds.length, circle]
+  );
+
+  const circleScopedUpcoming = useMemo(
+    () =>
+      onlyCircle && oshiIds.length > 0
+        ? rawUpcoming.filter((item) => Boolean(item.liverId && circle.has(item.liverId)))
+        : rawUpcoming,
+    [rawUpcoming, onlyCircle, oshiIds.length, circle]
+  );
+
   const liveGameTags = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const item of [...rawLive, ...rawUpcoming]) {
-      const tag = item.gameTag?.trim();
-      if (!tag) continue;
-      counts.set(tag, (counts.get(tag) ?? 0) + 1);
-    }
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"))
-      .slice(0, 8);
-  }, [rawLive, rawUpcoming]);
+    const scoped = [...circleScopedLive, ...circleScopedUpcoming].filter((item) =>
+      matchesLiveBranchFilter(item, branchFilter)
+    );
+    return collectLiveGameTags(scoped, 8);
+  }, [circleScopedLive, circleScopedUpcoming, branchFilter]);
 
   useEffect(() => {
     if (
@@ -81,21 +98,13 @@ export function LivePage({
   }, [liveGameTags, selectedGameTag]);
 
   const branchCounts = useMemo(
-    () => countLiveAndUpcomingByBranch(rawLive, rawUpcoming),
-    [rawLive, rawUpcoming]
+    () => countLiveAndUpcomingByBranch(circleScopedLive, circleScopedUpcoming),
+    [circleScopedLive, circleScopedUpcoming]
   );
 
   const matchesFilter = (item: LiveStreamItem): boolean => {
-    if (branchFilter === "OFFICIAL" && !item.isOfficialChannel) return false;
-    if (
-      branchFilter !== "ALL" &&
-      branchFilter !== "OFFICIAL" &&
-      (item.isOfficialChannel || item.branch !== branchFilter)
-    ) {
+    if (!matchesLiveBranchFilter(item, branchFilter)) {
       return false;
-    }
-    if (onlyCircle && oshiIds.length > 0) {
-      if (!item.liverId || !circle.has(item.liverId)) return false;
     }
     if (selectedGameTag !== "ALL" && item.gameTag?.trim() !== selectedGameTag) {
       return false;
@@ -117,7 +126,7 @@ export function LivePage({
   };
 
   const filteredLive = useMemo(() => {
-    const list = rawLive.filter(matchesFilter);
+    const list = circleScopedLive.filter(matchesFilter);
     return [...list].sort((a, b) => {
       const aOshi = a.liverId && oshiSet.has(a.liverId) ? 1 : 0;
       const bOshi = b.liverId && oshiSet.has(b.liverId) ? 1 : 0;
@@ -126,11 +135,11 @@ export function LivePage({
       const tb = Date.parse(b.startAt) || 0;
       return sortMode === "longest" ? ta - tb : tb - ta;
     });
-  }, [rawLive, branchFilter, selectedGameTag, onlyCircle, oshiIds.length, query, sortMode, circle, oshiSet, liverMap]);
+  }, [circleScopedLive, branchFilter, selectedGameTag, query, sortMode, oshiSet, liverMap]);
 
   const allFilteredUpcoming = useMemo(
-    () => rawUpcoming.filter(matchesFilter),
-    [rawUpcoming, branchFilter, selectedGameTag, onlyCircle, oshiIds.length, query, circle, liverMap]
+    () => circleScopedUpcoming.filter(matchesFilter),
+    [circleScopedUpcoming, branchFilter, selectedGameTag, query, liverMap]
   );
 
   const filteredUpcoming = useMemo(

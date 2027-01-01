@@ -1728,6 +1728,18 @@
   - 新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 158（2027-01-02）— 日次自律ループ: `/live` ゲームタグチップ・支部件数のフィルタ連動（空振りチップ解消）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,362` 件・D1切り抜き `726` 件・公開配信 `6,557` 件 / `13,052` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `41` インサイト・`gameTag` `2,678 / 6,557` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名）、`/api/live`（`200`: 配信中 `3` 件〔`JP: 3`〕・予定 `35` 件〔`JP: 27`, `EN: 5`, `OFFICIAL: 3`〕・メン限混入 `0` 件）、`/api/clips`（`200`: `total: 726` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`・`/live`（すべて `200`）、`/api/nonexistent-check`（`404`）、および本番 UI スモーク `pnpm run smoke:ui`（**`26/26` 全パス**、Loop 157 `/live` 支部集計反映確認）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（`Loop B` 4件・`Loop A` 3件・`Loop C` 3件）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、`/live`（`apps/web/src/pages/LivePage.tsx`）のゲームタグ絞り込みチップ（`liveGameTags`）が全配信・予定枠から上位 8 件を固定抽出していたため、`EN`（予定 `5` 件・`IGNITED ENTRY` 等）や `公式ch`（予定 `3` 件・`NIJISANJI 7 Colors Card Game` 等）または `推し圏内のみ` を選択した際にも他支部のゲーム（0 件になる空振りチップ）が並び、選択中支部の実ゲームが押し出される課題を確認した
+- **UI・ロジック・テスト改善（`packages/graph-engine/src/live.ts`, `packages/graph-engine/test/live.test.ts`, `apps/web/src/pages/LivePage.tsx`）**:
+  - `packages/graph-engine/src/live.ts` に純粋ヘルパー `matchesLiveBranchFilter` と `collectLiveGameTags` を新設し、重複していた支部判定を一本化しつつ、頻度順＋日本語ロケール順のゲームタグ集計を切り出し
+  - `apps/web/src/pages/LivePage.tsx` で `circleScopedLive` / `circleScopedUpcoming`（`推し圏内のみ` 適用後）を基準に `branchCounts` および選択中 `branchFilter` 連動の `liveGameTags` を計算するよう改善し、支部・推し圏内切替時に該当ゲームが存在しない `selectedGameTag` は自動リセットするよう整理
+  - `packages/graph-engine/test/live.test.ts` に支部フィルタ＋スコープ済みゲームタグ集計の単体テスト 1 件（`live.test.ts` 計 `6` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 256/256 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `39` インサイト / `gameTag` `2,713` 件 / `52` ローカル切り抜き / `sitemap.xml` `19,804` URL / Worker SSR `1,571.82 kB`・クライアントエントリ `466.10 kB`・`LivePage` `13.74 kB`・gzip `131.01 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/live` で支部（`EN`・`公式ch` 等）や `推し圏内のみ` 切替時に連動するゲームタグチップ表示・支部件数と `smoke:ui`（`26/26`）の本番動作確認
+  - 新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
