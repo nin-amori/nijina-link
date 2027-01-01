@@ -1,6 +1,22 @@
 # サイト更新履歴（主要リリース）マスタ
 # docs/loop-log.md の自律改善ログと自動マージして /changelog に表示されます
 
+- id: release-2027-01-01-live-streams
+  date: "2027-01-01"
+  title: 現在配信中のライブ一覧ページ（/live）・準リアルタイム API（/api/live）を追加
+  category: feature
+  scope: site
+  source: release
+  highlights:
+    - にじさんじ公式公開ライブスケジュールから現在配信中のライブ枠と直近の配信予定を準リアルタイム取得（約60秒 Edge Cache + 表示中90秒ごとの自動更新・メン限自動除外）
+    - 専用ページ /live で支部別（JP / EN / ex-ID / ex-KR / 公式ch）・推し圏内のみ・キーワード検索・並び替えに対応し、YouTube 枠はその場で公式埋め込み視聴可能
+    - ヘッダーの「配信中」件数バッジ・モバイル上部 LIVE ピル・トップページ・配信予定タブ（/schedule）から 1 タップで配信中枠にアクセス可能
+    - snapshot.json サイズを増やさない動的 API 構成を採用
+  tags:
+    - 配信・コラボ
+    - UI・UX
+    - SEO
+
 - id: release-2026-12-31-archive-metrics
   date: "2026-12-30"
   title: 公開アーカイブ集計（スパチャ・ギフト・再生数・高評価・ランキング）に対応

@@ -9,6 +9,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   const exploreLinks = [
+    { path: "/live", label: "配信中のライブ" },
     { path: "/graph", label: "相関グラフ" },
     { path: "/stats", label: "統計・ランキング" },
     { path: "/livers", label: "ライバー一覧" },

@@ -135,6 +135,12 @@ export function generateSitemapXml(
     priority: "0.9",
   });
   pushEntry({
+    loc: `${base}/live`,
+    lastmod: snapshotLastmod,
+    changefreq: "hourly",
+    priority: "0.95",
+  });
+  pushEntry({
     loc: `${base}/schedule`,
     lastmod: snapshotLastmod,
     changefreq: "hourly",
@@ -667,6 +673,36 @@ export function buildPageSeoMeta(
         buildBreadcrumbList([
           { name: SITE_NAME, url: `${base}/` },
           { name: "統計・ランキング", url },
+        ]),
+      ],
+    };
+  }
+
+  if (path === "/live") {
+    const title = `現在配信中のライブ一覧 | ${SITE_NAME}`;
+    const description =
+      "にじさんじ（JP・EN・ex-ID・ex-KR）および公式チャンネルの現在配信中ライブと直近の配信予定をリアルタイムに近い鮮度で一覧表示（非公式・メン限除外）。";
+    const url = `${base}/live`;
+    return {
+      status: 200,
+      title,
+      description,
+      canonicalUrl: url,
+      ogType: "website",
+      ogImage: defaultOgImage,
+      robots: "index, follow",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: title,
+          url,
+          description,
+          inLanguage: "ja",
+        },
+        buildBreadcrumbList([
+          { name: SITE_NAME, url: `${base}/` },
+          { name: "現在配信中のライブ", url },
         ]),
       ],
     };

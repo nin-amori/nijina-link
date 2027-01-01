@@ -5,6 +5,7 @@ import type {
   ClipSourceKind,
   GraphSnapshot,
   Liver,
+  LiveStreamsResponse,
   MediaFormat,
   OfficialChannel,
   StreamType,
@@ -20,11 +21,13 @@ import {
 import { BranchBadge } from "../components/BranchBadge";
 import { ClipCard } from "../components/ClipCard";
 import { LiverAvatar } from "../components/LiverAvatar";
+import { LiveStreamCard } from "../components/LiveStreamCard";
 import { StreamCard } from "../components/StreamCard";
 
 interface SchedulePageProps {
   snapshot: GraphSnapshot;
   oshiIds: string[];
+  liveData?: LiveStreamsResponse | null;
   onNavigate: (path: string) => void;
 }
 
@@ -43,7 +46,7 @@ const STREAM_TYPE_OPTIONS: { value: StreamTypeFilter; label: string }[] = [
 
 const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 
-export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProps) {
+export function SchedulePage({ snapshot, oshiIds, liveData, onNavigate }: SchedulePageProps) {
   const [onlyCircle, setOnlyCircle] = useState(false);
 
   // Archive search & filter state
@@ -142,9 +145,32 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
     [snapshot.streams]
   );
 
+  const oshiSet = useMemo(() => new Set(oshiIds), [oshiIds]);
+
+  const realtimeLiveItems = useMemo(() => liveData?.live ?? [], [liveData?.live]);
+  const realtimeUpcomingItems = useMemo(() => liveData?.upcoming ?? [], [liveData?.upcoming]);
+  const filteredRealtimeLive = useMemo(
+    () =>
+      onlyCircle
+        ? realtimeLiveItems.filter((item) => item.liverId && circle.has(item.liverId))
+        : realtimeLiveItems,
+    [realtimeLiveItems, onlyCircle, circle]
+  );
+  const filteredRealtimeUpcoming = useMemo(
+    () =>
+      onlyCircle
+        ? realtimeUpcomingItems.filter((item) => item.liverId && circle.has(item.liverId))
+        : realtimeUpcomingItems,
+    [realtimeUpcomingItems, onlyCircle, circle]
+  );
+  const liveTabCount =
+    realtimeLiveItems.length + realtimeUpcomingItems.length > 0
+      ? realtimeLiveItems.length + realtimeUpcomingItems.length
+      : allUpcoming.length;
+
   const hasLiveNow = useMemo(
-    () => allUpcoming.some((s) => s.status === "live"),
-    [allUpcoming]
+    () => realtimeLiveItems.length > 0 || allUpcoming.some((s) => s.status === "live"),
+    [realtimeLiveItems, allUpcoming]
   );
 
   const [activeTab, setActiveTab] = useState<ScheduleTab>(() => {
@@ -365,7 +391,7 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
   const tabs: Array<{ id: ScheduleTab; label: string; count: number; icon: typeof Film; liveDot?: boolean }> = [
     { id: "archives", label: "公開アーカイブ", count: archiveStreams.length, icon: Film },
     { id: "clips", label: "非公式切り抜き", count: clipsData?.total ?? 0, icon: Scissors },
-    { id: "live", label: "LIVE・予定", count: allUpcoming.length, icon: Radio, liveDot: hasLiveNow },
+    { id: "live", label: "LIVE・予定", count: liveTabCount, icon: Radio, liveDot: hasLiveNow },
     { id: "birthdays", label: "誕生日カレンダー", count: sortedBirthdays.length, icon: Cake },
   ];
 
@@ -778,21 +804,88 @@ export function SchedulePage({ snapshot, oshiIds, onNavigate }: SchedulePageProp
 
       {/* Tab 2: LIVE & Upcoming */}
       {activeTab === "live" && (
-        <section key="live" role="tabpanel" className="tab-panel-enter space-y-4">
+        <section key="live" role="tabpanel" className="tab-panel-enter space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-              <Radio className="h-5 w-5 text-rose-500" />
+              <Radio className={`h-5 w-5 text-rose-500 ${hasLiveNow ? "animate-pulse" : ""}`} />
               配信中・これからの予定
               <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">
-                {upcoming.length}
+                {realtimeLiveItems.length + realtimeUpcomingItems.length > 0
+                  ? filteredRealtimeLive.length + filteredRealtimeUpcoming.length
+                  : upcoming.length}
               </span>
             </h2>
-            <p className="text-xs text-slate-500">
-              卒業ライバーは予定欄には表示せず、関係性グラフとアーカイブに記録しています。
-            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate("/live")}
+              className="text-xs font-bold text-rose-600 hover:underline"
+            >
+              配信中ライブ専用ページを開く →
+            </button>
           </div>
 
-          {upcoming.length > 0 ? (
+          {realtimeLiveItems.length > 0 || realtimeUpcomingItems.length > 0 ? (
+            <div className="space-y-6">
+              {filteredRealtimeLive.length > 0 && (
+                <div className="space-y-3">
+                  <h3 className="flex items-center gap-1.5 text-sm font-bold text-rose-600">
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-rose-500" />
+                    {`現在配信中 (${filteredRealtimeLive.length})`}
+                  </h3>
+                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {filteredRealtimeLive.map((item) => (
+                      <LiveStreamCard
+                        key={item.id}
+                        item={item}
+                        liver={item.liverId ? liverMap.get(item.liverId) : undefined}
+                        isOshi={Boolean(item.liverId && oshiSet.has(item.liverId))}
+                        inOshiCircle={Boolean(item.liverId && circle.has(item.liverId))}
+                        onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
+                        onSelectGameTag={handleSelectCardGameTag}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {filteredRealtimeUpcoming.length > 0 && (
+                <div className="space-y-3">
+                  <h3 className="text-sm font-bold text-slate-700">
+                    {`これからの予定 (${filteredRealtimeUpcoming.length})`}
+                  </h3>
+                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {filteredRealtimeUpcoming.map((item) => (
+                      <LiveStreamCard
+                        key={item.id}
+                        item={item}
+                        liver={item.liverId ? liverMap.get(item.liverId) : undefined}
+                        isOshi={Boolean(item.liverId && oshiSet.has(item.liverId))}
+                        inOshiCircle={Boolean(item.liverId && circle.has(item.liverId))}
+                        onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
+                        onSelectGameTag={handleSelectCardGameTag}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {filteredRealtimeLive.length === 0 && filteredRealtimeUpcoming.length === 0 && onlyCircle && (
+                <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center">
+                  <p className="text-sm font-bold text-slate-700">
+                    推し圏内に一致する配信中・予定枠が見つかりませんでした
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleToggleOnlyCircle}
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1.5 text-xs font-bold text-pink-700 transition hover:bg-pink-100"
+                  >
+                    <Heart className="h-3.5 w-3.5" />
+                    推し圏内フィルタを解除
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : upcoming.length > 0 ? (
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {upcoming.map((stream, idx) => (
                 <div

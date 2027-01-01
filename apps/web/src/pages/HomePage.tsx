@@ -14,10 +14,11 @@ import {
   Users,
   X,
 } from "lucide-react";
-import type { GraphEdge, GraphNode, GraphSnapshot, Liver } from "@nijina/schema";
+import type { GraphEdge, GraphNode, GraphSnapshot, Liver, LiveStreamsResponse } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import { navigateToScheduleGame, navigateToScheduleTab } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
+import { LiveStreamCard } from "../components/LiveStreamCard";
 import { StreamCard } from "../components/StreamCard";
 import { KnowledgeGraphCanvas } from "../components/KnowledgeGraphCanvas";
 import { LiverAvatar } from "../components/LiverAvatar";
@@ -27,6 +28,7 @@ import { Reveal } from "../components/Reveal";
 interface HomePageProps {
   snapshot: GraphSnapshot;
   oshiIds: string[];
+  liveData?: LiveStreamsResponse | null;
   onNavigate: (path: string) => void;
   onOpenSubmit: (targetIds?: string[]) => void;
   onOpenOshi: () => void;
@@ -97,6 +99,7 @@ function extractTopicGame(titleJa: string): string {
 export function HomePage({
   snapshot,
   oshiIds,
+  liveData,
   onNavigate,
   onOpenOshi,
   onToggleOshi,
@@ -295,7 +298,25 @@ export function HomePage({
     setShuffleKey((k) => k + 1);
   };
 
-  // LIVE & Upcoming
+  // Real-time LIVE streams (prioritizing oshi)
+  const liveNowItems = useMemo(() => {
+    const base = liveData?.live ?? [];
+    const filtered = onlyOshiCircle
+      ? base.filter((item) => item.liverId && oshiCircle.has(item.liverId))
+      : base;
+    return [...filtered]
+      .sort((a, b) => {
+        const aOshi = a.liverId && oshiSet.has(a.liverId) ? 1 : 0;
+        const bOshi = b.liverId && oshiSet.has(b.liverId) ? 1 : 0;
+        if (aOshi !== bOshi) return bOshi - aOshi;
+        return Date.parse(b.startAt) - Date.parse(a.startAt);
+      })
+      .slice(0, 6);
+  }, [liveData?.live, onlyOshiCircle, oshiCircle, oshiSet]);
+
+  const totalLiveNow = liveData?.live.length ?? 0;
+
+  // LIVE & Upcoming (snapshot fallback)
   const allLiveAndUpcoming = useMemo(
     () =>
       snapshot.streams
@@ -653,8 +674,73 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 2. LIVE & Upcoming (shown only when active) */}
-      {allLiveAndUpcoming.length > 0 && (
+      {/* 2. Real-time LIVE Now / Upcoming */}
+      {totalLiveNow > 0 ? (
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Radio className="h-5 w-5 animate-pulse text-rose-500" />
+              <h2 className="text-lg font-bold tracking-[-0.02em] text-zinc-950">
+                現在配信中のライブ
+              </h2>
+              <span className="tabular-nums rounded-full bg-rose-600 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
+                {totalLiveNow}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              {oshiIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setOnlyOshiCircle((v) => !v)}
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition ${
+                    onlyOshiCircle
+                      ? "bg-rose-600 text-white shadow-sm"
+                      : "border border-zinc-900/10 bg-white text-zinc-700 hover:border-rose-300 hover:text-rose-700"
+                  }`}
+                >
+                  <Heart
+                    className={`h-3 w-3 ${onlyOshiCircle ? "fill-white" : "text-rose-500"}`}
+                  />
+                  推し圏内のみ
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => onNavigate("/live")}
+                className="text-xs font-semibold text-zinc-700 hover:text-zinc-950 hover:underline"
+              >
+                すべて見る →
+              </button>
+            </div>
+          </div>
+          {liveNowItems.length > 0 ? (
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {liveNowItems.map((item) => (
+                <LiveStreamCard
+                  key={item.id}
+                  item={item}
+                  liver={item.liverId ? liverMap.get(item.liverId) : undefined}
+                  isOshi={Boolean(item.liverId && oshiSet.has(item.liverId))}
+                  inOshiCircle={Boolean(item.liverId && oshiCircle.has(item.liverId))}
+                  onSelectLiver={(slug) => onNavigate(`/livers/${slug}`)}
+                  onSelectGameTag={handleJumpToGame}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-zinc-300 bg-white px-4 py-6 text-center text-xs font-semibold text-zinc-500">
+              推し圏内で現在配信中の枠はありません（全体では{totalLiveNow}枠配信中）。
+              <button
+                type="button"
+                onClick={() => onNavigate("/live")}
+                className="ml-2 font-bold text-rose-600 hover:underline"
+              >
+                一覧を見る →
+              </button>
+            </div>
+          )}
+        </section>
+      ) : allLiveAndUpcoming.length > 0 && (
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">

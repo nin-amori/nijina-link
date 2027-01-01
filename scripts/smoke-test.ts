@@ -382,6 +382,23 @@ async function run() {
       }
     });
 
+    await assertOk("/live", (html) => {
+      if (!html.includes("https://nijina.link/live") || !html.includes("現在配信中のライブ")) {
+        throw new Error("Missing SEO metadata on /live");
+      }
+    });
+
+    await assertOk("/api/live", (body) => {
+      const data = JSON.parse(body);
+      if (
+        !Array.isArray(data.live) ||
+        !Array.isArray(data.upcoming) ||
+        typeof data.counts?.live !== "number"
+      ) {
+        throw new Error("Unexpected /api/live payload");
+      }
+    });
+
     // Loop C: good submission -> approve_for_research (dry-run skips D1 insert)
     const goodRes = await fetch(`${baseUrl}/api/submissions`, {
       method: "POST",

@@ -5,6 +5,7 @@ import type {
   ClipsSnapshot,
   GraphSnapshot,
   Liver,
+  LiveStreamsResponse,
   MetricsSnapshot,
   OfficialChannel,
   ResearchOutcome,
@@ -379,6 +380,47 @@ export async function fetchChangelog(): Promise<ChangelogApiResponse | null> {
   } catch {
     return null;
   }
+}
+
+export async function fetchLiveStreams(opts?: {
+  refresh?: boolean;
+}): Promise<LiveStreamsResponse | null> {
+  const qs = opts?.refresh ? "?refresh=1" : "";
+  try {
+    const res = await fetch(`/api/live${qs}`, {
+      cache: opts?.refresh ? "no-store" : "default",
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as LiveStreamsResponse;
+  } catch {
+    return null;
+  }
+}
+
+export function formatLiveElapsed(startAtIso: string, nowMs = Date.now()): string {
+  const startMs = Date.parse(startAtIso);
+  if (!Number.isFinite(startMs)) return "配信中";
+  const diffMin = Math.floor((nowMs - startMs) / 60_000);
+  if (diffMin < 1) return "開始したばかり";
+  if (diffMin < 60) return `${diffMin}分配信中`;
+  const hours = Math.floor(diffMin / 60);
+  const mins = diffMin % 60;
+  return mins > 0 ? `${hours}時間${mins}分配信中` : `${hours}時間配信中`;
+}
+
+export function formatUpcomingCountdown(startAtIso: string, nowMs = Date.now()): string {
+  const startMs = Date.parse(startAtIso);
+  if (!Number.isFinite(startMs)) return "予定";
+  const diffMin = Math.ceil((startMs - nowMs) / 60_000);
+  if (diffMin <= 0) return "まもなく開始";
+  if (diffMin < 60) return `あと${diffMin}分`;
+  const hours = Math.floor(diffMin / 60);
+  const mins = diffMin % 60;
+  if (hours >= 24) {
+    const days = Math.floor(hours / 24);
+    return `あと${days}日`;
+  }
+  return mins > 0 ? `あと${hours}時間${mins}分` : `あと${hours}時間`;
 }
 
 export async function fetchMetrics(liverId?: string): Promise<MetricsSnapshot | null> {

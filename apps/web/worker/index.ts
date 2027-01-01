@@ -9,6 +9,7 @@ import {
   type CommunityReflectionItem,
   type EdgeKind,
   type GraphSnapshot,
+  type LiveStreamsResponse,
   type MediaFormat,
   type MetricsSnapshot,
   type Stream,
@@ -20,6 +21,7 @@ import {
   type UnofficialClip,
 } from "@nijina/schema";
 import {
+  buildLiveStreamsResponse,
   buildMetricsSnapshot,
   buildPageSeoMeta,
   computeSubmissionHashes,
@@ -36,6 +38,8 @@ import {
   injectSeoIntoHtml,
   isMembersOnlyStream,
   isValidClientId,
+  NIJISANJI_STREAMS_URL,
+  parseNijisanjiStreamsHtml,
   researchApprovedSubmission,
   resolveMergedMediaFormat,
 } from "@nijina/graph-engine";
@@ -401,6 +405,138 @@ app.get("/api/insights", async (c) => {
   });
 });
 
+const LIVE_CACHE_TTL_MS = 60_000;
+const LIVE_FORCE_REFRESH_COOLDOWN_MS = 15_000;
+const LIVE_FETCH_TIMEOUT_MS = 6_000;
+const LIVE_EDGE_CACHE_URL = "https://nijina-internal.cache/api/live/v1";
+
+let cachedLiveStreams: {
+  expiresAt: number;
+  data: LiveStreamsResponse;
+} | null = null;
+let lastLiveForceRefreshMs = 0;
+
+function getEdgeCache(): Cache | null {
+  try {
+    const cacheStorage = (globalThis as unknown as { caches?: { default?: Cache } }).caches;
+    return cacheStorage?.default ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function loadLiveStreams(
+  env: Env,
+  requestUrl: string,
+  opts?: { forceRefresh?: boolean; waitUntil?: (promise: Promise<unknown>) => void }
+): Promise<LiveStreamsResponse> {
+  const now = Date.now();
+  const allowForce =
+    Boolean(opts?.forceRefresh) && now - lastLiveForceRefreshMs >= LIVE_FORCE_REFRESH_COOLDOWN_MS;
+
+  if (!allowForce && cachedLiveStreams && now < cachedLiveStreams.expiresAt) {
+    return cachedLiveStreams.data;
+  }
+
+  const edgeCache = getEdgeCache();
+  const cacheKey = new Request(LIVE_EDGE_CACHE_URL, { method: "GET" });
+
+  if (!allowForce && edgeCache) {
+    try {
+      const hit = await edgeCache.match(cacheKey);
+      if (hit) {
+        const data = (await hit.json()) as LiveStreamsResponse;
+        cachedLiveStreams = { expiresAt: now + LIVE_CACHE_TTL_MS, data };
+        return data;
+      }
+    } catch {
+      // Ignore cache read failures
+    }
+  }
+
+  if (allowForce) {
+    lastLiveForceRefreshMs = now;
+  }
+
+  const abortController = new AbortController();
+  const timeoutId = setTimeout(() => abortController.abort(), LIVE_FETCH_TIMEOUT_MS);
+  try {
+    const [snapshot, upstreamRes] = await Promise.all([
+      loadSnapshot(env, requestUrl),
+      fetch(NIJISANJI_STREAMS_URL, {
+        signal: abortController.signal,
+        headers: {
+          "User-Agent": "Mozilla/5.0 (compatible; nijina-link/0.4; +https://nijina.link)",
+          "Accept-Language": "ja,en;q=0.9",
+        },
+      }),
+    ]);
+    if (!upstreamRes.ok) {
+      throw new Error(`nijisanji.jp/streams returned HTTP ${upstreamRes.status}`);
+    }
+    const html = await upstreamRes.text();
+    const parsed = parseNijisanjiStreamsHtml(html, snapshot.livers, now);
+    const response = buildLiveStreamsResponse(parsed, {
+      fetchedAt: new Date(now).toISOString(),
+      source: "nijisanji_official",
+      stale: false,
+    });
+    cachedLiveStreams = { expiresAt: now + LIVE_CACHE_TTL_MS, data: response };
+
+    if (edgeCache) {
+      const cacheRes = new Response(JSON.stringify(response), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": `public, max-age=${Math.floor(LIVE_CACHE_TTL_MS / 1000)}`,
+        },
+      });
+      const putPromise = edgeCache.put(cacheKey, cacheRes).catch(() => {});
+      if (opts?.waitUntil) {
+        opts.waitUntil(putPromise);
+      } else {
+        await putPromise;
+      }
+    }
+    return response;
+  } catch (err) {
+    console.warn(JSON.stringify({ event: "live_streams_fetch_error", error: String(err) }));
+    if (cachedLiveStreams) {
+      return {
+        ...cachedLiveStreams.data,
+        source: "cache",
+        stale: true,
+      };
+    }
+    return buildLiveStreamsResponse(
+      { live: [], upcoming: [] },
+      {
+        fetchedAt: new Date(now).toISOString(),
+        source: "unavailable",
+        stale: true,
+      }
+    );
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+app.get("/api/live", async (c) => {
+  const forceRefresh = c.req.query("refresh") === "1";
+  let waitUntil: ((promise: Promise<unknown>) => void) | undefined;
+  try {
+    waitUntil = (p) => c.executionCtx.waitUntil(p);
+  } catch {
+    waitUntil = undefined;
+  }
+  const data = await loadLiveStreams(c.env, c.req.url, { forceRefresh, waitUntil });
+  return c.json(data, 200, {
+    "Cache-Control": forceRefresh
+      ? "no-store"
+      : "public, max-age=30, stale-while-revalidate=60",
+  });
+});
+
 app.get("/api/schedule", async (c) => {
   const snapshot = await loadSnapshot(c.env, c.req.url);
   const oshiParam = c.req.query("oshi") ?? "";
@@ -418,10 +554,18 @@ app.get("/api/schedule", async (c) => {
       inOshiCircle: circle ? stream.participantIds.some((id) => circle.has(id)) : false,
     }));
 
+  let liveFeed: LiveStreamsResponse | undefined;
+  try {
+    liveFeed = await loadLiveStreams(c.env, c.req.url);
+  } catch {
+    liveFeed = undefined;
+  }
+
   return c.json({
     version: snapshot.version,
     referenceDate: snapshot.referenceDate,
     streams: upcomingAndLive,
+    ...(liveFeed ? { live: liveFeed.live, upcoming: liveFeed.upcoming, liveCounts: liveFeed.counts, liveFetchedAt: liveFeed.fetchedAt } : {}),
     circleIds: circle ? Array.from(circle) : [],
   });
 });

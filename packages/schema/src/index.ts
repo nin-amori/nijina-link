@@ -587,3 +587,43 @@ export const MetricsSnapshotSchema = z.object({
   streams: z.array(StreamMetricsSchema),
 });
 export type MetricsSnapshot = z.infer<typeof MetricsSnapshotSchema>;
+
+// Real-time Live & Upcoming Streams (fetched dynamically from public schedule, never embedded in snapshot.json)
+export const LiveStreamPlatformSchema = z.enum(["youtube", "twitch", "other"]);
+export type LiveStreamPlatform = z.infer<typeof LiveStreamPlatformSchema>;
+
+export const LiveStreamStatusSchema = z.enum(["live", "upcoming"]);
+export type LiveStreamStatus = z.infer<typeof LiveStreamStatusSchema>;
+
+export const LiveStreamItemSchema = z.object({
+  id: z.string().min(1),
+  externalId: z.string().min(1),
+  status: LiveStreamStatusSchema,
+  platform: LiveStreamPlatformSchema,
+  title: z.string().min(1),
+  url: z.string().url(),
+  youtubeVideoId: YouTubeVideoIdSchema.optional(),
+  thumbnailUrl: z.string().url().optional(),
+  startAt: z.string().min(1),
+  channelName: z.string().min(1),
+  channelAvatarUrl: z.string().url().optional(),
+  liverId: z.string().min(1).optional(),
+  branch: BranchSchema.or(z.literal("CROSS")).optional(),
+  gameTag: z.string().optional(),
+  isOfficialChannel: z.boolean().optional(),
+});
+export type LiveStreamItem = z.infer<typeof LiveStreamItemSchema>;
+
+export const LiveStreamsResponseSchema = z.object({
+  fetchedAt: IsoDateTimeSchema,
+  source: z.enum(["nijisanji_official", "cache", "unavailable"]),
+  stale: z.boolean().default(false),
+  counts: z.object({
+    live: z.number().int().nonnegative(),
+    upcoming: z.number().int().nonnegative(),
+    byBranch: z.record(z.string(), z.number().int().nonnegative()),
+  }),
+  live: z.array(LiveStreamItemSchema),
+  upcoming: z.array(LiveStreamItemSchema),
+});
+export type LiveStreamsResponse = z.infer<typeof LiveStreamsResponseSchema>;

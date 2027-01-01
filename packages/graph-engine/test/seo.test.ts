@@ -34,6 +34,7 @@ describe("seo & sitemap engine", () => {
     // Contains core routes and all livers
     expect(locs).toContain("https://nijina.link/");
     expect(locs).toContain("https://nijina.link/graph");
+    expect(locs).toContain("https://nijina.link/live");
     expect(locs).toContain("https://nijina.link/schedule");
     expect(locs).toContain("https://nijina.link/livers");
     expect(locs).toContain("https://nijina.link/units");
@@ -182,6 +183,13 @@ describe("seo & sitemap engine", () => {
     expect(stats.canonicalUrl).toBe("https://nijina.link/stats");
     expect(stats.jsonLd.some((x) => x["@type"] === "CollectionPage")).toBe(true);
     expect(stats.jsonLd.some((x) => x["@type"] === "BreadcrumbList")).toBe(true);
+
+    const live = buildPageSeoMeta(snapshot, "/live");
+    expect(live.status).toBe(200);
+    expect(live.title).toContain("現在配信中のライブ");
+    expect(live.canonicalUrl).toBe("https://nijina.link/live");
+    expect(live.jsonLd.some((x) => x["@type"] === "CollectionPage")).toBe(true);
+    expect(live.jsonLd.some((x) => x["@type"] === "BreadcrumbList")).toBe(true);
 
     const changelog = buildPageSeoMeta(snapshot, "/changelog");
     expect(changelog.status).toBe(200);

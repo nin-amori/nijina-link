@@ -1,8 +1,8 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useCallback, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Heart } from "lucide-react";
-import type { GraphSnapshot } from "@nijina/schema";
+import type { GraphSnapshot, LiveStreamsResponse } from "@nijina/schema";
 import { buildPageSeoMeta } from "@nijina/graph-engine/seo";
-import { fetchSnapshot } from "./lib/api";
+import { fetchLiveStreams, fetchSnapshot } from "./lib/api";
 import { loadOshiIds, parseOshiIdsFromSearch, saveOshiIds } from "./lib/oshi";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
@@ -26,6 +26,9 @@ const PairDetailPage = lazy(() =>
 );
 const SchedulePage = lazy(() =>
   import("./pages/SchedulePage").then((m) => ({ default: m.SchedulePage }))
+);
+const LivePage = lazy(() =>
+  import("./pages/LivePage").then((m) => ({ default: m.LivePage }))
 );
 const UnitsPage = lazy(() => import("./pages/UnitsPage").then((m) => ({ default: m.UnitsPage })));
 const UnitDetailPage = lazy(() =>
@@ -61,8 +64,30 @@ export function App() {
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
   const [submitTargetIds, setSubmitTargetIds] = useState<string[]>([]);
   const [submitInitialTab, setSubmitInitialTab] = useState<"submit" | "history">("submit");
+  const [liveData, setLiveData] = useState<LiveStreamsResponse | null>(null);
+  const [liveLoading, setLiveLoading] = useState(false);
   const oshiIdsRef = useRef(oshiIds);
   const handledOshiSearchRef = useRef(false);
+
+  const loadLive = useCallback(async (refresh = false) => {
+    setLiveLoading(true);
+    try {
+      const data = await fetchLiveStreams(refresh ? { refresh: true } : undefined);
+      if (data) setLiveData(data);
+    } finally {
+      setLiveLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadLive(false);
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void loadLive(false);
+      }
+    }, 90_000);
+    return () => window.clearInterval(intervalId);
+  }, [loadLive]);
 
   useEffect(() => {
     oshiIdsRef.current = oshiIds;
@@ -198,11 +223,24 @@ export function App() {
         />
       );
     }
+    if (path === "/live") {
+      return (
+        <LivePage
+          snapshot={snapshot}
+          oshiIds={oshiIds}
+          liveData={liveData}
+          liveLoading={liveLoading}
+          onRefreshLive={() => void loadLive(true)}
+          onNavigate={navigate}
+        />
+      );
+    }
     if (path === "/schedule") {
       return (
         <SchedulePage
           snapshot={snapshot}
           oshiIds={oshiIds}
+          liveData={liveData}
           onNavigate={navigate}
         />
       );
@@ -297,6 +335,7 @@ export function App() {
       <HomePage
         snapshot={snapshot}
         oshiIds={oshiIds}
+        liveData={liveData}
         onNavigate={navigate}
         onOpenSubmit={openSubmit}
         onOpenOshi={() => setOshiModalOpen(true)}
@@ -311,6 +350,7 @@ export function App() {
         currentPath={path}
         onNavigate={navigate}
         oshiCount={oshiIds.length}
+        liveCount={liveData?.counts.live}
         onOpenOshi={() => setOshiModalOpen(true)}
         onOpenSubmit={() => openSubmit()}
         livers={snapshot.livers}

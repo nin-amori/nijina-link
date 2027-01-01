@@ -8,6 +8,7 @@ import {
   Home,
   Network,
   Plus,
+  Radio,
   Search,
   Trophy,
   User,
@@ -24,6 +25,7 @@ interface HeaderProps {
   currentPath: string;
   onNavigate: (path: string) => void;
   oshiCount: number;
+  liveCount?: number;
   onOpenOshi?: () => void;
   onOpenSubmit: () => void;
   livers: Liver[];
@@ -36,6 +38,7 @@ export function Header({
   currentPath,
   onNavigate,
   oshiCount,
+  liveCount,
   onOpenOshi,
   onOpenSubmit,
   livers,
@@ -200,6 +203,7 @@ export function Header({
 
   const quickJumpItems = useMemo(
     () => [
+      { path: "/live", label: "現在配信中のライブ", icon: Radio },
       { path: "/livers", label: "ライバー一覧", icon: User },
       { path: "/graph", label: "相関グラフ", icon: Network },
       { path: "/stats", label: "統計・ランキング", icon: BarChart3 },
@@ -484,12 +488,19 @@ export function Header({
     );
   };
 
-  const navItems = [
+  const desktopNavItems = [
     {
       path: "/",
       label: "ホーム",
       icon: Home,
       isActive: (p: string) => p === "/",
+    },
+    {
+      path: "/live",
+      label: "配信中",
+      icon: Radio,
+      isActive: (p: string) => p === "/live",
+      badgeCount: liveCount,
     },
     {
       path: "/graph",
@@ -522,7 +533,10 @@ export function Header({
     },
   ];
 
-  const activeNavKey = navItems.find((item) => item.isActive(currentPath))?.path ?? "/";
+  const mobileNavItems = desktopNavItems.filter((item) => item.path !== "/live");
+
+  const activeNavKey = desktopNavItems.find((item) => item.isActive(currentPath))?.path ?? "/";
+  const activeMobileNavKey = mobileNavItems.find((item) => item.isActive(currentPath))?.path ?? "/";
   const navIndicator = useSlidingIndicator(activeNavKey, navRef);
 
   return (
@@ -561,15 +575,17 @@ export function Header({
                 }}
               />
             )}
-            {navItems.map((item) => {
+            {desktopNavItems.map((item) => {
               const Icon = item.icon;
               const active = item.path === activeNavKey;
+              const hasLiveBadge =
+                item.path === "/live" && typeof item.badgeCount === "number" && item.badgeCount > 0;
               return (
                 <button
                   key={item.path}
                   data-tab-key={item.path}
                   onClick={() => onNavigate(item.path)}
-                  className={`pressable relative z-10 flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold ${
+                  className={`pressable relative z-10 flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-semibold xl:gap-1.5 xl:px-3 xl:text-[13px] ${
                     active
                       ? navIndicator.ready
                         ? "text-white"
@@ -577,12 +593,30 @@ export function Header({
                       : "text-zinc-600 hover:text-zinc-950"
                   }`}
                 >
-                  <Icon
-                    className={`h-3.5 w-3.5 shrink-0 transition-colors duration-200 ${
-                      active ? "text-white" : "text-zinc-400"
-                    }`}
-                  />
+                  <span className="relative inline-flex shrink-0 items-center">
+                    <Icon
+                      className={`h-3.5 w-3.5 shrink-0 transition-colors duration-200 ${
+                        active
+                          ? "text-white"
+                          : hasLiveBadge
+                            ? "text-rose-500"
+                            : "text-zinc-400"
+                      }`}
+                    />
+                    {hasLiveBadge && (
+                      <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 animate-pulse rounded-full bg-rose-500 ring-1 ring-white" />
+                    )}
+                  </span>
                   {item.label}
+                  {hasLiveBadge && (
+                    <span
+                      className={`tabular-nums rounded-full px-1.5 py-0.5 text-[9px] font-bold leading-none ${
+                        active ? "bg-rose-500 text-white" : "bg-rose-100 text-rose-700"
+                      }`}
+                    >
+                      {item.badgeCount}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -619,6 +653,30 @@ export function Header({
                 </div>
               )}
             </div>
+
+            {/* Mobile LIVE quick pill */}
+            <button
+              type="button"
+              onClick={() => onNavigate("/live")}
+              aria-label={`現在配信中のライブ${typeof liveCount === "number" ? `（${liveCount}枠）` : ""}`}
+              className={`pressable inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-bold transition lg:hidden ${
+                currentPath === "/live"
+                  ? "bg-zinc-950 text-white shadow-sm"
+                  : typeof liveCount === "number" && liveCount > 0
+                    ? "bg-rose-600 text-white shadow-sm"
+                    : "border border-zinc-900/10 bg-white text-zinc-700"
+              }`}
+            >
+              <Radio
+                className={`h-3 w-3 shrink-0 ${
+                  typeof liveCount === "number" && liveCount > 0 ? "animate-pulse" : ""
+                }`}
+              />
+              <span>LIVE</span>
+              {typeof liveCount === "number" && (
+                <span className="tabular-nums">{liveCount}</span>
+              )}
+            </button>
 
             {/* Mobile Search Toggle */}
             <button
@@ -711,9 +769,9 @@ export function Header({
         aria-label="モバイルナビゲーション"
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-zinc-900/[0.08] bg-white/92 px-1 pb-[max(env(safe-area-inset-bottom),0.35rem)] pt-1.5 backdrop-blur-xl lg:hidden"
       >
-        {navItems.map((item) => {
+        {mobileNavItems.map((item) => {
           const Icon = item.icon;
-          const active = item.path === activeNavKey;
+          const active = item.path === activeMobileNavKey;
           return (
             <button
               key={item.path}

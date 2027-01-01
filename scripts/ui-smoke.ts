@@ -10,6 +10,7 @@ const VIEWPORTS = [
 
 const ROUTES = [
   "/",
+  "/live",
   "/graph",
   "/schedule",
   "/stats",
@@ -51,7 +52,7 @@ async function main() {
         if (msg.type() === "error") {
           const text = msg.text();
           // Ignore third-party YouTube/avatar CDN network noise in isolated CI sandboxes
-          if (/yt3\.googleusercontent\.com|i\.ytimg\.com/.test(text)) return;
+          if (/yt3\.googleusercontent\.com|yt3\.ggpht\.com|i\.ytimg\.com/.test(text)) return;
           consoleErrors.push(`[${vp.name} ${currentRoute}] console.error: ${text}`);
         }
       });
