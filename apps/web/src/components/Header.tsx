@@ -492,12 +492,14 @@ export function Header({
     {
       path: "/",
       label: "ホーム",
+      mobileLabel: "ホーム",
       icon: Home,
       isActive: (p: string) => p === "/",
     },
     {
       path: "/live",
       label: "配信中",
+      mobileLabel: "配信中",
       icon: Radio,
       isActive: (p: string) => p === "/live",
       badgeCount: liveCount,
@@ -505,12 +507,14 @@ export function Header({
     {
       path: "/graph",
       label: "グラフ・統計",
+      mobileLabel: "グラフ",
       icon: Network,
       isActive: (p: string) => p === "/graph" || p === "/stats",
     },
     {
       path: "/livers",
       label: "ライバー",
+      mobileLabel: "ライバー",
       icon: User,
       isActive: (p: string) =>
         p === "/livers" || p.startsWith("/livers/") || p.startsWith("/pairs/"),
@@ -518,12 +522,14 @@ export function Header({
     {
       path: "/schedule",
       label: "配信・予定",
+      mobileLabel: "配信",
       icon: Calendar,
       isActive: (p: string) => p === "/schedule" || p.startsWith("/streams/"),
     },
     {
       path: "/units",
       label: "ユニット・企画",
+      mobileLabel: "企画",
       icon: Users,
       isActive: (p: string) =>
         p === "/units" ||
@@ -533,10 +539,7 @@ export function Header({
     },
   ];
 
-  const mobileNavItems = desktopNavItems.filter((item) => item.path !== "/live");
-
   const activeNavKey = desktopNavItems.find((item) => item.isActive(currentPath))?.path ?? "/";
-  const activeMobileNavKey = mobileNavItems.find((item) => item.isActive(currentPath))?.path ?? "/";
   const navIndicator = useSlidingIndicator(activeNavKey, navRef);
 
   return (
@@ -654,30 +657,6 @@ export function Header({
               )}
             </div>
 
-            {/* Mobile LIVE quick pill */}
-            <button
-              type="button"
-              onClick={() => onNavigate("/live")}
-              aria-label={`現在配信中のライブ${typeof liveCount === "number" ? `（${liveCount}枠）` : ""}`}
-              className={`pressable inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-bold transition lg:hidden ${
-                currentPath === "/live"
-                  ? "bg-zinc-950 text-white shadow-sm"
-                  : typeof liveCount === "number" && liveCount > 0
-                    ? "bg-rose-600 text-white shadow-sm"
-                    : "border border-zinc-900/10 bg-white text-zinc-700"
-              }`}
-            >
-              <Radio
-                className={`h-3 w-3 shrink-0 ${
-                  typeof liveCount === "number" && liveCount > 0 ? "animate-pulse" : ""
-                }`}
-              />
-              <span>LIVE</span>
-              {typeof liveCount === "number" && (
-                <span className="tabular-nums">{liveCount}</span>
-              )}
-            </button>
-
             {/* Mobile Search Toggle */}
             <button
               ref={mobileToggleRef}
@@ -767,11 +746,13 @@ export function Header({
       {/* Mobile / Tablet Fixed Bottom Navigation */}
       <nav
         aria-label="モバイルナビゲーション"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-zinc-900/[0.08] bg-white/92 px-1 pb-[max(env(safe-area-inset-bottom),0.35rem)] pt-1.5 backdrop-blur-xl lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-zinc-900/[0.08] bg-white/92 px-1 pb-[max(env(safe-area-inset-bottom),0.35rem)] pt-1.5 backdrop-blur-xl lg:hidden"
       >
-        {mobileNavItems.map((item) => {
+        {desktopNavItems.map((item) => {
           const Icon = item.icon;
-          const active = item.path === activeMobileNavKey;
+          const active = item.path === activeNavKey;
+          const hasLiveBadge =
+            item.path === "/live" && typeof item.badgeCount === "number" && item.badgeCount > 0;
           return (
             <button
               key={item.path}
@@ -786,13 +767,20 @@ export function Header({
               {active && (
                 <span className="tab-panel-enter absolute -top-1.5 h-[2px] w-6 rounded-full bg-zinc-950" />
               )}
-              <Icon
-                className={`h-[18px] w-[18px] shrink-0 transition-transform duration-200 ${
-                  active ? "scale-110" : "scale-100"
-                }`}
-              />
+              <span className="relative inline-flex shrink-0 items-center justify-center">
+                <Icon
+                  className={`h-[18px] w-[18px] shrink-0 transition-transform duration-200 ${
+                    active ? "scale-110" : "scale-100"
+                  } ${!active && hasLiveBadge ? "text-rose-500" : ""}`}
+                />
+                {hasLiveBadge && (
+                  <span className="absolute -right-2 -top-1.5 inline-flex min-w-[14px] animate-pulse items-center justify-center rounded-full bg-rose-600 px-1 text-[8px] font-bold leading-[14px] tabular-nums text-white ring-1 ring-white">
+                    {item.badgeCount}
+                  </span>
+                )}
+              </span>
               <span className={`max-w-full truncate text-[10px] tracking-tight ${active ? "font-bold" : "font-medium"}`}>
-                {item.label}
+                {item.mobileLabel}
               </span>
             </button>
           );
