@@ -13,6 +13,7 @@ import {
   verifyUnofficialClipCandidate,
   type KnownSourceStream,
   type RawClipCandidate,
+  type SourceChannelLookupResult,
   type WatchPageMetadata,
 } from "@nijina/graph-engine";
 import {
@@ -370,9 +371,12 @@ async function main() {
   }
 
   let sourceLookupsPerformed = 0;
-  const resolveSourceVideoChannel = async (videoId: string): Promise<string | null> => {
+  const resolveSourceVideoChannelDetailed = async (
+    videoId: string
+  ): Promise<SourceChannelLookupResult> => {
     if (sourceChannelCache.has(videoId)) {
-      return sourceChannelCache.get(videoId) ?? null;
+      const cached = sourceChannelCache.get(videoId) ?? null;
+      return cached ? { status: "resolved", channelId: cached } : { status: "unavailable" };
     }
     sourceLookupsPerformed += 1;
     const html = await fetchTextWithRetry(
@@ -380,9 +384,16 @@ async function main() {
       10000
     );
     await sleep(120);
-    const channelId = html ? (parseWatchPageMetadata(html)?.channelId ?? null) : null;
+    if (!html) {
+      // Null from fetchTextWithRetry can be 404 or transient; avoid caching unverified nulls
+      return { status: "deferred" };
+    }
+    const channelId = parseWatchPageMetadata(html)?.channelId ?? null;
+    if (!channelId) {
+      return { status: "deferred" };
+    }
     sourceChannelCache.set(videoId, channelId);
-    return channelId;
+    return { status: "resolved", channelId };
   };
 
   // Phase 3: Verify candidates against official livers & official channels
@@ -394,7 +405,7 @@ async function main() {
       livers: dataset.livers,
       officialRegistry,
       knownStreamByVideoId,
-      resolveSourceVideoChannel,
+      resolveSourceVideoChannelDetailed,
       maxSourceChecks: 5,
     });
     if (!result.accepted) {

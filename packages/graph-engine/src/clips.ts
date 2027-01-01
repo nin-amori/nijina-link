@@ -105,7 +105,13 @@ export type ClipRejectionReason =
   | "invalid_clip_channel_id"
   | "official_channel_upload"
   | "no_source_video_url"
+  | "source_lookup_deferred"
   | "source_channel_not_official";
+
+export type SourceChannelLookupResult =
+  | { status: "resolved"; channelId: string }
+  | { status: "unavailable" }
+  | { status: "deferred" };
 
 export type VerifyClipResult =
   | { accepted: true; clip: UnofficialClip }
@@ -160,7 +166,7 @@ export function extractSourceVideoUrlsFromDescription(
     if (ownVideoId && videoId === ownVideoId) continue;
 
     const matchIndex = match.index ?? 0;
-    const rawPrefix = description.slice(Math.max(0, matchIndex - 80), matchIndex);
+    const rawPrefix = description.slice(Math.max(0, matchIndex - 140), matchIndex);
     // Stop cue lookback at the end of the previous URL so cues don't bleed across unrelated links
     const prevUrlIdx = Math.max(
       rawPrefix.lastIndexOf("http://"),
@@ -478,7 +484,10 @@ export async function verifyUnofficialClipCandidate(
   options: {
     livers: Liver[];
     officialRegistry: Map<string, OfficialChannelTarget>;
-    resolveSourceVideoChannel: (videoId: string) => Promise<string | null>;
+    resolveSourceVideoChannel?: (videoId: string) => Promise<string | null>;
+    resolveSourceVideoChannelDetailed?: (
+      videoId: string
+    ) => Promise<SourceChannelLookupResult>;
     knownStreamByVideoId?: Map<string, KnownSourceStream>;
     maxSourceChecks?: number;
   }
@@ -520,7 +529,16 @@ export async function verifyUnofficialClipCandidate(
     const known = options.knownStreamByVideoId?.get(src.videoId);
     let resolvedChannelId: string | null = known?.channelId ?? null;
     if (!resolvedChannelId) {
-      resolvedChannelId = await options.resolveSourceVideoChannel(src.videoId);
+      if (options.resolveSourceVideoChannelDetailed) {
+        const lookup = await options.resolveSourceVideoChannelDetailed(src.videoId);
+        if (lookup.status === "deferred") {
+          // Stop rather than falling through to a secondary reference URL in knownStreamByVideoId
+          return { accepted: false, reason: "source_lookup_deferred" };
+        }
+        resolvedChannelId = lookup.status === "resolved" ? lookup.channelId : null;
+      } else if (options.resolveSourceVideoChannel) {
+        resolvedChannelId = await options.resolveSourceVideoChannel(src.videoId);
+      }
     }
     if (!resolvedChannelId) continue;
 

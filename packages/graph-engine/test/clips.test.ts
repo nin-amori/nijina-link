@@ -1070,4 +1070,89 @@ describe("unofficial clip extraction & verification", () => {
       ).participantIds
     ).toEqual(["sho-hoshirube"]);
   });
+
+  it("defers instead of falling through to secondary known streams when primary source lookup is deferred, and keeps long source cues", async () => {
+    const longCuedDesc = [
+      "■元配信 【 朝活じゃない 】 12月31日。ありがとう2026年。昨日のことは何にも覚えてないけどありがとうよいゆめ。ありがとうみんな。【 蝸堂みかる / にじさんじ 】 https://www.youtube.com/live/SRClong0001",
+      "【酒】忘年会だ～～～～～～～～～～ https://www.youtube.com/live/SRCsecond01",
+    ].join("\n");
+    const extracted = extractSourceVideoUrlsFromDescription(longCuedDesc);
+    expect(extracted.map((x) => ({ videoId: x.videoId, hasSourceCue: x.hasSourceCue }))).toEqual([
+      { videoId: "SRClong0001", hasSourceCue: true },
+      { videoId: "SRCsecond01", hasSourceCue: false },
+    ]);
+
+    const deferredRes = await verifyUnofficialClipCandidate(
+      {
+        videoId: "CLPdefer001",
+        title: "ネクタイが結べない星導ショウ【切り抜き】",
+        description:
+          "《元配信》 https://www.youtube.com/live/SRCprimary1\n【歌ってみた】 https://youtu.be/SRCcover001",
+        clipChannelId: UNOFFICIAL_CLIPPER_ID,
+        clipChannelName: "切り抜きch",
+        publishedAt: "2027-01-01T00:00:00Z",
+      },
+      {
+        livers: LIVERS,
+        officialRegistry: REGISTRY,
+        knownStreamByVideoId: new Map([
+          ["SRCcover001", { streamId: "rss-SRCcover001", channelId: ACTIVE_LIVER.youtubeChannelId }],
+        ]),
+        resolveSourceVideoChannelDetailed: async (id) =>
+          id === "SRCprimary1" ? { status: "deferred" } : { status: "unavailable" },
+      }
+    );
+    expect(deferredRes).toEqual({ accepted: false, reason: "source_lookup_deferred" });
+
+    const confirmedNonOfficialFallback = await verifyUnofficialClipCandidate(
+      {
+        videoId: "CLPmulti002",
+        title: "叶の雑談切り抜き",
+        description:
+          "元動画↓ https://youtu.be/SRCother001\nhttps://youtu.be/SRCkanae002",
+        clipChannelId: UNOFFICIAL_CLIPPER_ID,
+        clipChannelName: "切り抜きch",
+        publishedAt: "2027-01-01T00:00:00Z",
+      },
+      {
+        livers: LIVERS,
+        officialRegistry: REGISTRY,
+        knownStreamByVideoId: new Map([
+          ["SRCkanae002", { streamId: "rss-SRCkanae002", channelId: ACTIVE_LIVER.youtubeChannelId }],
+        ]),
+        resolveSourceVideoChannelDetailed: async () => ({
+          status: "resolved",
+          channelId: "UCotherAgencyChannel00001",
+        }),
+      }
+    );
+    expect(confirmedNonOfficialFallback.accepted).toBe(true);
+    if (confirmedNonOfficialFallback.accepted) {
+      expect(confirmedNonOfficialFallback.clip.sourceVideoId).toBe("SRCkanae002");
+    }
+
+    const unavailableFallback = await verifyUnofficialClipCandidate(
+      {
+        videoId: "CLPmulti003",
+        title: "叶の404元動画フォールバックテスト",
+        description:
+          "元動画: https://youtu.be/SRCdeleted1\nアーカイブ: https://youtu.be/SRCkanae003",
+        clipChannelId: UNOFFICIAL_CLIPPER_ID,
+        clipChannelName: "切り抜きch",
+        publishedAt: "2027-01-01T00:00:00Z",
+      },
+      {
+        livers: LIVERS,
+        officialRegistry: REGISTRY,
+        resolveSourceVideoChannelDetailed: async (id) =>
+          id === "SRCdeleted1"
+            ? { status: "unavailable" }
+            : { status: "resolved", channelId: ACTIVE_LIVER.youtubeChannelId },
+      }
+    );
+    expect(unavailableFallback.accepted).toBe(true);
+    if (unavailableFallback.accepted) {
+      expect(unavailableFallback.clip.sourceVideoId).toBe("SRCkanae003");
+    }
+  });
 });

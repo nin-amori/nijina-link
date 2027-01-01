@@ -6,10 +6,12 @@ import {
   verifyUnofficialClipCandidate,
   type KnownSourceStream,
   type RawClipCandidate,
+  type SourceChannelLookupResult,
 } from "@nijina/graph-engine";
 import {
   buildClipChannelFeeds,
   buildYouTubePlaylistFeeds,
+  classifySourceLookupHttpStatus,
   computeDiffEntries,
   decodeXmlEntities,
   normalizePollerDescription,
@@ -298,48 +300,66 @@ async function pollUnofficialClips(
 
     const cacheRows = await db
       .prepare(
-        `SELECT video_id, channel_id FROM source_video_cache WHERE video_id IN (${placeholders})`
+        `SELECT video_id, channel_id FROM source_video_cache WHERE video_id IN (${placeholders}) AND channel_id IS NOT NULL`
       )
       .bind(...chunk)
-      .all<{ video_id: string; channel_id: string | null }>();
+      .all<{ video_id: string; channel_id: string }>();
     for (const row of cacheRows.results ?? []) {
-      cachedSourceChannel.set(row.video_id, row.channel_id);
+      if (row.channel_id) {
+        cachedSourceChannel.set(row.video_id, row.channel_id);
+      }
     }
   }
 
-  const newCacheEntries: Array<{ videoId: string; channelId: string | null }> = [];
-  const resolveSourceVideoChannel = async (videoId: string): Promise<string | null> => {
-    if (cachedSourceChannel.has(videoId)) {
-      return cachedSourceChannel.get(videoId) ?? null;
+  const newCacheEntries: Array<{ videoId: string; channelId: string }> = [];
+  const lookupResults = new Map<string, SourceChannelLookupResult>();
+  const resolveSourceVideoChannelDetailed = async (
+    videoId: string
+  ): Promise<SourceChannelLookupResult> => {
+    const cached = cachedSourceChannel.get(videoId);
+    if (cached) {
+      return { status: "resolved", channelId: cached };
+    }
+    const previousInRun = lookupResults.get(videoId);
+    if (previousInRun) {
+      return previousInRun;
     }
     if (stats.sourceLookupsPerformed >= MAX_SOURCE_LOOKUPS) {
-      return null;
+      return { status: "deferred" };
     }
     stats.sourceLookupsPerformed += 1;
     const abortController = new AbortController();
     const timeoutId = setTimeout(() => abortController.abort(), FEED_TIMEOUT_MS);
-    let resolvedChannelId: string | null = null;
+    let outcome: SourceChannelLookupResult = { status: "deferred" };
     try {
       const res = await fetch(`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`, {
         signal: abortController.signal,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (compatible; nijina-link-poller/0.2; +https://nijina.link)",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
           "Accept-Language": "ja,en;q=0.9",
         },
       });
       if (res.ok) {
         const html = await res.text();
-        resolvedChannelId = parseWatchPageMetadata(html)?.channelId ?? null;
+        const channelId = parseWatchPageMetadata(html)?.channelId ?? null;
+        if (channelId) {
+          outcome = { status: "resolved", channelId };
+          cachedSourceChannel.set(videoId, channelId);
+          newCacheEntries.push({ videoId, channelId });
+        }
+      } else {
+        outcome = { status: classifySourceLookupHttpStatus(res.status) };
       }
     } catch {
-      resolvedChannelId = null;
+      outcome = { status: "deferred" };
     } finally {
       clearTimeout(timeoutId);
     }
-    cachedSourceChannel.set(videoId, resolvedChannelId);
-    newCacheEntries.push({ videoId, channelId: resolvedChannelId });
-    return resolvedChannelId;
+    if (outcome.status !== "deferred") {
+      lookupResults.set(videoId, outcome);
+    }
+    return outcome;
   };
 
   const acceptedClips: Array<{ clipChannelId: string; statement: D1PreparedStatement }> = [];
@@ -362,7 +382,7 @@ async function pollUnofficialClips(
       livers,
       officialRegistry,
       knownStreamByVideoId,
-      resolveSourceVideoChannel,
+      resolveSourceVideoChannelDetailed,
       maxSourceChecks: 4,
     });
     if (!result.accepted) {

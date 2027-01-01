@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildClipChannelFeeds,
   buildYouTubePlaylistFeeds,
+  classifySourceLookupHttpStatus,
   computeDiffEntries,
   decodeXmlEntities,
   parseYouTubeRssXml,
@@ -382,5 +383,13 @@ describe("poller RSS parsing and diff-only D1 writes", () => {
 
     const clamped = selectBatchSlot(["a", "b", "c"], 0, -5000, 0);
     expect(clamped).toEqual({ slot: 0, numBatches: 3, batch: ["a"] });
+  });
+
+  it("classifies 404/410 watch lookups as unavailable and transient statuses as deferred", () => {
+    expect(classifySourceLookupHttpStatus(404)).toBe("unavailable");
+    expect(classifySourceLookupHttpStatus(410)).toBe("unavailable");
+    expect(classifySourceLookupHttpStatus(429)).toBe("deferred");
+    expect(classifySourceLookupHttpStatus(500)).toBe("deferred");
+    expect(classifySourceLookupHttpStatus(503)).toBe("deferred");
   });
 });

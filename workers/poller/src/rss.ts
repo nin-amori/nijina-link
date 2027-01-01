@@ -219,3 +219,15 @@ export function computeDiffEntries(
     unchangedSkipped,
   };
 }
+
+/**
+ * Classifies non-OK HTTP responses from YouTube watch-page source lookups:
+ * 404/410 indicate a permanently unavailable video (safe to skip to next URL),
+ * while rate-limits (429) and server errors (5xx) are transient and must defer.
+ */
+export function classifySourceLookupHttpStatus(status: number): "unavailable" | "deferred" {
+  if (status === 404 || status === 410) {
+    return "unavailable";
+  }
+  return "deferred";
+}
