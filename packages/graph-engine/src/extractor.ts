@@ -1354,7 +1354,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/進撃の巨人|attack\s*on\s*titan/i, "進撃の巨人"],
   [/mega\s*man|ロックマン/i, "ロックマン"],
   [/ドンキーコング|donkey\s*kong/i, "ドンキーコング"],
-  [/nintendo\s*switch\s*sports/i, "Nintendo Switch Sports"],
+  [/nintendo\s*switch\s*(?:sports(?:\s*resort)?|resort)/i, "Nintendo Switch Sports"],
   [/地獄アパート/i, "地獄アパート"],
   [/\bratshaker(?:tm)?\b/i, "RATSHAKER"],
   [/rec:?\s*rewind/i, "REC:REWIND"],
@@ -1571,6 +1571,11 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/はーとふる彼氏|hatoful\s*boyfriend/i, "はーとふる彼氏"],
   [/\bdjmax\b/i, "DJMAX"],
   [/\bfootsies\b/i, "FOOTSIES"],
+  [/\btoheart\b/i, "ToHeart"],
+  [/i'?m\s+on\s+observation\s+duty/i, "I'm on Observation Duty"],
+  [/ドキドキサバイバル/i, "ドキドキサバイバル"],
+  [/santa\s*simulator/i, "Santa Simulator"],
+  [/(?:【|『|「|\[)\s*夜勤事件\s*(?:】|』|」|\])/, "夜勤事件"],
 ];
 
 export interface InferGameTagOptions {
@@ -1632,14 +1637,17 @@ function inferNijiQuadraGameTag(
 }
 
 const EXPLICIT_PLAYING_GAME_RE =
-  /(?:プレイ中のゲーム|・\s*ゲーム)\s*[：:]\s*([^\n※]+?)(?=\s+https?:|\s+編集[：:]|\s+※|\s+\S+\s*[：:]\s*@|$)/i;
+  /(?:(?:プレイ中のゲーム|・\s*ゲーム)\s*[：:]\s*([^\n※]+?)(?=\s+https?:|\s+編集[：:]|\s+※|\s+\S+\s*[：:]\s*@|$)|(?:プレイしたゲーム|遊んだゲーム|今回利用させていただいたゲーム(?:はこちら)?)(?:\s*[：:]|\s+)\s*([^\n※]+?)(?=\s+ゲームURL|\s+https?:|\s+編集[：:]|\s+※|$))/i;
 const EXPLICIT_STEAM_GAME_URL_RE =
   /(?:プレイ中のゲーム|プレイゲーム|遊んだゲーム|Game)[：:]\s*(https?:\/\/store\.steampowered\.com\/app\/\d+\/[^\s]+)/i;
+const FRAMED_STEAM_BLOCK_RE =
+  /(?:={4,}|୨୧[┈\-─]{4,}୨୧)\s*([^=୨୧\n]{2,100}?)\s+https?:\/\/store\.steampowered\.com\/app\/\d+\/[^\s]+\s*(?:={4,}|୨୧[┈\-─]{4,}୨୧)/i;
+const SINGLE_STEAM_URL_RE = /https?:\/\/store\.steampowered\.com\/app\/\d+/gi;
 const OPENING_PLAYS_GAME_RE =
   /^.{0,120}?\bplays\s+([A-Za-z0-9][A-Za-z0-9:\s'’.-]{1,40}?)(?=\s+[『「【(]|\s+https?:|\s*[.!?\n]|$)/i;
 const OPENING_BRACKET_GAME_RE = /^\s*【\s*([^】]{2,40})\s*】/;
 const EXPLICIT_DESC_GAME_HASHTAG_RE =
-  /#(?:にじ(?:さんじ)?lol|minecraft|valorant|apex|mahjongsoul|cursedcompanions)\b/gi;
+  /#(?:にじ(?:さんじ)?lol|minecraft|valorant|apex|mahjongsoul|cursedcompanions|japaneseramensimulator)\b/gi;
 
 function matchGameTagRules(normalizedText: string): string | undefined {
   for (const [re, tag] of GAME_TAG_RULES) {
@@ -1657,8 +1665,9 @@ function inferGameTagFromDescription(description: string): string | undefined {
   if (!normalizedDesc) return undefined;
 
   const playingMatch = normalizedDesc.match(EXPLICIT_PLAYING_GAME_RE);
-  if (playingMatch?.[1]) {
-    const tag = matchGameTagRules(playingMatch[1]);
+  const playingGameText = playingMatch?.[1] ?? playingMatch?.[2];
+  if (playingGameText) {
+    const tag = matchGameTagRules(playingGameText);
     if (tag) return tag;
   }
 
@@ -1666,6 +1675,14 @@ function inferGameTagFromDescription(description: string): string | undefined {
   if (steamUrlMatch?.[1]) {
     const tag = matchGameTagRules(steamUrlMatch[1]);
     if (tag) return tag;
+  }
+
+  if ((normalizedDesc.match(SINGLE_STEAM_URL_RE)?.length ?? 0) === 1) {
+    const framedSteamMatch = normalizedDesc.match(FRAMED_STEAM_BLOCK_RE);
+    if (framedSteamMatch?.[1]) {
+      const tag = matchGameTagRules(framedSteamMatch[1]);
+      if (tag) return tag;
+    }
   }
 
   const playsMatch = normalizedDesc.match(OPENING_PLAYS_GAME_RE);

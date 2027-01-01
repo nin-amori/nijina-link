@@ -3367,6 +3367,58 @@ describe("inferGameTag", () => {
     expect(inferGameTag("(FOOTSIES) 3-GU MAIN KAKI【NIJISANJI ID】")).toBe("FOOTSIES");
   });
 
+  it("matches Loop 150 game titles and safe description metadata cues without false positives", () => {
+    expect(
+      inferGameTag("初恋と学園ラブコメと咎人と【にじさんじ /伏見ガク/ネタバレあり】", undefined, "collab", {
+        description:
+          "プレイしたゲーム ToHeart ゲームURL https://store.steampowered.com/app/3380520/ToHeart/?l=japanese",
+      })
+    ).toBe("ToHeart");
+    expect(
+      inferGameTag("宣告、あるいはテスト配信", undefined, "live", {
+        description:
+          "今回利用させていただいたゲームはこちら 「I'm on Observation Duty」：https://store.steampowered.com/app/1046820/Im_on_Observation_Duty/?l=japanese",
+      })
+    ).toBe("I'm on Observation Duty");
+    expect(
+      inferGameTag("攻略するまで帰らない！【#ドキサバきらモインゴ】", undefined, "collab", {
+        description: "遊んだゲーム 【ドキドキサバイバル 海辺のsecret】PS2",
+      })
+    ).toBe("ドキドキサバイバル");
+    expect(inferGameTag("【Nintendo Switch Resort】偽物はどっち？ 【にじさんじ/鈴原るる】")).toBe(
+      "Nintendo Switch Sports"
+    );
+    expect(
+      inferGameTag("激熱Coolラーメン #shorts #にじさんじ", undefined, "live", {
+        description:
+          "====================== Japanese Ramen Simulator https://store.steampowered.com/app/4968640/Japanese_Ramen_Simulator/ ======================",
+      })
+    ).toBe("Japanese Ramen Simulator");
+    expect(
+      inferGameTag("味玉に何もかもを破壊される加賀美ハヤト", undefined, "live", {
+        description: "#japaneseramensimulator #加賀美ハヤト #にじさんじ",
+      })
+    ).toBe("Japanese Ramen Simulator");
+    expect(
+      inferGameTag("【 サンタさんの1日 】one day vlog【魔使マオ/にじさんじ】", undefined, "live", {
+        description:
+          "୨୧┈┈┈┈┈┈┈┈┈୨୧ Santa Simulator : Christmas Factory https://store.steampowered.com/app/4193510/Santa_Simulator_Christmas_Factory/ ୨୧┈┈┈┈┈┈┈┈┈୨୧",
+      })
+    ).toBe("Santa Simulator");
+    expect(
+      inferGameTag("深夜のコンビニバイトで暴言と悲鳴が止まらないエリート令嬢の『夜勤事件』まとめ")
+    ).toBe("夜勤事件");
+    expect(
+      inferGameTag("マジの夜勤事件 2026年末 ～みんなの夜勤エピソードを偲ぶ～【にじさんじ/ジョー・力一】")
+    ).toBeUndefined();
+    expect(
+      inferGameTag("10分で分かる梢桃音【にじさんじ / 公式】", undefined, "anniversary", {
+        description:
+          "＝＝＝ ドキドキAI尋問ゲーム完全版 https://store.steampowered.com/app/2844700/AI/ ＝＝＝＝＝ 『つぐのひ』 https://store.steampowered.com/app/1322300/_/ ＝＝＝",
+      })
+    ).toBeUndefined();
+  });
+
   it("returns undefined for unmatched text", () => {
     expect(inferGameTag("雑談しながらお茶を飲む枠")).toBeUndefined();
   });

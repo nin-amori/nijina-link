@@ -1630,6 +1630,19 @@
   - `inferGameTag` 未分類タイトル・明示ラベル補完（`ToHeart`・`I'm on Observation Duty`・`Japanese Ramen Simulator`・`MIMESIS`・`遊んだゲーム 【ドキドキサバイバル 海辺のsecret】`・`Nintendo Switch Resort` 等）および `rss-RaSjYj4Hv2M` 概要欄追従点検
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 150（2027-01-01）— 日次自律ループ: `inferGameTag` 新規 5 タイトル＋明示ラベル／単一 Steam 枠ブロック／ハッシュタグ補完（11 配信）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,280` 件・D1切り抜き `709` 件・公開配信 `6,539` 件 / `13,023` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `40` インサイト・`gameTag` `2,667 / 6,539` 件・メン限混入 `0` 件・Loop 149 対象 `rss-kTdseqmKD6M`・`rss-5ZHCUlXvb8w` および制作クレジット誤検出除去 `8` 件の本番反映を確認）、`/api/live`（`200`: 配信中 `17` 件・予定 `25` 件）・`/api/clips`（`200`: `total: 709` 件）・`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）。未解決 Issue は `#18`（`9acb5f0` 時点の `/live` モバイル横溢れ検知・直後の `47e5dfc` ＆ Loop B `53122458769` 成功で本番復旧済み）1 件のみ。なお `rss-RaSjYj4Hv2M` 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,539` 配信の `inferGameTag` 監査において、① `rss-mE5gFrdLI6k`（`プレイしたゲーム ToHeart`）・`rss-tGN3P2eIBak`（`遊んだゲーム 【ドキドキサバイバル 海辺のsecret】PS2`）・`rss-7EgpjbeDsBE` / `rss-Eym5bqOGfdU`（`今回利用させていただいたゲームはこちら 「I'm on Observation Duty...」`）の無コロン/新規ゲーム表記漏れ、② `rss-HApRrT2_LKA`（`【Nintendo Switch Resort】`）の表記揺れ漏れ、③ `rss--LjZp06LOe0`・`rss-Rvgrt0fTwvk`・`rss-8CY4lNqRnd8`・`rss-ojfskffwRKA`（区切り枠内単一 Steam URL ブロック）および `rss-WtCjxhpE-78`（`#japaneseramensimulator`）・`rss-xvCWTIXQ3Bo`（`『夜勤事件』`）の `11` 配信が未分類だった点を特定
+- **ゲームタグ抽出・テスト改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `GAME_TAG_RULES` の `Nintendo Switch Sports` を `Nintendo Switch Resort` 対応へ拡張し、`ToHeart`・`I'm on Observation Duty`・`ドキドキサバイバル`・`Santa Simulator`・括弧限定 `夜勤事件`（`マジの夜勤事件` 雑談枠誤爆防止）を追加
+  - `EXPLICIT_PLAYING_GAME_RE` へ `プレイしたゲーム`・`遊んだゲーム`・`今回利用させていただいたゲーム(?:はこちら)?`（空白区切り対応）を追加し、`EXPLICIT_DESC_GAME_HASHTAG_RE` へ `japaneseramensimulator` を追加
+  - `inferGameTagFromDescription` へ「概要欄内の Steam URL が 1 件のみ、かつ `====` / `୨୧┈┈୨୧` 枠内にゲーム名＋Steam URL がある」場合のみ照合する `FRAMED_STEAM_BLOCK_RE` を追加（複数ゲーム列挙の `rss-rgPEA7_QRzo` 等や雑談の `rss-LcYeArUXTNw` は除外維持）
+  - 本番 `6,539` 配信・`709` 切り抜き全件照合で **新規ゲームタグ補完 `+11` 件・既存タグ変更 `0` 件・誤検出 `0` 件** を確認し、`extractor.test.ts` に単体回帰テスト 1 件（`10` アサーション）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 246/246 PASS**）、`pnpm run build` PASS（ローカル `6,533` 配信 / `12,879` エッジ / 越境 `3,353` / `40` インサイト / `gameTag` `2,695` 件 / `sitemap.xml` `19,755` URL / メン限混入 `0` 件 / Worker SSR `1,569.36 kB`・クライアントエントリ `466.04 kB`・gzip `130.99 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6539 -> 6533`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で対象 `11` 配信（`rss-mE5gFrdLI6k` `ToHeart`・`rss-7EgpjbeDsBE` / `rss-Eym5bqOGfdU` `I'm on Observation Duty`・`rss-tGN3P2eIBak` `ドキドキサバイバル`・`rss-HApRrT2_LKA` `Nintendo Switch Sports`・`rss--LjZp06LOe0` / `rss-WtCjxhpE-78` `Japanese Ramen Simulator`・`rss-Rvgrt0fTwvk` `MIMESIS`・`rss-8CY4lNqRnd8` `Street Fighter 6`・`rss-ojfskffwRKA` `Santa Simulator`・`rss-xvCWTIXQ3Bo` `夜勤事件`）の本番反映確認
+  - `/live` ページおよび新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
