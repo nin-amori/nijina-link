@@ -134,6 +134,7 @@ const DISTINCTIVE_HIRAGANA_SUBSTRINGS = new Set([
   "ほんひま",
   "ふわっち",
   "あまみゃ",
+  "あみゃ",
   "ぷてち",
   "はかちぇ",
   "しいしい",
@@ -583,8 +584,10 @@ function matchesCandidateName(
 
   if (HIRAGANA_PURE_RE.test(c) && c.length <= 4) {
     const escaped = escapeRegExp(c);
-    const suffixBoundary =
-      c.length === 4
+    const hasTrailingHonorific = /(?:さん|ちゃん|くん)$/.test(c);
+    const suffixBoundary = hasTrailingHonorific
+      ? `(?!${ALL_JA_CHAR_CLASS})|(?=[とのがをはも]|${JAPANESE_HONORIFICS})`
+      : c.length === 4
         ? `(?!${ALL_JA_CHAR_CLASS})|(?=${JAPANESE_HONORIFICS}|と(?![\\u3040-\\u309F]))`
         : `(?!${ALL_JA_CHAR_CLASS})|(?=${JAPANESE_HONORIFICS})`;
     const re = new RegExp(
@@ -1105,6 +1108,13 @@ export function extractCollaborators(
           reasons.push(`name:${candidate}`);
           break;
         }
+      }
+      if (
+        reasons.length === 0 &&
+        liver.id === "yuhi-riri" &&
+        new RegExp(`(?<!${KATAKANA_CHAR_CLASS})リリと(?:踊|歌|コラボ)`).test(rawNoUrl)
+      ) {
+        reasons.push("name:リリ");
       }
     }
 

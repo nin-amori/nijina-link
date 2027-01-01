@@ -674,5 +674,23 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["isumi-shirose", "reo-sumeragi", "tsubasa-hanakago", "yuno-shinomiya"],
     "expectedExcluded": false
+  },
+  {
+    "id": "distinctive-hiragana-amya-and-ono-san-particle",
+    "title": "シェアハウスでも泣かないあみゃ🎐👻【手描き切り抜き】 #vtuber #にじさんじ #切り抜き #shorts",
+    "description": "",
+    "hostLiverId": "yuika-shiina",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["kokoro-amamiya", "yuika-shiina"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "riri-senpai-and-riri-to-dance-with-riripi-credit-guard",
+    "title": "【ドカメロ】ぷりんが思うリリ先輩のすっきゃねんななとこ🍮💌#にじさんじ #切り抜き #ぷりんららもーど",
+    "description": "編集🎥：えぬ 様",
+    "hostLiverId": "purin-lala-mode",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["purin-lala-mode", "yuhi-riri"],
+    "expectedExcluded": false
   }
 ]

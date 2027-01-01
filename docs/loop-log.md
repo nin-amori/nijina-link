@@ -1679,6 +1679,19 @@
   - 新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度点検（`rss-GdBa3WcfS_I` の `あみゃ` 補完・`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 154（2027-01-01）— 日次自律ループ: コラボ抽出精度改善（`あみゃ` / `リリ先輩` / `リリと(踊|歌|コラボ)` / 敬称付きひらがな助詞境界 `おのさんも`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,327` 件・D1切り抜き `723` 件・公開配信 `6,557` 件 / `13,052` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `41` インサイト・`gameTag` `2,678 / 6,557` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名）、`/api/live`（`200`: 配信中 `24` 件・予定 `28` 件・メン限混入 `0` 件）、`/api/clips`（`200`: 全 `723` 件取得確認・メン限混入 `0` 件）、`/api/metrics`・`/feed.xml`・`/sitemap.xml`・`/live`（すべて `200`）、および本番 UI スモーク `pnpm run smoke:ui`（**`26/26` 全パス**、Loop 153 `/live` デスクトップ/モバイル 390px 含む）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run（`Loop C` 1 件・`Loop B` 4 件）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,557` 配信・`723` 切り抜き全件のコラボ抽出監査において、① `rss-GdBa3WcfS_I`（`シェアハウスでも泣かないあみゃ🎐👻`、`yuika-shiina`）で `kokoro-amamiya` の通称 `あみゃ` が未登録・非敬称境界により抽出漏れ、② `rss-Xda_tLACMPk`（`ぷりんが思うリリ先輩のすっきゃねんななとこ`、`purin-lala-mode`）および `rss-LE_CjuJWpyc`（`リリと踊ったよ`、`mugi-ienaga`）で `yuhi-riri` の `リリ先輩` / `リリと踊ったよ` が抽出漏れ（一方 bare `リリ` では `rss-FPwDkojmaTI` 概要欄の `Story＆Supervisor：リリぴ` へ誤爆リスクあり）、③ `rss-MlNfvU8FOLI`（`おのさんもおののいているか`、`iruka-kokonami`）で `onotora` の通称 `おのさん` が未登録かつ 4 文字敬称付きひらがな末尾の助詞 `も` 境界に阻まれ抽出漏れしていた計 `4` 配信を特定した
+- **抽出精度・マスタ・テスト改善（`data/livers/jp.yaml`, `packages/graph-engine/src/extractor.ts`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `data/livers/jp.yaml` に `kokoro-amamiya` の `あみゃ`、`yuhi-riri` の `リリ先輩`、`onotora` の `おのさん` を追加（検索・抽出共通化）
+  - `packages/graph-engine/src/extractor.ts` の `DISTINCTIVE_HIRAGANA_SUBSTRINGS` に `"あみゃ"` を追加、`matchesCandidateName` の 3〜4 文字ひらがな分岐で末尾に敬称（`さん`/`ちゃん`/`くん`）を含む場合は直後の助詞（`と`/`の`/`が`/`を`/`は`/`も`）を許可し `おのさんも` 等を救済、さらに `extractCollaborators` で `yuhi-riri` 限定の `(?<![\u30A0-\u30FFー])リリと(?:踊|歌|コラボ)` 照合を追加（`リリぴ` 制作クレジット誤検出を回避）
+  - ローカル `data/streams/rss-streams.yaml` の `rss-LE_CjuJWpyc` を更新し、本番全 `6,557` 配信照合で **対象 `4` 配信（`rss-GdBa3WcfS_I`, `rss-Xda_tLACMPk`, `rss-LE_CjuJWpyc`, `rss-MlNfvU8FOLI`）のみ補完・意図しない差分 `0` 件** を確認
+  - `data/golden-set/collab-extraction.json` に `2` ケース（計 `71` ケース）、`extractor.test.ts` に回帰テスト `1` 件（`5` アサーション、計 `156` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 250/250 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `40` インサイト / `sitemap.xml` `19,804` URL / Worker SSR `1,571.25 kB`・クライアントエントリ `466.10 kB`・gzip `131.02 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で `rss-GdBa3WcfS_I`（`kokoro-amamiya`, `yuika-shiina`）・`rss-Xda_tLACMPk`（`purin-lala-mode`, `yuhi-riri`）・`rss-LE_CjuJWpyc`（`mugi-ienaga`, `yuhi-riri`）・`rss-MlNfvU8FOLI`（`iruka-kokonami`, `onotora`）の本番反映確認
+  - 新着配信・切り抜き・`/live` に対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

@@ -3646,3 +3646,59 @@ describe("mergeStreamsBalanced", () => {
     expect(merged[0].publishedAt >= merged[merged.length - 1].publishedAt).toBe(true);
   });
 });
+
+describe("amya, riri-senpai, riri-to, and ono-san collaborator extraction", () => {
+  const dataset = loadMasterDataset(dataDir);
+
+  it("extracts あみゃ, リリ先輩, リリと踊ったよ, and おのさんも while guarding リリぴ credits", () => {
+    const amyaClip = extractCollaborators(
+      {
+        title: "シェアハウスでも泣かないあみゃ🎐👻【手描き切り抜き】 #vtuber #にじさんじ #切り抜き #shorts",
+        description: "",
+        hostLiverId: "yuika-shiina",
+      },
+      dataset.livers
+    );
+    expect(amyaClip.participantIds.sort()).toEqual(["kokoro-amamiya", "yuika-shiina"]);
+
+    const ririSenpai = extractCollaborators(
+      {
+        title: "【ドカメロ】ぷりんが思うリリ先輩のすっきゃねんななとこ🍮💌#にじさんじ #切り抜き #ぷりんららもーど",
+        description: "",
+        hostLiverId: "purin-lala-mode",
+      },
+      dataset.livers
+    );
+    expect(ririSenpai.participantIds.sort()).toEqual(["purin-lala-mode", "yuhi-riri"]);
+
+    const ririToDance = extractCollaborators(
+      {
+        title: "プロポーズ/なとり リリと踊ったよ💐🎶【家長むぎ/にじさんじ】 #vtuber #踊ってみた",
+        description: "",
+        hostLiverId: "mugi-ienaga",
+      },
+      dataset.livers
+    );
+    expect(ririToDance.participantIds.sort()).toEqual(["mugi-ienaga", "yuhi-riri"]);
+
+    const riripiCreditGuard = extractCollaborators(
+      {
+        title: "【MV】ちゅいんくる・ぷりんせす／星川サラ【オリジナル曲】",
+        description: "MV：studio Lit. Story＆Supervisor：リリぴ〈studio Lit.〉",
+        hostLiverId: "sara-hoshikawa",
+      },
+      dataset.livers
+    );
+    expect(riripiCreditGuard.participantIds).toEqual(["sara-hoshikawa"]);
+
+    const onoSanClip = extractCollaborators(
+      {
+        title: "おのさんもおののいているか #にじさんじ #shorts",
+        description: "にじさんじ所属、Y4T4の小々波いるかです",
+        hostLiverId: "iruka-kokonami",
+      },
+      dataset.livers
+    );
+    expect(onoSanClip.participantIds.sort()).toEqual(["iruka-kokonami", "onotora"]);
+  });
+});
