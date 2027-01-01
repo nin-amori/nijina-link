@@ -691,4 +691,60 @@ describe("unofficial clip extraction & verification", () => {
     expect(refreshedNightmare.participantIds).toEqual(["lunlun"]);
     expect(refreshedNightmare.gameTag).toBe("GTA V");
   });
+
+  it("refreshes clips to infer NIJISANJI 7 Colors Card Game, PHOGS!, and Mage Arena", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const baseClip: UnofficialClip = {
+      id: "clip-TESTgame001",
+      youtubeVideoId: "TESTgame001",
+      title: "【にじなな】自身のIRIS ONEを自引き【切り抜き/にじさんじ】",
+      description: "",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "arfjztqdGKk",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=arfjztqdGKk",
+      sourceChannelId: "UCSFCh5NL4qXrAy9u-u2lX3g",
+      sourceChannelKind: "liver",
+      sourceLiverId: "kuzuha",
+      participantIds: ["kuzuha"],
+      publishedAt: "2026-12-31T08:00:07Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    expect(refreshAutoSyncedClipMetadata(baseClip, repoLivers).gameTag).toBe(
+      "NIJISANJI 7 Colors Card Game"
+    );
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-TESTphogs01",
+          youtubeVideoId: "TESTphogs01",
+          title: "#ののとみか ｲｯﾇの流儀",
+          description: "元配信 PHOGS! コラボ",
+          sourceLiverId: "mikaru-kadou",
+          participantIds: ["mikaru-kadou", "nonoha-togawa"],
+        },
+        repoLivers
+      ).gameTag
+    ).toBe("PHOGS!");
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-TESTmage001",
+          youtubeVideoId: "TESTmage001",
+          title: "魔法使いに槍(？)で挑むマグル笹木",
+          description: "元配信 Mage Arena ８人で魔法使いやる。",
+          sourceLiverId: "saku-sasaki",
+          participantIds: ["saku-sasaki"],
+        },
+        repoLivers
+      ).gameTag
+    ).toBe("Mage Arena");
+  });
 });

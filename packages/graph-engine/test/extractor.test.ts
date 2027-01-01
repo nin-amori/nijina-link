@@ -3134,6 +3134,27 @@ describe("inferGameTag", () => {
     expect(inferGameTag("Bipedal robot modeling stream")).toBeUndefined();
   });
 
+  it("matches Loop 145 game titles, Steam URL fallback, and bracketed 爆弾解除 without false positives", () => {
+    expect(inferGameTag("【にじなな開封】2027年最初の運試し！！！")).toBe(
+      "NIJISANJI 7 Colors Card Game"
+    );
+    expect(inferGameTag("【マリオスポーツミックス】ヤシロ&ササキのレバガチャダイパン #56")).toBe(
+      "マリオスポーツミックス"
+    );
+    expect(inferGameTag("【爆弾解除 】ししょーがいれば大体のコトは大丈夫！！")).toBe(
+      "Keep Talking and Nobody Explodes"
+    );
+    expect(inferGameTag("雑談で爆弾解除の話をした")).toBeUndefined();
+    expect(inferGameTag("Mage Arena ８人で魔法使いやる。")).toBe("Mage Arena");
+    expect(inferGameTag("PHOGS! 協力プレイ")).toBe("PHOGS!");
+    expect(
+      inferGameTag("I'M BEING TAKEN AWAY I NEED AN ADULT.", undefined, "live", {
+        description:
+          "That's the thing, I am an adult. Game: https://store.steampowered.com/app/2593900/Chillas_Art_The_Kidnap/ #vtuber",
+      })
+    ).toBe("誘拐事件");
+  });
+
   it("returns undefined for unmatched text", () => {
     expect(inferGameTag("雑談しながらお茶を飲む枠")).toBeUndefined();
   });

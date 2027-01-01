@@ -1566,6 +1566,18 @@
   - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）の概要欄追記追従、および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 145（2027-01-01）— 日次自律ループ: Steam URL ゲームタグフォールバック＆`inferGameTag` 拡充（`にじなな`/`マリオスポーツミックス`/`Mage Arena`/`PHOGS!`/`【爆弾解除】`/`Chillas_Art_The_Kidnap`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,232` 件・D1切り抜き `702` 件・公開配信 `6,520` 件 / `13,019` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`〔D1 `submissions`: `verified_tier1` + `hold` `2` 件・`pending` `0` 件〕）、`/api/snapshot`（`200`: `40` インサイト・`gameTag` `2,635 / 6,520` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名・Loop 144 対象 `12` 配信すべての本番反映を確認）、`/api/clips`（`200`: `total: 702` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 5 run（すべて `Loop B`）Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,520` 配信・`702` 切り抜き全件の `inferGameTag` 点検において、① `rss-_hPzG6qw0kc` が概要欄 `Game: https://store.steampowered.com/app/2593900/Chillas_Art_The_Kidnap/` のみ記載していたため `誘拐事件` 未分類となっていた点、② `cur-kSL7j16lENc`（`【爆弾解除 】ししょーがいれば...`）が `Keep Talking and Nobody Explodes` 未分類、`cur-knlAAaEPJeE`（`【マリオスポーツミックス】...`）が未分類、③ `にじなな` / `NIJISANJI 7 Colors Card Game` 関連（配信 `6` 件・切り抜き `3` 件）、切り抜き `clip-xU_sWthvHgQ`（`PHOGS!`）・`clip-qh6riCLe3V4`（`Mage Arena`）が未分類となっていた点を特定
+- **ゲームタグ・テスト改善（`packages/graph-engine/src/extractor.ts`, `packages/graph-engine/test/extractor.test.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `inferGameTagFromDescription` に `EXPLICIT_STEAM_GAME_URL_RE` を追加し、`Game: https://store.steampowered.com/app/...` 形式の明示 Steam ストア URL からも安全にゲームタグを推論できるよう改善
+  - `GAME_TAG_RULES` に `NIJISANJI 7 Colors Card Game`・`マリオスポーツミックス`・`Mage Arena`・`PHOGS!` を追加し、`誘拐事件` に `chillas?_?art_?the_?kidnap\b`、`Keep Talking and Nobody Explodes` に括弧限定 `(?:【|\[)\s*爆弾解除\s*(?:】|\])` を追加
+  - 本番 `6,520` 配信・`702` 切り抜き全件照合で **配信 `+9` 件・切り抜き `+5` 件のゲームタグ補完（既存変更・誤検出 `0` 件）** を確認し、`extractor.test.ts`（`140` テスト）および `clips.test.ts`（`16` テスト）に回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 230/230 PASS**）、`pnpm run build` PASS（ローカル `6,514` 配信 / `12,879` エッジ / 越境 `3,353` / `41` インサイト / `sitemap.xml` `19,735` URL / メン限混入 `0` 件 / Worker SSR `1,553.60 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6520 -> 6514`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot`・`/api/clips` 上で `NIJISANJI 7 Colors Card Game`（`rss-7U_mdvy8d8w` 等 6 配信・`clip-qUZW9EYddBc` 等 3 切り抜き）・`cur-kSL7j16lENc`（`Keep Talking and Nobody Explodes`）・`cur-knlAAaEPJeE`（`マリオスポーツミックス`）・`rss-_hPzG6qw0kc`（`誘拐事件`）・`clip-xU_sWthvHgQ`（`PHOGS!`）・`clip-qh6riCLe3V4`（`Mage Arena`）の本番反映確認
+  - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）の概要欄追記追従、および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

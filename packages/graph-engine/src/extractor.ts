@@ -1446,7 +1446,10 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/(?:【|\[|\()\s*devour\s*(?:】|\]|\))|\bdevour\b/i, "Devour"],
   [/bird\s*roll\s*64/i, "Bird Roll 64"],
   [/\bplate\s*up\b|plateup!?/i, "PlateUp!"],
-  [/(?:【|［|\[)\s*誘拐事件\s*(?:】|］|\])|the\s*kidnapping\s*incident/i, "誘拐事件"],
+  [
+    /(?:【|［|\[)\s*誘拐事件\s*(?:】|］|\])|the\s*kidnapping\s*incident|chillas?_?art_?the_?kidnap\b/i,
+    "誘拐事件",
+  ],
   [/\bcodenames(?:\s+online)?\b|コードネーム/i, "CODENAMES"],
   [
     /テイルズ\s*オブ|\btales\s+of\s+(?:the\s+abyss|vesperia|symphonia|berseria|arise|xillia|graces|innocence|hearts|zestiria|phantasia|destiny|eternia|rebirth|legendia)\b/i,
@@ -1466,7 +1469,10 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/\bunrailed!?/i, "Unrailed!"],
   [/escape\s*simulator|脱出ルームシミュレーター/i, "Escape Simulator"],
   [/golf\s*with\s*(?:your\s*)?friends/i, "Golf With Your Friends"],
-  [/keep\s*talking\s*and\s*nobody\s*explodes/i, "Keep Talking and Nobody Explodes"],
+  [
+    /keep\s*talking\s*and\s*nobody\s*explodes|(?:【|\[)\s*爆弾解除\s*(?:】|\])/i,
+    "Keep Talking and Nobody Explodes",
+  ],
   [/left\s*4\s*dead(?:\s*2)?|\bl4d2?\b/i, "Left 4 Dead 2"],
   [/(?:【|\[|〖)\s*trine(?:\s*[1-5]|コラボ)?\s*(?:】|\]|〗)/i, "Trine"],
   [/neverending\s*nightmares/i, "Neverending Nightmares"],
@@ -1481,6 +1487,10 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/fortnite|フォートナイト/i, "Fortnite"],
   [/kemono\s*friends:\s*kingdom/i, "Kemono Friends: Kingdom"],
   [/shadow\s*corridor|影廊|그림자복도/i, "Shadow Corridor"],
+  [/にじなな|nijisanji\s*7\s*colors\s*card\s*game/i, "NIJISANJI 7 Colors Card Game"],
+  [/マリオスポーツミックス|mario\s*sports\s*mix/i, "マリオスポーツミックス"],
+  [/\bmage\s*arena\b/i, "Mage Arena"],
+  [/\bphogs!?(?![a-z0-9])/i, "PHOGS!"],
 ];
 
 export interface InferGameTagOptions {
@@ -1543,6 +1553,8 @@ function inferNijiQuadraGameTag(
 
 const EXPLICIT_PLAYING_GAME_RE =
   /プレイ中のゲーム[：:]\s*([^\n※]+?)(?=\s+https?:|\s+編集[：:]|\s+※|$)/i;
+const EXPLICIT_STEAM_GAME_URL_RE =
+  /(?:プレイ中のゲーム|プレイゲーム|遊んだゲーム|Game)[：:]\s*(https?:\/\/store\.steampowered\.com\/app\/\d+\/[^\s]+)/i;
 const OPENING_PLAYS_GAME_RE =
   /^.{0,120}?\bplays\s+([A-Za-z0-9][A-Za-z0-9:\s'’.-]{1,40}?)(?=\s+[『「【(]|\s+https?:|\s*[.!?\n]|$)/i;
 const OPENING_BRACKET_GAME_RE = /^\s*【\s*([^】]{2,40})\s*】/;
@@ -1567,6 +1579,12 @@ function inferGameTagFromDescription(description: string): string | undefined {
   const playingMatch = normalizedDesc.match(EXPLICIT_PLAYING_GAME_RE);
   if (playingMatch?.[1]) {
     const tag = matchGameTagRules(playingMatch[1]);
+    if (tag) return tag;
+  }
+
+  const steamUrlMatch = normalizedDesc.match(EXPLICIT_STEAM_GAME_URL_RE);
+  if (steamUrlMatch?.[1]) {
+    const tag = matchGameTagRules(steamUrlMatch[1]);
     if (tag) return tag;
   }
 
