@@ -1692,6 +1692,17 @@
   - 新着配信・切り抜き・`/live` に対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 155（2027-01-02）— 日次自律ループ: 非公式切り抜き概要欄の宣伝枠・SEOスパムタグ誤検出ガード実装
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,350` 件・D1切り抜き `724` 件・公開配信 `6,557` 件 / `13,052` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`〔D1 `submissions`: `verified_tier1` 2 件・`pending` 0 件〕）、`/api/snapshot`（`200`: `41` インサイト・`gameTag` `2,679 / 6,557` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 154 対象 `rss-GdBa3WcfS_I` / `rss-Xda_tLACMPk` / `rss-LE_CjuJWpyc` / `rss-MlNfvU8FOLI` の本番反映を確認）、`/api/live`（`200`: 配信中 `20` 件・予定 `27` 件・メン限混入 `0` 件）、`/api/clips`（`200`: `total: 724` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）、および本番 UI スモーク `pnpm run smoke:ui`（**`26/26` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 7 run（`Loop B` 6 件・`Loop C` 1 件）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番非公式切り抜き `724` 件の参加者抽出監査において、① 切り抜き元URL前に配置された別配信予告バナー（`clip-Ntp5XIiFL2A` `にじさんじ新人人狼2027は1月6日21時〜 一橋綾人さんのCh.にて📺 @HitotsubashiAyato`）による `ayato-hitotsubashi` 誤検出、② `#ぶいすぽ`＋`#ホロライブ` 併記の横断 SEO スパムタグ内の `#葛葉`（`clip-vrhCrVJLDoM`, `clip-VIaFeNkfp6Y`, `clip-Av5VwmlgpzI`, `clip-3sYwuWkqirM`, `clip-jj6oDYomvh8` の `5` 件）、③ `#shorts` 直後に連結した人気ライバーSEOタグ列 `#shorts#葛葉#月ノ美兎#叶`（`clip-BMVTAgmYtQk`）、④ 葛葉ソロ枠切り抜きへの `ChroNoiR` 固定テンプレート `#叶 #かなえ#ChroNoiR #くろのわ #クロノワール`（`clip-kskRS10Lgu4`）、⑤ 明示 `@handle` キャスト列挙末尾の残留 `#宇佐美リト`（`clip-a8KGDJm-2q0`）により計 `9` 件で非共演ライバーが誤付与されていた点を特定した
+- **切り抜き抽出精度・テスト改善（`packages/graph-engine/src/clips.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `sanitizeClipDescriptionForCollab` を新設し、`extractClipMetadata` のコラボ抽出前処理として上記 5 種の切り抜き固有ノイズ（元配信前予告バナー、他箱併記 SEO タグの `#葛葉`、`#shorts` 連結トップライバー SEO タグ列、タイトルに叶不在時の `ChroNoiR` テンプレート、明示 `さん @handle` 列挙末尾の残留 `#宇佐美リト`）を除去（本人枠・タイトル言及・`inferGameTag` 用のハッシュタグは維持）
+  - 本番 `724` 切り抜き全件に対する `refreshAutoSyncedClipMetadata` 差分検証で **対象 `9` 件（`clip-Ntp5XIiFL2A`, `clip-vrhCrVJLDoM`, `clip-VIaFeNkfp6Y`, `clip-Av5VwmlgpzI`, `clip-a8KGDJm-2q0`, `clip-kskRS10Lgu4`, `clip-3sYwuWkqirM`, `clip-jj6oDYomvh8`, `clip-BMVTAgmYtQk`）の誤検出除去のみ・意図しない差分 `0` 件** を確認し、`clips.test.ts` に単体回帰テスト 1 件（6 アサーション、計 `17` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 251/251 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `39` インサイト / `gameTag` `2,711` 件 / `52` ローカル切り抜き / `sitemap.xml` `19,804` URL / メン限混入 `0` 件 / クライアントエントリ `466.10 kB`・gzip `131.02 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/api/clips` 上で対象 `9` 件（`clip-Ntp5XIiFL2A`, `clip-vrhCrVJLDoM`, `clip-VIaFeNkfp6Y`, `clip-Av5VwmlgpzI`, `clip-a8KGDJm-2q0`, `clip-kskRS10Lgu4`, `clip-3sYwuWkqirM`, `clip-jj6oDYomvh8`, `clip-BMVTAgmYtQk`）の誤検出除去反映確認
+  - 新着配信・切り抜き・`/live` に対する `inferGameTag`（`A Short Hike` 等）およびコラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

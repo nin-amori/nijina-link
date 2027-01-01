@@ -747,4 +747,117 @@ describe("unofficial clip extraction & verification", () => {
       ).gameTag
     ).toBe("Mage Arena");
   });
+
+  it("guards clip metadata against pre-source promos and SEO spam hashtags while keeping real mentions", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const baseClip: UnofficialClip = {
+      id: "clip-TESTguard01",
+      youtubeVideoId: "TESTguard01",
+      title: "",
+      description: "",
+      mediaFormat: "short",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "SRCtest0001",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=SRCtest0001",
+      sourceChannelId: "UCxTIuegV_Vqx11ctdeezPRQ",
+      sourceChannelKind: "liver",
+      sourceLiverId: "taiga-kaminaga",
+      participantIds: ["taiga-kaminaga"],
+      publishedAt: "2027-01-01T12:00:00.000Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    // 1. Pre-source future-stream promo banner
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-Ntp5XIiFL2A",
+          title: "どうしても声と顔が変わってしまうタイガｗ【#にじさんじ切り抜き #shorts #Vtuber #神永タイガ #にじさんじ 】",
+          description:
+            "にじさんじ新人人狼2027は1月6日21時〜 一橋綾人さんのCh.にて📺 @HitotsubashiAyato 楽しみですね😊 ▼元の配信はこちら 【🎍新春🎍】あけましておめでとー！！！神永神社で初詣！！！ 【神永タイガ / にじさんじ】 https://www.youtube.com/live/EMOd33HDUaE",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["taiga-kaminaga"]);
+
+    // 2. Cross-agency SEO spam hashtag block (#ぶいすぽ + #ホロライブ)
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-Av5VwmlgpzI",
+          title: "いい音が鳴る夕霧レイ #ローレン #vtuber #shorts #にじさんじ切り抜き",
+          description:
+            "【VCR STORY】大型中型全制覇するど【ローレン・イロアス/にじさんじ】 https://www.youtube.com/live/yEuHzoQEX2Y #葛葉 #ぶいすぽ #vtuber #shorts #切り抜き ＃にじさんじ ＃ホロライブ",
+          sourceLiverId: "lauren-iroas",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["lauren-iroas"]);
+
+    // 2b. Kuzuha's own clip with the same cross-agency footer still keeps Kuzuha
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-v4QKq4YBS8E",
+          title: "神をも喰らうシェンリルの曲を作ってきた九里詠太 #葛葉 #vtuber #shorts",
+          description:
+            "【VCR STORY】食べ放題 https://www.youtube.com/live/kV5lU7LDiEg #葛葉 #ぶいすぽ #vtuber #shorts #切り抜き ＃にじさんじ ＃ホロライブ",
+          sourceLiverId: "kuzuha",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["kuzuha", "eita-kuri"]);
+
+    // 3. Stacked top-liver SEO hashtag suffix after #shorts
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-BMVTAgmYtQk",
+          title: "くちマラカスするるんちょま【ルンルン/にじさんじ切り抜き】#shorts",
+          description:
+            "【朝雑】あの ちょま 知っております【ルンルン/にじさんじ】 https://www.youtube.com/watch?v=hHBe9NSK9_M #にじさんじ切り抜き#るんちょま #shorts#葛葉#月ノ美兎#叶",
+          sourceLiverId: "lunlun",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["lunlun"]);
+
+    // 4. VCR STORY ChroNoiR template on Kuzuha solo clip
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-kskRS10Lgu4",
+          title: "新弾のURに大興奮する葛葉【にじさんじ切り抜き】",
+          description:
+            "【VCR STORY】ヤイストーリー【GTA】#12 https://www.youtube.com/live/s193ZYnj7FE #葛葉 #くずは #kuzuha #叶 #かなえ#ChroNoiR #くろのわ #クロノワール #狂乱メロコ #開運メロコ #VCRSTORY",
+          sourceLiverId: "kuzuha",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["kuzuha", "meloco-kyoran"]);
+
+    // 5. Stray trailing #宇佐美リト after explicit @handle cast list
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-a8KGDJm-2q0",
+          title: "ちょま、フリをかわしちゃうんだよねぇ～【#にじさんじ切り抜き #shorts #ルンルン #狂蘭メロコ】",
+          description:
+            "▼元の配信はこちら 【VCR STORY】最終弾発売日！！！！【ルンルン/にじさんじ】 https://www.youtube.com/live/ES8e_L4KKhs ルンルンさん @Lunlun_nijisanji 狂蘭メロコさん @MelocoKyoran ハセシンさん @XxHASESHINxX #宇佐美リト",
+          sourceLiverId: "lunlun",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["lunlun", "meloco-kyoran"]);
+  });
 });

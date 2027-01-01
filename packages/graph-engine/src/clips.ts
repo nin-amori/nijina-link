@@ -562,6 +562,54 @@ export async function verifyUnofficialClipCandidate(
   return { accepted: true, clip };
 }
 
+/**
+ * Strips clipper-only description noise (pre-source upcoming-stream promos and
+ * cross-agency / stacked SEO hashtag spam) before running collaborator extraction.
+ */
+export function sanitizeClipDescriptionForCollab(description: string, title = ""): string {
+  if (!description) return "";
+  let s = description;
+
+  // 1. Pre-source future-stream promo lines (e.g. "にじさんじ新人人狼2027は1月6日21時〜 一橋綾人さんのCh.にて📺 @HitotsubashiAyato ... ▼元の配信はこちら")
+  s = s.replace(
+    /[^\n▼▽]{1,60}は\d{1,2}月\d{1,2}日[^\n▼▽]{0,60}?(?:Ch\.|チャンネル)にて[^\n▼▽]{0,80}?@[A-Za-z0-9_.-]+[^\n▼▽]{0,40}?(?=[▼▽]|元の配信|元配信|https?:\/\/)/gi,
+    " "
+  );
+
+  // 2. Cross-agency SEO hashtag spam block containing both #ぶいすぽ and #ホロライブ
+  if (/[#＃]ぶいすぽ/i.test(s) && /[#＃]ホロライブ/i.test(s)) {
+    s = s.replace(/[#＃]葛葉(?=\s|[#＃]|$)/g, " ");
+  }
+
+  // 3. Stacked top-liver SEO hashtag suffix after #shorts (e.g. "#shorts#葛葉#月ノ美兎#叶")
+  s = s.replace(/[#＃]shorts(?:[#＃](?:葛葉|月ノ美兎|叶)){2,4}/gi, () => {
+    const kept = ["#shorts"];
+    if (/葛葉/.test(title)) kept.push("#葛葉");
+    if (/月ノ美兎|委員長/.test(title)) kept.push("#月ノ美兎");
+    if (/叶|かなかな/.test(title)) kept.push("#叶");
+    return kept.join("");
+  });
+
+  // 4. Clipper VCR STORY ChroNoiR template ("#葛葉 ... #叶 #かなえ#ChroNoiR #くろのわ #クロノワール") when Kanae is absent from title
+  if (!/叶|かなかな|chronoir|くろのわ|クロノワール/i.test(title)) {
+    s = s.replace(
+      /(?<=[#＃](?:葛葉|くずは|kuzuha)\s*)[#＃]叶\s*[#＃]かなえ\s*[#＃]ChroNoiR\s*[#＃]くろのわ\s*[#＃]クロノワール/gi,
+      " "
+    );
+  }
+
+  // 5. Stray trailing #宇佐美リト after an explicit "@handle" cast list that omits Usami Rito
+  if (
+    /(?:[^\s@]{1,20}さん\s*@[A-Za-z0-9_.-]+(?:\s+|$)){2,}/.test(s) &&
+    !/@UsamiRito\b/i.test(s) &&
+    !/宇佐美|リト/.test(title)
+  ) {
+    s = s.replace(/\s*[#＃]宇佐美リト\s*$/g, " ");
+  }
+
+  return s;
+}
+
 export function extractClipMetadata(
   input: {
     title: string;
@@ -577,10 +625,14 @@ export function extractClipMetadata(
     input.sourceChannelKind === "liver" && input.sourceLiverId
       ? input.sourceLiverId
       : "__official__";
+  const cleanedDescriptionForCollab = sanitizeClipDescriptionForCollab(
+    input.description,
+    input.title
+  );
   const extraction = extractCollaborators(
     {
       title: input.title,
-      description: input.description,
+      description: cleanedDescriptionForCollab,
       hostLiverId: extractionHostId,
       isMembersOnly: false,
     },
