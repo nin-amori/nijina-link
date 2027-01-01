@@ -1590,6 +1590,19 @@
   - 新着配信・切り抜きに対する `inferGameTag`（例: `cur-c0iU448C4Ro` 以外の未分類ゲーム `Rabbit & Steel` / `LOCKDOWN Protocol` / `Deceit` / `凶寓` 等）およびコラボ抽出精度の継続点検
   - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）の概要欄追記追従、疎結合帯の未開拓エッジ探索、および D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 147（2027-01-01）— 日次自律ループ: `MAIMOTO＆RIKIICHI` / 切り詰め `舞元力一グ` グッズ告知ガード＆`inferGameTag` 12ゲーム拡充（`Rabbit and Steel` / `LOCKDOWN Protocol` / `・ゲーム :` 等 14 配信補完）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,232` 件・D1切り抜き `702` 件・公開配信 `6,539` 件 / `13,019` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`〔D1 `submissions`: `verified_tier1` + `hold` `2` 件・`pending` `0` 件〕）、`/api/snapshot`（`200`: `40` インサイト・`gameTag` `2,654 / 6,539` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 146 対象 `cur-BLjkZNN-R_o` / `cur-_41Qa5uf3qk` / `cur-Ht4Qhajrc5c` / `cur-RmQedFJT7tM` / `cur-hBoixvCZqPg` / `cur-iP1UH6Rf_iw` の反映および `shin-yuya` `own: 28` / `victoria-brightshield` `own: 10` / `kunai-nakasato` `own: 17` / `hex-haywire` `own: 16` / `roa-yuzuki` `own: 28` / `riksa-dhirendra` `own: 12` 反映を確認）、`/api/clips`（`200`: `total: 702` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 10 run（Loop B・Loop A・Loop C）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,539` 配信の監査において、① ジョー・力一ソロ配信 `rss-GUf68oc4lA0`（`空昼ブランコ #114`）および `rss-c3TO4ZOJsn4`（`マジの夜勤事件 2026年末`）が D1 追従概要欄の `MAIMOTO＆RIKIICHIグッズ` および 600 文字切り詰め末尾の `舞元力一グ` により `maimoto-keisuke` を誤検出していた点、② `inferGameTag` で Loop 146 次回候補の `Rabbit & Steel`（`cur-Cq1YbSq1CVA`）・`LOCKDOWN Protocol`（`cur-2UMDhXIxT7M`、および概要欄 `・ゲーム : LOCKDOWN Protocol` 記載の `rss-_gR2uSiW20s`）・`Deceit`（`cur-tZXbeTxxAGg`）・`凶寓`（`cur-wtQnBPOtsXs`）を含む計 `14` 件の実ゲーム配信が未分類となっていた点を特定
+- **抽出・ゲームタグ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabDescriptionBoilerplate` の `舞元力一グッズ` ガードを `MAIMOTO＆RIKIICHIグッズ` および 600 文字切り詰め `舞元力一グ(?:ッズ...)?` へ拡張し、実コラボ（`ラジオ「舞元力一」#91` 等）は維持したままソロ配信 `2` 件の誤検出を除去
+  - `EXPLICIT_PLAYING_GAME_RE` に `・\s*ゲーム\s*[：:]`（`・ゲーム : LOCKDOWN Protocol` 等、次行演者ラベル `社築先輩 : @...` 手前で境界停止）を追加
+  - `GAME_TAG_RULES` に `Rabbit and Steel`・`LOCKDOWN Protocol`・`Deceit`・`凶寓`・`The Quarry`・`Human: Fall Flat`・`The Past Within`・`Tick Tock: A Tale for Two`・`事故物件`（括弧/コロン限定）・`はーとふる彼氏`・`DJMAX`・`FOOTSIES` の `12` ルールを追加
+  - 本番 `6,539` 配信・`702` 切り抜き全件照合で **誤コラボ除去 `2` 件（`rss-GUf68oc4lA0`, `rss-c3TO4ZOJsn4`）・ゲームタグ補完 `+14` 件（既存変更 `0` 件・誤検出 `0` 件・意図しない配信変更 `0` 件）** を確認し、ゴールデンセット `1` ケース（計 `62` ケース）と単体回帰テスト（`extractor.test.ts` 計 `142` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 232/232 PASS**）、`pnpm run build` PASS（ローカル `6,533` 配信 / `12,879` エッジ / 越境 `3,353` / `41` インサイト / `gameTag` `2,686` 件 / `sitemap.xml` `19,754` URL / メン限混入 `0` 件 / Worker SSR `1,554.33 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6539 -> 6533`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で `rss-GUf68oc4lA0` / `rss-c3TO4ZOJsn4` の単独化（`["rikiichi-joe"]`）および `rss-_gR2uSiW20s` / `cur-2UMDhXIxT7M`（`LOCKDOWN Protocol`）・`cur-Cq1YbSq1CVA`（`Rabbit and Steel`）・`cur-tZXbeTxxAGg`（`Deceit`）・`cur-wtQnBPOtsXs`（`凶寓`）等 14 件のゲームタグ反映確認
+  - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）の概要欄追記追従、および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
+  - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

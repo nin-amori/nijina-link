@@ -261,7 +261,8 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       /【ギャングスターボイス】\s*にじさんじギャングスター（[^）\n]{1,100}）によるボイスドラマ/g,
       " "
     )
-    .replace(/舞元力一グッズ・ギャングスター\s*ボイスドラマその他グッズ展開中/g, " ")
+    .replace(/MAIMOTO\s*[＆&×xX]\s*RIKIICHI\s*グッズ(?:\s*[^\n]{0,40})?/gi, " ")
+    .replace(/舞元力一グ(?:ッズ[^\n]{0,80})?/g, " ")
     .replace(
       /▼公演概要\s*タイトル：フレン・E・ルスタリオ\s*1st LIVE[^特\n]{1,220}ゲスト：[^特\n]{1,120}(?=特設サイト|チケット情報)/g,
       " "
@@ -1491,6 +1492,18 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/マリオスポーツミックス|mario\s*sports\s*mix/i, "マリオスポーツミックス"],
   [/\bmage\s*arena\b/i, "Mage Arena"],
   [/\bphogs!?(?![a-z0-9])/i, "PHOGS!"],
+  [/rabbit\s*(?:&|and)\s*steel/i, "Rabbit and Steel"],
+  [/lockdown\s*protocol/i, "LOCKDOWN Protocol"],
+  [/\bdeceit(?:\s*2)?\b/i, "Deceit"],
+  [/凶寓/, "凶寓"],
+  [/\bthe\s*quarry\b/i, "The Quarry"],
+  [/human[:\s]*fall\s*flat|ヒューマン\s*フォール\s*フラット/i, "Human: Fall Flat"],
+  [/\bthe\s*past\s*within\b/i, "The Past Within"],
+  [/tick\s*tock(?:\s*:\s*a\s*tale\s*for\s*two)?|チックタック/i, "Tick Tock: A Tale for Two"],
+  [/(?:【|\[|〖|:\s*)事故物件|事故物件(?:ゲーム|ホラー)/i, "事故物件"],
+  [/はーとふる彼氏|hatoful\s*boyfriend/i, "はーとふる彼氏"],
+  [/\bdjmax\b/i, "DJMAX"],
+  [/\bfootsies\b/i, "FOOTSIES"],
 ];
 
 export interface InferGameTagOptions {
@@ -1552,7 +1565,7 @@ function inferNijiQuadraGameTag(
 }
 
 const EXPLICIT_PLAYING_GAME_RE =
-  /プレイ中のゲーム[：:]\s*([^\n※]+?)(?=\s+https?:|\s+編集[：:]|\s+※|$)/i;
+  /(?:プレイ中のゲーム|・\s*ゲーム)\s*[：:]\s*([^\n※]+?)(?=\s+https?:|\s+編集[：:]|\s+※|\s+\S+\s*[：:]\s*@|$)/i;
 const EXPLICIT_STEAM_GAME_URL_RE =
   /(?:プレイ中のゲーム|プレイゲーム|遊んだゲーム|Game)[：:]\s*(https?:\/\/store\.steampowered\.com\/app\/\d+\/[^\s]+)/i;
 const OPENING_PLAYS_GAME_RE =

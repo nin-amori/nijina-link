@@ -602,5 +602,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["debidebi-debiru", "dola", "hajime-shibuya"],
     "expectedExcluded": false
+  },
+  {
+    "id": "maimoto-rikiichi-merch-footer-and-truncated-guard",
+    "title": "【ラジオ】ジョー・力一の空昼ブランコ #114【にじさんじ】",
+    "description": "MAIMOTO＆RIKIICHIグッズ 新年より発売！ https://shop.nijisanji.jp/TAG_1322\n舞元力一グッズ・ギャングスター ボイスドラマその他グッズ\n舞元力一グ",
+    "hostLiverId": "rikiichi-joe",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["rikiichi-joe"],
+    "expectedExcluded": false
   }
 ]

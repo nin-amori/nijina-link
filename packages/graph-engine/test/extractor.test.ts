@@ -2262,6 +2262,30 @@ describe("collaborator extraction golden set", () => {
       dataset.livers
     );
     expect(yorumiMerchFooterGuarded.participantIds).toEqual(["rena-yorumi"]);
+
+    const maimotoMerchFooterGuarded = extractCollaborators(
+      {
+        title: "【ラジオ】ジョー・力一の空昼ブランコ #114【にじさんじ】",
+        description:
+          "MAIMOTO＆RIKIICHIグッズ 新年より発売！ https://shop.nijisanji.jp/TAG_1322 舞元力一グ",
+        hostLiverId: "rikiichi-joe",
+      },
+      dataset.livers
+    );
+    expect(maimotoMerchFooterGuarded.participantIds).toEqual(["rikiichi-joe"]);
+
+    const realMaimotoRikiichiCollab = extractCollaborators(
+      {
+        title: "【にじさんじ】ラジオ「舞元力一」#91【舞元啓介/ジョー・力一】",
+        description: "舞元啓介 @MaimotoKeisuke ジョー・力一 @JoeRikiichi MAIMOTO＆RIKIICHIグッズ 新年より発売！",
+        hostLiverId: "rikiichi-joe",
+      },
+      dataset.livers
+    );
+    expect(realMaimotoRikiichiCollab.participantIds.sort()).toEqual([
+      "maimoto-keisuke",
+      "rikiichi-joe",
+    ]);
   });
 });
 
@@ -3153,6 +3177,37 @@ describe("inferGameTag", () => {
           "That's the thing, I am an adult. Game: https://store.steampowered.com/app/2593900/Chillas_Art_The_Kidnap/ #vtuber",
       })
     ).toBe("誘拐事件");
+  });
+
+  it("matches Loop 147 game titles and bulleted ・ゲーム description label without false positives", () => {
+    expect(
+      inferGameTag("【Rabbit & Steel】LF Week One Clears Need BIS【NIJISANJI EN | Victoria Brightshield】")
+    ).toBe("Rabbit and Steel");
+    expect(
+      inferGameTag("【LOCKDOWN Protocol】THEY'RE STUCK IN THERE.. WITH.. ME!!【NIJISANJI EN】")
+    ).toBe("LOCKDOWN Protocol");
+    expect(
+      inferGameTag("【コラボ】お仕事人狼で先輩達に踏みしめられる大地【塚原大地 / にじさんじ】", undefined, "collab", {
+        description: "・ゲーム : LOCKDOWN Protocol 社築先輩 : @YashiroKizuku",
+      })
+    ).toBe("LOCKDOWN Protocol");
+    expect(inferGameTag("【NIJISANJI ID】Trust me not (Deceit)")).toBe("Deceit");
+    expect(inferGameTag("〖 凶寓 〗まどちゃとホラゲオフコラボ！")).toBe("凶寓");
+    expect(inferGameTag("【The Quarry - PT.3】SUMMER CAMP GONE WRONG WITH KUNAI")).toBe(
+      "The Quarry"
+    );
+    expect(inferGameTag("【Human Fall Flat】ふにゃ×ふにゃ×ふにゃ")).toBe("Human: Fall Flat");
+    expect(inferGameTag("the past within w/@EnnaAlouette")).toBe("The Past Within");
+    expect(inferGameTag("【チックタック】綺沙良ちゃんとコラボ！")).toBe(
+      "Tick Tock: A Tale for Two"
+    );
+    expect(inferGameTag("✂️ 【사고물건 : 事故物件】with 수하")).toBe("事故物件");
+    expect(inferGameTag("実家の事故物件について語る雑談")).toBeUndefined();
+    expect(inferGameTag("〖はーとふる彼氏 NIJISANJI KR 吹き替え〗#1")).toBe("はーとふる彼氏");
+    expect(inferGameTag("【🔴 LIVE 】 DJ Yuya & Taka『ID』 【NIJISANJI KR】【DJmax】")).toBe(
+      "DJMAX"
+    );
+    expect(inferGameTag("(FOOTSIES) 3-GU MAIN KAKI【NIJISANJI ID】")).toBe("FOOTSIES");
   });
 
   it("returns undefined for unmatched text", () => {
