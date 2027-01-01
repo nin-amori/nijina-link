@@ -692,5 +692,23 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["purin-lala-mode", "yuhi-riri"],
     "expectedExcluded": false
+  },
+  {
+    "id": "distinctive-hiragana-nachume-and-erueru-with-particles",
+    "title": "まななつ7周年 - なちゅめからの挑戦状",
+    "description": "",
+    "hostLiverId": "mashiro-meme",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["mashiro-meme", "natsume-kurusu"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "erueru-to-issho-dance-collab",
+    "title": "プロポーズ/なとり えるえるといっしょ🎶 #vtuber #踊ってみた",
+    "description": "",
+    "hostLiverId": "mugi-ienaga",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["eru", "mugi-ienaga"],
+    "expectedExcluded": false
   }
 ]

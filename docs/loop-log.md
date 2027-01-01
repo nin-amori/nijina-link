@@ -1740,6 +1740,18 @@
   - 新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 159（2027-01-02）— 日次自律ループ: 固有ひらがな愛称（`なちゅめ` / `えるえる`）の助詞連続コラボ抽出改善
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,364` 件・D1切り抜き `727` 件・公開配信 `6,557` 件 / `13,051` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `41` インサイト・`gameTag` `2,677 / 6,557` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名）、`/api/live`（`200`: 配信中 `2` 件〔`JP: 2`〕・予定 `35` 件〔`JP: 30`, `EN: 5`〕・メン限混入 `0` 件）、`/api/clips`（`200`: `total: 727` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`・`/live`・`/stats`・`/livers`・`/units`・`/events`（すべて `200`）、`/api/nonexistent-check`（`404`）、および本番 UI スモーク `pnpm run smoke:ui`（**`26/26` 全パス**、Loop 158 `/live` 含む）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（`Loop B` 5件・`Loop A` 3件・`Loop C` 3件）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,557` 配信・`727` 切り抜き全件のコラボ抽出監査において、① `rss-z-A5XDNCirU`（ましろ爻『まななつ7周年 - なちゅめからの挑戦状』）で来栖夏芽の愛称 `なちゅめ` が `aliases` 未登録かつ 4 文字ひらがな助詞境界（`なちゅめから`）により抽出漏れしていた点、② `rss-7sQ4e33mQD8`（家長むぎ『プロポーズ/なとり えるえるといっしょ🎶』）および `rss-QnOBcx8xqKo`（家長むぎ『ころしちゃった! えるえるといっしょ🎶』）でえるの固有愛称 `えるえる` が 4 文字ひらがな境界 `と(?![\u3040-\u309F])` により `といっしょ` に阻まれ抽出漏れしていた計 `3` 配信を特定した（全 3 件とも YouTube oEmbed HTTP 200 実測検証済み）
+- **マスタ・抽出精度・テスト改善（`data/livers/jp.yaml`, `packages/graph-engine/src/extractor.ts`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `data/livers/jp.yaml` の `natsume-kurusu` の `aliases` に `なちゅめ` を追加
+  - `packages/graph-engine/src/extractor.ts` の `DISTINCTIVE_HIRAGANA_SUBSTRINGS` に `"なちゅめ"` と `"えるえる"` を追加し、本番 `6,557` 配信・`727` 切り抜き全件照合で **真陽性 `3` 配信（`rss-z-A5XDNCirU`, `rss-7sQ4e33mQD8`, `rss-QnOBcx8xqKo`）のみ補完・誤検出 `0` 件** を確認
+  - `data/streams/rss-streams.yaml` の対象 `3` 件を更新し、`data/golden-set/collab-extraction.json` に `2` ケース（計 `73` ケース）、`extractor.test.ts` に単体回帰テスト `1` 件（`3` アサーション、計 `161` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 259/259 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `38` インサイト / `sitemap.xml` `19,804` URL / メン限混入 `0` 件 / Worker SSR `1,571.82 kB`・クライアントエントリ `466.10 kB`・gzip `131.01 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で `rss-z-A5XDNCirU`（`mashiro-meme`, `natsume-kurusu`）・`rss-7sQ4e33mQD8` / `rss-QnOBcx8xqKo`（`mugi-ienaga`, `eru`）の本番反映確認
+  - 新着配信・切り抜き・`/live` に対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

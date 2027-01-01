@@ -147,6 +147,8 @@ const DISTINCTIVE_HIRAGANA_SUBSTRINGS = new Set([
   "しがりこ",
   "たまのい",
   "まひまひ",
+  "なちゅめ",
+  "えるえる",
 ]);
 
 /**

@@ -3732,3 +3732,39 @@ describe("pre-MV premiere gaming streamType and A Short Hike / A Little to the L
     expect(inferGameTag("【#にじさんじLリーグ | 本番】楽しむ！")).toBe("雀魂");
   });
 });
+
+describe("distinctive hiragana nicknames なちゅめ and えるえる", () => {
+  const dataset = loadMasterDataset(dataDir);
+
+  it("extracts なちゅめ and えるえる even when followed by Japanese particles", () => {
+    const nachume = extractCollaborators(
+      {
+        title: "まななつ7周年 - なちゅめからの挑戦状",
+        description: "",
+        hostLiverId: "mashiro-meme",
+      },
+      dataset.livers
+    );
+    expect(nachume.participantIds.sort()).toEqual(["mashiro-meme", "natsume-kurusu"]);
+
+    const erueru = extractCollaborators(
+      {
+        title: "プロポーズ/なとり えるえるといっしょ🎶 #vtuber #踊ってみた",
+        description: "",
+        hostLiverId: "mugi-ienaga",
+      },
+      dataset.livers
+    );
+    expect(erueru.participantIds.sort()).toEqual(["eru", "mugi-ienaga"]);
+
+    const erueru2 = extractCollaborators(
+      {
+        title: "ころしちゃった! えるえるといっしょ🎶 【にじさんじ/家長むぎ】 # #vtuber #踊ってみた",
+        description: "",
+        hostLiverId: "mugi-ienaga",
+      },
+      dataset.livers
+    );
+    expect(erueru2.participantIds.sort()).toEqual(["eru", "mugi-ienaga"]);
+  });
+});
