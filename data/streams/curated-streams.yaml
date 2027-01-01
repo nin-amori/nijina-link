@@ -8860,3 +8860,253 @@
   gameTag: Among Us
   isMembersOnly: false
   addedVia: master
+- id: cur-H7BroSExQbY
+  youtubeVideoId: H7BroSExQbY
+  title: "A new adventure begins! VTuber Debut Program hosted by Luca & Maria【NIJISANJI EN】"
+  description: "ルカ・カネシロとマリア マリオネットが司会を務めたNIJISANJI EN TTT（クロード クローマーク / ヴィクトリア ブライトシールド / クナイ ナカサト）公式デビュー記念番組（NIJISANJI EN Official公開）"
+  hostLiverId: luca-kaneshiro
+  participantIds:
+    - luca-kaneshiro
+    - maria-marionette
+    - claude-clawmark
+    - victoria-brightshield
+    - kunai-nakasato
+  publishedAt: 2023-10-28T04:06:20.000Z
+  status: archive
+  streamType: event
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-37Lqbyb47xg
+  youtubeVideoId: 37Lqbyb47xg
+  title: "【Party Animals TTT Collab】inside me there are two animals【NIJISANJI EN | Victoria Brightshield】"
+  description: "TTT（ヴィクトリア ブライトシールド / クナイ ナカサト / クロード クローマーク）による初コラボ Party Animals 配信（ヴィクトリア ブライトシールド視点）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - kunai-nakasato
+    - claude-clawmark
+  publishedAt: 2023-11-04T02:29:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Party Animals
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Qd-roVOz7Ko
+  youtubeVideoId: Qd-roVOz7Ko
+  title: "【PARTY ANIMALS】controller debuff tbh【NIJISANJI EN | Claude Clawmark】"
+  description: "TTT（クロード クローマーク / ヴィクトリア ブライトシールド / クナイ ナカサト）による初コラボ Party Animals 配信（クロード クローマーク視点）"
+  hostLiverId: claude-clawmark
+  participantIds:
+    - claude-clawmark
+    - victoria-brightshield
+    - kunai-nakasato
+  publishedAt: 2023-11-04T02:27:33.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Party Animals
+  isMembersOnly: false
+  addedVia: master
+- id: cur-JyEY8t2Lh00
+  youtubeVideoId: JyEY8t2Lh00
+  title: "[TTT FIRST COLLAB] edited for those with no time or really short attention spans"
+  description: "クナイ ナカサト、ヴィクトリア ブライトシールド、クロード クローマークによるTTT初Party Animalsコラボの公式ハイライト編集動画（クナイ ナカサトチャンネル公開）"
+  hostLiverId: kunai-nakasato
+  participantIds:
+    - kunai-nakasato
+    - victoria-brightshield
+    - claude-clawmark
+  publishedAt: 2023-11-15T23:14:20.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  gameTag: Party Animals
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Cq1YbSq1CVA
+  youtubeVideoId: Cq1YbSq1CVA
+  title: "【Rabbit & Steel】LF Week One Clears Need BIS【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールドとクナイ ナカサトらによる Rabbit & Steel コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - kunai-nakasato
+  publishedAt: 2024-05-11T03:39:02.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-2UMDhXIxT7M
+  youtubeVideoId: 2UMDhXIxT7M
+  title: "【LOCKDOWN Protocol】THEY'RE STUCK IN THERE.. WITH.. ME!!【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールドとリョウマ バレンウォートらによる LOCKDOWN Protocol コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - ryoma-barrenwort
+  publishedAt: 2024-11-02T04:25:53.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-x_DTs3fOXiE
+  youtubeVideoId: x_DTs3fOXiE
+  title: "昏迷の味 ／ 久遠千歳"
+  description: "久遠千歳が歌唱、雨森小夜がMV映像（movie）を担当したカバー楽曲動画（久遠千歳チャンネル公開）"
+  hostLiverId: chitose-kudou
+  participantIds:
+    - chitose-kudou
+    - sayo-amemori
+  publishedAt: 2019-01-31T13:27:47.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Veq0XUJdc_o
+  youtubeVideoId: Veq0XUJdc_o
+  title: "ようこそ鳩のホスト部へ！〖はーとふる彼氏 NIJISANJI KR 吹き替え〗#1"
+  description: "シン・ユヤ編集による、ミン・スゥーハら元NIJISANJI KRメンバー共演『はーとふる彼氏』吹き替え企画動画（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - suha-min
+  publishedAt: 2020-04-14T09:00:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-qvUVzOKzu8Y
+  youtubeVideoId: qvUVzOKzu8Y
+  title: "✂️ 수하가 내 이빨을 부쉈다요. 【We were Here】【NIJISANJI KR】"
+  description: "シン・ユヤとミン・スゥーハによる『We Were Here』協力パズルコラボ切り抜き動画（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - suha-min
+  publishedAt: 2020-02-27T09:49:55.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  gameTag: We Were Here
+  isMembersOnly: false
+  addedVia: master
+- id: cur-zUJo4QvsQTk
+  youtubeVideoId: zUJo4QvsQTk
+  title: "✂️ ご主人様、死んでくださいにゃ♥ 猫メイドユヤ with スハ✂️"
+  description: "シン・ユヤとミン・スゥーハによる共演企画・公式切り抜き動画（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - suha-min
+  publishedAt: 2020-05-23T09:00:28.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-v0KCWE8lI2g
+  youtubeVideoId: v0KCWE8lI2g
+  title: "✂️ 하루종일 소리지르고 울기만하는 영상 with 수하 【사고물건 : 事故物件】"
+  description: "シン・ユヤとミン・スゥーハによるホラーゲーム『事故物件』コラボ公式切り抜き動画（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - suha-min
+  publishedAt: 2020-04-18T10:30:12.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hhSgk9k1w10
+  youtubeVideoId: hhSgk9k1w10
+  title: "✂️ 【鼓膜注意】 ユヤは泣かないよ......... with Nagi 〔日本語字幕〕✂️"
+  description: "シン・ユヤとソ・ナギによるコラボ公式切り抜き動画（日本語字幕付き・シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - so-nagi
+  publishedAt: 2020-07-20T09:30:11.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-n436djQsQog
+  youtubeVideoId: n436djQsQog
+  title: "【アソビ大全】게임하며 벌칙으로 술마시기! with ユヤ"
+  description: "ソ・ナギとシン・ユヤによる『世界のアソビ大全51』罰ゲーム飲酒コラボ配信（ソ・ナギチャンネル公開）"
+  hostLiverId: so-nagi
+  participantIds:
+    - so-nagi
+    - shin-yuya
+  publishedAt: 2020-08-05T18:36:03.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 世界のアソビ大全51
+  isMembersOnly: false
+  addedVia: master
+- id: cur-1FccobMCnmY
+  youtubeVideoId: 1FccobMCnmY
+  title: "【#NIJINYANJI】Nyanyanyanyanyanyanya!【 @yuya_shin 】"
+  description: "にじさんじ世界リレー企画「#NIJINYANJI」におけるシン・ユヤのソロ歌唱公開枠（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+  publishedAt: 2021-02-03T01:30:10.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-990Zet-6kec
+  youtubeVideoId: 990Zet-6kec
+  title: "Rabbit & Steel - [Demo Version] - The Touhou Fantasy Raiding Experience Project With Friends"
+  description: "リクサ・ディレンドラとライ・ガリレイによる『Rabbit & Steel』体験版コラボ配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - rai-galilei
+  publishedAt: 2023-10-28T17:30:53.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-LIXLIgcf7TQ
+  youtubeVideoId: LIXLIgcf7TQ
+  title: "【マイクラ】うーちゃんとノープラン【夢月ロア/相羽ういは】"
+  description: "夢月ロアと相羽ういはによるMinecraftノープランサシコラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - uiha-aiba
+  publishedAt: 2020-09-04T07:59:42.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-e3WhPX9nIl8
+  youtubeVideoId: e3WhPX9nIl8
+  title: "HEX AND THE CROW, ONE LAST TIME 【11 DAYS】"
+  description: "ヘックス ヘイワイヤーの卒業カウントダウン企画としてベンタクロウ ブリンガーと『It Takes Two』をプレイしたコラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - vantacrow-bringer
+  publishedAt: 2024-08-12T18:22:02.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: It Takes Two
+  isMembersOnly: false
+  addedVia: master

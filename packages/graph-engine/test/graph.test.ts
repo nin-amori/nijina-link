@@ -494,12 +494,14 @@ describe("knowledge graph builder & insights", () => {
     expect(ryuichiroNode?.degree).toBeGreaterThanOrEqual(43);
     expect(klaraNode?.degree).toBeGreaterThanOrEqual(39);
     expect(sayoNode?.degree).toBeGreaterThanOrEqual(49);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "kunai-nakasato").length).toBeGreaterThanOrEqual(14);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "chitose-kudou").length).toBeGreaterThanOrEqual(4);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "riksa-dhirendra").length).toBeGreaterThanOrEqual(10);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "kunai-nakasato").length).toBeGreaterThanOrEqual(15);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "chitose-kudou").length).toBeGreaterThanOrEqual(5);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "victoria-brightshield").length).toBeGreaterThanOrEqual(5);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "shin-yuya").length).toBeGreaterThanOrEqual(22);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "riksa-dhirendra").length).toBeGreaterThanOrEqual(11);
     expect(dataset.streams.filter((s) => s.hostLiverId === "nina-kosaka").length).toBeGreaterThanOrEqual(17);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "hex-haywire").length).toBeGreaterThanOrEqual(11);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "roa-yuzuki").length).toBeGreaterThanOrEqual(25);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "hex-haywire").length).toBeGreaterThanOrEqual(12);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "roa-yuzuki").length).toBeGreaterThanOrEqual(26);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
     expect(minDegree).toBeGreaterThanOrEqual(28);
 

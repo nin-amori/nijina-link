@@ -11090,3 +11090,143 @@
   sourceUrl: https://www.youtube.com/watch?v=o68d_q2kLsg
   autoDerived: false
   addedVia: master
+
+- id: rel-loop141-show-ttt-debut-luca-victoria
+  fromLiverId: luca-kaneshiro
+  toLiverId: victoria-brightshield
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "デビュー特番: TTTお披露目"
+  labelEn: "Debut Program: TTT Special"
+  detailJa: "ルカ・カネシロとマリア マリオネットが司会を務めたTTT（ヴィクトリア ブライトシールドら）公式デビュー特番で共演。"
+  detailEn: "Luca Kaneshiro and Maria Marionette hosted the official NIJISANJI EN debut program introducing Victoria Brightshield and TTT."
+  sourceUrl: https://www.youtube.com/watch?v=H7BroSExQbY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop141-show-ttt-debut-maria-kunai
+  fromLiverId: maria-marionette
+  toLiverId: kunai-nakasato
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "デビュー特番: TTTお披露目"
+  labelEn: "Debut Program: TTT Special"
+  detailJa: "マリア マリオネットが共同司会を務めた公式デビュー特番でクナイ ナカサトらTTTメンバーを紹介・共演。"
+  detailEn: "Maria Marionette co-hosted the official NIJISANJI EN debut program welcoming Kunai Nakasato and TTT."
+  sourceUrl: https://www.youtube.com/watch?v=H7BroSExQbY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop141-game-victoria-kunai-ttt
+  fromLiverId: victoria-brightshield
+  toLiverId: kunai-nakasato
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "TTTコラボ: Party Animals・Rabbit & Steel"
+  labelEn: "TTT Collabs: Party Animals & Rabbit & Steel"
+  detailJa: "TTT初コラボの『Party Animals』（両視点＋ハイライト編集）や『Rabbit & Steel』協力プレイなど多数共演。"
+  detailEn: "Victoria Brightshield and Kunai Nakasato teamed up for TTT's first Party Animals collab and Rabbit & Steel co-op runs."
+  sourceUrl: https://www.youtube.com/watch?v=Cq1YbSq1CVA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop141-game-victoria-ryoma-lockdown
+  fromLiverId: victoria-brightshield
+  toLiverId: ryoma-barrenwort
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "コラボ配信: LOCKDOWN Protocol"
+  labelEn: "Collab Stream: LOCKDOWN Protocol"
+  detailJa: "ヴィクトリア ブライトシールドとリョウマ バレンウォートが『LOCKDOWN Protocol』マルチプレイコラボで共演。"
+  detailEn: "Victoria Brightshield and Ryoma Barrenwort played LOCKDOWN Protocol together in a group collab."
+  sourceUrl: https://www.youtube.com/watch?v=2UMDhXIxT7M
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop141-music-chitose-sayo-konmei
+  fromLiverId: chitose-kudou
+  toLiverId: sayo-amemori
+  directed: true
+  kind: music_partner
+  scale: medium
+  labelJa: "歌＆映像制作: 『昏迷の味』MV"
+  labelEn: "Vocal & Movie: Konmei no Aji Cover"
+  detailJa: "久遠千歳のカバー動画『昏迷の味』にて、雨森小夜がMV映像（movie）を担当。"
+  detailEn: "Sayo Amemori created the MV movie for Chitose Kudou's cover of Konmei no Aji."
+  sourceUrl: https://www.youtube.com/watch?v=x_DTs3fOXiE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop141-game-yuya-suha-kr
+  fromLiverId: shin-yuya
+  toLiverId: suha-min
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "KR1期コラボ: はーとふる彼氏吹替・We Were Here"
+  labelEn: "KR 1st Collabs: Hatoful Dub & We Were Here"
+  detailJa: "元NIJISANJI KR 1期生同士で『We Were Here』『事故物件』コラボや『はーとふる彼氏』吹き替え企画で度々共演。"
+  detailEn: "Fellow ex-NIJISANJI KR 1st gen members Shin Yuya and Min Suha collaborated across We Were Here, Tsugunohi, and Hatoful Boyfriend dubbing."
+  sourceUrl: https://www.youtube.com/watch?v=qvUVzOKzu8Y
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop141-game-yuya-nagi-asobi
+  fromLiverId: shin-yuya
+  toLiverId: so-nagi
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "KRコラボ: アソビ大全罰ゲーム飲酒・切り抜き"
+  labelEn: "KR Collab: Clubhouse Games & Clips"
+  detailJa: "ソ・ナギとシン・ユヤが『世界のアソビ大全51』罰ゲーム飲酒配信や本人公式コラボ切り抜きで共演。"
+  detailEn: "So Nagi and Shin Yuya teamed up for a penalty drinking Clubhouse Games stream and official collab highlights."
+  sourceUrl: https://www.youtube.com/watch?v=n436djQsQog
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop141-game-riksa-rai-rabbit
+  fromLiverId: riksa-dhirendra
+  toLiverId: rai-galilei
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "IDコラボ: Rabbit & Steel体験版"
+  labelEn: "ID Collab: Rabbit & Steel Demo"
+  detailJa: "リクサ・ディレンドラとライ・ガリレイが2人協力で『Rabbit & Steel』体験版攻略配信を実施。"
+  detailEn: "Riksa Dhirendra and Rai Galilei teamed up to try the Rabbit & Steel demo together."
+  sourceUrl: https://www.youtube.com/watch?v=990Zet-6kec
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop141-game-roa-uiha-mc
+  fromLiverId: roa-yuzuki
+  toLiverId: uiha-aiba
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "サシコラボ: Minecraftノープラン"
+  labelEn: "Duo Collab: Unplanned Minecraft"
+  detailJa: "夢月ロアと相羽ういはによるMinecraftサシコラボ配信『うーちゃんとノープラン』を実施。"
+  detailEn: "Roa Yuzuki and Uiha Aiba held a spontaneous two-person Minecraft collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=LIXLIgcf7TQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop141-game-hex-vanta-ittakestwo
+  fromLiverId: hex-haywire
+  toLiverId: vantacrow-bringer
+  directed: false
+  kind: game_team
+  scale: medium
+  labelJa: "卒業カウントダウン: It Takes Two"
+  labelEn: "Graduation Countdown: It Takes Two"
+  detailJa: "ヘックス ヘイワイヤーの卒業11日前カウントダウン枠としてベンタクロウ ブリンガーと『It Takes Two』を共演。"
+  detailEn: "Hex Haywire and Vantacrow Bringer played It Takes Two together as part of Hex's graduation countdown streams."
+  sourceUrl: https://www.youtube.com/watch?v=e3WhPX9nIl8
+  autoDerived: false
+  addedVia: master

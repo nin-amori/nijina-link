@@ -1514,6 +1514,18 @@
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `chitose-kudou`, `kunai-nakasato`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki` ※前段で公式/本人動画 `H7BroSExQbY`, `Cq1YbSq1CVA`, `x_DTs3fOXiE`, `Veq0XUJdc_o`, `qvUVzOKzu8Y`, `zUJo4QvsQTk`, `1FccobMCnmY`, `n436djQsQog` は確認済み）の実在コラボ・関係性修飾拡充検討
   - 新着配信・非公式切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 141（2027-01-01）— 日次自律ループ: 疎結合帯（`degree = 28〜39`）7名の実在コラボ・デビュー特番・公式切り抜き・関係性修飾拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,187` 件・D1切り抜き `688` 件・公開配信 `6,503` 件 / `12,897` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`〔D1 `submissions` `verified_tier1` 2 件・`pending` 0 件〕）、`/api/snapshot`（`200`: `43` インサイト・`gameTag` `2,628 / 6,503` 件・メン限混入 `0` 件・ゼロ配信ライバー `0` 名・Loop 140 誤検出除去対象 10 件の除去反映を確認）、`/api/clips`・`/api/metrics`・`/changelog`・`/stats`・`/livers`・`/units`・`/events`・`/schedule`・`/graph`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 5 run（Loop B 3 件・Loop A 1 件・Loop C 1 件）すべて Green。また、Loop 140 時点で概要欄空だった `rss-dcLZfpmjWZk` については Loop 139 の Poller `updatedDescription` 追従により D1 側へ `596` 文字が自動補完され、ローカル `data:sync-d1` 上で 5 名全員の抽出復旧を確認。一方、残余疎結合帯（`degree = 28〜39`: `shin-yuya` `28`, `victoria-brightshield` `31`, `riksa-dhirendra` `34`, `kunai-nakasato` `36`, `chitose-kudou` `36`, `tsumugu-kataribe` `37`, `hex-haywire` `38`, `roa-yuzuki` `39`）に、YouTube 公式/本人チャンネルで公開されている実在コラボ・デビュー特番・カバー動画・公式切り抜きが未収録のまま残存していた
+- **データ・関係性修飾・テスト拡充（`data/streams/curated-streams.yaml`, `data/relations/qualifiers.yaml`, `packages/graph-engine/test/graph.test.ts`）**:
+  - YouTube `oEmbed`（全件 HTTP `200`）および `watch`（`playabilityStatus: OK`・非メン限・公式/本人チャンネル一致）を実測検証した公開コラボ・公式企画・カバーMV・公式切り抜き **17 本** を `data/streams/curated-streams.yaml` へ追加（`victoria-brightshield` / `kunai-nakasato` / `claude-clawmark`: `H7BroSExQbY`, `37Lqbyb47xg`, `Qd-roVOz7Ko`, `JyEY8t2Lh00`, `Cq1YbSq1CVA`, `2UMDhXIxT7M` / `chitose-kudou`: `x_DTs3fOXiE` / `shin-yuya`: `Veq0XUJdc_o`, `qvUVzOKzu8Y`, `zUJo4QvsQTk`, `v0KCWE8lI2g`, `hhSgk9k1w10`, `n436djQsQog`, `1FccobMCnmY` / `riksa-dhirendra`: `990Zet-6kec` / `roa-yuzuki`: `LIXLIgcf7TQ` / `hex-haywire`: `e3WhPX9nIl8`）
+  - `data/relations/qualifiers.yaml` に上記実共演（TTTデビュー特番・Party Animals TTT初コラボ＆Rabbit & Steel・LOCKDOWN Protocol・『昏迷の味』MV映像制作・はーとふる彼氏吹替/We Were Here/事故物件・アソビ大全罰ゲーム飲酒・Rabbit & Steel体験版・Minecraftノープラン・It Takes Two卒業カウントダウン）の `sourceUrl` 付き関係性修飾 **10 件** を追加
+  - `packages/graph-engine/test/graph.test.ts` の主催配信数下限回帰アサーションを更新（`kunai-nakasato: 14→15`, `chitose-kudou: 4→5`, `victoria-brightshield >= 5`〔旧 2〕, `shin-yuya >= 22`〔旧 17〕, `riksa-dhirendra: 10→11`, `hex-haywire: 11→12`, `roa-yuzuki: 25→26`）
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 218/218 PASS**）、`pnpm run build` PASS（ローカル `6,497 → 6,514` 配信 / `12,895` エッジ / 越境 `3,356` / `40` インサイト / `sitemap.xml` `19,751` URL / メン限混入 `0` 件 / Worker SSR `1,552.88 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6503 -> 6514`）
+- **次回候補**:
+  - Loop B 反映後の `cur-H7BroSExQbY` 等新規 17 配信および `rss-dcLZfpmjWZk`（Poller 自動補完経由 5 名復旧）の本番 `/api/snapshot` 反映確認
+  - 非公式切り抜き `clip-nzicEVaB5MA` における外部 VCR STORY 参加者 `ペトラナイトメア`（`@ptrrr_nightmare`）による `petra-gurin` 誤検出ガード、および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度点検
+  - 残余疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
