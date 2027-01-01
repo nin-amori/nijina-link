@@ -1603,6 +1603,20 @@
   - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）の概要欄追記追従、および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検
   - 残余疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 148（2027-01-01）— 日次自律ループ: 装飾サムネ`Rin_kk`/`ボクラノヨル`誤検出ガード＆`らぶスノ`/`ロリコロール`DanceMV/`KNT`/`ひばり`/`皇先輩`コラボ抽出補完
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,232` 件・D1切り抜き `702` 件・公開配信 `6,539` 件 / `13,019` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `40` インサイト・`gameTag` `2,668 / 6,539` 件・メン限混入 `0` 件・Loop 147 対象 `rss-GUf68oc4lA0`・`rss-c3TO4ZOJsn4` 単独化および `rss-_gR2uSiW20s` / `cur-2UMDhXIxT7M` / `cur-Cq1YbSq1CVA` / `cur-tZXbeTxxAGg` / `cur-wtQnBPOtsXs` のゲームタグ反映を確認）、`/api/clips`（`200`: `total: 702` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 10 run（Loop B・Loop A・Loop C）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,539` 配信の全件コラボ抽出監査において、① `rss-7y98ssNbl9Y`（倉持めると『絶対遵守』）が D1 追従概要欄の `☽ 素敵なサムネ ☽ Rin_kk. 様` により `rin-shizuka` を誤検出していた点（装飾記号区切りおよび 3 文字以下 ASCII 境界の `_` 未考慮）、② `rss-LXwoY1aWBaM`（愛園愛美『#ボクラノヨル #らぶスノ で #踊ってみた』）が原曲参照「めるとちゃんの曲を…」により `meruto-kuramochi` を誤検出しつつ、ユニット `らぶスノ` 相方の `tomoe-shirayuki` を欠落していた点（`rss-da0JvdWFfbs` も同様）、③ `rss-tAyxL75zXFo`（`w/ ひばり`）・`rss-_WXPcECJ3S8`（`w/KNT`）・`rss-OkkBA8EHusQ`（`皇先輩`）で無曖昧エイリアスが未登録だった点、④ `rss-kI7klHpkhXY`（`【DanceMV】いただきハート×ルート｜ロリコロール`）で `kokoro-amamiya`・`luis-cammy` が欠落していた点を特定
+- **抽出・マスタ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/livers/jp.yaml`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabDescriptionBoilerplate` に記号区切り装飾サムネ/イラストクレジット除去（`素敵なサムネ ☽ ... 様`）を追加し、`matchesCandidateName` の 3 文字以下 ASCII 境界を `[^a-zA-Z0-9_]` へ厳格化して `Rin_kk` 誤爆を防止
+  - `#?ボクラノヨル` の他ライバー踊ってみた原曲言及ガードを追加し、`DUO_COMBO_RULES` に `らぶスノ`（`manami-aizono` × `tomoe-shirayuki`）を追加
+  - `MUSIC_UNIT_MV_RULES` に `ロリコロール`（`kokoro-amamiya` / `lain-paterson` / `luis-cammy`、`DanceMV`/`MV`/`オリジナル曲` 限定・`練習`/`ソロ` 除外）を追加し、`data/livers/jp.yaml` の `aliases` に `KNT`（`kanato-fura`）・`ひばり`（`hibari-watarai`）・`皇先輩`（`reo-sumeragi`）を追加
+  - 本番 `6,539` 配信・切り抜き照合で **誤検出 `2` 件除去（`rss-7y98ssNbl9Y`, `rss-LXwoY1aWBaM`）・コラボ補完 `6` 配信（`rss-LXwoY1aWBaM`, `rss-da0JvdWFfbs`, `rss-tAyxL75zXFo`, `rss-_WXPcECJ3S8`, `rss-OkkBA8EHusQ`, `rss-kI7klHpkhXY`）・意図しない配信/切り抜き変更 `0` 件** を確認し、ローカル `data/streams/rss-streams.yaml`（`rss-6RgXf0XuER4` 含む `7` 件）を同期更新
+  - `data/golden-set/collab-extraction.json` に `4` ケース（計 `66` ケース）、`extractor.test.ts` に単体回帰テスト `1` 件（`7` アサーション、計 `147` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 237/237 PASS**）、`pnpm run build` PASS（ローカル `6,533` 配信 / `12,879` エッジ / 越境 `3,353` / `40` インサイト / `gameTag` `2,686` 件 / `sitemap.xml` `19,754` URL / メン限混入 `0` 件 / Worker SSR `1,554.33 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6539 -> 6533`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で `rss-7y98ssNbl9Y`（単独化）・`rss-LXwoY1aWBaM`（`manami-aizono` + `tomoe-shirayuki`）・`rss-da0JvdWFfbs`・`rss-tAyxL75zXFo`・`rss-_WXPcECJ3S8`・`rss-OkkBA8EHusQ`・`rss-kI7klHpkhXY` の本番反映確認
+  - 新着配信・切り抜きに対する `inferGameTag`（例: `Woodo` 以外の `Moldwasher` / `IGNITED ENTRY` / `Astrophobia` 等は既存対応済み、未分類ゲームタイトル定期監査）およびコラボ抽出精度の継続点検
+  - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）の概要欄追記追従、疎結合帯の未開拓エッジ探索、および D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

@@ -2287,6 +2287,82 @@ describe("collaborator extraction golden set", () => {
       "rikiichi-joe",
     ]);
   });
+
+  it("guards Rin_kk thumbnail credit and ボクラノヨル cover credit while extracting らぶスノ, KNT/ひばり/皇先輩, and ロリコロール DanceMV", () => {
+    const rinThumbGuarded = extractCollaborators(
+      {
+        title: "【絶対遵守】ルールは絶対!! 破ったら…？！？！？！【倉持めると/にじさんじ】",
+        description: "☽ 素敵なサムネ ☽ Rin_kk. 様 ⳻ セルフプロデュース企画",
+        hostLiverId: "meruto-kuramochi",
+      },
+      dataset.livers
+    );
+    expect(rinThumbGuarded.participantIds).toEqual(["meruto-kuramochi"]);
+
+    const loveSnowBokura = extractCollaborators(
+      {
+        title: "#ボクラノヨル #らぶスノ で #踊ってみた",
+        description: "めるとちゃんの曲をらぶスノの二人で踊ってみたよ～",
+        hostLiverId: "manami-aizono",
+      },
+      dataset.livers
+    );
+    expect(loveSnowBokura.participantIds.sort()).toEqual(["manami-aizono", "tomoe-shirayuki"]);
+
+    const kntAlias = extractCollaborators(
+      {
+        title: "【APEX】やはり夜ぺ w/KNT【渡会雲雀/にじさんじ】",
+        description: "",
+        hostLiverId: "hibari-watarai",
+      },
+      dataset.livers
+    );
+    expect(kntAlias.participantIds.sort()).toEqual(["hibari-watarai", "kanato-fura"]);
+
+    const hibariAlias = extractCollaborators(
+      {
+        title: "【APEX】 ひさびさよるぺ w/ ひばり【にじさんじ/風楽奏斗】",
+        description: "",
+        hostLiverId: "kanato-fura",
+      },
+      dataset.livers
+    );
+    expect(hibariAlias.participantIds.sort()).toEqual(["hibari-watarai", "kanato-fura"]);
+
+    const sumeragiSenpaiAlias = extractCollaborators(
+      {
+        title: "【コラボ】セミの解像度が高すぎる皇先輩にイジられるセミ原大地【#にじさんじ / #塚原大地 】#shorts",
+        description: "にじさんじ所属、#Y4T4 の塚原大地です。",
+        hostLiverId: "daichi-tsukahara",
+      },
+      dataset.livers
+    );
+    expect(sumeragiSenpaiAlias.participantIds.sort()).toEqual(["daichi-tsukahara", "reo-sumeragi"]);
+
+    const lolicorollDanceMv = extractCollaborators(
+      {
+        title: "【DanceMV】いただきハート×ルート｜ロリコロール",
+        description: "ロリコロールの初オリジナル楽曲",
+        hostLiverId: "lain-paterson",
+      },
+      dataset.livers
+    );
+    expect(lolicorollDanceMv.participantIds.sort()).toEqual([
+      "kokoro-amamiya",
+      "lain-paterson",
+      "luis-cammy",
+    ]);
+
+    const lolicorollSoloPractice = extractCollaborators(
+      {
+        title: "【踊ってみた/練習】いただきハート×ルート/ロリコロール【#shorts ルイス・キャミー】",
+        description: "本家MVもみてね",
+        hostLiverId: "luis-cammy",
+      },
+      dataset.livers
+    );
+    expect(lolicorollSoloPractice.participantIds).toEqual(["luis-cammy"]);
+  });
 });
 
 describe("inferGameTag", () => {

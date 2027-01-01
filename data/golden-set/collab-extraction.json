@@ -611,5 +611,41 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["rikiichi-joe"],
     "expectedExcluded": false
+  },
+  {
+    "id": "rin-underscore-thumb-credit-guard",
+    "title": "【絶対遵守】ルールは絶対!! 破ったら…？！？！？！【倉持めると/にじさんじ】",
+    "description": "にじさんじ所属 倉持めるとです！ ☽ 素敵なサムネ ☽ Rin_kk. 様 ⳻ セルフプロデュース企画",
+    "hostLiverId": "meruto-kuramochi",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["meruto-kuramochi"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "bokuranoyoru-cover-credit-guard-and-lovesnow-duo",
+    "title": "#ボクラノヨル #らぶスノ で #踊ってみた",
+    "description": "めるとちゃんの曲をらぶスノの二人で踊ってみたよ～",
+    "hostLiverId": "manami-aizono",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["manami-aizono", "tomoe-shirayuki"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "hibari-knt-and-sumeragi-senpai-aliases",
+    "title": "【APEX】 ひさびさよるぺ w/ ひばり【にじさんじ/風楽奏斗】",
+    "description": "",
+    "hostLiverId": "kanato-fura",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["hibari-watarai", "kanato-fura"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "lolicoroll-dancemv-extracts-all-three-and-practice-stays-solo",
+    "title": "【DanceMV】いただきハート×ルート｜ロリコロール",
+    "description": "ロリコロールの初オリジナル楽曲 いただきハート×ルートのDanceMVがきちゃ～！",
+    "hostLiverId": "lain-paterson",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["kokoro-amamiya", "lain-paterson", "luis-cammy"],
+    "expectedExcluded": false
   }
 ]

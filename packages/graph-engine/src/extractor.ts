@@ -418,6 +418,10 @@ function stripCollabDescriptionBoilerplate(description: string): string {
       " "
     )
     .replace(
+      /(?:素敵なサムネ(?:イル)?|素敵なイラスト)\s*[☽✧✦◆●■・：:]+\s*[^\n@：:]{1,24}?様(?=\s|$)/g,
+      " "
+    )
+    .replace(
       /(?:サムネイル|サムネ)(?:は|を)?\s*(?:[^\n@：:]{1,20}(?:ちゃん|さん|様|くん|先輩)[!！]*\s*(?:ありがとうございます[!！]*\s*)?)?@[A-Za-z0-9_.-]+(?!(?:\s+@[A-Za-z0-9_.-]+))/gi,
       " "
     )
@@ -554,7 +558,7 @@ function matchesCandidateName(
 
   if (ASCII_NAME_RE.test(c)) {
     if (c.length <= 3) {
-      const re = new RegExp(`(^|[^a-zA-Z0-9])${escapeRegExp(trimmed)}([^a-zA-Z0-9]|$)`);
+      const re = new RegExp(`(^|[^a-zA-Z0-9_])${escapeRegExp(trimmed)}([^a-zA-Z0-9_]|$)`);
       return re.test(rawNoUrl);
     }
     const re = new RegExp(`(^|[^a-z0-9])${escapeRegExp(c)}([^a-z0-9]|$)`, "i");
@@ -621,6 +625,7 @@ const DUO_COMBO_RULES: readonly DuoComboRule[] = [
   { label: "RhyZyGy", members: ["taiga-kaminaga", "ryuichiro-yamada"], pattern: /\brhyzygy\b/i, titleOnly: true },
   { label: "ぽっぷん・パーラー", members: ["purin-lala-mode", "pomelo-punch"], pattern: /ぽっぷん[・･]?パーラー|ぽぷぱら/, titleOnly: true },
   { label: "るるあみゃ", members: ["lulu-suzuhara", "kokoro-amamiya"], pattern: /るるあみゃ/, titleOnly: true },
+  { label: "らぶスノ", members: ["manami-aizono", "tomoe-shirayuki"], pattern: /(?:らぶスノ|ラブスノ)/ },
 ];
 
 interface UnitCollabRule {
@@ -659,6 +664,14 @@ const SUBGROUP_COLLAB_RULES: readonly SubgroupCollabRule[] = [
     unitId: "y4t4-boys",
     members: ["onotora", "daichi-tsukahara", "rayon", "eita-kuri"],
     pattern: /Y4T4男/i,
+  },
+];
+
+const MUSIC_UNIT_MV_RULES: readonly SubgroupCollabRule[] = [
+  {
+    unitId: "lolicoroll",
+    members: ["kokoro-amamiya", "lain-paterson", "luis-cammy"],
+    pattern: /ロリコロール/,
   },
 ];
 
@@ -888,6 +901,16 @@ export function extractCollaborators(
     );
   }
   if (
+    /#?ボクラノヨル/.test(cleanedForCollab) &&
+    stream.hostLiverId !== "meruto-kuramochi" &&
+    !/(?:倉持\s*めると|めると)\s*(?:先輩|さん|ちゃん)?と(?:踊|歌|コラボ)/.test(cleanedForCollab)
+  ) {
+    cleanedForCollab = cleanedForCollab.replace(
+      /(?:倉持\s*めると|めると)(?:\s*(?:先輩|さん|ちゃん))?の(?:オリ曲|曲)?|\/?\s*#?倉持\s*めると/g,
+      " "
+    );
+  }
+  if (
     /#?アイスブレイクブレイカー/i.test(cleanedForCollab) &&
     !/(?:甲斐田\s*晴|kaida\s*haru)\s*(?:先輩|さん|くん)?と(?:踊|歌)/i.test(cleanedForCollab)
   ) {
@@ -998,6 +1021,23 @@ export function extractCollaborators(
     participants.add(liverId);
     const prev = matchedBy[liverId] ?? [];
     matchedBy[liverId] = [...prev, `unit:${unitId}`];
+  }
+
+  if (
+    /(?:Dance\s*MV|\bMV\b|オリジナル曲)/i.test(cleanedTitle) &&
+    !/(?:練習|ソロ)/.test(cleanedTitle)
+  ) {
+    for (const unit of MUSIC_UNIT_MV_RULES) {
+      if (!unit.members.includes(stream.hostLiverId) || !unit.pattern.test(cleanedTitle)) {
+        continue;
+      }
+      for (const memberId of unit.members) {
+        if (memberId === stream.hostLiverId) continue;
+        participants.add(memberId);
+        const prev = matchedBy[memberId] ?? [];
+        matchedBy[memberId] = [...prev, `unit_mv:${unit.unitId}`];
+      }
+    }
   }
 
   for (const liver of livers) {
