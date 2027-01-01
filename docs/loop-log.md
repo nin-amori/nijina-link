@@ -1667,6 +1667,18 @@
   - 新着配信・切り抜き・`/live` に対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の実在コラボ・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 153（2027-01-01）— 日次自律ループ: `/live` ページ UX 改善（ゲームタグ絞り込み・配信予定全件展開・未登録時マイ推し導線）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,320` 件・D1切り抜き `721` 件・公開配信 `6,557` 件 / `13,052` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `41` インサイト・`gameTag` `2,684 / 6,557` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 152 対象 `rss-wqFCtNp2Ml0` / `rss--WF-5aYiPgI` `1/8192`・`rss-TK-yLp1j5Oo` `ウラヤマ`・`rss-MUnHn19CcT0` `Rust`・`rss-_Z877Kiwvlo` `Japanese Ramen Simulator`・`rss-x6RztT1chBE` `妹に運転を教える` の本番反映を確認）、`/api/live`（`200`: 配信中 `27〜28` 件・予定 `29` 件・メン限混入 `0` 件）・`/api/clips`（`200`: `total: 721` 件、`limit=200` メン限混入 `0` 件）・`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 4 run（`Loop B`）・`Loop A` 3 run・`Loop C` 3 run すべて Green（`53122251034` は `47e5dfc` にて解消済み）。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、`/live`（`apps/web/src/pages/LivePage.tsx`）を監査した結果、① 配信予定が `rawUpcoming` に `29` 件あるにもかかわらず `.slice(0, 12)` で固定打ち切りされ残り `17` 件を表示する手段も総件数表示もなかった点、② `LiveStreamItem` に `gameTag` があるにもかかわらずゲーム別クイック絞り込みチップがなかった点、③ マイ推し未登録（`oshiIds.length === 0`）状態でも `推し圏内のみ (0名)` トグルが表示され押下すると一覧が空になる点を特定
+- **UI改善（`apps/web/src/pages/LivePage.tsx`, `apps/web/src/App.tsx`）**:
+  - 配信予定セクションに `allFilteredUpcoming` の総件数表示と「すべて表示 (残りN件) / 上位12件に戻す」展開トグル（`showAllUpcoming`）を追加
+  - 配信中＋予定枠から抽出した上位 8 件のゲームタグ絞り込みチップ（`selectedGameTag`・`条件をリセット` 連動）を追加
+  - `App.tsx` から `onOpenOshi` を渡し、`oshiIds.length === 0` の場合は「マイ推し登録で絞り込み」導線ボタンを表示してモーダルを開けるよう改善
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 247/247 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `40` インサイト / `gameTag` `2,711` 件 / メン限混入 `0` 件 / Worker SSR `1,571.25 kB`・クライアントエントリ `466.10 kB`・`LivePage` `12.93 kB`・gzip `131.02 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/live`（ゲームタグ絞り込み・配信予定全件展開・モバイル 390px UI スモーク含む）の本番動作確認
+  - 新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度点検（`rss-GdBa3WcfS_I` の `あみゃ` 補完・`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

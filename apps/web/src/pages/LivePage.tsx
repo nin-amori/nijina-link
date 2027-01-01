@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Clock, Film, Heart, Radio, RefreshCw, Search, X } from "lucide-react";
+import { ChevronDown, ChevronUp, Clock, Film, Gamepad2, Heart, Radio, RefreshCw, Search, X } from "lucide-react";
 import type { GraphSnapshot, Liver, LiveStreamItem, LiveStreamsResponse } from "@nijina/schema";
 import { getOshiCircle } from "@nijina/graph-engine";
 import {
@@ -15,11 +15,14 @@ interface LivePageProps {
   liveData: LiveStreamsResponse | null;
   liveLoading: boolean;
   onRefreshLive: () => void;
+  onOpenOshi: () => void;
   onNavigate: (path: string) => void;
 }
 
 type BranchFilter = "ALL" | "JP" | "EN" | "ex-ID" | "ex-KR" | "OFFICIAL";
 type SortMode = "newest" | "longest";
+
+const INITIAL_UPCOMING_LIMIT = 12;
 
 export function LivePage({
   snapshot,
@@ -27,12 +30,15 @@ export function LivePage({
   liveData,
   liveLoading,
   onRefreshLive,
+  onOpenOshi,
   onNavigate,
 }: LivePageProps) {
   const [branchFilter, setBranchFilter] = useState<BranchFilter>("ALL");
+  const [selectedGameTag, setSelectedGameTag] = useState<string>("ALL");
   const [onlyCircle, setOnlyCircle] = useState(false);
   const [query, setQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("newest");
+  const [showAllUpcoming, setShowAllUpcoming] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
@@ -52,6 +58,27 @@ export function LivePage({
 
   const rawLive = liveData?.live ?? [];
   const rawUpcoming = liveData?.upcoming ?? [];
+
+  const liveGameTags = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of [...rawLive, ...rawUpcoming]) {
+      const tag = item.gameTag?.trim();
+      if (!tag) continue;
+      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"))
+      .slice(0, 8);
+  }, [rawLive, rawUpcoming]);
+
+  useEffect(() => {
+    if (
+      selectedGameTag !== "ALL" &&
+      !liveGameTags.some(([tag]) => tag === selectedGameTag)
+    ) {
+      setSelectedGameTag("ALL");
+    }
+  }, [liveGameTags, selectedGameTag]);
 
   const branchCounts = useMemo(() => {
     const counts: Record<BranchFilter, number> = {
@@ -86,8 +113,11 @@ export function LivePage({
     ) {
       return false;
     }
-    if (onlyCircle) {
+    if (onlyCircle && oshiIds.length > 0) {
       if (!item.liverId || !circle.has(item.liverId)) return false;
+    }
+    if (selectedGameTag !== "ALL" && item.gameTag?.trim() !== selectedGameTag) {
+      return false;
     }
     const q = query.trim().toLowerCase();
     if (q) {
@@ -115,12 +145,33 @@ export function LivePage({
       const tb = Date.parse(b.startAt) || 0;
       return sortMode === "longest" ? ta - tb : tb - ta;
     });
-  }, [rawLive, branchFilter, onlyCircle, query, sortMode, circle, oshiSet, liverMap]);
+  }, [rawLive, branchFilter, selectedGameTag, onlyCircle, oshiIds.length, query, sortMode, circle, oshiSet, liverMap]);
+
+  const allFilteredUpcoming = useMemo(
+    () => rawUpcoming.filter(matchesFilter),
+    [rawUpcoming, branchFilter, selectedGameTag, onlyCircle, oshiIds.length, query, circle, liverMap]
+  );
 
   const filteredUpcoming = useMemo(
-    () => rawUpcoming.filter(matchesFilter).slice(0, 12),
-    [rawUpcoming, branchFilter, onlyCircle, query, circle, liverMap]
+    () =>
+      showAllUpcoming
+        ? allFilteredUpcoming
+        : allFilteredUpcoming.slice(0, INITIAL_UPCOMING_LIMIT),
+    [allFilteredUpcoming, showAllUpcoming]
   );
+
+  const hasActiveFilter =
+    branchFilter !== "ALL" ||
+    selectedGameTag !== "ALL" ||
+    (onlyCircle && oshiIds.length > 0) ||
+    query.trim().length > 0;
+
+  const resetFilters = () => {
+    setBranchFilter("ALL");
+    setSelectedGameTag("ALL");
+    setOnlyCircle(false);
+    setQuery("");
+  };
 
   const branchOptions: Array<{ key: BranchFilter; label: string }> = [
     { key: "ALL", label: "すべて" },
@@ -219,20 +270,77 @@ export function LivePage({
             );
           })}
 
-          <button
-            type="button"
-            onClick={() => setOnlyCircle((v) => !v)}
-            aria-pressed={onlyCircle}
-            className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-              onlyCircle
-                ? "bg-rose-600 text-white shadow-sm"
-                : "border border-zinc-200 bg-white text-zinc-700 hover:border-rose-300 hover:text-rose-700"
-            }`}
-          >
-            <Heart className={`h-3.5 w-3.5 ${onlyCircle ? "fill-white" : "text-rose-500"}`} />
-            {`推し圏内のみ (${circle.size}名)`}
-          </button>
+          {oshiIds.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => setOnlyCircle((v) => !v)}
+              aria-pressed={onlyCircle}
+              className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                onlyCircle
+                  ? "bg-rose-600 text-white shadow-sm"
+                  : "border border-zinc-200 bg-white text-zinc-700 hover:border-rose-300 hover:text-rose-700"
+              }`}
+            >
+              <Heart className={`h-3.5 w-3.5 ${onlyCircle ? "fill-white" : "text-rose-500"}`} />
+              {`推し圏内のみ (${circle.size}名)`}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenOshi}
+              className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50/70 px-3.5 py-1.5 text-xs font-bold text-rose-700 transition hover:border-rose-300 hover:bg-rose-100/70"
+            >
+              <Heart className="h-3.5 w-3.5 text-rose-500" />
+              マイ推し登録で絞り込み
+            </button>
+          )}
         </div>
+
+        {liveGameTags.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 pr-1 text-[11px] font-bold text-zinc-500">
+              <Gamepad2 className="h-3.5 w-3.5 text-zinc-400" />
+              ゲーム:
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedGameTag("ALL")}
+              aria-pressed={selectedGameTag === "ALL"}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                selectedGameTag === "ALL"
+                  ? "bg-zinc-900 text-white"
+                  : "border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400"
+              }`}
+            >
+              すべて
+            </button>
+            {liveGameTags.map(([tag, count]) => {
+              const active = selectedGameTag === tag;
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => setSelectedGameTag(active ? "ALL" : tag)}
+                  aria-pressed={active}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                    active
+                      ? "bg-zinc-900 text-white shadow-sm"
+                      : "border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400"
+                  }`}
+                >
+                  <span className="max-w-[11rem] truncate">{tag}</span>
+                  <span
+                    className={`tabular-nums rounded-full px-1.5 py-0.5 text-[9px] leading-none ${
+                      active ? "bg-white/20 text-white" : "bg-zinc-100 text-zinc-500"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative min-w-0 flex-1 basis-56">
@@ -326,14 +434,10 @@ export function LivePage({
                 ? "現在配信中のライブはありません"
                 : "絞り込み条件に一致する配信中のライブが見つかりません"}
             </p>
-            {rawLive.length > 0 && (
+            {hasActiveFilter && (
               <button
                 type="button"
-                onClick={() => {
-                  setBranchFilter("ALL");
-                  setOnlyCircle(false);
-                  setQuery("");
-                }}
+                onClick={resetFilters}
                 className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-4 py-1.5 text-xs font-bold text-zinc-700 hover:bg-zinc-100"
               >
                 条件をリセット
@@ -344,16 +448,35 @@ export function LivePage({
       </section>
 
       {/* Upcoming Live Streams */}
-      {filteredUpcoming.length > 0 && (
+      {allFilteredUpcoming.length > 0 && (
         <section className="space-y-4 pt-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-lg font-bold tracking-[-0.02em] text-zinc-950">
               <Clock className="h-5 w-5 text-sky-600" />
-              これからの配信予定（直近）
+              これからの配信予定
               <span className="tabular-nums rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-bold text-zinc-600">
-                {filteredUpcoming.length}
+                {allFilteredUpcoming.length}
               </span>
             </h2>
+            {allFilteredUpcoming.length > INITIAL_UPCOMING_LIMIT && (
+              <button
+                type="button"
+                onClick={() => setShowAllUpcoming((v) => !v)}
+                className="pressable inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-semibold text-zinc-700 hover:border-zinc-400 hover:bg-zinc-50"
+              >
+                {showAllUpcoming ? (
+                  <>
+                    <ChevronUp className="h-3.5 w-3.5" />
+                    上位{INITIAL_UPCOMING_LIMIT}件に戻す
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                    {`すべて表示 (残り${allFilteredUpcoming.length - INITIAL_UPCOMING_LIMIT}件)`}
+                  </>
+                )}
+              </button>
+            )}
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

@@ -231,6 +231,7 @@ export function App() {
           liveData={liveData}
           liveLoading={liveLoading}
           onRefreshLive={() => void loadLive(true)}
+          onOpenOshi={() => setOshiModalOpen(true)}
           onNavigate={navigate}
         />
       );
