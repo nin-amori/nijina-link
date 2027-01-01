@@ -9,8 +9,8 @@ import type {
   Stream,
   UnofficialClip,
 } from "@nijina/schema";
-import { getOshiCircle, resolveMergedMediaFormat } from "@nijina/graph-engine";
-import { fetchLiverClips, fetchLiverMedia, navigateToScheduleGame } from "../lib/api";
+import { getOshiCircle, mergeUniqueClips, resolveMergedMediaFormat } from "@nijina/graph-engine";
+import { fetchLiverClips, fetchLiverMedia, navigateToScheduleGame, type ClipsApiResponse } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
 import { Breadcrumb } from "../components/Breadcrumb";
 import { ClipCard } from "../components/ClipCard";
@@ -23,6 +23,14 @@ import { ShareButtons } from "../components/ShareButtons";
 type MediaFormatTab = "ALL" | MediaFormat | "clips";
 type LiverStreamSubFilter = "ALL" | "host" | "guest" | "collab" | "music";
 const STREAM_PAGE_SIZE = 12;
+const LIVER_CLIPS_PAGE_LIMIT = 200;
+
+interface LiverClipsState {
+  slug: string;
+  items: UnofficialClip[];
+  officialChannels: OfficialChannel[];
+  counts: ClipsApiResponse["counts"];
+}
 
 interface LiverDetailPageProps {
   snapshot: GraphSnapshot;
@@ -44,13 +52,18 @@ export function LiverDetailPage({
   const [subFilter, setSubFilter] = useState<LiverStreamSubFilter>("ALL");
   const [visibleStreamCount, setVisibleStreamCount] = useState(STREAM_PAGE_SIZE);
   const [liveMedia, setLiveMedia] = useState<{ slug: string; items: Stream[]; source: string } | null>(null);
-  const [liverClipsData, setLiverClipsData] = useState<{
-    slug: string;
-    items: UnofficialClip[];
-    officialChannels: OfficialChannel[];
-  } | null>(null);
+  const [liverClipsData, setLiverClipsData] = useState<LiverClipsState | null>(null);
+  const [loadingMoreClips, setLoadingMoreClips] = useState(false);
   const [clipFormatFilter, setClipFormatFilter] = useState<"ALL" | ClipMediaFormat>("ALL");
   const liver = snapshot.livers.find((l) => l.slug === slug || l.id === slug);
+
+  useEffect(() => {
+    setFormatTab("ALL");
+    setSubFilter("ALL");
+    setClipFormatFilter("ALL");
+    setVisibleStreamCount(STREAM_PAGE_SIZE);
+    setLoadingMoreClips(false);
+  }, [liver?.slug]);
 
   useEffect(() => {
     if (!liver) return;
@@ -60,12 +73,13 @@ export function LiverDetailPage({
         setLiveMedia({ slug: liver.slug, items: data.items, source: data.source });
       }
     });
-    fetchLiverClips(liver.slug, 60).then((data) => {
+    fetchLiverClips(liver.slug, LIVER_CLIPS_PAGE_LIMIT).then((data) => {
       if (active && data && Array.isArray(data.items)) {
         setLiverClipsData({
           slug: liver.slug,
           items: data.items,
           officialChannels: data.officialChannels,
+          counts: data.counts,
         });
       }
     });
@@ -74,10 +88,11 @@ export function LiverDetailPage({
     };
   }, [liver?.slug]);
 
-  const liverClips = useMemo(
-    () => (liver && liverClipsData?.slug === liver.slug ? liverClipsData.items : []),
-    [liver, liverClipsData]
-  );
+  const activeLiverClipsData = liver && liverClipsData?.slug === liver.slug ? liverClipsData : null;
+  const liverClips = activeLiverClipsData?.items ?? [];
+  const totalAllClips = activeLiverClipsData?.counts.all ?? liverClips.length;
+  const totalVideoClips = activeLiverClipsData?.counts.video ?? liverClips.filter((c) => c.mediaFormat === "video").length;
+  const totalShortClips = activeLiverClipsData?.counts.short ?? liverClips.filter((c) => c.mediaFormat === "short").length;
 
   const officialChannelMap = useMemo(
     () => new Map((liverClipsData?.officialChannels ?? []).map((c) => [c.id, c])),
@@ -129,14 +144,14 @@ export function LiverDetailPage({
       stream: 0,
       video: 0,
       short: 0,
-      clips: liverClips.length,
+      clips: totalAllClips,
     };
     for (const s of liverStreams) {
       const fmt = s.mediaFormat ?? "stream";
       counts[fmt] += 1;
     }
     return counts;
-  }, [liverStreams, liverClips.length]);
+  }, [liverStreams, totalAllClips]);
 
   const subFilterCounts = useMemo(() => {
     const scoped =
@@ -206,6 +221,42 @@ export function LiverDetailPage({
   const streams = liverStreams;
   const displayedStreams = filteredLiverStreams.slice(0, visibleStreamCount);
   const remainingStreams = Math.max(0, filteredLiverStreams.length - displayedStreams.length);
+
+  const totalFilteredClips =
+    clipFormatFilter === "ALL"
+      ? totalAllClips
+      : clipFormatFilter === "video"
+        ? totalVideoClips
+        : totalShortClips;
+  const displayedClips = filteredClips.slice(0, visibleStreamCount);
+  const remainingLoadedClips = Math.max(0, filteredClips.length - displayedClips.length);
+  const hasMoreRemoteClips = liverClips.length < totalAllClips;
+  const remainingTotalClips = Math.max(0, totalFilteredClips - displayedClips.length);
+
+  const handleShowMoreClips = async () => {
+    const nextVisible = visibleStreamCount + STREAM_PAGE_SIZE;
+    setVisibleStreamCount(nextVisible);
+    if (!liver || loadingMoreClips || !hasMoreRemoteClips || nextVisible <= filteredClips.length) {
+      return;
+    }
+    setLoadingMoreClips(true);
+    try {
+      const data = await fetchLiverClips(liver.slug, LIVER_CLIPS_PAGE_LIMIT, liverClips.length);
+      if (data && Array.isArray(data.items) && data.items.length > 0) {
+        setLiverClipsData((prev) =>
+          prev && prev.slug === liver.slug
+            ? {
+                ...prev,
+                items: mergeUniqueClips(prev.items, data.items),
+                counts: data.counts,
+              }
+            : prev
+        );
+      }
+    } finally {
+      setLoadingMoreClips(false);
+    }
+  };
 
   const groups = snapshot.groups.filter((g) => g.memberIds.includes(liver.id));
   const events = snapshot.events.filter((ev) => ev.participantIds.includes(liver.id));
@@ -425,7 +476,7 @@ export function LiverDetailPage({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-bold tracking-[-0.02em] text-zinc-950">
             {formatTab === "clips"
-              ? `非公式切り抜き一覧 (${filteredClips.length})`
+              ? `非公式切り抜き一覧 (${totalFilteredClips})`
               : `配信・動画・ショート一覧 (${filteredLiverStreams.length})`}
           </h2>
 
@@ -472,9 +523,9 @@ export function LiverDetailPage({
             <div className="flex flex-wrap gap-1.5">
               {(
                 [
-                  ["ALL", "すべて", liverClips.length],
-                  ["video", "切り抜き動画", liverClips.filter((c) => c.mediaFormat === "video").length],
-                  ["short", "切り抜きショート", liverClips.filter((c) => c.mediaFormat === "short").length],
+                  ["ALL", "すべて", totalAllClips],
+                  ["video", "切り抜き動画", totalVideoClips],
+                  ["short", "切り抜きショート", totalShortClips],
                 ] as const
               ).map(([key, label, count]) => (
                 <button
@@ -498,20 +549,41 @@ export function LiverDetailPage({
               ))}
             </div>
 
-            {filteredClips.length > 0 ? (
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {filteredClips.slice(0, visibleStreamCount).map((clip) => (
-                  <ClipCard
-                    key={clip.id}
-                    clip={clip}
-                    liverMap={liverMap}
-                    officialChannelMap={officialChannelMap}
-                    onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
-                    onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
-                    onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}
-                  />
-                ))}
-              </div>
+            {displayedClips.length > 0 ? (
+              <>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {displayedClips.map((clip) => (
+                    <ClipCard
+                      key={clip.id}
+                      clip={clip}
+                      liverMap={liverMap}
+                      officialChannelMap={officialChannelMap}
+                      onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
+                      onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
+                      onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}
+                    />
+                  ))}
+                </div>
+
+                {(remainingLoadedClips > 0 || (hasMoreRemoteClips && remainingTotalClips > 0)) && (
+                  <div className="flex flex-col items-center gap-1.5 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => void handleShowMoreClips()}
+                      disabled={loadingMoreClips}
+                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-zinc-900/12 bg-white px-5 py-2 text-xs font-semibold text-zinc-800 shadow-sm hover:bg-zinc-50 disabled:opacity-60"
+                    >
+                      <ChevronDown className="h-4 w-4" />
+                      {loadingMoreClips
+                        ? "読み込み中..."
+                        : `さらに${Math.min(STREAM_PAGE_SIZE, remainingTotalClips > 0 ? remainingTotalClips : STREAM_PAGE_SIZE)}件表示`}
+                    </button>
+                    <p className="text-[11px] text-zinc-500">
+                      {`${displayedClips.length} / ${totalFilteredClips} 件を表示中`}
+                    </p>
+                  </div>
+                )}
+              </>
             ) : (
               <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center text-xs text-zinc-500">
                 このライバーを元動画・出演対象とする非公式切り抜きはまだ登録されていません。

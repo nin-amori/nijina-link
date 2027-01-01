@@ -10,6 +10,7 @@ import {
   classifyClipMediaFormat,
   extractSourceVideoUrlsFromDescription,
   mergeClipsBalanced,
+  mergeUniqueClips,
   parseSearchResultsHtml,
   parseWatchPageMetadata,
   refreshAutoSyncedClipMetadata,
@@ -1154,5 +1155,38 @@ describe("unofficial clip extraction & verification", () => {
     if (unavailableFallback.accepted) {
       expect(unavailableFallback.clip.sourceVideoId).toBe("SRCkanae003");
     }
+  });
+
+  it("merges paginated clips without duplicate youtubeVideoIds in newest-first order", () => {
+    const base: UnofficialClip = {
+      id: "clip-CLP001",
+      youtubeVideoId: "CLP001",
+      title: "切り抜き1",
+      description: "",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "切り抜きch",
+      sourceVideoId: "SRC001",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=SRC001",
+      sourceChannelId: ACTIVE_LIVER.youtubeChannelId,
+      sourceChannelKind: "liver",
+      sourceLiverId: "kanae",
+      participantIds: ["kanae"],
+      publishedAt: "2027-01-01T10:00:00Z",
+      isMembersOnly: false,
+      addedVia: "auto_sync",
+    };
+    const merged = mergeUniqueClips(
+      [
+        base,
+        { ...base, id: "clip-CLP002", youtubeVideoId: "CLP002", publishedAt: "2027-01-01T08:00:00Z" },
+      ],
+      [
+        { ...base, title: "重複ページ境界" },
+        { ...base, id: "clip-CLP003", youtubeVideoId: "CLP003", publishedAt: "2027-01-01T12:00:00Z" },
+      ]
+    );
+    expect(merged.map((c) => c.youtubeVideoId)).toEqual(["CLP003", "CLP001", "CLP002"]);
+    expect(merged[1]?.title).toBe("切り抜き1");
   });
 });

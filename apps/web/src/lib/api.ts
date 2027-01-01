@@ -331,9 +331,18 @@ export async function fetchClips(params?: {
   }
 }
 
-export async function fetchLiverClips(slug: string, limit = 60): Promise<ClipsApiResponse | null> {
+export async function fetchLiverClips(
+  slug: string,
+  limit = 60,
+  offset = 0,
+  format: "all" | ClipMediaFormat = "all"
+): Promise<ClipsApiResponse | null> {
+  const qs = new URLSearchParams();
+  qs.set("limit", String(limit));
+  if (offset > 0) qs.set("offset", String(offset));
+  if (format !== "all") qs.set("format", format);
   try {
-    const res = await fetch(`/api/livers/${encodeURIComponent(slug)}/clips?limit=${limit}`);
+    const res = await fetch(`/api/livers/${encodeURIComponent(slug)}/clips?${qs.toString()}`);
     if (res.ok) return (await res.json()) as ClipsApiResponse;
   } catch {
     // ignore and return null

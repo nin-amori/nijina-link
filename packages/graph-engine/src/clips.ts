@@ -813,6 +813,28 @@ export function mergeClipsBalanced(
   );
 }
 
+/**
+ * Merges paginated unofficial clip pages without duplicate video IDs,
+ * keeping newest-first publishedAt order.
+ */
+export function mergeUniqueClips(
+  existing: UnofficialClip[],
+  incoming: UnofficialClip[]
+): UnofficialClip[] {
+  const byVideoId = new Map<string, UnofficialClip>();
+  for (const clip of existing) {
+    byVideoId.set(clip.youtubeVideoId, clip);
+  }
+  for (const clip of incoming) {
+    if (!byVideoId.has(clip.youtubeVideoId)) {
+      byVideoId.set(clip.youtubeVideoId, clip);
+    }
+  }
+  return Array.from(byVideoId.values()).sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt)
+  );
+}
+
 export function buildClipsSnapshot(
   clips: UnofficialClip[],
   officialChannels: OfficialChannel[],

@@ -1788,6 +1788,18 @@
   - 新着配信・切り抜き・`/live` に対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 163（2027-01-02）— 日次自律ループ: ライバー詳細ページの非公式切り抜きページング＆総数表示修正
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,367` 件・D1切り抜き `732` 件・公開配信 `6,557` 件 / `13,101` エッジ / 越境 `3,385` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `41` インサイト・`gameTag` `2,662 / 6,557` 件・メン限混入 `0` 件）、`/api/live`（`200`: 配信中 `5` 件・予定 `31` 件）、`/api/clips`（`200`: `total: 740` 件・メン限混入 `0` 件・Loop 162 修復対象 `clip-UpkBe6D8qyA` / `clip-Hdc0c6BXJeM` / `clip-pm1gCK3kcqY` / `clip-GP_w2ImcZM4` / `clip-svWCwpYYUsg` / `clip-1sOM4d0wa88` / `clip-uOtNeI2Mq3s` の本番反映を確認）、D1 `source_video_cache`（`165 / 165` 件すべて非 NULL・NULL 行 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`・`/live`（すべて `200`）、`/api/nonexistent-check`（`404`）、および本番 UI スモーク `pnpm run smoke:ui`（**`26/26` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新（`Loop A` / `Loop C` / `Loop B`）すべて Green。なお `rss-RaSjYj4Hv2M` の概要欄は引き続き仮文言（`あとで書く♡`）だった。一方、`apps/web/src/pages/LiverDetailPage.tsx` を監査したところ、① `fetchLiverClips(liver.slug, 60)` の取得件数上限と API `counts` 未参照により葛葉（実計 `89` 件）等でタブ件数が `60` 件止まりになっていた点、② 「非公式切り抜き」タブ内で `filteredClips.slice(0, visibleStreamCount)` と先頭 `12` 件にスライスしていながら「さらに表示」ボタンが実装されておらず、`13` 件目以降の切り抜きを閲覧できない UI バグを特定した
+- **UI・API・テスト改善（`packages/graph-engine/src/clips.ts`, `apps/web/src/lib/api.ts`, `apps/web/src/pages/LiverDetailPage.tsx`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `packages/graph-engine/src/clips.ts` にページング境界の重複排除マージ用純粋ヘルパー `mergeUniqueClips` を追加し、`packages/graph-engine/test/clips.test.ts` に単体テスト 1 件を追加
+  - `apps/web/src/lib/api.ts` の `fetchLiverClips` に `offset`・`format` クエリパラメータを追加（既定値互換を維持）
+  - `apps/web/src/pages/LiverDetailPage.tsx` で初回取得上限を `200` 件へ拡張しつつ API 応答の `counts`（`all` / `video` / `short`）をタブ・サブフィルタ・見出し件数へ反映し、切り抜きタブ下部へ「さらにN件表示」（`200` 件超時は `offset` による追加取得も自動実行）と「`X / Y 件を表示中`」表示を追加。またライバー遷移時にタブ／絞り込み／表示件数状態をリセットするよう整理
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 267/267 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `52` ローカル切り抜き / `sitemap.xml` `19,804` URL / メン限混入 `0` 件 / Worker SSR `1,571.82 kB`・クライアントエントリ `466.23 kB`・`LiverDetailPage` `15.66 kB`・gzip `131.07 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/livers/kuzuha`（`89` 件）・`/livers/kanae`（`51` 件）等の「非公式切り抜き」タブで総数表示・段階表示ボタン（「さらに12件表示」）および `smoke:ui`（`26/26`）の本番反映確認
+  - 単独配信ベースの話題言及・モノマネ切り抜き（`clip-kRZoMI3TTG0`, `clip-bMguAF20JH8`, `clip-ZhHHSp9iPyA`, `clip-FOa8Doqz5gw` 等）に対する安全な非共演ガード検討と、新着配信・切り抜き・`/live` の `inferGameTag`（`Potato Please` 等）点検
+  - 疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
