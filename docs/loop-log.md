@@ -1764,6 +1764,17 @@
   - 非公式切り抜き概要欄の「1本目のソロ元配信＋2本目の別配信/過去ライブ参考リンク」による誤検出（例: `clip-v86ZoNhCXQ4`, `clip-ci1Q-_btYp0`）の安全なガード設計、および新着配信・切り抜き・`/live` の点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 161（2027-01-02）— 日次自律ループ: 非公式切り抜き概要欄の別配信・過去ライブ・話題リンク誤検出ガード（`clip-v86ZoNhCXQ4` / `clip-ci1Q-_btYp0` / `clip-Hdc0c6BXJeM`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,367` 件・D1切り抜き `729` 件・公開配信 `6,557` 件 / `13,051` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `40` インサイト・`gameTag` `2,674 / 6,557` 件・メン限混入 `0` 件・Loop 160 対象 `rss-IfrQTBZ_4UM` 8 名 / `rss-jKMKlv2Caio` 4 名 / `rss-maPQyl5ODD8` 4 名の本番反映を確認）、`/api/live`（`200`: 配信中 `2` 件・予定 `36` 件）、`/api/clips`（`200`: `total: 729` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`・`/live`・`/stats`・`/livers`・`/units`・`/events`（すべて `200`）、`/api/nonexistent-check`（`404`）、および本番 UI スモーク `pnpm run smoke:ui`（**`26/26` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（`Loop B`・`Loop C`）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番切り抜き `729` 件の全件監査において、① `clip-v86ZoNhCXQ4`（蝸堂みかる朝活切り抜き）で `■元配信` 1本目のソロ配信の後に並んだ昨日の忘年会配信リンクにより `miku-nekoyashiki`・`nonoha-togawa`・`shino-yagyu` が誤検出されていた点、② `clip-ci1Q-_btYp0`（五木左京切り抜き）で `元配信` 1本目の後に付された `【ライブ本編】... @nijisanji @ShigaRiko @KiraraTamako` により `riko-shiga`・`tamako-kirara` が誤検出されていた点、③ `clip-Hdc0c6BXJeM`（綺沙良切り抜き）で `【話題に上がったコラボ配信＆動画】` セクション内の別配信リンクにより `yusei-kitami` が誤検出されていた点の計 `3` 件を特定した
+- **切り抜き抽出精度・テスト改善（`packages/graph-engine/src/clips.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `URL_EXTRACT_RE` と共有の `CLIP_YT_VIDEO_URL_PART` および改行許容境界 `CLIP_REF_BODY_CHAR` を整理し、`sanitizeClipDescriptionForCollab` に ① `【話題に上がった...】` セクション内動画リンク群の除去（`CLIP_TOPIC_SECTION_RE`）、② 前方に別配信 URL がある場合の `【ライブ本編】...` 参考リンク除去（`CLIP_LIVE_HONPEN_RE`）、③ 複数視点・総集編以外の切り抜きにおける `元配信` 1本目直後の関連動画ブロック除去（`CLIP_FIRST_SOURCE_VIDEO_RE` / `CLIP_TRAILING_REF_VIDEOS_RE`）を追加（改行あり生テキスト・D1 圧縮テキスト双方に対応）
+  - 本番 `729` 切り抜き全件照合で **対象 `3` 件（`clip-v86ZoNhCXQ4`, `clip-ci1Q-_btYp0`, `clip-Hdc0c6BXJeM`）の誤検出除去のみ・意図しない差分 `0` 件** を確認し、`clips.test.ts` に単体回帰テスト `1` 件（`6` アサーション、計 `19` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 264/264 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `38` インサイト / `sitemap.xml` `19,804` URL / メン限混入 `0` 件 / Worker SSR `1,571.82 kB`・クライアントエントリ `466.10 kB`・gzip `131.01 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/api/clips` 上で `clip-v86ZoNhCXQ4`（`["mikaru-kadou"]`）・`clip-ci1Q-_btYp0`（`["sakyo-itsuki"]`）・`clip-Hdc0c6BXJeM`（`["kisara"]`）の本番反映確認
+  - 切り抜き元配信解決（`clip-UpkBe6D8qyA` / `clip-Hdc0c6BXJeM` 等で 1本目以外の動画 URL が `sourceVideoId` になるケースの優先順点検）、および新着配信・切り抜き・`/live` の定期点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

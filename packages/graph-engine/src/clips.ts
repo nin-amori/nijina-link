@@ -19,8 +19,35 @@ const CLIP_SHORT_HINT_RE =
 const SOURCE_CUE_RE =
   /(?:元配信|本配信|切り抜き元|元動画|本編|アーカイブ|配信元|source|original|stream|archive)/i;
 
-const URL_EXTRACT_RE =
-  /https?:\/\/(?:www\.|m\.|music\.)?(?:youtube\.com\/(?:watch\?[^\s"'<>)\]]*|live\/[A-Za-z0-9_-]{11}|shorts\/[A-Za-z0-9_-]{11}|embed\/[A-Za-z0-9_-]{11})|youtu\.be\/[A-Za-z0-9_-]{11})[^\s"'<>)\]]*/gi;
+const CLIP_YT_VIDEO_URL_PART =
+  "https?:\\/\\/(?:www\\.|m\\.|music\\.)?(?:youtube\\.com\\/(?:watch\\?[^\\s\"'<>\\)\\]]*|live\\/[A-Za-z0-9_-]{11}|shorts\\/[A-Za-z0-9_-]{11}|embed\\/[A-Za-z0-9_-]{11})|youtu\\.be\\/[A-Za-z0-9_-]{11})[^\\s\"'<>\\)\\]]*";
+
+const URL_EXTRACT_RE = new RegExp(CLIP_YT_VIDEO_URL_PART, "gi");
+
+const CLIP_REF_BODY_CHAR =
+  "(?:[^\\r\\n]|\\r?\\n(?!(?:[■▼▽◆◇※#]|〇\\s*(?:切り抜き|SNS|チャンネル|お借り|使用|BGM))))";
+
+const CLIP_TOPIC_SECTION_RE = new RegExp(
+  `【話題に上がった[^】\\r\\n]{1,30}】(?:\\s*(?:[〇○・•*＊✦]|\\d+\\.)?${CLIP_REF_BODY_CHAR}{0,220}?${CLIP_YT_VIDEO_URL_PART}(?:\\s+@[A-Za-z0-9_.-]+)*)+`,
+  "gi"
+);
+
+const CLIP_LIVE_HONPEN_RE = new RegExp(
+  `【ライブ本編】${CLIP_REF_BODY_CHAR}{0,200}?${CLIP_YT_VIDEO_URL_PART}(?:\\s+@[A-Za-z0-9_.-]+)*`,
+  "i"
+);
+
+const CLIP_SINGLE_YT_URL_RE = new RegExp(CLIP_YT_VIDEO_URL_PART, "i");
+
+const CLIP_FIRST_SOURCE_VIDEO_RE = new RegExp(
+  `(?:[■▼▽《「【〈]*\\s*(?:元の?配信|元の?動画|切り抜き元(?:動画|配信)?)\\s*[》」】〉：:]*\\s*)(?:${CLIP_REF_BODY_CHAR}{0,220}?${CLIP_YT_VIDEO_URL_PART}(?:\\s+@[A-Za-z0-9_.-]+)*)`,
+  "i"
+);
+
+const CLIP_TRAILING_REF_VIDEOS_RE = new RegExp(
+  `^\\s*(?:【[^】\\r\\n]{1,60}】${CLIP_REF_BODY_CHAR}{0,220}?${CLIP_YT_VIDEO_URL_PART}(?:\\s+@[A-Za-z0-9_.-]+)*\\s*)+`,
+  "i"
+);
 
 export interface ExtractedSourceUrl {
   videoId: string;
@@ -605,6 +632,37 @@ export function sanitizeClipDescriptionForCollab(description: string, title = ""
     !/宇佐美|リト/.test(title)
   ) {
     s = s.replace(/\s*[#＃]宇佐美リト\s*$/g, " ");
+  }
+
+  // 6. Explicit "【話題に上がった...】" reference video list sections
+  s = s.replace(CLIP_TOPIC_SECTION_RE, " ");
+
+  // 7. Post-source "【ライブ本編】" reference video block when preceded by another stream URL
+  const liveHonpenMatch = CLIP_LIVE_HONPEN_RE.exec(s);
+  if (liveHonpenMatch && liveHonpenMatch.index !== undefined) {
+    const before = s.slice(0, liveHonpenMatch.index);
+    if (CLIP_SINGLE_YT_URL_RE.test(before)) {
+      s =
+        before +
+        " " +
+        s.slice(liveHonpenMatch.index + liveHonpenMatch[0].length);
+    }
+  }
+
+  // 8. Post-source subsequent reference video blocks on single-perspective, non-compilation clips
+  const isMultiClipTitleOrDesc =
+    /(?:視点|POV|まとめ|集\b|今週の|Multi|反応集|比較|別視点)/i.test(title) ||
+    /(?:▼別視点|別視点の元配信|POV\s*:)/i.test(s);
+  if (!isMultiClipTitleOrDesc) {
+    const firstSourceMatch = CLIP_FIRST_SOURCE_VIDEO_RE.exec(s);
+    if (firstSourceMatch && firstSourceMatch.index !== undefined) {
+      const splitIdx = firstSourceMatch.index + firstSourceMatch[0].length;
+      const head = s.slice(0, splitIdx);
+      const tail = s.slice(splitIdx);
+      if (CLIP_TRAILING_REF_VIDEOS_RE.test(tail)) {
+        s = head + tail.replace(CLIP_TRAILING_REF_VIDEOS_RE, " ");
+      }
+    }
   }
 
   return s;

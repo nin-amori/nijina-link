@@ -938,4 +938,136 @@ describe("unofficial clip extraction & verification", () => {
       ).gameTag
     ).toBe("雀魂");
   });
+
+  it("guards single-source clips against post-source reference streams and past live links while keeping multi-POV clips", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const baseClip: UnofficialClip = {
+      id: "clip-TESTref0001",
+      youtubeVideoId: "TESTref0001",
+      title: "",
+      description: "",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "SRCtest0001",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=SRCtest0001",
+      sourceChannelId: "UCIq2HwA2iBOso7ar4VuU-TA",
+      sourceChannelKind: "liver",
+      sourceLiverId: "mikaru-kadou",
+      participantIds: ["mikaru-kadou"],
+      publishedAt: "2027-01-01T08:00:00.000Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    // 1. 1st solo source + 2nd yesterday collab reference stream (both flattened & multiline)
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-v86ZoNhCXQ4",
+          title: "忘年会で飲みすぎた翌日、同じ話をまた始めてリスナーに「昨日言ってたよ」と返されてしまう蝸堂みかる【にじさんじ切り抜き/朝活/蝸堂みかる】",
+          description:
+            "■元配信 【 朝活じゃない 】 12月31日。ありがとう2026年。昨日のことは何にも覚えてないけどありがとうよいゆめ。ありがとうみんな。【 蝸堂みかる / にじさんじ 】 https://www.youtube.com/live/S5rlBFWSp1c 【酒】忘年会だ～～～～～～～～～～【 にじさんじ / 蝸堂みかる / 夜牛詩乃 / 十河ののは / 猫屋敷美紅 】 https://www.youtube.com/live/UXjGReteNTo ■蝸堂みかるさんのチャンネル https://www.youtube.com/@KadouMikaru ■今宵、××と夢を見る。のチャンネル https://www.youtube.com/@yoiyume_nijisanji",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["mikaru-kadou"]);
+
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-v86ZoNhCXQ4-multiline",
+          title: "忘年会で飲みすぎた翌日、同じ話をまた始めてリスナーに「昨日言ってたよ」と返されてしまう蝸堂みかる【にじさんじ切り抜き/朝活/蝸堂みかる】",
+          description: [
+            "■元配信",
+            "【 朝活じゃない 】 12月31日。ありがとう2026年。【 蝸堂みかる / にじさんじ 】",
+            "https://www.youtube.com/live/S5rlBFWSp1c",
+            "【酒】忘年会だ～～～～～～～～～～【 にじさんじ / 蝸堂みかる / 夜牛詩乃 / 十河ののは / 猫屋敷美紅 】",
+            "https://www.youtube.com/live/UXjGReteNTo",
+            "■蝸堂みかるさんのチャンネル",
+            "https://www.youtube.com/@KadouMikaru",
+          ].join("\n"),
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["mikaru-kadou"]);
+
+    // 2. 1st solo source + 2nd "【ライブ本編】" past concert reference link with @mentions
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-ci1Q-_btYp0",
+          title: "にじきみPrismステージを思い出して泣いてしまう五木左京【 #にじさんじ #五木左京 #切り抜き 】",
+          description:
+            '元配信 【PUKEY GODDESS SHOT TRICK】忘年会～かわいい悪魔とテキーラを添えて ※ネタバレあり【にじさんじ / 五木左京】 https://www.youtube.com/live/rRppweZHQ6w?si=-B1eURcsLPmA0Lcy @ItsukiSakyo 【ライブ本編】にじさんじ Girls Idol Festival 〜虹をつないで、未来を見つけて〜 "Prism Stage" / 無料パート # にじきみ_Prism【にじさんじ】 https://www.youtube.com/live/6LYdENs5vJo?si=jVaFcR6kfl68BWM6 @nijisanji @ShigaRiko @KiraraTamako',
+          sourceLiverId: "sakyo-itsuki",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["sakyo-itsuki"]);
+
+    // 3. Explicit "【話題に上がったコラボ配信＆動画】" reference section
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-Hdc0c6BXJeM",
+          title: "きいさま痛恨の失念?!コラボ楽しみ過ぎて忘れられたたまごっち【綺沙良/にじさんじ切り抜き】",
+          description:
+            "〇元配信 https://www.youtube.com/live/2Rb1nw5bdAc?si=eI-i7qM5BmuHVcot 〇綺沙良YouTube ch. https://www.youtube.com/@Kisara_nijisanji/featured 〇綺沙良SNS https://x.com/Kisara_2434 【話題に上がったコラボ配信＆動画】 〇【全員集合】あやかきとSpecialeが3Dでクイズ対決！ついにこの日が！？【#にじクイ #66】 https://youtu.be/z1x3u1zphh0?si=M5ovqucg3t2PL2Ez 〇【歌枠】クールガイとカラオケ歌枠！！告知もあるよ【綺沙良/北見遊征/にじさんじ】 https://www.youtube.com/live/wPS-tJDAPUA?si=4dAXy9d2-LpV1H66 〇✦ W●RK / 綺沙良×北見遊征 cover【歌ってみた】 https://youtu.be/dJWsMP8JYbU?si=ReELq-gIbV03d2tx 〇切り抜き主SNS https://x.com/YO_kirinuki",
+          sourceLiverId: "kisara",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["kisara"]);
+
+    // 4. Legitimate multi-POV and compilation clips remain intact
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-svWCwpYYUsg-multi",
+          title: "山形大好きセラフさん【#にじさんじ/#切り抜き/#弦月藤士郎 /#セラフダズルガーデン/#神永タイガ】",
+          description:
+            "☀︎元配信 【#にじさんじLリーグ | 本番】楽しむ！【セラフ・ダズルガーデン/にじさんじ】 https://www.youtube.com/live/z32aWEXH8xc ⋙ オフコラボ!! 弦月藤士郎 / 神永タイガ / セラフ・ダズルガーデン ⋘ https://www.youtube.com/live/daOH_---DAE",
+          sourceLiverId: "tojiro-genzuki",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["tojiro-genzuki", "seraph-dazzlegarden", "taiga-kaminaga"]);
+
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-DH-eu8hPKl0-multi",
+          title: "【にじにじ】才能の違い【山田龍一郎/千凛あゆむ/緋八マナ/矢車りね/にじさんじ/切り抜き】",
+          description:
+            "元動画様↓ 【 Phasmophobia 】ただイカのためならホラゲもやる w/ 夕陽リリさん 緋八マナさん 千凛あゆむさん【にじさんじ / 山田龍一郎】 https://www.youtube.com/watch?v=Ee7agF80d_Q 【ソーセージについての奇妙なゲーム】【にじさんじ/矢車りね】 https://www.youtube.com/watch?v=fzRPLM0jW9M",
+          sourceLiverId: "ryuichiro-yamada",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["ryuichiro-yamada", "mana-hibachi", "yuhi-riri", "ayumu-senri", "rine-yaguruma"]);
+
+    // 5. 1st solo talk + 2nd related cover MV with partner on single-liver clip
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-UpkBe6D8qyA-solo",
+          title: "ネクタイが結べない星導ショウ【にじさんじ切り抜き/星導ショウ】",
+          description:
+            "《元配信》 【雑談】タイトルにMarch（3月）って入れておくと頭良さそうに見える【星導ショウ/にじさんじ】 https://www.youtube.com/live/m75WR8CZ6mw?si=MzJsFF20DyXRREPk 【歌ってみた】ハウトゥー世界征服/伊波ライ×星導ショウ https://youtu.be/1o__y4ZMz9s?si=UErM8eEeupNgPB71 《チャンネル》 星導ショウ@HoshirubeSho #にじさんじ #星導ショウ",
+          sourceLiverId: "sho-hoshirube",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["sho-hoshirube"]);
+  });
 });
