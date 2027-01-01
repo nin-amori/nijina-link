@@ -677,6 +677,30 @@ const SUBGROUP_COLLAB_RULES: readonly SubgroupCollabRule[] = [
     members: ["onotora", "daichi-tsukahara", "rayon", "eita-kuri"],
     pattern: /Y4T4男/i,
   },
+  {
+    unitId: "nijisanji-busters",
+    members: [
+      "chaika-hanabatake",
+      "ange-katrina",
+      "rito-usami",
+      "kenmochi-toya",
+      "nes-sakaki",
+      "saku-sasaki",
+      "sango-suo",
+      "furen-e-lustario",
+    ],
+    pattern: /にじさんじバスターズ/,
+  },
+  {
+    unitId: "krisisis",
+    members: ["yu-q-wilson", "vantacrow-bringer", "vezalius-bandage", "claude-clawmark"],
+    pattern: /\bkrisisis\b/i,
+  },
+  {
+    unitId: "nova-en",
+    members: ["shu-yamino", "luca-kaneshiro", "sonny-brisko", "ren-zotto"],
+    pattern: /NØVA\s+(?:plays|collab)\b/i,
+  },
 ];
 
 const MUSIC_UNIT_MV_RULES: readonly SubgroupCollabRule[] = [

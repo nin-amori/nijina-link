@@ -710,5 +710,51 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["eru", "mugi-ienaga"],
     "expectedExcluded": false
+  },
+  {
+    "id": "nijisanji-busters-fixed-unit-collab",
+    "title": "【にじさんじバスターズ】NGワードを言わずに生き残れ【剣持視点】",
+    "description": "にじさんじバスターズくん エッセイが出ました",
+    "hostLiverId": "kenmochi-toya",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [
+      "ange-katrina",
+      "chaika-hanabatake",
+      "furen-e-lustario",
+      "kenmochi-toya",
+      "nes-sakaki",
+      "rito-usami",
+      "saku-sasaki",
+      "sango-suo"
+    ],
+    "expectedExcluded": false
+  },
+  {
+    "id": "krisisis-camp-subgroup-collab",
+    "title": "camp krisisis",
+    "description": "Full Video https://www.youtube.com/watch?v=M_iPMXbudSk",
+    "hostLiverId": "claude-clawmark",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [
+      "claude-clawmark",
+      "vantacrow-bringer",
+      "vezalius-bandage",
+      "yu-q-wilson"
+    ],
+    "expectedExcluded": false
+  },
+  {
+    "id": "nova-plays-subgroup-collab",
+    "title": "【Shu Yamino POV】 NØVA plays The Legend of Zelda Four Swords!",
+    "description": "",
+    "hostLiverId": "shu-yamino",
+    "isMembersOnly": false,
+    "expectedParticipantIds": [
+      "luca-kaneshiro",
+      "ren-zotto",
+      "shu-yamino",
+      "sonny-brisko"
+    ],
+    "expectedExcluded": false
   }
 ]

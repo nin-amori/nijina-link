@@ -34121,9 +34121,12 @@
   hostLiverId: shu-yamino
   participantIds:
     - shu-yamino
+    - luca-kaneshiro
+    - sonny-brisko
+    - ren-zotto
   publishedAt: 2026-12-17T06:26:23.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: ゼルダの伝説
   isMembersOnly: false
@@ -62286,9 +62289,16 @@
   hostLiverId: sango-suo
   participantIds:
     - sango-suo
+    - chaika-hanabatake
+    - ange-katrina
+    - rito-usami
+    - kenmochi-toya
+    - nes-sakaki
+    - saku-sasaki
+    - furen-e-lustario
   publishedAt: 2026-11-26T14:13:09.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   gameTag: Cursed Companions
   isMembersOnly: false
@@ -62300,9 +62310,16 @@
   hostLiverId: kenmochi-toya
   participantIds:
     - kenmochi-toya
+    - chaika-hanabatake
+    - ange-katrina
+    - rito-usami
+    - nes-sakaki
+    - saku-sasaki
+    - sango-suo
+    - furen-e-lustario
   publishedAt: 2026-11-26T14:11:52.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: stream
   isMembersOnly: false
   addedVia: auto_sync
@@ -85445,9 +85462,12 @@
   hostLiverId: claude-clawmark
   participantIds:
     - claude-clawmark
+    - yu-q-wilson
+    - vantacrow-bringer
+    - vezalius-bandage
   publishedAt: 2026-06-11T15:00:01.000Z
   status: archive
-  streamType: live
+  streamType: collab
   mediaFormat: video
   isMembersOnly: false
   addedVia: auto_sync

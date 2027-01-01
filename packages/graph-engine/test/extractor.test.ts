@@ -3768,3 +3768,95 @@ describe("distinctive hiragana nicknames なちゅめ and えるえる", () => {
     expect(erueru2.participantIds.sort()).toEqual(["eru", "mugi-ienaga"]);
   });
 });
+
+describe("subgroup collab rules for にじさんじバスターズ, Krisisis, and NØVA plays", () => {
+  const dataset = loadMasterDataset(dataDir);
+
+  it("extracts fixed subgroup collabs while guarding footer/similar-word false positives", () => {
+    const busters = extractCollaborators(
+      {
+        title: "【にじさんじバスターズ】NGワードを言わずに生き残れ【剣持視点】",
+        description: "にじさんじバスターズくん エッセイが出ました",
+        hostLiverId: "kenmochi-toya",
+      },
+      dataset.livers
+    );
+    expect(busters.participantIds.sort()).toEqual([
+      "ange-katrina",
+      "chaika-hanabatake",
+      "furen-e-lustario",
+      "kenmochi-toya",
+      "nes-sakaki",
+      "rito-usami",
+      "saku-sasaki",
+      "sango-suo",
+    ]);
+
+    // Description-only "にじさんじバスターズくん" in a solo stream must NOT trigger the subgroup rule
+    const bustersDescOnlyGuarded = extractCollaborators(
+      {
+        title: "【雑談】年末振り返り【剣持刀也】",
+        description: "にじさんじバスターズくん エッセイが出ました",
+        hostLiverId: "kenmochi-toya",
+      },
+      dataset.livers
+    );
+    expect(bustersDescOnlyGuarded.participantIds).toEqual(["kenmochi-toya"]);
+
+    const campKrisisis = extractCollaborators(
+      {
+        title: "camp krisisis",
+        description: "",
+        hostLiverId: "claude-clawmark",
+      },
+      dataset.livers
+    );
+    expect(campKrisisis.participantIds.sort()).toEqual([
+      "claude-clawmark",
+      "vantacrow-bringer",
+      "vezalius-bandage",
+      "yu-q-wilson",
+    ]);
+
+    // "Krisis" (3-member unit) must NOT trigger "Krisisis" (4-member subgroup)
+    const merryKrisisGuarded = extractCollaborators(
+      {
+        title: "【Wuthering Waves】Merry Krisis Lily【NIJISANJI EN | Vezalius Bandage】",
+        description: "",
+        hostLiverId: "vezalius-bandage",
+      },
+      dataset.livers
+    );
+    expect(merryKrisisGuarded.participantIds).toEqual(["vezalius-bandage"]);
+
+    const novaPlays = extractCollaborators(
+      {
+        title: "【Shu Yamino POV】 NØVA plays The Legend of Zelda Four Swords!",
+        description: "",
+        hostLiverId: "shu-yamino",
+      },
+      dataset.livers
+    );
+    expect(novaPlays.participantIds.sort()).toEqual([
+      "luca-kaneshiro",
+      "ren-zotto",
+      "shu-yamino",
+      "sonny-brisko",
+    ]);
+
+    // Unrelated "NØVA DANCED" short keeps its explicit description cast without adding extra subgroup members
+    const novaDancedGuarded = extractCollaborators(
+      {
+        title: "【】#テキトーリョク/葛葉 ✨NØVA DANCED ✨ #shorts #nijisanji",
+        description: "Luca Kaneshiro\nShu Yamino\nVox Akuma",
+        hostLiverId: "luca-kaneshiro",
+      },
+      dataset.livers
+    );
+    expect(novaDancedGuarded.participantIds.sort()).toEqual([
+      "luca-kaneshiro",
+      "shu-yamino",
+      "vox-akuma",
+    ]);
+  });
+});

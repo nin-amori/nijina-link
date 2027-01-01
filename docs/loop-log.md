@@ -1752,6 +1752,18 @@
   - 新着配信・切り抜き・`/live` に対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 160（2027-01-02）— 日次自律ループ: 固定企画ユニットコラボ抽出拡充（`にじさんじバスターズ` / `Krisisis` / `NØVA plays`）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,367` 件・D1切り抜き `727` 件・公開配信 `6,557` 件 / `13,051` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `40` インサイト・`gameTag` `2,675 / 6,557` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 159 対象 `rss-z-A5XDNCirU` / `rss-7sQ4e33mQD8` / `rss-QnOBcx8xqKo` の本番反映を確認）、`/api/live`（`200`: 配信中 `2` 件・予定 `35` 件・メン限混入 `0` 件）、`/api/clips`（`200`: `total: 727` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/stats`・`/livers`・`/units`・`/events`・`/schedule`・`/graph`・`/live`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）、および本番 UI スモーク `pnpm run smoke:ui`（**`26/26` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（`Loop B` 最新 5 run・`Loop C` 3 run）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,557` 配信およびローカル `6,551` 配信・`727` 切り抜きの全件監査において、① 8 名固定企画ユニット「にじさんじバスターズ」の他視点配信 `rss-IfrQTBZ_4UM`（剣持視点）およびローカル `rss-8u6ud8FoFSM`（周央サンゴ視点）がソロ扱い（1 名）になっていた点（一方で切り抜き `clip-QrDF716DW_0` 等は 8 名）、② 公式コラボユニット「Krisisis」（Krisis 3 名 + Claude Clawmark、`M_iPMXbudSk` 概要欄で 4 名確定検証済み）の `rss-jKMKlv2Caio`（`camp krisisis`）が 1 名になっていた点、③ EN 企画ユニット「NØVA」のゲーム視点枠 `rss-maPQyl5ODD8`（`NØVA plays The Legend of Zelda Four Swords!`）が 1 名になっていた点（同日他視点 `rss-WKmUyZ1NQOs`・切り抜き `clip-9lmcX2Y7vaA` は 4 名）を特定した（全対象 YouTube oEmbed / watch 実測確認済み）
+- **抽出精度・データ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `SUBGROUP_COLLAB_RULES` に `nijisanji-busters`（8 名、`/にじさんじバスターズ/`）、`krisisis`（4 名、`/\bkrisisis\b/i`）、`nova-en`（4 名、`/NØVA\s+(?:plays|collab)\b/i`）を追加（タイトル限定・メンバーホスト限定のため、剣持概要欄「にじさんじバスターズくん」・`Merry Krisis Lily`・`NØVA DANCED` ショートへの誤爆を回避）
+  - 本番 `6,557` 配信・ローカル `6,551` 配信・`727` 切り抜き全件照合で **対象配信のみ補完（本番 `3` 件 / ローカル `4` 件）・意図しない配信変更 `0` 件・切り抜き差分 `0` 件** を確認
+  - `data/streams/rss-streams.yaml` の対象 `4` 件（`rss-maPQyl5ODD8`, `rss-8u6ud8FoFSM`, `rss-IfrQTBZ_4UM`, `rss-jKMKlv2Caio`）の `participantIds` / `streamType: collab` を同期更新し、`data/golden-set/collab-extraction.json` に `3` ケース（計 `76` ケース）、`extractor.test.ts` に回帰テスト `1` 件（`6` アサーション、計 `165` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 263/263 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `38` インサイト / `sitemap.xml` `19,804` URL / メン限混入 `0` 件 / Worker SSR `1,571.82 kB`・クライアントエントリ `466.10 kB`・gzip `131.01 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で `rss-IfrQTBZ_4UM`（8 名）・`rss-jKMKlv2Caio`（4 名）・`rss-maPQyl5ODD8`（4 名）の本番反映確認
+  - 非公式切り抜き概要欄の「1本目のソロ元配信＋2本目の別配信/過去ライブ参考リンク」による誤検出（例: `clip-v86ZoNhCXQ4`, `clip-ci1Q-_btYp0`）の安全なガード設計、および新着配信・切り抜き・`/live` の点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
