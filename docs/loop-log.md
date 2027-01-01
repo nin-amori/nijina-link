@@ -1703,6 +1703,19 @@
   - 新着配信・切り抜き・`/live` に対する `inferGameTag`（`A Short Hike` 等）およびコラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 156（2027-01-02）— 日次自律ループ: pre-MV 配信 `streamType` 誤分類修正＆`A Short Hike` / `A Little to the Left` / `日本事故物件監視協会` / `#にじさんじLリーグ` `inferGameTag` 拡充
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,353` 件・D1切り抜き `724` 件・公開配信 `6,557` 件 / `13,052` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `41` インサイト・`gameTag` `2,679 / 6,557` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名）、`/api/clips`（`200`: `total: 724` 件・メン限混入 `0` 件・Loop 155 対象 `9` 件の誤検出除去反映を確認）、`/api/live`（`200`: 配信中 `13` 件・予定 `30` 件・メン限混入 `0` 件 ※なお `upcoming` に公式チャンネル `OFFICIAL` `3` 件が存在する一方 `live` の `OFFICIAL` が `0` 件のため `/live` の `公式ch` フィルタボタンが非表示になる現象を確認）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 5 run（`Loop B` 4 件・`Loop C` 1 件）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、新着配信・切り抜きの `inferGameTag` 監査において、① `rss-gVUG0ThdnHQ`（`let's play gartic phone before our group song mv premiere...`）が `mv` 語に反応して `streamType: "music"` と誤分類され `Gartic Phone` タグが付与されていなかった点、② 切り抜き `clip-ujdrJBKx-_s`（`A Short Hike`）・`clip-paT5rxSXrXc` / `clip-wRcTbLbXvu0`（`A Little to the Left`）・`clip-4SVwaCK52WU`（`日本事故物件監視協会`）・`clip-svWCwpYYUsg`（`#にじさんじLリーグ` → `雀魂`）および配信 `rss-vuPPD7GN73U`（概要欄冒頭 `日本事故物件監視協会3より`）が未分類だった点を特定した
+- **抽出・ゲームタグ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/streams/rss-streams.yaml`, `packages/graph-engine/test/extractor.test.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `inferStreamType` で `\bbefore\s+[^.!?\n]{0,40}(?<![a-z])mv(?:\s+premiere)?(?![a-z])` を音楽判定から除外し、MV 公開直前のゲーム配信（`rss-gVUG0ThdnHQ`）を `live` として `Gartic Phone` タグを付与できるよう修正（通常の MV 投稿は `music` を維持）
+  - `GAME_TAG_RULES` に `A Short Hike`・`A Little to the Left`・`日本事故物件監視協会` を追加し、`雀魂` ルールに `#?にじさんじ\s*l\s*リーグ` を統合
+  - `inferGameTagFromDescription` に冒頭 `^([^\n]{2,45}?)より(?=\s|$)` 照合（`matchGameTagRules` 一致時のみ採用）を追加し、本番 `6,557` 配信全件照合で誤爆 `0` 件のまま `rss-vuPPD7GN73U`（`日本事故物件監視協会`）を補完
+  - `data/streams/rss-streams.yaml` の `rss-gVUG0ThdnHQ` / `rss-vuPPD7GN73U` を更新し、`extractor.test.ts`（`158` テスト）・`clips.test.ts`（`18` テスト）に回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 254/254 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `39` インサイト / `gameTag` `2,713` 件 / `52` ローカル切り抜き / `sitemap.xml` `19,804` URL / メン限混入 `0` 件 / Worker SSR `1,571.82 kB`・クライアントエントリ `466.10 kB`・gzip `131.02 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot`・`/api/clips` 上で `rss-gVUG0ThdnHQ`（`Gartic Phone` / `streamType: "live"`）・`rss-vuPPD7GN73U`（`日本事故物件監視協会`）・`clip-ujdrJBKx-_s`（`A Short Hike`）・`clip-paT5rxSXrXc` / `clip-wRcTbLbXvu0`（`A Little to the Left`）・`clip-4SVwaCK52WU`（`日本事故物件監視協会`）・`clip-svWCwpYYUsg`（`雀魂`）の本番反映確認
+  - `/live` ページ（`apps/web/src/pages/LivePage.tsx`）の支部フィルタ表示判定を `rawLive + rawUpcoming` ベースに改善（配信中 `0` 件でも予定枠がある `公式ch` 等で絞り込めるようにする）
+  - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）概要欄追従点検、疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索、および D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

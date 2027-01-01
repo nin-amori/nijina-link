@@ -1137,9 +1137,13 @@ export function inferStreamType(
   participantCount: number,
   fallback?: string
 ): Stream["streamType"] {
+  const streamTypeTitle = title.replace(
+    /\bbefore\s+[^.!?\n]{0,40}(?<![a-z])mv(?:\s+premiere)?(?![a-z])/gi,
+    " "
+  );
   if (
     /歌枠|歌ってみ(?:た|ました)|踊ってみ(?:た|ました)|(?:#|【\s*)(?:歌みた|踊みた)|歌リレー|歌コラボ|オリジナル曲|オリジナルソング|オリ曲|アカペラ|弾き語り|演奏動画|演奏してみた|弾いてみた|ミニライブ|アコースティック(?:バンド)?演奏|ピアノ初見耳コピ|全体曲|\bsolo\s*(?:short\s*)?ver(?:sion)?\b|(?<!\b(?:pc|steam|switch|ps4|ps5|xbox|demo|trial|beta|alpha)\s)\bver\.(?!\s*\d)(?=\s|\)|\]|$)|\boriginal\s+song\b|\bkaraoke\b|(?<![a-z])mv(?![a-z])|\bcover(?:ed|s|song)?\b|\bmusic\b|\bsing(?:ing)?\b/i.test(
-      title
+      streamTypeTitle
     )
   ) {
     return "music";
@@ -1169,7 +1173,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   ],
   [/マリカ|マリオカート|mario\s*kart/i, "Mario Kart"],
   [/スト6|スト６|street\s*fighter|ストリートファイター/i, "Street Fighter 6"],
-  [/雀魂|麻雀|じゃんたま|ジャンタマ|mahjong\s*soul/i, "雀魂"],
+  [/雀魂|麻雀|じゃんたま|ジャンタマ|mahjong\s*soul|#?にじさんじ\s*l\s*リーグ/i, "雀魂"],
   [/パワプロ|栄冠ナイン/i, "パワプロ"],
   [/スプラ|splatoon|イカ祭り|ビックラン|ビッグラン|サーモンラン/i, "Splatoon"],
   [/ポケモン|ポケットモンスター|pok[eé]mon|ぽこ\s*あ(?:\s*ポケモン)?|ぽこポケ|ポケチャン/i, "ポケモン"],
@@ -1590,6 +1594,9 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/(?:【|\[|『|「)\s*ウラヤマ\s*(?:】|\]|』|」)/, "ウラヤマ"],
   [/にじらす|にじ\s*rust|(?:【|\[|〖)\s*rust\s*(?:】|\]|〗)/i, "Rust"],
   [/(?<![A-Za-z0-9])RUST(?![A-Za-z0-9])/, "Rust"],
+  [/a\s*short\s*hike/i, "A Short Hike"],
+  [/a\s*little\s*to\s*the\s*left/i, "A Little to the Left"],
+  [/日本事故物件監視協会/i, "日本事故物件監視協会"],
 ];
 
 export interface InferGameTagOptions {
@@ -1668,6 +1675,7 @@ const STEAM_APP_ID_GAME_TAGS: Readonly<Record<string, string>> = {
 const OPENING_PLAYS_GAME_RE =
   /^.{0,120}?\bplays\s+([A-Za-z0-9][A-Za-z0-9:\s'’.-]{1,40}?)(?=\s+[『「【(]|\s+https?:|\s*[.!?\n]|$)/i;
 const OPENING_BRACKET_GAME_RE = /^\s*【\s*([^】]{2,40})\s*】/;
+const OPENING_YORI_GAME_RE = /^([^\n]{2,45}?)より(?=\s|$)/;
 const EXPLICIT_DESC_GAME_HASHTAG_RE =
   /#(?:にじ(?:さんじ)?lol|minecraft|valorant|apex|mahjongsoul|cursedcompanions|japaneseramensimulator)\b/gi;
 
@@ -1742,6 +1750,12 @@ function inferGameTagFromDescription(description: string): string | undefined {
   const bracketMatch = normalizedDesc.match(OPENING_BRACKET_GAME_RE);
   if (bracketMatch?.[1]) {
     const tag = matchGameTagRules(bracketMatch[1]);
+    if (tag) return tag;
+  }
+
+  const yoriMatch = normalizedDesc.match(OPENING_YORI_GAME_RE);
+  if (yoriMatch?.[1]) {
+    const tag = matchGameTagRules(yoriMatch[1]);
     if (tag) return tag;
   }
 

@@ -53064,8 +53064,9 @@
     - shu-yamino
   publishedAt: 2026-12-06T04:04:11.000Z
   status: archive
-  streamType: music
+  streamType: live
   mediaFormat: video
+  gameTag: Gartic Phone
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-Znx3rSdfQ6k
@@ -63461,6 +63462,7 @@
   status: archive
   streamType: live
   mediaFormat: short
+  gameTag: 日本事故物件監視協会
   isMembersOnly: false
   addedVia: auto_sync
 - id: rss-fZ-rqv59fAU

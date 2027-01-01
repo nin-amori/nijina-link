@@ -3702,3 +3702,33 @@ describe("amya, riri-senpai, riri-to, and ono-san collaborator extraction", () =
     expect(onoSanClip.participantIds.sort()).toEqual(["iruka-kokonami", "onotora"]);
   });
 });
+
+describe("pre-MV premiere gaming streamType and A Short Hike / A Little to the Left / 日本事故物件監視協会 / Lリーグ gameTag", () => {
+  it("classifies pre-MV premiere gaming streams as live and tags Gartic Phone while keeping actual MV uploads as music", () => {
+    const preMvTitle =
+      "let's play gartic phone before our group song mv premiere yay i hope you're excited as well im vibin";
+    const preMvType = inferStreamType(preMvTitle, 1);
+    expect(preMvType).toBe("live");
+    expect(inferGameTag(preMvTitle, undefined, preMvType)).toBe("Gartic Phone");
+
+    expect(inferStreamType("Our Way / Official MV", 1)).toBe("music");
+    expect(inferStreamType("【オリジナル曲】夜明け MV", 1)).toBe("music");
+  });
+
+  it("infers 日本事故物件監視協会 from opening '<game>より' description, plus A Short Hike, A Little to the Left, and にじさんじLリーグ", () => {
+    expect(
+      inferGameTag(
+        "【絶叫注意】 ホラゲーにキレ散らかすアイドルがコチラ 【皇れお / にじさんじ】#shorts #にじさんじ",
+        undefined,
+        "live",
+        { description: "日本事故物件監視協会3より 編集 : 皇れお 様" }
+      )
+    ).toBe("日本事故物件監視協会");
+
+    expect(inferGameTag("【A Short Hike】鳥の少女と忘れられないひと夏の冒険へ")).toBe(
+      "A Short Hike"
+    );
+    expect(inferGameTag("【A Little to the Left】お片付けパズル")).toBe("A Little to the Left");
+    expect(inferGameTag("【#にじさんじLリーグ | 本番】楽しむ！")).toBe("雀魂");
+  });
+});

@@ -860,4 +860,82 @@ describe("unofficial clip extraction & verification", () => {
       ).participantIds
     ).toEqual(["lunlun", "meloco-kyoran"]);
   });
+
+  it("infers A Short Hike, A Little to the Left, 日本事故物件監視協会, and 雀魂 (#にじさんじLリーグ) on refreshed clips", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const baseClip: UnofficialClip = {
+      id: "clip-TESTnewgames01",
+      youtubeVideoId: "TESTng00001",
+      title: "",
+      description: "",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "T8VUKVkdY3M",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=T8VUKVkdY3M",
+      sourceChannelId: "UCcx3crxPFi006DUhb_YU-tw",
+      sourceChannelKind: "liver",
+      sourceLiverId: "yusei-kitami",
+      participantIds: ["yusei-kitami"],
+      publishedAt: "2026-12-31T00:00:00.000Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-ujdrJBKx-_s",
+          title: "- ゲームを通して子どもの成長に喜びを感じる北見【北見遊征/にじさんじ/切り抜き】",
+          description: "【元動画】 【A Short Hike】鳥の少女と忘れられないひと夏の冒険へ https://www.youtube.com/watch?v=T8VUKVkdY3M",
+        },
+        repoLivers
+      ).gameTag
+    ).toBe("A Short Hike");
+
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-paT5rxSXrXc",
+          title: "まんまるのうた【にじさんじ切り抜き/蝸堂みかる】",
+          description: "元動画 【 A Little to the Left 】パズル！",
+          sourceLiverId: "mikaru-kadou",
+          participantIds: ["mikaru-kadou"],
+        },
+        repoLivers
+      ).gameTag
+    ).toBe("A Little to the Left");
+
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-4SVwaCK52WU",
+          title: "【夕陽リリ 3.0実装決定】",
+          description: "〈元配信〉 【 日本事故物件監視協会3 -JSP- 】オフコラボ！",
+          sourceLiverId: "madoka-minamo",
+          participantIds: ["madoka-minamo"],
+        },
+        repoLivers
+      ).gameTag
+    ).toBe("日本事故物件監視協会");
+
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-svWCwpYYUsg",
+          title: "山形大好きセラフさん",
+          description: "☀︎元配信 【#にじさんじLリーグ | 本番】楽しむ！",
+          sourceLiverId: "tojiro-genzuki",
+          participantIds: ["tojiro-genzuki"],
+        },
+        repoLivers
+      ).gameTag
+    ).toBe("雀魂");
+  });
 });
