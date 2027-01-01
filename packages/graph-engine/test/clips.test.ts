@@ -675,5 +675,20 @@ describe("unofficial clip extraction & verification", () => {
     expect(refreshAutoSyncedClipMetadata(topicOnlyClip, repoLivers).participantIds).toEqual([
       "lunlun",
     ]);
+
+    const petraNightmareClip: UnofficialClip = {
+      ...dotlessClip,
+      id: "clip-nzicEVaB5MA",
+      youtubeVideoId: "nzicEVaB5MA",
+      title:
+        "【VCR STORY】VCRSTORY最終日/ペトラさんのカドショデッキに涙/サーバー終わりにひとり号泣するちょま【ルンルン/にじさんじ切り抜き/天開司/ペトラナイトメア/リグゼ/GTA】",
+      description:
+        "【VCR STORY】今日が終わりませんように【ルンルン/にじさんじ】 #ルンルン#るんちょま #にじさんじ切り抜き#天開司#ペトラナイトメア#リグゼ#gta5",
+      sourceLiverId: "lunlun",
+      participantIds: ["lunlun", "petra-gurin"],
+    };
+    const refreshedNightmare = refreshAutoSyncedClipMetadata(petraNightmareClip, repoLivers);
+    expect(refreshedNightmare.participantIds).toEqual(["lunlun"]);
+    expect(refreshedNightmare.gameTag).toBe("GTA V");
   });
 });

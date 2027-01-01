@@ -770,6 +770,14 @@ export function extractCollaborators(
     cleanedForCollab = cleanedForCollab.replace(/(?:\bRuri(?:-?chan)?\b|ルリ(?:ちゃん)?)/gi, " ");
   }
   if (
+    /(?:ペトラ\s*ナイトメア|@ptrrr_nightmare\b|petra\s*nightmare)/i.test(cleanedForCollabRaw) &&
+    !/(?:ペトラ[・\s]?グリン|petra\s*gurin|@petra_gurin\b)/i.test(cleanedForCollabRaw)
+  ) {
+    cleanedForCollab = cleanedForCollab
+      .replace(/(?:ペトラ\s*ナイトメア|@ptrrr_nightmare\b|petra\s*nightmare)/gi, " ")
+      .replace(/ペトラ(?:さん|ちゃん|くん|様|先輩|氏)?|\bPetra(?:-?san|-?chan)?\b/gi, " ");
+  }
+  if (
     /とっておきの一撃を！?/.test(cleanedForCollab) &&
     stream.hostLiverId !== "nes-sakaki" &&
     !/榊\s*ネス\s*(?:先輩|せんぱい|さん|くん)?と(?:踊|歌|コラボ)/.test(cleanedForCollab)

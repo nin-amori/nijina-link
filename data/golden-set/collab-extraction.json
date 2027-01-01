@@ -522,5 +522,14 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["himawari-honma", "kazaki-morinaka", "rika-igarashi", "rou-koyanagi", "sakyo-itsuki"],
     "expectedExcluded": false
+  },
+  {
+    "id": "external-petra-nightmare-does-not-match-petra-gurin",
+    "title": "【VCR STORY】VCRSTORY最終日/ペトラさんのカドショデッキに涙/サーバー終わりにひとり号泣するちょま【ルンルン/にじさんじ切り抜き/天開司/ペトラナイトメア/リグゼ/GTA】",
+    "description": "#ルンルン#るんちょま #にじさんじ切り抜き#天開司#ペトラナイトメア#リグゼ#gta5",
+    "hostLiverId": "lunlun",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["lunlun"],
+    "expectedExcluded": false
   }
 ]

@@ -1526,6 +1526,18 @@
   - 非公式切り抜き `clip-nzicEVaB5MA` における外部 VCR STORY 参加者 `ペトラナイトメア`（`@ptrrr_nightmare`）による `petra-gurin` 誤検出ガード、および新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度点検
   - 残余疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 142（2027-01-01）— 日次自律ループ: 外部参加者 `ペトラナイトメア`（`@ptrrr_nightmare`）による `petra-gurin` 誤検出ガード実装
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,193` 件・D1切り抜き `691` 件・公開配信 `6,520` 件 / `12,915` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `41` インサイト・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 141 対象 `cur-H7BroSExQbY` 5 名および `rss-dcLZfpmjWZk` 5 名の反映を確認）、`/api/clips`（`200`: `total: 688` 件・メン限混入 `0` 件）、`/api/metrics`・`/feed.xml`・`/sitemap.xml`（すべて `200`）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 5 run（Loop B 3 件・Loop A 1 件・Loop C 1 件）すべて Green。一方、非公式切り抜き `clip-nzicEVaB5MA` において外部 VCR STORY 参加者 `ペトラナイトメア` に対する本文呼称 `ペトラさん` が `petra-gurin`（ペトラ グリン）の短縮エイリアス `ペトラ` に誤一致していた点を特定（他 687 切り抜きおよび全 6,520 配信に同種の外部 VTuber 名衝突がないことも照合確認）
+- **抽出精度・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `extractCollaborators` へ外部参加者 `ペトラナイトメア` / `@ptrrr_nightmare` / `Petra Nightmare` ガードを追加。`ペトラ グリン` / `Petra Gurin` / `@Petra_Gurin` の明示がない場合のみ、`ペトラナイトメア` 等と短縮呼称 `ペトラ(?:さん|ちゃん|くん|様|先輩|氏)?` / `\bPetra(?:-?san|-?chan)?\b` を照合対象から除去（`ペトラ グリン` 共起時や通常の `ペトラ` 切り抜きは維持）
+  - 本番 `6,520` 配信・`688` 切り抜き全件に対する差分検証で、**配信差分 `0` 件・切り抜き差分 `1` 件（`clip-nzicEVaB5MA`: `lunlun,petra-gurin` → `lunlun`）・意図しない変更 `0` 件** を確認
+  - `data/golden-set/collab-extraction.json` に 1 ケース（計 `54` ケース）、`extractor.test.ts` に回帰アサーション 4 件（`clip-nzicEVaB5MA` ガード・`rss-5DAK510SAcc` ハンドル併記ガード・通常 `ペトラ` 維持・`ペトラ グリン` 共起維持、計 `130` テスト）、`clips.test.ts` に `refreshAutoSyncedClipMetadata` 回帰テスト 1 件（計 `15` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **10/10 files 219/219 PASS**）、`pnpm run build` PASS（ローカル `6,514` 配信 / `12,895` エッジ / 越境 `3,356` / `40` インサイト / `sitemap.xml` `19,751` URL / メン限混入 `0` 件 / Worker SSR `1,552.88 kB`・クライアントエントリ `451.37 kB`・gzip `128.79 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6520 -> 6514`）
+- **次回候補**:
+  - Loop B 反映後の `/api/clips` 上の `clip-nzicEVaB5MA`（`["lunlun"]` への単独化）確認、および年越し・正月特番（`rss-RaSjYj4Hv2M` 等）の Poller 概要欄追従反映確認
+  - 残余疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と関係性修飾拡充検討
+  - 新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

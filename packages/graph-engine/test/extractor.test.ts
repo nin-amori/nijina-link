@@ -2036,6 +2036,55 @@ describe("collaborator extraction golden set", () => {
       "kei-nagao",
       "tojiro-genzuki",
     ]);
+
+    const petraNightmareGuarded = extractCollaborators(
+      {
+        title:
+          "【VCR STORY】VCRSTORY最終日/ペトラさんのカドショデッキに涙/サーバー終わりにひとり号泣するちょま【ルンルン/にじさんじ切り抜き/天開司/ペトラナイトメア/リグゼ/GTA】",
+        description: "#ルンルン#るんちょま #にじさんじ切り抜き#天開司#ペトラナイトメア#リグゼ#gta5",
+        hostLiverId: "lunlun",
+      },
+      dataset.livers
+    );
+    expect(petraNightmareGuarded.participantIds).toEqual(["lunlun"]);
+
+    const petraNightmareHandleGuarded = extractCollaborators(
+      {
+        title: "【Phasmophobia】久々の幽霊調査のアルバイトだ！【にじさんじ／空星きらめ】",
+        description: "👻メンバー🔦 ペトラナイトメア@ptrrr_nightmare ペトラさんありがとう！",
+        hostLiverId: "kirame-sorahoshi",
+      },
+      dataset.livers
+    );
+    expect(petraNightmareHandleGuarded.participantIds).toEqual(["kirame-sorahoshi"]);
+
+    const petraGurinStillMatched = extractCollaborators(
+      {
+        title: "MVを公開してないのにすでにSpotifyで聞かれてるライバーに愛されてるでび様【でびでび・でびる/レンゾット/ペトラ/七瀬すず菜/にじさんじ/切り抜き】",
+        description: "@RenZotto",
+        hostLiverId: "debidebi-debiru",
+      },
+      dataset.livers
+    );
+    expect(petraGurinStillMatched.participantIds.sort()).toEqual([
+      "debidebi-debiru",
+      "petra-gurin",
+      "ren-zotto",
+      "suzuna-nanase",
+    ]);
+
+    const petraGurinCooccurringWithNightmare = extractCollaborators(
+      {
+        title: "ペトラ グリンと遊ぶVCR枠",
+        description: "昨夜ペトラナイトメアとも会った話",
+        hostLiverId: "lunlun",
+      },
+      dataset.livers
+    );
+    expect(petraGurinCooccurringWithNightmare.participantIds.sort()).toEqual([
+      "lunlun",
+      "petra-gurin",
+    ]);
   });
 });
 
