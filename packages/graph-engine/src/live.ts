@@ -266,6 +266,52 @@ export function parseNijisanjiStreamsHtml(
   return { live, upcoming };
 }
 
+export type LiveBranchFilterKey = "ALL" | "JP" | "EN" | "ex-ID" | "ex-KR" | "OFFICIAL";
+
+export interface LiveBranchCountBreakdown {
+  live: number;
+  upcoming: number;
+  total: number;
+}
+
+/**
+ * Aggregate live and upcoming stream counts by branch filter key
+ * (treating official channels separately from individual liver branches).
+ */
+export function countLiveAndUpcomingByBranch(
+  live: readonly LiveStreamItem[],
+  upcoming: readonly LiveStreamItem[]
+): Record<LiveBranchFilterKey, LiveBranchCountBreakdown> {
+  const counts: Record<LiveBranchFilterKey, LiveBranchCountBreakdown> = {
+    ALL: { live: live.length, upcoming: upcoming.length, total: live.length + upcoming.length },
+    JP: { live: 0, upcoming: 0, total: 0 },
+    EN: { live: 0, upcoming: 0, total: 0 },
+    "ex-ID": { live: 0, upcoming: 0, total: 0 },
+    "ex-KR": { live: 0, upcoming: 0, total: 0 },
+    OFFICIAL: { live: 0, upcoming: 0, total: 0 },
+  };
+
+  const accumulate = (items: readonly LiveStreamItem[], kind: "live" | "upcoming") => {
+    for (const item of items) {
+      const key: Exclude<LiveBranchFilterKey, "ALL"> | null = item.isOfficialChannel
+        ? "OFFICIAL"
+        : item.branch === "JP" ||
+            item.branch === "EN" ||
+            item.branch === "ex-ID" ||
+            item.branch === "ex-KR"
+          ? item.branch
+          : null;
+      if (!key) continue;
+      counts[key][kind] += 1;
+      counts[key].total += 1;
+    }
+  };
+
+  accumulate(live, "live");
+  accumulate(upcoming, "upcoming");
+  return counts;
+}
+
 export function buildLiveStreamsResponse(
   parsed: ParsedLiveStreamsResult,
   opts: {

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Liver } from "@nijina/schema";
 import {
   buildLiveStreamsResponse,
+  countLiveAndUpcomingByBranch,
   extractYouTubeVideoIdFromUrl,
   matchChannelNameToLiver,
   parseNijisanjiStreamsHtml,
@@ -191,6 +192,51 @@ describe("live stream parser & liver matcher", () => {
       JP: 1,
     });
     expect(res.stale).toBe(false);
+  });
+
+  it("counts live and upcoming streams by branch including official channels without live slots", () => {
+    const nowMs = Date.parse("2027-01-01T16:00:00+09:00");
+    const html = wrapNextData([
+      {
+        id: "live-jp",
+        title: "JP Live",
+        url: "https://www.youtube.com/watch?v=LIVEjp00001",
+        "start-at": "2027-01-01T15:00:00+09:00",
+        "end-at": null,
+        status: "on_air",
+        platform: "youtube",
+        channel: { name: "Kanae Channel" },
+      },
+      {
+        id: "upcoming-en",
+        title: "EN Upcoming",
+        url: "https://www.youtube.com/watch?v=UPCMen00001",
+        "start-at": "2027-01-01T18:00:00+09:00",
+        "end-at": null,
+        status: "not_on_air",
+        platform: "youtube",
+        channel: { name: "Alban Knox 【NIJISANJI EN】" },
+      },
+      {
+        id: "upcoming-official",
+        title: "Official Upcoming",
+        url: "https://www.youtube.com/watch?v=UPCMof00001",
+        "start-at": "2027-01-01T19:00:00+09:00",
+        "end-at": null,
+        status: "not_on_air",
+        platform: "youtube",
+        channel: { name: "にじさんじ" },
+      },
+    ]);
+
+    const parsed = parseNijisanjiStreamsHtml(html, SAMPLE_LIVERS, nowMs);
+    const counts = countLiveAndUpcomingByBranch(parsed.live, parsed.upcoming);
+    expect(counts.ALL).toEqual({ live: 1, upcoming: 2, total: 3 });
+    expect(counts.JP).toEqual({ live: 1, upcoming: 0, total: 1 });
+    expect(counts.EN).toEqual({ live: 0, upcoming: 1, total: 1 });
+    expect(counts.OFFICIAL).toEqual({ live: 0, upcoming: 1, total: 1 });
+    expect(counts["ex-ID"]).toEqual({ live: 0, upcoming: 0, total: 0 });
+    expect(counts["ex-KR"]).toEqual({ live: 0, upcoming: 0, total: 0 });
   });
 
   it("throws when __NEXT_DATA__ script is missing", () => {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, Clock, Film, Gamepad2, Heart, Radio, RefreshCw, Search, X } from "lucide-react";
 import type { GraphSnapshot, Liver, LiveStreamItem, LiveStreamsResponse } from "@nijina/schema";
-import { getOshiCircle } from "@nijina/graph-engine";
+import { countLiveAndUpcomingByBranch, getOshiCircle, type LiveBranchFilterKey } from "@nijina/graph-engine";
 import {
   formatDateTimeJst,
   navigateToScheduleGame,
@@ -19,7 +19,7 @@ interface LivePageProps {
   onNavigate: (path: string) => void;
 }
 
-type BranchFilter = "ALL" | "JP" | "EN" | "ex-ID" | "ex-KR" | "OFFICIAL";
+type BranchFilter = LiveBranchFilterKey;
 type SortMode = "newest" | "longest";
 
 const INITIAL_UPCOMING_LIMIT = 12;
@@ -80,29 +80,10 @@ export function LivePage({
     }
   }, [liveGameTags, selectedGameTag]);
 
-  const branchCounts = useMemo(() => {
-    const counts: Record<BranchFilter, number> = {
-      ALL: rawLive.length,
-      JP: 0,
-      EN: 0,
-      "ex-ID": 0,
-      "ex-KR": 0,
-      OFFICIAL: 0,
-    };
-    for (const item of rawLive) {
-      if (item.isOfficialChannel) {
-        counts.OFFICIAL += 1;
-      } else if (
-        item.branch === "JP" ||
-        item.branch === "EN" ||
-        item.branch === "ex-ID" ||
-        item.branch === "ex-KR"
-      ) {
-        counts[item.branch] += 1;
-      }
-    }
-    return counts;
-  }, [rawLive]);
+  const branchCounts = useMemo(
+    () => countLiveAndUpcomingByBranch(rawLive, rawUpcoming),
+    [rawLive, rawUpcoming]
+  );
 
   const matchesFilter = (item: LiveStreamItem): boolean => {
     if (branchFilter === "OFFICIAL" && !item.isOfficialChannel) return false;
@@ -243,15 +224,16 @@ export function LivePage({
       <section className="editorial-card space-y-3 rounded-3xl p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-1.5">
           {branchOptions.map((opt) => {
-            const count = branchCounts[opt.key];
+            const counts = branchCounts[opt.key];
             const active = branchFilter === opt.key;
-            if (opt.key !== "ALL" && count === 0 && !active) return null;
+            if (opt.key !== "ALL" && counts.total === 0 && !active) return null;
             return (
               <button
                 key={opt.key}
                 type="button"
                 onClick={() => setBranchFilter(opt.key)}
                 aria-pressed={active}
+                title={`配信中 ${counts.live}件・予定 ${counts.upcoming}件`}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${
                   active
                     ? "bg-zinc-950 text-white shadow-sm"
@@ -264,7 +246,7 @@ export function LivePage({
                     active ? "bg-white/20 text-white" : "bg-zinc-100 text-zinc-600"
                   }`}
                 >
-                  {count}
+                  {counts.total}
                 </span>
               </button>
             );
@@ -431,8 +413,12 @@ export function LivePage({
             <Radio className="mx-auto h-8 w-8 text-zinc-300" />
             <p className="mt-3 text-sm font-bold text-zinc-700">
               {rawLive.length === 0
-                ? "現在配信中のライブはありません"
-                : "絞り込み条件に一致する配信中のライブが見つかりません"}
+                ? allFilteredUpcoming.length > 0
+                  ? `現在配信中のライブはありません（下に配信予定 ${allFilteredUpcoming.length} 件があります）`
+                  : "現在配信中のライブはありません"
+                : allFilteredUpcoming.length > 0
+                  ? `絞り込み条件に一致する配信中のライブはありません（下に配信予定 ${allFilteredUpcoming.length} 件があります）`
+                  : "絞り込み条件に一致する配信中のライブが見つかりません"}
             </p>
             {hasActiveFilter && (
               <button

@@ -1716,6 +1716,18 @@
   - `/live` ページ（`apps/web/src/pages/LivePage.tsx`）の支部フィルタ表示判定を `rawLive + rawUpcoming` ベースに改善（配信中 `0` 件でも予定枠がある `公式ch` 等で絞り込めるようにする）
   - `rss-RaSjYj4Hv2M`（`あゆゆ生誕2027`）概要欄追従点検、疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索、および D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 157（2027-01-02）— 日次自律ループ: `/live` 支部フィルタの `rawLive + rawUpcoming` ベース化（配信予定のみの支部・公式ch絞り込み解消）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,357` 件・D1切り抜き `724` 件・公開配信 `6,557` 件 / `13,052` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `41` インサイト・`gameTag` `2,680 / 6,557` 件・メン限混入 `0` 件・Loop 156 対象 `rss-gVUG0ThdnHQ` `Gartic Phone`/`live` および `rss-vuPPD7GN73U` `日本事故物件監視協会` の本番反映を確認）、`/api/clips`（`200`: `total: 726` 件・メン限混入 `0` 件・Loop 156 対象 `clip-ujdrJBKx-_s` / `clip-paT5rxSXrXc` / `clip-wRcTbLbXvu0` / `clip-4SVwaCK52WU` / `clip-svWCwpYYUsg` の本番反映を確認）、`/api/live`（`200`: 配信中 `6` 件〔`JP: 5`, `ex-KR: 1`〕・予定 `30` 件〔`JP: 26`, `EN: 4`〕）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`・`/live`・`/stats`・`/livers`・`/units`・`/events`（すべて `200`）、`/api/nonexistent-check`（`404`）、および本番 UI スモーク `pnpm run smoke:ui`（**`26/26` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（`Loop B` 5件・`Loop A` 3件・`Loop C` 3件）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、`/live`（`apps/web/src/pages/LivePage.tsx`）の現行データでは配信中に `EN` が `0` 件・予定に `EN` が `4` 件あるにもかかわらず、`branchCounts` が `rawLive` のみを集計していたため `EN`（および同様の状況での `公式ch`）フィルタボタンが非表示となり、予定枠の絞り込みに使えない状態を確認した
+- **UI・ロジック・テスト改善（`packages/graph-engine/src/live.ts`, `packages/graph-engine/test/live.test.ts`, `apps/web/src/pages/LivePage.tsx`）**:
+  - `packages/graph-engine/src/live.ts` に純粋ヘルパー `countLiveAndUpcomingByBranch`（`LiveBranchFilterKey` / `LiveBranchCountBreakdown`）を追加し、`rawLive` と `rawUpcoming` の双方を支部（`JP`/`EN`/`ex-ID`/`ex-KR`/`OFFICIAL`/`ALL`）ごとに集計（`live` / `upcoming` / `total`）
+  - `apps/web/src/pages/LivePage.tsx` の支部フィルタボタン表示条件とバッジ件数を `counts.total`（`rawLive + rawUpcoming` ベース、`title` ツールチップで `配信中 X件・予定 Y件` を明示）へ変更し、配信中 0 件かつ予定枠がある条件で絞り込んだ際も「下に配信予定 N 件があります」と案内するよう改善
+  - `packages/graph-engine/test/live.test.ts` に配信中なし・予定のみの `EN` / `公式ch` を含む集計テスト 1 件（`live.test.ts` 計 `5` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 255/255 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `39` インサイト / `gameTag` `2,713` 件 / `52` ローカル切り抜き / `sitemap.xml` `19,804` URL / メン限混入 `0` 件 / Worker SSR `1,571.82 kB`・クライアントエントリ `466.10 kB`・`LivePage` `13.53 kB`・gzip `131.02 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/live` で配信予定のみの支部（`EN`・`公式ch` 等）フィルタボタン表示・切替および `smoke:ui`（`26/26`）の本番反映確認
+  - 新着配信・切り抜きに対する `inferGameTag` / コラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演探索と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
