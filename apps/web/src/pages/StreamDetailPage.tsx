@@ -50,8 +50,8 @@ export function StreamDetailPage({
   onNavigate,
   onOpenSubmit,
 }: StreamDetailPageProps) {
-  const [playingEmbed, setPlayingEmbed] = useState(false);
-  const [thumbFailed, setThumbFailed] = useState(false);
+  const [playingEmbedStreamId, setPlayingEmbedStreamId] = useState<string | null>(null);
+  const [failedThumbStreamId, setFailedThumbStreamId] = useState<string | null>(null);
   const [streamClipsData, setStreamClipsData] = useState<{
     streamId: string;
     items: UnofficialClip[];
@@ -90,6 +90,8 @@ export function StreamDetailPage({
 
   const activeMetrics =
     stream && streamMetrics?.streamId === stream.id ? streamMetrics.metrics : null;
+  const playingEmbed = Boolean(stream && playingEmbedStreamId === stream.id);
+  const thumbFailed = Boolean(stream && failedThumbStreamId === stream.id);
 
   const officialChannelMap = useMemo(
     () => new Map((streamClipsData?.officialChannels ?? []).map((c) => [c.id, c])),
@@ -226,7 +228,7 @@ export function StreamDetailPage({
             />
           ) : isRealYt && thumbnailUrl ? (
             <button
-              onClick={() => setPlayingEmbed(true)}
+              onClick={() => setPlayingEmbedStreamId(stream.id)}
               className="group relative block h-full w-full text-left"
               title="YouTube公式埋め込みで再生"
             >
@@ -236,7 +238,7 @@ export function StreamDetailPage({
                   alt={stream.title}
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
-                  onError={() => setThumbFailed(true)}
+                  onError={() => setFailedThumbStreamId(stream.id)}
                 />
               ) : (
                 <div
@@ -586,7 +588,7 @@ export function StreamDetailPage({
                 liverMap={liverMap}
                 onSelectLiver={(s) => onNavigate(`/livers/${s}`)}
                 onSelectPair={(a, b) => onNavigate(`/pairs/${a}/${b}`)}
-                onSelectStream={(id) => onNavigate(`/streams/${id}`)}
+                onSelectStream={(id) => onNavigate(`/streams/${encodeURIComponent(id)}`)}
                 onSelectGameTag={(tag) => navigateToScheduleGame(tag, onNavigate)}
               />
             ))}

@@ -22,6 +22,7 @@ const ROUTES = [
   "/units/idios",
   "/events/nijisanji-koshien-2026",
   "/livers/toru-koshimizu",
+  "/streams/cur-LQFGIpehXSo",
 ] as const;
 
 async function main() {

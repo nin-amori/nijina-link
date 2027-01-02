@@ -1835,6 +1835,17 @@
   - 単独配信クリップ `clip-iDfcsagwKQY`（`ローレンのDiscord Checkpoint2026は…？`）のハッシュタグ由来誤検出（`kuzuha`, `ibrahim`, `akina-saegusa`）ガード検討、および新着配信・切り抜き・`/live` の `inferGameTag` / 抽出精度継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - `StreamDetailPage.tsx` の関連配信遷移時における埋め込み再生状態（`playingEmbed` / `thumbFailed`）リセット検討、および残余疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`）と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 167（2027-01-02）— 日次自律ループ: `StreamDetailPage` 関連配信遷移時の埋め込み／サムネイル状態リセット＆`/streams/:id` UIスモーク追加
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,370` 件・D1切り抜き `742` 件・公開配信 `6,581` 件 / `13,053` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `39` インサイト・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 166 新規 `cur-pxjPNzHhGqk` / `cur-GH-vmr8HcmU` / `cur-G307WXugP8c` / `cur-a3XFCiNj7c0` / `cur-eBDM96TDOeQ` 等および参加配信数の本番反映確認）、`/api/live`（`200`: 配信中 `13` 件・予定 `27` 件）、`/api/clips`（`200`: 全 `742` 件取得〔`video: 251`, `short: 491`〕・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）、および本番 UI スモーク `pnpm run smoke:ui`（**`26/26` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions（`Loop B` 最新 5 run・`Loop A`・`Loop C`）すべて Green。なお `rss-RaSjYj4Hv2M` の概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、前回候補の `apps/web/src/pages/StreamDetailPage.tsx` を確認したところ、`playingEmbed` と `thumbFailed` が単なる `boolean` 状態のままで `stream.id` に紐づいておらず、同じコンポーネント上で「同じ出演者の関連配信・動画」等から別配信へ遷移した際、遷移前の埋め込み再生状態（`?autoplay=1` 付き `<iframe>`）やサムネイル取得失敗状態が遷移先配信へ引き継がれてしまう UI 不具合を確認した
+- **UI修正・スモーク拡充（`apps/web/src/pages/StreamDetailPage.tsx`, `scripts/ui-smoke.ts`）**:
+  - `StreamDetailPage.tsx` の `playingEmbed` / `thumbFailed` を既存の `streamClipsData` / `streamMetrics` と同様に `stream.id` スコープ状態（`playingEmbedStreamId` / `failedThumbStreamId`）へ変更し、配信遷移時の 1 フレーム遅延や誤自動再生・サムネイル失敗状態引き継ぎを解消。あわせて `relatedStreams` の `onSelectStream` にも `encodeURIComponent(id)` を適用
+  - `scripts/ui-smoke.ts` の監視ルートに `/streams/cur-LQFGIpehXSo` を追加し、Loop B Preview スモークの自動検証対象を **13 → 14 ルート（26 → 28 チェック）** へ拡張
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 269/269 PASS**）、`pnpm run build` PASS（ローカル `6,575` 配信 / `12,912` エッジ / 越境 `3,353` / `37` インサイト / `sitemap.xml` `19,830` URL / Worker SSR `1,571.82 kB`・クライアントエントリ `466.23 kB`・`StreamDetailPage` `15.76 kB`・gzip `131.07 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6581 -> 6575`）。さらにローカル `vite preview` + ヘッドレス Chrome で `/streams/cur-LQFGIpehXSo` 埋め込み再生後に関連配信 `/streams/cur-XGdqUJ_BcuA` へ遷移し、`iframe` 数 `1 → 0`・サムネイル再生ボタン復元を実機確認
+- **次回候補**:
+  - Loop B 反映後の `/streams/cur-LQFGIpehXSo` を含む `smoke:ui`（**`28/28`**）成功確認
+  - 単独配信クリップ `clip-iDfcsagwKQY`（`ローレンのDiscord Checkpoint2026は…？`）のハッシュタグ由来誤検出（`kuzuha`, `ibrahim`, `akina-saegusa`）の安全なガード設計（同クリップチャンネルの正当な共演タグ `#なるせ` 等を維持しつつ非共演トピックハッシュタグを抑制）
+  - 残余疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`）の他枠共演・関係性修飾拡充、および新着配信・切り抜き・`/live` の `inferGameTag` / 抽出精度点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）と D1 Loop C キュー定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
