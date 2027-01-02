@@ -1658,6 +1658,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/\binfliction\b/i, "Infliction"],
   [/めっちゃカメレオン|meccha\s*chameleon/i, "めっちゃカメレオン"],
   [/キーボードパズル/i, "キーボードパズル"],
+  [/マリオメーカ(?:ー)?\s*2|マリメ\s*2|mario\s*maker\s*2/i, "スーパーマリオメーカー2"],
 ];
 
 export interface InferGameTagOptions {
@@ -1724,6 +1725,8 @@ const EXPLICIT_STEAM_GAME_URL_RE =
   /(?:プレイ中のゲーム|プレイゲーム|遊んだゲーム|Game)[：:]\s*(https?:\/\/store\.steampowered\.com\/app\/\d+\/[^\s]+)/i;
 const FRAMED_STEAM_BLOCK_RE =
   /(?:={4,}|୨୧[┈\-─]{4,}୨୧)\s*([^=୨୧\n]{2,100}?)\s+https?:\/\/store\.steampowered\.com\/app\/\d+\/[^\s]+\s*(?:={4,}|୨୧[┈\-─]{4,}୨୧)/i;
+const FRAMED_GAME_URL_BLOCK_RE =
+  /(?:={3,}|୨୧[┈\-─]{4,}୨୧)\s*([^=୨୧\n]{2,100}?)\s+https?:\/\/alliance-arts\.co\.jp\/products\/[^\s]+\s*(?:={3,}|୨୧[┈\-─]{4,}୨୧)/i;
 const STEAM_POINTER_LABEL_RE =
   /([^\s\n/／|｜▼▽■●◆※:：↓]{2,32})\s*(?:👇|☟|▼|▽|→|⇒|⇨)\s*(https?:\/\/store\.steampowered\.com\/app\/(\d+)\/[^\s]*)/i;
 const SINGLE_STEAM_URL_RE = /https?:\/\/store\.steampowered\.com\/app\/(\d+)/i;
@@ -1800,6 +1803,12 @@ function inferGameTagFromDescription(description: string): string | undefined {
         if (appTag) return appTag;
       }
     }
+  }
+
+  const framedGameUrlMatch = normalizedDesc.match(FRAMED_GAME_URL_BLOCK_RE);
+  if (framedGameUrlMatch?.[1]) {
+    const tag = matchGameTagRules(framedGameUrlMatch[1]);
+    if (tag) return tag;
   }
 
   const playsMatch = normalizedDesc.match(OPENING_PLAYS_GAME_RE);

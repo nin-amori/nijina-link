@@ -10465,3 +10465,184 @@
   mediaFormat: stream
   isMembersOnly: false
   addedVia: master
+- id: cur-OwvRamXpvWs
+  youtubeVideoId: OwvRamXpvWs
+  title: "【マリオメーカ２】四人でマリメ【にじさんじ/夢月ロア/三枝明那/アルス・アルマル/葉加瀬冬雪】"
+  description: "葉加瀬冬雪、夢月ロア、三枝明那、アルス・アルマル（紅白饅頭）による『スーパーマリオメーカー2』4人コラボ配信（葉加瀬冬雪チャンネル公開）"
+  hostLiverId: fuyuki-hakase
+  participantIds:
+    - fuyuki-hakase
+    - roa-yuzuki
+    - akina-saegusa
+    - ars-almal
+  publishedAt: 2019-10-23T15:45:03.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: スーパーマリオメーカー2
+  isMembersOnly: false
+  addedVia: master
+- id: cur-x8-q0yqIYLU
+  youtubeVideoId: x8-q0yqIYLU
+  title: "【スーパーマリオパーティ 】怪盗のお姉さんと勝負するのだ！！【夢月ロア/ルイス・キャミー】"
+  description: "夢月ロアとルイス・キャミーによる『スーパー マリオパーティ』コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - luis-cammy
+  publishedAt: 2020-06-25T14:19:22.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: マリオパーティ
+  isMembersOnly: false
+  addedVia: master
+- id: cur-8I4d4ZRRoJo
+  youtubeVideoId: 8I4d4ZRRoJo
+  title: "【minecraft】ネコカフェつくるฅ(○•ω•○)ฅ【#こあくまん】"
+  description: "魔界ノりりむと夢月ロアによる「こあくまん」『Minecraft』ネコカフェ建築コラボ配信（魔界ノりりむチャンネル公開）"
+  hostLiverId: ririmu-makaino
+  participantIds:
+    - ririmu-makaino
+    - roa-yuzuki
+  publishedAt: 2019-05-06T11:45:53.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-qCQg38rKwn4
+  youtubeVideoId: qCQg38rKwn4
+  title: "【マイクラ】りりむまんと遊ぶのだ！【こあくまん】"
+  description: "夢月ロアと魔界ノりりむによる「こあくまん」『Minecraft』コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - ririmu-makaino
+  publishedAt: 2019-04-12T10:51:09.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-wWUUFCCHMeI
+  youtubeVideoId: wWUUFCCHMeI
+  title: "【マイクラ】はじめてのネコさがし【#こあくまん】"
+  description: "魔界ノりりむと夢月ロアによる「こあくまん」『Minecraft』ネコさがしコラボ配信（魔界ノりりむチャンネル公開）"
+  hostLiverId: ririmu-makaino
+  participantIds:
+    - ririmu-makaino
+    - roa-yuzuki
+  publishedAt: 2019-04-12T10:51:24.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-i5HXb0JPSi4
+  youtubeVideoId: i5HXb0JPSi4
+  title: "【でびる視点】不老不死にマイクラを案内してやる【にじさんじ鯖】"
+  description: "でびでび・でびると久遠千歳による「ちとでびる」にじさんじ鯖『Minecraft』案内コラボ配信（でびでび・でびるチャンネル公開）"
+  hostLiverId: debidebi-debiru
+  participantIds:
+    - debidebi-debiru
+    - chitose-kudou
+  publishedAt: 2019-02-25T16:06:31.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-j4AKiwEdpX8
+  youtubeVideoId: j4AKiwEdpX8
+  title: "【NIJISANJI ID X KR】NO ONE LEFT BEHIND 【Left 4 Dead 2】"
+  description: "リクサ・ディレンドラ、シン・ユヤ、ライ・ガリレイらによるNIJISANJI ID×KR『Left 4 Dead 2』コラボ配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - shin-yuya
+    - rai-galilei
+  publishedAt: 2020-03-18T15:49:19.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Left 4 Dead 2
+  isMembersOnly: false
+  addedVia: master
+- id: cur-DIT453Ifgjs
+  youtubeVideoId: DIT453Ifgjs
+  title: "【🔴 LIVE 】 league of legends with suha, rai 【NIJISANJI KR】"
+  description: "シン・ユヤ、ミン・スゥーハ、ライ・ガリレイによる『League of Legends』コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - suha-min
+    - rai-galilei
+  publishedAt: 2020-03-13T15:38:02.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: League of Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-1NH-VVV6WAw
+  youtubeVideoId: 1NH-VVV6WAw
+  title: "【🔴 LIVE 】 レイ先生の日本語教室!  【 일본어공부】"
+  description: "シン・ユヤとアキラ・レイによる「レイ先生の日本語教室」コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - akira-ray
+  publishedAt: 2020-08-16T16:22:03.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Ke1tB-UeIGY
+  youtubeVideoId: Ke1tB-UeIGY
+  title: "【🔴 LIVE 】 Horror game with Nagi  【 NIJISANJI KR｜Yuya 】"
+  description: "シン・ユヤとソ・ナギによるホラーゲームコラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - so-nagi
+  publishedAt: 2020-06-04T13:58:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-jPuAzw2jCfY
+  youtubeVideoId: jPuAzw2jCfY
+  title: "【#にじさんじ生演奏リレー】Song for your soul with Riksa and Layla【NIJISANJI ID】"
+  description: "リクサ・ディレンドラとライラ アルストロエメリアによる『にじさんじ生演奏リレー』コラボ音楽配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - layla-alstroemeria
+  publishedAt: 2021-02-14T05:04:41.000Z
+  status: archive
+  streamType: music
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-NGJYEvbw3pw
+  youtubeVideoId: NGJYEvbw3pw
+  title: "【PHASMOPHOBIA COLLAB】 w/Kotoka, Scarra and vGumiho!【NIJISANJI EN | HEX HAYWIRE】"
+  description: "ヘックス ヘイワイヤーと虎姫コトカらが参加した『Phasmophobia』コラボ配信（ヘックス ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - kotoka-torahime
+  publishedAt: 2023-02-18T08:29:41.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Phasmophobia
+  isMembersOnly: false
+  addedVia: master

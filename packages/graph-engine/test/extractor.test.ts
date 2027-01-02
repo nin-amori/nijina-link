@@ -4019,5 +4019,19 @@ describe("subgroup collab rules for にじさんじバスターズ, Krisisis, an
     expect(
       inferGameTag("【キーボードパズル】大混乱！？？キーボードパズルでプロフィールを打ったら酷い有様に...")
     ).toBe("キーボードパズル");
+    expect(
+      inferGameTag("【マリオメーカ２】四人でマリメ【にじさんじ/夢月ロア/三枝明那/アルス・アルマル/葉加瀬冬雪】")
+    ).toBe("スーパーマリオメーカー2");
+    expect(
+      inferGameTag(
+        "怖くてかわいい飲みバトル※ネタバレあり #お願いします #shorts #にじさんじ #配信来た民",
+        null,
+        "live",
+        {
+          description:
+            "ファムちゃーん！！ ＝＝＝ PUKEY GODDESS SHOT TRICK https://alliance-arts.co.jp/products/pukey-goddess-shot-trick/ ＝＝＝",
+        }
+      )
+    ).toBe("PUKEY GODDESS SHOT TRICK");
   });
 });

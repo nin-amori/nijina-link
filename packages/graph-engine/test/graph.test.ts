@@ -784,5 +784,38 @@ describe("knowledge graph builder & insights", () => {
     const nonohaLuluOff = dataset.streams.find((s) => s.youtubeVideoId === "C-Q1BXa34FY");
     expect(nonohaLuluOff?.id).toBe("cur-C-Q1BXa34FY");
     expect(nonohaLuluOff?.participantIds).toEqual(["nonoha-togawa", "lulu-suzuhara"]);
+
+    const kohakuMarioMaker = dataset.streams.find((s) => s.youtubeVideoId === "OwvRamXpvWs");
+    expect(kohakuMarioMaker?.id).toBe("cur-OwvRamXpvWs");
+    expect(kohakuMarioMaker?.participantIds).toEqual([
+      "fuyuki-hakase",
+      "roa-yuzuki",
+      "akina-saegusa",
+      "ars-almal",
+    ]);
+
+    const koakumanCafe = dataset.streams.find((s) => s.youtubeVideoId === "8I4d4ZRRoJo");
+    expect(koakumanCafe?.id).toBe("cur-8I4d4ZRRoJo");
+    expect(koakumanCafe?.participantIds).toEqual(["ririmu-makaino", "roa-yuzuki"]);
+
+    const chitoDebiru = dataset.streams.find((s) => s.youtubeVideoId === "i5HXb0JPSi4");
+    expect(chitoDebiru?.id).toBe("cur-i5HXb0JPSi4");
+    expect(chitoDebiru?.participantIds).toEqual(["debidebi-debiru", "chitose-kudou"]);
+
+    const riksaYuyaL4d2 = dataset.streams.find((s) => s.youtubeVideoId === "j4AKiwEdpX8");
+    expect(riksaYuyaL4d2?.id).toBe("cur-j4AKiwEdpX8");
+    expect(riksaYuyaL4d2?.participantIds).toEqual([
+      "riksa-dhirendra",
+      "shin-yuya",
+      "rai-galilei",
+    ]);
+
+    const yuyaLol = dataset.streams.find((s) => s.youtubeVideoId === "DIT453Ifgjs");
+    expect(yuyaLol?.id).toBe("cur-DIT453Ifgjs");
+    expect(yuyaLol?.participantIds).toEqual(["shin-yuya", "suha-min", "rai-galilei"]);
+
+    const hexPhasmo = dataset.streams.find((s) => s.youtubeVideoId === "NGJYEvbw3pw");
+    expect(hexPhasmo?.id).toBe("cur-NGJYEvbw3pw");
+    expect(hexPhasmo?.participantIds).toEqual(["hex-haywire", "kotoka-torahime"]);
   });
 });

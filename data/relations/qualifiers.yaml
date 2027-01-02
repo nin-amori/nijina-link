@@ -11874,3 +11874,73 @@
   sourceUrl: https://www.youtube.com/watch?v=C-Q1BXa34FY
   autoDerived: false
   addedVia: master
+
+- id: rel-loop175-collab-debiru-chitose-minecraft
+  fromLiverId: debidebi-debiru
+  toLiverId: chitose-kudou
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ちとでびる マイクラ案内"
+  labelEn: "ChitoDebiru Minecraft Tour"
+  detailJa: "でびでび・でびると久遠千歳が「#ちとでびる」としてにじさんじ鯖『Minecraft』案内コラボを実施。"
+  detailEn: "Debidebi Debiru guided Chitose Kudou around the NIJISANJI Minecraft server."
+  sourceUrl: https://www.youtube.com/watch?v=i5HXb0JPSi4
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop175-game-roa-akina-mariomaker2
+  fromLiverId: roa-yuzuki
+  toLiverId: akina-saegusa
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "紅白饅頭 マリオメーカー2"
+  labelEn: "Kohaku Manju Mario Maker 2"
+  detailJa: "夢月ロア、三枝明那、アルス・アルマル、葉加瀬冬雪の4人組「紅白饅頭」で『スーパーマリオメーカー2』コラボを実施。"
+  detailEn: "Yuzuki Roa and Akina Saegusa played Super Mario Maker 2 together in the Kohaku Manju 4-person collab."
+  sourceUrl: https://www.youtube.com/watch?v=OwvRamXpvWs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop175-combo-ririmu-roa-koakuman
+  fromLiverId: ririmu-makaino
+  toLiverId: roa-yuzuki
+  directed: false
+  kind: combo_nickname
+  scale: medium
+  labelJa: "コンビ通称: こあくまん"
+  labelEn: "Duo Nickname: Koakuman"
+  detailJa: "魔界ノりりむと夢月ロアの悪魔コンビ通称「こあくまん」。『Minecraft』ネコカフェ建築などで共演。"
+  detailEn: "Makaino Ririmu and Yuzuki Roa form the devil duo 'Koakuman', collaborating in Minecraft and more."
+  sourceUrl: https://www.youtube.com/watch?v=8I4d4ZRRoJo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop175-music-riksa-layla-namasou
+  fromLiverId: riksa-dhirendra
+  toLiverId: layla-alstroemeria
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "にじさんじ生演奏リレー共演"
+  labelEn: "NIJISANJI Live Music Relay"
+  detailJa: "リクサ・ディレンドラとライラ アルストロエメリアが『#にじさんじ生演奏リレー』でデュオ音楽枠を実施。"
+  detailEn: "Riksa Dhirendra and Layla Alstroemeria performed together in the NIJISANJI Live Music Relay."
+  sourceUrl: https://www.youtube.com/watch?v=jPuAzw2jCfY
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop175-game-hex-kotoka-phasmo
+  fromLiverId: hex-haywire
+  toLiverId: kotoka-torahime
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Phasmophobia共闘"
+  labelEn: "Phasmophobia Collab"
+  detailJa: "ヘックス ヘイワイヤーと虎姫コトカが『Phasmophobia』コラボ配信で幽霊調査を共闘。"
+  detailEn: "Hex Haywire and Kotoka Torahime investigated ghosts together in a Phasmophobia collab."
+  sourceUrl: https://www.youtube.com/watch?v=NGJYEvbw3pw
+  autoDerived: false
+  addedVia: master
