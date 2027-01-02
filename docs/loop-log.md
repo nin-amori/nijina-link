@@ -1811,6 +1811,18 @@
   - 新着配信・切り抜き・`/live` に対する `inferGameTag` およびコラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 165（2027-01-02）— 日次自律ループ: 切り抜き深掘り話題（`について深堀する`）× 末尾スラッシュタグ括弧の非共演ガード（2件修正）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,370` 件・D1切り抜き `735` 件・公開配信 `6,557` 件 / `13,051` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `40` インサイト・`gameTag` `2,674 / 6,557` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名）、`/api/clips`（`200`: `total: 734〜735` 件・メン限混入 `0` 件・Loop 164 対象 `8` 件の誤検出除去反映を確認）、`/api/live`（`200`: 配信中 `7` 件・予定 `30` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`・`/live`・`/stats`・`/livers`・`/units`・`/events`・`/graph`（すべて `200`）、`/api/nonexistent-check`（`404`）、および本番 UI スモーク `pnpm run smoke:ui`（**`26/26` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 5 run（`Loop B` 3 件・`Loop A` 1 件・`Loop C` 1 件）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番切り抜き全 `735` 件の監査において、① `CLIP_TOPIC_CLAUSE_RE` が `について深堀する` に対応しておらず、② 末尾タグ括弧が `#` 区切りではなく `/` 区切り（`【にじさんじ/.../千凛あゆむ/...】` や `【にじさんじ/.../Rei7】`）だったため `inOutsideNarrative` に話題対象ライバーが残留してしまい、`clip-aTEjnyIB8KY`（`千凛あゆむについて深堀する石神のぞみ` → 非共演 `ayumu-senri` 混入）および `clip-nsAhnT771_g`（`Y4T4やRei7について深堀する石神のぞみ` → 非共演 `reina` 混入）の `2` 件で非共演ライバーが誤付与されていた点を特定した
+- **切り抜き抽出精度・テスト改善（`packages/graph-engine/src/clips.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `CLIP_TOPIC_CLAUSE_RE` の `について(?:語る|話す)` を `について(?:語る|話す|深[堀掘](?:り(?:する)?|する)?)` へ拡張
+  - `CLIP_TRAILING_TAG_BRACKET_RE`（`にじさんじ`/`切り抜き`/`NIJISANJI`/`clip` を含む末尾スラッシュ区切りタグ括弧）を追加し、`outsideNarrative` から話題除外判定用 `outsideForTopicCheck` を算出する際に末尾タグ括弧のみを除外することで、話題対象ライバーだけを `topicOnlyIds` として正確に除外しつつ実共演者（`toru-koshimizu`, `berry-saotome`）は維持するよう改善
+  - 本番 `735` 切り抜き全件照合で **対象 `2` 件（`clip-aTEjnyIB8KY`, `clip-nsAhnT771_g`）の誤検出除去のみ・意図しない差分 `0` 件** を確認し、`clips.test.ts` に単体回帰テスト `1` 件（`3` アサーション、計 `23` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 269/269 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `38` インサイト / `52` ローカル切り抜き / `sitemap.xml` `19,804` URL / メン限混入 `0` 件 / Worker SSR `1,571.82 kB`・クライアントエントリ `466.23 kB`・gzip `131.07 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/api/clips` 上で `clip-aTEjnyIB8KY`（`["nozomi-ishigami", "toru-koshimizu", "berry-saotome"]`）・`clip-nsAhnT771_g`（`["nozomi-ishigami"]`）の本番反映確認
+  - 新着配信・切り抜き・`/live` に対する `inferGameTag` およびコラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

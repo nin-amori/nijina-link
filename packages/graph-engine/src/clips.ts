@@ -50,9 +50,11 @@ const CLIP_TRAILING_REF_VIDEOS_RE = new RegExp(
 );
 
 const CLIP_PURE_HASHTAG_BRACKET_RE = /【\s*(?:[#＃][^\s】]+\s*)+】/g;
+const CLIP_TRAILING_TAG_BRACKET_RE =
+  /【(?=[^】]*(?:にじさんじ|切り抜き|NIJISANJI|clip))[^】]*[/／][^】]*】(?:\s*[#＃][^\s#＃]+)*\s*$/gi;
 const CLIP_HASHTAG_TOKEN_RE = /[#＃][^\s#＃]+/g;
 const CLIP_TOPIC_CLAUSE_RE =
-  /([^\s、。・/／|｜【】「」『』#＃]{2,36})について(?:語る|話す)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,30})に触れる|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})から[^\n/／|｜【】「」『』]{1,30}を学(?:ぶ|んでいた|んだ)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24}?)(?:さん|ちゃん|くん|先輩)?の(?:モノマネ|ものまね|声真似)をする(?![^\n【]{0,20}(?:でツボ|を大絶賛))|([^\s、。・/／|｜【】「」『』()（）#＃]{2,30})を見て(?:感じた|思った)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})(?:さん|ちゃん|くん|先輩)?の(?:お金|財布)[^\n/／|｜【】]{0,30}と宣言/g;
+  /([^\s、。・/／|｜【】「」『』#＃]{2,36})について(?:語る|話す|深[堀掘](?:り(?:する)?|する)?)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,30})に触れる|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})から[^\n/／|｜【】「」『』]{1,30}を学(?:ぶ|んでいた|んだ)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24}?)(?:さん|ちゃん|くん|先輩)?の(?:モノマネ|ものまね|声真似)をする(?![^\n【]{0,20}(?:でツボ|を大絶賛))|([^\s、。・/／|｜【】「」『』()（）#＃]{2,30})を見て(?:感じた|思った)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})(?:さん|ちゃん|くん|先輩)?の(?:お金|財布)[^\n/／|｜【】]{0,30}と宣言/g;
 
 export interface ExtractedSourceUrl {
   videoId: string;
@@ -746,6 +748,7 @@ function prepareSingleSourceClipInputsForCollab(
   }
 
   const outsideNarrative = narrativeTitle.replace(CLIP_TOPIC_CLAUSE_RE, " ");
+  const outsideForTopicCheck = outsideNarrative.replace(CLIP_TRAILING_TAG_BRACKET_RE, " ");
   const inTopicIds =
     topicClauses.length > 0
       ? extractCollaborators(
@@ -760,7 +763,7 @@ function prepareSingleSourceClipInputsForCollab(
       : [];
   const inOutsideNarrative = extractCollaborators(
     {
-      title: outsideNarrative,
+      title: outsideForTopicCheck,
       description: "",
       hostLiverId: input.hostLiverId,
       isMembersOnly: false,

@@ -1362,4 +1362,73 @@ describe("unofficial clip extraction & verification", () => {
       ).participantIds
     ).toEqual(["kuzuha", "ex-albio"]);
   });
+
+  it("drops topic-only deep-dive subjects in slash-tag brackets while keeping real co-participants", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const baseClip: UnofficialClip = {
+      id: "clip-TESTdeep001",
+      youtubeVideoId: "TESTdeep001",
+      title: "",
+      description: "",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "28veox1wWkE",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=28veox1wWkE",
+      sourceChannelId: "UCtLfA_qUqCJtjXJM2ZR_keg",
+      sourceChannelKind: "liver",
+      sourceLiverId: "nozomi-ishigami",
+      participantIds: ["nozomi-ishigami"],
+      publishedAt: "2026-06-20T04:41:32.000Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    // 1. Multi-liver Minecraft collab talking about a non-participating liver ("〜について深堀する")
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-aTEjnyIB8KY",
+          title:
+            "意外とアツい？！千凛あゆむについて深堀する石神のぞみ【にじさんじ/あらなみマイクラ/石神のぞみ/千凛あゆむ/小清水透/早乙女ベリー】",
+          description:
+            "元配信(4:26:06～)：https://www.youtube.com/watch?v=28veox1wWkE\n千凛あゆむさんのYouTubeチャンネル：https://www.youtube.com/@UC5Qv2tPOI38OcnqOdUKkn7Q\n小清水透さんのYouTubeチャンネル：https://www.youtube.com/@UCUP8TmlO7NNra88AMqGU_vQ\n早乙女ベリーさんのYouTubeチャンネル：https://www.youtube.com/@UC0xry7czPasj1wPxR8L0MZg",
+        },
+        repoLivers
+      ).participantIds.sort()
+    ).toEqual(["berry-saotome", "nozomi-ishigami", "toru-koshimizu"]);
+
+    // 2. Solo/duo talk about Y4T4 and Rei7 without Rei7 participating
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-nsAhnT771_g",
+          title:
+            "二人きりになったタイミングでY4T4やRei7について深堀する石神のぞみ【にじさんじ/あらなみマイクラ/石神のぞみ/Rei7】",
+          description:
+            "元配信(56:30～)：https://www.youtube.com/watch?v=28veox1wWkE\nRei7さんのYouTubeチャンネル：https://www.youtube.com/@UC_4QF0dL-9XI9VajsNkMtmQ",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["nozomi-ishigami"]);
+
+    // 3. Legitimate topic conversation between active co-hosts stays intact
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-wlWVfzn4wik",
+          sourceVideoId: "w--zCML1-8o",
+          sourceLiverId: "rito-usami",
+          title: "癖について話す宇佐美リトと緋八マナ【にじさんじ切り抜き/宇佐美リト/緋八マナ】#shorts",
+          description: "元配信 https://www.youtube.com/watch?v=w--zCML1-8o",
+        },
+        repoLivers
+      ).participantIds.sort()
+    ).toEqual(["mana-hibachi", "rito-usami"]);
+  });
 });
