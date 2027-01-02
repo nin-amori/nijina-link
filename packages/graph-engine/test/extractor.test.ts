@@ -3935,4 +3935,60 @@ describe("subgroup collab rules for にじさんじバスターズ, Krisisis, an
       "sho-hoshirube",
     ]);
   });
+
+  it("strips EN genmate/unitmate link footers while keeping genuine header collabs and infers 経験値トラップ as Minecraft", () => {
+    const ryomaCollabWithFooter = extractCollaborators(
+      {
+        title: "Chopcon takes on PUBG. WINNER WINNER CHICKEN DINNER TIME | [PUBG: BATTLEGROUNDS]",
+        description:
+          "Chopcon PUBG with @Seible_nijisanji @ClaudeClawmark\n" +
+          "【Denauth - Follow my genmates!】\n" +
+          "・Klara Charmwood: https://twitter.com/KlaraCharmwood / https://www.youtube.com/@KlaraCharmwood\n" +
+          "▪────── ⚔ ──────▪",
+        hostLiverId: "ryoma-barrenwort",
+      },
+      dataset.livers
+    );
+    expect(ryomaCollabWithFooter.participantIds.sort()).toEqual([
+      "claude-clawmark",
+      "ryoma-barrenwort",
+      "seible",
+    ]);
+
+    const kunaiSoloWithFooter = extractCollaborators(
+      {
+        title: "【TOTK p4】 Legend of zelda and chill :3 【NIJISANJI EN | Kunai Nakasato】",
+        description:
+          "TTT Genmates\n" +
+          "Victoria Brightshield (ヴィクトリア ブライトシールド)\n" +
+          "Twitter: https://twitter.com/VBrightshield\n" +
+          "YouTube: https://www.youtube.com/@VictoriaBrightshield\n" +
+          "Claude Clawmark (クロード クローマーク)\n" +
+          "Twitter: https://twitter.com/ClaudeClawmark\n" +
+          "YouTube: https://www.youtube.com/@ClaudeClawmark\n" +
+          "NIJISANJI Official Website https://www.nijisanji.jp/en",
+        hostLiverId: "kunai-nakasato",
+      },
+      dataset.livers
+    );
+    expect(kunaiSoloWithFooter.participantIds).toEqual(["kunai-nakasato"]);
+
+    const zealSoloWithFooter = extractCollaborators(
+      {
+        title: "【Persona 5】 Heist (9) 【NIJISANJI EN | Zeal Ginjoka】",
+        description:
+          "『BY THE BEAT』\n" +
+          "🍸 Zeal Ginjoka (ジール・ギンジョウカ) 🐍\nhttps://x.com/ZealGinjoka/\nhttps://youtube.com/@ZealGinjoka\n" +
+          "💿 Freodore (フリオドール) 📌\nhttps://x.com/freo_2434/\nhttps://youtube.com/@Freodore_nijisanji\n" +
+          "💎 Seible (セイブル) 👔\nhttps://x.com/Seible_2434/\nhttps://youtube.com/@Seible_nijisanji\n" +
+          "🎫 Kaelix Debonair (ケイリクス・デボネア) 🕶\nhttps://x.com/KaelixDebonair/\nhttps://youtube.com/@KaelixDebonair\n" +
+          "⁘♪ ━━ · ⁘ · ━━ ♪⁘",
+        hostLiverId: "zeal-ginjoka",
+      },
+      dataset.livers
+    );
+    expect(zealSoloWithFooter.participantIds).toEqual(["zeal-ginjoka"]);
+
+    expect(inferGameTag("石神のぞみ様に経験値トラップまで案内してもらう鏑木ろこ")).toBe("Minecraft");
+  });
 });

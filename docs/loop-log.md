@@ -1896,6 +1896,18 @@
   - 新着配信（`rss-X93gt_iRang` 経験値トラップ等の未分類ゲームタグ含む）・切り抜き・`/live` に対する `inferGameTag` およびコラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - 疎結合帯（`tsumugu-kataribe`, `roa-yuzuki`, `ryoma-barrenwort`, `rai-galilei` 等）の他枠共演・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 172（2027-01-02）— 日次自律ループ: EN 同期/ユニットリンクフッター誤検出ガード（Denauth / TTT / BY THE BEAT）＆`経験値トラップ`→`Minecraft`補完
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,412` 件・D1切り抜き `754` 件・公開配信 `6,593` 件 / `13,059` エッジ / 越境 `3,359` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`〔D1 `submissions` `verified_tier1` `2` 件・`pending` `0` 件〕）、`/api/snapshot`（`200`: `39` インサイト・`gameTag` `2,701 / 6,593` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名）、`/api/live`（`200`: 配信中 `13` 件・予定 `21` 件）、`/api/clips`（`200`: `total: 750` 件〔`video: 251`, `short: 499`, `liverSourced: 741`, `officialChannelSourced: 9`〕・メン限混入 `0` 件）、`/schedule`「非公式切り抜き」タブ実ブラウザ検証（全 `750 件` 自動ページング読み込み・コンソール/ページエラー `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）、`pnpm run d1:check-drift`（`needsSeed: false`・`240/240`）、および本番 UI スモーク `pnpm run smoke:ui`（**`28/28` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 5 run（`Loop B` 4 件・`Loop C` 1 件）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、疎結合帯チャンネルおよび D1 新着配信（`yt-30hZRAnVZ2E` 等）の抽出監査において、① `ryoma-barrenwort` 概要欄の `【Denauth - Follow my genmates!】`、② `kunai-nakasato` 概要欄の `TTT Genmates` リンク列、③ `zeal-ginjoka` 概要欄の `『BY THE BEAT』` メンバー SNS リンク列が既存の `stripCollabDescriptionBoilerplate` をすり抜け、単独配信へ同期/ユニットメンバーを誤抽出するリスクを特定した（あわせて `rss-X93gt_iRang` の `経験値トラップ` 未タグも確認）
+- **抽出・ゲームタグ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `stripCollabDescriptionBoilerplate` に `【Denauth - Follow my genmates!】`、`TTT Genmates`（Twitter/YouTube ラベル2件以上伴うブロック限定）、`『BY THE BEAT』`（SNS URL 2件以上伴うブロック限定）の除去を追加し、`cur-b0Jn_smn-aw` 等の通常文脈や冒頭明示コラボ（`@Seible_nijisanji @ClaudeClawmark` 等）を維持したまま単独配信フッター誤爆を防止
+  - `GAME_TAG_RULES` の `Minecraft` ルールに `経験値トラップ` を追加し、本番 `6,593` 配信全件照合で **対象 `rss-X93gt_iRang` のみ `Minecraft` 補完・既存コラボ配列差分 `0` 件** を確認
+  - `data/golden-set/collab-extraction.json`（80 → `83` ケース）および `packages/graph-engine/test/extractor.test.ts`（`175` テスト）に回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 281/281 PASS**）、`pnpm run build` PASS（ローカル `6,587` 配信 / ローカルエッジ `12,918` / 越境 `3,359` / `37` インサイト / `sitemap.xml` `19,848` URL / クライアントエントリ `466.27 kB`・gzip `131.08 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6593 -> 6587`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で `rss-X93gt_iRang`（`gameTag: "Minecraft"`）および D1 還流後 `rss-30hZRAnVZ2E`（`["ryoma-barrenwort"]` 単独維持）の本番反映確認
+  - 疎結合帯（`tsumugu-kataribe`, `roa-yuzuki`, `ryoma-barrenwort`, `rai-galilei`, `chitose-kudou`, `kunai-nakasato`, `rosemi-lovelock`, `lulu-suzuhara`）の他枠共演・関係性修飾拡充（例: `L0Nzsq4EpnA`, `i8o_ITbMruo`, `hJ7YuZCzWtg`, `A9qseRY0tRc` 等の watch 再検証・追記）
+  - 新着配信・切り抜き・`/live` に対する `inferGameTag` およびコラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従および D1 Loop C キュー保留 2 件の定期観測含む）
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

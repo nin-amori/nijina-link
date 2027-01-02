@@ -238,7 +238,16 @@ function stripCollabDescriptionBoilerplate(description: string): string {
     .replace(/✦✧✦\s*【KRISIS】[\s\S]{0,400}?(?=✦✧✦|$)/gi, " ")
     .replace(/【KRISIS】\s*★\s*[^【\n]{1,180}/gi, " ")
     .replace(/【Denauth】\s*✿[\s\S]{0,600}?(?=【|$)/gi, " ")
+    .replace(/【Denauth\s*[-–—]\s*Follow my genmates!】[\s\S]{0,600}?(?=【|▪|$)/gi, " ")
     .replace(/【TTT】\s*・[\s\S]{0,600}?(?=【|━|$)/gi, " ")
+    .replace(
+      /\bTTT\s+Genmates\b(?=(?:[\s\S]{0,400}?(?:Twitter|YouTube)\s*:){2,})[\s\S]{0,700}?(?=✦•|NIJISANJI Official|【|$)/gi,
+      " "
+    )
+    .replace(
+      /『BY THE BEAT』(?=(?:[\s\S]{0,500}?https?:\/\/(?:x\.com|twitter\.com|youtube\.com)\/){2,})[\s\S]{0,800}?(?=⁘♪|『|【|$)/gi,
+      " "
+    )
     .replace(/『LazuLight』\s*Pomu\s+Rainpuff[\s\S]{0,400}?(?=『Official|-:\s*✧\s*:-|\s+ft\.|$)/gi, " ")
     .replace(/Movie\s+獅冬ろう\s*[┆|｜]\s*Rou\s+Shitou(?:\s+https?:\/\/\S+)?/gi, " ")
     .replace(
@@ -1205,7 +1214,7 @@ export function inferStreamType(
 }
 
 const GAME_TAG_RULES: Array<[RegExp, string]> = [
-  [/minecraft|マイクラ|マインクラフト|にじ鯖|にじサバ|にじクラ|vcraftenchanted/i, "Minecraft"],
+  [/minecraft|マイクラ|マインクラフト|にじ鯖|にじサバ|にじクラ|vcraftenchanted|経験値トラップ/i, "Minecraft"],
   [/apex|(?<![ァ-ヴー])エペ(?![ァ-ヴー])|peace祭/i, "APEX Legends"],
   [/valorant|ヴァロ|valo\s*部門|(?:team\s*rolen|麻倉シノ|おーめん).*にじクアドラ|にじクアドラ.*(?:team\s*rolen|麻倉シノ|おーめん)/i, "VALORANT"],
   [/\bgta\s*(?:6|vi)\b|grand\s*theft\s*auto\s*(?:6|vi)\b/i, "GTA VI"],

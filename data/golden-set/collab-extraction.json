@@ -792,5 +792,32 @@
     "isMembersOnly": false,
     "expectedParticipantIds": ["kagetsu-murakumo", "minato-fuwa", "sho-hoshirube"],
     "expectedExcluded": false
+  },
+  {
+    "id": "denauth-genmate-footer-guard",
+    "title": "First Loot of the New Year [ 日本語字幕 ] | Escape From Tarkov",
+    "description": "Ryoma Barrenwort, the card swiping ronin for hire of NIJISANJI EN’s #Denauth de gozaru\n【Denauth - Follow my genmates!】\n・Klara Charmwood: https://twitter.com/KlaraCharmwood / https://www.youtube.com/@KlaraCharmwood\n▪────── ⚔ ──────▪",
+    "hostLiverId": "ryoma-barrenwort",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["ryoma-barrenwort"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "ttt-genmates-footer-guard",
+    "title": "【TOTK p4】 Legend of zelda and chill :3 【NIJISANJI EN | Kunai Nakasato】",
+    "description": "My name is Kunai Nakasato from NIJISANJI EN!\nTTT Genmates\nVictoria Brightshield (ヴィクトリア ブライトシールド)\nTwitter: https://twitter.com/VBrightshield\nYouTube: https://www.youtube.com/@VictoriaBrightshield\nClaude Clawmark (クロード クローマーク)\nTwitter: https://twitter.com/ClaudeClawmark\nYouTube: https://www.youtube.com/@ClaudeClawmark\n✦•············•✦",
+    "hostLiverId": "kunai-nakasato",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["kunai-nakasato"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "by-the-beat-footer-guard",
+    "title": "【Persona 5】 Heist (9) 【NIJISANJI EN | Zeal Ginjoka】",
+    "description": "『BY THE BEAT』\n🍸 Zeal Ginjoka (ジール・ギンジョウカ) 🐍\nhttps://x.com/ZealGinjoka/\nhttps://youtube.com/@ZealGinjoka\n💿 Freodore (フリオドール) 📌\nhttps://x.com/freo_2434/\nhttps://youtube.com/@Freodore_nijisanji\n💎 Seible (セイブル) 👔\nhttps://x.com/Seible_2434/\nhttps://youtube.com/@Seible_nijisanji\n🎫 Kaelix Debonair (ケイリクス・デボネア) 🕶\nhttps://x.com/KaelixDebonair/\nhttps://youtube.com/@KaelixDebonair\n⁘♪ ━━ · ⁘ · ━━ ♪⁘",
+    "hostLiverId": "zeal-ginjoka",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["zeal-ginjoka"],
+    "expectedExcluded": false
   }
 ]
