@@ -1846,6 +1846,18 @@
   - 単独配信クリップ `clip-iDfcsagwKQY`（`ローレンのDiscord Checkpoint2026は…？`）のハッシュタグ由来誤検出（`kuzuha`, `ibrahim`, `akina-saegusa`）の安全なガード設計（同クリップチャンネルの正当な共演タグ `#なるせ` 等を維持しつつ非共演トピックハッシュタグを抑制）
   - 残余疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`）の他枠共演・関係性修飾拡充、および新着配信・切り抜き・`/live` の `inferGameTag` / 抽出精度点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）と D1 Loop C キュー定期観測
 
+### Loop 168（2027-01-02）— 日次自律ループ: 切り抜き `Discord Checkpoint` ハッシュタグ誤検出＆`VCR`/`@nq2` `#なるせ`×`naru-naruse` 誤混同ガード
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,370` 件・D1切り抜き `742` 件・公開配信 `6,581` 件 / `13,053` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `39` インサイト・`gameTag` `2,689 / 6,581` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名）、`/api/live`（`200`: 配信中 `17` 件・予定 `23` 件）、`/api/clips`（`200`: `total: 742` 件・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）、および本番 UI スモーク `pnpm run smoke:ui`（Loop 167 `/streams/cur-LQFGIpehXSo` 含む **`28/28` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 10 run（`Loop B`・`Loop A`・`Loop C`）すべて Green。なお `rss-RaSjYj4Hv2M` の概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番切り抜き全 `742` 件の監査において、① `clip-iDfcsagwKQY`（`ローレンのDiscord Checkpoint2026は…？`）が元配信名内の `【VCR STORY】` により単独振り返りガードの `preUrlHasCollab` をすり抜け、末尾ハッシュタグ `#葛葉 #イブラヒム #三枝明那` を共演者として誤検出していた点、② `clip-KqZboxulON8`（`@nq2` 明記）・`clip-yIwOTAmDAXI`・`clip-1j2K1h5ysQM` の 2026 年 12 月末 VCR STORY 切り抜き `3` 件で外部歌い手・配信者 **nqrse**（`#なるせ` / `@nq2`）が 2024-08-31 卒業の `naru-naruse`（成瀬鳴）と誤混同され、`naru-naruse` が参加者へ誤付与されていた点（他卒業ライバー `40` 名の全 `6,581` 配信・`742` 切り抜き横断監査では他に誤爆なし）を特定した
+- **切り抜き抽出精度・テスト改善（`packages/graph-engine/src/clips.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `prepareSingleSourceClipInputsForCollab` に単独 `Discord Checkpoint` / `Checkpoint 20\d{2}` トピック判定（`isSoloCheckpointRecap`）を追加し、タイトル・元配信タイトルに他ライバー不在時は元配信名の `VCR` 語に妨げられずトピック由来ハッシュタグ（`#葛葉 #イブラヒム #三枝明那`）を除外するよう改善
+  - `extractClipMetadata` に `isLikelyNqrseContext`（ホストが `naru-naruse` 以外、かつ `成瀬鳴` の明示がなく、`@nq2` または `VCR STORY` / `VCR GTA` / `MADTOWN` 文脈がある場合）を追加し、nqrse への言及による `naru-naruse` 誤抽出を防止（正当な `成瀬鳴` 追悼・振り返り切り抜きは維持）
+  - 本番 `742` 切り抜き全件の `refreshAutoSyncedClipMetadata` 差分照合で **対象 `4` 件（`clip-iDfcsagwKQY`, `clip-KqZboxulON8`, `clip-yIwOTAmDAXI`, `clip-1j2K1h5ysQM`）のみ修正・意図しない差分 `0` 件** を確認し、`clips.test.ts` に回帰テスト `1` 件（`4` アサーション、計 `24` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 270/270 PASS**）、`pnpm run build` PASS（ローカル `6,575` 配信 / `12,912` エッジ / 越境 `3,353` / `37` インサイト / `52` ローカル切り抜き / メン限混入 `0` 件 / Worker SSR `1,571.82 kB`・クライアントエントリ `466.23 kB`・gzip `131.07 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6581 -> 6575`）
+- **次回候補**:
+  - Loop B 反映後の `/api/clips` 上で `clip-iDfcsagwKQY`（`["lauren-iroas"]`）・`clip-KqZboxulON8`（`["lauren-iroas", "ibrahim"]`）・`clip-yIwOTAmDAXI`（`["lauren-iroas"]`）・`clip-1j2K1h5ysQM`（`["lauren-iroas"]`）の本番反映確認
+  - 残余疎結合帯（`shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`）の他枠共演・関係性修飾拡充、および新着配信・切り抜き・`/live` の `inferGameTag` / 抽出精度点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - D1 Loop C キュー（保留 2 件含む）および次期 Loop A 同期後の新着配信・切り抜き定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

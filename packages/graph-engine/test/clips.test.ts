@@ -1431,4 +1431,89 @@ describe("unofficial clip extraction & verification", () => {
       ).participantIds.sort()
     ).toEqual(["mana-hibachi", "rito-usami"]);
   });
+
+  it("guards solo Discord Checkpoint hashtags and nqrse (@nq2 / VCR #なるせ) confusion with naru-naruse", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const baseClip: UnofficialClip = {
+      id: "clip-TESTguard01",
+      youtubeVideoId: "TESTguard01",
+      title: "",
+      description: "",
+      mediaFormat: "short",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "RW8B-z_QrNI",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=RW8B-z_QrNI",
+      sourceChannelId: "UCgmFrRcyH7d1zR9sIVQhFow",
+      sourceChannelKind: "liver",
+      sourceLiverId: "lauren-iroas",
+      participantIds: ["lauren-iroas"],
+      publishedAt: "2026-12-27T18:00:31.000Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    // 1. Solo Discord Checkpoint 2026 recap clip ignores trailing subject hashtags even on a VCR stream
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-iDfcsagwKQY",
+          title:
+            "ローレンのDiscord Checkpoint2026は…？【#にじさんじ切り抜き #Vtuber #shorts #ローレン #VCRSTORY】",
+          description:
+            "▼元の配信はこちら 【VCR STORY】月見で一杯花見で一杯【ローレン・イロアス/にじさんじ】 https://www.youtube.com/live/RW8B-z_QrNI?si=nYGaA5foJXc7fU6q ローレン・イロアス さん @LaurenIroas #葛葉 #イブラヒム #三枝明那",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["lauren-iroas"]);
+
+    // 2. VCR STORY clips with @nq2 / #なるせ refer to nqrse, not graduated naru-naruse, while keeping real NIJISANJI co-participants
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-KqZboxulON8",
+          sourceVideoId: "10eMuLF4jkk",
+          title:
+            "今回もこういうこと(コント)やってますｗ【#にじさんじ切り抜き #Vtuber #shorts #ローレン #なるせ #しろまんた #VCRSTORY】",
+          description:
+            "▼元の配信はこちら VCR STORY】VCRSTORYお前もう・・・体が・・・【ローレン・イロアス/にじさんじ】 https://www.youtube.com/live/10eMuLF4jkk?si=8QOf_NS_sliKekac ローレン・イロアス さん @LaurenIroas @nq2 @wakiwo_ @Ibrahim #わきを #イブラヒム",
+        },
+        repoLivers
+      ).participantIds.sort()
+    ).toEqual(["ibrahim", "lauren-iroas"]);
+
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-1j2K1h5ysQM",
+          sourceVideoId: "2G7nxY2wNj8",
+          title:
+            "大事なFB中でも様子のおかしい紫ギャング達w【#にじさんじ切り抜き #Vtuber #shorts #ローレン #VCRSTORY】",
+          description:
+            "▼元の配信はこちら 【VCR STORY】大型リベンジ feat.デスライド君【ローレン・イロアス/にじさんじ】 https://www.youtube.com/live/2G7nxY2wNj8?si=DmZkIU3MTeRUHZMg ローレン・イロアス さん @LaurenIroas #柊ツルギ #ボドカ #なるせ #しろまんた #おなつ #まるーん #ねねまる",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["lauren-iroas"]);
+
+    // 3. Explicit 成瀬鳴 tribute/compilation remains intact
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-TESTnaru01",
+          sourceLiverId: "air-harusaki",
+          sourceChannelId: "UCtAvQ5U0aXyKwm2i4GqFgJg",
+          title: "成瀬鳴との思い出を語る春崎エアル【にじさんじ切り抜き】",
+          description: "元配信 https://www.youtube.com/watch?v=h9HDqe2xyK0 #春崎エアル #成瀬鳴",
+        },
+        repoLivers
+      ).participantIds.sort()
+    ).toEqual(["air-harusaki", "naru-naruse"]);
+  });
 });

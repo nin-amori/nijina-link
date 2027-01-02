@@ -737,8 +737,11 @@ function prepareSingleSourceClipInputsForCollab(
   const isSoloReflection =
     /振り返り(?:配信)?/.test(narrativeTitle) &&
     !/(?:コラボ|ゲスト|凸)/.test(`${narrativeTitle} ${input.sanitizedDescription}`);
+  const isSoloCheckpointRecap =
+    /(?:Discord\s*Checkpoint|Checkpoint\s*20\d{2})/i.test(narrativeTitle) &&
+    !/(?:コラボ|ゲスト|凸)/.test(`${narrativeTitle} ${input.sanitizedDescription}`);
 
-  if (topicClauses.length === 0 && !isSoloReflection) {
+  if (topicClauses.length === 0 && !isSoloReflection && !isSoloCheckpointRecap) {
     return {
       title: input.title,
       description: input.sanitizedDescription,
@@ -795,9 +798,14 @@ function prepareSingleSourceClipInputsForCollab(
     /(?:コラボ|凸待ち|逆凸|ラジオ|VCR|GTA|MADTOWN|大会|杯|祭り|みんなで|\d+人で|with\b|w\/)/i.test(
       `${preUrl} ${outsideNarrative}`
     );
+  const hasNonHostInNarrativeOrPreUrl =
+    inOutsideNarrative.some((id) => id !== input.hostLiverId) ||
+    Array.from(preUrlIds).some((id) => id !== input.hostLiverId);
   const finalTitle = topicClauses.length > 0 ? outsideNarrative : narrativeTitle;
   const finalDescription =
-    topicOnlyIds.size > 0 || (isSoloReflection && !preUrlHasCollab)
+    topicOnlyIds.size > 0 ||
+    (isSoloReflection && !preUrlHasCollab) ||
+    (isSoloCheckpointRecap && !hasNonHostInNarrativeOrPreUrl)
       ? input.sanitizedDescription
           .replace(CLIP_HASHTAG_TOKEN_RE, " ")
           .replace(CLIP_TOPIC_CLAUSE_RE, " ")
@@ -848,10 +856,17 @@ export function extractClipMetadata(
     },
     livers
   );
+  const combinedForNqrseCheck = `${input.title}\n${input.description}`;
+  const isLikelyNqrseContext =
+    extractionHostId !== "naru-naruse" &&
+    !/成瀬鳴/.test(combinedForNqrseCheck) &&
+    (/(?:^|\s)@nq2\b/i.test(input.description) ||
+      /(?:VCR\s*(?:STORY|GTA)|#?VCRSTORY|MADTOWN)/i.test(combinedForNqrseCheck));
   const participantIds = extraction.participantIds.filter(
     (id) =>
       id !== "__official__" &&
-      !(prepared.topicOnlyIds.has(id) && !prepared.preUrlIds.has(id))
+      !(prepared.topicOnlyIds.has(id) && !prepared.preUrlIds.has(id)) &&
+      !(isLikelyNqrseContext && id === "naru-naruse")
   );
 
   const gameTag = inferGameTag(
