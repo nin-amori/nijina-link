@@ -10287,3 +10287,181 @@
   gameTag: The Watchers
   isMembersOnly: false
   addedVia: master
+- id: cur-L0Nzsq4EpnA
+  youtubeVideoId: L0Nzsq4EpnA
+  title: "【#ロゼアン】アンジュ先輩とアソビ大会51！！🌹⚖️ COLLAB WITH ANGE-SENPAI"
+  description: "ロゼミ・ラブロックとアンジュ・カトリーナによる『世界のアソビ大全51』コラボ配信（ロゼミ・ラブロックチャンネル公開）"
+  hostLiverId: rosemi-lovelock
+  participantIds:
+    - rosemi-lovelock
+    - ange-katrina
+  publishedAt: 2025-08-23T16:43:29.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 世界のアソビ大全51
+  isMembersOnly: false
+  addedVia: master
+- id: cur-i8o_ITbMruo
+  youtubeVideoId: i8o_ITbMruo
+  title: "【PEAK】THIS GAME IS SUPPOSEDLY PEAK⛰️ 【W/ PETRA🐧】"
+  description: "ロゼミ・ラブロックとペトラ・グリンによる『PEAK』コラボ配信（ロゼミ・ラブロックチャンネル公開）"
+  hostLiverId: rosemi-lovelock
+  participantIds:
+    - rosemi-lovelock
+    - petra-gurin
+  publishedAt: 2025-08-16T07:20:15.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: PEAK
+  isMembersOnly: false
+  addedVia: master
+- id: cur-cyeGtI-tKfo
+  youtubeVideoId: cyeGtI-tKfo
+  title: "【OBSYDIA COLLAB】we are all craft pros now 【NIJISANJI EN | ROSEMI LOVELOCK】"
+  description: "OBSYDIA（ロゼミ・ラブロック / ペトラ・グリン / セレン 龍月）による『Minecraft』コラボ配信（ロゼミ・ラブロックチャンネル公開）"
+  hostLiverId: rosemi-lovelock
+  participantIds:
+    - rosemi-lovelock
+    - petra-gurin
+    - selen-tatsuki
+  publishedAt: 2021-07-25T04:38:24.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-cjNiFKV81vE
+  youtubeVideoId: cjNiFKV81vE
+  title: "GIRLS OFF COLLAB!!!!!!! 💕"
+  description: "OBSYDIA（ペトラ・グリン / ロゼミ・ラブロック / セレン 龍月）によるオフコラボ雑談配信（ペトラ・グリンチャンネル公開）"
+  hostLiverId: petra-gurin
+  participantIds:
+    - petra-gurin
+    - rosemi-lovelock
+    - selen-tatsuki
+  publishedAt: 2023-11-02T06:03:53.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-hJ7YuZCzWtg
+  youtubeVideoId: hJ7YuZCzWtg
+  title: "Chopcon takes on PUBG. WINNER WINNER CHICKEN DINNER TIME |  [PUBG: BATTLEGROUNDS]"
+  description: "リョウマ バレンウォート、セイブル、クロード クローマークによる『PUBG: BATTLEGROUNDS』3人コラボ配信（リョウマ バレンウォートチャンネル公開）"
+  hostLiverId: ryoma-barrenwort
+  participantIds:
+    - ryoma-barrenwort
+    - seible
+    - claude-clawmark
+  publishedAt: 2026-10-19T08:17:36.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: PUBG
+  isMembersOnly: false
+  addedVia: master
+- id: cur-aKM-oIZSY1s
+  youtubeVideoId: aKM-oIZSY1s
+  title: "Denauth - Sugary, Spooky Official Music Video【NIJISANJI EN】"
+  description: "NIJISANJI EN ユニット Denauth（リョウマ バレンウォート / クララ チャームウッド ほか）のデビュー曲「Sugary, Spooky」公式ミュージックビデオ（NIJISANJI EN Official公開）"
+  hostLiverId: ryoma-barrenwort
+  participantIds:
+    - ryoma-barrenwort
+    - klara-charmwood
+  publishedAt: 2024-05-25T04:00:08.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-A9qseRY0tRc
+  youtubeVideoId: A9qseRY0tRc
+  title: "【スプラトゥーン3】完全初見ッ！！教えてあまみゃ先生ッ！！！！【鈴原るる/天宮 こころ】"
+  description: "鈴原るると天宮こころによる『スプラトゥーン3』コラボ配信（鈴原るるチャンネル公開）"
+  hostLiverId: lulu-suzuhara
+  participantIds:
+    - lulu-suzuhara
+    - kokoro-amamiya
+  publishedAt: 2026-11-06T05:16:58.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-K18S_43iEr4
+  youtubeVideoId: K18S_43iEr4
+  title: "【でびるるオフコラボ！】飲酒配信！でびさまにお酒を捧げるッ！！【鈴原るる/でびでび・でびる】"
+  description: "鈴原るるとでびでび・でびるによる「でびるる」オフコラボ飲酒雑談配信（鈴原るるチャンネル公開）"
+  hostLiverId: lulu-suzuhara
+  participantIds:
+    - lulu-suzuhara
+    - debidebi-debiru
+  publishedAt: 2026-08-05T15:18:01.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Nxg_yaGNz0w
+  youtubeVideoId: Nxg_yaGNz0w
+  title: "【It Takes Two】#01　一緒にやれば何倍も楽しめるる！？でびるるコラボッッ！！！【にじさんじ/鈴原るる/でびでびでびる　様】"
+  description: "鈴原るるとでびでび・でびるによる『It Takes Two』協力プレイコラボ配信（鈴原るるチャンネル公開）"
+  hostLiverId: lulu-suzuhara
+  participantIds:
+    - lulu-suzuhara
+    - debidebi-debiru
+  publishedAt: 2026-03-16T11:35:27.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: It Takes Two
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Yb-MctUVDcc
+  youtubeVideoId: Yb-MctUVDcc
+  title: "【デュエプレ】にじさんじコラボストーリーをリゼさまとオフコラボであそぶよッ！！！！【にじさんじ/鈴原るる 】"
+  description: "鈴原るるとリゼ・ヘルエスタによる『デュエプレ』オフコラボ配信（鈴原るるチャンネル公開）"
+  hostLiverId: lulu-suzuhara
+  participantIds:
+    - lulu-suzuhara
+    - lize-helesta
+  publishedAt: 2026-11-09T14:53:30.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: デュエプレ
+  isMembersOnly: false
+  addedVia: master
+- id: cur-j-jrjqpoq2U
+  youtubeVideoId: j-jrjqpoq2U
+  title: "【#リゼるる】3DコラボでVRホラゲーに挑戦する……？！【にじさんじ/リゼ・ヘルエスタ 鈴原るる】"
+  description: "リゼ・ヘルエスタと鈴原るるによる「リゼるる」3D VRホラーゲームコラボ配信（リゼ・ヘルエスタチャンネル公開）"
+  hostLiverId: lize-helesta
+  participantIds:
+    - lize-helesta
+    - lulu-suzuhara
+  publishedAt: 2020-09-29T12:25:37.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-C-Q1BXa34FY
+  youtubeVideoId: C-Q1BXa34FY
+  title: "〖 なんとオフコラボ！ 〗初コラボで飲酒オフ！？るる先輩後輩といっぱいお話しするぞっ〖 にじさんじ / 十河ののは /  鈴原るる 〗"
+  description: "十河ののはと鈴原るるによる初オフコラボ飲酒雑談配信（十河ののはチャンネル公開）"
+  hostLiverId: nonoha-togawa
+  participantIds:
+    - nonoha-togawa
+    - lulu-suzuhara
+  publishedAt: 2026-09-11T15:08:57.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master

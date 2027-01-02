@@ -756,5 +756,33 @@ describe("knowledge graph builder & insights", () => {
     const roaBelmondWatchers = dataset.streams.find((s) => s.youtubeVideoId === "obfRyL4grMA");
     expect(roaBelmondWatchers?.id).toBe("cur-obfRyL4grMA");
     expect(roaBelmondWatchers?.participantIds).toEqual(["roa-yuzuki", "belmond-banderas"]);
+
+    const rosemiAngeAsobi = dataset.streams.find((s) => s.youtubeVideoId === "L0Nzsq4EpnA");
+    expect(rosemiAngeAsobi?.id).toBe("cur-L0Nzsq4EpnA");
+    expect(rosemiAngeAsobi?.participantIds).toEqual(["rosemi-lovelock", "ange-katrina"]);
+
+    const rosemiPetraPeak = dataset.streams.find((s) => s.youtubeVideoId === "i8o_ITbMruo");
+    expect(rosemiPetraPeak?.id).toBe("cur-i8o_ITbMruo");
+    expect(rosemiPetraPeak?.participantIds).toEqual(["rosemi-lovelock", "petra-gurin"]);
+
+    const chopconPubg = dataset.streams.find((s) => s.youtubeVideoId === "hJ7YuZCzWtg");
+    expect(chopconPubg?.id).toBe("cur-hJ7YuZCzWtg");
+    expect(chopconPubg?.participantIds).toEqual([
+      "ryoma-barrenwort",
+      "seible",
+      "claude-clawmark",
+    ]);
+
+    const denauthMv = dataset.streams.find((s) => s.youtubeVideoId === "aKM-oIZSY1s");
+    expect(denauthMv?.id).toBe("cur-aKM-oIZSY1s");
+    expect(denauthMv?.participantIds).toEqual(["ryoma-barrenwort", "klara-charmwood"]);
+
+    const luluKokoroSplatoon = dataset.streams.find((s) => s.youtubeVideoId === "A9qseRY0tRc");
+    expect(luluKokoroSplatoon?.id).toBe("cur-A9qseRY0tRc");
+    expect(luluKokoroSplatoon?.participantIds).toEqual(["lulu-suzuhara", "kokoro-amamiya"]);
+
+    const nonohaLuluOff = dataset.streams.find((s) => s.youtubeVideoId === "C-Q1BXa34FY");
+    expect(nonohaLuluOff?.id).toBe("cur-C-Q1BXa34FY");
+    expect(nonohaLuluOff?.participantIds).toEqual(["nonoha-togawa", "lulu-suzuhara"]);
   });
 });

@@ -11804,3 +11804,73 @@
   sourceUrl: https://www.youtube.com/watch?v=obfRyL4grMA
   autoDerived: false
   addedVia: master
+
+- id: rel-loop173-game-rosemi-ange-asobi51
+  fromLiverId: rosemi-lovelock
+  toLiverId: ange-katrina
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ロゼアン アソビ大全51"
+  labelEn: "RoseAn Clubhouse Games"
+  detailJa: "ロゼミ・ラブロックとアンジュ・カトリーナが『世界のアソビ大全51』で日英先輩後輩コラボを実施。"
+  detailEn: "Rosemi Lovelock and Ange Katrina played Clubhouse Games: 51 Worldwide Classics together."
+  sourceUrl: https://www.youtube.com/watch?v=L0Nzsq4EpnA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop173-game-rosemi-petra-peak
+  fromLiverId: rosemi-lovelock
+  toLiverId: petra-gurin
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "PEAK協力コラボ"
+  labelEn: "PEAK Co-op Collab"
+  detailJa: "OBSYDIA同期のロゼミ・ラブロックとペトラ・グリンが協力登山ゲーム『PEAK』で共演。"
+  detailEn: "OBSYDIA genmates Rosemi Lovelock and Petra Gurin climbed together in PEAK."
+  sourceUrl: https://www.youtube.com/watch?v=i8o_ITbMruo
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop173-game-ryoma-seible-pubg
+  fromLiverId: ryoma-barrenwort
+  toLiverId: seible
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Chopcon PUBG"
+  labelEn: "Chopcon PUBG Squad"
+  detailJa: "リョウマ バレンウォートとセイブルがクロード クローマークと共にChopcon『PUBG』コラボへ出撃。"
+  detailEn: "Ryoma Barrenwort and Seible teamed up with Claude Clawmark in a Chopcon PUBG collab."
+  sourceUrl: https://www.youtube.com/watch?v=hJ7YuZCzWtg
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop173-game-lulu-kokoro-splatoon
+  fromLiverId: lulu-suzuhara
+  toLiverId: kokoro-amamiya
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "スプラトゥーン3指南"
+  labelEn: "Splatoon 3 Coaching"
+  detailJa: "鈴原るると天宮こころが初見『スプラトゥーン3』指南コラボ配信で共演。"
+  detailEn: "Lulu Suzuhara learned Splatoon 3 from Kokoro Amamiya in a 2-person collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=A9qseRY0tRc
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop173-collab-nonoha-lulu-offcollab
+  fromLiverId: nonoha-togawa
+  toLiverId: lulu-suzuhara
+  directed: false
+  kind: mentor_junior
+  scale: minor
+  labelJa: "先輩後輩オフコラボ"
+  labelEn: "Senpai-Kouhai Off-Collab"
+  detailJa: "十河ののはと鈴原るるが「先輩後輩」をテーマに初オフコラボ飲酒雑談配信を実施。"
+  detailEn: "Nonoha Togawa and Lulu Suzuhara held a first senpai-kouhai drinking off-collab stream."
+  sourceUrl: https://www.youtube.com/watch?v=C-Q1BXa34FY
+  autoDerived: false
+  addedVia: master

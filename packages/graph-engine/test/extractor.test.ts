@@ -3990,5 +3990,14 @@ describe("subgroup collab rules for にじさんじバスターズ, Krisisis, an
     expect(zealSoloWithFooter.participantIds).toEqual(["zeal-ginjoka"]);
 
     expect(inferGameTag("石神のぞみ様に経験値トラップまで案内してもらう鏑木ろこ")).toBe("Minecraft");
+    expect(
+      inferGameTag("【#ロゼアン】アンジュ先輩とアソビ大会51！！🌹⚖️ COLLAB WITH ANGE-SENPAI")
+    ).toBe("世界のアソビ大全51");
+    expect(
+      inferGameTag("【It Takes Two】#01 一緒にやれば何倍も楽しめるる！？でびるるコラボッッ！！！")
+    ).toBe("It Takes Two");
+    expect(
+      inferGameTag("【 事故物件鑑定士試験 】新年の抱負！何らかの資格をとりたい！ということで【にじさんじ/える】")
+    ).toBe("事故物件鑑定士試験");
   });
 });

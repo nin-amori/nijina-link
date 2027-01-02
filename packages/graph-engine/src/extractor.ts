@@ -1492,7 +1492,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/miside|ミサイド/i, "MiSide：ミサイド"],
   [/ダクソ\d*|dark\s*souls/i, "DARK SOULS"],
   [/\b(?:the\s*)?sims\s*4\b|シムズ\s*4/i, "The Sims 4"],
-  [/世界のアソビ大全(?:\s*51)?|アソビ大全/i, "世界のアソビ大全51"],
+  [/世界のアソビ大全(?:\s*51)?|アソビ大全|アソビ大会\s*51/i, "世界のアソビ大全51"],
   [/lethal\s*company|リーサルカンパニー/i, "Lethal Company"],
   [/poppy\s*playtime|ポピープレイタイム/i, "Poppy Playtime"],
   [/overcooked|オーバークック/i, "Overcooked"],
@@ -1632,6 +1632,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/human[:\s]*fall\s*flat|ヒューマン\s*フォール\s*フラット/i, "Human: Fall Flat"],
   [/\bthe\s*past\s*within\b/i, "The Past Within"],
   [/tick\s*tock(?:\s*:\s*a\s*tale\s*for\s*two)?|チックタック/i, "Tick Tock: A Tale for Two"],
+  [/事故物件鑑定士試験/i, "事故物件鑑定士試験"],
   [/(?:【|\[|〖|:\s*)事故物件|事故物件(?:ゲーム|ホラー)/i, "事故物件"],
   [/はーとふる彼氏|hatoful\s*boyfriend/i, "はーとふる彼氏"],
   [/\bdjmax\b/i, "DJMAX"],
@@ -1652,6 +1653,7 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/(?:【|\[|『|「)\s*the\s+watchers\s*(?:】|\]|』|」)/i, "The Watchers"],
   [/super\s*animal\s*royale/i, "Super Animal Royale"],
   [/horse\s*magnifier/i, "HORSE MAGNIFIER"],
+  [/\bit\s+takes\s+two\b/i, "It Takes Two"],
 ];
 
 export interface InferGameTagOptions {
