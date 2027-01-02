@@ -11,11 +11,12 @@ import type {
   StreamType,
   UnofficialClip,
 } from "@nijina/schema";
-import { getOshiCircle, inferMediaFormat } from "@nijina/graph-engine";
+import { filterUnofficialClips, getOshiCircle, inferMediaFormat, mergeUniqueClips } from "@nijina/graph-engine";
 import {
   fetchClips,
   SCHEDULE_GAME_PRESET_KEY,
   SCHEDULE_TAB_PRESET_KEY,
+  type ClipsApiResponse,
   type ScheduleTab,
 } from "../lib/api";
 import { BranchBadge } from "../components/BranchBadge";
@@ -32,6 +33,8 @@ interface SchedulePageProps {
 }
 
 const ARCHIVE_PAGE_SIZE = 24;
+const CLIPS_API_PAGE_LIMIT = 200;
+const MAX_CLIP_API_PAGES = 20;
 
 type StreamTypeFilter = "ALL" | StreamType;
 
@@ -64,8 +67,11 @@ export function SchedulePage({ snapshot, oshiIds, liveData, onNavigate }: Schedu
   const [clipsData, setClipsData] = useState<{
     items: UnofficialClip[];
     officialChannels: OfficialChannel[];
+    counts: ClipsApiResponse["counts"];
     total: number;
+    allPagesLoaded: boolean;
   } | null>(null);
+  const [loadingMoreClips, setLoadingMoreClips] = useState(false);
   const [clipFormat, setClipFormat] = useState<"ALL" | ClipMediaFormat>("ALL");
   const [clipSourceKind, setClipSourceKind] = useState<"ALL" | ClipSourceKind>("ALL");
   const [clipQuery, setClipQuery] = useState("");
@@ -73,12 +79,16 @@ export function SchedulePage({ snapshot, oshiIds, liveData, onNavigate }: Schedu
 
   useEffect(() => {
     let active = true;
-    fetchClips({ limit: 200 }).then((data) => {
+    fetchClips({ limit: CLIPS_API_PAGE_LIMIT, offset: 0 }).then((data) => {
       if (active && data) {
+        const allPagesLoaded =
+          data.items.length >= data.counts.all || data.items.length === 0;
         setClipsData({
           items: data.items,
           officialChannels: data.officialChannels,
+          counts: data.counts,
           total: data.counts.all,
+          allPagesLoaded,
         });
       }
     });
@@ -103,29 +113,12 @@ export function SchedulePage({ snapshot, oshiIds, liveData, onNavigate }: Schedu
   );
 
   const filteredClips = useMemo(() => {
-    const list = clipsData?.items ?? [];
-    const cq = clipQuery.trim().toLowerCase();
-    return list.filter((clip) => {
-      if (onlyCircle) {
-        const hitSource = clip.sourceLiverId ? circle.has(clip.sourceLiverId) : false;
-        const hitParticipant = clip.participantIds.some((id) => circle.has(id));
-        if (!hitSource && !hitParticipant) return false;
-      }
-      if (clipFormat !== "ALL" && clip.mediaFormat !== clipFormat) return false;
-      if (clipSourceKind !== "ALL" && clip.sourceChannelKind !== clipSourceKind) return false;
-      if (cq) {
-        const hitTitle = clip.title.toLowerCase().includes(cq);
-        const hitCh = clip.clipChannelName.toLowerCase().includes(cq);
-        const hitGame = (clip.gameTag ?? "").toLowerCase().includes(cq);
-        const hitParticipant = clip.participantIds.some((id) => {
-          const l = liverMap.get(id);
-          return l
-            ? l.nameJa.toLowerCase().includes(cq) || l.nameEn.toLowerCase().includes(cq)
-            : false;
-        });
-        if (!hitTitle && !hitCh && !hitGame && !hitParticipant) return false;
-      }
-      return true;
+    return filterUnofficialClips(clipsData?.items ?? [], {
+      format: clipFormat,
+      sourceKind: clipSourceKind,
+      query: clipQuery,
+      circleLiverIds: onlyCircle ? circle : undefined,
+      liverMap,
     });
   }, [clipsData?.items, onlyCircle, circle, clipFormat, clipSourceKind, clipQuery, liverMap]);
 
@@ -193,6 +186,73 @@ export function SchedulePage({ snapshot, oshiIds, liveData, onNavigate }: Schedu
     }
     return allUpcoming.length > 0 ? "live" : "archives";
   });
+
+  const allClipsLoaded = clipsData?.allPagesLoaded ?? false;
+  const hasClipsInitialData = clipsData !== null;
+
+  useEffect(() => {
+    if (activeTab !== "clips" || !hasClipsInitialData || allClipsLoaded) return;
+
+    let active = true;
+    setLoadingMoreClips(true);
+
+    (async () => {
+      let currentItems = clipsData?.items ?? [];
+      let targetTotal = clipsData?.total ?? 0;
+      let pagesFetched = 0;
+
+      if (currentItems.length >= targetTotal) {
+        if (active) {
+          setClipsData((prev) => (prev ? { ...prev, allPagesLoaded: true } : prev));
+          setLoadingMoreClips(false);
+        }
+        return;
+      }
+
+      while (active && currentItems.length < targetTotal && pagesFetched < MAX_CLIP_API_PAGES) {
+        const next = await fetchClips({
+          limit: CLIPS_API_PAGE_LIMIT,
+          offset: currentItems.length,
+        });
+        if (!active || !next || next.items.length === 0) {
+          if (active && next && next.items.length === 0) {
+            setClipsData((prev) => (prev ? { ...prev, allPagesLoaded: true } : prev));
+          }
+          break;
+        }
+        const merged = mergeUniqueClips(currentItems, next.items);
+        pagesFetched += 1;
+        targetTotal = next.counts.all;
+        const reachedEnd =
+          merged.length >= targetTotal ||
+          merged.length === currentItems.length ||
+          pagesFetched >= MAX_CLIP_API_PAGES;
+        currentItems = merged;
+        setClipsData((prev) =>
+          prev
+            ? {
+                ...prev,
+                items: merged,
+                officialChannels: next.officialChannels,
+                counts: next.counts,
+                total: next.counts.all,
+                allPagesLoaded: reachedEnd,
+              }
+            : prev
+        );
+        if (reachedEnd) break;
+      }
+
+      if (active) {
+        setLoadingMoreClips(false);
+      }
+    })();
+
+    return () => {
+      active = false;
+      setLoadingMoreClips(false);
+    };
+  }, [activeTab, allClipsLoaded, hasClipsInitialData]);
 
   const upcoming = useMemo(
     () =>
@@ -320,6 +380,21 @@ export function SchedulePage({ snapshot, oshiIds, liveData, onNavigate }: Schedu
   const handleToggleOnlyCircle = () => {
     setOnlyCircle((v) => !v);
     setVisibleArchiveCount(ARCHIVE_PAGE_SIZE);
+    setVisibleClipCount(ARCHIVE_PAGE_SIZE);
+  };
+
+  const hasActiveClipFilter =
+    clipQuery.trim() !== "" ||
+    clipFormat !== "ALL" ||
+    clipSourceKind !== "ALL" ||
+    onlyCircle;
+
+  const handleResetClipFilters = () => {
+    setClipQuery("");
+    setClipFormat("ALL");
+    setClipSourceKind("ALL");
+    setOnlyCircle(false);
+    setVisibleClipCount(ARCHIVE_PAGE_SIZE);
   };
 
   const handleQueryChange = (value: string) => {
@@ -685,9 +760,18 @@ export function SchedulePage({ snapshot, oshiIds, liveData, onNavigate }: Schedu
               <Scissors className="h-4.5 w-4.5 shrink-0 text-amber-600" />
               非公式切り抜き（動画・ショート）
             </h2>
-            <span className="tabular-nums shrink-0 rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700">
-              {`${filteredClips.length} 件`}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {loadingMoreClips && clipsData && (
+                <span className="text-[11px] font-semibold text-amber-700">
+                  {`全件読み込み中 (${clipsData.items.length} / ${clipsData.total})...`}
+                </span>
+              )}
+              <span className="tabular-nums shrink-0 rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700">
+                {!hasActiveClipFilter && clipsData && !clipsData.allPagesLoaded
+                  ? `${clipsData.total} 件`
+                  : `${filteredClips.length} 件`}
+              </span>
+            </div>
           </div>
 
           <p className="rounded-2xl border border-emerald-200/70 bg-emerald-50/60 px-3.5 py-2.5 text-xs leading-relaxed text-emerald-900">
@@ -711,7 +795,10 @@ export function SchedulePage({ snapshot, oshiIds, liveData, onNavigate }: Schedu
               {clipQuery && (
                 <button
                   type="button"
-                  onClick={() => setClipQuery("")}
+                  onClick={() => {
+                    setClipQuery("");
+                    setVisibleClipCount(ARCHIVE_PAGE_SIZE);
+                  }}
                   aria-label="検索語をクリア"
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                 >
@@ -755,6 +842,27 @@ export function SchedulePage({ snapshot, oshiIds, liveData, onNavigate }: Schedu
                 </select>
               </label>
             </div>
+
+            {hasActiveClipFilter && (
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  {onlyCircle && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-pink-50 px-2.5 py-1 text-[11px] font-bold text-pink-700 ring-1 ring-pink-200">
+                      <Heart className="h-3 w-3 fill-pink-500 text-pink-500" />
+                      推し圏内フィルタ適用中
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleResetClipFilters}
+                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  条件をリセット
+                </button>
+              </div>
+            )}
           </div>
 
           {visibleClips.length > 0 ? (
@@ -793,10 +901,22 @@ export function SchedulePage({ snapshot, oshiIds, liveData, onNavigate }: Schedu
               )}
             </>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-10 text-center text-xs font-semibold text-slate-500">
-              {clipsData === null
-                ? "非公式切り抜きを読み込み中..."
-                : "条件に一致する非公式切り抜きはまだ登録されていません。"}
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-10 text-center">
+              <p className="text-xs font-semibold text-slate-500">
+                {clipsData === null || loadingMoreClips
+                  ? "非公式切り抜きを読み込み中..."
+                  : "条件に一致する非公式切り抜きはまだ登録されていません。"}
+              </p>
+              {hasActiveClipFilter && clipsData !== null && !loadingMoreClips && (
+                <button
+                  type="button"
+                  onClick={handleResetClipFilters}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  条件をリセット
+                </button>
+              )}
             </div>
           )}
         </section>

@@ -9,6 +9,7 @@ import {
   buildOfficialChannelRegistry,
   classifyClipMediaFormat,
   extractSourceVideoUrlsFromDescription,
+  filterUnofficialClips,
   mergeClipsBalanced,
   mergeUniqueClips,
   parseSearchResultsHtml,
@@ -1515,5 +1516,84 @@ describe("unofficial clip extraction & verification", () => {
         repoLivers
       ).participantIds.sort()
     ).toEqual(["air-harusaki", "naru-naruse"]);
+  });
+
+  it("filters unofficial clips by format, source kind, oshi circle, and liver aliases", () => {
+    const liverMap = new Map<string, Liver>([
+      [ACTIVE_LIVER.id, ACTIVE_LIVER],
+      [
+        "kuzuha",
+        {
+          ...ACTIVE_LIVER,
+          id: "kuzuha",
+          slug: "kuzuha",
+          nameJa: "葛葉",
+          nameEn: "Kuzuha",
+          aliases: ["くずは", "ずは"],
+          youtubeChannelId: "UCSFCh5NL4qXrAy9u-u2lX3g",
+        },
+      ],
+    ]);
+
+    const baseClip: UnofficialClip = {
+      id: "clip-FILT001",
+      youtubeVideoId: "FILT001",
+      title: "雑談まとめ",
+      description: "",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Nijisanji Clipper",
+      sourceVideoId: "SRC0001",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=SRC0001",
+      sourceChannelId: ACTIVE_LIVER.youtubeChannelId,
+      sourceChannelKind: "liver",
+      sourceLiverId: "kanae",
+      participantIds: ["kanae"],
+      publishedAt: "2027-01-02T01:00:00Z",
+      gameTag: "APEX Legends",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    const clips: UnofficialClip[] = [
+      baseClip,
+      {
+        ...baseClip,
+        id: "clip-FILT002",
+        youtubeVideoId: "FILT002",
+        title: "ショート企画",
+        mediaFormat: "short",
+        sourceChannelKind: "official_channel",
+        sourceLiverId: undefined,
+        sourceOfficialChannelId: "nijisanji-official",
+        participantIds: ["kuzuha"],
+        gameTag: "Street Fighter 6",
+        publishedAt: "2027-01-02T00:00:00Z",
+      },
+    ];
+
+    expect(
+      filterUnofficialClips(clips, { query: "かなかな", liverMap }).map((c) => c.id)
+    ).toEqual(["clip-FILT001"]);
+
+    expect(
+      filterUnofficialClips(clips, { query: "KUZUHA", liverMap }).map((c) => c.id)
+    ).toEqual(["clip-FILT002"]);
+
+    expect(
+      filterUnofficialClips(clips, {
+        format: "short",
+        sourceKind: "official_channel",
+        circleLiverIds: new Set(["kuzuha"]),
+        liverMap,
+      }).map((c) => c.id)
+    ).toEqual(["clip-FILT002"]);
+
+    expect(
+      filterUnofficialClips(clips, {
+        circleLiverIds: new Set(["mito-tsukino"]),
+        liverMap,
+      })
+    ).toEqual([]);
   });
 });

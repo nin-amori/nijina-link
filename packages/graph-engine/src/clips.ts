@@ -1,5 +1,6 @@
 import type {
   ClipMediaFormat,
+  ClipSourceKind,
   ClipsSnapshot,
   Liver,
   OfficialChannel,
@@ -986,6 +987,57 @@ export function mergeUniqueClips(
   return Array.from(byVideoId.values()).sort((a, b) =>
     b.publishedAt.localeCompare(a.publishedAt)
   );
+}
+
+export interface ClipFilterOptions {
+  format?: "ALL" | ClipMediaFormat;
+  sourceKind?: "ALL" | ClipSourceKind;
+  query?: string;
+  circleLiverIds?: ReadonlySet<string>;
+  liverMap?: ReadonlyMap<string, Liver>;
+}
+
+/**
+ * Filters unofficial clips by oshi-circle membership, media format, source kind,
+ * and free-text query (matching title, channel name, game tag, and liver names/aliases).
+ */
+export function filterUnofficialClips(
+  clips: UnofficialClip[],
+  options: ClipFilterOptions
+): UnofficialClip[] {
+  const format = options.format ?? "ALL";
+  const sourceKind = options.sourceKind ?? "ALL";
+  const qLower = options.query?.trim().toLowerCase() ?? "";
+  const circle = options.circleLiverIds;
+  const liverMap = options.liverMap;
+
+  return clips.filter((clip) => {
+    if (circle) {
+      const hitSource = clip.sourceLiverId ? circle.has(clip.sourceLiverId) : false;
+      const hitParticipant = clip.participantIds.some((id) => circle.has(id));
+      if (!hitSource && !hitParticipant) return false;
+    }
+    if (format !== "ALL" && clip.mediaFormat !== format) return false;
+    if (sourceKind !== "ALL" && clip.sourceChannelKind !== sourceKind) return false;
+    if (qLower) {
+      const hitTitle = clip.title.toLowerCase().includes(qLower);
+      const hitCh = clip.clipChannelName.toLowerCase().includes(qLower);
+      const hitGame = (clip.gameTag ?? "").toLowerCase().includes(qLower);
+      const hitParticipant = liverMap
+        ? clip.participantIds.some((id) => {
+            const liver = liverMap.get(id);
+            if (!liver) return false;
+            return (
+              liver.nameJa.toLowerCase().includes(qLower) ||
+              liver.nameEn.toLowerCase().includes(qLower) ||
+              liver.aliases.some((alias) => alias.toLowerCase().includes(qLower))
+            );
+          })
+        : false;
+      if (!hitTitle && !hitCh && !hitGame && !hitParticipant) return false;
+    }
+    return true;
+  });
 }
 
 export function buildClipsSnapshot(

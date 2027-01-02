@@ -1884,6 +1884,18 @@
   - 新着配信・切り抜き・`/live` に対する `inferGameTag` およびコラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - D1 Loop C キュー（保留 2 件含む）および次期 Loop A 同期後の新着配信・切り抜き定期観測
 
+### Loop 171（2027-01-02）— 日次自律ループ: `/schedule` 非公式切り抜きタブの全件ページング取得＆別名検索・リセット改善
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,406` 件・D1切り抜き `742` 件・公開配信 `6,593` 件 / `13,059` エッジ / 越境 `3,359` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`〔D1 `submissions` `verified_tier1` `2` 件・`pending` `0` 件〕）、`/api/snapshot`（`200`: `39` インサイト・`gameTag` `2,701 / 6,593` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 170 対象 `rss-Xda_tLACMPk` `["purin-lala-mode"]` / `rss-e2G8kofAzRQ` `["rayon"]` / `rss-pM1ZrMtA1TI` `["shoichi-kanda"]` / `rss-8c1jRtInN-4` `["minato-fuwa", "sho-hoshirube", "kagetsu-murakumo"]` の本番反映確認）、`/api/live`（`200`: 配信中 `15` 件・予定 `23` 件）、`/api/clips`（`200`: `total: 742` 件〔`video: 251`, `short: 491`, `liverSourced: 733`, `officialChannelSourced: 9`〕・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/stats`・`/livers`・`/units`・`/events`・`/schedule`・`/graph`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）、`pnpm run d1:check-drift`（`needsSeed: false`・`240/240`）、および本番 UI スモーク `pnpm run smoke:ui`（**`28/28` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 5 run（`Loop B` 4 件・`Loop C` 1 件）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、`apps/web/src/pages/SchedulePage.tsx`（「非公式切り抜き」タブ）を監査したところ、`/api/clips` のサーバー上限が `200` 件であるにもかかわらず初回 `fetchClips({ limit: 200 })` のみで追加ページ取得を行っていなかったため、タブ件数 `742` に対して見出し・検索・`推し圏内のみ`・ページング対象が最新 `200` 件止まりとなり、201〜742 件目が閲覧・検索できない UI バグを特定した（あわせて切り抜き検索のライバー `aliases` 未対応と検索クリアボタン時のページリセット漏れも確認）
+- **UI・ロジック・テスト改善（`packages/graph-engine/src/clips.ts`, `packages/graph-engine/test/clips.test.ts`, `apps/web/src/pages/SchedulePage.tsx`）**:
+  - `packages/graph-engine/src/clips.ts` に純粋ヘルパー `filterUnofficialClips` を新設し、形式・切り抜き元種別・`推し圏内`・フリーワード検索（タイトル / 切り抜き ch 名 / `gameTag` / 参加ライバーの `nameJa`・`nameEn`・`aliases`）を一本化
+  - `apps/web/src/pages/SchedulePage.tsx` で初回ロードは先頭 `200` 件＋`counts` 取得に留めつつ、「非公式切り抜き」タブ（`activeTab === "clips"`）を開いた際に `mergeUniqueClips` で未取得ページ（`offset = 200, 400, ...`）を最後まで自動順次ロードするよう改善（進捗表示・最大ページ数/無進捗ガード・`条件をリセット` ボタン・検索クリア時ページ位置リセットを含む）
+  - `packages/graph-engine/test/clips.test.ts` に `filterUnofficialClips` の単体テスト 1 件（別名検索・大文字小文字無視・複合フィルタ・推し圏内判定の 4 アサーション、計 `25` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 277/277 PASS**）、`pnpm run build` PASS（ローカル `6,587` 配信 / ローカルエッジ `12,918` / 越境 `3,359` / `37` インサイト / `52` ローカル切り抜き / `sitemap.xml` `19,848` URL / メン限混入 `0` 件 / Worker SSR `1,572.06 kB`・クライアントエントリ `466.27 kB`・`SchedulePage` `27.92 kB`〔gzip `6.89 kB`〕・gzip `131.08 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6593 -> 6587`）。さらにローカル `vite preview` + ヘッドレス Chrome（`/api/clips` 250 件モック 2 ページ）でタブ切替時の `offset=0, 200` 自動取得・246 件目アイテムのヒット・別名検索（`かなかな`）・`条件をリセット` 動作を確認
+- **次回候補**:
+  - Loop B 反映後の `/schedule`「非公式切り抜き」タブで全 `742` 件の自動ページング読み込み・検索・件数表示一致および `smoke:ui`（`28/28`）の本番反映確認
+  - 新着配信（`rss-X93gt_iRang` 経験値トラップ等の未分類ゲームタグ含む）・切り抜き・`/live` に対する `inferGameTag` およびコラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`tsumugu-kataribe`, `roa-yuzuki`, `ryoma-barrenwort`, `rai-galilei` 等）の他枠共演・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）
