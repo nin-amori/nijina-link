@@ -3999,5 +3999,25 @@ describe("subgroup collab rules for にじさんじバスターズ, Krisisis, an
     expect(
       inferGameTag("【 事故物件鑑定士試験 】新年の抱負！何らかの資格をとりたい！ということで【にじさんじ/える】")
     ).toBe("事故物件鑑定士試験");
+    expect(
+      inferGameTag("【人生ゲーム for Nintendo Switch】パーフェクト人生設計をご覧あれ！！【来栖夏芽/にじさんじ】")
+    ).toBe("人生ゲーム");
+    expect(
+      inferGameTag(
+        "ナギのヤバい発言で当たられる方の気持ちに気づくアンジュ・カトリーナ #にじさんじ #切り抜き",
+        null,
+        "collab",
+        {
+          description:
+            "プレイ中のゲーム：#infliction https://store.steampowered.com/app/4704690/_/?l=japanese",
+        }
+      )
+    ).toBe("Infliction");
+    expect(
+      inferGameTag("【めっちゃカメレオン】自分を描いて溶け込め！【にじさんじ】")
+    ).toBe("めっちゃカメレオン");
+    expect(
+      inferGameTag("【キーボードパズル】大混乱！？？キーボードパズルでプロフィールを打ったら酷い有様に...")
+    ).toBe("キーボードパズル");
   });
 });

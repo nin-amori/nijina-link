@@ -54,6 +54,8 @@ const CLIP_PURE_HASHTAG_BRACKET_RE = /【\s*(?:[#＃][^\s】]+\s*)+】/g;
 const CLIP_TRAILING_TAG_BRACKET_RE =
   /【(?=[^】]*(?:にじさんじ|切り抜き|NIJISANJI|clip))[^】]*[/／][^】]*】(?:\s*[#＃][^\s#＃]+)*\s*$/gi;
 const CLIP_HASHTAG_TOKEN_RE = /[#＃][^\s#＃]+/g;
+const CLIP_POST_URL_CHANNEL_HANDLE_RE =
+  /(?:https?:\/\/)?(?:www\.)?youtube\.com\/@[A-Za-z0-9_.-]+|@[A-Za-z0-9_.-]+/gi;
 const CLIP_TOPIC_CLAUSE_RE =
   /([^\s、。・/／|｜【】「」『』#＃]{2,36})について(?:語る|話す|深[堀掘](?:り(?:する)?|する)?)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,30})に触れる|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})から[^\n/／|｜【】「」『』]{1,30}を学(?:ぶ|んでいた|んだ)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24}?)(?:さん|ちゃん|くん|先輩)?の(?:モノマネ|ものまね|声真似)をする(?![^\n【]{0,20}(?:でツボ|を大絶賛))|([^\s、。・/／|｜【】「」『』()（）#＃]{2,30})を見て(?:感じた|思った)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})(?:さん|ちゃん|くん|先輩)?の(?:お金|財布)[^\n/／|｜【】]{0,30}と宣言/g;
 
@@ -731,13 +733,23 @@ function prepareSingleSourceClipInputsForCollab(
     };
   }
 
+  const firstUrlMatch = CLIP_SINGLE_YT_URL_RE.exec(input.sanitizedDescription);
+  const preUrlSplitIdx =
+    firstUrlMatch && firstUrlMatch.index !== undefined
+      ? firstUrlMatch.index
+      : input.sanitizedDescription.length;
+  const preUrl = input.sanitizedDescription.slice(0, preUrlSplitIdx);
+  const postUrl = input.sanitizedDescription.slice(preUrlSplitIdx);
+
   const narrativeTitle = input.title
     .replace(CLIP_PURE_HASHTAG_BRACKET_RE, " ")
     .replace(CLIP_HASHTAG_TOKEN_RE, " ");
   const topicClauses = Array.from(narrativeTitle.matchAll(CLIP_TOPIC_CLAUSE_RE), (m) => m[0]);
   const isSoloReflection =
-    /振り返り(?:配信)?/.test(narrativeTitle) &&
-    !/(?:コラボ|ゲスト|凸)/.test(`${narrativeTitle} ${input.sanitizedDescription}`);
+    (/振り返り(?:配信)?/.test(narrativeTitle) &&
+      !/(?:コラボ|ゲスト|凸)/.test(`${narrativeTitle} ${input.sanitizedDescription}`)) ||
+    (/振り返り/.test(preUrl) &&
+      !/(?:コラボ|ゲスト|凸)/.test(`${narrativeTitle} ${preUrl}`));
   const isSoloCheckpointRecap =
     /(?:Discord\s*Checkpoint|Checkpoint\s*20\d{2})/i.test(narrativeTitle) &&
     !/(?:コラボ|ゲスト|凸)/.test(`${narrativeTitle} ${input.sanitizedDescription}`);
@@ -778,11 +790,6 @@ function prepareSingleSourceClipInputsForCollab(
     inTopicIds.filter((id) => id !== input.hostLiverId && !inOutsideNarrative.includes(id))
   );
 
-  const firstUrlMatch = CLIP_SINGLE_YT_URL_RE.exec(input.sanitizedDescription);
-  const preUrl =
-    firstUrlMatch && firstUrlMatch.index !== undefined
-      ? input.sanitizedDescription.slice(0, firstUrlMatch.index)
-      : input.sanitizedDescription;
   const preUrlIds = new Set(
     extractCollaborators(
       {
@@ -799,15 +806,19 @@ function prepareSingleSourceClipInputsForCollab(
     /(?:コラボ|凸待ち|逆凸|ラジオ|VCR|GTA|MADTOWN|大会|杯|祭り|みんなで|\d+人で|with\b|w\/)/i.test(
       `${preUrl} ${outsideNarrative}`
     );
+  const hasNonHostInPreUrl = Array.from(preUrlIds).some((id) => id !== input.hostLiverId);
   const hasNonHostInNarrativeOrPreUrl =
-    inOutsideNarrative.some((id) => id !== input.hostLiverId) ||
-    Array.from(preUrlIds).some((id) => id !== input.hostLiverId);
+    inOutsideNarrative.some((id) => id !== input.hostLiverId) || hasNonHostInPreUrl;
   const finalTitle = topicClauses.length > 0 ? outsideNarrative : narrativeTitle;
+  const stripSoloPostUrlNoise = isSoloReflection && !preUrlHasCollab && !hasNonHostInPreUrl;
+  const sanitizedForFinal = stripSoloPostUrlNoise
+    ? `${preUrl}${postUrl.replace(CLIP_POST_URL_CHANNEL_HANDLE_RE, " ")}`
+    : input.sanitizedDescription;
   const finalDescription =
     topicOnlyIds.size > 0 ||
     (isSoloReflection && !preUrlHasCollab) ||
     (isSoloCheckpointRecap && !hasNonHostInNarrativeOrPreUrl)
-      ? input.sanitizedDescription
+      ? sanitizedForFinal
           .replace(CLIP_HASHTAG_TOKEN_RE, " ")
           .replace(CLIP_TOPIC_CLAUSE_RE, " ")
       : input.sanitizedDescription;

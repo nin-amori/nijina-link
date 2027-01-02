@@ -1596,4 +1596,91 @@ describe("unofficial clip extraction & verification", () => {
       })
     ).toEqual([]);
   });
+
+  it("guards solo reflection streams mentioned in source description against trailing hashtag and channel-link false positives", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const baseClip: UnofficialClip = {
+      id: "clip-TESTrefl001",
+      youtubeVideoId: "TESTrefl01",
+      title: "",
+      description: "",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "x5V4gvViSfg",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=x5V4gvViSfg",
+      sourceChannelId: "UC0xry7czPasj1wPxR8L0MZg",
+      sourceChannelKind: "liver",
+      sourceLiverId: "kotone-mikogami",
+      participantIds: ["kotone-mikogami"],
+      publishedAt: "2027-01-02T08:00:00Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    // 1. Solo 2026 reflection stream mentioning genmate in trailing hashtag (#レヨン)
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-dR5fKvSpFe8",
+          title: "同期とうまく喋れずとにかく飯を食っていた御子神琴音【にじさんじ切り抜き】",
+          description:
+            "【ありがとう2026雑談】するんだ、振り返り......！【御子神琴音 / にじさんじ】 https://www.youtube.com/live/x5V4gvViSfg?si=1WWIMIyVmIczUCg3 #御子神琴音#レヨン#にじさんじ",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["kotone-mikogami"]);
+
+    // 2. Solo にじきみ reflection stream with post-URL @handles for discussed talents
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-UNc5CtAkEvM",
+          sourceVideoId: "ZhgmIg8sPZA",
+          sourceLiverId: "berry-saotome",
+          title: "誰のマスコットが1番かわいい？【 #にじさんじ #早乙女ベリー #鈴原るる #五十嵐梨花 #切り抜き 】",
+          description:
+            "元配信 【＃ にじきみ 振り返り雑談】キミのアイドルにしてくれてありがとう！！ 【早乙女ベリー/にじさんじ】 https://www.youtube.com/live/ZhgmIg8sPZA?si=gyBjxH0OZ44MOptW @Saotomeberry @LuluSuzuhara @IgarashiRika",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["berry-saotome"]);
+
+    // 3. Solo にじきみ reflection stream with post-URL youtube.com/@handle credits
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-1xC2vyhvp8Y",
+          sourceVideoId: "7XPxoKeuYpw",
+          sourceLiverId: "lulu-suzuhara",
+          title:
+            "グリズリーに襲われたら、みんなのコメントがおかしかった鈴原/モンスターくんもライブデビュー/ライブと復帰1年を振り返り感極まる鈴原【鈴原るる/にじさんじ/切り抜き】",
+          description:
+            "このメンバーを選んでくれた人に感謝 元配信 https://www.youtube.com/watch?v=7XPxoKeuYpw www.youtube.com/@Saotomeberry www.youtube.com/@KiraraTamako www.youtube.com/@ShigaRiko www.youtube.com/@IgarashiRika",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["lulu-suzuhara"]);
+
+    // 4. Legitimate multi-liver reflection clip keeps explicit title co-star
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-ek9BenA7Y9Y",
+          sourceVideoId: "dINXhubgP_U",
+          sourceLiverId: "lauren-iroas",
+          title: "2026年振り返り、素晴らしいので有罪 【ローレン・イロアス / イブラヒム / にじさんじ切り抜き 】",
+          description:
+            "元配信 https://www.youtube.com/watch?v=dINXhubgP_U #ローレン・イロアス #イブラヒム #にじさんじ",
+        },
+        repoLivers
+      ).participantIds.sort()
+    ).toEqual(["ibrahim", "lauren-iroas"]);
+  });
 });

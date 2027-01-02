@@ -1654,6 +1654,10 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/super\s*animal\s*royale/i, "Super Animal Royale"],
   [/horse\s*magnifier/i, "HORSE MAGNIFIER"],
   [/\bit\s+takes\s+two\b/i, "It Takes Two"],
+  [/人生ゲーム/i, "人生ゲーム"],
+  [/\binfliction\b/i, "Infliction"],
+  [/めっちゃカメレオン|meccha\s*chameleon/i, "めっちゃカメレオン"],
+  [/キーボードパズル/i, "キーボードパズル"],
 ];
 
 export interface InferGameTagOptions {
