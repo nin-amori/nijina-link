@@ -11692,3 +11692,115 @@
   sourceUrl: https://www.youtube.com/watch?v=eBDM96TDOeQ
   autoDerived: false
   addedVia: master
+
+- id: rel-loop169-game-riksa-nagi-fallguys
+  fromLiverId: riksa-dhirendra
+  toLiverId: so-nagi
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ID×KR Fall Guys大型コラボ"
+  labelEn: "ID x KR Fall Guys Collab"
+  detailJa: "リクサ・ディレンドラとソ・ナギがNIJISANJI ID × KR合同『Fall Guys』大型コラボで共演。"
+  detailEn: "Riksa Dhirendra and So Nagi joined the NIJISANJI ID x KR big Fall Guys collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=cE-ebZeIDFU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop169-game-riksa-jiyu-fallguys
+  fromLiverId: riksa-dhirendra
+  toLiverId: oh-jiyu
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ID×KR Fall Guys大型コラボ"
+  labelEn: "ID x KR Fall Guys Collab"
+  detailJa: "リクサ・ディレンドラとオ・ジユがNIJISANJI ID × KR合同『Fall Guys』大型コラボで共演。"
+  detailEn: "Riksa Dhirendra and Oh Jiyu joined the NIJISANJI ID x KR big Fall Guys collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=cE-ebZeIDFU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop169-game-riksa-hari-fallguys
+  fromLiverId: riksa-dhirendra
+  toLiverId: ryu-hari
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ID×KR Fall Guys大型コラボ"
+  labelEn: "ID x KR Fall Guys Collab"
+  detailJa: "リクサ・ディレンドラとリュ・ハリがNIJISANJI ID × KR合同『Fall Guys』大型コラボで共演。"
+  detailEn: "Riksa Dhirendra and Ryu Hari joined the NIJISANJI ID x KR big Fall Guys collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=cE-ebZeIDFU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop169-game-riksa-sera-fallguys
+  fromLiverId: riksa-dhirendra
+  toLiverId: na-sera
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "ID×KR Fall Guys大型コラボ"
+  labelEn: "ID x KR Fall Guys Collab"
+  detailJa: "リクサ・ディレンドラとナ・セラがNIJISANJI ID × KR合同『Fall Guys』大型コラボで共演。"
+  detailEn: "Riksa Dhirendra and Na Sera joined the NIJISANJI ID x KR big Fall Guys collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=cE-ebZeIDFU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop169-game-kunai-shu-lethal
+  fromLiverId: kunai-nakasato
+  toLiverId: shu-yamino
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Lethal Companyコラボ"
+  labelEn: "Lethal Company Collab"
+  detailJa: "中里 苦無と闇ノシュウがキョウ・カネシロ主催の『Lethal Company』コラボ配信で共演。"
+  detailEn: "Kunai Nakasato and Shu Yamino played Lethal Company together in Kyo Kaneko's collab."
+  sourceUrl: https://www.youtube.com/watch?v=2nBSvAfcb2Q
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop169-game-yuya-chihiro-apex
+  fromLiverId: shin-yuya
+  toLiverId: chihiro-yuki
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Apex Legendsコラボ"
+  labelEn: "Apex Legends Collab"
+  detailJa: "シン・ユヤと勇気ちひろが西園チグサと3人で『Apex Legends』コラボ配信に出撃。"
+  detailEn: "Shin Yuya and Chihiro Yuki teamed up with Chigusa Nishizono in Apex Legends."
+  sourceUrl: https://www.youtube.com/watch?v=tYv3jpMKUVs
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop169-game-riksa-rai-castlecrashers
+  fromLiverId: riksa-dhirendra
+  toLiverId: rai-galilei
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "CloverMcOver共闘"
+  labelEn: "CloverMcOver Co-op"
+  detailJa: "リクサ・ディレンドラとライ・ガリレイがCloverMcOver『Castle Crashers』コラボで共闘。"
+  detailEn: "Riksa Dhirendra and Rai Galilei played Castle Crashers together in a CloverMcOver collab."
+  sourceUrl: https://www.youtube.com/watch?v=uDFEMZpdNNE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop169-game-roa-belmond-watchers
+  fromLiverId: roa-yuzuki
+  toLiverId: belmond-banderas
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "The Watchers協力"
+  labelEn: "The Watchers Co-op"
+  detailJa: "夢月ロアとベルモンド・バンデラスが2人協力ホラー『The Watchers』コラボ配信で共演。"
+  detailEn: "Yuzuki Roa and Belmond Banderas teamed up in the two-player horror game The Watchers."
+  sourceUrl: https://www.youtube.com/watch?v=obfRyL4grMA
+  autoDerived: false
+  addedVia: master

@@ -3454,6 +3454,23 @@ describe("inferGameTag", () => {
     ).toBeUndefined();
   });
 
+  it("matches Loop 169 game titles (Castle Crashers, The Watchers, Super Animal Royale, HORSE MAGNIFIER) safely", () => {
+    expect(inferGameTag("【Castle Crashers】4人で姫を救え！")).toBe("Castle Crashers");
+    expect(
+      inferGameTag("(CloverMcOver Collab) TEMAN-TEMAN REBUTAN PUTRI RADJA!!", undefined, "collab", {
+        description: "This afternoon, we will play Castle Crasher #NIJISANJI_ID #CastleCrasher",
+      })
+    ).toBe("Castle Crashers");
+    expect(
+      inferGameTag("【The Watchers】悪のカルト教団に乗り込むのだ！！【夢月ロア/ベルモンド・バンデラス】")
+    ).toBe("The Watchers");
+    expect(inferGameTag("The watchers in the night sky")).toBeUndefined();
+    expect(inferGameTag("【SUPER ANIMAL ROYALE】With TTT!")).toBe("Super Animal Royale");
+    expect(inferGameTag("IS THIS A HORSE? [HORSE MAGNIFIER]【NIJISANJI EN | Doppio Dropscythe】")).toBe(
+      "HORSE MAGNIFIER"
+    );
+  });
+
   it("returns undefined for unmatched text", () => {
     expect(inferGameTag("雑談しながらお茶を飲む枠")).toBeUndefined();
   });

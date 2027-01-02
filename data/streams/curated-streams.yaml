@@ -10084,3 +10084,206 @@
   gameTag: Minecraft
   isMembersOnly: false
   addedVia: master
+- id: cur-cE-ebZeIDFU
+  youtubeVideoId: cE-ebZeIDFU
+  title: "ID/KR Big Fall Guys Collaboration - POV Riksa"
+  description: "リクサ・ディレンドラ、ソ・ナギ、オ・ジユ、リュ・ハリ、デレム・カド、レザ・アヴァンルナ、ヒョナ・エラティオラ、ナ・セラ、ゼア・コルネリア、タカ・ラジマン、ハナ・マキア、アミシア・ミシェラ、ライ・ガリレイ、ナラ・ハラマウン、ライラ・アルストロエメリアらによるNIJISANJI ID × KR合同『Fall Guys』大型コラボ（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - so-nagi
+    - oh-jiyu
+    - ryu-hari
+    - derem-kado
+    - reza-avanluna
+    - hyona-elatiora
+    - na-sera
+    - zea-cornelia
+    - taka-radjiman
+    - hana-macchia
+    - amicia-michella
+    - rai-galilei
+    - nara-haramaung
+    - layla-alstroemeria
+  publishedAt: 2023-04-15T12:37:58.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Fall Guys
+  isMembersOnly: false
+  addedVia: master
+- id: cur-uDFEMZpdNNE
+  youtubeVideoId: uDFEMZpdNNE
+  title: "(CloverMcOver Collab) TEMAN-TEMAN REBUTAN PUTRI RADJA!!【NIJISANJI ID】"
+  description: "リクサ・ディレンドラ、アミシア・ミシェラ、ライ・ガリレイらCloverMcOverメンバーによる『Castle Crashers』コラボ配信（リクサ・ディレンドラチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - amicia-michella
+    - rai-galilei
+  publishedAt: 2020-09-20T13:12:26.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Castle Crashers
+  isMembersOnly: false
+  addedVia: master
+- id: cur-2nBSvAfcb2Q
+  youtubeVideoId: 2nBSvAfcb2Q
+  title: "【Lethal Company】 w/ Shu, Mika, & Kunai  【NIJISANJI EN | Kyo Kaneko】"
+  description: "キョウ・カネシロ、闇ノシュウ、中里 苦無らによる『Lethal Company』コラボ配信（キョウ・カネシロチャンネル公開）"
+  hostLiverId: kyo-kaneko
+  participantIds:
+    - kyo-kaneko
+    - shu-yamino
+    - kunai-nakasato
+  publishedAt: 2023-12-06T08:27:33.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Lethal Company
+  isMembersOnly: false
+  addedVia: master
+- id: cur-FpUiJA0HLcM
+  youtubeVideoId: FpUiJA0HLcM
+  title: "【TTT】animal game w/ grannies【NIJISANJI EN | Claude Clawmark】"
+  description: "クロード クローマーク、中里 苦無、ヴィクトリア ブライトシールド（TTT）による『Super Animal Royale』コラボ配信（クロード クローマークチャンネル公開）"
+  hostLiverId: claude-clawmark
+  participantIds:
+    - claude-clawmark
+    - kunai-nakasato
+    - victoria-brightshield
+  publishedAt: 2023-11-21T05:58:35.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Super Animal Royale
+  isMembersOnly: false
+  addedVia: master
+- id: cur-IUMFBMeGuZE
+  youtubeVideoId: IUMFBMeGuZE
+  title: "【SF6】THROWING HANDS AT REIMU SENPAI! (SHOCK)【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールドと遠藤霊夢による『Street Fighter 6』対戦コラボ配信（ヴィクトリア ブライトシールドチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - reimu-endou
+  publishedAt: 2023-11-11T19:08:20.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Street Fighter 6
+  isMembersOnly: false
+  addedVia: master
+- id: cur-tYv3jpMKUVs
+  youtubeVideoId: tYv3jpMKUVs
+  title: "【APEX】ちー先輩とユヤ氏と一緒に！【にじさんじ/西園チグサ】"
+  description: "西園チグサ、勇気ちひろ、シン・ユヤによる『Apex Legends』3人コラボ配信（西園チグサチャンネル公開）"
+  hostLiverId: chigusa-nishizono
+  participantIds:
+    - chigusa-nishizono
+    - chihiro-yuki
+    - shin-yuya
+  publishedAt: 2020-10-23T16:50:25.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: APEX Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-xu1fFnmV1is
+  youtubeVideoId: xu1fFnmV1is
+  title: "【🔴 LIVE 】【Dawn Radio】 + Ruri, Wiffy, Suha  【NIJISANJI KR】"
+  description: "シン・ユヤとミン・スゥーハらNIJISANJI KRメンバーによる「Dawn Radio」雑談コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - suha-min
+  publishedAt: 2020-03-08T17:05:56.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-s0OnCYi8bes
+  youtubeVideoId: s0OnCYi8bes
+  title: "(Among Us) ザーリターン....！にじさんじ国際コラボ【NIJISANJI ID | Hana Macchia】"
+  description: "ハナ・マキア、ミン・スゥーハ、西園チグサ、ソ・ナギ、シン・ユヤ、三枝明那、叶らによるにじさんじ国際『Among Us』コラボ配信（ハナ・マキアチャンネル公開）"
+  hostLiverId: hana-macchia
+  participantIds:
+    - hana-macchia
+    - suha-min
+    - chigusa-nishizono
+    - so-nagi
+    - shin-yuya
+    - akina-saegusa
+    - kanae
+  publishedAt: 2021-01-31T15:59:33.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-3ki6PqikNzg
+  youtubeVideoId: 3ki6PqikNzg
+  title: "(Left 4 Dead 2 Collab) Playing with our Korean friends!【NIJISANJI ID x KR】"
+  description: "ハナ・マキア、ゼア・コルネリア、シン・ユヤらによるNIJISANJI ID × KR『Left 4 Dead 2』コラボ配信（ハナ・マキアチャンネル公開）"
+  hostLiverId: hana-macchia
+  participantIds:
+    - hana-macchia
+    - zea-cornelia
+    - shin-yuya
+  publishedAt: 2020-03-23T16:07:20.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Left 4 Dead 2
+  isMembersOnly: false
+  addedVia: master
+- id: cur-5z_fnbj0WB8
+  youtubeVideoId: 5z_fnbj0WB8
+  title: "(Fall Guys) Collab with @yuya_shin  from Korea !!!【NIJISANJI ID | Hana Macchia】"
+  description: "ハナ・マキアとシン・ユヤによる『Fall Guys』ID × KRコラボ配信（ハナ・マキアチャンネル公開）"
+  hostLiverId: hana-macchia
+  participantIds:
+    - hana-macchia
+    - shin-yuya
+  publishedAt: 2020-09-22T16:25:36.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Fall Guys
+  isMembersOnly: false
+  addedVia: master
+- id: cur-vnIYIa3tpDM
+  youtubeVideoId: vnIYIa3tpDM
+  title: "【RAFT】無人島生活2日目…イカダで快適に暮らすのだ！！【夢月ロア/葉山舞鈴/アルス・アルマル】"
+  description: "夢月ロア、アルス・アルマル、葉山舞鈴の3人による『Raft』サバイバルコラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - ars-almal
+    - marin-hayama
+  publishedAt: 2020-01-04T11:02:46.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Raft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-obfRyL4grMA
+  youtubeVideoId: obfRyL4grMA
+  title: "【The Watchers】悪のカルト教団に乗り込むのだ！！【夢月ロア/ベルモンド・バンデラス】"
+  description: "夢月ロアとベルモンド・バンデラスによる『The Watchers』2人ホラー協力コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - belmond-banderas
+  publishedAt: 2020-06-15T14:53:58.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: The Watchers
+  isMembersOnly: false
+  addedVia: master

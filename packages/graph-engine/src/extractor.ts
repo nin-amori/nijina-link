@@ -1623,6 +1623,10 @@ const GAME_TAG_RULES: Array<[RegExp, string]> = [
   [/a\s*short\s*hike/i, "A Short Hike"],
   [/a\s*little\s*to\s*the\s*left/i, "A Little to the Left"],
   [/日本事故物件監視協会/i, "日本事故物件監視協会"],
+  [/castle\s*crashers?/i, "Castle Crashers"],
+  [/(?:【|\[|『|「)\s*the\s+watchers\s*(?:】|\]|』|」)/i, "The Watchers"],
+  [/super\s*animal\s*royale/i, "Super Animal Royale"],
+  [/horse\s*magnifier/i, "HORSE MAGNIFIER"],
 ];
 
 export interface InferGameTagOptions {
@@ -1703,7 +1707,7 @@ const OPENING_PLAYS_GAME_RE =
 const OPENING_BRACKET_GAME_RE = /^\s*【\s*([^】]{2,40})\s*】/;
 const OPENING_YORI_GAME_RE = /^([^\n]{2,45}?)より(?=\s|$)/;
 const EXPLICIT_DESC_GAME_HASHTAG_RE =
-  /#(?:にじ(?:さんじ)?lol|minecraft|valorant|apex|mahjongsoul|cursedcompanions|japaneseramensimulator)\b/gi;
+  /#(?:にじ(?:さんじ)?lol|minecraft|valorant|apex|mahjongsoul|cursedcompanions|japaneseramensimulator|castlecrashers?)\b/gi;
 
 function matchGameTagRules(normalizedText: string): string | undefined {
   for (const [re, tag] of GAME_TAG_RULES) {

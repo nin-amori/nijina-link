@@ -496,12 +496,12 @@ describe("knowledge graph builder & insights", () => {
     expect(sayoNode?.degree).toBeGreaterThanOrEqual(49);
     expect(dataset.streams.filter((s) => s.hostLiverId === "kunai-nakasato").length).toBeGreaterThanOrEqual(19);
     expect(dataset.streams.filter((s) => s.hostLiverId === "chitose-kudou").length).toBeGreaterThanOrEqual(5);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "victoria-brightshield").length).toBeGreaterThanOrEqual(15);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "shin-yuya").length).toBeGreaterThanOrEqual(33);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "riksa-dhirendra").length).toBeGreaterThanOrEqual(20);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "victoria-brightshield").length).toBeGreaterThanOrEqual(16);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "shin-yuya").length).toBeGreaterThanOrEqual(34);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "riksa-dhirendra").length).toBeGreaterThanOrEqual(22);
     expect(dataset.streams.filter((s) => s.hostLiverId === "nina-kosaka").length).toBeGreaterThanOrEqual(17);
     expect(dataset.streams.filter((s) => s.hostLiverId === "hex-haywire").length).toBeGreaterThanOrEqual(21);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "roa-yuzuki").length).toBeGreaterThanOrEqual(31);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "roa-yuzuki").length).toBeGreaterThanOrEqual(33);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
     expect(minDegree).toBeGreaterThanOrEqual(28);
 
@@ -733,5 +733,28 @@ describe("knowledge graph builder & insights", () => {
     expect(gilzarenMc?.id).toBe("cur-eBDM96TDOeQ");
     expect(gilzarenMc?.participantIds).toHaveLength(6);
     expect(gilzarenMc?.participantIds).toContain("akari-shishido");
+
+    const riksaIdKrFallGuys = dataset.streams.find((s) => s.youtubeVideoId === "cE-ebZeIDFU");
+    expect(riksaIdKrFallGuys?.id).toBe("cur-cE-ebZeIDFU");
+    expect(riksaIdKrFallGuys?.participantIds).toHaveLength(15);
+    expect(riksaIdKrFallGuys?.participantIds).toEqual(
+      expect.arrayContaining(["riksa-dhirendra", "so-nagi", "oh-jiyu", "ryu-hari", "na-sera"])
+    );
+
+    const kyoKunaiLethal = dataset.streams.find((s) => s.youtubeVideoId === "2nBSvAfcb2Q");
+    expect(kyoKunaiLethal?.id).toBe("cur-2nBSvAfcb2Q");
+    expect(kyoKunaiLethal?.participantIds).toEqual(["kyo-kaneko", "shu-yamino", "kunai-nakasato"]);
+
+    const chigusaYuyaApex = dataset.streams.find((s) => s.youtubeVideoId === "tYv3jpMKUVs");
+    expect(chigusaYuyaApex?.id).toBe("cur-tYv3jpMKUVs");
+    expect(chigusaYuyaApex?.participantIds).toEqual([
+      "chigusa-nishizono",
+      "chihiro-yuki",
+      "shin-yuya",
+    ]);
+
+    const roaBelmondWatchers = dataset.streams.find((s) => s.youtubeVideoId === "obfRyL4grMA");
+    expect(roaBelmondWatchers?.id).toBe("cur-obfRyL4grMA");
+    expect(roaBelmondWatchers?.participantIds).toEqual(["roa-yuzuki", "belmond-banderas"]);
   });
 });
