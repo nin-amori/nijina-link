@@ -11552,3 +11552,143 @@
   sourceUrl: https://www.youtube.com/watch?v=ZzrhC2AEl4o
   autoDerived: false
   addedVia: master
+
+- id: rel-loop166-game-hex-vezalius-phasmo
+  fromLiverId: hex-haywire
+  toLiverId: vezalius-bandage
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Phasmophobiaコラボ"
+  labelEn: "Phasmophobia Collab"
+  detailJa: "ヘックス・ヘイワイヤーとKrisis（ヴェザリウス・バンデージら）が『Phasmophobia』で共演。"
+  detailEn: "Hex Haywire and Vezalius Bandage teamed up with Krisis in Phasmophobia."
+  sourceUrl: https://www.youtube.com/watch?v=pxjPNzHhGqk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop166-game-victoria-pomu-lethal
+  fromLiverId: victoria-brightshield
+  toLiverId: pomu-rainpuff
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Lethal Companyコラボ"
+  labelEn: "Lethal Company Collab"
+  detailJa: "ヴィクトリア ブライトシールドとぽむ れいんぱふが『Lethal Company』4人コラボで共演。"
+  detailEn: "Victoria Brightshield and Pomu Rainpuff played Lethal Company together in a 4-person collab."
+  sourceUrl: https://www.youtube.com/watch?v=BCEIl2zlOxQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop166-game-victoria-selen-lethal
+  fromLiverId: victoria-brightshield
+  toLiverId: selen-tatsuki
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Lethal Companyコラボ"
+  labelEn: "Lethal Company Collab"
+  detailJa: "ヴィクトリア ブライトシールドとセレン 龍月が『Lethal Company』4人コラボで共演。"
+  detailEn: "Victoria Brightshield and Selen Tatsuki played Lethal Company together in a 4-person collab."
+  sourceUrl: https://www.youtube.com/watch?v=BCEIl2zlOxQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop166-game-riksa-zea-oj
+  fromLiverId: riksa-dhirendra
+  toLiverId: zea-cornelia
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "100% Orange Juiceコラボ"
+  labelEn: "100% Orange Juice Collab"
+  detailJa: "リクサ・ディレンドラとゼア・コルネリアが『100% Orange Juice』NIJISANJI IDコラボで共演。"
+  detailEn: "Riksa Dhirendra and ZEA Cornelia played 100% Orange Juice together in a NIJISANJI ID collab."
+  sourceUrl: https://www.youtube.com/watch?v=GH-vmr8HcmU
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop166-music-nara-riksa-bakamitai
+  fromLiverId: nara-haramaung
+  toLiverId: riksa-dhirendra
+  directed: false
+  kind: music_partner
+  scale: minor
+  labelJa: "歌ってみた編曲コラボ"
+  labelEn: "Cover Song Arrangement"
+  detailJa: "ナラ・ハラマウン歌唱の『ばかみたい』カバー動画でリクサ・ディレンドラが編曲を担当。"
+  detailEn: "Riksa Dhirendra arranged the Bakamitai cover sung by Nara Haramaung."
+  sourceUrl: https://www.youtube.com/watch?v=Y-gq1WQyaF8
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop166-game-riksa-amicia-fallguys
+  fromLiverId: riksa-dhirendra
+  toLiverId: amicia-michella
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "Astral Wifi Fall Guys"
+  labelEn: "Astral Wifi Fall Guys"
+  detailJa: "リクサ・ディレンドラとアミシア・ミシェラがAstral Wifi『Fall Guys』コラボで共演。"
+  detailEn: "Riksa Dhirendra and Amicia Michella played Fall Guys together in an Astral Wifi collab."
+  sourceUrl: https://www.youtube.com/watch?v=MxA5xTiE2SA
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop166-game-yuya-hana-amongus
+  fromLiverId: shin-yuya
+  toLiverId: hana-macchia
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "世界のにじさんじ宇宙人狼"
+  labelEn: "Global NIJISANJI Among Us"
+  detailJa: "シン・ユヤとハナ・マキアが世界のにじさんじ『Among Us』合同コラボで共演。"
+  detailEn: "Shin Yuya and Hana Macchia joined the international NIJISANJI Among Us collaboration."
+  sourceUrl: https://www.youtube.com/watch?v=awGjv95-0lk
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop166-collab-yuya-suha-dubbing
+  fromLiverId: shin-yuya
+  toLiverId: suha-min
+  directed: false
+  kind: same_show
+  scale: minor
+  labelJa: "殺戮の天使朗読コラボ"
+  labelEn: "Angels of Death Dubbing"
+  detailJa: "シン・ユヤとミン・スゥーハが『殺戮の天使』アフレコ朗読コラボ配信で共演。"
+  detailEn: "Shin Yuya and Min Suha co-hosted an Angels of Death live dubbing stream."
+  sourceUrl: https://www.youtube.com/watch?v=lQ6s96ygUlE
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop166-game-gilzaren-chaika-mc
+  fromLiverId: gilzaren-iii
+  toLiverId: chaika-hanabatake
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "にじ鯖Minecraft探索"
+  labelEn: "NIJI Server Minecraft"
+  detailJa: "ギルザレンⅢ世のにじさんじサーバー探訪『Minecraft』コラボで花畑チャイカと共演。"
+  detailEn: "Gilzaren III and Chaika Hanabatake toured the NIJISANJI Minecraft server together."
+  sourceUrl: https://www.youtube.com/watch?v=eBDM96TDOeQ
+  autoDerived: false
+  addedVia: master
+
+- id: rel-loop166-game-gilzaren-akari-mc
+  fromLiverId: gilzaren-iii
+  toLiverId: akari-shishido
+  directed: false
+  kind: game_team
+  scale: minor
+  labelJa: "にじ鯖Minecraft探索"
+  labelEn: "NIJI Server Minecraft"
+  detailJa: "ギルザレンⅢ世のにじさんじサーバー探訪『Minecraft』コラボで獅子堂あかりと共演。"
+  detailEn: "Gilzaren III and Akari Shishido played together on the NIJISANJI Minecraft server."
+  sourceUrl: https://www.youtube.com/watch?v=eBDM96TDOeQ
+  autoDerived: false
+  addedVia: master

@@ -9704,3 +9704,383 @@
   mediaFormat: video
   isMembersOnly: false
   addedVia: master
+- id: cur-pxjPNzHhGqk
+  youtubeVideoId: pxjPNzHhGqk
+  title: "hello, these are my children, please be nice to them 【PHASMOPHOBIA W/KRISIS】"
+  description: "ヘックス・ヘイワイヤーとKrisis（ベンタクロウ・ブリンガー、ヴェザリウス・バンデージ、ユウ Q ウィルソン）による『Phasmophobia』コラボ配信（ヘックス・ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - vantacrow-bringer
+    - vezalius-bandage
+    - yu-q-wilson
+  publishedAt: 2023-09-01T17:00:08.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Phasmophobia
+  isMembersOnly: false
+  addedVia: master
+- id: cur-mSzwao-DKaE
+  youtubeVideoId: mSzwao-DKaE
+  title: "Reacting To Our Debuts! | XSOLEIL ANNIVERSARY"
+  description: "XSOLEIL 1周年記念での初配信同時視聴振り返りコラボ配信（ヘックス・ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - doppio-dropscythe
+    - ver-vermillion
+    - meloco-kyoran
+    - kotoka-torahime
+  publishedAt: 2023-12-10T16:10:21.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-uguMf3AClaY
+  youtubeVideoId: uguMf3AClaY
+  title: "SHOWING XSOLEIL I HAVE THAT DOG IN ME 【PARTY ANIMALS】"
+  description: "XSOLEIL 5名による『Party Animals』コラボ配信（ヘックス・ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - doppio-dropscythe
+    - ver-vermillion
+    - meloco-kyoran
+    - kotoka-torahime
+  publishedAt: 2023-10-02T17:09:25.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Party Animals
+  isMembersOnly: false
+  addedVia: master
+- id: cur-DlNaGLYGIfI
+  youtubeVideoId: DlNaGLYGIfI
+  title: "UNSEISO Japanese w/Meloco"
+  description: "ヘックス・ヘイワイヤーと狂蘭メロコによる日本語レッスンコラボ配信（ヘックス・ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - meloco-kyoran
+  publishedAt: 2023-03-19T16:35:17.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-IS9d7pBD8-c
+  youtubeVideoId: IS9d7pBD8-c
+  title: "NIJISANJI EN NORMIE TO DEGENERATE TIER LIST w/Meloco【NIJISANJI EN | Hex Haywire】"
+  description: "ヘックス・ヘイワイヤーと狂蘭メロコによるNIJISANJI ENティアリスト企画コラボ配信（ヘックス・ヘイワイヤーチャンネル公開）"
+  hostLiverId: hex-haywire
+  participantIds:
+    - hex-haywire
+    - meloco-kyoran
+  publishedAt: 2023-01-16T07:42:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-BoDwLIjCJx8
+  youtubeVideoId: BoDwLIjCJx8
+  title: "XSOLEIL 4th ANNIVERSARY COLLAB!"
+  description: "ドッピオ・ドロップサイト、ヴェール ヴァーミリオン、狂蘭メロコによるXSOLEIL 4周年記念コラボ配信（ドッピオチャンネル公開）"
+  hostLiverId: doppio-dropscythe
+  participantIds:
+    - doppio-dropscythe
+    - ver-vermillion
+    - meloco-kyoran
+  publishedAt: 2026-12-12T05:13:40.000Z
+  status: archive
+  streamType: anniversary
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-RBUkPbiOyQQ
+  youtubeVideoId: RBUkPbiOyQQ
+  title: "【ゲリラオフコラボ】めろちょまと遅めの晩ごはん食べましょう【ルンルン / 狂蘭メロコ】"
+  description: "狂蘭メロコとルンルンによるゲリラ晩ごはんオフコラボ配信（狂蘭メロコチャンネル公開）"
+  hostLiverId: meloco-kyoran
+  participantIds:
+    - meloco-kyoran
+    - lunlun
+  publishedAt: 2026-12-11T16:02:42.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-BCEIl2zlOxQ
+  youtubeVideoId: BCEIl2zlOxQ
+  title: "【Lethal Company】Going in my wagie cagie【NIJISANJI EN | Victoria Brightshield】"
+  description: "ヴィクトリア ブライトシールド、ぽむ れいんぱふ、セレン 龍月、ミリー・パフェによる『Lethal Company』4人コラボ配信（ヴィクトリアチャンネル公開）"
+  hostLiverId: victoria-brightshield
+  participantIds:
+    - victoria-brightshield
+    - pomu-rainpuff
+    - selen-tatsuki
+    - millie-parfait
+  publishedAt: 2023-11-26T04:25:51.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Lethal Company
+  isMembersOnly: false
+  addedVia: master
+- id: cur-GH-vmr8HcmU
+  youtubeVideoId: GH-vmr8HcmU
+  title: "【NIJISANJI ID】ANOTHER SUPER FUN COLLAB!!!! (100% Orange Juice)"
+  description: "リクサ・ディレンドラ、ライラ アルストロエメリア、ゼア・コルネリアらによる『100% Orange Juice』NIJISANJI IDコラボ配信（リクサチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - layla-alstroemeria
+    - zea-cornelia
+  publishedAt: 2020-06-08T15:32:17.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 100% Orange Juice
+  isMembersOnly: false
+  addedVia: master
+- id: cur-z5Aj09qnBEE
+  youtubeVideoId: z5Aj09qnBEE
+  title: "【NIJISANJI ID】TOTALLY FUN COLLAB! (100% Orange Juice)"
+  description: "リクサ・ディレンドラ、ハナ・マキア、アミシア・ミシェラ、ナラ・ハラマウンによる『100% Orange Juice』NIJISANJI IDコラボ配信（リクサチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - hana-macchia
+    - amicia-michella
+    - nara-haramaung
+  publishedAt: 2020-05-31T15:43:06.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: 100% Orange Juice
+  isMembersOnly: false
+  addedVia: master
+- id: cur-MxA5xTiE2SA
+  youtubeVideoId: MxA5xTiE2SA
+  title: "(Astral Wifi Collab) This is my first play.【NIJISANJI ID】"
+  description: "リクサ・ディレンドラ、アミシア・ミシェラ、タカ・ラジマンによるAstral Wifi『Fall Guys』コラボ配信（リクサチャンネル公開）"
+  hostLiverId: riksa-dhirendra
+  participantIds:
+    - riksa-dhirendra
+    - amicia-michella
+    - taka-radjiman
+  publishedAt: 2020-10-07T14:49:43.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Fall Guys
+  isMembersOnly: false
+  addedVia: master
+- id: cur-Y-gq1WQyaF8
+  youtubeVideoId: Y-gq1WQyaF8
+  title: "【歌ってみた】Bakamitai - Yakuza OST || @RiksaDhirendra 's arrangement【Nara Haramaung】"
+  description: "ナラ・ハラマウン歌唱・イラスト、リクサ・ディレンドラ編曲による『ばかみたい』カバー動画（ナラ・ハラマウンチャンネル公開）"
+  hostLiverId: nara-haramaung
+  participantIds:
+    - nara-haramaung
+    - riksa-dhirendra
+  publishedAt: 2021-01-23T12:00:13.000Z
+  status: archive
+  streamType: music
+  mediaFormat: video
+  isMembersOnly: false
+  addedVia: master
+- id: cur-HuQimy8BzqA
+  youtubeVideoId: HuQimy8BzqA
+  title: "【 Minecraft 】Tutorial How To Go To Gold Farm for @RaiGalilei - ID Server【 NIJISANJI | Derem Kado 】"
+  description: "デレム カドとライ・ガリレイによるNIJISANJI IDサーバー『Minecraft』ゴールドトラップ案内配信（デレム カドチャンネル公開）"
+  hostLiverId: derem-kado
+  participantIds:
+    - derem-kado
+    - rai-galilei
+  publishedAt: 2024-10-31T10:09:43.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master
+- id: cur-G307WXugP8c
+  youtubeVideoId: G307WXugP8c
+  title: "【🔴 LIVE 】【EN】 Apex Legend with miyu, suha 【NIJISANJI KR】"
+  description: "シン・ユヤとミン・スゥーハらによる英語『Apex Legends』コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - suha-min
+  publishedAt: 2020-03-03T15:20:25.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: APEX Legends
+  isMembersOnly: false
+  addedVia: master
+- id: cur-yPK3BoumVOI
+  youtubeVideoId: yPK3BoumVOI
+  title: "【🔴 LIVE 】 ホラゲ/ 今回は本当に怖がらないよ。with Nagi 【공포게임 라이브】"
+  description: "シン・ユヤとソ・ナギによるホラーゲームコラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - so-nagi
+  publishedAt: 2020-08-14T16:41:29.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-tKIAVikYVQk
+  youtubeVideoId: tKIAVikYVQk
+  title: "【🔴 LIVE 】 Layers of fear / 호러게임 진짜 싫어 with nagi 【 NIJISANJI KR｜Yuya 】"
+  description: "シン・ユヤとソ・ナギによる『Layers of Fear』コラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - so-nagi
+  publishedAt: 2020-07-16T13:51:10.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Layers of Fear
+  isMembersOnly: false
+  addedVia: master
+- id: cur-awGjv95-0lk
+  youtubeVideoId: awGjv95-0lk
+  title: "【Among Us】 Good Suha in International Collaboration 世界のにじさんじで宇宙人狼！！【NIJISANJI KR｜Suha】"
+  description: "ミン・スゥーハ、西園チグサ、ソ・ナギ、シン・ユヤ、ハナ・マキア、三枝明那、叶らが出演した世界のにじさんじ『Among Us』コラボ配信（ミン・スゥーハチャンネル公開）"
+  hostLiverId: suha-min
+  participantIds:
+    - suha-min
+    - chigusa-nishizono
+    - so-nagi
+    - shin-yuya
+    - hana-macchia
+    - akina-saegusa
+    - kanae
+  publishedAt: 2021-01-31T16:13:49.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Among Us
+  isMembersOnly: false
+  addedVia: master
+- id: cur-lQ6s96ygUlE
+  youtubeVideoId: lQ6s96ygUlE
+  title: "【🔴 LIVE 】 Dubbing Stream - 殺戮の天使 (1) with Suha 【 NIJISANJI KR｜Yuya 】"
+  description: "シン・ユヤとミン・スゥーハによる『殺戮の天使』朗読アフレココラボ配信（シン・ユヤチャンネル公開）"
+  hostLiverId: shin-yuya
+  participantIds:
+    - shin-yuya
+    - suha-min
+  publishedAt: 2020-06-05T16:41:31.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-a3XFCiNj7c0
+  youtubeVideoId: a3XFCiNj7c0
+  title: "【ミックスマスター】倒して！混ぜて！連れまわす！【戌亥とこ/でびでび・でびる/夢月ロア】"
+  description: "戌亥とこ、でびでび・でびる、夢月ロアによる『ミックスマスター』3人コラボ配信（戌亥とこチャンネル公開）"
+  hostLiverId: toko-inui
+  participantIds:
+    - toko-inui
+    - debidebi-debiru
+    - roa-yuzuki
+  publishedAt: 2019-06-13T12:24:57.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: ミックスマスター
+  isMembersOnly: false
+  addedVia: master
+- id: cur-FEnzNJwHijM
+  youtubeVideoId: FEnzNJwHijM
+  title: "【Splatoon2】塗装のバイト、面接会場ここであってます？【にじさんじ/夢追翔/でびでび・でびる/夢月ロア/不破湊】"
+  description: "夢追翔、でびでび・でびる、夢月ロア、不破湊による『Splatoon 2』4人コラボ配信（夢追翔チャンネル公開）"
+  hostLiverId: kakeru-yumeoi
+  participantIds:
+    - kakeru-yumeoi
+    - debidebi-debiru
+    - roa-yuzuki
+    - minato-fuwa
+  publishedAt: 2020-02-04T15:46:30.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Splatoon
+  isMembersOnly: false
+  addedVia: master
+- id: cur-1xxI_g-LtRw
+  youtubeVideoId: 1xxI_g-LtRw
+  title: "【シャドーコリドー 影の回廊 】でび先輩と悪の館を徘徊するのだ！！5【夢月ロア】"
+  description: "夢月ロアとでびでび・でびるによる『影廊 -Shadow Corridor-』コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - debidebi-debiru
+  publishedAt: 2019-12-19T12:12:22.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Shadow Corridor
+  isMembersOnly: false
+  addedVia: master
+- id: cur-qpn_UlgDkU0
+  youtubeVideoId: qpn_UlgDkU0
+  title: "【あくまのなつやすみ】粘土で宿題なのだ！お互いを作るのだ！！【魔界ノりりむ/夢月ロア/でびでび・でびる】】"
+  description: "魔界ノりりむ、夢月ロア、でびでび・でびるのあくま3人による夏休み粘土工作コラボ配信（夢月ロアチャンネル公開）"
+  hostLiverId: roa-yuzuki
+  participantIds:
+    - roa-yuzuki
+    - ririmu-makaino
+    - debidebi-debiru
+  publishedAt: 2019-08-16T11:33:15.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  isMembersOnly: false
+  addedVia: master
+- id: cur-_OORBUsaAbc
+  youtubeVideoId: _OORBUsaAbc
+  title: "【ミックスマスター】帰ってきた伝説のゲームをプレイ！【でびでび・でびる/夢月ロア/戌亥とこ】"
+  description: "でびでび・でびる、夢月ロア、戌亥とこによる『ミックスマスター』3人コラボ配信（でびでび・でびるチャンネル公開）"
+  hostLiverId: debidebi-debiru
+  participantIds:
+    - debidebi-debiru
+    - roa-yuzuki
+    - toko-inui
+  publishedAt: 2019-05-29T15:49:35.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: ミックスマスター
+  isMembersOnly: false
+  addedVia: master
+- id: cur-eBDM96TDOeQ
+  youtubeVideoId: eBDM96TDOeQ
+  title: "【 Minecraft】新天地あるいは、【ギルザレンIII世視点】"
+  description: "ギルザレンⅢ世、花畑チャイカ、アンジュ・カトリーナ、魔使マオ、物述有栖、獅子堂あかりによるにじさんじサーバー『Minecraft』コラボ配信（ギルザレンⅢ世チャンネル公開）"
+  hostLiverId: gilzaren-iii
+  participantIds:
+    - gilzaren-iii
+    - chaika-hanabatake
+    - ange-katrina
+    - mao-matsukai
+    - alice-mononobe
+    - akari-shishido
+  publishedAt: 2023-09-17T16:13:36.000Z
+  status: archive
+  streamType: collab
+  mediaFormat: stream
+  gameTag: Minecraft
+  isMembersOnly: false
+  addedVia: master

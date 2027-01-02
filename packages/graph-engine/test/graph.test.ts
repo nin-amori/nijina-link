@@ -496,12 +496,12 @@ describe("knowledge graph builder & insights", () => {
     expect(sayoNode?.degree).toBeGreaterThanOrEqual(49);
     expect(dataset.streams.filter((s) => s.hostLiverId === "kunai-nakasato").length).toBeGreaterThanOrEqual(19);
     expect(dataset.streams.filter((s) => s.hostLiverId === "chitose-kudou").length).toBeGreaterThanOrEqual(5);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "victoria-brightshield").length).toBeGreaterThanOrEqual(14);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "shin-yuya").length).toBeGreaterThanOrEqual(29);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "riksa-dhirendra").length).toBeGreaterThanOrEqual(17);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "victoria-brightshield").length).toBeGreaterThanOrEqual(15);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "shin-yuya").length).toBeGreaterThanOrEqual(33);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "riksa-dhirendra").length).toBeGreaterThanOrEqual(20);
     expect(dataset.streams.filter((s) => s.hostLiverId === "nina-kosaka").length).toBeGreaterThanOrEqual(17);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "hex-haywire").length).toBeGreaterThanOrEqual(16);
-    expect(dataset.streams.filter((s) => s.hostLiverId === "roa-yuzuki").length).toBeGreaterThanOrEqual(29);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "hex-haywire").length).toBeGreaterThanOrEqual(21);
+    expect(dataset.streams.filter((s) => s.hostLiverId === "roa-yuzuki").length).toBeGreaterThanOrEqual(31);
     const minDegree = Math.min(...snapshot.nodes.map((n) => n.degree));
     expect(minDegree).toBeGreaterThanOrEqual(28);
 
@@ -705,5 +705,33 @@ describe("knowledge graph builder & insights", () => {
       "taka-radjiman",
       "rai-galilei",
     ]);
+
+    const hexKrisis = dataset.streams.find((s) => s.youtubeVideoId === "pxjPNzHhGqk");
+    expect(hexKrisis?.id).toBe("cur-pxjPNzHhGqk");
+    expect(hexKrisis?.participantIds).toEqual([
+      "hex-haywire",
+      "vantacrow-bringer",
+      "vezalius-bandage",
+      "yu-q-wilson",
+    ]);
+
+    const victoriaLethal = dataset.streams.find((s) => s.youtubeVideoId === "BCEIl2zlOxQ");
+    expect(victoriaLethal?.id).toBe("cur-BCEIl2zlOxQ");
+    expect(victoriaLethal?.participantIds).toEqual([
+      "victoria-brightshield",
+      "pomu-rainpuff",
+      "selen-tatsuki",
+      "millie-parfait",
+    ]);
+
+    const suhaAmongUs = dataset.streams.find((s) => s.youtubeVideoId === "awGjv95-0lk");
+    expect(suhaAmongUs?.id).toBe("cur-awGjv95-0lk");
+    expect(suhaAmongUs?.participantIds).toHaveLength(7);
+    expect(suhaAmongUs?.participantIds).toContain("shin-yuya");
+
+    const gilzarenMc = dataset.streams.find((s) => s.youtubeVideoId === "eBDM96TDOeQ");
+    expect(gilzarenMc?.id).toBe("cur-eBDM96TDOeQ");
+    expect(gilzarenMc?.participantIds).toHaveLength(6);
+    expect(gilzarenMc?.participantIds).toContain("akari-shishido");
   });
 });
