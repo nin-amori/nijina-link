@@ -1800,6 +1800,17 @@
   - 単独配信ベースの話題言及・モノマネ切り抜き（`clip-kRZoMI3TTG0`, `clip-bMguAF20JH8`, `clip-ZhHHSp9iPyA`, `clip-FOa8Doqz5gw` 等）に対する安全な非共演ガード検討と、新着配信・切り抜き・`/live` の `inferGameTag`（`Potato Please` 等）点検
   - 疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
 
+### Loop 164（2027-01-02）— 日次自律ループ: 単独配信ベースの話題言及・モノマネ・振り返りハッシュタグ切り抜き非共演ガード（8件修正）
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,368` 件・D1切り抜き `733` 件・公開配信 `6,557` 件 / `13,051` エッジ / 越境 `3,353` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`）、`/api/snapshot`（`200`: `40` インサイト・`gameTag` `2,674 / 6,557` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名）、`/api/clips`（`200`: `total: 733` 件・メン限混入 `0` 件・Loop 163 対象 `/api/livers/kuzuha/clips` `88` 件および `/api/livers/kanae/clips` `53` 件の総数返却を確認）、`/api/live`（`200`: 配信中 `5` 件・予定 `31` 件）、`/api/metrics`・`/changelog`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）、および本番 UI スモーク `pnpm run smoke:ui`（**`26/26` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 5 run（`Loop B` 3 件・`Loop A` 1 件・`Loop C` 1 件）すべて Green。なお `rss-RaSjYj4Hv2M` の概要欄は引き続き仮文言（`あとで書く♡`）、`rss-lDWUZQD7U-k`（`NO POTATO!`）と `rss-LlfTT4jq-es`（`potatoになっていく Cover`）はゲーム配信ではないことを確認。一方、本番切り抜き `733` 件の全件監査において、単独配信から他ライバーを話題・モノマネ・振り返り対象として取り上げた切り抜き `8` 件（`clip-kRZoMI3TTG0`「2026年の家長むぎ（？）の活躍について語る未来人」+ `#える`、`clip-bMguAF20JH8`「えりぶりの3Dについて話す雲母たまこ」、`clip-ZhHHSp9iPyA`「加賀美ハヤトからステージングを学んでいた五木左京」、`clip-FOa8Doqz5gw`「葛葉のモノマネをするちょま」、`clip-t6rpMXwNDTM`「叶がVCRのるるルンルンを見て感じたこt事」、`clip-DFAGcgHZ4Sw`「舞元さんのお金を...と宣言」、`clip-O6ApumlbQEc`「剣持の振り返り配信まとめ」+ `#葛葉`、`clip-VpRfpgLzpbI` 凸待ち中の「花畑チャイカ先輩に触れるちょま」）で非共演ライバーが `participantIds` に混入していた点を特定した
+- **切り抜き抽出精度・テスト改善（`packages/graph-engine/src/clips.ts`, `packages/graph-engine/test/clips.test.ts`）**:
+  - `prepareSingleSourceClipInputsForCollab` を新設し、単一配信切り抜き（多視点・コラボまとめを除外）の本文タイトルから話題・単独モノマネ・振り返り構文（`〜について語る/話す`, `〜に触れる`, `〜から〜を学んでいた/学んだ`, `〜のモノマネ/声真似をする`, `〜を見て感じた/思った`, `〜のお金/財布〜と宣言`, `振り返り配信`）と末尾の純ハッシュタグ括弧 `【#...】` を分離評価し、元配信タイトル行に共演記載がない話題対象・振り返りハッシュタグを除外（実コラボでのモノマネ `clip-7LnB79MCinQ` や非ライバーモノマネ+登場ライバー記載 `clip-I_pRXVH0MZc`、および `clip-VpRfpgLzpbI` の実共演者 `ayato-hitotsubashi` + `lunlun` は維持）
+  - 本番 `733` 切り抜き全件照合で **対象 `8` 件の誤検出除去のみ・意図しない差分 `0` 件** を確認し、`clips.test.ts` に単体回帰テスト `1` 件（10 アサーション、計 `22` テスト）を追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 268/268 PASS**）、`pnpm run build` PASS（ローカル `6,551` 配信 / `12,910` エッジ / 越境 `3,353` / `38` インサイト / `52` ローカル切り抜き / `sitemap.xml` `19,804` URL / メン限混入 `0` 件 / Worker SSR `1,571.82 kB`・クライアントエントリ `466.23 kB`・gzip `131.07 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6557 -> 6551`）
+- **次回候補**:
+  - Loop B 反映後の `/api/clips` 上で対象 `8` 件（`clip-kRZoMI3TTG0`, `clip-bMguAF20JH8`, `clip-ZhHHSp9iPyA`, `clip-FOa8Doqz5gw`, `clip-t6rpMXwNDTM`, `clip-DFAGcgHZ4Sw`, `clip-O6ApumlbQEc`, `clip-VpRfpgLzpbI`）の誤検出除去反映確認
+  - 新着配信・切り抜き・`/live` に対する `inferGameTag` およびコラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - 疎結合帯（`degree = 28〜39` 帯: `shin-yuya`, `victoria-brightshield`, `riksa-dhirendra`, `kunai-nakasato`, `chitose-kudou`, `tsumugu-kataribe`, `hex-haywire`, `roa-yuzuki`）の他枠共演・関係性修飾拡充と D1 Loop C キュー（保留 2 件含む）定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

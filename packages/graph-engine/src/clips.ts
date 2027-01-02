@@ -49,6 +49,11 @@ const CLIP_TRAILING_REF_VIDEOS_RE = new RegExp(
   "i"
 );
 
+const CLIP_PURE_HASHTAG_BRACKET_RE = /【\s*(?:[#＃][^\s】]+\s*)+】/g;
+const CLIP_HASHTAG_TOKEN_RE = /[#＃][^\s#＃]+/g;
+const CLIP_TOPIC_CLAUSE_RE =
+  /([^\s、。・/／|｜【】「」『』#＃]{2,36})について(?:語る|話す)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,30})に触れる|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})から[^\n/／|｜【】「」『』]{1,30}を学(?:ぶ|んでいた|んだ)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24}?)(?:さん|ちゃん|くん|先輩)?の(?:モノマネ|ものまね|声真似)をする(?![^\n【]{0,20}(?:でツボ|を大絶賛))|([^\s、。・/／|｜【】「」『』()（）#＃]{2,30})を見て(?:感じた|思った)|([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})(?:さん|ちゃん|くん|先輩)?の(?:お金|財布)[^\n/／|｜【】]{0,30}と宣言/g;
+
 export interface ExtractedSourceUrl {
   videoId: string;
   url: string;
@@ -686,6 +691,123 @@ export function sanitizeClipDescriptionForCollab(description: string, title = ""
   return s;
 }
 
+/**
+ * Guards single-source clips whose title/description only mention another liver
+ * as a solo talk topic, solo impression target, or trailing SEO hashtag on a
+ * solo reflection stream, without affecting multi-POV or real collab clips.
+ */
+function prepareSingleSourceClipInputsForCollab(
+  input: {
+    title: string;
+    rawDescription: string;
+    sanitizedDescription: string;
+    hostLiverId: string;
+  },
+  livers: Liver[]
+): {
+  title: string;
+  description: string;
+  topicOnlyIds: Set<string>;
+  preUrlIds: Set<string>;
+} {
+  const emptyTopicOnly = new Set<string>();
+  const emptyPreUrl = new Set<string>();
+  const urlsInSanitized = input.sanitizedDescription.match(URL_EXTRACT_RE)?.length ?? 0;
+  const isMultiPerspective =
+    /(?:視点|POV|集\b|今週の|Multi|反応集|比較|別視点)/i.test(input.title) ||
+    (/まとめ/.test(input.title) && !/振り返り配信まとめ/.test(input.title)) ||
+    /(?:▼別視点|別視点の元配信|POV\s*:)/i.test(input.rawDescription) ||
+    urlsInSanitized >= 2;
+
+  if (isMultiPerspective) {
+    return {
+      title: input.title,
+      description: input.sanitizedDescription,
+      topicOnlyIds: emptyTopicOnly,
+      preUrlIds: emptyPreUrl,
+    };
+  }
+
+  const narrativeTitle = input.title
+    .replace(CLIP_PURE_HASHTAG_BRACKET_RE, " ")
+    .replace(CLIP_HASHTAG_TOKEN_RE, " ");
+  const topicClauses = Array.from(narrativeTitle.matchAll(CLIP_TOPIC_CLAUSE_RE), (m) => m[0]);
+  const isSoloReflection =
+    /振り返り(?:配信)?/.test(narrativeTitle) &&
+    !/(?:コラボ|ゲスト|凸)/.test(`${narrativeTitle} ${input.sanitizedDescription}`);
+
+  if (topicClauses.length === 0 && !isSoloReflection) {
+    return {
+      title: input.title,
+      description: input.sanitizedDescription,
+      topicOnlyIds: emptyTopicOnly,
+      preUrlIds: emptyPreUrl,
+    };
+  }
+
+  const outsideNarrative = narrativeTitle.replace(CLIP_TOPIC_CLAUSE_RE, " ");
+  const inTopicIds =
+    topicClauses.length > 0
+      ? extractCollaborators(
+          {
+            title: topicClauses.join(" "),
+            description: "",
+            hostLiverId: input.hostLiverId,
+            isMembersOnly: false,
+          },
+          livers
+        ).participantIds
+      : [];
+  const inOutsideNarrative = extractCollaborators(
+    {
+      title: outsideNarrative,
+      description: "",
+      hostLiverId: input.hostLiverId,
+      isMembersOnly: false,
+    },
+    livers
+  ).participantIds;
+  const topicOnlyIds = new Set(
+    inTopicIds.filter((id) => id !== input.hostLiverId && !inOutsideNarrative.includes(id))
+  );
+
+  const firstUrlMatch = CLIP_SINGLE_YT_URL_RE.exec(input.sanitizedDescription);
+  const preUrl =
+    firstUrlMatch && firstUrlMatch.index !== undefined
+      ? input.sanitizedDescription.slice(0, firstUrlMatch.index)
+      : input.sanitizedDescription;
+  const preUrlIds = new Set(
+    extractCollaborators(
+      {
+        title: "",
+        description: preUrl.replace(CLIP_TOPIC_CLAUSE_RE, " "),
+        hostLiverId: input.hostLiverId,
+        isMembersOnly: false,
+      },
+      livers
+    ).participantIds
+  );
+
+  const preUrlHasCollab =
+    /(?:コラボ|凸待ち|逆凸|ラジオ|VCR|GTA|MADTOWN|大会|杯|祭り|みんなで|\d+人で|with\b|w\/)/i.test(
+      `${preUrl} ${outsideNarrative}`
+    );
+  const finalTitle = topicClauses.length > 0 ? outsideNarrative : narrativeTitle;
+  const finalDescription =
+    topicOnlyIds.size > 0 || (isSoloReflection && !preUrlHasCollab)
+      ? input.sanitizedDescription
+          .replace(CLIP_HASHTAG_TOKEN_RE, " ")
+          .replace(CLIP_TOPIC_CLAUSE_RE, " ")
+      : input.sanitizedDescription;
+
+  return {
+    title: finalTitle,
+    description: finalDescription,
+    topicOnlyIds,
+    preUrlIds,
+  };
+}
+
 export function extractClipMetadata(
   input: {
     title: string;
@@ -705,16 +827,29 @@ export function extractClipMetadata(
     input.description,
     input.title
   );
-  const extraction = extractCollaborators(
+  const prepared = prepareSingleSourceClipInputsForCollab(
     {
       title: input.title,
-      description: cleanedDescriptionForCollab,
+      rawDescription: input.description,
+      sanitizedDescription: cleanedDescriptionForCollab,
+      hostLiverId: extractionHostId,
+    },
+    livers
+  );
+  const extraction = extractCollaborators(
+    {
+      title: prepared.title,
+      description: prepared.description,
       hostLiverId: extractionHostId,
       isMembersOnly: false,
     },
     livers
   );
-  const participantIds = extraction.participantIds.filter((id) => id !== "__official__");
+  const participantIds = extraction.participantIds.filter(
+    (id) =>
+      id !== "__official__" &&
+      !(prepared.topicOnlyIds.has(id) && !prepared.preUrlIds.has(id))
+  );
 
   const gameTag = inferGameTag(
     `${input.title}\n${input.description.slice(0, 300)}`,

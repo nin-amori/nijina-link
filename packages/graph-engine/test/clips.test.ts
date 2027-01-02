@@ -1189,4 +1189,177 @@ describe("unofficial clip extraction & verification", () => {
     expect(merged.map((c) => c.youtubeVideoId)).toEqual(["CLP003", "CLP001", "CLP002"]);
     expect(merged[1]?.title).toBe("切り抜き1");
   });
+
+  it("guards single-source clips against solo topic-talk, solo impression, and reflection hashtags while preserving real collabs", () => {
+    const repoDataDir = resolve(import.meta.dirname, "../../../data");
+    const repoLivers = loadMasterDataset(repoDataDir).livers;
+
+    const baseClip: UnofficialClip = {
+      id: "clip-TESTtopic001",
+      youtubeVideoId: "TESTtop0001",
+      title: "",
+      description: "",
+      mediaFormat: "video",
+      clipChannelId: UNOFFICIAL_CLIPPER_ID,
+      clipChannelName: "Clipper",
+      sourceVideoId: "SRCtop00001",
+      sourceVideoUrl: "https://www.youtube.com/watch?v=SRCtop00001",
+      sourceChannelId: "UC48jH1ul-6HOrcSSfoR02fQ",
+      sourceChannelKind: "liver",
+      sourceLiverId: "yuhi-riri",
+      participantIds: ["yuhi-riri"],
+      publishedAt: "2027-01-01T12:00:00.000Z",
+      isMembersOnly: false,
+      addedVia: "poller",
+    };
+
+    // 1. Solo zatsudan talking about another liver + stray #える hashtag
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-kRZoMI3TTG0",
+          title: "2026年の家長むぎ（？）の活躍について語る未来人。【にじさんじ/切り抜き/夕陽リリ】 #shorts",
+          description:
+            "〈元配信〉 ▶︎▷ 雑談 ｜ 2026雑談納めできるか？ ｜ 夕陽リリ ￤ にじさんじ https://www.youtube.com/live/Fg0IyUEGcMo?si=Zwr5xGxc4HBdafRQ @YouTubeより #夕陽リリ #家長むぎ #える #にじさんじ #にじさんじ切り抜き",
+          sourceLiverId: "yuhi-riri",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["yuhi-riri"]);
+
+    // 2. Solo morning zatsudan talking about duo 3D + pure-hashtag bracket 【#...】
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-bMguAF20JH8",
+          title: "えりぶりの3Dについて話す雲母たまこ【#にじさんじ #雲母たまこ #五木左京 #一橋綾人 #えりぶり #切り抜き 】",
+          description:
+            "元配信 𓊆 朝活雑談 𓊇 さむさむ日曜日のおはよー！！☀️ 𓊆 雲母たまこ ┊ にじさんじ 𓊇 https://www.youtube.com/live/O_mNAKmn7Ck @KiraraTamako 【# 一橋綾人3D】 https://www.youtube.com/live/cyfiRcD6yDE @HitotsubashiAyato 【 # 五木左京3D 】 https://www.youtube.com/live/JEbBbsqis8E @ItsukiSakyo",
+          sourceLiverId: "tamako-kirara",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["tamako-kirara"]);
+
+    // 3. Solo 3D aftertalk mentioning learning staging from senior + post-URL @handle
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-ZhHHSp9iPyA",
+          title: "加賀美ハヤトからステージングを学んでいた五木左京【 #にじさんじ #加賀美ハヤト #五木左京 #切り抜き 】",
+          description:
+            "元配信 【告知あり】さすがに3Dのお披露目余韻雑談 # 五木左京3D 【にじさんじ / 五木左京】 https://www.youtube.com/live/WYsBEJHSIfU @ItsukiSakyo @KagamiHayato 【 # 五木左京3D 】 https://www.youtube.com/live/JEbBbsqis8E",
+          sourceLiverId: "sakyo-itsuki",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["sakyo-itsuki"]);
+
+    // 4. Solo voice impression ("<Target>のモノマネをする")
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-FOa8Doqz5gw",
+          title: "葛葉のモノマネをするちょま【にじさんじ切り抜き/るんちょま/ルンルン】#shorts",
+          description:
+            "80万人達成おめでとうございます！ https://www.youtube.com/watch?v=AgiBH38tsMM #にじさんじ切り抜き#葛葉 #ルンルン#るんちょま #shorts",
+          sourceLiverId: "lunlun",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["lunlun"]);
+
+    // 5. Watching someone's VCR moment on a solo New Year zatsudan
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-t6rpMXwNDTM",
+          title: "叶がVCRのるるルンルンを見て感じたこt事【にじさんじ切り抜き】",
+          description:
+            "VCRのちょまを見て叶が思ったこと【にじさんじ切り抜き】 ー元配信ーーーーー あけましておめでとうございます！ | 雑談【にじさんじ/叶】 https://www.youtube.com/live/OCXZSvHnVRA #叶 #ルンルン #狂蘭メロコ #VCRSTORY",
+          sourceLiverId: "kanae",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["kanae"]);
+
+    // 6. Solo concert reflection clip with stray #葛葉 hashtag
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-O6ApumlbQEc",
+          title: "ソロライブ虚空狂宴で大暴れしていったピーナッツくんにツッコミが止まらない剣持の振り返り配信まとめ【にじさんじ/切り抜き】",
+          description:
+            "元配信 究極のイベントを振り返る【虚空狂宴】 https://youtu.be/guR-U79r_ps?t=3232 #剣持刀也 #虚空狂宴 #葛葉 #にじさんじ #切り抜き",
+          sourceLiverId: "kenmochi-toya",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["kenmochi-toya"]);
+
+    // 7. Solo breakfast stream joking about senior's money
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-DFAGcgHZ4Sw",
+          title: "舞元さんのお金を正々堂々むしり取ると宣言したうえで、「数年は無事です」と猶予まで付けてしまう蝸堂みかる【にじさんじ切り抜き/朝ごはん/蝸堂みかる】",
+          description:
+            "■元配信 【 ご飯 】 朝ごはん 【 にじさんじ / 蝸堂みかる 】 https://www.youtube.com/live/ACydHd4LZaQ #蝸堂みかる #にじさんじ切り抜き",
+          sourceLiverId: "mikaru-kadou",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["mikaru-kadou"]);
+
+    // 8. Real totsu collab keeps active participants while excluding third-party topic mention ("〜に触れる")
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-VpRfpgLzpbI",
+          title: "【凸待ち】一橋先生の3Dお披露目のジャンボダークルンルンや予想以上に見切れていた花畑チャイカ先輩に触れるちょま/おすすめの漫画を話するんちょま【一橋綾人/ルンルン/るんちょま/にじさんじ切り抜き】",
+          description:
+            "【誕生日凸待ち】全力で、待ちます【#ヒトツバースデー2026】 https://www.youtube.com/watch?v=czDXoLCNvaA #一橋綾人#ルンルン#るんちょま",
+          sourceLiverId: "ayato-hitotsubashi",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["ayato-hitotsubashi", "lunlun"]);
+
+    // 9. Legitimate collab clips with non-liver impression or group reaction stay intact
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-I_pRXVH0MZc",
+          title: "ニャンちゅうのモノマネをするがなかなか上手くいかない白砂あやね【#にじさんじ/白砂あやね/リゼ・ヘルエスタ/フレン・E・ルスタリオ/#切り抜き】#shorts",
+          description:
+            "・アーカイブ 【#皇女と騎士】初絡み限定！？逆凸してプレゼントを押し付けちゃおう！【にじさんじ】 https://www.youtube.com/watch?v=nlbigmyP61g ・登場ライバー 白砂あやね @ShirasaAyane リゼ・ヘルエスタ @LizeHelesta フレン・E・ルスタリオ @FurenELustario",
+          sourceLiverId: "furen-e-lustario",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["furen-e-lustario", "lize-helesta", "ayane-shirasa"]);
+
+    expect(
+      refreshAutoSyncedClipMetadata(
+        {
+          ...baseClip,
+          id: "clip-7LnB79MCinQ",
+          title: "葛葉の声カッスカスのシンジ君のモノマネでツボるエビオ #葛葉 #vtuber #shorts #にじさんじ切り抜き",
+          description:
+            "【VCR STORY】オールドキッズ【GTA】#13 https://www.youtube.com/live/OhSAFeRDzqE",
+          sourceLiverId: "kuzuha",
+        },
+        repoLivers
+      ).participantIds
+    ).toEqual(["kuzuha", "ex-albio"]);
+  });
 });
