@@ -1871,6 +1871,19 @@
   - 公式動画 Short `rss-Xda_tLACMPk`（`ぷりんが思うリリ先輩のすっきゃねんななとこ`）等の単独語りに含まれる先輩言及の扱い検討、および新着配信・切り抜き・`/live` の `inferGameTag` / 抽出精度継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
   - D1 Loop C キュー（保留 2 件含む）および次期 Loop A 同期後の新着配信・切り抜き定期観測
 
+### Loop 170（2027-01-02）— 日次自律ループ: 単独語りショート動画の非共演ガード（先輩褒め・例え・オススメ）＆`星導ショウ`愛称`るべ`追加
+- **観測**: `/api/health` 正常（`240` ライバー・現役 `200` / 卒業 `40` / JP `172` / EN `41` / D1配信 `9,371` 件・D1切り抜き `742` 件・公開配信 `6,593` 件 / `13,059` エッジ / 越境 `3,359` / Loop C審査 `liveTelemetry`: 承認 `0`・却下 `0`・保留 `2`〔D1 `submissions` `verified_tier1` `2` 件・`pending` `0` 件〕）、`/api/snapshot`（`200`: `39` インサイト・`gameTag` `2,701 / 6,593` 件・メン限混入 `0` 件・ゼロ参加ライバー `0` 名・Loop 169 新規 `12 / 12` 配信の本番反映確認）、`/api/live`（`200`: 配信中 `12` 件・予定 `26` 件・`HORSE MAGNIFIER` タグ反映確認）、`/api/clips`（`200`: `total: 742` 件〔`video: 251`, `short: 491`, `liverSourced: 733`, `officialChannelSourced: 9`〕・メン限混入 `0` 件）、`/api/metrics`・`/changelog`・`/stats`・`/livers`・`/units`・`/events`・`/schedule`・`/graph`・`/feed.xml`・`/sitemap.xml`（すべて `200`）、`/api/nonexistent-check`（`404`）、`pnpm run d1:check-drift`（`needsSeed: false`・`240/240`）、および本番 UI スモーク `pnpm run smoke:ui`（**`28/28` 全パス**）正常を確認。オープン PR `0` 件（Loop C 自動 PR `0` 件）・未解決 Issue `0` 件・直近 GitHub Actions 最新 5 run（`Loop B` 4 件・`Loop C` 1 件）すべて Green。なお `rss-RaSjYj4Hv2M` の YouTube watch 概要欄は引き続き仮文言（`あとで書く♡`）のままだった。一方、本番 `6,593` 配信のコラボ抽出監査において、① 単独語りショート動画・切り抜き `3` 件（`rss-Xda_tLACMPk`「【ドカメロ】ぷりんが思うリリ先輩のすっきゃねんななとこ🍮💌」、`rss-e2G8kofAzRQ`「ゲームで出てくるキャラを九里詠太に例えて遊んでたら...?」、`rss-pM1ZrMtA1TI`「五木左京オススメのマックカスタマイズとは！」）で話題・例え・おすすめ言及対象が共演者として誤抽出されていた点、② `sho-hoshirube` の愛称 `るべ` 未登録により `rss-8c1jRtInN-4`（「【APEX】深夜ゲーム部【不破湊/るべ/カゲツ/にじさんじ】」）で `sho-hoshirube` が抽出漏れしていた点を特定した
+- **抽出精度・マスタ・テスト改善（`packages/graph-engine/src/extractor.ts`, `data/livers/jp.yaml`, `data/streams/rss-streams.yaml`, `data/golden-set/collab-extraction.json`, `packages/graph-engine/test/extractor.test.ts`）**:
+  - `packages/graph-engine/src/extractor.ts` に `SOLO_TOPIC_MENTION_TITLE_PATTERNS`（`〜が思う〜の(すっきゃねん|好きな|...)ところ/とこ`、`を〜に例えて`、`〜(さん/...)オススメ/おすすめの`）を追加し、タイトルに明示コラボ語（`コラボ|ゲスト|対談|凸待ち|逆凸`）がなくトピック外タイトルにも対象ライバー不在の場合のみ非共演として除外するよう改善
+  - `data/livers/jp.yaml` の `sho-hoshirube` `aliases` に `るべ` を追加（2文字純ひらがな境界により複合語誤爆を防止しつつ `rss-8c1jRtInN-4` を補完）
+  - 本番 `6,593` 配信・`742` 切り抜き全件照合で **対象 `4` 配信（`rss-Xda_tLACMPk`, `rss-e2G8kofAzRQ`, `rss-pM1ZrMtA1TI`, `rss-8c1jRtInN-4`）のみ更新・意図しない差分 `0` 件** を確認し、`data/streams/rss-streams.yaml`（ローカル該当 3 件）を更新
+  - `data/golden-set/collab-extraction.json`（76 → `80` ケース、旧 Loop 154 の `riri-senpai` テスト文例を実コラボ表記へ更新しつつ 4 件追加）および `packages/graph-engine/test/extractor.test.ts`（`172` テスト）に回帰テストを追加
+- **検証**: `pnpm run typecheck` PASS、`pnpm run test`（`vitest` **11/11 files 276/276 PASS**）、`pnpm run build` PASS（ローカル `6,587` 配信 / ローカルエッジ `12,918` / 越境 `3,359` / `37` インサイト / `gameTag` `2,740` 件 / `sitemap.xml` `19,848` URL / メン限混入 `0` 件 / Worker SSR `1,572.06 kB`・クライアントエントリ `466.23 kB`・gzip `131.07 kB`・500kB 超警告 0 件）、`pnpm run data:shrink-guard` PASS（`liveLivers: 240 -> 240`, `liveStreams: 6593 -> 6587`）
+- **次回候補**:
+  - Loop B 反映後の `/api/snapshot` 上で `rss-Xda_tLACMPk`（`["purin-lala-mode"]`）・`rss-e2G8kofAzRQ`（`["rayon"]`）・`rss-pM1ZrMtA1TI`（`["shoichi-kanda"]`）・`rss-8c1jRtInN-4`（`["minato-fuwa", "kagetsu-murakumo", "sho-hoshirube"]`）の本番反映確認
+  - 新着配信・切り抜き・`/live` に対する `inferGameTag` およびコラボ抽出精度の継続点検（`rss-RaSjYj4Hv2M` 概要欄追従含む）
+  - D1 Loop C キュー（保留 2 件含む）および次期 Loop A 同期後の新着配信・切り抜き定期観測
+
 ---
 
 ## 次回改善候補キュー（Loop 18 以降）

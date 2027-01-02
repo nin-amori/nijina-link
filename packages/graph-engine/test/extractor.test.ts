@@ -3680,7 +3680,7 @@ describe("amya, riri-senpai, riri-to, and ono-san collaborator extraction", () =
 
     const ririSenpai = extractCollaborators(
       {
-        title: "【ドカメロ】ぷりんが思うリリ先輩のすっきゃねんななとこ🍮💌#にじさんじ #切り抜き #ぷりんららもーど",
+        title: "【コラボ】リリ先輩と楽しいゲーム配信【ぷりん・らら・もーど】",
         description: "",
         hostLiverId: "purin-lala-mode",
       },
@@ -3874,6 +3874,65 @@ describe("subgroup collab rules for にじさんじバスターズ, Krisisis, an
       "luca-kaneshiro",
       "shu-yamino",
       "vox-akuma",
+    ]);
+  });
+
+  it("guards solo-talk senior praise, analogy, and recommendation shorts while preserving explicit collabs and るべ alias", () => {
+    const purinSolo = extractCollaborators(
+      {
+        title: "【ドカメロ】ぷりんが思うリリ先輩のすっきゃねんななとこ🍮💌#にじさんじ #切り抜き #ぷりんららもーど",
+        description: "#にじさんじ #新人ライバー #ぷりんららもーど切り抜き",
+        hostLiverId: "purin-lala-mode",
+      },
+      dataset.livers
+    );
+    expect(purinSolo.participantIds).toEqual(["purin-lala-mode"]);
+
+    const rayonSolo = extractCollaborators(
+      {
+        title: "ゲームで出てくるキャラを九里詠太に例えて遊んでたら...?",
+        description: "「制作者：nijinonumazoko」・【にじさんじ切り抜き】",
+        hostLiverId: "rayon",
+      },
+      dataset.livers
+    );
+    expect(rayonSolo.participantIds).toEqual(["rayon"]);
+
+    const kandaSolo = extractCollaborators(
+      {
+        title: "有名シェフの言うことに間違いはない！五木左京オススメのマックカスタマイズとは！【 にじさんじ / 切り抜き 】 #shorts",
+        description: "ミシュランで星を獲得してるシェフの言うことに間違いはない",
+        hostLiverId: "shoichi-kanda",
+      },
+      dataset.livers
+    );
+    expect(kandaSolo.participantIds).toEqual(["shoichi-kanda"]);
+
+    const explicitCollabAboutThink = extractCollaborators(
+      {
+        title: "【コラボ】男虎が思う同期のサウナ現象について【#にじさんじ / #塚原大地 】#shorts",
+        description: "",
+        hostLiverId: "daichi-tsukahara",
+      },
+      dataset.livers
+    );
+    expect(explicitCollabAboutThink.participantIds.sort()).toEqual([
+      "daichi-tsukahara",
+      "onotora",
+    ]);
+
+    const rubeCollab = extractCollaborators(
+      {
+        title: "【APEX】深夜ゲーム部【不破湊/るべ/カゲツ/にじさんじ】",
+        description: "",
+        hostLiverId: "minato-fuwa",
+      },
+      dataset.livers
+    );
+    expect(rubeCollab.participantIds.sort()).toEqual([
+      "kagetsu-murakumo",
+      "minato-fuwa",
+      "sho-hoshirube",
     ]);
   });
 });

@@ -50125,6 +50125,7 @@
   participantIds:
     - minato-fuwa
     - kagetsu-murakumo
+    - sho-hoshirube
   publishedAt: 2026-12-07T19:48:40.000Z
   status: archive
   streamType: collab
@@ -80417,10 +80418,9 @@
   hostLiverId: rayon
   participantIds:
     - rayon
-    - eita-kuri
   publishedAt: 2026-08-12T21:30:06.000Z
   status: archive
-  streamType: collab
+  streamType: live
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync
@@ -80756,10 +80756,9 @@
   hostLiverId: shoichi-kanda
   participantIds:
     - shoichi-kanda
-    - sakyo-itsuki
   publishedAt: 2026-08-10T11:00:02.000Z
   status: archive
-  streamType: collab
+  streamType: live
   mediaFormat: short
   isMembersOnly: false
   addedVia: auto_sync

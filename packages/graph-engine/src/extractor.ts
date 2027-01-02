@@ -609,6 +609,12 @@ function matchesCandidateName(
 const TOPIC_MENTION_TITLE_RE =
   /([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})を巡(?:って|る(?:争い|戦い|議論|騒動))/g;
 
+const SOLO_TOPIC_MENTION_TITLE_PATTERNS: readonly RegExp[] = [
+  /[^\s、。・/／|｜【】「」『』()（）#＃]{1,12}が思う([^\s、。・/／|｜【】「」『』()（）#＃]{2,24})の(?:すっきゃねん|好きな|いい|良い|すごい)?[^\s#＃]{0,6}(?:ところ|とこ|魅力|良さ)/g,
+  /を([^\s、。・/／|｜【】「」『』()（）!！?？#＃]{2,24})に例えて/g,
+  /([^\s、。・/／|｜【】「」『』()（）!！?？#＃]{2,24})(?:さん|くん|ちゃん|先輩|氏)?(?:オススメ|おすすめ)の/g,
+];
+
 interface DuoComboRule {
   label: string;
   members: readonly [string, string];
@@ -907,9 +913,19 @@ export function extractCollaborators(
   for (const m of cleanedTitle.matchAll(TOPIC_MENTION_TITLE_RE)) {
     if (m[1]) topicTargets.push(m[1]);
   }
-  const titleWithoutTopic = cleanedTitle.replace(TOPIC_MENTION_TITLE_RE, " ");
+  let titleWithoutTopic = cleanedTitle.replace(TOPIC_MENTION_TITLE_RE, " ");
+  let descWithoutTopic = cleanedDescription.replace(TOPIC_MENTION_TITLE_RE, " ");
+  if (!/(?:コラボ|ゲスト|対談|凸待ち|逆凸)/.test(cleanedTitle)) {
+    for (const pattern of SOLO_TOPIC_MENTION_TITLE_PATTERNS) {
+      for (const m of titleWithoutTopic.matchAll(pattern)) {
+        if (m[1]) topicTargets.push(m[1]);
+      }
+      titleWithoutTopic = titleWithoutTopic.replace(pattern, " ");
+      descWithoutTopic = descWithoutTopic.replace(pattern, " ");
+    }
+  }
   const titleWithoutTopicNorm = normalize(titleWithoutTopic.replace(URL_RE, " "));
-  const cleanedForCollabRaw = `${titleWithoutTopic}\n${cleanedDescription.replace(TOPIC_MENTION_TITLE_RE, " ")}`;
+  const cleanedForCollabRaw = `${titleWithoutTopic}\n${descWithoutTopic}`;
   let cleanedForCollab = /@sudama_chitose\b/i.test(cleanedForCollabRaw)
     ? cleanedForCollabRaw.replace(/\bChitose\b/gi, " ")
     : cleanedForCollabRaw;

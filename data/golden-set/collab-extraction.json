@@ -686,7 +686,7 @@
   },
   {
     "id": "riri-senpai-and-riri-to-dance-with-riripi-credit-guard",
-    "title": "【ドカメロ】ぷりんが思うリリ先輩のすっきゃねんななとこ🍮💌#にじさんじ #切り抜き #ぷりんららもーど",
+    "title": "【コラボ】リリ先輩と楽しいゲーム配信【ぷりん・らら・もーど】",
     "description": "編集🎥：えぬ 様",
     "hostLiverId": "purin-lala-mode",
     "isMembersOnly": false,
@@ -755,6 +755,42 @@
       "shu-yamino",
       "sonny-brisko"
     ],
+    "expectedExcluded": false
+  },
+  {
+    "id": "solo-short-like-about-senior-guard",
+    "title": "【ドカメロ】ぷりんが思うリリ先輩のすっきゃねんななとこ🍮💌#にじさんじ #切り抜き #ぷりんららもーど",
+    "description": "#にじさんじ #新人ライバー #ぷりんららもーど切り抜き",
+    "hostLiverId": "purin-lala-mode",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["purin-lala-mode"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "solo-short-character-analogy-guard",
+    "title": "ゲームで出てくるキャラを九里詠太に例えて遊んでたら...?",
+    "description": "「制作者：nijinonumazoko」・【にじさんじ切り抜き】",
+    "hostLiverId": "rayon",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["rayon"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "solo-short-recommended-order-guard",
+    "title": "有名シェフの言うことに間違いはない！五木左京オススメのマックカスタマイズとは！【 にじさんじ / 切り抜き 】 #shorts",
+    "description": "ミシュランで星を獲得してるシェフの言うことに間違いはない #にじさんじ #マクドナルド",
+    "hostLiverId": "shoichi-kanda",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["shoichi-kanda"],
+    "expectedExcluded": false
+  },
+  {
+    "id": "sho-hoshirube-rube-alias-collab",
+    "title": "【APEX】深夜ゲーム部【不破湊/るべ/カゲツ/にじさんじ】",
+    "description": "",
+    "hostLiverId": "minato-fuwa",
+    "isMembersOnly": false,
+    "expectedParticipantIds": ["kagetsu-murakumo", "minato-fuwa", "sho-hoshirube"],
     "expectedExcluded": false
   }
 ]
